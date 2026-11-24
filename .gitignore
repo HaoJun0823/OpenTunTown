@@ -1,0 +1,35 @@
+# ── 版权边界：游戏原始文件与解包产物永不入库 ──────────────────
+# 素材由用户自行从正版游戏提供，本仓库只存工具与自研代码。
+/game-data/
+/original/
+/unpacked/
+/public/assets/
+*.EXE
+*.exe
+*.i64
+*.idb
+*.DSK
+*.LSK
+*.PCX
+*.MVE
+*.XMI
+*.WAV
+*.SAV
+*.CUE
+*.BIN
+*.sav
+
+# ── 前端标准忽略项 ────────────────────────────────────────────
+node_modules/
+dist/
+coverage/
+.vite/
+*.local
+
+# ── 编辑器 / 系统 ─────────────────────────────────────────────
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# 保留 lockfile：package-lock.json 必须提交，保证可重复安装

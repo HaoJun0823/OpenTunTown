@@ -53,7 +53,8 @@ export class ChnaWorldSession{
         if(!CHNA_SHARED_OPS.includes(op))return undefined;
         if(this.combatPhase==='resolved'||this.combatPhase==='prepared'){
           if(op===0x1c||op===0x56){
-            const q=this.combat!.presentation(op,args);
+            const q=this.combat!.presentation(op,args,request.slot,(slot,dir,gf,prior)=>
+              runtime.battleMapActorFrame(this.staged,slot,dir,gf,prior));
             if(q)this.history.push({kind:'battle-presentation',opcode:op,...q});
             return 'Original battle actor GF presentation request';
           }
@@ -94,7 +95,7 @@ export class ChnaWorldSession{
         if(this.combatPhase!=='prepared'||!this.victory)throw new Error('Original 48 requires 46');
         const money=s.money+this.victory.settlement.reward!.money;
         if(money>99999)throw new Error('Original monetary reward exceeds supported Web range');
-        accept(runtime.restoreOrdinaryBattle(sync(s,rng),this.victory));
+        accept(runtime.restoreOrdinaryBattle(sync(s,rng),this.victory,b.mapPresentationRestores()));
         this.combat=undefined;this.combatPhase=undefined;this.victory=undefined;
         return money;
       },
@@ -111,7 +112,7 @@ export class ChnaWorldSession{
           return;
         }
         if(this.combatPhase!=='prepared'||!this.defeat)throw new Error('Original defeat 25 requires 47');
-        accept(runtime.restoreOrdinaryBattle(sync(s,rng),this.defeat));
+        accept(runtime.restoreOrdinaryBattle(sync(s,rng),this.defeat,b.mapPresentationRestores()));
         this.combat=undefined;this.combatPhase=undefined;this.defeat=undefined;
       },
       worldTime:()=>({...this.staged.globals.worldTime}),

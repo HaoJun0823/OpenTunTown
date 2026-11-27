@@ -24,6 +24,10 @@ export interface MapwLiveActor {
   prepared:boolean;remainingDelay:number;cursor?:AnimationCursor;pose?:AnimationFrame;variant?:0|2|4;
   path?:LeadPath;pathSlot?:number;target?:number;contactWord?:number;
 }
+export interface BattleMapActorFrame{
+  slot:number;id:number;header:number;preserve:boolean;position:number;
+  record:EntityRecord;actor:MapwLiveActor;advances:number;
+}
 export interface MapwScriptRequest {
   scene:number;slot:number;reference:number;cause:'instruction'|'proximity'|'collision';
 }
@@ -73,7 +77,9 @@ export type MapwWorldEvent=
   |{kind:'clock';source:'chna-60'|'main-frame';before:WorldRecoveryClock;after:WorldRecoveryClock;pulse?:RecoveryPulse}
   |{kind:'palette';opcode:number;words:number[]}
   |{kind:'party';opcode:number;id?:number;slot?:number;words:number[]}
-  |{kind:'battle-presentation';opcode:0x1c|0x56;id:number;animation:number;advances:number}
+  |{kind:'battle-presentation';opcode:0x1c|0x56;id:number;animation:number;advances:number;
+    mapFrame?:BattleMapActorFrame}
+  |{kind:'battle-map-restore';slot:number;id:number;animation:number;preserved:boolean}
   |{kind:'battle-retreat';encounter:number;anchor:number;sweeps:number;actors:OrdinaryDefeatPlan['retreat']['actors']}
   |{kind:'battle-result';encounter:number;outcome:1|2;phase:'resolved'|'prepared'|'restored';actions:number;rngCursor:number}
 
@@ -967,6 +973,49 @@ export class MapwWorldRuntime {
       return {kind:'advanced',state:next.state,events:[event,...next.events],slot,opcode:0x27};
     }catch(error){return {kind:'blocked',state,events:[],slot,opcode:0x27,reason:String(error)};}
   }
+  /** Original 1F9B1/20F5B on a noncombat map slot in battle.
+   * 2FEF7 sets the enemy-side direction even on noncombat slots.
+   * The first reset must establish FD and full geometry itself;
+   * the unmodeled earlier battle animation cannot seed inherited
+   * coordinates. 56 advances only a known explicit cursor. */
+  battleMapActorFrame(state:MapwWorldState,slot:number,dir:number,animation?:number,previous?:BattleMapActorFrame):BattleMapActorFrame{
+    const entry=state.world.entry(state.entryId),r=entry.entities.records[slot],live=state.actors[slot];
+    if(slot<5||!r?.field00||!live)throw new Error('Invalid original noncombat battle slot');
+    direction(dir);
+    const preserve=!!(r.field09&2);
+    // Native 2FD50 can relocate noncombat behavior actors;
+    // 2FBCC continues flagged MAPW. No guessed battle anchor or
+    // preserved path for either case until that scheduler exists.
+    if(r.field12||r.field20||live.path||live.pathSlot!==undefined||live.target!==undefined)
+      throw new Error('Original noncombat battle MAPW behavior not migrated');
+    if(previous&&(previous.slot!==slot||previous.id!==r.field00||previous.header!==entry.headerOffset||
+       previous.preserve!==preserve||previous.position!==entry.entities.prefixValues[slot]))
+      throw new Error('Original battle actor cursor identity mismatch');
+    if(animation!==undefined&&(!uint(animation,65535)||!(animation&0x7fff)))
+      throw new Error('Unsupported original battle GF word');
+    const record={...r,...previous?.record},actor:MapwLiveActor=previous?structuredClone(previous.actor):{prepared:true,remainingDelay:live.remainingDelay};
+    // Poison inherited values until a full frame has been decoded.
+    const seed:AnimationFrame=previous?.actor.pose??{spriteId:0,frameIndex:0,frameWord:0,flipX:false,
+      offsetX:-999,offsetY:-999,tileOffsetX:0,tileOffsetY:0,footprintWidth:999,footprintHeight:999};
+    const cursor=animation!==undefined?this.res.animations.startCursor(animation,dir,seed):actor.cursor;
+    if(!cursor)throw new Error('Original map actor GF cursor not explicitly initialized');
+    const step=this.res.animations.step(cursor),f=step.cursor.frame;
+    if(step.skippedBattleWords.length||step.cursor.flags||step.sounds.length||f.tileOffsetX||f.tileOffsetY||
+       !uint(f.footprintWidth,255)||!uint(f.footprintHeight,255)||!Number.isInteger(f.offsetX)||!Number.isInteger(f.offsetY)||
+       f.offsetX< -128||f.offsetX>127||f.offsetY< -128||f.offsetY>127)
+      throw new Error('Original noncombat battle GF needs unimplemented inherited geometry, audio, or combat side effects');
+    this.res.validateFrame(f);
+    if(preserve&&f.footprintWidth&&f.footprintHeight){
+      const grid=this.res.loadGrid(entry),pos=offsetToTile(grid,entry.entities.prefixValues[slot]);
+      if(pos.x+f.footprintWidth>grid.width||pos.y+f.footprintHeight>grid.height)
+        throw new Error('Original preserved battle actor footprint outside map');
+    }
+    record.field10=dir;record.field16=cursor.id;record.field02=f.frameWord;record.field06=(f.footprintWidth<<8)|f.footprintHeight;
+    record.signed04=f.offsetY;record.signed05=f.offsetX;
+    actor.cursor=step.cursor;actor.pose={...f};actor.prepared=true;
+    return {slot,id:r.field00,header:entry.headerOffset,preserve,position:entry.entities.prefixValues[slot],record,actor,
+      advances:animation===undefined?previous!.advances+1:0};
+  }
   /** Ordinary numeric restoration after 46/48 or 47/25. Preserves
    * the battle-entry map projection instead of installing transient
    * battle actors. Known final anchors, victory-only enemy hiding,
@@ -975,7 +1024,7 @@ export class MapwWorldRuntime {
     // 47 owns the isolated numeric retreat, not the exploration map.
     return plan(this.res.loadGrid(state.world.entry(state.entryId)));
   }
-  restoreOrdinaryBattle(state:MapwWorldState,plan:OrdinaryRestorePlan):MapwWorldResult{
+  restoreOrdinaryBattle(state:MapwWorldState,plan:OrdinaryRestorePlan,frames:readonly BattleMapActorFrame[]=[]):MapwWorldResult{
     const slot=state.pendingScript?.slot??-1;
     try{
       const d=new Draft(state,this.res),p=d.state.chnaParty,lead=d.state.leader,c=d.state.chnaControls;
@@ -998,6 +1047,36 @@ export class MapwWorldRuntime {
           d.sec.records[i].field08=3;d.sec.records[i].field20=0;
           d.events.push({kind:'type',slot:i,type:3});
         }
+      }
+      // 345D9 / 34693: only bit1 (mask 2) selects saved battle
+      // map actors for overlay after the SM/MA reload. Unflagged
+      // explicit GF frames remain isolated and are discarded.
+      const seen=new Set<number>();
+      for(const frame of frames){
+        const i=frame.slot,r=d.sec.records[i];
+        if(i<5||seen.has(i)||!r||r.field00!==frame.id||frame.header!==d.entry.headerOffset||
+           frame.preserve!==!!(r.field09&2)||frame.position!==d.sec.prefixValues[i]||
+           frame.record.field00!==r.field00||frame.record.field09!==r.field09||plan.settlement.enemyReset.some(e=>e.sceneEntityIndex===i))
+          throw new Error('Original battle map overlay identity mismatch');
+        seen.add(i);
+        if(frame.preserve){
+          const a=d.state.actors[i];
+          if(r.field12||r.field20||a.path||a.pathSlot!==undefined||a.target!==undefined||
+             frame.actor.path||frame.actor.pathSlot!==undefined||frame.actor.target!==undefined)
+            throw new Error('Original preserved battle path/behavior not migrated');
+          if(!frame.actor.pose||!frame.actor.cursor||frame.actor.cursor.id!==frame.record.field16||
+             frame.actor.cursor.direction!==frame.record.field10||
+             frame.actor.pose.frameWord!==frame.record.field02||
+             frame.actor.pose.offsetX!==frame.record.signed05||frame.actor.pose.offsetY!==frame.record.signed04||
+             (frame.actor.pose.footprintWidth<<8|frame.actor.pose.footprintHeight)!==frame.record.field06)
+            throw new Error('Original battle map overlay pose mismatch');
+          this.res.validateFrame(frame.actor.pose);
+          // Restrict this overlay to the explicitly decoded GF
+          // fields, not a caller-provided whole map actor array.
+          for(const key of ['field02','field06','field10','field16','signed04','signed05'] as const)r[key]=frame.record[key];
+          a.pose=structuredClone(frame.actor.pose);a.cursor=structuredClone(frame.actor.cursor);a.prepared=true;delete a.variant;
+        }
+        d.events.push({kind:'battle-map-restore',slot:i,id:frame.id,animation:frame.record.field16,preserved:frame.preserve});
       }
       d.state.chnaParty=structuredClone(plan.party);
       for(let i=0;i<p.count;i++){

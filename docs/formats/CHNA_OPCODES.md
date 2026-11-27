@@ -183,3 +183,6 @@
 
 ## Batch 88
 47/25原败北路径与有界restore；2D原四word WAV采样请求，46/48混合幸存者，原40败北与2混合胜利@@。 详见 MIGRATION-88.md。
+
+## Batch 90
+1C/56支持静态非战斗演员原GF及已知cursor；1C FFFF为current slot，56普通ID查找。原513最后失败分支@@。 详见 MIGRATION-90.md。

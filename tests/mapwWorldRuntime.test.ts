@@ -801,8 +801,12 @@ describe('Native CHNA five-slot party and presentation services',()=>{
       fields[4]=id===331?2:id===10?3:id===302?4:id===253?5:1;return {id,name:'synthetic',kind:'definition',fields};}} as unknown as ItemCatalog;
    return {catalog,items,registers:{enemyGaugeCap:999,slots:Array.from({length:5},()=>({gaugeCap:999,evadeWord:0,runtimeFlags:0,persistentFlags:0}))}};
  }
- function combatFixture(words:number[],defeat=false,loss=[0x0b,99,1,0x47,0x25,0x4040],follower=false,statusStock=false){
+ function combatFixture(words:number[],defeat=false,loss=[0x0b,99,1,0x47,0x25,0x4040],follower=false,statusStock=false,mapFlags?:number,mapBehavior=0){
    const {rt,s}=fixture([0x4040]),p=party();
+   if(mapFlags!==undefined){
+     const r=s.world.editHeader(132).records[6];
+     r.field09=mapFlags;r.field12=mapBehavior;r.field10=6;
+   }
    const lead=p.slots[4];lead.hp=defeat?1:21;lead.mp=5;lead.base=statusStock?[0,6,8]:[30,6,80];lead.calculated=lead.base.slice() as typeof lead.base;lead.skills=[10,0,6];
    let start=s;
    if(follower){
@@ -908,6 +912,48 @@ describe('Native CHNA five-slot party and presentation services',()=>{
    expect(b.snapshot.enemies[0].gaugeRate).toBe(8);expect(b.snapshot.enemies[0].statusBits).toBe(0);
    expect(b.snapshot.enemies[0].hp).toBe(100);
    expect(b.snapshot.statusEvents?.map(e=>e.kind)).toEqual(['allocated','expired']);
+ });
+ it('decodes noncombat 1C/56 in a separate battle frame, discards it unless original mask 2 is set',()=>{
+   for(const flag of [0,1,2,3]){
+     const {vm,s}=combatFixture([0x1f,77,1,0x1c,8,2,0x56,8,0x46,0x48,0x4040],false,undefined,false,false,flag);
+     vm.run();const b=vm.beginBattle(combatResources());b.advance();b.attack('E0');b.complete();
+     expect(vm.resumeBattle().kind).toBe('end');
+     const events=vm.events.filter(e=>e.kind==='battle-presentation');
+     expect(events.length).toBe(2);
+     const frames=events.map(e=>e.kind==='battle-presentation'?e.mapFrame:undefined);
+     expect(frames.map(f=>f?.actor.cursor?.steps)).toEqual([1,2]);
+     expect(frames.map(f=>f?.advances)).toEqual([0,1]);
+     expect(frames[1]?.actor.pose?.frameIndex).toBe(1);
+     expect(record(s,6).field16).toBe(1);expect(s.actors[6].cursor).toBe(undefined);
+     const q=vm.finish();expect(q.world.kind).toBe('advanced');
+     expect(record(q.world.state,6).field16).toBe(flag&2?2:1);
+     expect(record(q.world.state,6).field10).toBe(flag&2?4:6);
+     expect(q.world.state.actors[6].cursor?.steps).toBe(flag&2?2:undefined);
+     expect(record(q.world.state,6).field09).toBe(flag);
+     expect(record(s,6).field16).toBe(1);
+     expect(vm.events.filter(e=>e.kind==='battle-map-restore')).toEqual([
+       {kind:'battle-map-restore',slot:6,id:8,animation:2,preserved:!!(flag&2)}]);
+   }
+ });
+ it('rejects autonomous noncombat battle GF until its actual MAPW and movement state are known',()=>{
+   const {vm,s}=combatFixture([0x1f,77,1,0x1c,8,2,0x46,0x48,0x4040],false,undefined,false,false,3,1);
+   vm.run();const b=vm.beginBattle(combatResources());b.advance();b.attack('E0');b.complete();
+   expect(vm.resumeBattle().kind).toBe('stopped');expect(()=>vm.finish()).toThrow();
+   expect(record(s,6).field16).toBe(1);expect(s.actors[6].cursor).toBe(undefined);
+ });
+ it('uses FFFF only for 1C current slot; 56 follows original ID lookup',()=>{
+   const {vm}=combatFixture([0x1f,77,1,0x1c,65535,2,0x56,65535,0x56,7,0x46,0x48,0x4040]);
+   vm.run();const b=vm.beginBattle(combatResources());b.advance();b.attack('E0');b.complete();
+   expect(vm.resumeBattle().kind).toBe('end');
+   const e=vm.events.filter(x=>x.kind==='battle-presentation');
+   expect(e.length).toBe(2);expect(e.map(x=>x.kind==='battle-presentation'?[x.id,x.advances]:[])).toEqual([[7,0],[7,1]]);
+   expect(vm.finish().world.kind).toBe('advanced');
+ });
+ it('refuses 56 before an explicit noncombat battle cursor is initialized',()=>{
+   const {vm,s}=combatFixture([0x1f,77,1,0x56,8,0x46,0x48,0x4040],false,undefined,false,false,0);
+   vm.run();const b=vm.beginBattle(combatResources());b.advance();b.attack('E0');b.complete();
+   expect(vm.resumeBattle().kind).toBe('stopped');expect(()=>vm.finish()).toThrow();
+   expect(record(s,6).field16).toBe(1);
  });
  it('rejects unsupported binding flags, unfinished or missing reward restoration atomically',()=>{
    const {vm,s}=combatFixture([0x1f,77,1,0x48,0x4040]);

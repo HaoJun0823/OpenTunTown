@@ -8,7 +8,7 @@ import type {VMEvent,ScriptState} from '../script/ScriptVM.js';
 import {validateChnaParty,type ChnaPartyState} from './ChnaParty.js';
 import type {TileGrid} from '../graphics/MapGraphics.js';
 import {replayOriginalBattleRetreat} from '../battle/RetreatPathRuntime.js';
-import type {MapwWorldState} from './MapwWorldRuntime.js';
+import type {MapwWorldState,BattleMapActorFrame} from './MapwWorldRuntime.js';
 
 export type BattleRequest=Extract<VMEvent,{kind:'battle'}>;
 export interface OrdinaryBattleRegisters {
@@ -42,9 +42,10 @@ export class ChnaBattleSession{
   private readonly encounter:EncounterDefinition;
   private readonly capturedControl:number;
   private readonly items:ItemCatalog;
-  private readonly actorIds:Set<number>;
-  private readonly mapIds:Set<number>;
+  private readonly slotIds:number[];
+  private readonly combatSlots:Set<number>;
   private readonly explicitAnimations=new Map<number,{animation:number;advances:number}>();
+  private readonly mapFrames=new Map<number,BattleMapActorFrame>();
   private readonly originalRequest:BattleRequest;
   get request(){return structuredClone(this.originalRequest);}
 
@@ -78,8 +79,11 @@ export class ChnaBattleSession{
         calculated:s.calculated.slice() as StatTriplet,actionId:s.actionId,effectMask:s.effectMask})),
       rngCursor:state.randomCursor,inventory:script.inventory.map(x=>({...x})),skillSlots:p.slots.map(s=>s.skills.slice())
     };
-    this.mapIds=new Set(e.entities.records.map(r=>r.field00));
-    this.actorIds=new Set([...p.slots.slice(0,p.count).map(s=>s.id),p.slots[4].id,...enc.bindings.map(b=>b.entityId)]);
+    // 2FA10 reverses the two party swaps before the original
+    // 1F result branch. 300E8 moves all parallel columns.
+    this.slotIds=e.entities.records.map((r,i)=>i===4?p.slots[4].id:i<5?(i<p.count?p.slots[i].id:0):r.field00);
+    this.combatSlots=new Set([...Array.from({length:p.count},(_,i)=>i),4,
+      ...enc.bindings.map(b=>e.entities.records.findIndex(r=>r.field00===b.entityId))]);
     this.engine=new BattleRuntime(resources.catalog,enc,e,input,stream,state.randomCursor,undefined,'shared-ordinary');
   }
   get snapshot(){return this.engine.snapshot;}
@@ -94,23 +98,28 @@ export class ChnaBattleSession{
   /** @1F9B1 / @20F5A use original live lookup after inverse
    * battle slot swaps. Preserve explicit GF requests separately from
    * the battle-entry world. No DOS combat animation is claimed. */
-  presentation(op:0x1c|0x56,args:number[]){
-    const id=args[0];
-    if(id===65535)throw new Error('Original current-slot battle presentation not migrated');
-    if(!this.actorIds.has(id)){
-      if(this.mapIds.has(id))throw new Error('Original noncombat actor battle presentation not migrated');
-      return undefined; // native lookup miss returns
+  presentation(op:0x1c|0x56,args:number[],currentSlot:number,decode:(slot:number,direction:number,animation?:number,previous?:BattleMapActorFrame)=>BattleMapActorFrame){
+    // Only 1C gives FFFF the current-map-slot meaning; 56 goes
+    // through ordinary ID lookup. Never select a later duplicate.
+    const id=args[0],slot=op===0x1c&&id===65535?currentSlot:this.slotIds.findIndex(x=>x===id);
+    if(slot<0||slot>=this.slotIds.length||!this.slotIds[slot])return undefined;
+    const actual=this.slotIds[slot];
+    if(!this.combatSlots.has(slot)){
+      const frame=decode(slot,this.encounter.enemyDirection,op===0x1c?args[1]:undefined,this.mapFrames.get(slot));
+      this.mapFrames.set(slot,frame);
+      return {id:actual,animation:frame.record.field16,advances:frame.advances,mapFrame:structuredClone(frame)};
     }
     if(op===0x1c){
       if(!Number.isInteger(args[1])||args[1]<1||args[1]>65535)throw new Error('Invalid original GF word');
-      this.explicitAnimations.set(id,{animation:args[1],advances:0});
+      this.explicitAnimations.set(slot,{animation:args[1],advances:0});
     }else{
-      const a=this.explicitAnimations.get(id);
+      const a=this.explicitAnimations.get(slot);
       if(!a)throw new Error('Original battle GF cursor not explicitly initialized');
       a.advances++;
     }
-    return {id,...this.explicitAnimations.get(id)!};
+    return {id:actual,...this.explicitAnimations.get(slot)!};
   }
+  mapPresentationRestores(){return [...this.mapFrames.values()].map(f=>structuredClone(f));}
   /** Five inverse-swapped numeric slots retained by 34587. For
    * ordinary status, defeat bit4 means HP0, NOT an implicit revival.
    * Original 341D4 awards XP only to survivors; 34884/24CAB

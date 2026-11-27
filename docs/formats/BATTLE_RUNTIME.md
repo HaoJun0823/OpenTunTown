@@ -138,3 +138,6 @@ RetreatPathRuntime通用原语提升至core，原33C61 raw modulo与marked path/
 
 ## Batch 89
 原31133/325A3/35929 selector1/3/12分派及35CBE/3397E/33B03有界临时效果。独立status bits、20槽、原RNG、周期与清理。串行数值边界不等于DOS动画帧。 详见 MIGRATION-89.md。
+
+## Batch 90
+按原逆交换槽序查找，隔离静态noncombat GF帧、真实WSK和显式cursor；原2FBCC带MAPW及2FD50撤离未迁移。 详见 MIGRATION-90.md。

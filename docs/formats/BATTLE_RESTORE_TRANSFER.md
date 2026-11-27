@@ -50,3 +50,6 @@ HP、赏金、游标、相机与方向：
 
 ## Batch 88
 Batch88接通有界共享restoreOrdinaryBattle，原败北lead取数值post47位置、followers取589DC统一锚点，不是全66列/SM-MA或bit1覆盖。 详见 MIGRATION-88.md。
+
+## Batch 90
+345D9/34693依据field09 mask2选择静态演员GF overlay，未标记丢弃；原307独立探针保存2步GF634，路径/自动行为及66列完整恢复仍缺。 详见 MIGRATION-90.md。

@@ -1,4 +1,4 @@
-# 架构契约（Batch 85）
+# 架构契约（Batch 86）
 
 ## 目标与依赖
 
@@ -81,3 +81,6 @@ ChnaParty解析原五槽数值、DOMO招募行+ORC成长+MAPZ装备；ChnaWorldS
 
 ## Batch 85 原队伍持久化与离队
 ChnaPartyState分离五槽数值、resident follower load words及可变招募行。MapwWorldRuntime按active roster+非队伍槽序执行原MAPW，原27清源槽并按148F0重建目的跟随者（原spawn/dir、type17或3、GF/行为/对话/接触/延迟，PC清零）。54独立世界+背包事务、原装备返还、数值槽压缩、可变招募行保存；路径已占用的离队明确拒绝，原代码未见pool释放。完整lead/临时槽/嵌套/战斗仍待迁移。engine/legacy分支契约见 ADR-008。
+
+## Batch 86 原时钟与临时主角
+原60直接更新11C57数值，16动态读取共享时钟；1E不推进时钟。mainFrameClock为普通帧显式数值边界，尚未接通完整玩家主循环。activateParty从resident词构造新地图跟随者，38/3A与active followers共存。原slot190查找fallback仍未迁移。详见 MIGRATION-86.md。

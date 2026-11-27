@@ -1,7 +1,7 @@
 import {ScriptVM,cloneScriptState,type ScriptState,type VMEvent,type ChnaWorldService} from '../script/ScriptVM.js';
 import {resolveScriptId,type ChapterScripts} from '../script/ChapterScripts.js';
 import {MapwWorldRuntime,type MapwWorldState,type MapwWorldEvent,type MapwWorldResult,type ChnaLeadPose} from './MapwWorldRuntime.js';
-export const CHNA_SHARED_OPS=Object.freeze([1,10,0x15,0x17,0x1c,0x56,0x29,0x55,0x12,0x13,0x0e,0x0f,0x1e,0x38,0x39,0x3a,0x3b,0x52,0x53,0x36,0x37,0x3c,0x3d,0x3e,0x42,0x2f,2,3,4,5,6,0x58,0x59,0x43,0x6b,0x6a,0x66,7,8,0x44,0x45,0x4d,0x4e,0x26,0x2c,0x2e]);
+export const CHNA_SHARED_OPS=Object.freeze([1,10,0x15,0x17,0x1c,0x56,0x29,0x55,0x12,0x13,0x0e,0x0f,0x1e,0x38,0x39,0x3a,0x3b,0x52,0x53,0x36,0x37,0x3c,0x3d,0x3e,0x42,0x2f,2,3,4,5,6,0x58,0x59,0x43,0x6b,0x6a,0x66,7,8,0x44,0x45,0x4d,0x4e,0x26,0x2c,0x2e,0x60]);
 /** One isolated world draft through all supported CHNA operations.
  * No legacy SceneScriptDraft fallback. The complete original script
  * must terminate before the host obtains a committed world. */
@@ -11,13 +11,13 @@ export class ChnaWorldSession{
   private readonly history:MapwWorldEvent[]=[];
   private committed=false;
   constructor(private readonly runtime:MapwWorldRuntime,private readonly source:MapwWorldState,
-    chapters:ReadonlyMap<number,ChapterScripts>,script:ScriptState,seed:{player?:ChnaLeadPose;camera?:{x:number;y:number};sweepPhase?:number;packedSweeps?:true;controls?:MapwWorldState['chnaControls'];elapsedSubtick?:number;paletteEffects?:true;party?:MapwWorldState['chnaParty'];presentation?:MapwWorldState['chnaPresentation'];mediaState?:{mode:number;currentCode:number;acceptedCode:number}}={}){
+    chapters:ReadonlyMap<number,ChapterScripts>,script:ScriptState,seed:{player?:ChnaLeadPose;camera?:{x:number;y:number};sweepPhase?:number;packedSweeps?:true;controls?:MapwWorldState['chnaControls'];elapsedSubtick?:number;worldSubtick?:number;paletteEffects?:true;party?:MapwWorldState['chnaParty'];presentation?:MapwWorldState['chnaPresentation'];mediaState?:{mode:number;currentCode:number;acceptedCode:number}}={}){
     const request=source.pendingScript;if(!request||request.scene!==source.entryId||request.slot<5)
       throw new Error('Original CHNA request required');
     const initial=cloneScriptState(script);
     if(initial.flags.length!==source.globals.flags.length||initial.flags.some(f=>!source.globals.flags.includes(f))||
       initial.variables.some((v,i)=>v!==source.globals.variables[i]))throw new Error('CHNA shared state mismatch');
-    this.staged=runtime.seedChna(source,seed.player,seed.camera,seed.sweepPhase,{packedSweeps:seed.packedSweeps,controls:seed.controls,elapsedSubtick:seed.elapsedSubtick,paletteEffects:seed.paletteEffects,party:seed.party,presentation:seed.presentation});
+    this.staged=runtime.seedChna(source,seed.player,seed.camera,seed.sweepPhase,{packedSweeps:seed.packedSweeps,controls:seed.controls,elapsedSubtick:seed.elapsedSubtick,worldSubtick:seed.worldSubtick,paletteEffects:seed.paletteEffects,party:seed.party,presentation:seed.presentation});
     if(initial.audio)this.staged={...this.staged,chnaAudio:structuredClone(initial.audio)};
     const sync=(s:ScriptState,rng?:number):MapwWorldState=>({...this.staged,
       globals:{...this.staged.globals,flags:s.flags.slice(),variables:s.variables.slice()},
@@ -48,6 +48,7 @@ export class ChnaWorldSession{
         accept(runtime.chnaFrame(sync(s,rng),update));
         return {flags:this.staged.globals.flags.slice(),variables:this.staged.globals.variables.slice(),randomCursor:this.staged.randomCursor};
       },
+      worldTime:()=>({...this.staged.globals.worldTime}),
       elapsedTime:()=>({...this.staged.globals.elapsedTime}),
       dialoguePresentation:()=>{
         const c=this.staged.chnaControls;

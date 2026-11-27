@@ -47,7 +47,7 @@ MAPW 审计覆盖两个原行为文件及全33项布局；383个MAPA静态引用
 - [项目目标](docs/PROJECT_GOALS.md) · [源码架构](docs/ARCHITECTURE.md) · [引擎库存](docs/ENGINE_INVENTORY.md)
 - [技术决策](docs/DECISIONS.md) · [原 EXE 侦察](docs/RECON.md) · [问题记录](docs/bringup.md)
 - [Batch 74 整理说明](docs/MIGRATION-74.md) · [模块迁移映射](docs/source-moves-74.json)
-- [MAPW/MAPWA 原操作码目录](docs/formats/MAPW_OPCODES.md) · [Batch 75](docs/MIGRATION-75.md) · [Batch 76](docs/MIGRATION-76.md) · [Batch 77](docs/MIGRATION-77.md) · [Batch 78](docs/MIGRATION-78.md) · [Batch 79](docs/MIGRATION-79.md) · [Batch 80](docs/MIGRATION-80.md) · [Batch 81](docs/MIGRATION-81.md) · [Batch 82](docs/MIGRATION-82.md) · [Batch 83](docs/MIGRATION-83.md) · [Batch 84](docs/MIGRATION-84.md) · [Batch 85](docs/MIGRATION-85.md)
+- [MAPW/MAPWA 原操作码目录](docs/formats/MAPW_OPCODES.md) · [Batch 75](docs/MIGRATION-75.md) · [Batch 76](docs/MIGRATION-76.md) · [Batch 77](docs/MIGRATION-77.md) · [Batch 78](docs/MIGRATION-78.md) · [Batch 79](docs/MIGRATION-79.md) · [Batch 80](docs/MIGRATION-80.md) · [Batch 81](docs/MIGRATION-81.md) · [Batch 82](docs/MIGRATION-82.md) · [Batch 83](docs/MIGRATION-83.md) · [Batch 84](docs/MIGRATION-84.md) · [Batch 85](docs/MIGRATION-85.md) · [Batch 86](docs/MIGRATION-86.md)
 - `docs/formats/`：原格式与汇编语义证据；`docs/validation/`：可复现验证记录；`docs/MIGRATION-*.md`：历史日志（旧路径通过迁移映射定位）。
 
 ## 版权
@@ -108,3 +108,10 @@ MIT 许可证仅适用于本项目自研代码和工具，不覆盖原游戏程�
 - `node tools/verify-chna-party-lifecycle-85.mjs /path/to/TunTown report-party.json`
 
 [Batch 85迁移说明](docs/MIGRATION-85.md)
+
+### Batch 86：原时钟与队伍激活
+
+- `node tools/verify-chna-world-86.mjs /path/to/TunTown report-world.json`
+- `node tools/verify-chna-clock-party-86.mjs /path/to/TunTown report-clock-party.json`
+
+原60及两处真实临时lead路径通过；普通帧时钟半部、队伍激活并非完整玩家入口。参见 [Batch 86迁移说明](docs/MIGRATION-86.md)。

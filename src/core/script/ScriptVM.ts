@@ -68,6 +68,7 @@ export interface ChnaWorldService{
   dismissFollower?(id:number,state:ScriptState,randomCursor?:number):ScriptState['inventory'];
   audioChanged?(opcode:number,state:ScriptState):void;
   elapsedTime?():{hours:number;minutes:number};
+  worldTime?():{hour:number;minute:number};
   dialoguePresentation?():{timer?:number;skipPause?:boolean};
   dialogueAcknowledged?(instruction:DialogueInstruction):void;
   readonly sceneId:number;
@@ -595,7 +596,7 @@ export class ScriptVM {
             if(yes)this.jump(b);break;
           }
           case 0x16:{
-            const time=this.options.worldTime;if(!time)return this.stop('Original world clock seed required');
+            const time=this.options.worldService?.worldTime?.()??this.options.worldTime;if(!time)return this.stop('Original world clock seed required');
             const reached=time.hour>a||time.hour===a&&time.minute>=b;
             record(`World time ${time.hour}:${time.minute} >= ${a}:${b}: ${reached}`);
             if(reached)this.jump(d);break;

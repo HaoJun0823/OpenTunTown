@@ -1,0 +1,564 @@
+{
+  "scope": "Original SM0 resident clock/party, fresh room-entry activation, exact CHNA60 and 38/39/3B/3A operands; explicit isolated state, not natural campaign or DOS differential",
+  "resident": {
+    "sourceScene": 498,
+    "count": 1,
+    "followers": [
+      {
+        "id": 435,
+        "animation": 247,
+        "behavior": 381,
+        "conversation": 0,
+        "contactWord": 0,
+        "delayWord": 258
+      }
+    ],
+    "clock": {
+      "hour": 19,
+      "minute": 27,
+      "subtick": 2,
+      "elapsedHours": 14,
+      "elapsedMinutes": 25,
+      "elapsedSubtick": 2,
+      "control": 55
+    }
+  },
+  "clockProbes": [
+    {
+      "chapter": 5,
+      "pc": 53853,
+      "kind": "clock",
+      "source": "chna-60",
+      "before": {
+        "hour": 19,
+        "minute": 27,
+        "subtick": 2,
+        "elapsedHours": 14,
+        "elapsedMinutes": 25,
+        "elapsedSubtick": 2,
+        "control": 55
+      },
+      "after": {
+        "hour": 19,
+        "minute": 27,
+        "subtick": 4,
+        "elapsedHours": 14,
+        "elapsedMinutes": 25,
+        "elapsedSubtick": 4,
+        "control": 55
+      }
+    },
+    {
+      "chapter": 5,
+      "pc": 53863,
+      "kind": "clock",
+      "source": "chna-60",
+      "before": {
+        "hour": 19,
+        "minute": 27,
+        "subtick": 4,
+        "elapsedHours": 14,
+        "elapsedMinutes": 25,
+        "elapsedSubtick": 4,
+        "control": 55
+      },
+      "after": {
+        "hour": 19,
+        "minute": 27,
+        "subtick": 6,
+        "elapsedHours": 14,
+        "elapsedMinutes": 25,
+        "elapsedSubtick": 6,
+        "control": 55
+      }
+    }
+  ],
+  "recovery": [
+    {
+      "kind": "clock",
+      "source": "chna-60",
+      "before": {
+        "hour": 12,
+        "minute": 9,
+        "subtick": 17,
+        "elapsedHours": 1,
+        "elapsedMinutes": 59,
+        "elapsedSubtick": 17,
+        "control": 4
+      },
+      "after": {
+        "hour": 12,
+        "minute": 10,
+        "subtick": 0,
+        "elapsedHours": 2,
+        "elapsedMinutes": 0,
+        "elapsedSubtick": 0,
+        "control": 4
+      },
+      "pulse": {
+        "kind": "day-recovery",
+        "hour": 12,
+        "minute": 10,
+        "amount": 1
+      },
+      "partyBefore": [
+        [
+          435,
+          1,
+          1
+        ],
+        [
+          1651,
+          1,
+          1
+        ],
+        [
+          482,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "partyAfter": [
+        [
+          435,
+          2,
+          2
+        ],
+        [
+          1651,
+          2,
+          2
+        ],
+        [
+          482,
+          2,
+          2
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          1,
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "kind": "clock",
+      "source": "chna-60",
+      "before": {
+        "hour": 19,
+        "minute": 9,
+        "subtick": 16,
+        "elapsedHours": 1,
+        "elapsedMinutes": 59,
+        "elapsedSubtick": 17,
+        "control": 0
+      },
+      "after": {
+        "hour": 19,
+        "minute": 10,
+        "subtick": 0,
+        "elapsedHours": 1,
+        "elapsedMinutes": 59,
+        "elapsedSubtick": 17,
+        "control": 0
+      },
+      "pulse": {
+        "kind": "evening-drain",
+        "hour": 19,
+        "minute": 10,
+        "amount": 1,
+        "slotAmounts": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "partyBefore": [
+        [
+          435,
+          1,
+          1
+        ],
+        [
+          1651,
+          1,
+          1
+        ],
+        [
+          482,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "partyAfter": [
+        [
+          435,
+          0,
+          1
+        ],
+        [
+          1651,
+          0,
+          1
+        ],
+        [
+          482,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": "clock",
+      "source": "chna-60",
+      "before": {
+        "hour": 22,
+        "minute": 8,
+        "subtick": 12,
+        "elapsedHours": 1,
+        "elapsedMinutes": 59,
+        "elapsedSubtick": 17,
+        "control": 0
+      },
+      "after": {
+        "hour": 22,
+        "minute": 10,
+        "subtick": 0,
+        "elapsedHours": 2,
+        "elapsedMinutes": 0,
+        "elapsedSubtick": 0,
+        "control": 0
+      },
+      "pulse": {
+        "kind": "night-idle",
+        "hour": 22,
+        "minute": 10,
+        "amount": 0
+      },
+      "partyBefore": [
+        [
+          435,
+          1,
+          1
+        ],
+        [
+          1651,
+          1,
+          1
+        ],
+        [
+          482,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "partyAfter": [
+        [
+          435,
+          1,
+          1
+        ],
+        [
+          1651,
+          1,
+          1
+        ],
+        [
+          482,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": "clock",
+      "source": "chna-60",
+      "before": {
+        "hour": 20,
+        "minute": 59,
+        "subtick": 16,
+        "elapsedHours": 1,
+        "elapsedMinutes": 59,
+        "elapsedSubtick": 17,
+        "control": 4
+      },
+      "after": {
+        "hour": 21,
+        "minute": 0,
+        "subtick": 0,
+        "elapsedHours": 2,
+        "elapsedMinutes": 0,
+        "elapsedSubtick": 0,
+        "control": 0
+      },
+      "pulse": {
+        "kind": "day-recovery",
+        "hour": 20,
+        "minute": 60,
+        "amount": 1
+      },
+      "partyBefore": [
+        [
+          435,
+          1,
+          1
+        ],
+        [
+          1651,
+          1,
+          1
+        ],
+        [
+          482,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "partyAfter": [
+        [
+          435,
+          2,
+          2
+        ],
+        [
+          1651,
+          2,
+          2
+        ],
+        [
+          482,
+          2,
+          2
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          1,
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "kind": "clock",
+      "source": "chna-60",
+      "before": {
+        "hour": 5,
+        "minute": 57,
+        "subtick": 12,
+        "elapsedHours": 1,
+        "elapsedMinutes": 59,
+        "elapsedSubtick": 17,
+        "control": 0
+      },
+      "after": {
+        "hour": 6,
+        "minute": 0,
+        "subtick": 0,
+        "elapsedHours": 1,
+        "elapsedMinutes": 59,
+        "elapsedSubtick": 17,
+        "control": 4
+      },
+      "pulse": {
+        "kind": "evening-drain",
+        "hour": 5,
+        "minute": 60,
+        "amount": 1,
+        "slotAmounts": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "partyBefore": [
+        [
+          435,
+          1,
+          1
+        ],
+        [
+          1651,
+          1,
+          1
+        ],
+        [
+          482,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "partyAfter": [
+        [
+          435,
+          0,
+          1
+        ],
+        [
+          1651,
+          0,
+          1
+        ],
+        [
+          482,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ]
+    }
+  ],
+  "frames": {
+    "draw": "advanced",
+    "update": "advanced",
+    "mainFrame": {
+      "kind": "clock",
+      "source": "main-frame",
+      "before": {
+        "hour": 19,
+        "minute": 27,
+        "subtick": 6,
+        "elapsedHours": 14,
+        "elapsedMinutes": 25,
+        "elapsedSubtick": 6,
+        "control": 55
+      },
+      "after": {
+        "hour": 19,
+        "minute": 27,
+        "subtick": 8,
+        "elapsedHours": 14,
+        "elapsedMinutes": 25,
+        "elapsedSubtick": 8,
+        "control": 55
+      }
+    }
+  },
+  "temporary": [
+    {
+      "scene": 4,
+      "chapter": 14,
+      "begin": 49305,
+      "walk": 49329,
+      "place": 49353,
+      "end": 49355,
+      "origin": 3836,
+      "address": 3476,
+      "calls": 10,
+      "moves": 10,
+      "finalLeader": 3476,
+      "followers": [
+        435
+      ],
+      "fallback": []
+    },
+    {
+      "scene": 10,
+      "chapter": 11,
+      "begin": 8656,
+      "walk": 8668,
+      "place": 8682,
+      "end": 8684,
+      "origin": 21856,
+      "address": 39164,
+      "calls": 28,
+      "moves": 28,
+      "finalLeader": 39164,
+      "followers": [
+        435
+      ],
+      "fallback": []
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {tickWorldRecovery,type RecoveryPulse,type WorldRecoveryClock} from '../time/WorldRecoveryClock.js';
 import {exchangeInventory,validateInventory,type ItemStack} from '../item/InventoryExchange.js';
 import {validateChnaParty,partyIndex,restoreParty,replacePartyEquipment,insertPartySkill,makeRecruitedSlot,dismissPartySlot,type ChnaPartyState,type RecruitmentResource,type RecruitmentOverride} from './ChnaParty.js';
 import {applyChnaPalette,createChnaPalette,type ChnaPaletteState} from './ChnaPalette.js';
@@ -54,6 +55,8 @@ export interface MapwWorldState {
   /** Native control registers, separate from rendering and real time. */
   chnaControls?:{control:number;savedControl?:number;hudX?:number;hudY?:number;dialogueTimer?:number;skipDialoguePause?:boolean};
   elapsedSubtick?:number;
+  /** 6CA2B: absolute world counter, distinct from CHNA elapsed and sweep phase. */
+  worldSubtick?:number;
   chnaPalette?:ChnaPaletteState;
   chnaParty?:ChnaPartyState;
   chnaAudio?:{current:number[];saved?:number[]};
@@ -64,6 +67,7 @@ export type MapwWorldEvent=
   |{kind:'camera';camera:CinematicCameraState}
   |{kind:'packed-sweep';headers:number;visited:number;executed:number;opcodes:Record<string,number>;nextPhase:number}
   |{kind:'control';opcode:number;words:number[]}
+  |{kind:'clock';source:'chna-60'|'main-frame';before:WorldRecoveryClock;after:WorldRecoveryClock;pulse?:RecoveryPulse}
   |{kind:'palette';opcode:number;words:number[]}
   |{kind:'party';opcode:number;id?:number;slot?:number;words:number[]}
   |{kind:'presentation-request';opcode:number;words:number[];service:'fade-refresh'|'cursor-hud'|'music-release'|'music-configure'|'sample-release'}
@@ -478,8 +482,9 @@ class Draft{
   beginTemporaryLead(lo:number,hi:number){
     const p=this.state.chnaLead,lead=this.state.leader,r=this.sec.records[4];
     if(!p||p.id!==1||!lead||this.state.chnaTemporaryLead||!r||r.field00||r.field08!==3||
-       this.sec.records.slice(0,4).some(r=>r.field00))
-      throw new Error('CHNA temporary lead requires explicit single lead and free original slot4');
+       this.sec.records.slice(0,4).some((r,i)=>i<(this.state.chnaParty?.count??0)?
+         r.field00!==this.state.chnaParty!.slots[i].id:r.field00!==0))
+      throw new Error('CHNA temporary lead requires explicit lead, bound followers and free original slot4');
     this.state.chnaTemporaryLead={record:{...r},position:this.sec.prefixValues[4],actor:structuredClone(this.state.actors[4])};
     this.sec.prefixValues[4]=lead.offset;
     Object.assign(r,{field00:p.id,field02:p.frame.frameWord,signed04:p.frame.offsetY,signed05:p.frame.offsetX,
@@ -578,6 +583,49 @@ class Draft{
     this.events.push({kind:'party',opcode:0x54,id,slot,words:[id]});
     return bag;
   }
+  /** @148F0..14971: reconstruct resident followers for a room
+   * entry, including the original hidden-map type. This is neither
+   * arbitrary live save restoration nor copying stale old-map poses. */
+  loadFollowers(offset:number,dir:number,hiddenLead:boolean){
+    const party=this.state.chnaParty;
+    if(!party)return;
+    validateChnaParty(party);
+    const count=party.count,followers=party.followers??[];
+    if(followers.length!==count)throw new Error('Original persistent follower load words required');
+    const pos=offsetToTile(this.grid,offset);direction(dir);
+    for(let i=0;i<count;i++){
+      const f=followers[i],r=this.sec.records[i];
+      if(!r||r.field00)throw new Error('Original destination follower slot unavailable');
+      this.sec.prefixValues[i]=offset;
+      Object.assign(r,{field00:f.id,field08:hiddenLead?3:17,field10:dir,field11:f.delayWord&255,
+        field12:f.behavior,field14:f.conversation,field16:f.animation,field18:f.contactWord&65535,field20:0});
+      this.state.actors[i]={prepared:false,remainingDelay:f.delayWord>>>8,contactWord:f.contactWord};
+      if(!hiddenLead){
+        this.prepare(i);
+        const g=this.footprint(i);
+        if(pos.x+g.width>this.grid.width||pos.y+g.height>this.grid.height)throw new Error('Original loaded follower footprint outside map');
+      }
+    }
+  }
+  /** @21068 calls 11C57 directly. The main loop's 1186F/frame_step
+   * calls the same routine. CHNA 1E deliberately calls 11B0D,
+   * skipping frame_delta; a draw or off-map sweep is NOT a clock tick. */
+  clockTick(source:'chna-60'|'main-frame'){
+    const p=this.state.chnaParty,c=this.state.chnaControls;
+    if(!p||!c||this.state.worldSubtick===undefined||this.state.elapsedSubtick===undefined)
+      throw new Error('Explicit original clock and five recovery slots required');
+    const before:WorldRecoveryClock={
+      ...this.state.globals.worldTime,subtick:this.state.worldSubtick,
+      elapsedHours:this.state.globals.elapsedTime.hours,elapsedMinutes:this.state.globals.elapsedTime.minutes,
+      elapsedSubtick:this.state.elapsedSubtick,control:c.control
+    };
+    const r=tickWorldRecovery(before,p.slots,p.slots[4].level);
+    this.state.globals.worldTime={hour:r.clock.hour,minute:r.clock.minute};
+    this.state.globals.elapsedTime={hours:r.clock.elapsedHours,minutes:r.clock.elapsedMinutes};
+    this.state.worldSubtick=r.clock.subtick;this.state.elapsedSubtick=r.clock.elapsedSubtick;c.control=r.clock.control;
+    for(let i=0;i<5;i++){p.slots[i].hp=r.party[i].hp;p.slots[i].mp=r.party[i].mp;}
+    this.events.push({kind:'clock',source,before,after:r.clock,...(r.pulse?{pulse:r.pulse}:{})});
+  }
   scriptCommand(slot:number,op:number,args:number[]){
     const [a,b]=args;
     switch(op){
@@ -625,6 +673,7 @@ class Draft{
         else {const {r,a:live}=this.actor(from);if(r.field10!==d){this.draw(from,d);live.prepared=true;}}
         break;
       }
+      case 0x60:this.clockTick('chna-60');break;
       case 0x43:this.recruit(a,b);break;
       case 0x6b:case 0x6a:case 0x66:{
         const p=this.state.chnaParty;if(!p)throw new Error('Explicit native party registers required');
@@ -872,6 +921,7 @@ export class MapwWorldRuntime {
       if(state.packedSweeps)loaded.packedSweeps=true;
       if(state.chnaControls)loaded.chnaControls={...state.chnaControls};
       if(state.elapsedSubtick!==undefined)loaded.elapsedSubtick=state.elapsedSubtick;
+      if(state.worldSubtick!==undefined)loaded.worldSubtick=state.worldSubtick;
       if(state.chnaParty)loaded.chnaParty=structuredClone(state.chnaParty);
       if(state.chnaAudio)loaded.chnaAudio=structuredClone(state.chnaAudio);
       if(state.chnaPresentation)loaded.chnaPresentation=structuredClone(state.chnaPresentation);
@@ -888,20 +938,7 @@ export class MapwWorldRuntime {
       const next=new Draft(loaded,this.res);
       next.scriptLeadDraw(23,dir);
       if(loaded.chnaLeadHidden)next.events.splice(0,next.events.length);
-      // @148F0..14971: place each follower at the common entry
-      // anchor/direction, clear path/GF/PC, restore resident roster
-      // words. Hidden destinations use type3. Exit gathering is
-      // still a host presentation request; no fake old-map walk.
-      for(let i=0;i<count;i++){
-        const f=followers[i],r=next.sec.records[i];
-        if(!r||r.field00)throw new Error('Original destination follower slot unavailable');
-        next.sec.prefixValues[i]=destination.spawnOffset;
-        Object.assign(r,{field00:f.id,field08:loaded.chnaLeadHidden?3:17,field10:dir,
-          field11:f.delayWord&255,field12:f.behavior,field14:f.conversation,field16:f.animation,
-          field18:f.contactWord&65535,field20:0});
-        next.state.actors[i]={prepared:false,remainingDelay:f.delayWord>>>8,contactWord:f.contactWord};
-        if(!loaded.chnaLeadHidden)next.prepare(i);
-      }
+      next.loadFollowers(destination.spawnOffset,dir,!!loaded.chnaLeadHidden);
       // @14A92: lead x-18, y-12, clipped to the native viewport.
       next.saveCamera(new CinematicCamera({x:Math.max(0,Math.min(g.width-40,spawn.x-18)),y:Math.max(0,Math.min(g.height-25,spawn.y-12))},{x:g.width-40,y:g.height-25}));
       writeEntitySection(next.sec);
@@ -912,6 +949,37 @@ export class MapwWorldRuntime {
         packedTargets,releasedPaths,music:mode==='TS'?'preserve':'replace',...(paletteWords?{paletteWords}:{})};
       return {kind:'advanced',state:next.state,events:[event,...next.events],slot,opcode:0x27};
     }catch(error){return {kind:'blocked',state,events:[],slot,opcode:0x27,reason:String(error)};}
+  }
+  /** Fresh room entry with resident SM roster registers. Use only
+   * for a newly activated room; live-save geometry/cursors need a
+   * different decoder. The caller provides the actual lead pose. */
+  activateParty(state:MapwWorldState,party:ChnaPartyState,player:ChnaLeadPose):MapwWorldResult{
+    try{
+      if(state.chnaParty||state.chnaTemporaryLead||state.pendingScript||!state.leader)
+        throw new Error('Fresh party activation requires unbound room and explicit lead');
+      const d=new Draft(state,this.res);
+      validateChnaParty(party);
+      if(party.slots[4].id!==player.id||d.sec.records.slice(0,5).some(r=>r.field00))
+        throw new Error('Original room party binding mismatch');
+      direction(player.direction);this.res.validateFrame(player.frame);
+      if(player.frame.tileOffsetX||player.frame.tileOffsetY||player.frame.footprintWidth!==state.leader.width||
+        player.frame.footprintHeight!==state.leader.height)throw new Error('Original activation lead geometry mismatch');
+      d.state.chnaParty=structuredClone(party);d.state.chnaLead=structuredClone(player);
+      d.state.chnaLeadHidden=!!(d.entry.flags&0x8000);
+      d.loadFollowers(state.leader.offset,player.direction,d.state.chnaLeadHidden);
+      writeEntitySection(d.sec);
+      return {kind:'advanced',state:d.state,events:d.events,slot:-1};
+    }catch(error){return {kind:'blocked',state,events:[],slot:-1,reason:String(error)};}
+  }
+  /** Numeric half of main-loop frame_step @11B08. Caller must
+   * have completed the original sweep; this is not a renderer or
+   * a general-purpose elapsed wall clock. */
+  mainFrameClock(state:MapwWorldState):MapwWorldResult{
+    try{
+      if(state.pendingScript)throw new Error('Main-loop clock must wait for suspended CHNA');
+      const d=new Draft(state,this.res);d.clockTick('main-frame');
+      return {kind:'advanced',state:d.state,events:d.events,slot:-1};
+    }catch(error){return {kind:'blocked',state,events:[],slot:-1,reason:String(error)};}
   }
   chnaDismiss(state:MapwWorldState,id:number,inventory:readonly ItemStack[]):{result:MapwWorldResult;inventory:ItemStack[]}{
     const slot=state.pendingScript?.slot??-1;
@@ -937,7 +1005,7 @@ export class MapwWorldRuntime {
     return a.target!==undefined&&a.target===d.sec.prefixValues[slot];
   }
   seedChna(state:MapwWorldState,player:ChnaLeadPose|undefined,camera:{x:number;y:number}|undefined,sweepPhase?:number,
-    options:{packedSweeps?:true;controls?:MapwWorldState['chnaControls'];elapsedSubtick?:number;paletteEffects?:true;party?:ChnaPartyState;presentation?:MapwWorldState['chnaPresentation']}={}){
+    options:{packedSweeps?:true;controls?:MapwWorldState['chnaControls'];elapsedSubtick?:number;worldSubtick?:number;paletteEffects?:true;party?:ChnaPartyState;presentation?:MapwWorldState['chnaPresentation']}={}){
     const d=new Draft(state,this.res);
     if(player){
       if(!d.state.leader||!uint(player.id,65535)||!player.id||!uint(player.animation,65535)||!player.animation)
@@ -968,6 +1036,7 @@ export class MapwWorldRuntime {
         [c.hudX,c.hudY,c.dialogueTimer].some(v=>v!==undefined&&!uint(v,65535)))throw new Error('Invalid native CHNA control seed');
       d.state.chnaControls={...c};
     }
+    if(options.worldSubtick!==undefined){if(!uint(options.worldSubtick,17))throw new Error('Invalid absolute world subtick');d.state.worldSubtick=options.worldSubtick;}
     if(options.elapsedSubtick!==undefined){if(!uint(options.elapsedSubtick,17))throw new Error('Invalid elapsed subtick');d.state.elapsedSubtick=options.elapsedSubtick;}
     return d.state;
   }
@@ -1186,7 +1255,7 @@ export class MapwWorldRuntime {
    * unimplemented service. A caller may explicitly test a subset.
    * Original global 25-sweep callbacks are not yet implemented. */
   sweep(state:MapwWorldState,slots?:readonly number[]){
-    const count=state.chnaParty?.count??0,allowed=(n:number)=>n<count||n>=5;
+    const count=state.chnaParty?.count??0,allowed=(n:number)=>n<count||n===4&&!!state.chnaTemporaryLead||n>=5;
     const list=slots??state.actors.map((_,i)=>i).filter(allowed);
     if(list.some((n,i)=>!uint(n,state.actors.length-1)||!allowed(n)||i>0&&n<=list[i-1]))throw new Error('Invalid slot-ordered sweep');
     let current=state;const results:MapwWorldResult[]=[];

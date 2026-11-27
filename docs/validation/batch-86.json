@@ -1,0 +1,48 @@
+{
+  "batch": 86,
+  "scope": "Native explicit clock tick, dynamic time branch, resident follower activation and temporary lead coexistence; not full player scheduler or live-save restoration",
+  "typescript": "strict passed",
+  "coreBuild": "passed",
+  "nodeTestAdapter": {
+    "tests": 595,
+    "pass": 595,
+    "fail": 0,
+    "runner": "tools/run-node-core-tests.cjs"
+  },
+  "standardVitestVite": "previous native platform dependency blocker; not rerun",
+  "architecture": {
+    "scope": "Static module dependency directions, not full semantic generality or DOM-global proof",
+    "counts": {
+      "compat": 64,
+      "core": 77,
+      "frontend": 10
+    },
+    "imports": 856,
+    "edges": {
+      "compat -> core": 416,
+      "compat -> compat": 146,
+      "core -> core": 193,
+      "frontend -> core": 74,
+      "frontend -> frontend": 8,
+      "frontend -> compat": 18,
+      "frontend -> external": 1
+    },
+    "violations": []
+  },
+  "world": "docs/validation/chna-world-86.json",
+  "clockParty": "docs/validation/chna-clock-party-86.json",
+  "partyLifecycle85Identical": true,
+  "legacy": {
+    "branch": "legacy/batch84",
+    "rerunThisBatch": false,
+    "browserRebuiltThisBatch": false
+  },
+  "engineBranch": "engine",
+  "fixedReferenceResults": {
+    "stopped": 24,
+    "end": 343,
+    "battle": 47,
+    "event-limit": 1
+  },
+  "committed": 343
+}

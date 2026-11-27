@@ -728,6 +728,55 @@ describe('Native CHNA five-slot party and presentation services',()=>{
      expect(ev.releasedPaths).toBe(1);
    }
  });
+ it('activates a resident follower roster from an unbound room and keeps it through temporary lead 38/3A',()=>{
+   const {rt,s}=fixture([0x4040]);
+   const p=party();p.count=1;p.slots[0].id=7;
+   p.followers=[{id:7,animation:1,behavior:1,conversation:0,contactWord:0,delayWord:0}];
+   delete s.pendingScript;
+   s.world.editHeader(s.world.entry(s.entryId).headerOffset).records[4].field08=3;
+   const before=s.world.exportEdits();
+   const a=rt.activateParty(s,p,player);expect(a.kind).toBe('advanced');
+   expect(record(a.state,0).field00).toBe(7);expect(offset(a.state,0)).toBe(s.leader!.offset);
+   expect(s.world.exportEdits()).toEqual(before);expect(s.chnaParty).toBe(undefined);
+   const st=a.state;st.pendingScript={scene:4,slot:5,reference:0,cause:'instruction'};
+   const temp=rt.chnaCommand(st,5,0x38,[65535,65535]);expect(temp.kind).toBe('advanced');
+   expect(temp.state.chnaTemporaryLead===undefined).toBe(false);expect(record(temp.state,4).field00).toBe(1);
+   expect(record(temp.state,0).field00).toBe(7);
+   const seed=rt.seedChna(temp.state,undefined,undefined,0),sweep=rt.chnaFrame(seed,true);
+   expect(sweep.kind).toBe('advanced');expect(record(sweep.state,0).field12).toBe(0);
+   const end=rt.chnaCommand(sweep.state,5,0x3a,[]);expect(end.kind).toBe('advanced');
+   expect(end.state.chnaTemporaryLead).toBe(undefined);expect(record(end.state,4).field00).toBe(0);
+   expect(end.state.chnaParty?.count).toBe(1);expect(record(end.state,0).field00).toBe(7);
+ });
+ it('runs native CHNA60, then resolves world-time and elapsed branches against the current shared registers',()=>{
+   const {rt,s}=fixture([0x4040]);s.globals.worldTime={hour:12,minute:9};
+   s.globals.elapsedTime={hours:0,minutes:59};
+   const p=party();p.slots[4].level=9;
+   const ch=new Map([[0,chapter78([
+     [0x60,0x16,12,10,1,0x0b,99,1,0x4040],
+     [0x30,1,0,2,0x0b,98,1,0x4040],[0x0b,42,1,0x4040]
+   ])]]);
+   const vm=new ChnaWorldSession(rt,s,ch,createScriptState(),{player,party:p,controls:{control:4},worldSubtick:17,elapsedSubtick:17});
+   expect(vm.run().kind).toBe('end');expect(vm.scriptDraft.flags).toEqual([42]);
+   const q=vm.finish().world;expect(q.kind).toBe('advanced');
+   expect(q.state.globals.worldTime).toEqual({hour:12,minute:10});
+   expect(q.state.globals.elapsedTime).toEqual({hours:1,minutes:0});
+   expect(q.state.chnaParty?.slots.map(s=>[s.hp,s.mp])).toEqual(Array.from({length:5},()=>[6,5]));
+   expect(vm.events.filter(e=>e.kind==='clock').length).toBe(1);
+   expect(s.globals.worldTime).toEqual({hour:12,minute:9});expect(p.slots[4].hp).toBe(1);
+ });
+ it('keeps CHNA 1E/0F independent from frame_delta and refuses a main-frame clock during a suspended request',()=>{
+   const {rt,s}=fixture([0x4040]);
+   const seed=rt.seedChna(s,player,undefined,0,{party:party(),controls:{control:4},worldSubtick:17,elapsedSubtick:17});
+   const draw=rt.chnaFrame(seed,false),update=rt.chnaFrame(draw.state,true);
+   expect(update.kind).toBe('advanced');expect(update.state.worldSubtick).toBe(17);expect(update.state.elapsedSubtick).toBe(17);
+   expect(rt.mainFrameClock(seed).kind).toBe('blocked');
+   delete update.state.pendingScript;
+   const q=rt.mainFrameClock(update.state);
+   expect(q.kind).toBe('advanced');expect(q.state.worldSubtick).toBe(0);expect(q.state.globals.worldTime).toEqual({hour:10,minute:1});
+   expect(q.events[0].kind).toBe('clock');expect(seed.worldSubtick).toBe(17);
+   const missing=rt.chnaCommand(s,5,0x60,[]);expect(missing.kind).toBe('blocked');expect(missing.state).toBe(s);
+ });
  it('translates timing and palette words, issues explicit fade/cursor/music presentation requests',()=>{
    const {vm}=fixture([7,33,8,1,2,3,0x44,64,128,256,0x45,128,100,80,7,0x4e,0x4d,0x26,0x2c,0x4040]);
    expect(vm.run().kind).toBe('end');const q=vm.finish().world;

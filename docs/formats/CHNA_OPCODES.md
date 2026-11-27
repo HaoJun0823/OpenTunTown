@@ -173,3 +173,7 @@
 ## Batch 85 原队伍离队与跨图
 
 54 @20D74..20E7F写回原招募等级/经验，四次2006A装备回包，清live ID/type，300E8交换66列live数组并按25列数值槽压缩；现投影已知字段和技能数组。1CD03对party直接返回，不存在已证实的路径释放，活动lease离队拒绝。27 @148F0..14971按resident roster load words重建目的地图active followers。详见 MIGRATION-85.md。
+
+## Batch 86 时钟与临时主角
+
+60 @21068→11C57 原绝对/累计时间及五槽恢复，16查询共享当前时钟；1E @1FAA4直接进入11B0D跳过clock。38/39/3B/3A支持已绑定跟随者共存，真实原场景4及10分别10/28步。mainFrameClock只投影普通帧的时钟半部。原slot190 fallback仍缺。详见 MIGRATION-86.md。

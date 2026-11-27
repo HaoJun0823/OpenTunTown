@@ -1,4 +1,4 @@
-# 架构契约（Batch 90）
+# 架构契约（Batch 91）
 
 ## 目标与依赖
 
@@ -96,3 +96,6 @@ selector1/3/12与原ORC flag、RNG、20槽有界效果池，47原请求均获得
 
 ## Batch 90 静态非战斗地图演员
 原field09 mask2恢复边界、逆交换后槽序1C/56、真实静态GF帧与隔离cursor，原scene513/ORC22失败分支完成@@。固定47请求全部战果与提交，159行动和89数值报告一致；原scene307/ORC10独立14行动胜利验证mask2显式游标保存。621关联header共26 mask2槽、25有MAPW仍拒绝；全66列/自动走位/路径覆盖、0HP再入战、完整主循环仍缺。详见 MIGRATION-90.md。
+
+## Batch 91 战斗保留地图演员MAPW
+原2FBCC独立mask2/delay分派、battle zero-footprint及共享RNG、34587有界overlay/路径释放PC+2。原scene200/300激活MAPW9后真实CHNA9/ORC14/16，25自治槽、3356数值轮、11251分派、13469移动事件、44抽取、22搜索，1胜1败均@@；3活动路径释放后实际探索opcode12继续。固定47战斗报告一致；仍缺2FD50撤离、完整入退场/动画调度、0HP再入战、玩家入口与快照。详见 MIGRATION-91.md。

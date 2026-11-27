@@ -801,11 +801,15 @@ describe('Native CHNA five-slot party and presentation services',()=>{
       fields[4]=id===331?2:id===10?3:id===302?4:id===253?5:1;return {id,name:'synthetic',kind:'definition',fields};}} as unknown as ItemCatalog;
    return {catalog,items,registers:{enemyGaugeCap:999,slots:Array.from({length:5},()=>({gaugeCap:999,evadeWord:0,runtimeFlags:0,persistentFlags:0}))}};
  }
- function combatFixture(words:number[],defeat=false,loss=[0x0b,99,1,0x47,0x25,0x4040],follower=false,statusStock=false,mapFlags?:number,mapBehavior=0){
-   const {rt,s}=fixture([0x4040]),p=party();
+ function combatFixture(words:number[],defeat=false,loss=[0x0b,99,1,0x47,0x25,0x4040],follower=false,statusStock=false,mapFlags?:number,mapBehavior=0,mapWords?:number[],mapDelay=0){
+   const {rt,s}=mapWords?setup(mapWords,grid,{offset:pos(2,2),width:1,height:1},{viewportX:0,randomCursor:5052},profile):fixture([0x4040]),p=party();
+   if(mapWords){
+     s.world.editHeader(132).records[4].field08=3;
+     s.pendingScript={scene:4,slot:5,reference:0,cause:'instruction'};
+   }
    if(mapFlags!==undefined){
      const r=s.world.editHeader(132).records[6];
-     r.field09=mapFlags;r.field12=mapBehavior;r.field10=6;
+     r.field09=mapFlags;r.field12=mapBehavior;r.field10=6;r.field11=mapDelay;
    }
    const lead=p.slots[4];lead.hp=defeat?1:21;lead.mp=5;lead.base=statusStock?[0,6,8]:[30,6,80];lead.calculated=lead.base.slice() as typeof lead.base;lead.skills=[10,0,6];
    let start=s;
@@ -815,7 +819,7 @@ describe('Native CHNA five-slot party and presentation services',()=>{
      const activated=rt.activateParty(s,p,player);expect(activated.kind).toBe('advanced');
      start=activated.state;start.pendingScript=request;
    }
-   const ch=new Map([[0,chapter78([words,loss])]]);
+   const ch=new Map([[0,chapter78([words,loss,[0x0b,100,1,0x4040]])]]);
    const initial=createScriptState(100);initial.inventory=statusStock?[{id:253,count:1}]:[{id:331,count:2}];
    const vm=new ChnaWorldSession(rt,start,ch,initial,{player,party:p,controls:{control:4}});
    return {vm,s:start,initial,p};
@@ -954,6 +958,61 @@ describe('Native CHNA five-slot party and presentation services',()=>{
    vm.run();const b=vm.beginBattle(combatResources());b.advance();b.attack('E0');b.complete();
    expect(vm.resumeBattle().kind).toBe('stopped');expect(()=>vm.finish()).toThrow();
    expect(record(s,6).field16).toBe(1);
+ });
+ it('dispatches mask2 MAPW regardless of hidden type, reloads delay and bypasses battle collision without extra GF draws',()=>{
+   const g={...grid,cells:grid.cells.slice()};g.cells[7*10+8]=0x80000000;
+   const {rt,s}=setup([12,pos(9,7),0,1],g,{offset:pos(2,2),width:1,height:1},{viewportX:0,randomCursor:5052});
+   const r=s.world.editHeader(132).records[6];r.field09=3;r.field08=3;r.field12=1;r.field11=2;
+   let d=rt.beginBattleMapActors(s,[4,5],4)!;
+   expect(d.slots).toEqual([6]);expect(d.state.actors[6].remainingDelay).toBe(0);
+   let q=rt.battleMapSweep(d,5052);d=q.draft;
+   expect(q.summary.dispatched).toBe(1);expect(q.summary.opcodes).toEqual({'12':1});
+   expect(offset(d.state,6)).toBe(pos(8,7));expect(record(d.state,6).field20).toBe(0);
+   expect(q.summary.events.filter(e=>e.kind==='frame').length).toBe(1);
+   for(let i=0;i<2;i++){
+     q=rt.battleMapSweep(d,5052);d=q.draft;
+     expect(q.summary.delayed).toBe(1);expect(q.summary.events).toEqual([]);
+   }
+   q=rt.battleMapSweep(d,5052);d=q.draft;
+   expect(offset(d.state,6)).toBe(pos(9,7));expect(record(d.state,6).field20).toBe(6);
+   for(let i=0;i<3;i++)d=rt.battleMapSweep(d,5052).draft;
+   expect(record(d.state,6).field12).toBe(0);expect(record(d.state,6).field20).toBe(0);
+   expect(record(d.state,6).field08).toBe(3);expect(record(d.state,5)).toEqual(record(s,5));
+   expect(offset(s,6)).toBe(pos(7,7));expect(record(s,6).field20).toBe(0);
+ });
+ it('runs preserved MAPW within owned combat and exposes its actual global writes to the resumed original CHNA branch',()=>{
+   const {vm,s}=combatFixture([0x1f,77,1,0x46,0x48,0x0c,99,2,0x0b,42,1,0x4040],
+     false,undefined,false,false,3,1,[14,99,1,22,0,12,1]);
+   vm.run();const b=vm.beginBattle(combatResources());b.advance();
+   expect(b.mapActorSweeps.length).toBe(b.snapshot.ticks);
+   expect(b.mapActorGlobals()).toEqual({flags:[99],variables:[12,...Array(14).fill(0)]});
+   expect(vm.scriptDraft.flags).toEqual([]);expect(s.globals.flags).toEqual([]);
+   b.attack('E0');expect(b.complete()).toBe(2);
+   expect(vm.resumeBattle().kind).toBe('end');const q=vm.finish();
+   expect(q.world.kind).toBe('advanced');expect(q.script?.flags).toEqual([99,100]);
+   expect(q.script?.variables[0]).toBe(12);expect(q.world.state.globals.flags).toEqual([99,100]);
+   expect(record(q.world.state,6).field12).toBe(0);expect(record(s,6).field12).toBe(1);
+ });
+ it('releases an allocated battle path and advances its saved behavior PC by two at original restore',()=>{
+   const {vm,s}=combatFixture([0x1f,77,1,0x46,0x48,0x4040],false,undefined,false,false,3,1,[3,pos(9,9),0,7,1],255);
+   vm.run();const b=vm.beginBattle(combatResources());b.advance();
+   const overlay=b.mapActorOverlays()[0];
+   expect(overlay.record.field20).toBe(6);expect(overlay.actor.pathSlot).toBe(0);
+   expect(overlay.actor.target).toBe(pos(9,9));expect(overlay.actor.battleMapPhase2).toBe(true);
+   b.attack('E0');b.complete();expect(vm.resumeBattle().kind).toBe('end');const q=vm.finish();
+   expect(q.world.kind).toBe('advanced');expect(record(q.world.state,6).field20).toBe(8);
+   expect(q.world.state.actors[6].path).toBe(undefined);expect(q.world.state.actors[6].pathSlot).toBe(undefined);
+   expect(q.world.state.actors[6].target).toBe(undefined);expect(q.world.state.actors[6].battleMapPhase2).toBe(true);
+   expect(record(s,6).field20).toBe(0);
+ });
+ it('blocks unsupported nested battle MAPW before the failing tick can mutate gauges, RNG, map or globals',()=>{
+   const {vm,s}=combatFixture([0x1f,77,1,0x46,0x48,0x4040],false,undefined,false,false,3,1,[14,99,1,17,42,1]);
+   vm.run();const b=vm.beginBattle(combatResources());expect(b.advance(1)).toBe(1);
+   const before=b.snapshot,overlay=b.mapActorOverlays(),globals=b.mapActorGlobals();
+   expect(()=>b.advance(1)).toThrow();expect(b.snapshot).toEqual(before);
+   expect(b.mapActorOverlays()).toEqual(overlay);expect(b.mapActorGlobals()).toEqual(globals);
+   expect(b.mapActorSweeps.length).toBe(1);expect(vm.scriptDraft.flags).toEqual([]);
+   expect(()=>vm.resumeBattle()).toThrow();expect(()=>vm.finish()).toThrow();expect(s.globals.flags).toEqual([]);
  });
  it('rejects unsupported binding flags, unfinished or missing reward restoration atomically',()=>{
    const {vm,s}=combatFixture([0x1f,77,1,0x48,0x4040]);

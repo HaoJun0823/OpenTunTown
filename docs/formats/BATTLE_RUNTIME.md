@@ -141,3 +141,6 @@ RetreatPathRuntime通用原语提升至core，原33C61 raw modulo与marked path/
 
 ## Batch 90
 按原逆交换槽序查找，隔离静态noncombat GF帧、真实WSK和显式cursor；原2FBCC带MAPW及2FD50撤离未迁移。 详见 MIGRATION-90.md。
+
+## Batch 91
+2FC27原地图调度接入现有serial idle update，隔离保留actor、zero-footprint与共享原RNG；3356轮11251分派13469移动事件，真实双场景1胜1败。未模拟完整入场/动画/退场时钟与路径池竞争。 详见 MIGRATION-91.md。

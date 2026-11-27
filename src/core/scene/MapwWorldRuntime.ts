@@ -22,11 +22,23 @@ import {decodeScriptPathTarget,scriptFootprintAllowed,type PathDirection} from '
 
 export interface MapwLiveActor {
   prepared:boolean;remainingDelay:number;cursor?:AnimationCursor;pose?:AnimationFrame;variant?:0|2|4;
+  /** Preserved GF highword2 from the original 2FEF7 battle setup.
+   * Direct GF streams ignore the high word, unlike GF remaps. */
+  battleMapPhase2?:true;
   path?:LeadPath;pathSlot?:number;target?:number;contactWord?:number;
 }
 export interface BattleMapActorFrame{
   slot:number;id:number;header:number;preserve:boolean;position:number;
   record:EntityRecord;actor:MapwLiveActor;advances:number;
+}
+export interface BattleMapActorOverlay{
+  slot:number;id:number;header:number;position:number;record:EntityRecord;actor:MapwLiveActor;
+}
+export interface BattleMapSweepSummary{
+  tick:number;visited:number;dispatched:number;delayed:number;opcodes:Record<string,number>;events:MapwWorldEvent[];
+}
+export interface BattleMapDraft{
+  state:MapwWorldState;slots:number[];ticks:number;
 }
 export interface MapwScriptRequest {
   scene:number;slot:number;reference:number;cause:'instruction'|'proximity'|'collision';
@@ -79,6 +91,7 @@ export type MapwWorldEvent=
   |{kind:'party';opcode:number;id?:number;slot?:number;words:number[]}
   |{kind:'battle-presentation';opcode:0x1c|0x56;id:number;animation:number;advances:number;
     mapFrame?:BattleMapActorFrame}
+  |{kind:'battle-map-sweep';summary:BattleMapSweepSummary}
   |{kind:'battle-map-restore';slot:number;id:number;animation:number;preserved:boolean}
   |{kind:'battle-retreat';encounter:number;anchor:number;sweeps:number;actors:OrdinaryDefeatPlan['retreat']['actors']}
   |{kind:'battle-result';encounter:number;outcome:1|2;phase:'resolved'|'prepared'|'restored';actions:number;rngCursor:number}
@@ -136,7 +149,7 @@ function rectOverlap(a:{x:number;y:number;width:number;height:number},b:{x:numbe
 class Draft{
   readonly state:MapwWorldState;readonly entry:SceneEntry;readonly sec:EntitySection;readonly grid:TileGrid;
   readonly events:MapwWorldEvent[]=[];
-  constructor(source:MapwWorldState,private readonly res:MapwWorldResources){
+  constructor(source:MapwWorldState,private readonly res:MapwWorldResources,readonly battleMap=false,readonly battleSlots?:ReadonlySet<number>){
     this.state=copy(source);this.entry=this.state.world.entry(source.entryId);
     this.sec=this.state.world.editHeader(this.entry.headerOffset);this.grid=res.loadGrid(this.entry);
     if(this.sec.records.length!==this.state.actors.length||this.grid.cells.length!==this.grid.width*this.grid.height)
@@ -174,7 +187,7 @@ class Draft{
   collision(slot:number,target:number,g:TileGrid,scriptMode=false):'hard'|'leader'|'clear'{
     const {r,a}=this.actor(slot),{width,height}=this.footprint(slot);
     const p=offsetToTile(g,target);
-    if(width===0&&height===0)return 'clear';
+    if(this.battleMap||width===0&&height===0)return 'clear';
     if(p.x+width>g.width||p.y+height>g.height)return 'hard';
     let hit=false;
     const contact=a.contactWord??r.field18;
@@ -231,10 +244,10 @@ class Draft{
       flipX:!!(r.field02&0x8000),offsetX:r.signed05,offsetY:r.signed04,tileOffsetX:0,tileOffsetY:0,
       footprintWidth:r.field06>>>8,footprintHeight:r.field06&255};
     const cursor=!reset&&a.cursor?.direction===dir&&a.cursor.id===r.field16?{...a.cursor,frame:{...initial}}:
-      (a.variant?this.res.animations.startContactCursor(r.field16,dir,initial,a.variant):this.res.animations.startCursor(r.field16,dir,initial));
+      (a.battleMapPhase2?this.res.animations.startBattleMapCursor(r.field16,dir,initial):a.variant?this.res.animations.startContactCursor(r.field16,dir,initial,a.variant):this.res.animations.startCursor(r.field16,dir,initial));
     const step=this.res.animations.step(cursor),f=step.cursor.frame;
     // FC/FB are ignored in the original noncombat path @1C847/1C88C.
-    if(step.cursor.flags||f.tileOffsetX||f.tileOffsetY)
+    if(this.battleMap&&(step.skippedBattleWords.length||step.sounds.length)||step.cursor.flags||f.tileOffsetX||f.tileOffsetY)
       throw new Error('Original linked/tile-shift or animation flag effect not yet integrated');
     this.res.validateFrame(f);
     if(!uint(f.footprintWidth,255)||!uint(f.footprintHeight,255))throw new Error('Invalid GF geometry');
@@ -277,7 +290,7 @@ class Draft{
     const index=Array.from({length:40},(_,i)=>i).find(i=>!used.has(i));
     a.target=target;
     if(index===undefined)return false;
-    const q=planOriginalMarkedPath(g,pos,target,width,height,true,{zeroFootprintPass:true,markRestricted});
+    const q=planOriginalMarkedPath(g,pos,target,this.battleMap?0:width,this.battleMap?0:height,true,{zeroFootprintPass:true,markRestricted});
     if(q.path){a.path=q.path;a.pathSlot=index;}else this.release(a);
     this.events.push({kind:'path-search',slot,target,found:!!q.path,attempts:q.attempts});
     return true;
@@ -376,6 +389,10 @@ class Draft{
   setVariant(slot:number,variant:number){
     const {a}=this.actor(slot);
     if(![0,2,4].includes(variant))throw new Error('Unimplemented GF variant '+variant);
+    if(a.battleMapPhase2){
+      if(variant===2)return;
+      delete a.battleMapPhase2;delete a.cursor;a.remainingDelay=0;
+    }
     if((a.variant??0)===variant)return;
     a.variant=variant as 0|2|4;delete a.cursor;a.remainingDelay=0;
   }
@@ -464,7 +481,7 @@ class Draft{
     const {r,a}=this.actor(slot);
     if(a.target===undefined)throw new Error('CHNA path target register missing');
     this.scriptPlace(slot,a.target,'path-end');
-    if(temporary){r.field16=23;delete a.variant;}
+    if(temporary){r.field16=23;delete a.variant;delete a.battleMapPhase2;}
     this.draw(slot,r.field10,true);
   }
   /** Native 39 takes one grouped step. 53 repeats while screen X is
@@ -664,7 +681,7 @@ class Draft{
         if(target===undefined)break;
         if(target===-1){this.scriptLeadDraw(op===0x1c?b:undefined);break;}
         const {r,a:live}=this.actor(target);
-        if(op===0x1c){r.field16=b;delete live.variant;this.draw(target,r.field10,true);}
+        if(op===0x1c){r.field16=b;delete live.variant;delete live.battleMapPhase2;this.draw(target,r.field10,true);}
         else this.draw(target,r.field10);
         live.prepared=true;
         break;
@@ -772,7 +789,7 @@ class Draft{
         if(!this.state.chnaTemporaryLead)throw new Error('CHNA temporary lead not active');
         const {r,a}=this.actor(4);
         if(a.target===undefined)throw new Error('CHNA temporary target missing');
-        this.scriptPlace(4,a.target,'explicit-target',false);r.field16=23;delete a.cursor;delete a.variant;break;
+        this.scriptPlace(4,a.target,'explicit-target',false);r.field16=23;delete a.cursor;delete a.variant;delete a.battleMapPhase2;break;
       }
       case 0x52:{
         const target=this.scriptPathSlot(a);
@@ -822,7 +839,7 @@ class Draft{
         if(off===10){this.draw(slot,value);continue;}
         if(off===12){r.field12=value;r.field20=0;delete a.target;this.release(a);continue;}
         if(off===18){r.field18=value;delete a.contactWord;continue;}
-        if(off===16){r.field16=value;delete a.cursor;delete a.variant;continue;}
+        if(off===16){r.field16=value;delete a.cursor;delete a.variant;delete a.battleMapPhase2;continue;}
         if(off===4||off===5){
           if(value>127)throw new Error('Live pixel offset exceeds signed byte projection');
           r[key]=value;
@@ -869,7 +886,7 @@ class Draft{
     if(to===this.entry.headerOffset){
       const {r,a}=this.actor(di);
       if(a.path)throw new Error('Transfer into an allocated live path not yet migrated');
-      a.remainingDelay=0;delete a.cursor;delete a.variant;delete a.target;delete a.contactWord;a.prepared=true;
+      a.remainingDelay=0;delete a.cursor;delete a.variant;delete a.battleMapPhase2;delete a.target;delete a.contactWord;a.prepared=true;
       this.draw(di,r.field10,true);
     }
     this.events.push({kind:'transfer',from,to,sourceSlot:si,destinationSlot:di});
@@ -973,6 +990,67 @@ export class MapwWorldRuntime {
       return {kind:'advanced',state:next.state,events:[event,...next.events],slot,opcode:0x27};
     }catch(error){return {kind:'blocked',state,events:[],slot,opcode:0x27,reason:String(error)};}
   }
+  /** Known subset of 2FD01 and 2FEF7 for preserved autonomous
+   * actors. Battle placement/evacuation and its elapsed frames are
+   * not simulated. The isolated callback starts at the projected
+   * numeric combat boundary, not the actual DOS battle-entry frame. */
+  beginBattleMapActors(state:MapwWorldState,combatSlots:readonly number[],dir:number):BattleMapDraft|undefined{
+    const entry=state.world.entry(state.entryId),slots=entry.entities.records.flatMap((r,i)=>i>=5&&(r.field09&2)&&r.field12?[i]:[]);
+    if(!slots.length)return undefined;
+    if(slots.some(i=>combatSlots.includes(i)))throw new Error('Original preserved actor is also a combat binding');
+    const d=new Draft(state,this.res,true);
+    // 2FD01 resets path/target for all actors; 2FEF7 clears
+    // path state once more. The unrelated map baseline stays intact.
+    for(const a of d.state.actors){d.release(a);delete a.target;}
+    for(const slot of slots){
+      const {r,a}=d.actor(slot);
+      if(!r.field00)throw new Error('Original preserved behavior actor missing identity');
+      // 2FEF7 -> 31E85 -> 1C756; reset variant/delay when
+      // entering phase2. 2FBCC then reloads the low delay byte.
+      a.remainingDelay=0;delete a.variant;a.battleMapPhase2=true;delete a.cursor;
+      // The packed map's base WSK identity/geometry is the
+      // existing room-loader seed. Direct GF215/216-style streams
+      // need not issue FD; validate the actual resulting WSK.
+      d.draw(slot,dir,true);
+      if(a.pose&&(a.pose.offsetX< -128||a.pose.offsetX>127||a.pose.offsetY< -128||a.pose.offsetY>127))
+        throw new Error('Original preserved battle GF inherited geometry unavailable');
+      a.prepared=true;
+    }
+    writeEntitySection(d.sec);
+    return {state:d.state,slots,ticks:0};
+  }
+  /** 2FBCC: scan packed slot order, mask2 AND nonzero behavior;
+   * no type filter, no exploration prepare/automatic GF draw.
+   * Commit one full projected sweep or reject it atomically. */
+  battleMapSweep(draft:BattleMapDraft,randomCursor:number):{draft:BattleMapDraft;summary:BattleMapSweepSummary}{
+    const d=new Draft(draft.state,this.res,true,new Set(draft.slots));
+    const pending=d.state.pendingScript;
+    delete d.state.pendingScript;delete d.state.resumeProximity;
+    d.state.randomCursor=randomCursor;
+    const summary:BattleMapSweepSummary={tick:draft.ticks+1,visited:0,dispatched:0,delayed:0,opcodes:{},events:d.events};
+    for(const slot of draft.slots){
+      const {r,a}=d.actor(slot);
+      if(!(r.field09&2)||!r.field12)continue;
+      summary.visited++;
+      if(a.remainingDelay){a.remainingDelay--;summary.delayed++;continue;}
+      a.remainingDelay=r.field11;
+      let q:ReturnType<MapwWorldRuntime['dispatch']>;
+      const program=r.field12,pc=r.field20;
+      try{q=this.dispatch(d,slot);}
+      catch(error){throw new Error(`Battle MAPW scene=${d.entry.id} slot=${slot} program=${program} pc=${pc}: ${String(error)}`);}
+      if(d.state.pendingScript)throw new Error('Original nested battle MAPW script not migrated');
+      summary.dispatched++;
+      if(q.opcode!==undefined)summary.opcodes[q.opcode]=(summary.opcodes[q.opcode]??0)+1;
+    }
+    d.state.pendingScript=pending;d.state.resumeProximity=draft.state.resumeProximity;
+    writeEntitySection(d.sec);
+    return {draft:{state:d.state,slots:draft.slots.slice(),ticks:summary.tick},summary};
+  }
+  battleMapOverlays(draft:BattleMapDraft):BattleMapActorOverlay[]{
+    const e=draft.state.world.entry(draft.state.entryId);
+    return draft.slots.map(slot=>({slot,id:e.entities.records[slot].field00,header:e.headerOffset,
+      position:e.entities.prefixValues[slot],record:{...e.entities.records[slot]},actor:structuredClone(draft.state.actors[slot])}));
+  }
   /** Original 1F9B1/20F5B on a noncombat map slot in battle.
    * 2FEF7 sets the enemy-side direction even on noncombat slots.
    * The first reset must establish FD and full geometry itself;
@@ -1024,7 +1102,7 @@ export class MapwWorldRuntime {
     // 47 owns the isolated numeric retreat, not the exploration map.
     return plan(this.res.loadGrid(state.world.entry(state.entryId)));
   }
-  restoreOrdinaryBattle(state:MapwWorldState,plan:OrdinaryRestorePlan,frames:readonly BattleMapActorFrame[]=[]):MapwWorldResult{
+  restoreOrdinaryBattle(state:MapwWorldState,plan:OrdinaryRestorePlan,frames:readonly BattleMapActorFrame[]=[],overlays:readonly BattleMapActorOverlay[]=[]):MapwWorldResult{
     const slot=state.pendingScript?.slot??-1;
     try{
       const d=new Draft(state,this.res),p=d.state.chnaParty,lead=d.state.leader,c=d.state.chnaControls;
@@ -1074,14 +1152,41 @@ export class MapwWorldRuntime {
           // Restrict this overlay to the explicitly decoded GF
           // fields, not a caller-provided whole map actor array.
           for(const key of ['field02','field06','field10','field16','signed04','signed05'] as const)r[key]=frame.record[key];
-          a.pose=structuredClone(frame.actor.pose);a.cursor=structuredClone(frame.actor.cursor);a.prepared=true;delete a.variant;
+          a.pose=structuredClone(frame.actor.pose);a.cursor=structuredClone(frame.actor.cursor);a.prepared=true;delete a.variant;delete a.battleMapPhase2;
         }
         d.events.push({kind:'battle-map-restore',slot:i,id:frame.id,animation:frame.record.field16,preserved:frame.preserve});
+      }
+      // 345D9/34693 selects the actual live preserved slots.
+      // 346BA path != 0 releases its allocation, clears target,
+      // and adds two bytes to the saved relative behavior PC.
+      for(const frame of overlays){
+        const i=frame.slot,r=d.sec.records[i],a=d.state.actors[i],live=frame.actor;
+        if(i<5||seen.has(i)||!r||!a||r.field00!==frame.id||frame.header!==d.entry.headerOffset||
+           !(r.field09&2)||frame.record.field09!==r.field09||frame.record.field00!==r.field00||
+           plan.settlement.enemyReset.some(e=>e.sceneEntityIndex===i))
+          throw new Error('Original autonomous battle overlay identity mismatch');
+        seen.add(i);offsetToTile(d.grid,frame.position);
+        if(!!live.path!==(live.pathSlot!==undefined)||live.pathSlot!==undefined&&!uint(live.pathSlot,39)||
+           !uint(live.remainingDelay,255))throw new Error('Original battle overlay path/delay allocation mismatch');
+        direction(frame.record.field10);
+        if(live.cursor&&(live.cursor.id!==frame.record.field16||live.cursor.direction!==frame.record.field10||!live.pose))
+          throw new Error('Original autonomous battle overlay cursor mismatch');
+        if(live.pose)this.res.validateFrame(live.pose);
+        const restored={...frame.record},actor=structuredClone(live);
+        if(actor.path){
+          restored.field20=(restored.field20+2)&65535;
+          d.release(actor);delete actor.target;
+        }
+        // Type/behavior/PC, geometry, low delay and countdown
+        // are the supported live columns. The path pool belongs
+        // to the battle, never install its slot numbers in world.
+        d.sec.records[i]=restored;d.sec.prefixValues[i]=frame.position;d.state.actors[i]=actor;
+        d.events.push({kind:'battle-map-restore',slot:i,id:frame.id,animation:restored.field16,preserved:true});
       }
       d.state.chnaParty=structuredClone(plan.party);
       for(let i=0;i<p.count;i++){
         const {r,a}=d.actor(i),target=plan.positions[i],pos=offsetToTile(d.grid,target);
-        const from=d.sec.prefixValues[i];d.release(a);delete a.target;delete a.variant;
+        const from=d.sec.prefixValues[i];d.release(a);delete a.target;delete a.variant;delete a.battleMapPhase2;
         d.sec.prefixValues[i]=target;r.field08=17;r.field10=plan.followerDirections?.[i]??plan.direction;r.field20=0;
         // Native @348B6/@348C1 recalculates equipment and restores
         // map GF from the original resident/animation binding.
@@ -1303,6 +1408,26 @@ export class MapwWorldRuntime {
     if(depth>8)throw new Error('Original recursive MAPW dispatch safety budget');
     const {r,a}=d.actor(slot);
     if(!r.field12)return {kind:'inactive'};
+    if(d.battleMap){
+      const archive=this.vm.archive(r.field12),instruction=archive.instruction(r.field12,archive.start(r.field12)+((r.field20<<16)>>16));
+      const op=instruction.opcode;
+      if(![0,1,2,3,4,6,7,8,9,10,11,12,14,15,16,20,21,22,23,24,25,27].includes(op))
+        throw new Error('Original battle MAPW side effect not migrated: '+op);
+      if(op===10){
+        const target=instruction.operands[0]&0x8000?instruction.operands[0]&0x7fff:slot;
+        if(target<5||!d.battleSlots?.has(target)||!(d.sec.records[target]?.field09&2))
+          throw new Error('Original battle MAPW type edit outside preserved slots');
+      }
+      if(op===11){
+        const [selector,field,id]=instruction.operands;
+        if(d.header(selector)!==d.entry.headerOffset||field!==0x8008)
+          throw new Error('Original battle MAPW edit requires known current-room type field');
+        const matches=d.sec.records.map((r,i)=>({r,i})).filter(x=>x.r.field00===(id&0x7fff));
+        const targets=id&0x8000?matches:matches.slice(0,1);
+        if(targets.some(x=>x.i<5||!d.battleSlots?.has(x.i)||!(x.r.field09&2)))
+          throw new Error('Original battle MAPW edit outside preserved slots');
+      }
+    }
     const result=this.vm.step({actor:{programId:r.field12,pc:r.field20,delay:r.field11,remainingDelay:a.remainingDelay},globals:d.state.globals},d.state.patches);
     if(result.kind==='blocked')throw new Error(result.reason);
     if(result.kind==='advanced'||result.kind==='waiting'||result.kind==='stopped'){
@@ -1344,7 +1469,7 @@ export class MapwWorldRuntime {
         waiting=nested.kind==='waiting';break;
       }
       case 19:case 26:r.field20=next;d.leaderPath(slot,i.operands,opcode===19);break;
-      case 27:r.field20=next;r.field16=i.operands[0];delete a.variant;d.draw(slot,r.field10,true);break;
+      case 27:r.field20=next;r.field16=i.operands[0];delete a.variant;delete a.battleMapPhase2;d.draw(slot,r.field10,true);break;
       case 28:if(d.accelerated(slot))r.field20=next;else waiting=true;break;
       case 29:r.field20=next;d.setVariant(slot,i.operands[0]);break;
       case 30:r.field20=next;d.faceLeader(slot);break;

@@ -98,3 +98,6 @@ MapwScriptSession处理原CHNA事件并在同地图有界@@事务后恢复。
 ## Batch 83 原离屏分派器
 
 原1E80A按原MAPA第三头目录遍历，独立于当前地图33入口。第二分派表33项有界执行，114真实回调37085指令；见 [PACKED_MAPW_OPCODES.md](PACKED_MAPW_OPCODES.md) 与 MIGRATION-83.md。原25轮回调非世界时钟推进。
+
+## Batch 91
+原2FBCC扫描mask2且行为非零，delay高字节递减或reload后1CFB5；不经过探索hidden/type2/5分支。共享battle mode以已确认opcode形状、目标和动画为边界，双场景原25槽验证。 详见 MIGRATION-91.md。

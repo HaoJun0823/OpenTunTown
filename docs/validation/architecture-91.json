@@ -1,0 +1,19 @@
+{
+  "scope": "Static module dependency directions, not full semantic generality or DOM-global proof",
+  "counts": {
+    "compat": 64,
+    "core": 80,
+    "frontend": 10
+  },
+  "imports": 876,
+  "edges": {
+    "compat -> core": 414,
+    "compat -> compat": 146,
+    "core -> core": 215,
+    "frontend -> core": 74,
+    "frontend -> frontend": 8,
+    "frontend -> compat": 18,
+    "frontend -> external": 1
+  },
+  "violations": []
+}

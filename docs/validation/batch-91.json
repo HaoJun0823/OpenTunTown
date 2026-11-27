@@ -1,0 +1,79 @@
+{
+  "batch": 91,
+  "scope": "Owned 2FBCC bounded autonomous map behavior in numeric battle idle updates, mask2 overlay and active-path cleanup; not full DOS battle scheduler",
+  "typescript": "strict passed",
+  "coreBuild": "passed",
+  "nodeTestAdapter": {
+    "tests": 615,
+    "pass": 615,
+    "fail": 0,
+    "runner": "tools/run-node-core-tests.cjs"
+  },
+  "standardVitest": "npm entry permission denied; direct node runner missing @rollup/rollup-linux-x64-gnu",
+  "architecture": {
+    "scope": "Static module dependency directions, not full semantic generality or DOM-global proof",
+    "counts": {
+      "compat": 64,
+      "core": 80,
+      "frontend": 10
+    },
+    "imports": 876,
+    "edges": {
+      "compat -> core": 414,
+      "compat -> compat": 146,
+      "core -> core": 215,
+      "frontend -> core": 74,
+      "frontend -> frontend": 8,
+      "frontend -> compat": 18,
+      "frontend -> external": 1
+    },
+    "violations": []
+  },
+  "world": "docs/validation/chna-world-91.json",
+  "battle": "docs/validation/chna-battle-91.json",
+  "battleMapw": "docs/validation/chna-battle-mapw-91.json",
+  "clockParty86Identical": true,
+  "status89Identical": true,
+  "staticActor90Identical": true,
+  "fixed47BattleRowsIdentical": true,
+  "priorIndependentProbes": {
+    "count": 7,
+    "addedMapRestoreEventsEach": 11,
+    "allOtherFieldsIdentical": true
+  },
+  "legacy": {
+    "branch": "legacy/batch84",
+    "rerunThisBatch": false,
+    "browserRebuiltThisBatch": false
+  },
+  "engineBranch": "engine",
+  "fixedReferenceResults": {
+    "stopped": 23,
+    "end": 344,
+    "battle": 47,
+    "event-limit": 1
+  },
+  "committedBeforeBattle": 344,
+  "battleMapwVerification": {
+    "scenes": [
+      200,
+      300
+    ],
+    "autonomousSlots": 25,
+    "numericSweeps": 3356,
+    "slotVisits": 43603,
+    "dispatched": 11251,
+    "delayed": 32352,
+    "moveEvents": 13469,
+    "frameRequests": 10805,
+    "randomDraws": 44,
+    "pathSearches": 22,
+    "activePathsReleased": 3,
+    "explorationResumed": 3,
+    "combatActions": 47,
+    "victories": 1,
+    "defeats": 1,
+    "originalScriptCommits": 2,
+    "explicitHiddenContactActivation": true
+  }
+}

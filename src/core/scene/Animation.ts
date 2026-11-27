@@ -103,6 +103,17 @@ export class AnimationCatalog{
     const start=v.getUint32(p+2*direction,true);
     return {id,direction,party:false,start,nextOffset:start,frame:{...initial},steps:0,flags:0,cycleEnd:false};
   }
+  /** @2FEF7 selects GF highword2. A direct descriptor ignores
+   * that high word; a remapped descriptor uses its second variant.
+   * Other combat prefixes still require the full battle callback. */
+  startBattleMapCursor(id:number,direction:number,initial:AnimationFrame):AnimationCursor{
+    const n=id&0x7fff;
+    if(!n||id<1||id>65535||!Number.isInteger(id))throw new Error('Invalid battle map GF');
+    const address=this.v.getUint32(this.v.getUint32(0,true)+4*(n-1),true);
+    if(this.v.getUint16(address,true)===0x4647)
+      return {...this.startContactCursor(n,direction,initial,2),id};
+    return this.startCursor(id,direction,initial);
+  }
   begin(id:number,direction:number,initial:AnimationFrame,party=false):AnimationStep{
     return this.step(this.startCursor(id,direction,initial,party));
   }

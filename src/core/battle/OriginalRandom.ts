@@ -70,7 +70,7 @@ export class OriginalRandom{
     this.stream=stream.slice();this.view=new DataView(this.stream.buffer);this.pos=cursor;
   }
   get cursor(){return this.pos;}
-  fork(){return new OriginalRandom(this.stream,this.pos);}
+  fork(cursor=this.pos){return new OriginalRandom(this.stream,cursor);}
   draw(divisor:number):RandomDraw{
     if(!Number.isSafeInteger(divisor)||divisor<=0||divisor>0xffffffff)throw new Error('Invalid random divisor');
     const cursor=this.pos,word=this.view.getUint32(cursor,true);

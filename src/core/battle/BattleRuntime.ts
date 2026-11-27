@@ -145,10 +145,11 @@ export class BattleRuntime{
   private readonly followers:number;
   constructor(private readonly catalog:BattleCatalog,encounter:EncounterDefinition,scene:SceneEntry,
     save:BattlePartyInput,stream:Uint8Array,cursor=save.rngCursor,private readonly retreatPlan?:(actor:RuntimeActor)=>RetreatPlan,
-    mode:'legacy'|'shared-ordinary'='legacy'){
+    mode:'legacy'|'shared-ordinary'='legacy',private readonly beforeSharedTick?:(cursor:number)=>number){
     // Shared mode is selected by the generic CHNA session, then
     // constrained by original record/action/status shapes, not IDs.
     this.sharedOrdinary=mode==='shared-ordinary';
+    if(beforeSharedTick&&!this.sharedOrdinary)throw new Error('Original battle MAPW callback requires shared mode');
     this.ordinaryContact=this.sharedOrdinary||isReviewedFieldEncounter(scene.id,encounter,scene.headerOffset);
     if(save.inventory!==undefined){
       if(!(scene.id===202&&encounter.id===2||(scene.id===222&&encounter.id===4||this.ordinaryContact)&&save.skillSlots))throw new Error('Carried items require an approved battle scope');
@@ -270,6 +271,13 @@ export class BattleRuntime{
     let n=0;
     while(n<limit){
       const r=this.readyActors();if(r.party||r.enemy)break;
+      // 2FC27 calls 2FBCC before the next numeric combat update.
+      // The owned isolated map service returns its actual RNG cursor.
+      // A failed sweep leaves this tick's gauges/effects untouched.
+      if(this.beforeSharedTick){
+        const cursor=this.beforeSharedTick(this.rng.cursor);
+        this.rng=this.rng.fork(cursor);
+      }
       for(const a of [...this.party,...this.enemies])if(alive(a)){
         // @31C75: phase16 freezes gauge until the last @3362A
         // update clears it, then normal idle gain resumes.

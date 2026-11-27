@@ -69,7 +69,7 @@ export interface ChnaWorldService{
   audioChanged?(opcode:number,state:ScriptState):void;
   elapsedTime?():{hours:number;minutes:number};
   worldTime?():{hour:number;minute:number};
-  completedBattle?(request:Extract<VMEvent,{kind:'battle'}>):{outcome:1|2;inventory:ScriptState['inventory'];rngCursor:number};
+  completedBattle?(request:Extract<VMEvent,{kind:'battle'}>):{outcome:1|2;inventory:ScriptState['inventory'];rngCursor:number;flags?:number[];variables?:number[]};
   battleReward?(opcode:0x46|0x48,state:ScriptState,randomCursor?:number):number;
   battleDefeat?(opcode:0x47|0x25,state:ScriptState,randomCursor?:number):void;
   dialoguePresentation?():{timer?:number;skipPause?:boolean};
@@ -730,7 +730,7 @@ export class ScriptVM {
     if(e?.kind!=='battle'||e.special||!svc?.completedBattle||!this.options.random)
       throw new Error('No shared ordinary battle pending');
     const r=svc.completedBattle(e);
-    const next=cloneScriptState({...this.draft,inventory:r.inventory});
+    const next=cloneScriptState({...this.draft,inventory:r.inventory,...(r.flags?{flags:r.flags}:{}),...(r.variables?{variables:r.variables}:{})});
     const rng=new OriginalRandom(this.options.random.stream,r.rngCursor);
     this.draft=next;this.random=rng;this.pending=undefined;
     this.history.push({chapter:this.chapter,offset:this.pc,opcode:0x1f,detail:'Shared original outcome '+r.outcome});

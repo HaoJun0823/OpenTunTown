@@ -8,7 +8,7 @@ import type {VMEvent,ScriptState} from '../script/ScriptVM.js';
 import {validateChnaParty,type ChnaPartyState} from './ChnaParty.js';
 import type {TileGrid} from '../graphics/MapGraphics.js';
 import {replayOriginalBattleRetreat} from '../battle/RetreatPathRuntime.js';
-import type {MapwWorldState,BattleMapActorFrame} from './MapwWorldRuntime.js';
+import type {MapwWorldState,BattleMapActorFrame,BattleMapDraft,BattleMapSweepSummary,MapwWorldRuntime} from './MapwWorldRuntime.js';
 
 export type BattleRequest=Extract<VMEvent,{kind:'battle'}>;
 export interface OrdinaryBattleRegisters {
@@ -46,10 +46,12 @@ export class ChnaBattleSession{
   private readonly combatSlots:Set<number>;
   private readonly explicitAnimations=new Map<number,{animation:number;advances:number}>();
   private readonly mapFrames=new Map<number,BattleMapActorFrame>();
+  private mapDraft?:BattleMapDraft;
+  private readonly mapSweeps:BattleMapSweepSummary[]=[];
   private readonly originalRequest:BattleRequest;
   get request(){return structuredClone(this.originalRequest);}
 
-  constructor(request:BattleRequest,state:MapwWorldState,script:ScriptState,stream:Uint8Array,resources:SharedBattleResources){
+  constructor(request:BattleRequest,state:MapwWorldState,script:ScriptState,stream:Uint8Array,resources:SharedBattleResources,private readonly worldRuntime?:MapwWorldRuntime){
     const p=state.chnaParty,c=state.chnaControls;
     if(request.special||request.sceneId!==state.entryId||!state.pendingScript||!p||!c||
        !state.chnaLead||!state.leader||state.chnaTemporaryLead||state.chnaLeadHidden||
@@ -84,11 +86,27 @@ export class ChnaBattleSession{
     this.slotIds=e.entities.records.map((r,i)=>i===4?p.slots[4].id:i<5?(i<p.count?p.slots[i].id:0):r.field00);
     this.combatSlots=new Set([...Array.from({length:p.count},(_,i)=>i),4,
       ...enc.bindings.map(b=>e.entities.records.findIndex(r=>r.field00===b.entityId))]);
-    this.engine=new BattleRuntime(resources.catalog,enc,e,input,stream,state.randomCursor,undefined,'shared-ordinary');
+    if(worldRuntime)this.mapDraft=worldRuntime.beginBattleMapActors(state,[...this.combatSlots],enc.enemyDirection);
+    else if(e.entities.records.some((r,i)=>i>=5&&(r.field09&2)&&r.field12))
+      throw new Error('Original autonomous battle MAPW requires owned world runtime');
+    this.engine=new BattleRuntime(resources.catalog,enc,e,input,stream,state.randomCursor,undefined,'shared-ordinary',this.mapDraft?cursor=>{
+      // Bound the diagnostic journal just as other shared paths
+      // bound original dispatch loops. Do not skip callbacks at cap.
+      if(this.mapSweeps.length>=100000)throw new Error('Original battle MAPW journal budget exceeded');
+      const q=this.worldRuntime!.battleMapSweep(this.mapDraft!,cursor);
+      this.mapDraft=q.draft;this.mapSweeps.push(q.summary);
+      return q.draft.state.randomCursor!;
+    }:undefined);
   }
   get snapshot(){return this.engine.snapshot;}
   get initialization(){return structuredClone(this.engine.initialization);}
   advance(limit=10000){return this.engine.advance(limit);}
+  get mapActorSweeps(){return structuredClone(this.mapSweeps);}
+  mapActorOverlays(){return this.mapDraft?this.worldRuntime!.battleMapOverlays(this.mapDraft):[];}
+  mapActorGlobals(){
+    const g=this.mapDraft?.state.globals;
+    return g?{flags:g.flags.slice(),variables:g.variables.slice()}:undefined;
+  }
   attack(target:string){return this.engine.attackParty(target);}
   enemy(){return this.engine.actEnemy(this.items);}
   item(id:number,target:string){return this.engine.useSharedStock(this.items,id,target,false);}
@@ -104,6 +122,7 @@ export class ChnaBattleSession{
     const id=args[0],slot=op===0x1c&&id===65535?currentSlot:this.slotIds.findIndex(x=>x===id);
     if(slot<0||slot>=this.slotIds.length||!this.slotIds[slot])return undefined;
     const actual=this.slotIds[slot];
+    if(this.mapDraft?.slots.includes(slot))throw new Error('Original explicit autonomous battle GF not migrated');
     if(!this.combatSlots.has(slot)){
       const frame=decode(slot,this.encounter.enemyDirection,op===0x1c?args[1]:undefined,this.mapFrames.get(slot));
       this.mapFrames.set(slot,frame);

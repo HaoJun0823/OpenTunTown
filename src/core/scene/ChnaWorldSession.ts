@@ -77,10 +77,13 @@ export class ChnaWorldSession{
         const r=b.result();
         if(!r.inventoryAfter)throw new Error('Original carried inventory result missing');
         this.combatPhase='resolved';
+        const globals=b.mapActorGlobals();
+        for(const summary of b.mapActorSweeps)this.history.push({kind:'battle-map-sweep',summary});
         this.staged={...this.staged,randomCursor:r.rngCursor,
+          ...(globals?{globals:{...this.staged.globals,...globals}}:{}),
           chnaControls:{...this.staged.chnaControls!,control:this.staged.chnaControls!.control|0x14}};
         this.history.push({kind:'battle-result',encounter:r.encounterId,outcome:r.outcome,phase:'resolved',actions:r.actions,rngCursor:r.rngCursor});
-        return {outcome:r.outcome,inventory:r.inventoryAfter,rngCursor:r.rngCursor};
+        return {outcome:r.outcome,inventory:r.inventoryAfter,rngCursor:r.rngCursor,...globals};
       },
       battleReward:(op,s,rng)=>{
         const b=this.combat;
@@ -95,7 +98,7 @@ export class ChnaWorldSession{
         if(this.combatPhase!=='prepared'||!this.victory)throw new Error('Original 48 requires 46');
         const money=s.money+this.victory.settlement.reward!.money;
         if(money>99999)throw new Error('Original monetary reward exceeds supported Web range');
-        accept(runtime.restoreOrdinaryBattle(sync(s,rng),this.victory,b.mapPresentationRestores()));
+        accept(runtime.restoreOrdinaryBattle(sync(s,rng),this.victory,b.mapPresentationRestores(),b.mapActorOverlays()));
         this.combat=undefined;this.combatPhase=undefined;this.victory=undefined;
         return money;
       },
@@ -112,7 +115,7 @@ export class ChnaWorldSession{
           return;
         }
         if(this.combatPhase!=='prepared'||!this.defeat)throw new Error('Original defeat 25 requires 47');
-        accept(runtime.restoreOrdinaryBattle(sync(s,rng),this.defeat,b.mapPresentationRestores()));
+        accept(runtime.restoreOrdinaryBattle(sync(s,rng),this.defeat,b.mapPresentationRestores(),b.mapActorOverlays()));
         this.combat=undefined;this.combatPhase=undefined;this.defeat=undefined;
       },
       worldTime:()=>({...this.staged.globals.worldTime}),
@@ -155,7 +158,7 @@ export class ChnaWorldSession{
       randomCursor:this.machine.randomCursor};
     const random=this.runtime.scriptRandom(state);
     if(!random)throw new Error('Original battle RNG required');
-    const b=new ChnaBattleSession(e,state,s,random.stream,resources);
+    const b=new ChnaBattleSession(e,state,s,random.stream,resources,this.runtime);
     this.staged=state;this.combat=b;this.combatPhase='running';
     return b;
   }

@@ -1,3 +1,4 @@
+import type {BattleEntryGeometry,BattleEvacuationReturn,EvacuatedActor} from '../battle/BattleEntryGeometry.js';
 import {BattleRuntime,alive,type BattlePartyInput} from '../battle/BattleRuntime.js';
 import type {BattleCatalog,EncounterDefinition} from '../battle/BattleCatalog.js';
 import type {BattleSettlement} from '../battle/BattleSettlement.js';
@@ -47,6 +48,7 @@ export class ChnaBattleSession{
   private readonly explicitAnimations=new Map<number,{animation:number;advances:number}>();
   private readonly mapFrames=new Map<number,BattleMapActorFrame>();
   private mapDraft?:BattleMapDraft;
+  private readonly entryGeometry?:BattleEntryGeometry;
   private readonly mapSweeps:BattleMapSweepSummary[]=[];
   private readonly originalRequest:BattleRequest;
   get request(){return structuredClone(this.originalRequest);}
@@ -86,7 +88,10 @@ export class ChnaBattleSession{
     this.slotIds=e.entities.records.map((r,i)=>i===4?p.slots[4].id:i<5?(i<p.count?p.slots[i].id:0):r.field00);
     this.combatSlots=new Set([...Array.from({length:p.count},(_,i)=>i),4,
       ...enc.bindings.map(b=>e.entities.records.findIndex(r=>r.field00===b.entityId))]);
-    if(worldRuntime)this.mapDraft=worldRuntime.beginBattleMapActors(state,[...this.combatSlots],enc.enemyDirection);
+    if(worldRuntime){
+      this.entryGeometry=worldRuntime.battleEntryGeometry(state,enc);
+      this.mapDraft=worldRuntime.beginBattleMapActors(state,[...this.combatSlots],enc.enemyDirection);
+    }
     else if(e.entities.records.some((r,i)=>i>=5&&(r.field09&2)&&r.field12))
       throw new Error('Original autonomous battle MAPW requires owned world runtime');
     this.engine=new BattleRuntime(resources.catalog,enc,e,input,stream,state.randomCursor,undefined,'shared-ordinary',this.mapDraft?cursor=>{
@@ -101,6 +106,13 @@ export class ChnaBattleSession{
   get snapshot(){return this.engine.snapshot;}
   get initialization(){return structuredClone(this.engine.initialization);}
   advance(limit=10000){return this.engine.advance(limit);}
+  get battleEntryGeometry(){return this.entryGeometry?structuredClone(this.entryGeometry):undefined;}
+  /** Victory 48 invokes 2FCB3; defeat 25 instead reloads map.
+   * The geometric walk is isolated from persistent exploration. */
+  mapEvacuationReturn(state:MapwWorldState):BattleEvacuationReturn|undefined{
+    if(this.snapshot.outcome!==2)throw new Error('Original evacuation return requires victory');
+    return this.entryGeometry?.evacuated.length?this.worldRuntime!.battleMapReturn(state,this.entryGeometry):undefined;
+  }
   get mapActorSweeps(){return structuredClone(this.mapSweeps);}
   mapActorOverlays(){return this.mapDraft?this.worldRuntime!.battleMapOverlays(this.mapDraft):[];}
   mapActorGlobals(){
@@ -116,7 +128,7 @@ export class ChnaBattleSession{
   /** @1F9B1 / @20F5A use original live lookup after inverse
    * battle slot swaps. Preserve explicit GF requests separately from
    * the battle-entry world. No DOS combat animation is claimed. */
-  presentation(op:0x1c|0x56,args:number[],currentSlot:number,decode:(slot:number,direction:number,animation?:number,previous?:BattleMapActorFrame)=>BattleMapActorFrame){
+  presentation(op:0x1c|0x56,args:number[],currentSlot:number,decode:(slot:number,direction:number,animation?:number,previous?:BattleMapActorFrame,evacuated?:EvacuatedActor)=>BattleMapActorFrame){
     // Only 1C gives FFFF the current-map-slot meaning; 56 goes
     // through ordinary ID lookup. Never select a later duplicate.
     const id=args[0],slot=op===0x1c&&id===65535?currentSlot:this.slotIds.findIndex(x=>x===id);
@@ -124,7 +136,7 @@ export class ChnaBattleSession{
     const actual=this.slotIds[slot];
     if(this.mapDraft?.slots.includes(slot))throw new Error('Original explicit autonomous battle GF not migrated');
     if(!this.combatSlots.has(slot)){
-      const frame=decode(slot,this.encounter.enemyDirection,op===0x1c?args[1]:undefined,this.mapFrames.get(slot));
+      const frame=decode(slot,this.encounter.enemyDirection,op===0x1c?args[1]:undefined,this.mapFrames.get(slot),this.entryGeometry?.evacuated.find(a=>a.slot===slot));
       this.mapFrames.set(slot,frame);
       return {id:actual,animation:frame.record.field16,advances:frame.advances,mapFrame:structuredClone(frame)};
     }

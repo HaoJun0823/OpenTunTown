@@ -56,3 +56,6 @@ Batch88接通有界共享restoreOrdinaryBattle，原败北lead取数值post47位
 
 ## Batch 91
 345D9/34693保留mask2已确认MAPW列，346BA释放活动路径/target并PC+2，scene300三槽实际恢复后继续原12。静态/自治overlay隔离，尚非完整66列及2FD50撤离。 详见 MIGRATION-91.md。
+
+## Batch 92
+34183/2FCB3/2FE44在34587前按原登记顺序返回589F0；败北不额外返回。原157/274胜利82/90步返回，原packed记录/位置恢复。 详见 MIGRATION-92.md。

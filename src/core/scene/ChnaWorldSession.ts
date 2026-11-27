@@ -53,8 +53,8 @@ export class ChnaWorldSession{
         if(!CHNA_SHARED_OPS.includes(op))return undefined;
         if(this.combatPhase==='resolved'||this.combatPhase==='prepared'){
           if(op===0x1c||op===0x56){
-            const q=this.combat!.presentation(op,args,request.slot,(slot,dir,gf,prior)=>
-              runtime.battleMapActorFrame(this.staged,slot,dir,gf,prior));
+            const q=this.combat!.presentation(op,args,request.slot,(slot,dir,gf,prior,evacuated)=>
+              runtime.battleMapActorFrame(this.staged,slot,dir,gf,prior,evacuated));
             if(q)this.history.push({kind:'battle-presentation',opcode:op,...q});
             return 'Original battle actor GF presentation request';
           }
@@ -98,7 +98,11 @@ export class ChnaWorldSession{
         if(this.combatPhase!=='prepared'||!this.victory)throw new Error('Original 48 requires 46');
         const money=s.money+this.victory.settlement.reward!.money;
         if(money>99999)throw new Error('Original monetary reward exceeds supported Web range');
-        accept(runtime.restoreOrdinaryBattle(sync(s,rng),this.victory,b.mapPresentationRestores(),b.mapActorOverlays()));
+        const returning=b.mapEvacuationReturn(this.staged);
+        const restored=runtime.restoreOrdinaryBattle(sync(s,rng),this.victory,b.mapPresentationRestores(),b.mapActorOverlays(),b.battleEntryGeometry);
+        // 34183 returns the registered actors BEFORE 34587 restores.
+        // Publish neither event if the isolated restore was blocked.
+        accept(returning?{...restored,events:[{kind:'battle-map-return',encounter:this.victory.encounterId,geometry:returning},...restored.events]}:restored);
         this.combat=undefined;this.combatPhase=undefined;this.victory=undefined;
         return money;
       },
@@ -115,7 +119,7 @@ export class ChnaWorldSession{
           return;
         }
         if(this.combatPhase!=='prepared'||!this.defeat)throw new Error('Original defeat 25 requires 47');
-        accept(runtime.restoreOrdinaryBattle(sync(s,rng),this.defeat,b.mapPresentationRestores(),b.mapActorOverlays()));
+        accept(runtime.restoreOrdinaryBattle(sync(s,rng),this.defeat,b.mapPresentationRestores(),b.mapActorOverlays(),b.battleEntryGeometry));
         this.combat=undefined;this.combatPhase=undefined;this.defeat=undefined;
       },
       worldTime:()=>({...this.staged.globals.worldTime}),
@@ -160,6 +164,8 @@ export class ChnaWorldSession{
     if(!random)throw new Error('Original battle RNG required');
     const b=new ChnaBattleSession(e,state,s,random.stream,resources,this.runtime);
     this.staged=state;this.combat=b;this.combatPhase='running';
+    const geometry=b.battleEntryGeometry;
+    if(geometry?.evacuated.length)this.history.push({kind:'battle-entry-geometry',encounter:e.encounterId,geometry});
     return b;
   }
   resumeBattle(){return this.machine.resumeSharedBattle();}

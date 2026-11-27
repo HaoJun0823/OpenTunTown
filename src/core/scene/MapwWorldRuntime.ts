@@ -1,3 +1,5 @@
+import {originalEvacuationCandidate,replayOriginalBattleEntry,replayOriginalEvacuationReturn,type BattleEntryGeometry,type BattleEvacuationReturn,type EntryGeometryActor,type FormationAnchor,type EvacuatedActor} from '../battle/BattleEntryGeometry.js';
+import type {EncounterDefinition} from '../battle/BattleCatalog.js';
 import type {WaveInfo} from '../resource/WaveArchive.js';
 import type {OrdinaryRestorePlan,OrdinaryDefeatPlan} from './ChnaBattleSession.js';
 import {restoreBattleClockControl} from '../time/WorldRecoveryClock.js';
@@ -91,6 +93,8 @@ export type MapwWorldEvent=
   |{kind:'party';opcode:number;id?:number;slot?:number;words:number[]}
   |{kind:'battle-presentation';opcode:0x1c|0x56;id:number;animation:number;advances:number;
     mapFrame?:BattleMapActorFrame}
+  |{kind:'battle-entry-geometry';encounter:number;geometry:BattleEntryGeometry}
+  |{kind:'battle-map-return';encounter:number;geometry:BattleEvacuationReturn}
   |{kind:'battle-map-sweep';summary:BattleMapSweepSummary}
   |{kind:'battle-map-restore';slot:number;id:number;animation:number;preserved:boolean}
   |{kind:'battle-retreat';encounter:number;anchor:number;sweeps:number;actors:OrdinaryDefeatPlan['retreat']['actors']}
@@ -990,6 +994,49 @@ export class MapwWorldRuntime {
       return {kind:'advanced',state:next.state,events:[event,...next.events],slot,opcode:0x27};
     }catch(error){return {kind:'blocked',state,events:[],slot,opcode:0x27,reason:String(error)};}
   }
+  /** Isolated native 2FD50/2FF41 entry geometry. Use the actual
+   * entry projection, ORC formation anchors, and camera registers.
+   * No exploration record or combat profile is changed here. */
+  battleEntryGeometry(state:MapwWorldState,encounter:EncounterDefinition):BattleEntryGeometry|undefined{
+    const e=state.world.entry(state.entryId),p=state.chnaParty,lead=state.chnaLead;
+    if(!p||!lead||!state.leader)throw new Error('Original entry geometry requires party and lead');
+    const bindings=encounter.bindings.map(b=>({b,slot:e.entities.records.findIndex(r=>r.field00===b.entityId)}));
+    if(bindings.some(x=>x.slot<5)||new Set(bindings.map(x=>x.slot)).size!==bindings.length)
+      throw new Error('Original entry geometry requires distinct map bindings');
+    const combat=new Set(bindings.map(x=>x.slot));
+    const candidates:EntryGeometryActor[]=e.entities.records.flatMap((r,slot)=>{
+      if(slot<5||combat.has(slot))return [];
+      const a:EntryGeometryActor={slot,id:r.field00,type:r.field08,flags:r.field09,behavior:r.field12,
+        position:e.entities.prefixValues[slot],direction:r.field10,pixelX:r.signed05,pixelY:r.signed04};
+      return originalEvacuationCandidate(a)?[a]:[];
+    });
+    if(!candidates.length)return undefined;
+    const grid=this.res.loadGrid(e),camera=state.chnaCamera;
+    // In existing core sessions without an explicit camera, do not
+    // invent an evacuation viewport. The caller must provide it.
+    if(!camera)throw new Error('Original evacuation requires camera seed');
+    const actors:EntryGeometryActor[]=candidates.slice(),formation:FormationAnchor[]=[];
+    const sourceSlots=[0,1,4,2,3];
+    for(let slot=0;slot<5;slot++){
+      const source=sourceSlots[slot];
+      if(source!==4&&source>=p.count)continue;
+      const r=e.entities.records[source],position=source===4?state.leader.offset:e.entities.prefixValues[source];
+      actors.push({slot,id:p.slots[source].id,type:0,flags:0x80000000,behavior:0,position,
+        direction:source===4?lead.direction:r.field10,pixelX:0,pixelY:0});
+      formation.push({slot,target:encounter.partyPositions[slot]});
+    }
+    for(const {b,slot} of bindings){
+      const r=e.entities.records[slot];
+      actors.push({slot,id:r.field00,type:0,flags:(r.field09|0x80000000|b.flags)>>>0,behavior:0,
+        position:b.initialOffset??e.entities.prefixValues[slot],direction:r.field10,pixelX:r.signed05,pixelY:r.signed04});
+      formation.push({slot,target:b.targetOffset});
+    }
+    return replayOriginalBattleEntry(grid,actors,formation,camera,{x:encounter.rawHeader[7],y:encounter.rawHeader[8]},
+      encounter.rawHeader[2],encounter.rawHeader[3]);
+  }
+  battleMapReturn(state:MapwWorldState,geometry:BattleEntryGeometry):BattleEvacuationReturn{
+    return replayOriginalEvacuationReturn(this.res.loadGrid(state.world.entry(state.entryId)),geometry);
+  }
   /** Known subset of 2FD01 and 2FEF7 for preserved autonomous
    * actors. Battle placement/evacuation and its elapsed frames are
    * not simulated. The isolated callback starts at the projected
@@ -1056,18 +1103,23 @@ export class MapwWorldRuntime {
    * The first reset must establish FD and full geometry itself;
    * the unmodeled earlier battle animation cannot seed inherited
    * coordinates. 56 advances only a known explicit cursor. */
-  battleMapActorFrame(state:MapwWorldState,slot:number,dir:number,animation?:number,previous?:BattleMapActorFrame):BattleMapActorFrame{
+  battleMapActorFrame(state:MapwWorldState,slot:number,dir:number,animation?:number,previous?:BattleMapActorFrame,evacuated?:EvacuatedActor):BattleMapActorFrame{
     const entry=state.world.entry(state.entryId),r=entry.entities.records[slot],live=state.actors[slot];
     if(slot<5||!r?.field00||!live)throw new Error('Invalid original noncombat battle slot');
     direction(dir);
     const preserve=!!(r.field09&2);
-    // Native 2FD50 can relocate noncombat behavior actors;
-    // 2FBCC continues flagged MAPW. No guessed battle anchor or
-    // preserved path for either case until that scheduler exists.
-    if(r.field12||r.field20||live.path||live.pathSlot!==undefined||live.target!==undefined)
+    let position=entry.entities.prefixValues[slot];
+    if(evacuated){
+      if(preserve||r.field09&1||!r.field12||evacuated.slot!==slot||evacuated.id!==r.field00||evacuated.from!==position)
+        throw new Error('Original evacuation frame identity mismatch');
+      position=evacuated.position;offsetToTile(this.res.loadGrid(entry),position);
+      // Entry clears all old path/target registers. The explicit GF
+      // below must establish its own WSK and geometry; no guessed
+      // animation inherited from the numeric evacuation walk.
+    }else if(r.field12||r.field20||live.path||live.pathSlot!==undefined||live.target!==undefined)
       throw new Error('Original noncombat battle MAPW behavior not migrated');
     if(previous&&(previous.slot!==slot||previous.id!==r.field00||previous.header!==entry.headerOffset||
-       previous.preserve!==preserve||previous.position!==entry.entities.prefixValues[slot]))
+       previous.preserve!==preserve||previous.position!==position))
       throw new Error('Original battle actor cursor identity mismatch');
     if(animation!==undefined&&(!uint(animation,65535)||!(animation&0x7fff)))
       throw new Error('Unsupported original battle GF word');
@@ -1091,7 +1143,7 @@ export class MapwWorldRuntime {
     record.field10=dir;record.field16=cursor.id;record.field02=f.frameWord;record.field06=(f.footprintWidth<<8)|f.footprintHeight;
     record.signed04=f.offsetY;record.signed05=f.offsetX;
     actor.cursor=step.cursor;actor.pose={...f};actor.prepared=true;
-    return {slot,id:r.field00,header:entry.headerOffset,preserve,position:entry.entities.prefixValues[slot],record,actor,
+    return {slot,id:r.field00,header:entry.headerOffset,preserve,position,record,actor,
       advances:animation===undefined?previous!.advances+1:0};
   }
   /** Ordinary numeric restoration after 46/48 or 47/25. Preserves
@@ -1102,7 +1154,7 @@ export class MapwWorldRuntime {
     // 47 owns the isolated numeric retreat, not the exploration map.
     return plan(this.res.loadGrid(state.world.entry(state.entryId)));
   }
-  restoreOrdinaryBattle(state:MapwWorldState,plan:OrdinaryRestorePlan,frames:readonly BattleMapActorFrame[]=[],overlays:readonly BattleMapActorOverlay[]=[]):MapwWorldResult{
+  restoreOrdinaryBattle(state:MapwWorldState,plan:OrdinaryRestorePlan,frames:readonly BattleMapActorFrame[]=[],overlays:readonly BattleMapActorOverlay[]=[],geometry?:BattleEntryGeometry):MapwWorldResult{
     const slot=state.pendingScript?.slot??-1;
     try{
       const d=new Draft(state,this.res),p=d.state.chnaParty,lead=d.state.leader,c=d.state.chnaControls;
@@ -1129,11 +1181,18 @@ export class MapwWorldRuntime {
       // 345D9 / 34693: only bit1 (mask 2) selects saved battle
       // map actors for overlay after the SM/MA reload. Unflagged
       // explicit GF frames remain isolated and are discarded.
-      const seen=new Set<number>();
+      const seen=new Set<number>(),evacuated=new Map<number,EvacuatedActor>();
+      for(const a of geometry?.evacuated??[]){
+        const r=d.sec.records[a.slot];
+        if(a.slot<5||evacuated.has(a.slot)||!r||r.field00!==a.id||(r.field09&3)||!r.field12||
+           a.from!==d.sec.prefixValues[a.slot]||plan.settlement.enemyReset.some(e=>e.sceneEntityIndex===a.slot))
+          throw new Error('Original evacuation restore identity mismatch');
+        offsetToTile(d.grid,a.position);evacuated.set(a.slot,a);
+      }
       for(const frame of frames){
         const i=frame.slot,r=d.sec.records[i];
         if(i<5||seen.has(i)||!r||r.field00!==frame.id||frame.header!==d.entry.headerOffset||
-           frame.preserve!==!!(r.field09&2)||frame.position!==d.sec.prefixValues[i]||
+           frame.preserve!==!!(r.field09&2)||frame.position!==(evacuated.get(i)?.position??d.sec.prefixValues[i])||
            frame.record.field00!==r.field00||frame.record.field09!==r.field09||plan.settlement.enemyReset.some(e=>e.sceneEntityIndex===i))
           throw new Error('Original battle map overlay identity mismatch');
         seen.add(i);

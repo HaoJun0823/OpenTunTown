@@ -1,0 +1,2069 @@
+{
+  "scope": "Explicit original level30 growth row, original CHNA references, actual ORC and RNG. Bounded entry/return geometry, not DOS animation differential or natural progression.",
+  "seed": {
+    "leadId": 1,
+    "level": 30,
+    "hp": 144,
+    "mp": 80,
+    "base": [
+      68,
+      49,
+      27
+    ]
+  },
+  "rows": [
+    {
+      "scene": 157,
+      "encounter": 40,
+      "slot": 28,
+      "reference": 924,
+      "request": {
+        "kind": "battle",
+        "encounterId": 40,
+        "returnScript": 3568,
+        "special": false,
+        "sceneId": 157
+      },
+      "startTrace": 3,
+      "entry": "advanced",
+      "initialization": [
+        {
+          "key": "P0",
+          "entityId": 0,
+          "gauge": 569,
+          "draw": {
+            "cursor": 5052,
+            "word": 371825,
+            "divisor": 499,
+            "remainder": 70,
+            "nextCursor": 5056
+          }
+        },
+        {
+          "key": "P1",
+          "entityId": 0,
+          "gauge": 511,
+          "draw": {
+            "cursor": 5056,
+            "word": 89832,
+            "divisor": 499,
+            "remainder": 12,
+            "nextCursor": 5060
+          }
+        },
+        {
+          "key": "P2",
+          "entityId": 0,
+          "gauge": 666,
+          "draw": {
+            "cursor": 5060,
+            "word": 16416768,
+            "divisor": 499,
+            "remainder": 167,
+            "nextCursor": 5064
+          }
+        },
+        {
+          "key": "P3",
+          "entityId": 0,
+          "gauge": 763,
+          "draw": {
+            "cursor": 5064,
+            "word": 2425363317,
+            "divisor": 499,
+            "remainder": 264,
+            "nextCursor": 5068
+          }
+        },
+        {
+          "key": "P4",
+          "entityId": 1,
+          "gauge": 651,
+          "draw": {
+            "cursor": 5068,
+            "word": 3146354832,
+            "divisor": 499,
+            "remainder": 152,
+            "nextCursor": 5072
+          }
+        },
+        {
+          "key": "E0",
+          "entityId": 8006,
+          "gauge": 617,
+          "draw": {
+            "cursor": 5072,
+            "word": 375865,
+            "divisor": 499,
+            "remainder": 118,
+            "nextCursor": 5076
+          }
+        },
+        {
+          "key": "E1",
+          "entityId": 6000,
+          "gauge": 750,
+          "draw": {
+            "cursor": 5076,
+            "word": 3262753667,
+            "divisor": 499,
+            "remainder": 251,
+            "nextCursor": 5080
+          }
+        },
+        {
+          "key": "E2",
+          "entityId": 8007,
+          "gauge": 540,
+          "draw": {
+            "cursor": 5080,
+            "word": 3339190277,
+            "divisor": 499,
+            "remainder": 41,
+            "nextCursor": 5084
+          }
+        },
+        {
+          "key": "E3",
+          "entityId": 8008,
+          "gauge": 977,
+          "draw": {
+            "cursor": 5084,
+            "word": 95811971,
+            "divisor": 499,
+            "remainder": 478,
+            "nextCursor": 5088
+          }
+        },
+        {
+          "key": "E4",
+          "entityId": 8009,
+          "gauge": 499,
+          "draw": {
+            "cursor": 5088,
+            "word": 0,
+            "divisor": 499,
+            "remainder": 0,
+            "nextCursor": 5092
+          }
+        },
+        {
+          "key": "E5",
+          "entityId": 8010,
+          "gauge": 987,
+          "draw": {
+            "cursor": 5092,
+            "word": 3711798016,
+            "divisor": 499,
+            "remainder": 488,
+            "nextCursor": 5096
+          }
+        },
+        {
+          "key": "E6",
+          "entityId": 8011,
+          "gauge": 907,
+          "draw": {
+            "cursor": 5096,
+            "word": 956302970,
+            "divisor": 499,
+            "remainder": 408,
+            "nextCursor": 5100
+          }
+        }
+      ],
+      "party": [
+        {
+          "key": "P0",
+          "id": 0,
+          "sourceSlot": 0,
+          "active": false,
+          "hp": 19,
+          "mp": 5
+        },
+        {
+          "key": "P1",
+          "id": 0,
+          "sourceSlot": 1,
+          "active": false,
+          "hp": 21,
+          "mp": 5
+        },
+        {
+          "key": "P2",
+          "id": 1,
+          "sourceSlot": 4,
+          "active": true,
+          "hp": 144,
+          "mp": 80
+        },
+        {
+          "key": "P3",
+          "id": 0,
+          "sourceSlot": 2,
+          "active": false,
+          "hp": 21,
+          "mp": 5
+        },
+        {
+          "key": "P4",
+          "id": 0,
+          "sourceSlot": 3,
+          "active": false,
+          "hp": 99,
+          "mp": 99
+        }
+      ],
+      "enemies": [
+        {
+          "id": 8006,
+          "slot": 14,
+          "hp": 50,
+          "back": false
+        },
+        {
+          "id": 6000,
+          "slot": 28,
+          "hp": 50,
+          "back": false
+        },
+        {
+          "id": 8007,
+          "slot": 15,
+          "hp": 50,
+          "back": false
+        },
+        {
+          "id": 8008,
+          "slot": 16,
+          "hp": 35,
+          "back": true
+        },
+        {
+          "id": 8009,
+          "slot": 17,
+          "hp": 63,
+          "back": true
+        },
+        {
+          "id": 8010,
+          "slot": 18,
+          "hp": 63,
+          "back": true
+        },
+        {
+          "id": 8011,
+          "slot": 19,
+          "hp": 35,
+          "back": true
+        }
+      ],
+      "actions": 29,
+      "ticks": 1394,
+      "rng": 5552,
+      "outcome": 2,
+      "history": [
+        {
+          "source": "E5",
+          "target": "P2",
+          "kind": "miss",
+          "amount": 0,
+          "decision": "normal",
+          "rng": 5112
+        },
+        {
+          "source": "E3",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 1,
+          "decision": "normal",
+          "rng": 5128
+        },
+        {
+          "source": "E6",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 1,
+          "decision": "normal",
+          "rng": 5144
+        },
+        {
+          "source": "P2",
+          "target": "E3",
+          "kind": "damage",
+          "amount": 30,
+          "rng": 5156
+        },
+        {
+          "source": "E1",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 6,
+          "decision": "normal",
+          "rng": 5172
+        },
+        {
+          "source": "E4",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 2,
+          "decision": "normal",
+          "rng": 5188
+        },
+        {
+          "source": "E0",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 1,
+          "decision": "normal",
+          "rng": 5208
+        },
+        {
+          "source": "E2",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 4,
+          "decision": "normal",
+          "rng": 5224
+        },
+        {
+          "source": "P2",
+          "target": "E3",
+          "kind": "damage",
+          "amount": 39,
+          "rng": 5236
+        },
+        {
+          "source": "E5",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 3,
+          "decision": "normal",
+          "rng": 5252
+        },
+        {
+          "source": "E6",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 8,
+          "decision": "stock",
+          "rng": 5272
+        },
+        {
+          "source": "E4",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 6,
+          "decision": "normal",
+          "rng": 5288
+        },
+        {
+          "source": "P2",
+          "target": "E6",
+          "kind": "damage",
+          "amount": 41,
+          "rng": 5300
+        },
+        {
+          "source": "E1",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 1,
+          "decision": "normal",
+          "rng": 5320
+        },
+        {
+          "source": "E0",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 5,
+          "decision": "normal",
+          "rng": 5336
+        },
+        {
+          "source": "E2",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 5,
+          "decision": "normal",
+          "rng": 5356
+        },
+        {
+          "source": "E5",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 5,
+          "decision": "normal",
+          "rng": 5372
+        },
+        {
+          "source": "P2",
+          "target": "E0",
+          "kind": "damage",
+          "amount": 62,
+          "rng": 5384
+        },
+        {
+          "source": "E4",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 2,
+          "decision": "normal",
+          "rng": 5400
+        },
+        {
+          "source": "P2",
+          "target": "E1",
+          "kind": "damage",
+          "amount": 137,
+          "rng": 5412
+        },
+        {
+          "source": "E5",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 3,
+          "decision": "normal",
+          "rng": 5428
+        },
+        {
+          "source": "E2",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 2,
+          "decision": "normal",
+          "rng": 5448
+        },
+        {
+          "source": "E4",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 1,
+          "decision": "normal",
+          "rng": 5464
+        },
+        {
+          "source": "P2",
+          "target": "E2",
+          "kind": "damage",
+          "amount": 58,
+          "rng": 5476
+        },
+        {
+          "source": "E5",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 5,
+          "decision": "normal",
+          "rng": 5492
+        },
+        {
+          "source": "P2",
+          "target": "E4",
+          "kind": "damage",
+          "amount": 65,
+          "rng": 5504
+        },
+        {
+          "source": "P2",
+          "target": "E5",
+          "kind": "damage",
+          "amount": 55,
+          "rng": 5516
+        },
+        {
+          "source": "E5",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 6,
+          "decision": "normal",
+          "rng": 5540
+        },
+        {
+          "source": "P2",
+          "target": "E5",
+          "kind": "damage",
+          "amount": 65,
+          "rng": 5552
+        }
+      ],
+      "statusEffects": [],
+      "statusEvents": [],
+      "settlement": {
+        "sceneId": 157,
+        "encounterId": 40,
+        "initialCursor": 5052,
+        "outcome": 2,
+        "actions": 29,
+        "rngCursor": 5552,
+        "party": [
+          {
+            "sourceSlot": 0,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 19,
+            "maxHp": 19
+          },
+          {
+            "sourceSlot": 1,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 21,
+            "maxHp": 21
+          },
+          {
+            "sourceSlot": 2,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 21,
+            "maxHp": 21
+          },
+          {
+            "sourceSlot": 3,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 99,
+            "maxHp": 99
+          },
+          {
+            "sourceSlot": 4,
+            "entityId": 1,
+            "eligible": true,
+            "hp": 77,
+            "maxHp": 144,
+            "growth": {
+              "levelBefore": 30,
+              "levelAfter": 30,
+              "experienceBefore": 1500,
+              "experienceAfter": 1569,
+              "hpIncrease": 0,
+              "mpIncrease": 0,
+              "attackIncrease": 0,
+              "defenseIncrease": 0,
+              "rateIncrease": 0,
+              "learning": [],
+              "complete": true
+            }
+          }
+        ],
+        "enemyReset": [
+          {
+            "entityId": 8006,
+            "sceneEntityIndex": 14,
+            "hpBefore": 0,
+            "hpAfter": 50,
+            "type3OnVictory": true
+          },
+          {
+            "entityId": 6000,
+            "sceneEntityIndex": 28,
+            "hpBefore": 0,
+            "hpAfter": 50,
+            "type3OnVictory": true
+          },
+          {
+            "entityId": 8007,
+            "sceneEntityIndex": 15,
+            "hpBefore": 0,
+            "hpAfter": 50,
+            "type3OnVictory": true
+          },
+          {
+            "entityId": 8008,
+            "sceneEntityIndex": 16,
+            "hpBefore": 0,
+            "hpAfter": 35,
+            "type3OnVictory": true
+          },
+          {
+            "entityId": 8009,
+            "sceneEntityIndex": 17,
+            "hpBefore": 0,
+            "hpAfter": 63,
+            "type3OnVictory": true
+          },
+          {
+            "entityId": 8010,
+            "sceneEntityIndex": 18,
+            "hpBefore": 0,
+            "hpAfter": 63,
+            "type3OnVictory": true
+          },
+          {
+            "entityId": 8011,
+            "sceneEntityIndex": 19,
+            "hpBefore": 0,
+            "hpAfter": 35,
+            "type3OnVictory": true
+          }
+        ],
+        "reward": {
+          "money": 86,
+          "totalExperience": 69,
+          "experiencePerSurvivor": 69,
+          "creativePoints": 7,
+          "survivors": 1
+        },
+        "inventoryAfter": []
+      },
+      "resume": "end",
+      "commit": true,
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 6294,
+          "opcode": 31,
+          "detail": "Shared original outcome 2"
+        },
+        {
+          "chapter": 9,
+          "offset": 6294,
+          "opcode": 70,
+          "detail": "Original shared victory reward preparation"
+        },
+        {
+          "chapter": 9,
+          "offset": 6296,
+          "opcode": 72,
+          "detail": "Original shared victory reward and bounded restoration"
+        },
+        {
+          "chapter": 9,
+          "offset": 6298,
+          "opcode": 21,
+          "detail": "Original shared CHNA 0x15"
+        },
+        {
+          "chapter": 9,
+          "offset": 6308,
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ],
+      "battleEvents": [
+        {
+          "kind": "battle-result",
+          "encounter": 40,
+          "outcome": 2,
+          "phase": "resolved",
+          "actions": 29,
+          "rngCursor": 5552
+        },
+        {
+          "kind": "battle-result",
+          "encounter": 40,
+          "outcome": 2,
+          "phase": "prepared",
+          "actions": 29,
+          "rngCursor": 5552
+        },
+        {
+          "kind": "battle-result",
+          "encounter": 40,
+          "outcome": 2,
+          "phase": "restored",
+          "actions": 29,
+          "rngCursor": 5552
+        }
+      ],
+      "entryGeometry": {
+        "sweeps": 115,
+        "camera": {
+          "x": 41,
+          "y": 10
+        },
+        "cameraTarget": {
+          "x": 41,
+          "y": 10
+        },
+        "maxActivePaths": 9,
+        "formation": [
+          {
+            "slot": 2,
+            "from": 40620,
+            "target": 45944,
+            "position": 45944,
+            "finalWrite": false,
+            "moves": 115,
+            "direction": 4
+          },
+          {
+            "slot": 14,
+            "from": 47112,
+            "target": 40260,
+            "position": 40260,
+            "finalWrite": false,
+            "moves": 40,
+            "direction": 4
+          },
+          {
+            "slot": 28,
+            "from": 43048,
+            "target": 46016,
+            "position": 46016,
+            "finalWrite": false,
+            "moves": 25,
+            "direction": 6
+          },
+          {
+            "slot": 15,
+            "from": 47112,
+            "target": 51780,
+            "position": 51780,
+            "finalWrite": false,
+            "moves": 38,
+            "direction": 4
+          },
+          {
+            "slot": 16,
+            "from": 47112,
+            "target": 40284,
+            "position": 40284,
+            "finalWrite": false,
+            "moves": 34,
+            "direction": 4
+          },
+          {
+            "slot": 17,
+            "from": 47112,
+            "target": 44116,
+            "position": 44116,
+            "finalWrite": false,
+            "moves": 32,
+            "direction": 4
+          },
+          {
+            "slot": 18,
+            "from": 47112,
+            "target": 48916,
+            "position": 48916,
+            "finalWrite": false,
+            "moves": 31,
+            "direction": 4
+          },
+          {
+            "slot": 19,
+            "from": 47112,
+            "target": 52764,
+            "position": 52764,
+            "finalWrite": false,
+            "moves": 33,
+            "direction": 4
+          }
+        ],
+        "evacuated": [
+          {
+            "slot": 29,
+            "id": 6001,
+            "from": 46408,
+            "registeredAt": 1,
+            "camera": {
+              "x": 138,
+              "y": 6
+            },
+            "screenX": 216,
+            "screenY": 144,
+            "target": 46080,
+            "position": 46080,
+            "direction": 4,
+            "moves": 82,
+            "searches": 1,
+            "failedSearches": 0,
+            "poolExhaustions": 0,
+            "finalWrite": false
+          }
+        ]
+      },
+      "mapReturn": [
+        {
+          "kind": "battle-map-return",
+          "encounter": 40,
+          "geometry": {
+            "sweeps": 83,
+            "maxActivePaths": 1,
+            "actors": [
+              {
+                "slot": 29,
+                "id": 6001,
+                "from": 46080,
+                "target": 46408,
+                "position": 46408,
+                "moves": 82,
+                "direction": 6,
+                "found": true,
+                "finalWrite": false
+              }
+            ]
+          }
+        }
+      ],
+      "mapActors": [],
+      "mapPresentation": [],
+      "mapRestore": [],
+      "retreat": [],
+      "sampleRequests": [],
+      "finalParty": {
+        "count": 0,
+        "slots": [
+          {
+            "id": 435,
+            "hp": 19,
+            "maxHp": 19,
+            "mp": 5,
+            "maxMp": 5,
+            "equipment": [
+              6,
+              6,
+              6,
+              6,
+              0
+            ],
+            "skills": [],
+            "level": 1,
+            "experience": 0,
+            "base": [
+              6,
+              4,
+              20
+            ],
+            "calculated": [
+              6,
+              4,
+              20
+            ],
+            "actionId": 1,
+            "effectMask": 0,
+            "field6D871": 202,
+            "field6D8AD": 2
+          },
+          {
+            "id": 1651,
+            "hp": 21,
+            "maxHp": 21,
+            "mp": 5,
+            "maxMp": 5,
+            "equipment": [
+              6,
+              6,
+              6,
+              6,
+              0
+            ],
+            "skills": [],
+            "level": 1,
+            "experience": 0,
+            "base": [
+              0,
+              0,
+              0
+            ],
+            "calculated": [
+              0,
+              0,
+              0
+            ],
+            "actionId": 1,
+            "effectMask": 0,
+            "field6D871": 204,
+            "field6D8AD": 2
+          },
+          {
+            "id": 482,
+            "hp": 21,
+            "maxHp": 21,
+            "mp": 5,
+            "maxMp": 5,
+            "equipment": [
+              6,
+              6,
+              6,
+              6,
+              0
+            ],
+            "skills": [],
+            "level": 1,
+            "experience": 0,
+            "base": [
+              0,
+              0,
+              0
+            ],
+            "calculated": [
+              0,
+              0,
+              0
+            ],
+            "actionId": 1,
+            "effectMask": 0,
+            "field6D871": 200,
+            "field6D8AD": 2
+          },
+          {
+            "id": 1,
+            "hp": 99,
+            "maxHp": 99,
+            "mp": 99,
+            "maxMp": 99,
+            "equipment": [
+              151,
+              218,
+              6,
+              6,
+              0
+            ],
+            "skills": [],
+            "level": 1,
+            "experience": 0,
+            "base": [
+              8,
+              6,
+              25
+            ],
+            "calculated": [
+              9,
+              8,
+              25
+            ],
+            "actionId": 13,
+            "effectMask": 0,
+            "field6D871": 200,
+            "field6D8AD": 1
+          },
+          {
+            "id": 1,
+            "hp": 77,
+            "maxHp": 144,
+            "mp": 80,
+            "maxMp": 80,
+            "equipment": [
+              151,
+              218,
+              6,
+              6,
+              0
+            ],
+            "skills": [
+              9,
+              10,
+              15,
+              12,
+              14,
+              17,
+              159,
+              18,
+              179,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "level": 30,
+            "experience": 1569,
+            "base": [
+              68,
+              49,
+              27
+            ],
+            "calculated": [
+              69,
+              51,
+              27
+            ],
+            "actionId": 13,
+            "effectMask": 0,
+            "field6D871": 200,
+            "field6D8AD": 1
+          }
+        ],
+        "creativePoints": 7,
+        "followers": [],
+        "dormantLoad": [
+          {
+            "conversation": 0,
+            "contactWord": 0
+          },
+          {
+            "conversation": 0,
+            "contactWord": 0
+          },
+          {
+            "conversation": 0,
+            "contactWord": 0
+          },
+          {
+            "conversation": 0,
+            "contactWord": 0
+          },
+          {
+            "conversation": 0,
+            "contactWord": 0
+          }
+        ]
+      },
+      "finalMoney": 1086,
+      "finalLead": {
+        "offset": 45944,
+        "width": 3,
+        "height": 1
+      },
+      "finalInventory": [],
+      "finalFlags": [],
+      "finalControls": {
+        "control": 4,
+        "dialogueTimer": 0
+      }
+    },
+    {
+      "scene": 274,
+      "encounter": 37,
+      "slot": 57,
+      "reference": 922,
+      "request": {
+        "kind": "battle",
+        "encounterId": 37,
+        "returnScript": 3568,
+        "special": false,
+        "sceneId": 274
+      },
+      "startTrace": 3,
+      "entry": "advanced",
+      "initialization": [
+        {
+          "key": "P0",
+          "entityId": 0,
+          "gauge": 569,
+          "draw": {
+            "cursor": 5052,
+            "word": 371825,
+            "divisor": 499,
+            "remainder": 70,
+            "nextCursor": 5056
+          }
+        },
+        {
+          "key": "P1",
+          "entityId": 0,
+          "gauge": 511,
+          "draw": {
+            "cursor": 5056,
+            "word": 89832,
+            "divisor": 499,
+            "remainder": 12,
+            "nextCursor": 5060
+          }
+        },
+        {
+          "key": "P2",
+          "entityId": 0,
+          "gauge": 666,
+          "draw": {
+            "cursor": 5060,
+            "word": 16416768,
+            "divisor": 499,
+            "remainder": 167,
+            "nextCursor": 5064
+          }
+        },
+        {
+          "key": "P3",
+          "entityId": 0,
+          "gauge": 763,
+          "draw": {
+            "cursor": 5064,
+            "word": 2425363317,
+            "divisor": 499,
+            "remainder": 264,
+            "nextCursor": 5068
+          }
+        },
+        {
+          "key": "P4",
+          "entityId": 1,
+          "gauge": 651,
+          "draw": {
+            "cursor": 5068,
+            "word": 3146354832,
+            "divisor": 499,
+            "remainder": 152,
+            "nextCursor": 5072
+          }
+        },
+        {
+          "key": "E0",
+          "entityId": 6010,
+          "gauge": 617,
+          "draw": {
+            "cursor": 5072,
+            "word": 375865,
+            "divisor": 499,
+            "remainder": 118,
+            "nextCursor": 5076
+          }
+        },
+        {
+          "key": "E1",
+          "entityId": 6009,
+          "gauge": 750,
+          "draw": {
+            "cursor": 5076,
+            "word": 3262753667,
+            "divisor": 499,
+            "remainder": 251,
+            "nextCursor": 5080
+          }
+        },
+        {
+          "key": "E2",
+          "entityId": 6011,
+          "gauge": 540,
+          "draw": {
+            "cursor": 5080,
+            "word": 3339190277,
+            "divisor": 499,
+            "remainder": 41,
+            "nextCursor": 5084
+          }
+        },
+        {
+          "key": "E3",
+          "entityId": 6012,
+          "gauge": 977,
+          "draw": {
+            "cursor": 5084,
+            "word": 95811971,
+            "divisor": 499,
+            "remainder": 478,
+            "nextCursor": 5088
+          }
+        },
+        {
+          "key": "E4",
+          "entityId": 6004,
+          "gauge": 499,
+          "draw": {
+            "cursor": 5088,
+            "word": 0,
+            "divisor": 499,
+            "remainder": 0,
+            "nextCursor": 5092
+          }
+        },
+        {
+          "key": "E5",
+          "entityId": 6005,
+          "gauge": 987,
+          "draw": {
+            "cursor": 5092,
+            "word": 3711798016,
+            "divisor": 499,
+            "remainder": 488,
+            "nextCursor": 5096
+          }
+        },
+        {
+          "key": "E6",
+          "entityId": 6006,
+          "gauge": 907,
+          "draw": {
+            "cursor": 5096,
+            "word": 956302970,
+            "divisor": 499,
+            "remainder": 408,
+            "nextCursor": 5100
+          }
+        },
+        {
+          "key": "E7",
+          "entityId": 6007,
+          "gauge": 883,
+          "draw": {
+            "cursor": 5100,
+            "word": 113891645,
+            "divisor": 499,
+            "remainder": 384,
+            "nextCursor": 5104
+          }
+        }
+      ],
+      "party": [
+        {
+          "key": "P0",
+          "id": 0,
+          "sourceSlot": 0,
+          "active": false,
+          "hp": 19,
+          "mp": 5
+        },
+        {
+          "key": "P1",
+          "id": 0,
+          "sourceSlot": 1,
+          "active": false,
+          "hp": 21,
+          "mp": 5
+        },
+        {
+          "key": "P2",
+          "id": 1,
+          "sourceSlot": 4,
+          "active": true,
+          "hp": 144,
+          "mp": 80
+        },
+        {
+          "key": "P3",
+          "id": 0,
+          "sourceSlot": 2,
+          "active": false,
+          "hp": 21,
+          "mp": 5
+        },
+        {
+          "key": "P4",
+          "id": 0,
+          "sourceSlot": 3,
+          "active": false,
+          "hp": 99,
+          "mp": 99
+        }
+      ],
+      "enemies": [
+        {
+          "id": 6010,
+          "slot": 58,
+          "hp": 35,
+          "back": false
+        },
+        {
+          "id": 6009,
+          "slot": 57,
+          "hp": 35,
+          "back": false
+        },
+        {
+          "id": 6011,
+          "slot": 59,
+          "hp": 35,
+          "back": false
+        },
+        {
+          "id": 6012,
+          "slot": 60,
+          "hp": 35,
+          "back": false
+        },
+        {
+          "id": 6004,
+          "slot": 40,
+          "hp": 35,
+          "back": true
+        },
+        {
+          "id": 6005,
+          "slot": 41,
+          "hp": 40,
+          "back": true
+        },
+        {
+          "id": 6006,
+          "slot": 42,
+          "hp": 40,
+          "back": true
+        },
+        {
+          "id": 6007,
+          "slot": 43,
+          "hp": 35,
+          "back": true
+        }
+      ],
+      "actions": 25,
+      "ticks": 1227,
+      "rng": 5480,
+      "outcome": 2,
+      "history": [
+        {
+          "source": "E5",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 4,
+          "decision": "normal",
+          "rng": 5120
+        },
+        {
+          "source": "E3",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 6,
+          "decision": "normal",
+          "rng": 5136
+        },
+        {
+          "source": "E6",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 4,
+          "decision": "normal",
+          "rng": 5152
+        },
+        {
+          "source": "E7",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 11,
+          "decision": "stock",
+          "rng": 5172
+        },
+        {
+          "source": "P2",
+          "target": "E0",
+          "kind": "damage",
+          "amount": 62,
+          "rng": 5184
+        },
+        {
+          "source": "E1",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 1,
+          "decision": "normal",
+          "rng": 5200
+        },
+        {
+          "source": "E2",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 4,
+          "decision": "normal",
+          "rng": 5216
+        },
+        {
+          "source": "E4",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 3,
+          "decision": "normal",
+          "rng": 5232
+        },
+        {
+          "source": "P2",
+          "target": "E1",
+          "kind": "damage",
+          "amount": 68,
+          "rng": 5244
+        },
+        {
+          "source": "E5",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 5,
+          "decision": "normal",
+          "rng": 5260
+        },
+        {
+          "source": "E3",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 6,
+          "decision": "normal",
+          "rng": 5276
+        },
+        {
+          "source": "E6",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 1,
+          "decision": "normal",
+          "rng": 5292
+        },
+        {
+          "source": "E7",
+          "target": "P2",
+          "kind": "miss",
+          "amount": 0,
+          "decision": "normal",
+          "rng": 5304
+        },
+        {
+          "source": "P2",
+          "target": "E2",
+          "kind": "damage",
+          "amount": 66,
+          "rng": 5316
+        },
+        {
+          "source": "E4",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 10,
+          "decision": "stock",
+          "rng": 5336
+        },
+        {
+          "source": "P2",
+          "target": "E3",
+          "kind": "damage",
+          "amount": 65,
+          "rng": 5348
+        },
+        {
+          "source": "E5",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 5,
+          "decision": "normal",
+          "rng": 5364
+        },
+        {
+          "source": "E6",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 4,
+          "decision": "normal",
+          "rng": 5380
+        },
+        {
+          "source": "E7",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 2,
+          "decision": "normal",
+          "rng": 5396
+        },
+        {
+          "source": "P2",
+          "target": "E4",
+          "kind": "damage",
+          "amount": 137,
+          "rng": 5408
+        },
+        {
+          "source": "P2",
+          "target": "E7",
+          "kind": "damage",
+          "amount": 74,
+          "rng": 5420
+        },
+        {
+          "source": "E5",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 1,
+          "decision": "normal",
+          "rng": 5436
+        },
+        {
+          "source": "E6",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 2,
+          "decision": "normal",
+          "rng": 5456
+        },
+        {
+          "source": "P2",
+          "target": "E5",
+          "kind": "damage",
+          "amount": 71,
+          "rng": 5468
+        },
+        {
+          "source": "P2",
+          "target": "E6",
+          "kind": "damage",
+          "amount": 68,
+          "rng": 5480
+        }
+      ],
+      "statusEffects": [],
+      "statusEvents": [],
+      "settlement": {
+        "sceneId": 274,
+        "encounterId": 37,
+        "initialCursor": 5052,
+        "outcome": 2,
+        "actions": 25,
+        "rngCursor": 5480,
+        "party": [
+          {
+            "sourceSlot": 0,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 19,
+            "maxHp": 19
+          },
+          {
+            "sourceSlot": 1,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 21,
+            "maxHp": 21
+          },
+          {
+            "sourceSlot": 2,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 21,
+            "maxHp": 21
+          },
+          {
+            "sourceSlot": 3,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 99,
+            "maxHp": 99
+          },
+          {
+            "sourceSlot": 4,
+            "entityId": 1,
+            "eligible": true,
+            "hp": 75,
+            "maxHp": 144,
+            "growth": {
+              "levelBefore": 30,
+              "levelAfter": 30,
+              "experienceBefore": 1500,
+              "experienceAfter": 1560,
+              "hpIncrease": 0,
+              "mpIncrease": 0,
+              "attackIncrease": 0,
+              "defenseIncrease": 0,
+              "rateIncrease": 0,
+              "learning": [],
+              "complete": true
+            }
+          }
+        ],
+        "enemyReset": [
+          {
+            "entityId": 6010,
+            "sceneEntityIndex": 58,
+            "hpBefore": 0,
+            "hpAfter": 35,
+            "type3OnVictory": true
+          },
+          {
+            "entityId": 6009,
+            "sceneEntityIndex": 57,
+            "hpBefore": 0,
+            "hpAfter": 35,
+            "type3OnVictory": true
+          },
+          {
+            "entityId": 6011,
+            "sceneEntityIndex": 59,
+            "hpBefore": 0,
+            "hpAfter": 35,
+            "type3OnVictory": true
+          },
+          {
+            "entityId": 6012,
+            "sceneEntityIndex": 60,
+            "hpBefore": 0,
+            "hpAfter": 35,
+            "type3OnVictory": true
+          },
+          {
+            "entityId": 6004,
+            "sceneEntityIndex": 40,
+            "hpBefore": 0,
+            "hpAfter": 35,
+            "type3OnVictory": true
+          },
+          {
+            "entityId": 6005,
+            "sceneEntityIndex": 41,
+            "hpBefore": 0,
+            "hpAfter": 40,
+            "type3OnVictory": true
+          },
+          {
+            "entityId": 6006,
+            "sceneEntityIndex": 42,
+            "hpBefore": 0,
+            "hpAfter": 40,
+            "type3OnVictory": true
+          },
+          {
+            "entityId": 6007,
+            "sceneEntityIndex": 43,
+            "hpBefore": 0,
+            "hpAfter": 35,
+            "type3OnVictory": true
+          }
+        ],
+        "reward": {
+          "money": 122,
+          "totalExperience": 60,
+          "experiencePerSurvivor": 60,
+          "creativePoints": 7,
+          "survivors": 1
+        },
+        "inventoryAfter": []
+      },
+      "resume": "end",
+      "commit": true,
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 6088,
+          "opcode": 31,
+          "detail": "Shared original outcome 2"
+        },
+        {
+          "chapter": 9,
+          "offset": 6088,
+          "opcode": 16,
+          "detail": "Jump -> 0x1756"
+        },
+        {
+          "chapter": 9,
+          "offset": 5974,
+          "opcode": 70,
+          "detail": "Original shared victory reward preparation"
+        },
+        {
+          "chapter": 9,
+          "offset": 5976,
+          "opcode": 72,
+          "detail": "Original shared victory reward and bounded restoration"
+        },
+        {
+          "chapter": 9,
+          "offset": 5978,
+          "opcode": 21,
+          "detail": "Original shared CHNA 0x15"
+        },
+        {
+          "chapter": 9,
+          "offset": 5988,
+          "opcode": 21,
+          "detail": "Original shared CHNA 0x15"
+        },
+        {
+          "chapter": 9,
+          "offset": 5998,
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ],
+      "battleEvents": [
+        {
+          "kind": "battle-result",
+          "encounter": 37,
+          "outcome": 2,
+          "phase": "resolved",
+          "actions": 25,
+          "rngCursor": 5480
+        },
+        {
+          "kind": "battle-result",
+          "encounter": 37,
+          "outcome": 2,
+          "phase": "prepared",
+          "actions": 25,
+          "rngCursor": 5480
+        },
+        {
+          "kind": "battle-result",
+          "encounter": 37,
+          "outcome": 2,
+          "phase": "restored",
+          "actions": 25,
+          "rngCursor": 5480
+        }
+      ],
+      "entryGeometry": {
+        "sweeps": 91,
+        "camera": {
+          "x": 142,
+          "y": 10
+        },
+        "cameraTarget": {
+          "x": 142,
+          "y": 10
+        },
+        "maxActivePaths": 10,
+        "formation": [
+          {
+            "slot": 2,
+            "from": 12384,
+            "target": 20616,
+            "position": 20616,
+            "finalWrite": false,
+            "moves": 68,
+            "direction": 6
+          },
+          {
+            "slot": 58,
+            "from": 20476,
+            "target": 17496,
+            "position": 17496,
+            "finalWrite": false,
+            "moves": 59,
+            "direction": 6
+          },
+          {
+            "slot": 57,
+            "from": 22260,
+            "target": 19900,
+            "position": 19900,
+            "finalWrite": false,
+            "moves": 13,
+            "direction": 6
+          },
+          {
+            "slot": 59,
+            "from": 20476,
+            "target": 22304,
+            "position": 22304,
+            "finalWrite": false,
+            "moves": 59,
+            "direction": 6
+          },
+          {
+            "slot": 60,
+            "from": 20476,
+            "target": 24708,
+            "position": 24708,
+            "finalWrite": false,
+            "moves": 63,
+            "direction": 6
+          },
+          {
+            "slot": 40,
+            "from": 20476,
+            "target": 18316,
+            "position": 18316,
+            "finalWrite": false,
+            "moves": 63,
+            "direction": 6
+          },
+          {
+            "slot": 41,
+            "from": 20476,
+            "target": 20720,
+            "position": 20720,
+            "finalWrite": false,
+            "moves": 61,
+            "direction": 6
+          },
+          {
+            "slot": 42,
+            "from": 20476,
+            "target": 23124,
+            "position": 23124,
+            "finalWrite": false,
+            "moves": 65,
+            "direction": 6
+          },
+          {
+            "slot": 43,
+            "from": 20476,
+            "target": 25528,
+            "position": 25528,
+            "finalWrite": false,
+            "moves": 69,
+            "direction": 6
+          }
+        ],
+        "evacuated": [
+          {
+            "slot": 56,
+            "id": 6008,
+            "from": 14836,
+            "registeredAt": 1,
+            "camera": {
+              "x": 71,
+              "y": 3
+            },
+            "screenX": 264,
+            "screenY": 120,
+            "target": 20768,
+            "position": 20768,
+            "direction": 6,
+            "moves": 90,
+            "searches": 1,
+            "failedSearches": 0,
+            "poolExhaustions": 0,
+            "finalWrite": false
+          }
+        ]
+      },
+      "mapReturn": [
+        {
+          "kind": "battle-map-return",
+          "encounter": 37,
+          "geometry": {
+            "sweeps": 90,
+            "maxActivePaths": 1,
+            "actors": [
+              {
+                "slot": 56,
+                "id": 6008,
+                "from": 20768,
+                "target": 14836,
+                "position": 14836,
+                "moves": 90,
+                "direction": 4,
+                "found": true,
+                "finalWrite": false
+              }
+            ]
+          }
+        }
+      ],
+      "mapActors": [],
+      "mapPresentation": [],
+      "mapRestore": [],
+      "retreat": [],
+      "sampleRequests": [],
+      "finalParty": {
+        "count": 0,
+        "slots": [
+          {
+            "id": 435,
+            "hp": 19,
+            "maxHp": 19,
+            "mp": 5,
+            "maxMp": 5,
+            "equipment": [
+              6,
+              6,
+              6,
+              6,
+              0
+            ],
+            "skills": [],
+            "level": 1,
+            "experience": 0,
+            "base": [
+              6,
+              4,
+              20
+            ],
+            "calculated": [
+              6,
+              4,
+              20
+            ],
+            "actionId": 1,
+            "effectMask": 0,
+            "field6D871": 202,
+            "field6D8AD": 2
+          },
+          {
+            "id": 1651,
+            "hp": 21,
+            "maxHp": 21,
+            "mp": 5,
+            "maxMp": 5,
+            "equipment": [
+              6,
+              6,
+              6,
+              6,
+              0
+            ],
+            "skills": [],
+            "level": 1,
+            "experience": 0,
+            "base": [
+              0,
+              0,
+              0
+            ],
+            "calculated": [
+              0,
+              0,
+              0
+            ],
+            "actionId": 1,
+            "effectMask": 0,
+            "field6D871": 204,
+            "field6D8AD": 2
+          },
+          {
+            "id": 482,
+            "hp": 21,
+            "maxHp": 21,
+            "mp": 5,
+            "maxMp": 5,
+            "equipment": [
+              6,
+              6,
+              6,
+              6,
+              0
+            ],
+            "skills": [],
+            "level": 1,
+            "experience": 0,
+            "base": [
+              0,
+              0,
+              0
+            ],
+            "calculated": [
+              0,
+              0,
+              0
+            ],
+            "actionId": 1,
+            "effectMask": 0,
+            "field6D871": 200,
+            "field6D8AD": 2
+          },
+          {
+            "id": 1,
+            "hp": 99,
+            "maxHp": 99,
+            "mp": 99,
+            "maxMp": 99,
+            "equipment": [
+              151,
+              218,
+              6,
+              6,
+              0
+            ],
+            "skills": [],
+            "level": 1,
+            "experience": 0,
+            "base": [
+              8,
+              6,
+              25
+            ],
+            "calculated": [
+              9,
+              8,
+              25
+            ],
+            "actionId": 13,
+            "effectMask": 0,
+            "field6D871": 200,
+            "field6D8AD": 1
+          },
+          {
+            "id": 1,
+            "hp": 75,
+            "maxHp": 144,
+            "mp": 80,
+            "maxMp": 80,
+            "equipment": [
+              151,
+              218,
+              6,
+              6,
+              0
+            ],
+            "skills": [
+              9,
+              10,
+              15,
+              12,
+              14,
+              17,
+              159,
+              18,
+              179,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "level": 30,
+            "experience": 1560,
+            "base": [
+              68,
+              49,
+              27
+            ],
+            "calculated": [
+              69,
+              51,
+              27
+            ],
+            "actionId": 13,
+            "effectMask": 0,
+            "field6D871": 200,
+            "field6D8AD": 1
+          }
+        ],
+        "creativePoints": 7,
+        "followers": [],
+        "dormantLoad": [
+          {
+            "conversation": 0,
+            "contactWord": 0
+          },
+          {
+            "conversation": 0,
+            "contactWord": 0
+          },
+          {
+            "conversation": 0,
+            "contactWord": 0
+          },
+          {
+            "conversation": 0,
+            "contactWord": 0
+          },
+          {
+            "conversation": 0,
+            "contactWord": 0
+          }
+        ]
+      },
+      "finalMoney": 1122,
+      "finalLead": {
+        "offset": 20616,
+        "width": 3,
+        "height": 1
+      },
+      "finalInventory": [],
+      "finalFlags": [],
+      "finalControls": {
+        "control": 4,
+        "dialogueTimer": 0
+      }
+    }
+  ]
+}

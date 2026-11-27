@@ -1,3 +1,4 @@
+import {supportsStatusHit,dispatchStatusHit,type BattleStatusApplication} from './BattleStatus.js';
 import type {ActionDefinition} from './BattleCatalog.js';
 import {normalAttackPower,physicalDefenseStage,resistanceStage} from './BattleMath.js';
 import {OriginalRandom,type RandomDraw} from './OriginalRandom.js';
@@ -7,6 +8,8 @@ export interface HitActor{
   name:string;hp:number;maxHp:number;shownHp:number;previousHp:number;
   attack:number;defense:number;actionId:number;actionParameter:number;
   effectMask:number;evadeWord:number;gauge:number;flags:number;effectMarker:number;
+  /** Original 5EB19 status bits, distinct from actor flags. */
+  statusBits?:number;
 }
 export interface HitFormation {sourceProtected:boolean;targetProtected:boolean}
 export interface HitCounters{evadeCounter:number;criticalCounter:number;suppressRandom:boolean}
@@ -15,6 +18,7 @@ export interface HitResult{
   random:RandomDraw[];nextCursor:number;power:number;afterDefense:number;
   afterResistance:number;amount:number;kind:'damage'|'heal'|'miss'|'noop';
   doubled:boolean;lethal:boolean;trace:string[];
+  status?:BattleStatusApplication;
 }
 const uint=(n:number,label:string,max=0xffffffff)=>{
   if(!Number.isSafeInteger(n)||n<0||n>max)throw new Error('Invalid '+label);
@@ -58,27 +62,27 @@ export function resolvePhysicalHit(source:HitActor,target:HitActor,action:Action
  * power directly, strips low flags, sets 80000h. No normal attack addition.
  * Area, status and MP flags are rejected. The host has already chosen target.
  */
-export function supportsStockHit(action:ActionDefinition):boolean{
+export function supportsStockHit(action:ActionDefinition,sharedStatus=false):boolean{
   // @355CA/@355D4 strip low 16 bits and set the 80000h scheduling bit.
   // @32E3A uses it to serialize actions; @3238A..325C4 does not use
   // it as a damage/status effect. Normalize only that bit for this subset.
   const flags=(action.flags&0xfff70000)>>>0;
-  return [0x80000000,0xa0000000,0xa1000000,0xa0800000,0xa0200000,0xe2000000].includes(flags)&&action.id!==0;
+  return sharedStatus&&supportsStatusHit(action)||[0x80000000,0xa0000000,0xa1000000,0xa0800000,0xa0200000,0xe2000000].includes(flags)&&action.id!==0;
 }
 export function resolveStockHit(source:HitActor,target:HitActor,action:ActionDefinition,
-  rng:OriginalRandom,counters:HitCounters,formation?:HitFormation):HitResult{
-  if(!supportsStockHit(action))throw new Error('Unsupported stock action flags');
-  return resolveHit(source,target,action,rng,counters,'stock',0,formation);
+  rng:OriginalRandom,counters:HitCounters,formation?:HitFormation,sharedStatus=false):HitResult{
+  if(!supportsStockHit(action,sharedStatus))throw new Error('Unsupported stock action flags');
+  return resolveHit(source,target,action,rng,counters,'stock',0,formation,sharedStatus);
 }
 function resolveHit(source:HitActor,target:HitActor,action:ActionDefinition,
-  rng:OriginalRandom,counters:HitCounters,mode:'direct'|'party'|'stock',followers:number,formation?:HitFormation):HitResult{
+  rng:OriginalRandom,counters:HitCounters,mode:'direct'|'party'|'stock',followers:number,formation?:HitFormation,sharedStatus=false):HitResult{
   validate(source);validate(target);
   uint(counters.evadeCounter,'evade counter',255);uint(counters.criticalCounter,'critical counter',255);
   uint(followers,'follower count',5);
   if(source.hp===0||target.hp===0||(source.flags&4)||(target.flags&4))throw new Error('Cannot attack with or target a defeated actor');
   const s={...source},t={...target},c={...counters},random=rng.fork(),draws:RandomDraw[]=[],trace:string[]=[];
   const draw=(divisor:number)=>{const d=random.draw(divisor);draws.push(d);return d.remainder;};
-  let doubled=false;
+  let doubled=false,status:BattleStatusApplication|undefined,skipHp=false;
   if(mode==='party'){
     // @3104B always draws mod 10, even when the byte counter is below threshold.
     const roll=draw(10),threshold=(followers+1)*4;
@@ -130,10 +134,18 @@ function resolveHit(source:HitActor,target:HitActor,action:ActionDefinition,
       if(!c.suppressRandom){
         const divisor=((s.actionParameter&65535)>>>1)+2,bonus=draw(divisor)+1;
         amount=(amount+bonus)>>>0;trace.push(`3258B random bonus ${bonus} (divisor ${divisor})`);
+        if(sharedStatus&&supportsStatusHit(action)){
+          const q=dispatchStatusHit(action,s,t,draw);
+          status=q.status;skipHp=q.skipHp;t.gauge=q.gauge;
+          if(q.statusBits!==undefined)t.statusBits=q.statusBits;
+          trace.push('35929 '+q.status.kind);
+        }
       }else trace.push('3257B random bonus suppressed');
       c.suppressRandom=false;kind=heal?'heal':'damage';
     }
     // @3200D calls @32239 before applying either an HP recovery or damage.
+    if(skipHp){kind='noop';amount=0;trace.push('321BC status-only: no HP subtraction');}
+    else{
     const settled=settleHit(t);Object.assign(t,settled);
     if(kind==='heal'||kind==='miss'){
       t.flags=(t.flags|0x18)>>>0;t.effectMarker=(t.effectMarker|0x80000000)>>>0;
@@ -143,12 +155,14 @@ function resolveHit(source:HitActor,target:HitActor,action:ActionDefinition,
       t.flags=(t.flags|8)>>>0;
       if(t.hp<=amount){
         t.shownHp=0;t.gauge=0;t.flags=(t.flags|4)>>>0;lethal=true;
+        if(t.statusBits!==undefined)t.statusBits=0;
       }else{
         t.previousHp=t.hp;t.shownHp=t.hp-amount;
       }
       trace.push(`322F3 pending HP ${t.hp} -> ${t.shownHp}${lethal?' (defeat bit set)':''}`);
     }
   }
+    }
   return {source:s,target:t,counters:c,random:draws,nextCursor:random.cursor,power,afterDefense,
-    afterResistance,amount,kind,doubled,lethal,trace};
+    afterResistance,amount,kind,doubled,lethal,trace,...(status?{status}:{})};
 }

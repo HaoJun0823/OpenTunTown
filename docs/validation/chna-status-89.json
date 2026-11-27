@@ -1,0 +1,508 @@
+{
+  "scope": "Original scene202 CHNA2/0x5225, ORC2, MAPZ skills201/253/304, original RNG. Explicit synthetic high-HP/defense zero attack lead and learned list to hold combat until status expiry; serial host numeric timing, not natural progression or DOS frame differential.",
+  "seed": {
+    "lead": {
+      "id": 1,
+      "hp": 10000,
+      "base": [
+        0,
+        10000,
+        80
+      ],
+      "level": 1,
+      "skills": [
+        201,
+        253,
+        304
+      ]
+    },
+    "rng": 5080
+  },
+  "actions": 24,
+  "ticks": 990,
+  "commands": [
+    {
+      "tick": 18,
+      "source": "P2",
+      "target": "FALL",
+      "skill": {
+        "skillId": 201,
+        "name": "探照強光燈",
+        "actionId": 35,
+        "mpBefore": 5,
+        "mpAfter": 5
+      },
+      "status": {
+        "kind": "gauge-reduce",
+        "selector": 3,
+        "roll": 2,
+        "before": 671,
+        "after": 83
+      },
+      "hits": [
+        {
+          "target": "E0",
+          "status": {
+            "kind": "gauge-reduce",
+            "selector": 3,
+            "roll": 2,
+            "before": 671,
+            "after": 83
+          }
+        },
+        {
+          "target": "E1",
+          "status": {
+            "kind": "gauge-reduce",
+            "selector": 3,
+            "roll": 1,
+            "before": 804,
+            "after": 100
+          }
+        }
+      ],
+      "amount": 0
+    },
+    {
+      "tick": 68,
+      "source": "P2",
+      "target": "E1",
+      "skill": {
+        "skillId": 253,
+        "name": "遲鈍沙漏",
+        "actionId": 92,
+        "mpBefore": 5,
+        "mpAfter": 5
+      },
+      "status": {
+        "kind": "slow",
+        "selector": 12,
+        "discardedRoll": 5,
+        "repeats": 200
+      },
+      "amount": 0
+    },
+    {
+      "tick": 118,
+      "source": "P2",
+      "target": "E0",
+      "skill": {
+        "skillId": 304,
+        "name": "毒花粉",
+        "actionId": 26,
+        "mpBefore": 5,
+        "mpAfter": 5
+      },
+      "status": {
+        "kind": "periodic-hit",
+        "selector": 1,
+        "roll": 2,
+        "applied": true,
+        "power": 3,
+        "actionParameter": 1,
+        "repeats": 3,
+        "interval": 218
+      },
+      "amount": 4
+    }
+  ],
+  "events": [
+    {
+      "kind": "allocated",
+      "tick": 68,
+      "effect": {
+        "poolSlot": 0,
+        "target": "E1",
+        "kind": "slow",
+        "remaining": 200,
+        "interval": 0,
+        "elapsed": 0,
+        "power": 0,
+        "actionParameter": 0
+      }
+    },
+    {
+      "kind": "allocated",
+      "tick": 118,
+      "effect": {
+        "poolSlot": 1,
+        "target": "E0",
+        "kind": "periodic-hit",
+        "remaining": 3,
+        "interval": 218,
+        "elapsed": 0,
+        "power": 3,
+        "actionParameter": 1
+      }
+    },
+    {
+      "kind": "expired",
+      "tick": 269,
+      "poolSlot": 0,
+      "target": "E1",
+      "effectKind": "slow",
+      "reason": "finished"
+    },
+    {
+      "kind": "pulse",
+      "tick": 336,
+      "poolSlot": 1,
+      "target": "E0",
+      "effectKind": "periodic-hit",
+      "remaining": 2,
+      "result": {
+        "source": {
+          "name": "original effect slot",
+          "hp": 1,
+          "maxHp": 1,
+          "attack": 0,
+          "defense": 0,
+          "actionId": 0,
+          "actionParameter": 1,
+          "effectMask": 0,
+          "evadeWord": 0,
+          "gauge": 0,
+          "shownHp": 1,
+          "previousHp": 1,
+          "flags": 2147483648,
+          "effectMarker": 0
+        },
+        "target": {
+          "name": "土頭",
+          "hp": 41,
+          "maxHp": 45,
+          "attack": 13,
+          "defense": 8,
+          "actionId": 1,
+          "actionParameter": 5,
+          "effectMask": 0,
+          "evadeWord": 16777219,
+          "gauge": 36,
+          "shownHp": 36,
+          "previousHp": 41,
+          "flags": 2147483656,
+          "effectMarker": 8,
+          "key": "E0",
+          "side": "enemy",
+          "slot": 0,
+          "entityId": 562,
+          "entityType": 0,
+          "active": true,
+          "sceneEntityIndex": 52,
+          "gaugeRate": 15,
+          "gaugeCap": 999,
+          "positionOffset": 20748,
+          "stocks": [
+            {
+              "itemId": 280,
+              "count": 2
+            },
+            {
+              "itemId": 0,
+              "count": 0
+            },
+            {
+              "itemId": 0,
+              "count": 0
+            },
+            {
+              "itemId": 0,
+              "count": 0
+            },
+            {
+              "itemId": 0,
+              "count": 0
+            },
+            {
+              "itemId": 331,
+              "count": 1
+            },
+            {
+              "itemId": 0,
+              "count": 0
+            }
+          ],
+          "statusBits": 1
+        },
+        "counters": {
+          "evadeCounter": 0,
+          "criticalCounter": 3,
+          "suppressRandom": false
+        },
+        "random": [
+          {
+            "cursor": 5148,
+            "word": 2425386357,
+            "divisor": 2,
+            "remainder": 1,
+            "nextCursor": 5152
+          }
+        ],
+        "nextCursor": 5152,
+        "power": 3,
+        "afterDefense": 3,
+        "afterResistance": 3,
+        "amount": 5,
+        "kind": "damage",
+        "doubled": false,
+        "lethal": false,
+        "trace": [
+          "3258B random bonus 2 (divisor 2)",
+          "322F3 pending HP 41 -> 36"
+        ]
+      }
+    },
+    {
+      "kind": "pulse",
+      "tick": 554,
+      "poolSlot": 1,
+      "target": "E0",
+      "effectKind": "periodic-hit",
+      "remaining": 1,
+      "result": {
+        "source": {
+          "name": "original effect slot",
+          "hp": 1,
+          "maxHp": 1,
+          "attack": 0,
+          "defense": 0,
+          "actionId": 0,
+          "actionParameter": 1,
+          "effectMask": 0,
+          "evadeWord": 0,
+          "gauge": 0,
+          "shownHp": 1,
+          "previousHp": 1,
+          "flags": 2147483648,
+          "effectMarker": 0
+        },
+        "target": {
+          "name": "土頭",
+          "hp": 36,
+          "maxHp": 45,
+          "attack": 13,
+          "defense": 8,
+          "actionId": 1,
+          "actionParameter": 5,
+          "effectMask": 0,
+          "evadeWord": 16777219,
+          "gauge": 690,
+          "shownHp": 31,
+          "previousHp": 36,
+          "flags": 2147483656,
+          "effectMarker": 8,
+          "key": "E0",
+          "side": "enemy",
+          "slot": 0,
+          "entityId": 562,
+          "entityType": 0,
+          "active": true,
+          "sceneEntityIndex": 52,
+          "gaugeRate": 15,
+          "gaugeCap": 999,
+          "positionOffset": 20748,
+          "stocks": [
+            {
+              "itemId": 280,
+              "count": 2
+            },
+            {
+              "itemId": 0,
+              "count": 0
+            },
+            {
+              "itemId": 0,
+              "count": 0
+            },
+            {
+              "itemId": 0,
+              "count": 0
+            },
+            {
+              "itemId": 0,
+              "count": 0
+            },
+            {
+              "itemId": 331,
+              "count": 1
+            },
+            {
+              "itemId": 0,
+              "count": 0
+            }
+          ],
+          "statusBits": 1
+        },
+        "counters": {
+          "evadeCounter": 0,
+          "criticalCounter": 2,
+          "suppressRandom": false
+        },
+        "random": [
+          {
+            "cursor": 5184,
+            "word": 375865,
+            "divisor": 2,
+            "remainder": 1,
+            "nextCursor": 5188
+          }
+        ],
+        "nextCursor": 5188,
+        "power": 3,
+        "afterDefense": 3,
+        "afterResistance": 3,
+        "amount": 5,
+        "kind": "damage",
+        "doubled": false,
+        "lethal": false,
+        "trace": [
+          "3258B random bonus 2 (divisor 2)",
+          "322F3 pending HP 36 -> 31"
+        ]
+      }
+    },
+    {
+      "kind": "pulse",
+      "tick": 772,
+      "poolSlot": 1,
+      "target": "E0",
+      "effectKind": "periodic-hit",
+      "remaining": 0,
+      "result": {
+        "source": {
+          "name": "original effect slot",
+          "hp": 1,
+          "maxHp": 1,
+          "attack": 0,
+          "defense": 0,
+          "actionId": 0,
+          "actionParameter": 1,
+          "effectMask": 0,
+          "evadeWord": 0,
+          "gauge": 0,
+          "shownHp": 1,
+          "previousHp": 1,
+          "flags": 2147483648,
+          "effectMarker": 0
+        },
+        "target": {
+          "name": "土頭",
+          "hp": 31,
+          "maxHp": 45,
+          "attack": 13,
+          "defense": 8,
+          "actionId": 1,
+          "actionParameter": 5,
+          "effectMask": 0,
+          "evadeWord": 16777219,
+          "gauge": 345,
+          "shownHp": 27,
+          "previousHp": 31,
+          "flags": 2147483656,
+          "effectMarker": 67108872,
+          "key": "E0",
+          "side": "enemy",
+          "slot": 0,
+          "entityId": 562,
+          "entityType": 0,
+          "active": true,
+          "sceneEntityIndex": 52,
+          "gaugeRate": 15,
+          "gaugeCap": 999,
+          "positionOffset": 20748,
+          "stocks": [
+            {
+              "itemId": 280,
+              "count": 1
+            },
+            {
+              "itemId": 0,
+              "count": 0
+            },
+            {
+              "itemId": 0,
+              "count": 0
+            },
+            {
+              "itemId": 0,
+              "count": 0
+            },
+            {
+              "itemId": 0,
+              "count": 0
+            },
+            {
+              "itemId": 331,
+              "count": 1
+            },
+            {
+              "itemId": 0,
+              "count": 0
+            }
+          ],
+          "statusBits": 1
+        },
+        "counters": {
+          "evadeCounter": 0,
+          "criticalCounter": 3,
+          "suppressRandom": false
+        },
+        "random": [
+          {
+            "cursor": 5228,
+            "word": 4293670376,
+            "divisor": 2,
+            "remainder": 0,
+            "nextCursor": 5232
+          }
+        ],
+        "nextCursor": 5232,
+        "power": 3,
+        "afterDefense": 3,
+        "afterResistance": 3,
+        "amount": 4,
+        "kind": "damage",
+        "doubled": false,
+        "lethal": false,
+        "trace": [
+          "3258B random bonus 1 (divisor 2)",
+          "322F3 pending HP 31 -> 27"
+        ]
+      }
+    },
+    {
+      "kind": "expired",
+      "tick": 990,
+      "poolSlot": 1,
+      "target": "E0",
+      "effectKind": "periodic-hit",
+      "reason": "finished"
+    }
+  ],
+  "initialEnemies": [
+    {
+      "id": 562,
+      "hp": 45,
+      "rate": 15
+    },
+    {
+      "id": 545,
+      "hp": 40,
+      "rate": 13
+    }
+  ],
+  "finalEnemies": [
+    {
+      "id": 562,
+      "hp": 27,
+      "rate": 15,
+      "status": 0
+    },
+    {
+      "id": 545,
+      "hp": 40,
+      "rate": 13,
+      "status": 0
+    }
+  ]
+}

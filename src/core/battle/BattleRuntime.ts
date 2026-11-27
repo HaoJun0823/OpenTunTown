@@ -4,7 +4,7 @@ import {exchangeInventory,validateInventory,type ItemStack} from '../item/Invent
 import {projectBattleSettlement,type BattleReplayCommand} from './BattleSettlement.js';
 import {planEnemyAction,unpackEnemyStocks,consumeEnemyStock,type EnemyDecision,type EnemyStock} from './EnemyAI.js';
 import type {ItemCatalog} from '../item/ItemCatalog.js';
-import type {BattleCatalog,EncounterDefinition} from './BattleCatalog.js';
+import type {BattleCatalog,EncounterDefinition,ActionDefinition} from './BattleCatalog.js';
 import {matchEncounter} from './BattleCatalog.js';
 import {advanceGauge,initialGauge} from './BattleMath.js';
 import {newHitActor,resolvePhysicalHit,resolveStockHit,supportsStockHit,settleHit,type HitActor,type HitCounters,type HitResult} from './PhysicalHit.js';
@@ -19,6 +19,18 @@ export interface RuntimeActor extends HitActor{
   active:boolean;positionOffset:number;sceneEntityIndex?:number;stocks?:EnemyStock[];
   mp?:number;maxMp?:number;skills?:number[];formationBack?:true;withdrawn?:true;rewardMoney?:number;delayUpdates?:number;
 }
+/** Numeric effect-pool projection of the original 20 type7 slots.
+ * The count is stored in the EFFECT actor's 63619, not target cap.
+ * The frame scheduler collapses action GF presentation to its
+ * completion callback, just as ordinary hits already do. */
+export interface RuntimeStatusEffect{
+  poolSlot:number;target:string;kind:'periodic-hit'|'slow';
+  remaining:number;interval:number;elapsed:number;power:number;actionParameter:number;
+}
+export type StatusEvent=
+ |{kind:'allocated';tick:number;effect:RuntimeStatusEffect}
+ |{kind:'pulse';tick:number;poolSlot:number;target:string;effectKind:RuntimeStatusEffect['kind'];remaining:number;result?:HitResult}
+ |{kind:'expired';tick:number;poolSlot:number;target:string;effectKind:RuntimeStatusEffect['kind'];reason:'finished'|'target-dead'|'status-cleared'};
 export interface InitializationDraw{
   key:string;entityId:number;gauge:number;draw?:RandomDraw;
 }
@@ -120,6 +132,9 @@ export class BattleRuntime{
   private blocked?:BlockedEnemyTurn;
   private elapsed=0;
   private count=0;
+  private readonly baseRates=new Map<string,number>();
+  private statusEffects:RuntimeStatusEffect[]=[];
+  private statusEvents:StatusEvent[]=[];
   private replayCommands:BattleReplayCommand[]=[];
   private replayable=true;
   private code:OutcomeCode=0;
@@ -160,6 +175,7 @@ export class BattleRuntime{
         gaugeRate:d.gaugeRate,gaugeCap:READY_GAUGE,positionOffset:binding.targetOffset,effectMarker:d.field36,stocks:unpackEnemyStocks(d.rawDwords),...(binding.flags===0x01000000?{formationBack:true as const}:{})};
     });
     for(const actor of [...this.party,...this.enemies].filter(a=>a.active)){
+      this.baseRates.set(actor.key,actor.gaugeRate);
       if(!actor.hp||this.catalog.action(actor.actionId).flags!==0x84000000||actor.actionId===0)
         throw new Error('Nonordinary action or HP in roster');
     }
@@ -173,6 +189,7 @@ export class BattleRuntime{
   get snapshot(){
     return {sceneId:this.sceneId,encounterId:this.encounterId,initialCursor:this.initialCursor,party:this.party.map(a=>({...a,...(a.skills?{skills:a.skills.slice()}: {})})),enemies:this.enemies.map(a=>({...a,stocks:a.stocks?.map(s=>({...s}))})),
       ...(this.inventory?{inventory:this.inventory.map(x=>({...x}))}:{}),rngCursor:this.rng.cursor,counters:{...this.counters},ticks:this.elapsed,actions:this.count,outcome:this.code,
+      ...(this.sharedOrdinary?{statusEffects:structuredClone(this.statusEffects),statusEvents:structuredClone(this.statusEvents)}:{}),
       pending:this.pending?structuredClone(this.pending):undefined,blocked:this.blocked?structuredClone(this.blocked):undefined,ready:this.readyActors()};
   }
   readyActors():ReadyState{
@@ -181,6 +198,69 @@ export class BattleRuntime{
     for(let j=0;j<5;j++){const a=this.party[(this.partyCursor+j)%5];if(ready(a)){party=a;break;}}
     const enemy=this.enemies.find(ready);
     return {party:party?.key,enemy:enemy?.key};
+  }
+  private assertStatusCapacity(hits:readonly {target:string;result:HitResult}[]){
+    const allocations=hits.filter(h=>{
+      const s=h.result.status;return s?.kind==='slow'||s?.kind==='periodic-hit'&&s.applied;
+    }).length;
+    if(this.statusEffects.length+allocations>20)
+      throw new Error('Original battle effect pool exhausted (overwrite not migrated)');
+  }
+  private installStatuses(hits:readonly {target:string;result:HitResult}[]){
+    for(const h of hits){
+      const s=h.result.status;
+      if(!s||s.kind!=='slow'&&!(s.kind==='periodic-hit'&&s.applied))continue;
+      const target=[...this.party,...this.enemies].find(a=>a.key===h.target)!;
+      const poolSlot=Array.from({length:20},(_,i)=>i).find(i=>!this.statusEffects.some(e=>e.poolSlot===i));
+      if(poolSlot===undefined)throw new Error('Original effect capacity precondition violated');
+      const e:RuntimeStatusEffect={poolSlot,target:h.target,kind:s.kind,
+        remaining:s.kind==='slow'?s.repeats:s.repeats!,interval:s.kind==='slow'?0:s.interval!,elapsed:0,
+        power:s.kind==='slow'?0:s.power,actionParameter:s.kind==='slow'?0:s.actionParameter};
+      if(s.kind==='slow')target.gaugeRate=this.baseRates.get(target.key)!>>>1;
+      this.statusEffects.push(e);
+      this.statusEvents.push({kind:'allocated',tick:this.elapsed,effect:{...e}});
+    }
+  }
+  /** @32C74 phase5 accumulates elapsed updates. @3397E phase22
+   * decrements and calls 32064; @33B03 phase26 decrements only.
+   * This is the same bounded serial host timing as action completion:
+   * execute the known numeric callback at the timer boundary, not
+   * the unimplemented intervening GF animation frames. */
+  private advanceStatusEffects(){
+    if(!this.statusEffects.length)return;
+    for(const e of this.statusEffects.slice().sort((a,b)=>a.poolSlot-b.poolSlot)){
+      const target=[...this.party,...this.enemies].find(a=>a.key===e.target)!;
+      if(++e.elapsed<Math.max(1,e.interval))continue;
+      const reason=!alive(target)?'target-dead':e.remaining===0?'finished':
+        e.kind==='periodic-hit'&&!((target.statusBits??0)&0x381)?'status-cleared':undefined;
+      if(reason){
+        target.statusBits=((target.statusBits??0)&0xffff0000)>>>0;
+        target.gaugeRate=this.baseRates.get(target.key)!;
+        this.statusEffects=this.statusEffects.filter(x=>x.poolSlot!==e.poolSlot);
+        this.statusEvents.push({kind:'expired',tick:this.elapsed,poolSlot:e.poolSlot,target:e.target,effectKind:e.kind,reason});
+        continue;
+      }
+      e.remaining--;e.elapsed=0;
+      if(e.kind==='periodic-hit'){
+        // 35CBE copies power and level into the effect actor and
+        // zeros 65239; its own HP is irrelevant to 32064. Use an
+        // isolated numeric callback source rather than a live caster.
+        const source=newHitActor({name:'original effect slot',hp:1,maxHp:1,attack:0,defense:0,
+          actionId:0,actionParameter:e.actionParameter,effectMask:0,evadeWord:0,gauge:0});
+        const action:ActionDefinition={id:1,offset:0,animation:0,basePower:e.power,field04:0,field06:0,
+          flags:0x80000000,field0e:0,field10:0,field14:0};
+        const random=this.rng.fork(),formation={sourceProtected:false,targetProtected:!!target.formationBack&&
+          (target.side==='party'?this.party:this.enemies).some(a=>alive(a)&&!a.formationBack)};
+        const result=resolveStockHit(source,target,action,random,this.counters,formation);
+        for(const d of result.random)this.rngAdvance(random,d);
+        Object.assign(target,settleHit(result.target));target.flags=(target.flags&~0x10)>>>0;
+        this.rng=random;this.counters={...result.counters};
+        this.statusEvents.push({kind:'pulse',tick:this.elapsed,poolSlot:e.poolSlot,target:e.target,
+          effectKind:e.kind,remaining:e.remaining,result});
+        this.code=checkOutcome(this.party,this.enemies);
+        if(this.code)return;
+      }
+    }
   }
   /** Advance only until a ready actor appears, so UI cannot skip turns.
    * @31C75 idle gauge arithmetic; scheduling is explicit in this host. */
@@ -197,6 +277,8 @@ export class BattleRuntime{
         a.gauge=advanceGauge(a.gauge,a.gaugeCap,a.gaugeRate);
       }
       this.elapsed++;n++;
+      if(this.sharedOrdinary)this.advanceStatusEffects();
+      if(this.code)break;
     }
     return n;
   }
@@ -225,7 +307,7 @@ export class BattleRuntime{
     if(!source)throw new Error('No ready original party actor');
     const item=items.definition(id),action=this.catalog.action(item.fields[4]),
       area=!!(action.flags&0x10000000),normalized=area?{...action,flags:(action.flags&0xefffffff)>>>0}:action;
-    if(item.kind!=='definition'||item.fields[3]!== (skill?64:128)||!supportsStockHit(normalized))
+    if(item.kind!=='definition'||item.fields[3]!== (skill?64:128)||!supportsStockHit(normalized,true))
       throw new Error('Original numeric stock action shape not migrated');
     const healing=(normalized.flags&0xffff0000)>>>0===0xe2000000;
     if(area&&(healing||targetKey!=='FALL'))throw new Error('Original shared area action needs enemy binding list');
@@ -244,20 +326,22 @@ export class BattleRuntime{
         if(!alive(t)||t.flags&0x80000)continue;
         const formation={sourceProtected:!!caster.formationBack&&this.party.some(a=>alive(a)&&!a.formationBack),
           targetProtected:!!t.formationBack&&draft.some(a=>alive(a)&&!a.formationBack)};
-        const result=resolveStockHit(caster,t,normalized,rng,counters,formation);
+        const result=resolveStockHit(caster,t,normalized,rng,counters,formation,true);
         for(const d of result.random)this.rngAdvance(rng,d);
         counters={...result.counters};Object.assign(caster,result.source);Object.assign(t,result.target);
         hits.push({target:t.key,result});
       }
     }else{
-      const result=resolveStockHit(caster,target!,normalized,rng,counters,this.formation(caster,target!));
+      const result=resolveStockHit(caster,target!,normalized,rng,counters,this.formation(caster,target!),true);
       for(const d of result.random)this.rngAdvance(rng,d);
       counters={...result.counters};Object.assign(caster,result.source);
       hits.push({target:target!.key,result});
     }
     if(!hits.length)throw new Error('No eligible original stock targets');
+    this.assertStatusCapacity(hits);
     Object.assign(source,caster);
     for(const hit of hits)Object.assign([...this.party,...this.enemies].find(a=>a.key===hit.target)!,hit.result.target);
+    this.installStatuses(hits);
     source.gauge=0;
     if(skill)source.mp=mp!-cost;else this.inventory=bag!;
     this.rng=rng;this.counters=counters;
@@ -407,7 +491,7 @@ export class BattleRuntime{
     try{item=items.definition(decision.itemId);action=this.catalog.action(item.fields[4]);}
     catch(e){return block(String(e));}
     const normalizedArea={...action,flags:(action.flags&0xefffffff)>>>0};
-    const numericArea=!!(action.flags&0x10000000)&&supportsStockHit(normalizedArea)&&
+    const numericArea=!!(action.flags&0x10000000)&&supportsStockHit(normalizedArea,this.sharedOrdinary)&&
       ((normalizedArea.flags&0xffff0000)>>>0)!==0xe2000000&&decision.group!=='recovery';
     if(this.sharedOrdinary&&numericArea||!this.sharedOrdinary&&this.sceneId===222&&this.encounterId===4&&source.entityId===558&&decision.group==='second'&&
       item.id===23&&item.name==='流星雨'&&action.id===31&&action.flags===0xb0080008&&action.basePower===6&&action.animation===15){
@@ -417,13 +501,21 @@ export class BattleRuntime{
       const normalized={...action,flags:(action.flags&0xefffffff)>>>0};
       const hits:{target:string;result:HitResult}[]=[];
       let counters={...this.counters};
+      const draft=this.party.map(a=>({...a}));
+      let caster={...source};
       for(const target of targets){
-        const result=resolveStockHit(source,target,normalized,random,counters,this.formation(source,target));
+        const t=this.sharedOrdinary?draft.find(a=>a.key===target.key)!:target;
+        const formation=this.sharedOrdinary?{sourceProtected:!!caster.formationBack&&this.enemies.some(a=>alive(a)&&!a.formationBack),
+          targetProtected:!!t.formationBack&&draft.some(a=>alive(a)&&!a.formationBack)}:this.formation(source,target);
+        const result=resolveStockHit(this.sharedOrdinary?caster:source,t,normalized,random,counters,formation,this.sharedOrdinary);
         for(const d of result.random)this.rngAdvance(random,d);
-        counters={...result.counters};hits.push({target:target.key,result});
+        counters={...result.counters};if(this.sharedOrdinary){Object.assign(caster,result.source);Object.assign(t,result.target);}hits.push({target:target.key,result});
       }
       if(!hits.length)throw new Error('No eligible original all-party targets');
+      try{this.assertStatusCapacity(hits);}catch(e){return block(String(e));}
+      if(this.sharedOrdinary)Object.assign(source,caster);
       for(const hit of hits)Object.assign(this.party.find(p=>p.key===hit.target)!,hit.result.target);
+      if(this.sharedOrdinary)this.installStatuses(hits);
       source.gauge=0;source.stocks=remaining;source.effectMarker=decision.group==='second'?(source.effectMarker&0xfbffffff)>>>0:(source.effectMarker|0x04000000)>>>0;
       this.rng=random;this.counters=counters;
       this.pending={source:source.key,target:'ABCD',result:hits[0].result,areaHits:hits,decision,
@@ -431,7 +523,7 @@ export class BattleRuntime{
       this.count++;
       return {kind:'action',action:structuredClone(this.pending)};
     }
-    if(!supportsStockHit(action))return block(`Selected item ${item.id} (${item.name}), action ${action.id}, flags 0x${action.flags.toString(16)} not migrated`);
+    if(!supportsStockHit(action,this.sharedOrdinary))return block(`Selected item ${item.id} (${item.name}), action ${action.id}, flags 0x${action.flags.toString(16)} not migrated`);
     const healing=((action.flags&0xffff0000)>>>0)===0xe2000000;
     if(healing!==(decision.group==='recovery'))return block('Unsupported recovery/target group combination');
     // @35592 first calls @356DA even for a low-HP recovery choice; @353BB
@@ -439,11 +531,13 @@ export class BattleRuntime{
     const selection=this.selectEnemyTarget(random);
     const target=healing?source:selection.target;
     const remaining=consumeEnemyStock(source.stocks!,decision);
-    const result=resolveStockHit(source,target,action,random,this.counters,this.formation(source,target));
+    const result=resolveStockHit(source,target,action,random,this.counters,this.formation(source,target),this.sharedOrdinary);
+    try{this.assertStatusCapacity([{target:target.key,result}]);}catch(e){return block(String(e));}
     // Replay/validate draws before committing the isolated battle state.
     for(const d of result.random)this.rngAdvance(random,d);
     Object.assign(source,result.source);
     Object.assign(target,result.target);
+    if(this.sharedOrdinary)this.installStatuses([{target:target.key,result}]);
     source.gauge=0;source.stocks=remaining;
     source.effectMarker=decision.group==='second'?(source.effectMarker&0xfbffffff)>>>0:(source.effectMarker|0x04000000)>>>0;
     this.rng=random;this.counters={...result.counters};this.fallbackCursor=selection.fallback;

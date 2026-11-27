@@ -1,6 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import {OriginalRandom,readRandomStream} from '../src/core/battle/OriginalRandom.js';
-import {newHitActor,resolvePhysicalHit,resolveStockHit,settleHit,type HitActor} from '../src/core/battle/PhysicalHit.js';
+import {newHitActor,resolvePhysicalHit,resolveStockHit,supportsStockHit,settleHit,type HitActor} from '../src/core/battle/PhysicalHit.js';
 import type {ActionDefinition} from '../src/core/battle/BattleCatalog.js';
 
 const action:ActionDefinition={id:1,offset:0,animation:1,basePower:0,field04:0,field06:0,flags:0x84000000,field0e:1071,field10:0,field14:4};
@@ -120,4 +120,43 @@ describe('Original formation protection before random bonus',()=>{
    const q=resolveStockHit(actor(),actor(),stock,rng(5),counters(),{sourceProtected:false,targetProtected:false});
    expect(q.amount).toBe(21);expect(q.nextCursor).toBe(4);
  });
+});
+
+describe('Original ORC status dispatch subset',()=>{
+  const stock=(flags:number,field10:number,power=1):ActionDefinition=>({...action,id:80,flags,field10,basePower:power});
+  it('35A40 consumes bonus then mod3, divides gauge by eight only on a nonzero roll, and never subtracts HP',()=>{
+    const s=actor(),t=actor({gauge:999}),a=stock(0xa0020000,3),r=rng(5,2),before={...t};
+    expect(supportsStockHit(a)).toBe(false);expect(supportsStockHit(a,true)).toBe(true);
+    const hit=resolveStockHit(s,t,a,r,counters(),undefined,true);
+    expect(hit.status).toEqual({kind:'gauge-reduce',selector:3,roll:2,before:999,after:124});
+    expect(hit.random.map(x=>x.divisor)).toEqual([11,3]);expect(hit.kind).toBe('noop');
+    expect(hit.target.hp).toBe(100);expect(hit.target.shownHp).toBe(100);expect(hit.target.gauge).toBe(124);
+    expect(hit.target.flags).toBe(t.flags);expect(t).toEqual(before);expect(r.cursor).toBe(0);
+    const miss=resolveStockHit(s,t,a,rng(5,0),counters(),undefined,true);
+    expect(miss.target.gauge).toBe(999);expect(miss.kind).toBe('noop');expect(miss.random.length).toBe(2);
+  });
+  it('3597F consumes the original two-stage rolls and retains the initial HP hit, with a separate periodic effect',()=>{
+    const a=stock(0xa0420000,1,13),hit=resolveStockHit(actor(),actor(),a,rng(5,2,37),counters(),undefined,true);
+    expect(hit.status).toEqual({kind:'periodic-hit',selector:1,roll:2,applied:true,power:13,actionParameter:18,repeats:3,interval:237});
+    expect(hit.random.map(x=>x.divisor)).toEqual([11,3,100]);expect(hit.amount).toBe(19);expect(hit.target.statusBits).toBe(1);
+    expect(settleHit(hit.target).hp).toBe(81);
+    const no=resolveStockHit(actor(),actor(),a,rng(5,0),counters(),undefined,true);
+    expect(no.status?.kind).toBe('periodic-hit');expect(no.target.statusBits).toBe(undefined);expect(no.random.length).toBe(2);
+  });
+  it('35C67 consumes but discards mod120, marks bit11, and requests 200 effect callbacks without HP damage',()=>{
+    const hit=resolveStockHit(actor(),actor(),stock(0xa0020000,12),rng(2,119),counters(),undefined,true);
+    expect(hit.status).toEqual({kind:'slow',selector:12,discardedRoll:119,repeats:200});
+    expect(hit.target.statusBits).toBe(0x800);expect(hit.kind).toBe('noop');
+    expect(hit.target.hp).toBe(100);expect(hit.random.map(x=>x.divisor)).toEqual([11,120]);
+  });
+  it('uses source rather than target status for 35967, skips selector dispatch if random suppression remains set, and rejects unknown selectors',()=>{
+    const a=stock(0xa0420000,1,8);
+    const inhibited=resolveStockHit(actor({statusBits:1}),actor(),a,rng(2,1,30),counters(),undefined,true);
+    expect(inhibited.status).toEqual({kind:'source-inhibited',selector:1});expect(inhibited.random.length).toBe(1);expect(inhibited.amount).toBe(11);
+    const duplicate=resolveStockHit(actor(),actor({statusBits:1}),a,rng(2,1,30),counters(),undefined,true);
+    expect(duplicate.status?.kind).toBe('periodic-hit');expect(duplicate.random.length).toBe(3);
+    const suppressed=resolveStockHit(actor(),actor(),a,rng(2,1,30),{...counters(),suppressRandom:true},undefined,true);
+    expect(suppressed.status).toBe(undefined);expect(suppressed.random.length).toBe(0);expect(suppressed.amount).toBe(8);
+    expect(()=>resolveStockHit(actor(),actor(),stock(0xa0020000,2),rng(0),counters(),undefined,true)).toThrow();
+  });
 });

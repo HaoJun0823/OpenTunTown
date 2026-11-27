@@ -135,3 +135,6 @@ shared-ordinary按原binding/action/status形状而非剧情ID，接通当前队
 
 ## Batch 88
 RetreatPathRuntime通用原语提升至core，原33C61 raw modulo与marked path/零footprint、末端释放、33DEE最终target写回，非DOS动画计时。 详见 MIGRATION-88.md。
+
+## Batch 89
+原31133/325A3/35929 selector1/3/12分派及35CBE/3397E/33B03有界临时效果。独立status bits、20槽、原RNG、周期与清理。串行数值边界不等于DOS动画帧。 详见 MIGRATION-89.md。

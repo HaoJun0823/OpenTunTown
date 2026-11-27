@@ -1,4 +1,4 @@
-# 架构契约（Batch 88）
+# 架构契约（Batch 89）
 
 ## 目标与依赖
 
@@ -90,3 +90,6 @@ ChnaBattleSession绑定真实1F请求和BattleRuntime shared-ordinary数据形�
 
 ## Batch 88 原普通战败与混合幸存者
 47/25原败北raw byte撤退及有界恢复，原41次败北中40完成@@，781数值路径步、1次原target最终写回；两份真实原ORC混合胜利。原2D WAV资源请求，415组344提交47暂停。仍缺特殊状态、非战斗演员battle演出、0HP再入战、全DOS数组/计时及通用玩家入口。详见 MIGRATION-88.md。
+
+## Batch 89 原战斗状态
+selector1/3/12与原ORC flag、RNG、20槽有界效果池，47原请求均获得战果、46原败北提交；159行动、原201/253/304长时验证24行动990数值update、重复3次及到期。仍缺非战斗演员battle演出、0HP再入战、其它状态和完整并发/GF调度、玩家入口。详见 MIGRATION-89.md。

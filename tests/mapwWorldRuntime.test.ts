@@ -781,14 +781,15 @@ describe('Native CHNA five-slot party and presentation services',()=>{
    expect(q.events[0].kind).toBe('clock');expect(seed.worldSubtick).toBe(17);
    const missing=rt.chnaCommand(s,5,0x60,[]);expect(missing.kind).toBe('blocked');expect(missing.state).toBe(s);
  });
- function combatResources(options:{defeat?:boolean;area?:boolean;special?:boolean;mixed?:boolean}={}):SharedBattleResources{
-   const action=(id:number):ActionDefinition=>({id,offset:0,animation:1,basePower:id===1?0:10,field04:0,field06:0,
-     flags:id===1?0x84000000:id===2?0xe2000000:id===3?0xb0080002:0x80000002,field0e:0,field10:0,field14:0});
+ function combatResources(options:{defeat?:boolean;area?:boolean;special?:boolean;mixed?:boolean;status?:'periodic'|'slow'}={}):SharedBattleResources{
+   const action=(id:number):ActionDefinition=>({id,offset:0,animation:1,basePower:id===1?0:id===4||id===5?1:10,field04:0,field06:0,
+     flags:id===1?0x84000000:id===2?0xe2000000:id===3?0xb0080002:id===4?0xa0420000:id===5?0xa0020000:0x80000002,
+     field0e:0,field10:id===4?1:id===5?12:0,field14:0});
    const enc:EncounterDefinition={id:77,offset:0,partyDirection:6,enemyDirection:4,rawHeader:[6,4,0,0,pos(1,1),0,3],
      partyPositions:[pos(3,4),pos(3,5),pos(4,4),pos(3,6),pos(3,7)],alternatePartyPositions:[],
      bindings:(options.area?[7,8]:[7]).map((id,i)=>({entityId:id,targetOffset:pos(6,4+i),flags:options.special?4:i?0x1000000:0,
        definition:{offset:0,definitionId:id,name:'synthetic',animation:1,attack:options.defeat?100:1,defense:0,
-       gaugeRate:options.defeat?1000:options.mixed?100:1,normalAction:1,actionParameter:1,effectMask:0,hp:2,maxHp:2,
+       gaugeRate:options.defeat?1000:options.mixed?100:options.status?8:1,normalAction:1,actionParameter:1,effectMask:0,hp:options.status?100:2,maxHp:options.status?100:2,
        rawDwords:Array(8).fill(0),field36:4,field38:12}}))};
    const catalog={encounter:(id:number)=>{if(id!==77)throw new Error('wrong encounter');return enc;},action,
      growth:()=>({rows:()=>[
@@ -796,13 +797,13 @@ describe('Native CHNA five-slot party and presentation services',()=>{
        {level:2,experience:2,hp:23,mp:7,attack:31,defense:7,rate:80,field0c:0,learnItem:9},
        {level:3,experience:59999,hp:23,mp:7,attack:31,defense:7,rate:80,field0c:0,learnItem:6}
      ]})} as unknown as BattleCatalog;
-   const items={definition:(id:number)=>{const fields=Array(13).fill(0);fields[3]=id===331?128:id===10?64:0;
-      fields[4]=id===331?2:id===10?3:1;return {id,name:'synthetic',kind:'definition',fields};}} as unknown as ItemCatalog;
+   const items={definition:(id:number)=>{const fields=Array(13).fill(0);fields[3]=id===331||id===302||id===253?128:id===10?64:0;
+      fields[4]=id===331?2:id===10?3:id===302?4:id===253?5:1;return {id,name:'synthetic',kind:'definition',fields};}} as unknown as ItemCatalog;
    return {catalog,items,registers:{enemyGaugeCap:999,slots:Array.from({length:5},()=>({gaugeCap:999,evadeWord:0,runtimeFlags:0,persistentFlags:0}))}};
  }
- function combatFixture(words:number[],defeat=false,loss=[0x0b,99,1,0x47,0x25,0x4040],follower=false){
+ function combatFixture(words:number[],defeat=false,loss=[0x0b,99,1,0x47,0x25,0x4040],follower=false,statusStock=false){
    const {rt,s}=fixture([0x4040]),p=party();
-   const lead=p.slots[4];lead.hp=defeat?1:21;lead.mp=5;lead.base=[30,6,80];lead.calculated=[30,6,80];lead.skills=[10,0,6];
+   const lead=p.slots[4];lead.hp=defeat?1:21;lead.mp=5;lead.base=statusStock?[0,6,8]:[30,6,80];lead.calculated=lead.base.slice() as typeof lead.base;lead.skills=[10,0,6];
    let start=s;
    if(follower){
      p.count=1;p.slots[0].id=9;p.slots[0].hp=1;p.followers=[{id:9,animation:1,behavior:0,conversation:0,contactWord:0,delayWord:0}];
@@ -811,7 +812,7 @@ describe('Native CHNA five-slot party and presentation services',()=>{
      start=activated.state;start.pendingScript=request;
    }
    const ch=new Map([[0,chapter78([words,loss])]]);
-   const initial=createScriptState(100);initial.inventory=[{id:331,count:2}];
+   const initial=createScriptState(100);initial.inventory=statusStock?[{id:253,count:1}]:[{id:331,count:2}];
    const vm=new ChnaWorldSession(rt,start,ch,initial,{player,party:p,controls:{control:4}});
    return {vm,s:start,initial,p};
  }
@@ -883,6 +884,30 @@ describe('Native CHNA five-slot party and presentation services',()=>{
      const e=vm.resumeBattle();expect(e.kind).toBe(loss.length===2&&loss[0]===0x47?'end':'stopped');
      expect(()=>vm.finish()).toThrow();expect(s.globals.flags).toEqual([]);expect(record(s,5).field08).toBe(0);
    }
+ });
+ it('allocates a slow effect separately from the target, consumes the stock once and restores the original rate on expiry',()=>{
+   const {vm}=combatFixture([0x1f,77,1,0x46,0x48,0x4040],false,undefined,false,true);
+   vm.run();const b=vm.beginBattle(combatResources({status:'slow'}));b.advance();
+   const before=b.snapshot;expect(before.enemies[0].gaugeRate).toBe(8);
+   const action=b.item(253,'E0');expect(action.result.kind).toBe('noop');
+   expect(action.result.status?.kind).toBe('slow');b.complete();
+   let s=b.snapshot;expect(s.enemies[0].gaugeRate).toBe(4);expect(s.enemies[0].hp).toBe(100);
+   expect(s.inventory).toEqual([]);expect(s.statusEffects?.[0].remaining).toBe(200);expect(s.enemies[0].statusBits).toBe(0x800);
+   // The original serial host advances idle update counters only
+   // until a ready actor. Use ordinary low-attack actions to service
+   // those boundaries, not a manual write to the effect duration.
+   for(let n=0;n<30&&b.snapshot.statusEffects?.length&&!b.snapshot.outcome;n++){
+     b.advance(10000);s=b.snapshot;
+     if(s.outcome||!s.statusEffects?.length)break;
+     if(s.ready.party){
+       b.attack('E0');b.complete();
+     }else if(s.ready.enemy){b.enemy();b.complete();}
+     else throw new Error('No original ready actor');
+   }
+   expect(b.snapshot.statusEffects?.length).toBe(0);
+   expect(b.snapshot.enemies[0].gaugeRate).toBe(8);expect(b.snapshot.enemies[0].statusBits).toBe(0);
+   expect(b.snapshot.enemies[0].hp).toBe(100);
+   expect(b.snapshot.statusEvents?.map(e=>e.kind)).toEqual(['allocated','expired']);
  });
  it('rejects unsupported binding flags, unfinished or missing reward restoration atomically',()=>{
    const {vm,s}=combatFixture([0x1f,77,1,0x48,0x4040]);

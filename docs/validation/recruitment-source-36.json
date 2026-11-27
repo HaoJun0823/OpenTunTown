@@ -1,0 +1,1393 @@
+{
+  "policy": "Static original branch verification, numerical recruitment seed only; not a natural recruitment execution",
+  "scene": 200,
+  "header": 58358,
+  "regions": [
+    {
+      "index": 15,
+      "left": 102,
+      "top": 20,
+      "right": 102,
+      "bottom": 28,
+      "word": 134217966,
+      "action": {
+        "kind": "script",
+        "scriptId": 238
+      }
+    },
+    {
+      "index": 16,
+      "left": 86,
+      "top": 16,
+      "right": 86,
+      "bottom": 28,
+      "word": 134217967,
+      "action": {
+        "kind": "script",
+        "scriptId": 239
+      }
+    },
+    {
+      "index": 17,
+      "left": 185,
+      "top": 19,
+      "right": 185,
+      "bottom": 28,
+      "word": 134217970,
+      "action": {
+        "kind": "script",
+        "scriptId": 242
+      }
+    }
+  ],
+  "entry": {
+    "kind": "jump",
+    "offset": 10834,
+    "target": 502,
+    "nextOffset": 10838
+  },
+  "globalScript502": {
+    "chapter": 5,
+    "index": 2,
+    "offset": 25031
+  },
+  "branchConditions": {
+    "flag0": false,
+    "flag309": true,
+    "flag310": true,
+    "flag311": false
+  },
+  "recruitmentBranch": {
+    "start": 26891,
+    "end": 28896,
+    "instructionCount": 160,
+    "dialogues": 22,
+    "notice": "大米正式加入行列！",
+    "join": {
+      "kind": "command",
+      "opcode": 67,
+      "offset": 28802,
+      "operands": [
+        435,
+        381
+      ],
+      "name": "Recruit scene actor into party",
+      "nextOffset": 28808
+    },
+    "sets315": {
+      "kind": "command",
+      "opcode": 11,
+      "offset": 28864,
+      "operands": [
+        315,
+        1
+      ],
+      "name": "Set event flag",
+      "nextOffset": 28870
+    },
+    "trace": [
+      {
+        "kind": "command",
+        "offset": 26891,
+        "opcode": 11,
+        "operands": [
+          311,
+          1
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 26897,
+        "opcode": 41,
+        "operands": [
+          4
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 26901,
+        "opcode": 28,
+        "operands": [
+          1,
+          1044
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 26907,
+        "opcode": 86,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 26911,
+        "opcode": 15,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 26913,
+        "opcode": 42,
+        "operands": [
+          24,
+          4,
+          0,
+          0,
+          0,
+          1,
+          255,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "dialogue",
+        "offset": 26935,
+        "opcode": 27
+      },
+      {
+        "kind": "command",
+        "offset": 26953,
+        "opcode": 28,
+        "operands": [
+          1,
+          1044
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 26959,
+        "opcode": 21,
+        "operands": [
+          400,
+          32778,
+          435,
+          6
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 26969,
+        "opcode": 28,
+        "operands": [
+          435,
+          33023
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 26975,
+        "opcode": 60,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 26977,
+        "opcode": 66,
+        "operands": [
+          50
+        ]
+      },
+      {
+        "kind": "dialogue",
+        "offset": 26981,
+        "opcode": 29
+      },
+      {
+        "kind": "command",
+        "offset": 27005,
+        "opcode": 66,
+        "operands": [
+          0
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27009,
+        "opcode": 21,
+        "operands": [
+          400,
+          32776,
+          435,
+          0
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27019,
+        "opcode": 28,
+        "operands": [
+          435,
+          248
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27025,
+        "opcode": 82,
+        "operands": [
+          435,
+          65535,
+          65496
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27033,
+        "opcode": 83,
+        "operands": [
+          435
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27037,
+        "opcode": 30,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 27039,
+        "opcode": 30,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 27041,
+        "opcode": 30,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 27043,
+        "opcode": 33,
+        "operands": [
+          435,
+          27053
+        ]
+      },
+      {
+        "kind": "jump",
+        "offset": 27049,
+        "target": 27033,
+        "nextOffset": 27053
+      },
+      {
+        "kind": "command",
+        "offset": 27053,
+        "opcode": 21,
+        "operands": [
+          400,
+          32779,
+          435,
+          2
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27063,
+        "opcode": 28,
+        "operands": [
+          435,
+          33022
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27069,
+        "opcode": 28,
+        "operands": [
+          1,
+          1124
+        ]
+      },
+      {
+        "kind": "dialogue",
+        "offset": 27075,
+        "opcode": 27
+      },
+      {
+        "kind": "command",
+        "offset": 27117,
+        "opcode": 28,
+        "operands": [
+          1,
+          14
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27123,
+        "opcode": 28,
+        "operands": [
+          1,
+          85
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27129,
+        "opcode": 28,
+        "operands": [
+          435,
+          255
+        ]
+      },
+      {
+        "kind": "dialogue",
+        "offset": 27135,
+        "opcode": 29
+      },
+      {
+        "kind": "command",
+        "offset": 27197,
+        "opcode": 28,
+        "operands": [
+          435,
+          33022
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27203,
+        "opcode": 28,
+        "operands": [
+          1,
+          82
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27209,
+        "opcode": 86,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27213,
+        "opcode": 86,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "dialogue",
+        "offset": 27217,
+        "opcode": 27
+      },
+      {
+        "kind": "command",
+        "offset": 27253,
+        "opcode": 28,
+        "operands": [
+          1,
+          82
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27259,
+        "opcode": 28,
+        "operands": [
+          435,
+          255
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27265,
+        "opcode": 86,
+        "operands": [
+          435
+        ]
+      },
+      {
+        "kind": "dialogue",
+        "offset": 27269,
+        "opcode": 29
+      },
+      {
+        "kind": "command",
+        "offset": 27295,
+        "opcode": 28,
+        "operands": [
+          1,
+          1131
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27301,
+        "opcode": 86,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27305,
+        "opcode": 86,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27309,
+        "opcode": 28,
+        "operands": [
+          435,
+          33014
+        ]
+      },
+      {
+        "kind": "dialogue",
+        "offset": 27315,
+        "opcode": 29
+      },
+      {
+        "kind": "command",
+        "offset": 27393,
+        "opcode": 28,
+        "operands": [
+          1,
+          1131
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27399,
+        "opcode": 86,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "dialogue",
+        "offset": 27403,
+        "opcode": 29
+      },
+      {
+        "kind": "command",
+        "offset": 27457,
+        "opcode": 28,
+        "operands": [
+          1,
+          1131
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27463,
+        "opcode": 28,
+        "operands": [
+          435,
+          33022
+        ]
+      },
+      {
+        "kind": "dialogue",
+        "offset": 27469,
+        "opcode": 29
+      },
+      {
+        "kind": "command",
+        "offset": 27549,
+        "opcode": 28,
+        "operands": [
+          1,
+          33899
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27555,
+        "opcode": 86,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27559,
+        "opcode": 86,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27563,
+        "opcode": 86,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27567,
+        "opcode": 28,
+        "operands": [
+          435,
+          33020
+        ]
+      },
+      {
+        "kind": "dialogue",
+        "offset": 27573,
+        "opcode": 29
+      },
+      {
+        "kind": "command",
+        "offset": 27639,
+        "opcode": 28,
+        "operands": [
+          435,
+          238
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27645,
+        "opcode": 86,
+        "operands": [
+          435
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27649,
+        "opcode": 86,
+        "operands": [
+          435
+        ]
+      },
+      {
+        "kind": "dialogue",
+        "offset": 27653,
+        "opcode": 29
+      },
+      {
+        "kind": "command",
+        "offset": 27705,
+        "opcode": 28,
+        "operands": [
+          1,
+          33899
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27711,
+        "opcode": 28,
+        "operands": [
+          435,
+          33022
+        ]
+      },
+      {
+        "kind": "dialogue",
+        "offset": 27717,
+        "opcode": 29
+      },
+      {
+        "kind": "command",
+        "offset": 27763,
+        "opcode": 28,
+        "operands": [
+          435,
+          255
+        ]
+      },
+      {
+        "kind": "dialogue",
+        "offset": 27769,
+        "opcode": 29
+      },
+      {
+        "kind": "command",
+        "offset": 27813,
+        "opcode": 28,
+        "operands": [
+          435,
+          33022
+        ]
+      },
+      {
+        "kind": "dialogue",
+        "offset": 27819,
+        "opcode": 27
+      },
+      {
+        "kind": "command",
+        "offset": 27863,
+        "opcode": 28,
+        "operands": [
+          1,
+          33899
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27869,
+        "opcode": 86,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27873,
+        "opcode": 86,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27877,
+        "opcode": 86,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27881,
+        "opcode": 86,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "dialogue",
+        "offset": 27885,
+        "opcode": 27
+      },
+      {
+        "kind": "command",
+        "offset": 27921,
+        "opcode": 28,
+        "operands": [
+          1,
+          1131
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27927,
+        "opcode": 86,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27931,
+        "opcode": 86,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27935,
+        "opcode": 86,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27939,
+        "opcode": 28,
+        "operands": [
+          435,
+          33014
+        ]
+      },
+      {
+        "kind": "dialogue",
+        "offset": 27945,
+        "opcode": 29
+      },
+      {
+        "kind": "command",
+        "offset": 27989,
+        "opcode": 28,
+        "operands": [
+          1,
+          32851
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 27995,
+        "opcode": 35,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28011,
+        "opcode": 15,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 28013,
+        "opcode": 15,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 28015,
+        "opcode": 35,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28033,
+        "opcode": 15,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 28035,
+        "opcode": 15,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 28037,
+        "opcode": 35,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28057,
+        "opcode": 15,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 28059,
+        "opcode": 15,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 28061,
+        "opcode": 35,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28083,
+        "opcode": 15,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 28085,
+        "opcode": 15,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 28087,
+        "opcode": 35,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28113,
+        "opcode": 15,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 28115,
+        "opcode": 15,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 28117,
+        "opcode": 35,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28145,
+        "opcode": 15,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 28147,
+        "opcode": 15,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 28149,
+        "opcode": 35,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28181,
+        "opcode": 15,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 28183,
+        "opcode": 15,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 28185,
+        "opcode": 35,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28219,
+        "opcode": 15,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 28221,
+        "opcode": 15,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 28223,
+        "opcode": 35,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28259,
+        "opcode": 15,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 28261,
+        "opcode": 15,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 28263,
+        "opcode": 35,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28301,
+        "opcode": 15,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 28303,
+        "opcode": 15,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 28305,
+        "opcode": 35,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28345,
+        "opcode": 15,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 28347,
+        "opcode": 15,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 28349,
+        "opcode": 35,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28391,
+        "opcode": 15,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 28393,
+        "opcode": 15,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 28395,
+        "opcode": 35,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28441,
+        "opcode": 15,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 28443,
+        "opcode": 15,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 28445,
+        "opcode": 28,
+        "operands": [
+          1,
+          32851
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28451,
+        "opcode": 35,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28499,
+        "opcode": 15,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 28501,
+        "opcode": 65,
+        "operands": [
+          1800
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28505,
+        "opcode": 36,
+        "operands": [
+          435
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28509,
+        "opcode": 36,
+        "operands": [
+          1
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28513,
+        "opcode": 28,
+        "operands": [
+          1,
+          83
+        ]
+      },
+      {
+        "kind": "dialogue",
+        "offset": 28519,
+        "opcode": 27
+      },
+      {
+        "kind": "command",
+        "offset": 28547,
+        "opcode": 28,
+        "operands": [
+          435,
+          33022
+        ]
+      },
+      {
+        "kind": "dialogue",
+        "offset": 28553,
+        "opcode": 27
+      },
+      {
+        "kind": "command",
+        "offset": 28587,
+        "opcode": 28,
+        "operands": [
+          435,
+          255
+        ]
+      },
+      {
+        "kind": "dialogue",
+        "offset": 28593,
+        "opcode": 29
+      },
+      {
+        "kind": "command",
+        "offset": 28653,
+        "opcode": 28,
+        "operands": [
+          435,
+          33910
+        ]
+      },
+      {
+        "kind": "dialogue",
+        "offset": 28659,
+        "opcode": 29
+      },
+      {
+        "kind": "command",
+        "offset": 28691,
+        "opcode": 28,
+        "operands": [
+          435,
+          247
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28697,
+        "opcode": 28,
+        "operands": [
+          1,
+          32851
+        ]
+      },
+      {
+        "kind": "dialogue",
+        "offset": 28703,
+        "opcode": 27
+      },
+      {
+        "kind": "command",
+        "offset": 28717,
+        "opcode": 44,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 28719,
+        "opcode": 46,
+        "operands": [
+          3
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28723,
+        "opcode": 46,
+        "operands": [
+          4
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28727,
+        "opcode": 46,
+        "operands": [
+          5
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28731,
+        "opcode": 45,
+        "operands": [
+          3,
+          235,
+          3,
+          1
+        ]
+      },
+      {
+        "kind": "dialogue",
+        "offset": 28741,
+        "opcode": 53
+      },
+      {
+        "kind": "command",
+        "offset": 28776,
+        "opcode": 65,
+        "operands": [
+          800
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28780,
+        "opcode": 52,
+        "operands": [
+          71,
+          0,
+          3400
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28788,
+        "opcode": 52,
+        "operands": [
+          0,
+          62,
+          3400
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28796,
+        "opcode": 28,
+        "operands": [
+          1,
+          23
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28802,
+        "opcode": 67,
+        "operands": [
+          435,
+          381
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28808,
+        "opcode": 21,
+        "operands": [
+          400,
+          32776,
+          465,
+          2
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28818,
+        "opcode": 21,
+        "operands": [
+          400,
+          32776,
+          466,
+          2
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28828,
+        "opcode": 21,
+        "operands": [
+          400,
+          32779,
+          466,
+          6
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28838,
+        "opcode": 28,
+        "operands": [
+          465,
+          279
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28844,
+        "opcode": 28,
+        "operands": [
+          466,
+          289
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28850,
+        "opcode": 86,
+        "operands": [
+          466
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28854,
+        "opcode": 86,
+        "operands": [
+          466
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28858,
+        "opcode": 86,
+        "operands": [
+          466
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28862,
+        "opcode": 15,
+        "operands": []
+      },
+      {
+        "kind": "command",
+        "offset": 28864,
+        "opcode": 11,
+        "operands": [
+          315,
+          1
+        ]
+      },
+      {
+        "kind": "command",
+        "offset": 28870,
+        "opcode": 42,
+        "operands": [
+          4,
+          0,
+          0,
+          0,
+          0,
+          4095,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "jump",
+        "offset": 28892,
+        "target": 26867,
+        "nextOffset": 28896
+      }
+    ]
+  },
+  "originalSave": {
+    "scene": 498,
+    "flags": [
+      {
+        "id": 309,
+        "set": true
+      },
+      {
+        "id": 310,
+        "set": true
+      },
+      {
+        "id": 311,
+        "set": true
+      },
+      {
+        "id": 315,
+        "set": false
+      },
+      {
+        "id": 525,
+        "set": false
+      }
+    ],
+    "follower": {
+      "rosterIndex": 0,
+      "entityId": 435,
+      "animation": 247,
+      "conversation": 0,
+      "field18": 0,
+      "field11": 258,
+      "field12": 381,
+      "type": 17
+    }
+  },
+  "defaults": {
+    "entityId": 435,
+    "level": 1,
+    "experience": 0,
+    "field6D871": 202,
+    "field6D8AD": 2
+  },
+  "profile": {
+    "entityId": 435,
+    "level": 1,
+    "experience": 0,
+    "field6D871": 202,
+    "field6D8AD": 2,
+    "hp": 19,
+    "maxHp": 19,
+    "mp": 5,
+    "maxMp": 5,
+    "base": [
+      6,
+      4,
+      20
+    ],
+    "equipment": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "calculated": [
+      6,
+      4,
+      20
+    ],
+    "actionId": 1,
+    "effectMask": 0
+  },
+  "verifiedSavedStats": true
+}

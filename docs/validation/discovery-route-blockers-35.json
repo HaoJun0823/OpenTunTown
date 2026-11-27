@@ -1,0 +1,65 @@
+{
+  "policy": "Original static lead 3x1 collision connected component; not original DOS input reachability. No new portals or coordinates enabled.",
+  "maps": [
+    {
+      "sceneId": 205,
+      "header": 61322,
+      "connectedAnchors": 122,
+      "discoverySlots": [
+        10,
+        11,
+        12
+      ],
+      "allExactAnchorsOutsideComponent": true
+    },
+    {
+      "sceneId": 262,
+      "header": 47538,
+      "connectedAnchors": 382,
+      "discoverySlotCount": 18,
+      "allExactAnchorsOutsideComponent": true
+    },
+    {
+      "sceneId": 202,
+      "header": 58358,
+      "connectedAnchors": 2225,
+      "apple": {
+        "slot": 73,
+        "anchor": [
+          43,
+          25
+        ],
+        "reference": 876,
+        "itemId": 323,
+        "staticReachable": true
+      },
+      "westBranchProbes": [
+        {
+          "reference": 238,
+          "result": "end; no state change"
+        },
+        {
+          "reference": 239,
+          "result": "stops at opcode 0x38 after dialogue, chapter5"
+        },
+        {
+          "reference": 247,
+          "result": "stops at opcode 0x52 chapter2 +0x47B3 without cinematic movement context"
+        }
+      ]
+    }
+  ],
+  "adjacentPortalProbes": [
+    {
+      "sceneId": 237,
+      "name": "豬舍",
+      "discoveryExactAnchorsReachable": 0
+    },
+    {
+      "sceneId": 203,
+      "name": "幽浮電氣行",
+      "regionIssue": "Reversed trigger rectangle 8"
+    }
+  ],
+  "decision": "Do not bypass original intervening scripts, permit inaccessible anchors or expand committed map boundaries for this batch."
+}

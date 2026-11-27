@@ -1,0 +1,142 @@
+{
+  "scope": "Original CHNA scripts with explicit isolated scene/lead/RNG test seed. Only walked path steps count as movement, no DOS visual differential or battle result.",
+  "rows": [
+    {
+      "scene": 156,
+      "slot": 14,
+      "reference": 109,
+      "result": "end",
+      "committed": true,
+      "updates": 13,
+      "draws": 41,
+      "paths": [
+        {
+          "slot": 11,
+          "id": 395,
+          "start": 18656,
+          "target": 17428,
+          "moves": 34
+        },
+        {
+          "slot": 4,
+          "id": 1,
+          "start": 18156,
+          "target": 17868,
+          "moves": 41
+        }
+      ],
+      "places": [
+        {
+          "kind": "place",
+          "slot": 11,
+          "from": 17428,
+          "to": 17428,
+          "reason": "path-end"
+        },
+        {
+          "kind": "place",
+          "slot": 11,
+          "from": 17428,
+          "to": 17428,
+          "reason": "path-end"
+        },
+        {
+          "kind": "place",
+          "slot": 11,
+          "from": 17428,
+          "to": 17428,
+          "reason": "path-end"
+        },
+        {
+          "kind": "place",
+          "slot": 4,
+          "from": 17868,
+          "to": 17868,
+          "reason": "explicit-target"
+        }
+      ],
+      "flags": [
+        142,
+        146
+      ],
+      "lead": {
+        "offset": 17868,
+        "width": 3,
+        "height": 1
+      },
+      "traceLength": 264,
+      "opcodes": [
+        11,
+        12,
+        15,
+        16,
+        21,
+        28,
+        29,
+        30,
+        33,
+        41,
+        52,
+        56,
+        57,
+        58,
+        59,
+        82,
+        83,
+        16448
+      ]
+    },
+    {
+      "scene": 78,
+      "slot": 29,
+      "reference": 130,
+      "result": "battle",
+      "encounter": 20,
+      "committed": false,
+      "updates": 24,
+      "draws": 0,
+      "paths": [
+        {
+          "slot": 29,
+          "id": 473,
+          "start": 9724,
+          "target": 10280,
+          "moves": 81
+        }
+      ],
+      "places": [
+        {
+          "kind": "place",
+          "slot": 29,
+          "from": 10280,
+          "to": 10280,
+          "reason": "path-end"
+        }
+      ],
+      "flags": [
+        37
+      ],
+      "lead": {
+        "offset": 10300,
+        "width": 3,
+        "height": 1
+      },
+      "traceLength": 136,
+      "opcodes": [
+        11,
+        12,
+        16,
+        21,
+        28,
+        29,
+        30,
+        31,
+        33,
+        42,
+        82,
+        83,
+        85
+      ]
+    }
+  ]
+}

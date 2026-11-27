@@ -1,0 +1,6702 @@
+{
+  "scope": "Original resource bounded NPC comparison, same 257 records as Batch76, 120 actor ticks at 10:00, RNG cursor 5052 per probe, no leader; no DOS differential",
+  "headers": 621,
+  "actors": 257,
+  "programs": 238,
+  "movedActors": 226,
+  "movedHeaders": 114,
+  "withoutBlocker": 257,
+  "blocked": 0,
+  "ticks": 27904,
+  "executed": {
+    "0": 70,
+    "1": 1,
+    "2": 73,
+    "3": 358,
+    "4": 24,
+    "6": 105,
+    "7": 4353,
+    "8": 208,
+    "9": 451,
+    "10": 3,
+    "11": 35,
+    "12": 1529,
+    "13": 65,
+    "14": 20,
+    "15": 172,
+    "16": 12,
+    "24": 59
+  },
+  "eventCounts": {
+    "frame": 6014,
+    "move": 5964,
+    "path-search": 370,
+    "collision": 75,
+    "transfer": 65,
+    "edit": 35,
+    "random": 24
+  },
+  "atomicChecks": 28021,
+  "moveChecks": 5964,
+  "transitionChecks": 65,
+  "reloadChecks": 24,
+  "crossScene": [
+    {
+      "from": 20,
+      "to": 10,
+      "sourceSlot": 7,
+      "destinationSlot": 24,
+      "program": 319,
+      "initialPc": 52,
+      "dispatches": 3,
+      "calls": 12,
+      "reason": null
+    },
+    {
+      "from": 20,
+      "to": 24,
+      "sourceSlot": 8,
+      "destinationSlot": 6,
+      "program": 327,
+      "initialPc": 32,
+      "dispatches": 3,
+      "calls": 12,
+      "reason": null
+    },
+    {
+      "from": 29,
+      "to": 28,
+      "sourceSlot": 6,
+      "destinationSlot": 8,
+      "program": 332,
+      "initialPc": 42,
+      "dispatches": 3,
+      "calls": 12,
+      "reason": null
+    },
+    {
+      "from": 29,
+      "to": 28,
+      "sourceSlot": 7,
+      "destinationSlot": 9,
+      "program": 333,
+      "initialPc": 42,
+      "dispatches": 3,
+      "calls": 12,
+      "reason": null
+    },
+    {
+      "from": 40,
+      "to": 14,
+      "sourceSlot": 8,
+      "destinationSlot": 6,
+      "program": 318,
+      "initialPc": 32,
+      "dispatches": 3,
+      "calls": 12,
+      "reason": null
+    },
+    {
+      "from": 46,
+      "to": 45,
+      "sourceSlot": 11,
+      "destinationSlot": 55,
+      "program": 354,
+      "initialPc": 30,
+      "dispatches": 3,
+      "calls": 21,
+      "reason": null
+    },
+    {
+      "from": 46,
+      "to": 45,
+      "sourceSlot": 12,
+      "destinationSlot": 56,
+      "program": 355,
+      "initialPc": 30,
+      "dispatches": 3,
+      "calls": 21,
+      "reason": null
+    },
+    {
+      "from": 51,
+      "to": 48,
+      "sourceSlot": 7,
+      "destinationSlot": 12,
+      "program": 348,
+      "initialPc": 46,
+      "dispatches": 3,
+      "calls": 15,
+      "reason": null
+    }
+  ],
+  "group": {
+    "scene": 306,
+    "slots": [
+      19,
+      20,
+      21,
+      22,
+      25,
+      26,
+      27,
+      28
+    ],
+    "sweeps": 120,
+    "moves": 932,
+    "final": [
+      {
+        "slot": 19,
+        "position": 12844,
+        "pc": 14
+      },
+      {
+        "slot": 20,
+        "position": 12432,
+        "pc": 14
+      },
+      {
+        "slot": 21,
+        "position": 12908,
+        "pc": 30
+      },
+      {
+        "slot": 22,
+        "position": 12048,
+        "pc": 6
+      },
+      {
+        "slot": 25,
+        "position": 13276,
+        "pc": 14
+      },
+      {
+        "slot": 26,
+        "position": 13320,
+        "pc": 22
+      },
+      {
+        "slot": 27,
+        "position": 12852,
+        "pc": 14
+      },
+      {
+        "slot": 28,
+        "position": 12512,
+        "pc": 14
+      }
+    ]
+  },
+  "comparison": {
+    "sameRecords": true,
+    "resolved": 25,
+    "previousMoved": 201,
+    "previousBlocked": 25
+  },
+  "fieldGroup": {
+    "scene": 300,
+    "slots": [
+      19,
+      20,
+      21,
+      23,
+      25,
+      26,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37
+    ],
+    "sweeps": 120,
+    "moves": 333,
+    "draws": [
+      {
+        "sweep": 2,
+        "slot": 20,
+        "cursor": 5052,
+        "word": 371825,
+        "divisor": 25,
+        "remainder": 0,
+        "nextCursor": 5056
+      },
+      {
+        "sweep": 2,
+        "slot": 20,
+        "cursor": 5056,
+        "word": 89832,
+        "divisor": 200,
+        "remainder": 32,
+        "nextCursor": 5060
+      },
+      {
+        "sweep": 2,
+        "slot": 23,
+        "cursor": 5060,
+        "word": 16416768,
+        "divisor": 25,
+        "remainder": 18,
+        "nextCursor": 5064
+      },
+      {
+        "sweep": 2,
+        "slot": 23,
+        "cursor": 5064,
+        "word": 2425363317,
+        "divisor": 200,
+        "remainder": 117,
+        "nextCursor": 5068
+      },
+      {
+        "sweep": 2,
+        "slot": 37,
+        "cursor": 5068,
+        "word": 3146354832,
+        "divisor": 25,
+        "remainder": 7,
+        "nextCursor": 5072
+      },
+      {
+        "sweep": 2,
+        "slot": 37,
+        "cursor": 5072,
+        "word": 375865,
+        "divisor": 200,
+        "remainder": 65,
+        "nextCursor": 5076
+      },
+      {
+        "sweep": 3,
+        "slot": 21,
+        "cursor": 5076,
+        "word": 3262753667,
+        "divisor": 25,
+        "remainder": 17,
+        "nextCursor": 5080
+      },
+      {
+        "sweep": 3,
+        "slot": 21,
+        "cursor": 5080,
+        "word": 3339190277,
+        "divisor": 200,
+        "remainder": 77,
+        "nextCursor": 5084
+      },
+      {
+        "sweep": 3,
+        "slot": 25,
+        "cursor": 5084,
+        "word": 95811971,
+        "divisor": 25,
+        "remainder": 21,
+        "nextCursor": 5088
+      },
+      {
+        "sweep": 3,
+        "slot": 25,
+        "cursor": 5088,
+        "word": 0,
+        "divisor": 200,
+        "remainder": 0,
+        "nextCursor": 5092
+      },
+      {
+        "sweep": 3,
+        "slot": 35,
+        "cursor": 5092,
+        "word": 3711798016,
+        "divisor": 25,
+        "remainder": 16,
+        "nextCursor": 5096
+      },
+      {
+        "sweep": 3,
+        "slot": 35,
+        "cursor": 5096,
+        "word": 956302970,
+        "divisor": 200,
+        "remainder": 170,
+        "nextCursor": 5100
+      },
+      {
+        "sweep": 4,
+        "slot": 19,
+        "cursor": 5100,
+        "word": 113891645,
+        "divisor": 25,
+        "remainder": 20,
+        "nextCursor": 5104
+      },
+      {
+        "sweep": 4,
+        "slot": 19,
+        "cursor": 5104,
+        "word": 2417128704,
+        "divisor": 200,
+        "remainder": 104,
+        "nextCursor": 5108
+      },
+      {
+        "sweep": 4,
+        "slot": 26,
+        "cursor": 5108,
+        "word": 2156957840,
+        "divisor": 25,
+        "remainder": 15,
+        "nextCursor": 5112
+      },
+      {
+        "sweep": 4,
+        "slot": 26,
+        "cursor": 5112,
+        "word": 2232353018,
+        "divisor": 200,
+        "remainder": 18,
+        "nextCursor": 5116
+      },
+      {
+        "sweep": 4,
+        "slot": 33,
+        "cursor": 5116,
+        "word": 147,
+        "divisor": 25,
+        "remainder": 22,
+        "nextCursor": 5120
+      },
+      {
+        "sweep": 4,
+        "slot": 33,
+        "cursor": 5120,
+        "word": 2425383659,
+        "divisor": 200,
+        "remainder": 59,
+        "nextCursor": 5124
+      },
+      {
+        "sweep": 4,
+        "slot": 36,
+        "cursor": 5124,
+        "word": 2419554192,
+        "divisor": 25,
+        "remainder": 17,
+        "nextCursor": 5128
+      },
+      {
+        "sweep": 4,
+        "slot": 36,
+        "cursor": 5128,
+        "word": 2341507216,
+        "divisor": 200,
+        "remainder": 16,
+        "nextCursor": 5132
+      },
+      {
+        "sweep": 5,
+        "slot": 34,
+        "cursor": 5132,
+        "word": 96221627,
+        "divisor": 25,
+        "remainder": 2,
+        "nextCursor": 5136
+      },
+      {
+        "sweep": 5,
+        "slot": 34,
+        "cursor": 5136,
+        "word": 80184064,
+        "divisor": 200,
+        "remainder": 64,
+        "nextCursor": 5140
+      },
+      {
+        "sweep": 6,
+        "slot": 32,
+        "cursor": 5140,
+        "word": 68328,
+        "divisor": 25,
+        "remainder": 3,
+        "nextCursor": 5144
+      },
+      {
+        "sweep": 6,
+        "slot": 32,
+        "cursor": 5144,
+        "word": 16416768,
+        "divisor": 200,
+        "remainder": 168,
+        "nextCursor": 5148
+      }
+    ],
+    "seed": 5052,
+    "finalCursor": 5148
+  },
+  "relative": [
+    {
+      "scene": 306,
+      "program": 1,
+      "testBinding": true,
+      "slot": 19,
+      "viewportX": 440,
+      "origin": 872,
+      "target": 848,
+      "moves": 1,
+      "pc": 6
+    },
+    {
+      "scene": 306,
+      "program": 1,
+      "testBinding": true,
+      "slot": 19,
+      "viewportX": 0,
+      "origin": 872,
+      "target": 848,
+      "moves": 6,
+      "pc": 8
+    }
+  ],
+  "variants": [
+    {
+      "scene": 200,
+      "slot": 58,
+      "entity": 6000,
+      "program": 9,
+      "testActivation": true,
+      "trace": [
+        29,
+        30
+      ],
+      "blocker": "Error: World service not integrated: contact-script"
+    },
+    {
+      "scene": 200,
+      "slot": 59,
+      "entity": 6001,
+      "program": 9,
+      "testActivation": true,
+      "trace": [
+        29,
+        30
+      ],
+      "blocker": "Error: World service not integrated: contact-script"
+    },
+    {
+      "scene": 200,
+      "slot": 66,
+      "entity": 6008,
+      "program": 9,
+      "testActivation": true,
+      "trace": [
+        29,
+        30
+      ],
+      "blocker": "Error: World service not integrated: contact-script"
+    },
+    {
+      "scene": 200,
+      "slot": 67,
+      "entity": 6009,
+      "program": 9,
+      "testActivation": true,
+      "trace": [
+        29,
+        30
+      ],
+      "blocker": "Error: World service not integrated: contact-script"
+    },
+    {
+      "scene": 300,
+      "slot": 59,
+      "entity": 6003,
+      "program": 9,
+      "testActivation": true,
+      "trace": [
+        29,
+        30
+      ],
+      "blocker": "Error: World service not integrated: contact-script"
+    },
+    {
+      "scene": 300,
+      "slot": 60,
+      "entity": 6004,
+      "program": 9,
+      "testActivation": true,
+      "trace": [
+        29,
+        30
+      ],
+      "blocker": "Error: World service not integrated: contact-script"
+    }
+  ],
+  "errors": {},
+  "rows": [
+    {
+      "scene": 6,
+      "header": 56636,
+      "slot": 6,
+      "entity": 9,
+      "program": 310,
+      "steps": 70,
+      "moves": 34,
+      "opsRun": {
+        "1": 1,
+        "12": 34
+      },
+      "eventCounts": {
+        "frame": 35,
+        "move": 34
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3900,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 7,
+      "header": 55828,
+      "slot": 6,
+      "entity": 9,
+      "program": 302,
+      "steps": 120,
+      "moves": 32,
+      "opsRun": {
+        "12": 20
+      },
+      "eventCounts": {
+        "frame": 21,
+        "move": 32
+      },
+      "blocker": null,
+      "final": {
+        "pos": 8580,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 7,
+      "header": 55828,
+      "slot": 14,
+      "entity": 9,
+      "program": 3,
+      "steps": 120,
+      "moves": 17,
+      "opsRun": {
+        "3": 2,
+        "7": 18
+      },
+      "eventCounts": {
+        "frame": 18,
+        "path-search": 2,
+        "move": 17
+      },
+      "blocker": null,
+      "final": {
+        "pos": 15064,
+        "pc": 14
+      }
+    },
+    {
+      "scene": 8,
+      "header": 56896,
+      "slot": 6,
+      "entity": 26,
+      "program": 382,
+      "steps": 120,
+      "moves": 27,
+      "opsRun": {
+        "12": 20
+      },
+      "eventCounts": {
+        "frame": 21,
+        "move": 27
+      },
+      "blocker": null,
+      "final": {
+        "pos": 34804,
+        "pc": 6
+      }
+    },
+    {
+      "scene": 8,
+      "header": 56896,
+      "slot": 28,
+      "entity": 109,
+      "program": 334,
+      "steps": 120,
+      "moves": 22,
+      "opsRun": {
+        "3": 1,
+        "7": 20,
+        "12": 3
+      },
+      "eventCounts": {
+        "frame": 23,
+        "path-search": 1,
+        "move": 22
+      },
+      "blocker": null,
+      "final": {
+        "pos": 26412,
+        "pc": 8
+      }
+    },
+    {
+      "scene": 8,
+      "header": 56896,
+      "slot": 29,
+      "entity": 355,
+      "program": 335,
+      "steps": 120,
+      "moves": 23,
+      "opsRun": {
+        "3": 1,
+        "7": 23
+      },
+      "eventCounts": {
+        "frame": 24,
+        "path-search": 1,
+        "move": 23
+      },
+      "blocker": null,
+      "final": {
+        "pos": 26420,
+        "pc": 6
+      }
+    },
+    {
+      "scene": 8,
+      "header": 56896,
+      "slot": 30,
+      "entity": 366,
+      "program": 336,
+      "steps": 120,
+      "moves": 20,
+      "opsRun": {
+        "3": 2,
+        "7": 22
+      },
+      "eventCounts": {
+        "frame": 21,
+        "path-search": 2,
+        "move": 20
+      },
+      "blocker": null,
+      "final": {
+        "pos": 26704,
+        "pc": 16
+      }
+    },
+    {
+      "scene": 8,
+      "header": 56896,
+      "slot": 31,
+      "entity": 326,
+      "program": 326,
+      "steps": 120,
+      "moves": 17,
+      "opsRun": {
+        "3": 1,
+        "7": 18,
+        "9": 5
+      },
+      "eventCounts": {
+        "frame": 18,
+        "path-search": 1,
+        "move": 17
+      },
+      "blocker": null,
+      "final": {
+        "pos": 26720,
+        "pc": 8
+      }
+    },
+    {
+      "scene": 8,
+      "header": 56896,
+      "slot": 32,
+      "entity": 168,
+      "program": 339,
+      "steps": 120,
+      "moves": 11,
+      "opsRun": {
+        "2": 2,
+        "9": 13,
+        "12": 9
+      },
+      "eventCounts": {
+        "frame": 12,
+        "move": 11
+      },
+      "blocker": null,
+      "final": {
+        "pos": 32828,
+        "pc": 14
+      }
+    },
+    {
+      "scene": 8,
+      "header": 56896,
+      "slot": 33,
+      "entity": 21,
+      "program": 338,
+      "steps": 120,
+      "moves": 23,
+      "opsRun": {
+        "3": 1,
+        "7": 23
+      },
+      "eventCounts": {
+        "frame": 24,
+        "path-search": 1,
+        "move": 23
+      },
+      "blocker": null,
+      "final": {
+        "pos": 32068,
+        "pc": 6
+      }
+    },
+    {
+      "scene": 8,
+      "header": 56896,
+      "slot": 34,
+      "entity": 30,
+      "program": 337,
+      "steps": 120,
+      "moves": 23,
+      "opsRun": {
+        "3": 1,
+        "7": 23
+      },
+      "eventCounts": {
+        "frame": 24,
+        "path-search": 1,
+        "move": 23
+      },
+      "blocker": null,
+      "final": {
+        "pos": 26272,
+        "pc": 6
+      }
+    },
+    {
+      "scene": 8,
+      "header": 56896,
+      "slot": 35,
+      "entity": 69,
+      "program": 341,
+      "steps": 120,
+      "moves": 32,
+      "opsRun": {
+        "12": 24
+      },
+      "eventCounts": {
+        "frame": 25,
+        "move": 32
+      },
+      "blocker": null,
+      "final": {
+        "pos": 32104,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 8,
+      "header": 56896,
+      "slot": 36,
+      "entity": 546,
+      "program": 340,
+      "steps": 120,
+      "moves": 3,
+      "opsRun": {
+        "12": 24
+      },
+      "eventCounts": {
+        "frame": 3,
+        "move": 3,
+        "collision": 45
+      },
+      "blocker": null,
+      "final": {
+        "pos": 21312,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 8,
+      "header": 56896,
+      "slot": 37,
+      "entity": 89,
+      "program": 340,
+      "steps": 120,
+      "moves": 31,
+      "opsRun": {
+        "4": 4,
+        "6": 1,
+        "12": 19
+      },
+      "eventCounts": {
+        "frame": 20,
+        "move": 31,
+        "collision": 3
+      },
+      "blocker": null,
+      "final": {
+        "pos": 37180,
+        "pc": 22
+      }
+    },
+    {
+      "scene": 8,
+      "header": 56896,
+      "slot": 38,
+      "entity": 352,
+      "program": 461,
+      "steps": 120,
+      "moves": 29,
+      "opsRun": {
+        "12": 24
+      },
+      "eventCounts": {
+        "frame": 25,
+        "move": 29
+      },
+      "blocker": null,
+      "final": {
+        "pos": 39224,
+        "pc": 6
+      }
+    },
+    {
+      "scene": 10,
+      "header": 47538,
+      "slot": 41,
+      "entity": 273,
+      "program": 342,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "6": 24
+      },
+      "eventCounts": {},
+      "blocker": null,
+      "final": {
+        "pos": 49380,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 10,
+      "header": 47538,
+      "slot": 44,
+      "entity": 26,
+      "program": 382,
+      "steps": 120,
+      "moves": 27,
+      "opsRun": {
+        "12": 20
+      },
+      "eventCounts": {
+        "frame": 21,
+        "move": 27
+      },
+      "blocker": null,
+      "final": {
+        "pos": 34804,
+        "pc": 6
+      }
+    },
+    {
+      "scene": 20,
+      "header": 52200,
+      "slot": 7,
+      "entity": 149,
+      "program": 319,
+      "steps": 61,
+      "moves": 13,
+      "opsRun": {
+        "6": 2,
+        "12": 12,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 13,
+        "move": 13,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3772,
+        "pc": 52
+      }
+    },
+    {
+      "scene": 20,
+      "header": 52200,
+      "slot": 8,
+      "entity": 177,
+      "program": 327,
+      "steps": 57,
+      "moves": 9,
+      "opsRun": {
+        "3": 1,
+        "6": 1,
+        "7": 10,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 10,
+        "path-search": 1,
+        "move": 9,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3544,
+        "pc": 32
+      }
+    },
+    {
+      "scene": 29,
+      "header": 53628,
+      "slot": 6,
+      "entity": 140,
+      "program": 332,
+      "steps": 97,
+      "moves": 18,
+      "opsRun": {
+        "3": 1,
+        "6": 1,
+        "7": 19,
+        "9": 1,
+        "11": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 19,
+        "edit": 1,
+        "path-search": 1,
+        "move": 18,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3700,
+        "pc": 42
+      }
+    },
+    {
+      "scene": 29,
+      "header": 53628,
+      "slot": 7,
+      "entity": 116,
+      "program": 333,
+      "steps": 69,
+      "moves": 11,
+      "opsRun": {
+        "3": 1,
+        "6": 1,
+        "7": 12,
+        "9": 1,
+        "11": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 12,
+        "edit": 1,
+        "path-search": 1,
+        "move": 11,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3704,
+        "pc": 42
+      }
+    },
+    {
+      "scene": 40,
+      "header": 55082,
+      "slot": 8,
+      "entity": 130,
+      "program": 318,
+      "steps": 49,
+      "moves": 7,
+      "opsRun": {
+        "3": 1,
+        "6": 1,
+        "7": 8,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 8,
+        "path-search": 1,
+        "move": 7,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3924,
+        "pc": 32
+      }
+    },
+    {
+      "scene": 40,
+      "header": 55082,
+      "slot": 9,
+      "entity": 80,
+      "program": 320,
+      "steps": 120,
+      "moves": 12,
+      "opsRun": {
+        "12": 12
+      },
+      "eventCounts": {
+        "frame": 13,
+        "move": 12
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3292,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 45,
+      "header": 226642,
+      "slot": 70,
+      "entity": 551,
+      "program": 377,
+      "steps": 120,
+      "moves": 30,
+      "opsRun": {
+        "12": 30
+      },
+      "eventCounts": {
+        "frame": 31,
+        "move": 30
+      },
+      "blocker": null,
+      "final": {
+        "pos": 23416,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 46,
+      "header": 229332,
+      "slot": 11,
+      "entity": 325,
+      "program": 354,
+      "steps": 57,
+      "moves": 8,
+      "opsRun": {
+        "6": 1,
+        "9": 1,
+        "12": 5,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 6,
+        "move": 8,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3928,
+        "pc": 30
+      }
+    },
+    {
+      "scene": 46,
+      "header": 229332,
+      "slot": 12,
+      "entity": 327,
+      "program": 355,
+      "steps": 43,
+      "moves": 4,
+      "opsRun": {
+        "6": 1,
+        "9": 1,
+        "12": 3,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 4,
+        "move": 4,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3928,
+        "pc": 30
+      }
+    },
+    {
+      "scene": 51,
+      "header": 230200,
+      "slot": 6,
+      "entity": 299,
+      "program": 346,
+      "steps": 120,
+      "moves": 12,
+      "opsRun": {
+        "6": 1,
+        "9": 1,
+        "11": 1,
+        "12": 12
+      },
+      "eventCounts": {
+        "frame": 13,
+        "edit": 1,
+        "move": 12
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3756,
+        "pc": 24
+      }
+    },
+    {
+      "scene": 51,
+      "header": 230200,
+      "slot": 7,
+      "entity": 301,
+      "program": 348,
+      "steps": 116,
+      "moves": 20,
+      "opsRun": {
+        "6": 2,
+        "12": 20,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 21,
+        "collision": 12,
+        "move": 20,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3548,
+        "pc": 46
+      }
+    },
+    {
+      "scene": 51,
+      "header": 230200,
+      "slot": 8,
+      "entity": 48,
+      "program": 343,
+      "steps": 67,
+      "moves": 8,
+      "opsRun": {
+        "6": 1,
+        "9": 1,
+        "12": 7,
+        "13": 1,
+        "14": 1
+      },
+      "eventCounts": {
+        "frame": 8,
+        "move": 8,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3544,
+        "pc": 36
+      }
+    },
+    {
+      "scene": 52,
+      "header": 230512,
+      "slot": 7,
+      "entity": 300,
+      "program": 347,
+      "steps": 120,
+      "moves": 18,
+      "opsRun": {
+        "6": 1,
+        "9": 1,
+        "12": 17,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 18,
+        "move": 18,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3704,
+        "pc": 36
+      }
+    },
+    {
+      "scene": 56,
+      "header": 290610,
+      "slot": 22,
+      "entity": 238,
+      "program": 201,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "9": 116,
+        "11": 4
+      },
+      "eventCounts": {
+        "frame": 4,
+        "edit": 4
+      },
+      "blocker": null,
+      "final": {
+        "pos": 12140,
+        "pc": 70
+      }
+    },
+    {
+      "scene": 56,
+      "header": 290610,
+      "slot": 31,
+      "entity": 147,
+      "program": 206,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "6": 20
+      },
+      "eventCounts": {
+        "frame": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 10940,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 56,
+      "header": 290610,
+      "slot": 32,
+      "entity": 136,
+      "program": 205,
+      "steps": 120,
+      "moves": 15,
+      "opsRun": {
+        "3": 1,
+        "6": 1,
+        "7": 15,
+        "9": 1,
+        "10": 1,
+        "11": 1
+      },
+      "eventCounts": {
+        "frame": 17,
+        "edit": 1,
+        "path-search": 1,
+        "move": 15
+      },
+      "blocker": null,
+      "final": {
+        "pos": 17812,
+        "pc": 34
+      }
+    },
+    {
+      "scene": 56,
+      "header": 290610,
+      "slot": 34,
+      "entity": 179,
+      "program": 207,
+      "steps": 120,
+      "moves": 15,
+      "opsRun": {
+        "3": 1,
+        "6": 1,
+        "7": 15,
+        "9": 1,
+        "10": 1,
+        "11": 1
+      },
+      "eventCounts": {
+        "frame": 17,
+        "edit": 1,
+        "path-search": 1,
+        "move": 15
+      },
+      "blocker": null,
+      "final": {
+        "pos": 18308,
+        "pc": 34
+      }
+    },
+    {
+      "scene": 64,
+      "header": 232862,
+      "slot": 10,
+      "entity": 354,
+      "program": 607,
+      "steps": 101,
+      "moves": 17,
+      "opsRun": {
+        "3": 2,
+        "7": 19,
+        "9": 1,
+        "13": 1,
+        "14": 2
+      },
+      "eventCounts": {
+        "frame": 18,
+        "path-search": 2,
+        "move": 17,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 5236,
+        "pc": 44
+      }
+    },
+    {
+      "scene": 70,
+      "header": 233886,
+      "slot": 8,
+      "entity": 320,
+      "program": 350,
+      "steps": 106,
+      "moves": 11,
+      "opsRun": {
+        "6": 1,
+        "9": 1,
+        "11": 1,
+        "12": 11,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 12,
+        "move": 11,
+        "edit": 1,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3544,
+        "pc": 40
+      }
+    },
+    {
+      "scene": 70,
+      "header": 233886,
+      "slot": 10,
+      "entity": 81,
+      "program": 330,
+      "steps": 99,
+      "moves": 8,
+      "opsRun": {
+        "3": 1,
+        "6": 2,
+        "7": 9,
+        "13": 1,
+        "14": 1
+      },
+      "eventCounts": {
+        "frame": 9,
+        "path-search": 1,
+        "move": 8,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3544,
+        "pc": 84
+      }
+    },
+    {
+      "scene": 70,
+      "header": 233886,
+      "slot": 11,
+      "entity": 45,
+      "program": 358,
+      "steps": 120,
+      "moves": 20,
+      "opsRun": {
+        "3": 1,
+        "6": 1,
+        "7": 20,
+        "9": 1,
+        "14": 1
+      },
+      "eventCounts": {
+        "frame": 21,
+        "path-search": 1,
+        "move": 20
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3568,
+        "pc": 26
+      }
+    },
+    {
+      "scene": 74,
+      "header": 234536,
+      "slot": 8,
+      "entity": 311,
+      "program": 349,
+      "steps": 36,
+      "moves": 4,
+      "opsRun": {
+        "6": 1,
+        "9": 1,
+        "12": 2,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 3,
+        "move": 4,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3928,
+        "pc": 30
+      }
+    },
+    {
+      "scene": 78,
+      "header": 235750,
+      "slot": 30,
+      "entity": 273,
+      "program": 376,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "8": 59,
+        "11": 1,
+        "14": 1,
+        "24": 59
+      },
+      "eventCounts": {
+        "frame": 1,
+        "edit": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 5388,
+        "pc": 16
+      }
+    },
+    {
+      "scene": 88,
+      "header": 239426,
+      "slot": 6,
+      "entity": 370,
+      "program": 582,
+      "steps": 120,
+      "moves": 21,
+      "opsRun": {
+        "3": 2,
+        "7": 22
+      },
+      "eventCounts": {
+        "frame": 22,
+        "path-search": 2,
+        "move": 21
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3592,
+        "pc": 14
+      }
+    },
+    {
+      "scene": 90,
+      "header": 239738,
+      "slot": 7,
+      "entity": 328,
+      "program": 356,
+      "steps": 120,
+      "moves": 21,
+      "opsRun": {
+        "3": 2,
+        "7": 22
+      },
+      "eventCounts": {
+        "frame": 22,
+        "path-search": 2,
+        "move": 21
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3108,
+        "pc": 14
+      }
+    },
+    {
+      "scene": 92,
+      "header": 240074,
+      "slot": 8,
+      "entity": 302,
+      "program": 351,
+      "steps": 67,
+      "moves": 10,
+      "opsRun": {
+        "6": 1,
+        "9": 1,
+        "12": 8,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 9,
+        "move": 10,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3932,
+        "pc": 30
+      }
+    },
+    {
+      "scene": 114,
+      "header": 294574,
+      "slot": 7,
+      "entity": 141,
+      "program": 202,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "2": 4,
+        "3": 4,
+        "4": 2,
+        "6": 1,
+        "7": 4,
+        "9": 4,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 5,
+        "path-search": 4,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3344,
+        "pc": 94
+      }
+    },
+    {
+      "scene": 120,
+      "header": 295534,
+      "slot": 6,
+      "entity": 145,
+      "program": 204,
+      "steps": 56,
+      "moves": 3,
+      "opsRun": {
+        "3": 1,
+        "6": 2,
+        "7": 4,
+        "9": 1,
+        "11": 1,
+        "13": 1,
+        "14": 1
+      },
+      "eventCounts": {
+        "frame": 4,
+        "edit": 1,
+        "path-search": 1,
+        "move": 3,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3776,
+        "pc": 56
+      }
+    },
+    {
+      "scene": 120,
+      "header": 295534,
+      "slot": 7,
+      "entity": 275,
+      "program": 208,
+      "steps": 120,
+      "moves": 15,
+      "opsRun": {
+        "3": 1,
+        "6": 2,
+        "7": 15,
+        "9": 1,
+        "11": 1
+      },
+      "eventCounts": {
+        "frame": 36,
+        "edit": 1,
+        "path-search": 1,
+        "move": 15
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3576,
+        "pc": 38
+      }
+    },
+    {
+      "scene": 139,
+      "header": 298430,
+      "slot": 11,
+      "entity": 7006,
+      "program": 577,
+      "steps": 120,
+      "moves": 23,
+      "opsRun": {
+        "3": 4,
+        "7": 26
+      },
+      "eventCounts": {
+        "frame": 24,
+        "path-search": 4,
+        "move": 23
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3756,
+        "pc": 30
+      }
+    },
+    {
+      "scene": 141,
+      "header": 300002,
+      "slot": 6,
+      "entity": 7003,
+      "program": 575,
+      "steps": 120,
+      "moves": 27,
+      "opsRun": {
+        "3": 2,
+        "7": 28
+      },
+      "eventCounts": {
+        "frame": 28,
+        "path-search": 2,
+        "move": 27
+      },
+      "blocker": null,
+      "final": {
+        "pos": 7300,
+        "pc": 14
+      }
+    },
+    {
+      "scene": 141,
+      "header": 300002,
+      "slot": 7,
+      "entity": 7004,
+      "program": 576,
+      "steps": 120,
+      "moves": 24,
+      "opsRun": {
+        "3": 3,
+        "6": 1,
+        "7": 26
+      },
+      "eventCounts": {
+        "frame": 25,
+        "path-search": 3,
+        "move": 24
+      },
+      "blocker": null,
+      "final": {
+        "pos": 7636,
+        "pc": 34
+      }
+    },
+    {
+      "scene": 141,
+      "header": 300002,
+      "slot": 8,
+      "entity": 7007,
+      "program": 578,
+      "steps": 120,
+      "moves": 24,
+      "opsRun": {
+        "3": 3,
+        "6": 1,
+        "7": 26
+      },
+      "eventCounts": {
+        "frame": 25,
+        "path-search": 3,
+        "move": 24
+      },
+      "blocker": null,
+      "final": {
+        "pos": 7656,
+        "pc": 34
+      }
+    },
+    {
+      "scene": 143,
+      "header": 67828,
+      "slot": 10,
+      "entity": 442,
+      "program": 411,
+      "steps": 120,
+      "moves": 14,
+      "opsRun": {
+        "3": 1,
+        "7": 14
+      },
+      "eventCounts": {
+        "frame": 15,
+        "path-search": 1,
+        "move": 14
+      },
+      "blocker": null,
+      "final": {
+        "pos": 34700,
+        "pc": 6
+      }
+    },
+    {
+      "scene": 143,
+      "header": 67828,
+      "slot": 11,
+      "entity": 442,
+      "program": 412,
+      "steps": 120,
+      "moves": 12,
+      "opsRun": {
+        "3": 1,
+        "7": 12
+      },
+      "eventCounts": {
+        "frame": 13,
+        "path-search": 1,
+        "move": 12
+      },
+      "blocker": null,
+      "final": {
+        "pos": 28196,
+        "pc": 6
+      }
+    },
+    {
+      "scene": 143,
+      "header": 67828,
+      "slot": 12,
+      "entity": 442,
+      "program": 416,
+      "steps": 120,
+      "moves": 29,
+      "opsRun": {
+        "3": 1,
+        "7": 29
+      },
+      "eventCounts": {
+        "frame": 30,
+        "path-search": 1,
+        "move": 29
+      },
+      "blocker": null,
+      "final": {
+        "pos": 34416,
+        "pc": 6
+      }
+    },
+    {
+      "scene": 143,
+      "header": 67828,
+      "slot": 13,
+      "entity": 442,
+      "program": 413,
+      "steps": 120,
+      "moves": 19,
+      "opsRun": {
+        "3": 1,
+        "7": 19
+      },
+      "eventCounts": {
+        "frame": 20,
+        "path-search": 1,
+        "move": 19
+      },
+      "blocker": null,
+      "final": {
+        "pos": 30636,
+        "pc": 6
+      }
+    },
+    {
+      "scene": 143,
+      "header": 67828,
+      "slot": 14,
+      "entity": 442,
+      "program": 414,
+      "steps": 120,
+      "moves": 16,
+      "opsRun": {
+        "3": 1,
+        "7": 16
+      },
+      "eventCounts": {
+        "frame": 17,
+        "path-search": 1,
+        "move": 16
+      },
+      "blocker": null,
+      "final": {
+        "pos": 30876,
+        "pc": 6
+      }
+    },
+    {
+      "scene": 143,
+      "header": 67828,
+      "slot": 15,
+      "entity": 443,
+      "program": 415,
+      "steps": 120,
+      "moves": 117,
+      "opsRun": {
+        "3": 2,
+        "7": 118
+      },
+      "eventCounts": {
+        "frame": 118,
+        "path-search": 2,
+        "move": 117
+      },
+      "blocker": null,
+      "final": {
+        "pos": 28284,
+        "pc": 14
+      }
+    },
+    {
+      "scene": 143,
+      "header": 67828,
+      "slot": 16,
+      "entity": 443,
+      "program": 416,
+      "steps": 120,
+      "moves": 57,
+      "opsRun": {
+        "3": 2,
+        "7": 58
+      },
+      "eventCounts": {
+        "frame": 58,
+        "path-search": 2,
+        "move": 57
+      },
+      "blocker": null,
+      "final": {
+        "pos": 34548,
+        "pc": 14
+      }
+    },
+    {
+      "scene": 143,
+      "header": 67828,
+      "slot": 17,
+      "entity": 443,
+      "program": 416,
+      "steps": 120,
+      "moves": 117,
+      "opsRun": {
+        "3": 2,
+        "7": 118
+      },
+      "eventCounts": {
+        "frame": 118,
+        "path-search": 2,
+        "move": 117
+      },
+      "blocker": null,
+      "final": {
+        "pos": 34604,
+        "pc": 14
+      }
+    },
+    {
+      "scene": 143,
+      "header": 67828,
+      "slot": 18,
+      "entity": 443,
+      "program": 415,
+      "steps": 120,
+      "moves": 39,
+      "opsRun": {
+        "3": 1,
+        "7": 39
+      },
+      "eventCounts": {
+        "frame": 40,
+        "path-search": 1,
+        "move": 39
+      },
+      "blocker": null,
+      "final": {
+        "pos": 28512,
+        "pc": 6
+      }
+    },
+    {
+      "scene": 143,
+      "header": 67828,
+      "slot": 25,
+      "entity": 443,
+      "program": 425,
+      "steps": 120,
+      "moves": 23,
+      "opsRun": {
+        "3": 1,
+        "7": 23
+      },
+      "eventCounts": {
+        "frame": 24,
+        "path-search": 1,
+        "move": 23
+      },
+      "blocker": null,
+      "final": {
+        "pos": 35968,
+        "pc": 6
+      }
+    },
+    {
+      "scene": 143,
+      "header": 67828,
+      "slot": 26,
+      "entity": 443,
+      "program": 426,
+      "steps": 120,
+      "moves": 39,
+      "opsRun": {
+        "0": 1,
+        "12": 39
+      },
+      "eventCounts": {
+        "frame": 40,
+        "move": 39
+      },
+      "blocker": null,
+      "final": {
+        "pos": 35508,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 147,
+      "header": 76496,
+      "slot": 6,
+      "entity": 1030,
+      "program": 564,
+      "steps": 120,
+      "moves": 25,
+      "opsRun": {
+        "3": 2,
+        "7": 27,
+        "9": 1
+      },
+      "eventCounts": {
+        "frame": 26,
+        "path-search": 2,
+        "move": 25
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3840,
+        "pc": 22
+      }
+    },
+    {
+      "scene": 147,
+      "header": 76496,
+      "slot": 7,
+      "entity": 1031,
+      "program": 565,
+      "steps": 81,
+      "moves": 14,
+      "opsRun": {
+        "3": 2,
+        "7": 16,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 15,
+        "path-search": 2,
+        "move": 14,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3840,
+        "pc": 32
+      }
+    },
+    {
+      "scene": 147,
+      "header": 76496,
+      "slot": 8,
+      "entity": 83,
+      "program": 566,
+      "steps": 120,
+      "moves": 20,
+      "opsRun": {
+        "3": 2,
+        "7": 21,
+        "9": 1
+      },
+      "eventCounts": {
+        "frame": 21,
+        "path-search": 2,
+        "move": 20
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3604,
+        "pc": 20
+      }
+    },
+    {
+      "scene": 147,
+      "header": 76496,
+      "slot": 9,
+      "entity": 85,
+      "program": 567,
+      "steps": 120,
+      "moves": 19,
+      "opsRun": {
+        "3": 1,
+        "7": 19
+      },
+      "eventCounts": {
+        "frame": 20,
+        "path-search": 1,
+        "move": 19
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3924,
+        "pc": 6
+      }
+    },
+    {
+      "scene": 189,
+      "header": 305246,
+      "slot": 9,
+      "entity": 1649,
+      "program": 574,
+      "steps": 120,
+      "moves": 22,
+      "opsRun": {
+        "3": 4,
+        "7": 25,
+        "11": 1
+      },
+      "eventCounts": {
+        "frame": 23,
+        "edit": 1,
+        "path-search": 4,
+        "move": 22
+      },
+      "blocker": null,
+      "final": {
+        "pos": 4424,
+        "pc": 40
+      }
+    },
+    {
+      "scene": 200,
+      "header": 58358,
+      "slot": 17,
+      "entity": 410,
+      "program": 400,
+      "steps": 120,
+      "moves": 29,
+      "opsRun": {
+        "12": 24
+      },
+      "eventCounts": {
+        "frame": 25,
+        "move": 29
+      },
+      "blocker": null,
+      "final": {
+        "pos": 6388,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 200,
+      "header": 58358,
+      "slot": 18,
+      "entity": 411,
+      "program": 434,
+      "steps": 120,
+      "moves": 34,
+      "opsRun": {
+        "12": 30
+      },
+      "eventCounts": {
+        "frame": 31,
+        "move": 34
+      },
+      "blocker": null,
+      "final": {
+        "pos": 8776,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 200,
+      "header": 58358,
+      "slot": 19,
+      "entity": 412,
+      "program": 435,
+      "steps": 120,
+      "moves": 25,
+      "opsRun": {
+        "12": 20
+      },
+      "eventCounts": {
+        "frame": 21,
+        "move": 25
+      },
+      "blocker": null,
+      "final": {
+        "pos": 18372,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 200,
+      "header": 58358,
+      "slot": 20,
+      "entity": 413,
+      "program": 402,
+      "steps": 120,
+      "moves": 17,
+      "opsRun": {
+        "3": 2,
+        "7": 18
+      },
+      "eventCounts": {
+        "frame": 18,
+        "path-search": 2,
+        "move": 17
+      },
+      "blocker": null,
+      "final": {
+        "pos": 20348,
+        "pc": 14
+      }
+    },
+    {
+      "scene": 200,
+      "header": 58358,
+      "slot": 21,
+      "entity": 414,
+      "program": 403,
+      "steps": 120,
+      "moves": 13,
+      "opsRun": {
+        "2": 10,
+        "3": 2,
+        "4": 2,
+        "7": 14,
+        "11": 2
+      },
+      "eventCounts": {
+        "frame": 24,
+        "path-search": 2,
+        "move": 13,
+        "edit": 2
+      },
+      "blocker": null,
+      "final": {
+        "pos": 24080,
+        "pc": 78
+      }
+    },
+    {
+      "scene": 200,
+      "header": 58358,
+      "slot": 22,
+      "entity": 159,
+      "program": 421,
+      "steps": 120,
+      "moves": 10,
+      "opsRun": {
+        "12": 9
+      },
+      "eventCounts": {
+        "frame": 10,
+        "move": 10
+      },
+      "blocker": null,
+      "final": {
+        "pos": 20400,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 200,
+      "header": 58358,
+      "slot": 25,
+      "entity": 428,
+      "program": 420,
+      "steps": 120,
+      "moves": 24,
+      "opsRun": {
+        "7": 1,
+        "12": 19
+      },
+      "eventCounts": {
+        "frame": 20,
+        "move": 24
+      },
+      "blocker": null,
+      "final": {
+        "pos": 24184,
+        "pc": 14
+      }
+    },
+    {
+      "scene": 200,
+      "header": 58358,
+      "slot": 26,
+      "entity": 435,
+      "program": 436,
+      "steps": 120,
+      "moves": 38,
+      "opsRun": {
+        "0": 1,
+        "12": 29
+      },
+      "eventCounts": {
+        "frame": 30,
+        "move": 38
+      },
+      "blocker": null,
+      "final": {
+        "pos": 20024,
+        "pc": 6
+      }
+    },
+    {
+      "scene": 200,
+      "header": 58358,
+      "slot": 27,
+      "entity": 436,
+      "program": 404,
+      "steps": 120,
+      "moves": 10,
+      "opsRun": {
+        "12": 10
+      },
+      "eventCounts": {
+        "frame": 11,
+        "move": 10
+      },
+      "blocker": null,
+      "final": {
+        "pos": 24656,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 200,
+      "header": 58358,
+      "slot": 28,
+      "entity": 437,
+      "program": 455,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "6": 9,
+        "8": 7,
+        "11": 1
+      },
+      "eventCounts": {
+        "frame": 19,
+        "edit": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 9992,
+        "pc": 26
+      }
+    },
+    {
+      "scene": 200,
+      "header": 58358,
+      "slot": 29,
+      "entity": 438,
+      "program": 409,
+      "steps": 120,
+      "moves": 54,
+      "opsRun": {
+        "0": 1,
+        "3": 3,
+        "7": 56
+      },
+      "eventCounts": {
+        "frame": 55,
+        "path-search": 3,
+        "move": 54
+      },
+      "blocker": null,
+      "final": {
+        "pos": 19288,
+        "pc": 6
+      }
+    },
+    {
+      "scene": 200,
+      "header": 58358,
+      "slot": 30,
+      "entity": 439,
+      "program": 410,
+      "steps": 120,
+      "moves": 9,
+      "opsRun": {
+        "2": 10,
+        "3": 2,
+        "4": 2,
+        "7": 10
+      },
+      "eventCounts": {
+        "frame": 20,
+        "path-search": 2,
+        "move": 9
+      },
+      "blocker": null,
+      "final": {
+        "pos": 25032,
+        "pc": 58
+      }
+    },
+    {
+      "scene": 200,
+      "header": 58358,
+      "slot": 32,
+      "entity": 415,
+      "program": 418,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "0": 20,
+        "2": 20
+      },
+      "eventCounts": {
+        "frame": 21
+      },
+      "blocker": null,
+      "final": {
+        "pos": 18812,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 200,
+      "header": 58358,
+      "slot": 33,
+      "entity": 517,
+      "program": 428,
+      "steps": 120,
+      "moves": 37,
+      "opsRun": {
+        "12": 20
+      },
+      "eventCounts": {
+        "frame": 21,
+        "move": 37
+      },
+      "blocker": null,
+      "final": {
+        "pos": 23872,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 200,
+      "header": 58358,
+      "slot": 34,
+      "entity": 411,
+      "program": 429,
+      "steps": 120,
+      "moves": 24,
+      "opsRun": {
+        "12": 20
+      },
+      "eventCounts": {
+        "frame": 21,
+        "move": 24
+      },
+      "blocker": null,
+      "final": {
+        "pos": 5792,
+        "pc": 6
+      }
+    },
+    {
+      "scene": 200,
+      "header": 58358,
+      "slot": 35,
+      "entity": 412,
+      "program": 430,
+      "steps": 120,
+      "moves": 25,
+      "opsRun": {
+        "12": 20
+      },
+      "eventCounts": {
+        "frame": 21,
+        "move": 25
+      },
+      "blocker": null,
+      "final": {
+        "pos": 5776,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 200,
+      "header": 58358,
+      "slot": 36,
+      "entity": 410,
+      "program": 431,
+      "steps": 120,
+      "moves": 33,
+      "opsRun": {
+        "12": 30
+      },
+      "eventCounts": {
+        "frame": 31,
+        "move": 33
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3288,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 200,
+      "header": 58358,
+      "slot": 37,
+      "entity": 517,
+      "program": 432,
+      "steps": 120,
+      "moves": 34,
+      "opsRun": {
+        "12": 30
+      },
+      "eventCounts": {
+        "frame": 31,
+        "move": 34
+      },
+      "blocker": null,
+      "final": {
+        "pos": 19936,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 200,
+      "header": 58358,
+      "slot": 38,
+      "entity": 517,
+      "program": 433,
+      "steps": 120,
+      "moves": 46,
+      "opsRun": {
+        "12": 30
+      },
+      "eventCounts": {
+        "frame": 31,
+        "move": 46
+      },
+      "blocker": null,
+      "final": {
+        "pos": 21680,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 203,
+      "header": 60842,
+      "slot": 15,
+      "entity": 391,
+      "program": 460,
+      "steps": 120,
+      "moves": 4,
+      "opsRun": {
+        "2": 1,
+        "6": 9,
+        "8": 8,
+        "11": 2,
+        "12": 4
+      },
+      "eventCounts": {
+        "frame": 25,
+        "move": 4,
+        "edit": 2
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3096,
+        "pc": 44
+      }
+    },
+    {
+      "scene": 205,
+      "header": 61322,
+      "slot": 7,
+      "entity": 157,
+      "program": 459,
+      "steps": 120,
+      "moves": 16,
+      "opsRun": {
+        "12": 12,
+        "15": 1
+      },
+      "eventCounts": {
+        "frame": 13,
+        "move": 16
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3460,
+        "pc": 12
+      }
+    },
+    {
+      "scene": 213,
+      "header": 69984,
+      "slot": 8,
+      "entity": 1033,
+      "program": 462,
+      "steps": 120,
+      "moves": 29,
+      "opsRun": {
+        "3": 1,
+        "7": 22,
+        "12": 7
+      },
+      "eventCounts": {
+        "frame": 29,
+        "path-search": 1,
+        "move": 29,
+        "collision": 3
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3788,
+        "pc": 8
+      }
+    },
+    {
+      "scene": 219,
+      "header": 66820,
+      "slot": 6,
+      "entity": 426,
+      "program": 407,
+      "steps": 120,
+      "moves": 9,
+      "opsRun": {
+        "3": 3,
+        "7": 11,
+        "8": 1,
+        "15": 2
+      },
+      "eventCounts": {
+        "frame": 10,
+        "path-search": 3,
+        "move": 9
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3760,
+        "pc": 12
+      }
+    },
+    {
+      "scene": 241,
+      "header": 70710,
+      "slot": 8,
+      "entity": 461,
+      "program": 447,
+      "steps": 120,
+      "moves": 20,
+      "opsRun": {
+        "3": 2,
+        "6": 1,
+        "7": 21
+      },
+      "eventCounts": {
+        "frame": 21,
+        "path-search": 2,
+        "move": 20
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3712,
+        "pc": 22
+      }
+    },
+    {
+      "scene": 247,
+      "header": 71930,
+      "slot": 6,
+      "entity": 1036,
+      "program": 559,
+      "steps": 77,
+      "moves": 13,
+      "opsRun": {
+        "3": 2,
+        "7": 15,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 14,
+        "path-search": 2,
+        "move": 13,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3772,
+        "pc": 32
+      }
+    },
+    {
+      "scene": 259,
+      "header": 73862,
+      "slot": 6,
+      "entity": 450,
+      "program": 449,
+      "steps": 61,
+      "moves": 6,
+      "opsRun": {
+        "3": 2,
+        "6": 1,
+        "7": 8,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 7,
+        "path-search": 2,
+        "move": 6,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3936,
+        "pc": 34
+      }
+    },
+    {
+      "scene": 259,
+      "header": 73862,
+      "slot": 7,
+      "entity": 62,
+      "program": 450,
+      "steps": 45,
+      "moves": 5,
+      "opsRun": {
+        "3": 2,
+        "6": 1,
+        "7": 7,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 6,
+        "path-search": 2,
+        "move": 5,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3936,
+        "pc": 34
+      }
+    },
+    {
+      "scene": 271,
+      "header": 75030,
+      "slot": 6,
+      "entity": 530,
+      "program": 560,
+      "steps": 97,
+      "moves": 18,
+      "opsRun": {
+        "3": 2,
+        "7": 20,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 19,
+        "path-search": 2,
+        "move": 18,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3676,
+        "pc": 32
+      }
+    },
+    {
+      "scene": 271,
+      "header": 75030,
+      "slot": 7,
+      "entity": 463,
+      "program": 561,
+      "steps": 120,
+      "moves": 26,
+      "opsRun": {
+        "3": 2,
+        "7": 27,
+        "9": 1
+      },
+      "eventCounts": {
+        "frame": 27,
+        "path-search": 2,
+        "move": 26
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3756,
+        "pc": 20
+      }
+    },
+    {
+      "scene": 274,
+      "header": 243836,
+      "slot": 35,
+      "entity": 273,
+      "program": 378,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "8": 8,
+        "15": 16
+      },
+      "eventCounts": {},
+      "blocker": null,
+      "final": {
+        "pos": 5000,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 291,
+      "header": 93940,
+      "slot": 13,
+      "entity": 1141,
+      "program": 573,
+      "steps": 120,
+      "moves": 25,
+      "opsRun": {
+        "3": 3,
+        "7": 27
+      },
+      "eventCounts": {
+        "frame": 26,
+        "path-search": 3,
+        "move": 25
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3700,
+        "pc": 22
+      }
+    },
+    {
+      "scene": 297,
+      "header": 75368,
+      "slot": 7,
+      "entity": 527,
+      "program": 558,
+      "steps": 109,
+      "moves": 21,
+      "opsRun": {
+        "3": 2,
+        "7": 23,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 22,
+        "path-search": 2,
+        "move": 21,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3772,
+        "pc": 32
+      }
+    },
+    {
+      "scene": 300,
+      "header": 115382,
+      "slot": 19,
+      "entity": 517,
+      "program": 501,
+      "steps": 120,
+      "moves": 30,
+      "opsRun": {
+        "7": 1,
+        "12": 22,
+        "16": 1
+      },
+      "eventCounts": {
+        "frame": 23,
+        "random": 2,
+        "path-search": 1,
+        "move": 30
+      },
+      "blocker": null,
+      "final": {
+        "pos": 15884,
+        "pc": 4
+      }
+    },
+    {
+      "scene": 300,
+      "header": 115382,
+      "slot": 20,
+      "entity": 517,
+      "program": 501,
+      "steps": 120,
+      "moves": 38,
+      "opsRun": {
+        "7": 1,
+        "12": 38,
+        "16": 1
+      },
+      "eventCounts": {
+        "frame": 39,
+        "random": 2,
+        "path-search": 1,
+        "move": 38
+      },
+      "blocker": null,
+      "final": {
+        "pos": 15700,
+        "pc": 4
+      }
+    },
+    {
+      "scene": 300,
+      "header": 115382,
+      "slot": 21,
+      "entity": 411,
+      "program": 501,
+      "steps": 120,
+      "moves": 44,
+      "opsRun": {
+        "7": 1,
+        "12": 28,
+        "16": 1
+      },
+      "eventCounts": {
+        "frame": 29,
+        "random": 2,
+        "path-search": 1,
+        "move": 44
+      },
+      "blocker": null,
+      "final": {
+        "pos": 15580,
+        "pc": 4
+      }
+    },
+    {
+      "scene": 300,
+      "header": 115382,
+      "slot": 22,
+      "entity": 517,
+      "program": 503,
+      "steps": 120,
+      "moves": 84,
+      "opsRun": {
+        "12": 60
+      },
+      "eventCounts": {
+        "frame": 61,
+        "move": 84
+      },
+      "blocker": null,
+      "final": {
+        "pos": 2180,
+        "pc": 12
+      }
+    },
+    {
+      "scene": 300,
+      "header": 115382,
+      "slot": 23,
+      "entity": 412,
+      "program": 501,
+      "steps": 120,
+      "moves": 52,
+      "opsRun": {
+        "7": 1,
+        "12": 38,
+        "16": 1
+      },
+      "eventCounts": {
+        "frame": 39,
+        "random": 2,
+        "path-search": 1,
+        "move": 52
+      },
+      "blocker": null,
+      "final": {
+        "pos": 15392,
+        "pc": 4
+      }
+    },
+    {
+      "scene": 300,
+      "header": 115382,
+      "slot": 24,
+      "entity": 517,
+      "program": 502,
+      "steps": 120,
+      "moves": 84,
+      "opsRun": {
+        "12": 60
+      },
+      "eventCounts": {
+        "frame": 61,
+        "move": 84
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3780,
+        "pc": 24
+      }
+    },
+    {
+      "scene": 300,
+      "header": 115382,
+      "slot": 25,
+      "entity": 410,
+      "program": 501,
+      "steps": 120,
+      "moves": 29,
+      "opsRun": {
+        "7": 1,
+        "12": 28,
+        "16": 1
+      },
+      "eventCounts": {
+        "frame": 29,
+        "random": 2,
+        "path-search": 1,
+        "move": 29
+      },
+      "blocker": null,
+      "final": {
+        "pos": 15304,
+        "pc": 4
+      }
+    },
+    {
+      "scene": 300,
+      "header": 115382,
+      "slot": 26,
+      "entity": 410,
+      "program": 501,
+      "steps": 120,
+      "moves": 29,
+      "opsRun": {
+        "7": 1,
+        "12": 22,
+        "16": 1
+      },
+      "eventCounts": {
+        "frame": 23,
+        "random": 2,
+        "path-search": 1,
+        "move": 29
+      },
+      "blocker": null,
+      "final": {
+        "pos": 9664,
+        "pc": 10
+      }
+    },
+    {
+      "scene": 300,
+      "header": 115382,
+      "slot": 27,
+      "entity": 438,
+      "program": 505,
+      "steps": 120,
+      "moves": 23,
+      "opsRun": {
+        "3": 1,
+        "7": 23
+      },
+      "eventCounts": {
+        "frame": 24,
+        "path-search": 1,
+        "move": 23
+      },
+      "blocker": null,
+      "final": {
+        "pos": 14552,
+        "pc": 6
+      }
+    },
+    {
+      "scene": 300,
+      "header": 115382,
+      "slot": 28,
+      "entity": 438,
+      "program": 505,
+      "steps": 120,
+      "moves": 19,
+      "opsRun": {
+        "3": 1,
+        "7": 19
+      },
+      "eventCounts": {
+        "frame": 20,
+        "path-search": 1,
+        "move": 19
+      },
+      "blocker": null,
+      "final": {
+        "pos": 13808,
+        "pc": 6
+      }
+    },
+    {
+      "scene": 300,
+      "header": 115382,
+      "slot": 29,
+      "entity": 438,
+      "program": 505,
+      "steps": 120,
+      "moves": 23,
+      "opsRun": {
+        "3": 1,
+        "7": 23
+      },
+      "eventCounts": {
+        "frame": 24,
+        "path-search": 1,
+        "move": 23
+      },
+      "blocker": null,
+      "final": {
+        "pos": 15620,
+        "pc": 6
+      }
+    },
+    {
+      "scene": 300,
+      "header": 115382,
+      "slot": 30,
+      "entity": 438,
+      "program": 505,
+      "steps": 120,
+      "moves": 29,
+      "opsRun": {
+        "3": 1,
+        "7": 29
+      },
+      "eventCounts": {
+        "frame": 30,
+        "path-search": 1,
+        "move": 29
+      },
+      "blocker": null,
+      "final": {
+        "pos": 12620,
+        "pc": 6
+      }
+    },
+    {
+      "scene": 300,
+      "header": 115382,
+      "slot": 31,
+      "entity": 438,
+      "program": 505,
+      "steps": 120,
+      "moves": 37,
+      "opsRun": {
+        "3": 2,
+        "7": 38
+      },
+      "eventCounts": {
+        "frame": 38,
+        "path-search": 2,
+        "move": 37
+      },
+      "blocker": null,
+      "final": {
+        "pos": 12780,
+        "pc": 14
+      }
+    },
+    {
+      "scene": 300,
+      "header": 115382,
+      "slot": 32,
+      "entity": 411,
+      "program": 508,
+      "steps": 120,
+      "moves": 29,
+      "opsRun": {
+        "7": 1,
+        "12": 15,
+        "16": 1
+      },
+      "eventCounts": {
+        "frame": 16,
+        "random": 2,
+        "path-search": 1,
+        "move": 29
+      },
+      "blocker": null,
+      "final": {
+        "pos": 6396,
+        "pc": 4
+      }
+    },
+    {
+      "scene": 300,
+      "header": 115382,
+      "slot": 33,
+      "entity": 412,
+      "program": 508,
+      "steps": 120,
+      "moves": 22,
+      "opsRun": {
+        "7": 1,
+        "12": 22,
+        "16": 1
+      },
+      "eventCounts": {
+        "frame": 23,
+        "random": 2,
+        "path-search": 1,
+        "move": 22
+      },
+      "blocker": null,
+      "final": {
+        "pos": 2264,
+        "pc": 4
+      }
+    },
+    {
+      "scene": 300,
+      "header": 115382,
+      "slot": 34,
+      "entity": 411,
+      "program": 508,
+      "steps": 120,
+      "moves": 19,
+      "opsRun": {
+        "7": 1,
+        "12": 18,
+        "16": 1
+      },
+      "eventCounts": {
+        "frame": 19,
+        "random": 2,
+        "path-search": 1,
+        "move": 19
+      },
+      "blocker": null,
+      "final": {
+        "pos": 2036,
+        "pc": 4
+      }
+    },
+    {
+      "scene": 300,
+      "header": 115382,
+      "slot": 35,
+      "entity": 411,
+      "program": 508,
+      "steps": 120,
+      "moves": 45,
+      "opsRun": {
+        "7": 1,
+        "12": 28,
+        "16": 1
+      },
+      "eventCounts": {
+        "frame": 29,
+        "random": 2,
+        "path-search": 1,
+        "move": 45
+      },
+      "blocker": null,
+      "final": {
+        "pos": 2040,
+        "pc": 4
+      }
+    },
+    {
+      "scene": 300,
+      "header": 115382,
+      "slot": 36,
+      "entity": 412,
+      "program": 508,
+      "steps": 120,
+      "moves": 22,
+      "opsRun": {
+        "7": 1,
+        "12": 22,
+        "16": 1
+      },
+      "eventCounts": {
+        "frame": 23,
+        "random": 2,
+        "path-search": 1,
+        "move": 22
+      },
+      "blocker": null,
+      "final": {
+        "pos": 1920,
+        "pc": 4
+      }
+    },
+    {
+      "scene": 300,
+      "header": 115382,
+      "slot": 37,
+      "entity": 412,
+      "program": 508,
+      "steps": 120,
+      "moves": 58,
+      "opsRun": {
+        "7": 1,
+        "12": 38,
+        "16": 1
+      },
+      "eventCounts": {
+        "frame": 39,
+        "random": 2,
+        "path-search": 1,
+        "move": 58
+      },
+      "blocker": null,
+      "final": {
+        "pos": 1804,
+        "pc": 4
+      }
+    },
+    {
+      "scene": 306,
+      "header": 117892,
+      "slot": 19,
+      "entity": 413,
+      "program": 509,
+      "steps": 120,
+      "moves": 117,
+      "opsRun": {
+        "3": 2,
+        "7": 118
+      },
+      "eventCounts": {
+        "frame": 118,
+        "path-search": 2,
+        "move": 117
+      },
+      "blocker": null,
+      "final": {
+        "pos": 12844,
+        "pc": 14
+      }
+    },
+    {
+      "scene": 306,
+      "header": 117892,
+      "slot": 20,
+      "entity": 413,
+      "program": 535,
+      "steps": 120,
+      "moves": 117,
+      "opsRun": {
+        "3": 2,
+        "7": 118
+      },
+      "eventCounts": {
+        "frame": 118,
+        "path-search": 2,
+        "move": 117
+      },
+      "blocker": null,
+      "final": {
+        "pos": 12432,
+        "pc": 14
+      }
+    },
+    {
+      "scene": 306,
+      "header": 117892,
+      "slot": 21,
+      "entity": 413,
+      "program": 536,
+      "steps": 120,
+      "moves": 113,
+      "opsRun": {
+        "3": 4,
+        "7": 116
+      },
+      "eventCounts": {
+        "frame": 114,
+        "path-search": 4,
+        "move": 113
+      },
+      "blocker": null,
+      "final": {
+        "pos": 12908,
+        "pc": 30
+      }
+    },
+    {
+      "scene": 306,
+      "header": 117892,
+      "slot": 22,
+      "entity": 413,
+      "program": 537,
+      "steps": 120,
+      "moves": 119,
+      "opsRun": {
+        "3": 1,
+        "7": 119
+      },
+      "eventCounts": {
+        "frame": 120,
+        "path-search": 1,
+        "move": 119
+      },
+      "blocker": null,
+      "final": {
+        "pos": 12048,
+        "pc": 6
+      }
+    },
+    {
+      "scene": 306,
+      "header": 117892,
+      "slot": 23,
+      "entity": 515,
+      "program": 507,
+      "steps": 120,
+      "moves": 123,
+      "opsRun": {
+        "0": 2,
+        "12": 118
+      },
+      "eventCounts": {
+        "frame": 119,
+        "move": 123
+      },
+      "blocker": null,
+      "final": {
+        "pos": 11672,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 306,
+      "header": 117892,
+      "slot": 24,
+      "entity": 515,
+      "program": 534,
+      "steps": 120,
+      "moves": 124,
+      "opsRun": {
+        "0": 2,
+        "12": 118
+      },
+      "eventCounts": {
+        "frame": 119,
+        "move": 124
+      },
+      "blocker": null,
+      "final": {
+        "pos": 11712,
+        "pc": 6
+      }
+    },
+    {
+      "scene": 306,
+      "header": 117892,
+      "slot": 25,
+      "entity": 413,
+      "program": 510,
+      "steps": 120,
+      "moves": 117,
+      "opsRun": {
+        "3": 2,
+        "7": 118
+      },
+      "eventCounts": {
+        "frame": 118,
+        "path-search": 2,
+        "move": 117
+      },
+      "blocker": null,
+      "final": {
+        "pos": 13276,
+        "pc": 14
+      }
+    },
+    {
+      "scene": 306,
+      "header": 117892,
+      "slot": 26,
+      "entity": 413,
+      "program": 538,
+      "steps": 120,
+      "moves": 115,
+      "opsRun": {
+        "3": 3,
+        "7": 117
+      },
+      "eventCounts": {
+        "frame": 116,
+        "path-search": 3,
+        "move": 115
+      },
+      "blocker": null,
+      "final": {
+        "pos": 13320,
+        "pc": 22
+      }
+    },
+    {
+      "scene": 306,
+      "header": 117892,
+      "slot": 27,
+      "entity": 413,
+      "program": 539,
+      "steps": 120,
+      "moves": 117,
+      "opsRun": {
+        "3": 2,
+        "7": 118
+      },
+      "eventCounts": {
+        "frame": 118,
+        "path-search": 2,
+        "move": 117
+      },
+      "blocker": null,
+      "final": {
+        "pos": 12852,
+        "pc": 14
+      }
+    },
+    {
+      "scene": 306,
+      "header": 117892,
+      "slot": 28,
+      "entity": 413,
+      "program": 540,
+      "steps": 120,
+      "moves": 117,
+      "opsRun": {
+        "3": 2,
+        "7": 118
+      },
+      "eventCounts": {
+        "frame": 118,
+        "path-search": 2,
+        "move": 117
+      },
+      "blocker": null,
+      "final": {
+        "pos": 12512,
+        "pc": 14
+      }
+    },
+    {
+      "scene": 309,
+      "header": 121882,
+      "slot": 8,
+      "entity": 1037,
+      "program": 544,
+      "steps": 120,
+      "moves": 15,
+      "opsRun": {
+        "3": 3,
+        "7": 17
+      },
+      "eventCounts": {
+        "frame": 16,
+        "path-search": 3,
+        "move": 15
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3576,
+        "pc": 22
+      }
+    },
+    {
+      "scene": 309,
+      "header": 121882,
+      "slot": 9,
+      "entity": 1038,
+      "program": 545,
+      "steps": 120,
+      "moves": 27,
+      "opsRun": {
+        "3": 2,
+        "7": 28
+      },
+      "eventCounts": {
+        "frame": 28,
+        "path-search": 2,
+        "move": 27
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3676,
+        "pc": 14
+      }
+    },
+    {
+      "scene": 314,
+      "header": 121168,
+      "slot": 8,
+      "entity": 49,
+      "program": 563,
+      "steps": 85,
+      "moves": 8,
+      "opsRun": {
+        "3": 2,
+        "7": 10,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 9,
+        "path-search": 2,
+        "move": 8,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3380,
+        "pc": 32
+      }
+    },
+    {
+      "scene": 320,
+      "header": 122920,
+      "slot": 6,
+      "entity": 534,
+      "program": 541,
+      "steps": 120,
+      "moves": 27,
+      "opsRun": {
+        "3": 2,
+        "7": 28
+      },
+      "eventCounts": {
+        "frame": 28,
+        "path-search": 2,
+        "move": 27
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3756,
+        "pc": 14
+      }
+    },
+    {
+      "scene": 324,
+      "header": 123672,
+      "slot": 6,
+      "entity": 518,
+      "program": 512,
+      "steps": 120,
+      "moves": 18,
+      "opsRun": {
+        "3": 3,
+        "6": 1,
+        "7": 20
+      },
+      "eventCounts": {
+        "frame": 19,
+        "path-search": 3,
+        "move": 18
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3760,
+        "pc": 30
+      }
+    },
+    {
+      "scene": 329,
+      "header": 124956,
+      "slot": 6,
+      "entity": 370,
+      "program": 533,
+      "steps": 17,
+      "moves": 3,
+      "opsRun": {
+        "6": 1,
+        "12": 2,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 3,
+        "move": 3,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3812,
+        "pc": 46
+      }
+    },
+    {
+      "scene": 329,
+      "header": 124956,
+      "slot": 7,
+      "entity": 1039,
+      "program": 532,
+      "steps": 21,
+      "moves": 7,
+      "opsRun": {
+        "12": 4,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 5,
+        "move": 7,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3972,
+        "pc": 16
+      }
+    },
+    {
+      "scene": 335,
+      "header": 126020,
+      "slot": 8,
+      "entity": 532,
+      "program": 516,
+      "steps": 76,
+      "moves": 10,
+      "opsRun": {
+        "3": 1,
+        "6": 2,
+        "7": 11,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 11,
+        "path-search": 1,
+        "move": 10,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3088,
+        "pc": 62
+      }
+    },
+    {
+      "scene": 345,
+      "header": 127940,
+      "slot": 6,
+      "entity": 535,
+      "program": 547,
+      "steps": 120,
+      "moves": 25,
+      "opsRun": {
+        "3": 3,
+        "7": 27
+      },
+      "eventCounts": {
+        "frame": 26,
+        "path-search": 3,
+        "move": 25
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3780,
+        "pc": 22
+      }
+    },
+    {
+      "scene": 347,
+      "header": 128304,
+      "slot": 7,
+      "entity": 540,
+      "program": 548,
+      "steps": 120,
+      "moves": 11,
+      "opsRun": {
+        "3": 1,
+        "7": 12,
+        "9": 17
+      },
+      "eventCounts": {
+        "frame": 12,
+        "path-search": 1,
+        "move": 11
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3264,
+        "pc": 8
+      }
+    },
+    {
+      "scene": 351,
+      "header": 128966,
+      "slot": 7,
+      "entity": 538,
+      "program": 546,
+      "steps": 120,
+      "moves": 15,
+      "opsRun": {
+        "3": 3,
+        "7": 17
+      },
+      "eventCounts": {
+        "frame": 16,
+        "path-search": 3,
+        "move": 15
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3748,
+        "pc": 22
+      }
+    },
+    {
+      "scene": 353,
+      "header": 129356,
+      "slot": 7,
+      "entity": 93,
+      "program": 550,
+      "steps": 120,
+      "moves": 25,
+      "opsRun": {
+        "3": 3,
+        "7": 27
+      },
+      "eventCounts": {
+        "frame": 26,
+        "path-search": 3,
+        "move": 25
+      },
+      "blocker": null,
+      "final": {
+        "pos": 11668,
+        "pc": 22
+      }
+    },
+    {
+      "scene": 355,
+      "header": 129720,
+      "slot": 7,
+      "entity": 1041,
+      "program": 549,
+      "steps": 120,
+      "moves": 27,
+      "opsRun": {
+        "3": 2,
+        "7": 28
+      },
+      "eventCounts": {
+        "frame": 28,
+        "path-search": 2,
+        "move": 27
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3436,
+        "pc": 14
+      }
+    },
+    {
+      "scene": 361,
+      "header": 130838,
+      "slot": 9,
+      "entity": 1034,
+      "program": 542,
+      "steps": 120,
+      "moves": 25,
+      "opsRun": {
+        "3": 3,
+        "7": 27
+      },
+      "eventCounts": {
+        "frame": 26,
+        "path-search": 3,
+        "move": 25
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3612,
+        "pc": 22
+      }
+    },
+    {
+      "scene": 361,
+      "header": 130838,
+      "slot": 10,
+      "entity": 1035,
+      "program": 543,
+      "steps": 120,
+      "moves": 27,
+      "opsRun": {
+        "3": 2,
+        "7": 28
+      },
+      "eventCounts": {
+        "frame": 28,
+        "path-search": 2,
+        "move": 27
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3816,
+        "pc": 14
+      }
+    },
+    {
+      "scene": 377,
+      "header": 85442,
+      "slot": 7,
+      "entity": 1029,
+      "program": 557,
+      "steps": 120,
+      "moves": 26,
+      "opsRun": {
+        "3": 2,
+        "7": 27,
+        "9": 1
+      },
+      "eventCounts": {
+        "frame": 27,
+        "path-search": 2,
+        "move": 26
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3712,
+        "pc": 20
+      }
+    },
+    {
+      "scene": 381,
+      "header": 86194,
+      "slot": 6,
+      "entity": 1027,
+      "program": 553,
+      "steps": 120,
+      "moves": 24,
+      "opsRun": {
+        "3": 3,
+        "6": 1,
+        "7": 26
+      },
+      "eventCounts": {
+        "frame": 25,
+        "path-search": 3,
+        "move": 24
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3564,
+        "pc": 34
+      }
+    },
+    {
+      "scene": 387,
+      "header": 87466,
+      "slot": 6,
+      "entity": 533,
+      "program": 554,
+      "steps": 120,
+      "moves": 26,
+      "opsRun": {
+        "3": 2,
+        "7": 27,
+        "9": 1
+      },
+      "eventCounts": {
+        "frame": 27,
+        "path-search": 2,
+        "move": 26
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3780,
+        "pc": 20
+      }
+    },
+    {
+      "scene": 387,
+      "header": 87466,
+      "slot": 7,
+      "entity": 528,
+      "program": 555,
+      "steps": 61,
+      "moves": 10,
+      "opsRun": {
+        "3": 2,
+        "7": 12,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 11,
+        "path-search": 2,
+        "move": 10,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3772,
+        "pc": 26
+      }
+    },
+    {
+      "scene": 400,
+      "header": 241590,
+      "slot": 7,
+      "entity": 368,
+      "program": 583,
+      "steps": 120,
+      "moves": 21,
+      "opsRun": {
+        "3": 2,
+        "7": 22
+      },
+      "eventCounts": {
+        "frame": 22,
+        "path-search": 2,
+        "move": 21
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3168,
+        "pc": 14
+      }
+    },
+    {
+      "scene": 400,
+      "header": 241590,
+      "slot": 8,
+      "entity": 369,
+      "program": 584,
+      "steps": 120,
+      "moves": 21,
+      "opsRun": {
+        "3": 2,
+        "7": 22
+      },
+      "eventCounts": {
+        "frame": 22,
+        "path-search": 2,
+        "move": 21
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3292,
+        "pc": 14
+      }
+    },
+    {
+      "scene": 402,
+      "header": 241928,
+      "slot": 7,
+      "entity": 367,
+      "program": 586,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "0": 10,
+        "15": 10
+      },
+      "eventCounts": {
+        "frame": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3600,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 404,
+      "header": 242240,
+      "slot": 7,
+      "entity": 357,
+      "program": 581,
+      "steps": 120,
+      "moves": 18,
+      "opsRun": {
+        "3": 3,
+        "6": 1,
+        "7": 20
+      },
+      "eventCounts": {
+        "frame": 19,
+        "path-search": 3,
+        "move": 18
+      },
+      "blocker": null,
+      "final": {
+        "pos": 7676,
+        "pc": 34
+      }
+    },
+    {
+      "scene": 422,
+      "header": 248850,
+      "slot": 6,
+      "entity": 7011,
+      "program": 602,
+      "steps": 120,
+      "moves": 20,
+      "opsRun": {
+        "3": 2,
+        "7": 21,
+        "9": 1
+      },
+      "eventCounts": {
+        "frame": 21,
+        "path-search": 2,
+        "move": 20
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3576,
+        "pc": 20
+      }
+    },
+    {
+      "scene": 426,
+      "header": 259262,
+      "slot": 12,
+      "entity": 356,
+      "program": 609,
+      "steps": 41,
+      "moves": 6,
+      "opsRun": {
+        "3": 1,
+        "7": 7,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 7,
+        "path-search": 1,
+        "move": 6,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3708,
+        "pc": 24
+      }
+    },
+    {
+      "scene": 428,
+      "header": 249484,
+      "slot": 9,
+      "entity": 373,
+      "program": 599,
+      "steps": 120,
+      "moves": 25,
+      "opsRun": {
+        "3": 2,
+        "7": 26,
+        "15": 2
+      },
+      "eventCounts": {
+        "frame": 26,
+        "path-search": 2,
+        "move": 25
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3812,
+        "pc": 26
+      }
+    },
+    {
+      "scene": 438,
+      "header": 251068,
+      "slot": 6,
+      "entity": 363,
+      "program": 601,
+      "steps": 43,
+      "moves": 3,
+      "opsRun": {
+        "3": 1,
+        "7": 4,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 4,
+        "path-search": 1,
+        "move": 3,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3768,
+        "pc": 24
+      }
+    },
+    {
+      "scene": 440,
+      "header": 249926,
+      "slot": 8,
+      "entity": 365,
+      "program": 600,
+      "steps": 46,
+      "moves": 5,
+      "opsRun": {
+        "3": 1,
+        "7": 6,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 6,
+        "path-search": 1,
+        "move": 5,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3776,
+        "pc": 24
+      }
+    },
+    {
+      "scene": 452,
+      "header": 262660,
+      "slot": 6,
+      "entity": 352,
+      "program": 612,
+      "steps": 120,
+      "moves": 16,
+      "opsRun": {
+        "3": 2,
+        "7": 17,
+        "9": 1
+      },
+      "eventCounts": {
+        "frame": 17,
+        "path-search": 2,
+        "move": 16
+      },
+      "blocker": null,
+      "final": {
+        "pos": 7584,
+        "pc": 20
+      }
+    },
+    {
+      "scene": 452,
+      "header": 262660,
+      "slot": 7,
+      "entity": 350,
+      "program": 613,
+      "steps": 89,
+      "moves": 16,
+      "opsRun": {
+        "3": 2,
+        "7": 18,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 17,
+        "path-search": 2,
+        "move": 16,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 7556,
+        "pc": 32
+      }
+    },
+    {
+      "scene": 466,
+      "header": 263258,
+      "slot": 7,
+      "entity": 351,
+      "program": 611,
+      "steps": 53,
+      "moves": 7,
+      "opsRun": {
+        "3": 2,
+        "7": 9,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 8,
+        "path-search": 2,
+        "move": 7,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3772,
+        "pc": 32
+      }
+    },
+    {
+      "scene": 523,
+      "header": 284412,
+      "slot": 11,
+      "entity": 8000,
+      "program": 529,
+      "steps": 120,
+      "moves": 39,
+      "opsRun": {
+        "0": 2,
+        "12": 28
+      },
+      "eventCounts": {
+        "frame": 29,
+        "move": 39
+      },
+      "blocker": null,
+      "final": {
+        "pos": 2448,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 746,
+      "header": 133262,
+      "slot": 19,
+      "entity": 7133,
+      "program": 631,
+      "steps": 120,
+      "moves": 87,
+      "opsRun": {
+        "0": 2,
+        "12": 58
+      },
+      "eventCounts": {
+        "frame": 59,
+        "move": 87
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3292,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 752,
+      "header": 134208,
+      "slot": 13,
+      "entity": 7132,
+      "program": 633,
+      "steps": 120,
+      "moves": 21,
+      "opsRun": {
+        "0": 1,
+        "3": 4,
+        "7": 25
+      },
+      "eventCounts": {
+        "frame": 22,
+        "path-search": 4,
+        "move": 21
+      },
+      "blocker": null,
+      "final": {
+        "pos": 1516,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 756,
+      "header": 134726,
+      "slot": 16,
+      "entity": 7132,
+      "program": 634,
+      "steps": 120,
+      "moves": 23,
+      "opsRun": {
+        "3": 4,
+        "7": 26
+      },
+      "eventCounts": {
+        "frame": 24,
+        "path-search": 4,
+        "move": 23
+      },
+      "blocker": null,
+      "final": {
+        "pos": 10320,
+        "pc": 30
+      }
+    },
+    {
+      "scene": 768,
+      "header": 137136,
+      "slot": 16,
+      "entity": 7132,
+      "program": 635,
+      "steps": 120,
+      "moves": 23,
+      "opsRun": {
+        "3": 4,
+        "7": 26
+      },
+      "eventCounts": {
+        "frame": 24,
+        "path-search": 4,
+        "move": 23
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3116,
+        "pc": 30
+      }
+    },
+    {
+      "scene": 775,
+      "header": 138432,
+      "slot": 14,
+      "entity": 7133,
+      "program": 632,
+      "steps": 120,
+      "moves": 72,
+      "opsRun": {
+        "0": 2,
+        "12": 58
+      },
+      "eventCounts": {
+        "frame": 59,
+        "move": 72,
+        "collision": 12
+      },
+      "blocker": null,
+      "final": {
+        "pos": 1636,
+        "pc": 6
+      }
+    },
+    {
+      "scene": 779,
+      "header": 139028,
+      "slot": 13,
+      "entity": 7132,
+      "program": 636,
+      "steps": 120,
+      "moves": 23,
+      "opsRun": {
+        "3": 4,
+        "7": 26
+      },
+      "eventCounts": {
+        "frame": 24,
+        "path-search": 4,
+        "move": 23
+      },
+      "blocker": null,
+      "final": {
+        "pos": 1988,
+        "pc": 30
+      }
+    },
+    {
+      "scene": 890,
+      "header": 171398,
+      "slot": 29,
+      "entity": 7082,
+      "program": 655,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "3": 1,
+        "7": 1,
+        "8": 12,
+        "9": 1,
+        "11": 1,
+        "14": 1,
+        "15": 13
+      },
+      "eventCounts": {
+        "frame": 1,
+        "edit": 1,
+        "path-search": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 62852,
+        "pc": 36
+      }
+    },
+    {
+      "scene": 890,
+      "header": 171398,
+      "slot": 30,
+      "entity": 7074,
+      "program": 656,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "3": 1,
+        "7": 1,
+        "8": 13,
+        "9": 1,
+        "11": 1,
+        "15": 13
+      },
+      "eventCounts": {
+        "frame": 1,
+        "edit": 1,
+        "path-search": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 65224,
+        "pc": 24
+      }
+    },
+    {
+      "scene": 890,
+      "header": 171398,
+      "slot": 31,
+      "entity": 7071,
+      "program": 657,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "3": 1,
+        "7": 1,
+        "8": 13,
+        "9": 1,
+        "11": 1,
+        "15": 13
+      },
+      "eventCounts": {
+        "frame": 1,
+        "edit": 1,
+        "path-search": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 62840,
+        "pc": 24
+      }
+    },
+    {
+      "scene": 890,
+      "header": 171398,
+      "slot": 32,
+      "entity": 7083,
+      "program": 658,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "3": 1,
+        "7": 1,
+        "8": 13,
+        "9": 1,
+        "11": 1,
+        "15": 13
+      },
+      "eventCounts": {
+        "frame": 1,
+        "edit": 1,
+        "path-search": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 65192,
+        "pc": 24
+      }
+    },
+    {
+      "scene": 890,
+      "header": 171398,
+      "slot": 33,
+      "entity": 7070,
+      "program": 659,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "3": 1,
+        "7": 1,
+        "8": 13,
+        "9": 1,
+        "11": 1,
+        "15": 13
+      },
+      "eventCounts": {
+        "frame": 1,
+        "edit": 1,
+        "path-search": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 66384,
+        "pc": 24
+      }
+    },
+    {
+      "scene": 891,
+      "header": 175358,
+      "slot": 43,
+      "entity": 7021,
+      "program": 5010,
+      "steps": 120,
+      "moves": 27,
+      "opsRun": {
+        "3": 2,
+        "7": 28
+      },
+      "eventCounts": {
+        "frame": 28,
+        "path-search": 2,
+        "move": 27
+      },
+      "blocker": null,
+      "final": {
+        "pos": 57804,
+        "pc": 14
+      }
+    },
+    {
+      "scene": 903,
+      "header": 297392,
+      "slot": 6,
+      "entity": 7008,
+      "program": 579,
+      "steps": 120,
+      "moves": 24,
+      "opsRun": {
+        "3": 3,
+        "6": 1,
+        "7": 26
+      },
+      "eventCounts": {
+        "frame": 25,
+        "path-search": 3,
+        "move": 24
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3804,
+        "pc": 34
+      }
+    },
+    {
+      "scene": 903,
+      "header": 297392,
+      "slot": 7,
+      "entity": 7009,
+      "program": 580,
+      "steps": 120,
+      "moves": 24,
+      "opsRun": {
+        "3": 3,
+        "6": 1,
+        "7": 26
+      },
+      "eventCounts": {
+        "frame": 25,
+        "path-search": 3,
+        "move": 24
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3776,
+        "pc": 34
+      }
+    },
+    {
+      "scene": 909,
+      "header": 276656,
+      "slot": 7,
+      "entity": 7015,
+      "program": 597,
+      "steps": 86,
+      "moves": 11,
+      "opsRun": {
+        "3": 2,
+        "7": 13,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 12,
+        "path-search": 2,
+        "move": 11,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3744,
+        "pc": 32
+      }
+    },
+    {
+      "scene": 909,
+      "header": 276656,
+      "slot": 8,
+      "entity": 7017,
+      "program": 598,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "0": 12,
+        "15": 12
+      },
+      "eventCounts": {
+        "frame": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3508,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 910,
+      "header": 276994,
+      "slot": 7,
+      "entity": 7013,
+      "program": 596,
+      "steps": 116,
+      "moves": 17,
+      "opsRun": {
+        "3": 2,
+        "7": 19,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 18,
+        "path-search": 2,
+        "move": 17,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3820,
+        "pc": 32
+      }
+    },
+    {
+      "scene": 915,
+      "header": 273956,
+      "slot": 6,
+      "entity": 7012,
+      "program": 593,
+      "steps": 120,
+      "moves": 19,
+      "opsRun": {
+        "3": 2,
+        "7": 21,
+        "9": 1
+      },
+      "eventCounts": {
+        "frame": 20,
+        "path-search": 2,
+        "move": 19
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3840,
+        "pc": 22
+      }
+    },
+    {
+      "scene": 915,
+      "header": 273956,
+      "slot": 7,
+      "entity": 7014,
+      "program": 594,
+      "steps": 96,
+      "moves": 13,
+      "opsRun": {
+        "3": 2,
+        "7": 15,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 14,
+        "path-search": 2,
+        "move": 13,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3840,
+        "pc": 32
+      }
+    },
+    {
+      "scene": 916,
+      "header": 274242,
+      "slot": 7,
+      "entity": 7016,
+      "program": 595,
+      "steps": 61,
+      "moves": 6,
+      "opsRun": {
+        "3": 2,
+        "7": 8,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 7,
+        "path-search": 2,
+        "move": 6,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3768,
+        "pc": 32
+      }
+    },
+    {
+      "scene": 938,
+      "header": 247760,
+      "slot": 6,
+      "entity": 7069,
+      "program": 605,
+      "steps": 106,
+      "moves": 15,
+      "opsRun": {
+        "3": 2,
+        "7": 17,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 16,
+        "path-search": 2,
+        "move": 15,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 7556,
+        "pc": 32
+      }
+    },
+    {
+      "scene": 938,
+      "header": 247760,
+      "slot": 7,
+      "entity": 7053,
+      "program": 606,
+      "steps": 120,
+      "moves": 20,
+      "opsRun": {
+        "3": 2,
+        "7": 21,
+        "9": 1
+      },
+      "eventCounts": {
+        "frame": 21,
+        "path-search": 2,
+        "move": 20
+      },
+      "blocker": null,
+      "final": {
+        "pos": 7568,
+        "pc": 20
+      }
+    },
+    {
+      "scene": 965,
+      "header": 281102,
+      "slot": 9,
+      "entity": 7015,
+      "program": 589,
+      "steps": 120,
+      "moves": 18,
+      "opsRun": {
+        "3": 1,
+        "7": 18,
+        "9": 1
+      },
+      "eventCounts": {
+        "frame": 19,
+        "path-search": 1,
+        "move": 18
+      },
+      "blocker": null,
+      "final": {
+        "pos": 5120,
+        "pc": 12
+      }
+    },
+    {
+      "scene": 965,
+      "header": 281102,
+      "slot": 10,
+      "entity": 1716,
+      "program": 590,
+      "steps": 53,
+      "moves": 9,
+      "opsRun": {
+        "3": 1,
+        "7": 10,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 10,
+        "path-search": 1,
+        "move": 9,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 5236,
+        "pc": 24
+      }
+    },
+    {
+      "scene": 965,
+      "header": 281102,
+      "slot": 11,
+      "entity": 1717,
+      "program": 591,
+      "steps": 120,
+      "moves": 28,
+      "opsRun": {
+        "3": 1,
+        "7": 28,
+        "9": 1
+      },
+      "eventCounts": {
+        "frame": 29,
+        "path-search": 1,
+        "move": 28
+      },
+      "blocker": null,
+      "final": {
+        "pos": 5328,
+        "pc": 12
+      }
+    },
+    {
+      "scene": 965,
+      "header": 281102,
+      "slot": 12,
+      "entity": 1718,
+      "program": 592,
+      "steps": 120,
+      "moves": 26,
+      "opsRun": {
+        "3": 2,
+        "7": 27,
+        "9": 1
+      },
+      "eventCounts": {
+        "frame": 27,
+        "path-search": 2,
+        "move": 26
+      },
+      "blocker": null,
+      "final": {
+        "pos": 5268,
+        "pc": 20
+      }
+    },
+    {
+      "scene": 969,
+      "header": 281932,
+      "slot": 7,
+      "entity": 7013,
+      "program": 588,
+      "steps": 103,
+      "moves": 11,
+      "opsRun": {
+        "3": 2,
+        "7": 13,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 12,
+        "path-search": 2,
+        "move": 11,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3744,
+        "pc": 32
+      }
+    },
+    {
+      "scene": 977,
+      "header": 283698,
+      "slot": 6,
+      "entity": 7012,
+      "program": 587,
+      "steps": 89,
+      "moves": 16,
+      "opsRun": {
+        "3": 2,
+        "7": 18,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 17,
+        "path-search": 2,
+        "move": 16,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3840,
+        "pc": 32
+      }
+    },
+    {
+      "scene": 979,
+      "header": 157280,
+      "slot": 12,
+      "entity": 363,
+      "program": 245,
+      "steps": 120,
+      "moves": 22,
+      "opsRun": {
+        "12": 15
+      },
+      "eventCounts": {
+        "frame": 16,
+        "move": 22
+      },
+      "blocker": null,
+      "final": {
+        "pos": 86104,
+        "pc": 12
+      }
+    },
+    {
+      "scene": 979,
+      "header": 157280,
+      "slot": 28,
+      "entity": 7094,
+      "program": 624,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "8": 10,
+        "9": 1,
+        "14": 2,
+        "15": 11
+      },
+      "eventCounts": {
+        "frame": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 81580,
+        "pc": 24
+      }
+    },
+    {
+      "scene": 1020,
+      "header": 177968,
+      "slot": 15,
+      "entity": 7024,
+      "program": 5020,
+      "steps": 106,
+      "moves": 16,
+      "opsRun": {
+        "3": 1,
+        "7": 17,
+        "9": 1,
+        "13": 1,
+        "14": 1
+      },
+      "eventCounts": {
+        "frame": 17,
+        "path-search": 1,
+        "move": 16,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 2744,
+        "pc": 30
+      }
+    },
+    {
+      "scene": 1030,
+      "header": 179450,
+      "slot": 8,
+      "entity": 7035,
+      "program": 640,
+      "steps": 57,
+      "moves": 10,
+      "opsRun": {
+        "3": 1,
+        "6": 1,
+        "7": 11,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 11,
+        "path-search": 1,
+        "move": 10,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3552,
+        "pc": 46
+      }
+    },
+    {
+      "scene": 1030,
+      "header": 179450,
+      "slot": 9,
+      "entity": 7036,
+      "program": 641,
+      "steps": 120,
+      "moves": 22,
+      "opsRun": {
+        "3": 3,
+        "6": 2,
+        "7": 24,
+        "8": 1
+      },
+      "eventCounts": {
+        "frame": 23,
+        "path-search": 3,
+        "move": 22
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3660,
+        "pc": 14
+      }
+    },
+    {
+      "scene": 1040,
+      "header": 181138,
+      "slot": 7,
+      "entity": 7068,
+      "program": 5023,
+      "steps": 120,
+      "moves": 25,
+      "opsRun": {
+        "3": 3,
+        "7": 27
+      },
+      "eventCounts": {
+        "frame": 26,
+        "path-search": 3,
+        "move": 25
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3804,
+        "pc": 22
+      }
+    },
+    {
+      "scene": 1042,
+      "header": 181684,
+      "slot": 7,
+      "entity": 7065,
+      "program": 5024,
+      "steps": 120,
+      "moves": 22,
+      "opsRun": {
+        "3": 1,
+        "7": 22,
+        "9": 1
+      },
+      "eventCounts": {
+        "frame": 23,
+        "path-search": 1,
+        "move": 22
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3716,
+        "pc": 12
+      }
+    },
+    {
+      "scene": 1042,
+      "header": 181684,
+      "slot": 8,
+      "entity": 7067,
+      "program": 5025,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "8": 12,
+        "15": 12
+      },
+      "eventCounts": {
+        "frame": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3560,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 1054,
+      "header": 183852,
+      "slot": 10,
+      "entity": 7022,
+      "program": 5011,
+      "steps": 120,
+      "moves": 20,
+      "opsRun": {
+        "3": 2,
+        "7": 21,
+        "9": 1
+      },
+      "eventCounts": {
+        "frame": 21,
+        "path-search": 2,
+        "move": 20
+      },
+      "blocker": null,
+      "final": {
+        "pos": 4992,
+        "pc": 20
+      }
+    },
+    {
+      "scene": 1066,
+      "header": 185904,
+      "slot": 6,
+      "entity": 7054,
+      "program": 637,
+      "steps": 45,
+      "moves": 7,
+      "opsRun": {
+        "3": 1,
+        "7": 8,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 8,
+        "path-search": 1,
+        "move": 7,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3776,
+        "pc": 24
+      }
+    },
+    {
+      "scene": 1066,
+      "header": 185904,
+      "slot": 7,
+      "entity": 7055,
+      "program": 638,
+      "steps": 29,
+      "moves": 3,
+      "opsRun": {
+        "3": 1,
+        "7": 4,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 4,
+        "path-search": 1,
+        "move": 3,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3780,
+        "pc": 24
+      }
+    },
+    {
+      "scene": 1066,
+      "header": 185904,
+      "slot": 8,
+      "entity": 7056,
+      "program": 639,
+      "steps": 41,
+      "moves": 6,
+      "opsRun": {
+        "3": 1,
+        "7": 7,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 7,
+        "path-search": 1,
+        "move": 6,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3776,
+        "pc": 24
+      }
+    },
+    {
+      "scene": 1076,
+      "header": 188174,
+      "slot": 10,
+      "entity": 7023,
+      "program": 5016,
+      "steps": 31,
+      "moves": 2,
+      "opsRun": {
+        "3": 1,
+        "7": 3,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 3,
+        "path-search": 1,
+        "move": 2,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3772,
+        "pc": 24
+      }
+    },
+    {
+      "scene": 1094,
+      "header": 191042,
+      "slot": 7,
+      "entity": 7034,
+      "program": 667,
+      "steps": 66,
+      "moves": 9,
+      "opsRun": {
+        "3": 1,
+        "7": 10,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 10,
+        "path-search": 1,
+        "move": 9,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3676,
+        "pc": 24
+      }
+    },
+    {
+      "scene": 1096,
+      "header": 191328,
+      "slot": 7,
+      "entity": 7032,
+      "program": 663,
+      "steps": 120,
+      "moves": 20,
+      "opsRun": {
+        "3": 2,
+        "7": 21,
+        "9": 1
+      },
+      "eventCounts": {
+        "frame": 21,
+        "path-search": 2,
+        "move": 20
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3560,
+        "pc": 20
+      }
+    },
+    {
+      "scene": 1096,
+      "header": 191328,
+      "slot": 8,
+      "entity": 7033,
+      "program": 666,
+      "steps": 56,
+      "moves": 7,
+      "opsRun": {
+        "3": 1,
+        "7": 8,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 8,
+        "path-search": 1,
+        "move": 7,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3552,
+        "pc": 24
+      }
+    },
+    {
+      "scene": 1104,
+      "header": 192522,
+      "slot": 6,
+      "entity": 7029,
+      "program": 668,
+      "steps": 81,
+      "moves": 10,
+      "opsRun": {
+        "3": 2,
+        "7": 12,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 11,
+        "path-search": 2,
+        "move": 10,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3680,
+        "pc": 32
+      }
+    },
+    {
+      "scene": 1104,
+      "header": 192522,
+      "slot": 7,
+      "entity": 7030,
+      "program": 669,
+      "steps": 120,
+      "moves": 20,
+      "opsRun": {
+        "3": 2,
+        "7": 21,
+        "9": 1
+      },
+      "eventCounts": {
+        "frame": 21,
+        "path-search": 2,
+        "move": 20
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3672,
+        "pc": 20
+      }
+    },
+    {
+      "scene": 1112,
+      "header": 193520,
+      "slot": 9,
+      "entity": 7027,
+      "program": 5022,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "9": 24
+      },
+      "eventCounts": {
+        "frame": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3252,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 1116,
+      "header": 194258,
+      "slot": 6,
+      "entity": 7019,
+      "program": 5015,
+      "steps": 76,
+      "moves": 8,
+      "opsRun": {
+        "3": 2,
+        "7": 10,
+        "9": 1,
+        "13": 1,
+        "14": 1
+      },
+      "eventCounts": {
+        "frame": 9,
+        "path-search": 2,
+        "move": 8,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3788,
+        "pc": 38
+      }
+    },
+    {
+      "scene": 1180,
+      "header": 202352,
+      "slot": 6,
+      "entity": 7059,
+      "program": 660,
+      "steps": 120,
+      "moves": 20,
+      "opsRun": {
+        "3": 2,
+        "7": 21,
+        "9": 1
+      },
+      "eventCounts": {
+        "frame": 21,
+        "path-search": 2,
+        "move": 20
+      },
+      "blocker": null,
+      "final": {
+        "pos": 7568,
+        "pc": 20
+      }
+    },
+    {
+      "scene": 1180,
+      "header": 202352,
+      "slot": 7,
+      "entity": 7060,
+      "program": 661,
+      "steps": 111,
+      "moves": 15,
+      "opsRun": {
+        "3": 2,
+        "7": 17,
+        "9": 1,
+        "13": 1,
+        "14": 1
+      },
+      "eventCounts": {
+        "frame": 16,
+        "path-search": 2,
+        "move": 15,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 7556,
+        "pc": 38
+      }
+    },
+    {
+      "scene": 1186,
+      "header": 203312,
+      "slot": 6,
+      "entity": 7061,
+      "program": 664,
+      "steps": 120,
+      "moves": 20,
+      "opsRun": {
+        "3": 2,
+        "7": 21,
+        "9": 1
+      },
+      "eventCounts": {
+        "frame": 21,
+        "path-search": 2,
+        "move": 20
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3564,
+        "pc": 20
+      }
+    },
+    {
+      "scene": 1186,
+      "header": 203312,
+      "slot": 7,
+      "entity": 7062,
+      "program": 665,
+      "steps": 49,
+      "moves": 7,
+      "opsRun": {
+        "3": 2,
+        "7": 9,
+        "9": 1,
+        "11": 2,
+        "13": 1,
+        "14": 1
+      },
+      "eventCounts": {
+        "frame": 11,
+        "edit": 2,
+        "path-search": 2,
+        "move": 7,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3548,
+        "pc": 58
+      }
+    },
+    {
+      "scene": 1192,
+      "header": 204298,
+      "slot": 7,
+      "entity": 7050,
+      "program": 654,
+      "steps": 120,
+      "moves": 20,
+      "opsRun": {
+        "3": 2,
+        "7": 21,
+        "9": 1
+      },
+      "eventCounts": {
+        "frame": 21,
+        "path-search": 2,
+        "move": 20
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3500,
+        "pc": 20
+      }
+    },
+    {
+      "scene": 1194,
+      "header": 204584,
+      "slot": 7,
+      "entity": 7049,
+      "program": 653,
+      "steps": 120,
+      "moves": 20,
+      "opsRun": {
+        "3": 2,
+        "7": 21,
+        "9": 1
+      },
+      "eventCounts": {
+        "frame": 21,
+        "path-search": 2,
+        "move": 20
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3560,
+        "pc": 20
+      }
+    },
+    {
+      "scene": 1204,
+      "header": 205998,
+      "slot": 6,
+      "entity": 7037,
+      "program": 642,
+      "steps": 101,
+      "moves": 19,
+      "opsRun": {
+        "3": 2,
+        "7": 21,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 20,
+        "path-search": 2,
+        "move": 19,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3708,
+        "pc": 32
+      }
+    },
+    {
+      "scene": 1204,
+      "header": 205998,
+      "slot": 7,
+      "entity": 7038,
+      "program": 643,
+      "steps": 117,
+      "moves": 23,
+      "opsRun": {
+        "3": 2,
+        "7": 25,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 24,
+        "path-search": 2,
+        "move": 23,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3708,
+        "pc": 32
+      }
+    },
+    {
+      "scene": 1212,
+      "header": 207178,
+      "slot": 6,
+      "entity": 7025,
+      "program": 5021,
+      "steps": 120,
+      "moves": 15,
+      "opsRun": {
+        "2": 4,
+        "3": 3,
+        "4": 6,
+        "7": 17
+      },
+      "eventCounts": {
+        "frame": 20,
+        "path-search": 3,
+        "move": 15
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3808,
+        "pc": 50
+      }
+    },
+    {
+      "scene": 1216,
+      "header": 207672,
+      "slot": 8,
+      "entity": 413,
+      "program": 5006,
+      "steps": 120,
+      "moves": 25,
+      "opsRun": {
+        "3": 3,
+        "7": 27
+      },
+      "eventCounts": {
+        "frame": 26,
+        "path-search": 3,
+        "move": 25
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3736,
+        "pc": 22
+      }
+    },
+    {
+      "scene": 1218,
+      "header": 166216,
+      "slot": 6,
+      "entity": 7079,
+      "program": 5012,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "2": 2,
+        "3": 1,
+        "7": 1,
+        "9": 19,
+        "14": 1
+      },
+      "eventCounts": {
+        "frame": 3,
+        "path-search": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3624,
+        "pc": 22
+      }
+    },
+    {
+      "scene": 1218,
+      "header": 166216,
+      "slot": 7,
+      "entity": 7080,
+      "program": 5013,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "2": 2,
+        "3": 1,
+        "7": 1,
+        "9": 19,
+        "14": 1
+      },
+      "eventCounts": {
+        "frame": 3,
+        "path-search": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3444,
+        "pc": 22
+      }
+    },
+    {
+      "scene": 1218,
+      "header": 166216,
+      "slot": 8,
+      "entity": 7081,
+      "program": 5014,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "2": 2,
+        "3": 1,
+        "7": 1,
+        "9": 19,
+        "14": 1
+      },
+      "eventCounts": {
+        "frame": 3,
+        "path-search": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3748,
+        "pc": 22
+      }
+    },
+    {
+      "scene": 1224,
+      "header": 208710,
+      "slot": 7,
+      "entity": 7132,
+      "program": 5004,
+      "steps": 120,
+      "moves": 25,
+      "opsRun": {
+        "3": 3,
+        "7": 27
+      },
+      "eventCounts": {
+        "frame": 26,
+        "path-search": 3,
+        "move": 25
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3456,
+        "pc": 22
+      }
+    },
+    {
+      "scene": 1224,
+      "header": 208710,
+      "slot": 8,
+      "entity": 7047,
+      "program": 5005,
+      "steps": 86,
+      "moves": 13,
+      "opsRun": {
+        "3": 1,
+        "7": 14,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 14,
+        "path-search": 1,
+        "move": 13,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3704,
+        "pc": 24
+      }
+    },
+    {
+      "scene": 1238,
+      "header": 210864,
+      "slot": 6,
+      "entity": 7031,
+      "program": 662,
+      "steps": 116,
+      "moves": 16,
+      "opsRun": {
+        "3": 2,
+        "7": 18,
+        "9": 1,
+        "13": 1,
+        "14": 1
+      },
+      "eventCounts": {
+        "frame": 17,
+        "path-search": 2,
+        "move": 16,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3496,
+        "pc": 38
+      }
+    },
+    {
+      "scene": 1240,
+      "header": 211148,
+      "slot": 9,
+      "entity": 7020,
+      "program": 5003,
+      "steps": 120,
+      "moves": 16,
+      "opsRun": {
+        "2": 16,
+        "3": 3,
+        "7": 18,
+        "11": 8
+      },
+      "eventCounts": {
+        "frame": 33,
+        "path-search": 3,
+        "edit": 8,
+        "move": 16
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3256,
+        "pc": 166
+      }
+    },
+    {
+      "scene": 1240,
+      "header": 211148,
+      "slot": 10,
+      "entity": 442,
+      "program": 5007,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "0": 4,
+        "3": 13,
+        "7": 13
+      },
+      "eventCounts": {
+        "frame": 1,
+        "path-search": 13
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3180,
+        "pc": 8
+      }
+    },
+    {
+      "scene": 1242,
+      "header": 211538,
+      "slot": 6,
+      "entity": 7076,
+      "program": 5002,
+      "steps": 120,
+      "moves": 18,
+      "opsRun": {
+        "3": 2,
+        "7": 19,
+        "9": 1,
+        "10": 1,
+        "11": 1
+      },
+      "eventCounts": {
+        "frame": 22,
+        "edit": 1,
+        "path-search": 2,
+        "move": 18
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3560,
+        "pc": 34
+      }
+    },
+    {
+      "scene": 1312,
+      "header": 159470,
+      "slot": 6,
+      "entity": 7131,
+      "program": 628,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "8": 12,
+        "15": 12
+      },
+      "eventCounts": {
+        "frame": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 7632,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 1313,
+      "header": 159704,
+      "slot": 6,
+      "entity": 7131,
+      "program": 629,
+      "steps": 120,
+      "moves": 19,
+      "opsRun": {
+        "3": 2,
+        "7": 21,
+        "15": 1
+      },
+      "eventCounts": {
+        "frame": 20,
+        "path-search": 2,
+        "move": 19
+      },
+      "blocker": null,
+      "final": {
+        "pos": 11568,
+        "pc": 22
+      }
+    },
+    {
+      "scene": 1318,
+      "header": 160274,
+      "slot": 6,
+      "entity": 7090,
+      "program": 620,
+      "steps": 96,
+      "moves": 13,
+      "opsRun": {
+        "3": 2,
+        "7": 15,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 14,
+        "path-search": 2,
+        "move": 13,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 7684,
+        "pc": 32
+      }
+    },
+    {
+      "scene": 1319,
+      "header": 160508,
+      "slot": 6,
+      "entity": 7091,
+      "program": 621,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "9": 24
+      },
+      "eventCounts": {
+        "frame": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 11648,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 1324,
+      "header": 161104,
+      "slot": 6,
+      "entity": 7092,
+      "program": 622,
+      "steps": 116,
+      "moves": 17,
+      "opsRun": {
+        "3": 2,
+        "7": 19,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 18,
+        "path-search": 2,
+        "move": 17,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 7684,
+        "pc": 32
+      }
+    },
+    {
+      "scene": 1324,
+      "header": 161104,
+      "slot": 7,
+      "entity": 7093,
+      "program": 623,
+      "steps": 101,
+      "moves": 14,
+      "opsRun": {
+        "3": 2,
+        "7": 16,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 15,
+        "path-search": 2,
+        "move": 14,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 7684,
+        "pc": 32
+      }
+    },
+    {
+      "scene": 1325,
+      "header": 161364,
+      "slot": 6,
+      "entity": 7095,
+      "program": 625,
+      "steps": 120,
+      "moves": 20,
+      "opsRun": {
+        "3": 2,
+        "7": 21,
+        "9": 1
+      },
+      "eventCounts": {
+        "frame": 21,
+        "path-search": 2,
+        "move": 20
+      },
+      "blocker": null,
+      "final": {
+        "pos": 11568,
+        "pc": 20
+      }
+    },
+    {
+      "scene": 1336,
+      "header": 162634,
+      "slot": 6,
+      "entity": 7085,
+      "program": 615,
+      "steps": 86,
+      "moves": 11,
+      "opsRun": {
+        "3": 2,
+        "7": 13,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 12,
+        "path-search": 2,
+        "move": 11,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 7684,
+        "pc": 32
+      }
+    },
+    {
+      "scene": 1337,
+      "header": 162868,
+      "slot": 6,
+      "entity": 7084,
+      "program": 614,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "9": 24
+      },
+      "eventCounts": {
+        "frame": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 11640,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 1342,
+      "header": 163438,
+      "slot": 6,
+      "entity": 7086,
+      "program": 616,
+      "steps": 101,
+      "moves": 14,
+      "opsRun": {
+        "3": 2,
+        "7": 16,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 15,
+        "path-search": 2,
+        "move": 14,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 7684,
+        "pc": 32
+      }
+    },
+    {
+      "scene": 1343,
+      "header": 163672,
+      "slot": 6,
+      "entity": 7087,
+      "program": 617,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "9": 24
+      },
+      "eventCounts": {
+        "frame": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 11648,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 1348,
+      "header": 164242,
+      "slot": 6,
+      "entity": 7096,
+      "program": 626,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "9": 24
+      },
+      "eventCounts": {
+        "frame": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 7632,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 1349,
+      "header": 164476,
+      "slot": 6,
+      "entity": 7097,
+      "program": 627,
+      "steps": 120,
+      "moves": 20,
+      "opsRun": {
+        "3": 2,
+        "7": 21,
+        "9": 1
+      },
+      "eventCounts": {
+        "frame": 21,
+        "path-search": 2,
+        "move": 20
+      },
+      "blocker": null,
+      "final": {
+        "pos": 11568,
+        "pc": 20
+      }
+    },
+    {
+      "scene": 1354,
+      "header": 165046,
+      "slot": 6,
+      "entity": 7088,
+      "program": 618,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "9": 30
+      },
+      "eventCounts": {
+        "frame": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 7632,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 1355,
+      "header": 165280,
+      "slot": 6,
+      "entity": 7089,
+      "program": 619,
+      "steps": 120,
+      "moves": 20,
+      "opsRun": {
+        "3": 2,
+        "7": 21,
+        "9": 1
+      },
+      "eventCounts": {
+        "frame": 21,
+        "path-search": 2,
+        "move": 20
+      },
+      "blocker": null,
+      "final": {
+        "pos": 11568,
+        "pc": 20
+      }
+    },
+    {
+      "scene": 1358,
+      "header": 166580,
+      "slot": 20,
+      "entity": 7129,
+      "program": 644,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "0": 8,
+        "3": 8,
+        "7": 8
+      },
+      "eventCounts": {
+        "frame": 25,
+        "path-search": 8
+      },
+      "blocker": null,
+      "final": {
+        "pos": 15444,
+        "pc": 0
+      }
+    },
+    {
+      "scene": 1358,
+      "header": 166580,
+      "slot": 21,
+      "entity": 7126,
+      "program": 645,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "3": 1,
+        "7": 1,
+        "8": 13,
+        "14": 1,
+        "15": 14
+      },
+      "eventCounts": {
+        "frame": 1,
+        "path-search": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 14212,
+        "pc": 20
+      }
+    },
+    {
+      "scene": 1358,
+      "header": 166580,
+      "slot": 22,
+      "entity": 7127,
+      "program": 646,
+      "steps": 120,
+      "moves": 17,
+      "opsRun": {
+        "3": 2,
+        "7": 18
+      },
+      "eventCounts": {
+        "frame": 18,
+        "path-search": 2,
+        "move": 17
+      },
+      "blocker": null,
+      "final": {
+        "pos": 13976,
+        "pc": 14
+      }
+    },
+    {
+      "scene": 1358,
+      "header": 166580,
+      "slot": 23,
+      "entity": 7128,
+      "program": 647,
+      "steps": 120,
+      "moves": 52,
+      "opsRun": {
+        "0": 1,
+        "3": 4,
+        "7": 55
+      },
+      "eventCounts": {
+        "frame": 53,
+        "path-search": 4,
+        "move": 52
+      },
+      "blocker": null,
+      "final": {
+        "pos": 13532,
+        "pc": 14
+      }
+    },
+    {
+      "scene": 1358,
+      "header": 166580,
+      "slot": 25,
+      "entity": 7121,
+      "program": 648,
+      "steps": 120,
+      "moves": 0,
+      "opsRun": {
+        "3": 1,
+        "7": 1,
+        "8": 13,
+        "14": 1,
+        "15": 14
+      },
+      "eventCounts": {
+        "frame": 1,
+        "path-search": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 14692,
+        "pc": 20
+      }
+    },
+    {
+      "scene": 1358,
+      "header": 166580,
+      "slot": 27,
+      "entity": 7122,
+      "program": 649,
+      "steps": 120,
+      "moves": 52,
+      "opsRun": {
+        "0": 1,
+        "3": 4,
+        "7": 55
+      },
+      "eventCounts": {
+        "frame": 53,
+        "path-search": 4,
+        "move": 52
+      },
+      "blocker": null,
+      "final": {
+        "pos": 14552,
+        "pc": 14
+      }
+    },
+    {
+      "scene": 1358,
+      "header": 166580,
+      "slot": 28,
+      "entity": 7125,
+      "program": 650,
+      "steps": 120,
+      "moves": 19,
+      "opsRun": {
+        "3": 1,
+        "7": 19
+      },
+      "eventCounts": {
+        "frame": 20,
+        "path-search": 1,
+        "move": 19
+      },
+      "blocker": null,
+      "final": {
+        "pos": 16432,
+        "pc": 6
+      }
+    },
+    {
+      "scene": 1358,
+      "header": 166580,
+      "slot": 29,
+      "entity": 7123,
+      "program": 651,
+      "steps": 120,
+      "moves": 19,
+      "opsRun": {
+        "3": 1,
+        "7": 19
+      },
+      "eventCounts": {
+        "frame": 20,
+        "path-search": 1,
+        "move": 19
+      },
+      "blocker": null,
+      "final": {
+        "pos": 13880,
+        "pc": 6
+      }
+    },
+    {
+      "scene": 1358,
+      "header": 166580,
+      "slot": 31,
+      "entity": 7124,
+      "program": 652,
+      "steps": 120,
+      "moves": 29,
+      "opsRun": {
+        "3": 1,
+        "7": 29
+      },
+      "eventCounts": {
+        "frame": 30,
+        "path-search": 1,
+        "move": 29
+      },
+      "blocker": null,
+      "final": {
+        "pos": 15800,
+        "pc": 6
+      }
+    },
+    {
+      "scene": 1360,
+      "header": 168270,
+      "slot": 6,
+      "entity": 7044,
+      "program": 5017,
+      "steps": 120,
+      "moves": 23,
+      "opsRun": {
+        "3": 1,
+        "7": 23
+      },
+      "eventCounts": {
+        "frame": 24,
+        "path-search": 1,
+        "move": 23
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3944,
+        "pc": 6
+      }
+    },
+    {
+      "scene": 1360,
+      "header": 168270,
+      "slot": 7,
+      "entity": 7045,
+      "program": 5018,
+      "steps": 120,
+      "moves": 19,
+      "opsRun": {
+        "3": 3,
+        "7": 21
+      },
+      "eventCounts": {
+        "frame": 20,
+        "path-search": 3,
+        "move": 19
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3244,
+        "pc": 22
+      }
+    },
+    {
+      "scene": 1360,
+      "header": 168270,
+      "slot": 8,
+      "entity": 7046,
+      "program": 5019,
+      "steps": 120,
+      "moves": 21,
+      "opsRun": {
+        "3": 2,
+        "7": 22
+      },
+      "eventCounts": {
+        "frame": 22,
+        "path-search": 2,
+        "move": 21
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3916,
+        "pc": 14
+      }
+    },
+    {
+      "scene": 1368,
+      "header": 222198,
+      "slot": 7,
+      "entity": 7077,
+      "program": 5008,
+      "steps": 120,
+      "moves": 13,
+      "opsRun": {
+        "3": 2,
+        "4": 8,
+        "7": 14
+      },
+      "eventCounts": {
+        "frame": 14,
+        "path-search": 2,
+        "move": 13
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3744,
+        "pc": 30
+      }
+    },
+    {
+      "scene": 1372,
+      "header": 165904,
+      "slot": 6,
+      "entity": 7078,
+      "program": 5009,
+      "steps": 31,
+      "moves": 2,
+      "opsRun": {
+        "3": 1,
+        "7": 3,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 3,
+        "path-search": 1,
+        "move": 2,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3776,
+        "pc": 24
+      }
+    },
+    {
+      "scene": 1380,
+      "header": 223636,
+      "slot": 6,
+      "entity": 114,
+      "program": 5026,
+      "steps": 105,
+      "moves": 20,
+      "opsRun": {
+        "3": 2,
+        "7": 22,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 21,
+        "path-search": 2,
+        "move": 20,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3840,
+        "pc": 32
+      }
+    },
+    {
+      "scene": 1380,
+      "header": 223636,
+      "slot": 7,
+      "entity": 7057,
+      "program": 5027,
+      "steps": 77,
+      "moves": 13,
+      "opsRun": {
+        "3": 2,
+        "7": 15,
+        "9": 1,
+        "13": 1
+      },
+      "eventCounts": {
+        "frame": 14,
+        "path-search": 2,
+        "move": 13,
+        "transfer": 1
+      },
+      "blocker": null,
+      "final": {
+        "pos": 3840,
+        "pc": 32
+      }
+    }
+  ]
+}

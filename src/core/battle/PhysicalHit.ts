@@ -1,0 +1,154 @@
+import type {ActionDefinition} from './BattleCatalog.js';
+import {normalAttackPower,physicalDefenseStage,resistanceStage} from './BattleMath.js';
+import {OriginalRandom,type RandomDraw} from './OriginalRandom.js';
+
+/** Local isolated combatants, not the entire original entity array. */
+export interface HitActor{
+  name:string;hp:number;maxHp:number;shownHp:number;previousHp:number;
+  attack:number;defense:number;actionId:number;actionParameter:number;
+  effectMask:number;evadeWord:number;gauge:number;flags:number;effectMarker:number;
+}
+export interface HitFormation {sourceProtected:boolean;targetProtected:boolean}
+export interface HitCounters{evadeCounter:number;criticalCounter:number;suppressRandom:boolean}
+export interface HitResult{
+  source:HitActor;target:HitActor;counters:HitCounters;
+  random:RandomDraw[];nextCursor:number;power:number;afterDefense:number;
+  afterResistance:number;amount:number;kind:'damage'|'heal'|'miss'|'noop';
+  doubled:boolean;lethal:boolean;trace:string[];
+}
+const uint=(n:number,label:string,max=0xffffffff)=>{
+  if(!Number.isSafeInteger(n)||n<0||n>max)throw new Error('Invalid '+label);
+  return n;
+};
+export function newHitActor(data:Omit<HitActor,'shownHp'|'previousHp'|'flags'|'effectMarker'>):HitActor{
+  const actor={...data,shownHp:data.hp,previousHp:data.hp,flags:0x80000000,effectMarker:0};
+  validate(actor);return actor;
+}
+function validate(a:HitActor){
+  for(const n of ['hp','maxHp','shownHp','previousHp','attack','defense','actionId','actionParameter','effectMask','evadeWord','gauge','flags','effectMarker'] as const)uint(a[n],n);
+  if(a.maxHp===0||a.hp>a.maxHp||a.shownHp>a.maxHp||a.previousHp>a.maxHp)throw new Error('Unsupported HP state');
+  // Only clean, active ordinary actors and the flags produced by our subset.
+  // Do not treat arbitrary DOS statuses as equivalent to the clean experiment.
+  if((a.flags&0x7fffffe3)!==0)throw new Error('Special actor status not migrated');
+}
+/** @32239: commit pending displayed HP before another hit. Does not
+ * recreate animation/visual timers. The explicit finish step is a lab control. */
+export function settleHit(actor:HitActor):HitActor{
+  validate(actor);
+  const a={...actor};
+  if(a.flags&8){a.hp=a.shownHp;a.previousHp=a.shownHp;a.flags=(a.flags&~8)>>>0;}
+  return a;
+}
+
+/**
+ * One already-selected ordinary physical attack (action flags 84000000).
+ * Transcribes @356AB or @31001 power preparation, @3238A physical
+ * branch, @325C5 effects, and HP-related writes in @3200D/@322F3.
+ * Caller supplies isolated actor profiles, phase eligibility and counters.
+ * No movement, hit-animation timing, AI, outcome or special actions.
+ * RNG and actors are copied; a rejected input consumes nothing.
+ */
+export function resolvePhysicalHit(source:HitActor,target:HitActor,action:ActionDefinition,
+  rng:OriginalRandom,counters:HitCounters,mode:'direct'|'party'='direct',followers=0,formation?:HitFormation):HitResult{
+  if(action.id!==source.actionId||action.flags!==0x84000000||action.id===0)throw new Error('Only ordinary physical action flags 84000000 are supported');
+  return resolveHit(source,target,action,rng,counters,mode,followers,formation);
+}
+
+/** Narrow subset of original item/skill HP effects. @35592 loads action
+ * power directly, strips low flags, sets 80000h. No normal attack addition.
+ * Area, status and MP flags are rejected. The host has already chosen target.
+ */
+export function supportsStockHit(action:ActionDefinition):boolean{
+  // @355CA/@355D4 strip low 16 bits and set the 80000h scheduling bit.
+  // @32E3A uses it to serialize actions; @3238A..325C4 does not use
+  // it as a damage/status effect. Normalize only that bit for this subset.
+  const flags=(action.flags&0xfff70000)>>>0;
+  return [0x80000000,0xa0000000,0xa1000000,0xa0800000,0xa0200000,0xe2000000].includes(flags)&&action.id!==0;
+}
+export function resolveStockHit(source:HitActor,target:HitActor,action:ActionDefinition,
+  rng:OriginalRandom,counters:HitCounters,formation?:HitFormation):HitResult{
+  if(!supportsStockHit(action))throw new Error('Unsupported stock action flags');
+  return resolveHit(source,target,action,rng,counters,'stock',0,formation);
+}
+function resolveHit(source:HitActor,target:HitActor,action:ActionDefinition,
+  rng:OriginalRandom,counters:HitCounters,mode:'direct'|'party'|'stock',followers:number,formation?:HitFormation):HitResult{
+  validate(source);validate(target);
+  uint(counters.evadeCounter,'evade counter',255);uint(counters.criticalCounter,'critical counter',255);
+  uint(followers,'follower count',5);
+  if(source.hp===0||target.hp===0||(source.flags&4)||(target.flags&4))throw new Error('Cannot attack with or target a defeated actor');
+  const s={...source},t={...target},c={...counters},random=rng.fork(),draws:RandomDraw[]=[],trace:string[]=[];
+  const draw=(divisor:number)=>{const d=random.draw(divisor);draws.push(d);return d.remainder;};
+  let doubled=false;
+  if(mode==='party'){
+    // @3104B always draws mod 10, even when the byte counter is below threshold.
+    const roll=draw(10),threshold=(followers+1)*4;
+    if(c.criticalCounter>=threshold&&(roll>7||c.criticalCounter>=threshold+5)){
+      doubled=true;c.criticalCounter=0;s.effectMarker=(s.effectMarker|0x10000000)>>>0;
+    }
+    trace.push(`31001 counter branch: roll ${roll}, threshold ${threshold}, doubled ${doubled}`);
+  }
+  const power=mode==='stock'?action.basePower:normalAttackPower(action,s.attack,doubled);
+  let amount=0,afterDefense=0,afterResistance=0,kind:HitResult['kind']='noop',lethal=false;
+  if(power!==0){
+    t.effectMarker=(t.effectMarker&0x1fffffff)>>>0;
+    let heal=false,miss=false;
+    if(mode==='stock'){
+      // @32432..324A6: this subset has no physical bit, so neither
+      // defense subtraction nor the physical evasion draw is executed.
+      afterDefense=power;amount=power;
+      const groups=[[0x02000000,0x02000000],[0x01000000,0x80000],[0x00800000,0x2000],[0x00200000,0x80]];
+      for(const [flag,bit] of groups)if(action.flags&flag){
+        const effect=resistanceStage(amount,t.effectMask,bit);
+        amount=effect.amount;if(effect.suppressRandom)c.suppressRandom=true;
+        if(flag===0x02000000)heal=!effect.heal; // original XOR 1, then skip to random stage
+        else if(effect.heal)heal=true;
+        trace.push(`32432 effect group 0x${bit.toString(16)} -> ${amount}, recovery ${heal}`);
+        if(flag===0x02000000)break;
+      }
+      afterResistance=amount;
+    }else{
+      afterDefense=physicalDefenseStage(power,t.defense);
+      const effect=resistanceStage(afterDefense,t.effectMask,0x80000000);
+      afterResistance=effect.amount;amount=effect.amount;heal=effect.heal;
+      if(effect.suppressRandom)c.suppressRandom=true;
+      const roll=draw(10),evade=t.evadeWord>>>24;
+      miss=evade>=10||(roll<evade&&!(c.evadeCounter&1));
+      trace.push(`3238A defense ${power} -> ${afterDefense}, effect -> ${afterResistance}, evasion ${roll}/${evade}`);
+      if(miss){
+        c.evadeCounter=(c.evadeCounter+1)&255;t.effectMarker=(t.effectMarker|0x20000000)>>>0;
+        amount=0;kind='miss'; // early RET leaves 5901A untouched.
+      }else if(roll<evade&&(c.evadeCounter&1))c.evadeCounter=0;
+    }
+    if(!miss){
+      // @324CF..32533: back-row source/target is halved independently
+      // if that side still has a front-row survivor, unless action bit
+      // 08000000 bypasses protection. Before @3258B random bonus.
+      if(formation&&!(action.flags&0x08000000)){
+        if(formation.sourceProtected){amount=amount>>>1;trace.push('324CF protected source: halve');}
+        if(formation.targetProtected){amount=amount>>>1;trace.push('32511 protected target: halve');}
+      }
+      if(!c.suppressRandom){
+        const divisor=((s.actionParameter&65535)>>>1)+2,bonus=draw(divisor)+1;
+        amount=(amount+bonus)>>>0;trace.push(`3258B random bonus ${bonus} (divisor ${divisor})`);
+      }else trace.push('3257B random bonus suppressed');
+      c.suppressRandom=false;kind=heal?'heal':'damage';
+    }
+    // @3200D calls @32239 before applying either an HP recovery or damage.
+    const settled=settleHit(t);Object.assign(t,settled);
+    if(kind==='heal'||kind==='miss'){
+      t.flags=(t.flags|0x18)>>>0;t.effectMarker=(t.effectMarker|0x80000000)>>>0;
+      t.hp=Math.min(t.maxHp,(t.hp+amount)>>>0);t.shownHp=t.hp;t.previousHp=t.hp;
+      trace.push(`3213C recovery path: HP ${t.hp}`);
+    }else{
+      t.flags=(t.flags|8)>>>0;
+      if(t.hp<=amount){
+        t.shownHp=0;t.gauge=0;t.flags=(t.flags|4)>>>0;lethal=true;
+      }else{
+        t.previousHp=t.hp;t.shownHp=t.hp-amount;
+      }
+      trace.push(`322F3 pending HP ${t.hp} -> ${t.shownHp}${lethal?' (defeat bit set)':''}`);
+    }
+  }
+  return {source:s,target:t,counters:c,random:draws,nextCursor:random.cursor,power,afterDefense,
+    afterResistance,amount,kind,doubled,lethal,trace};
+}

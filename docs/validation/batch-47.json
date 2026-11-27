@@ -1,0 +1,4244 @@
+{
+  "batch": 47,
+  "typescript": "5.9.3 passed",
+  "standaloneBuild": "passed",
+  "nodeTestAdapter": {
+    "tests": 383,
+    "pass": 383,
+    "fail": 0
+  },
+  "formalVitestVite": "not rerun; prior native Linux Rollup dependency blocker",
+  "realCampaign": {
+    "events": 88,
+    "settlement": {
+      "sceneId": 202,
+      "encounterId": 2,
+      "initialCursor": 168,
+      "outcome": 1,
+      "actions": 9,
+      "rngCursor": 320,
+      "party": [
+        {
+          "sourceSlot": 0,
+          "entityId": 435,
+          "eligible": false,
+          "hp": 0,
+          "maxHp": 19
+        },
+        {
+          "sourceSlot": 1,
+          "entityId": 0,
+          "eligible": false,
+          "hp": 1,
+          "maxHp": 1
+        },
+        {
+          "sourceSlot": 2,
+          "entityId": 0,
+          "eligible": false,
+          "hp": 1,
+          "maxHp": 1
+        },
+        {
+          "sourceSlot": 3,
+          "entityId": 0,
+          "eligible": false,
+          "hp": 1,
+          "maxHp": 1
+        },
+        {
+          "sourceSlot": 4,
+          "entityId": 1,
+          "eligible": false,
+          "hp": 0,
+          "maxHp": 21
+        }
+      ],
+      "enemyReset": [
+        {
+          "entityId": 562,
+          "sceneEntityIndex": 52,
+          "hpBefore": 36,
+          "hpAfter": 45,
+          "type3OnVictory": false
+        },
+        {
+          "entityId": 545,
+          "sceneEntityIndex": 53,
+          "hpBefore": 40,
+          "hpAfter": 40,
+          "type3OnVictory": false
+        }
+      ],
+      "defeatGeometry": [
+        {
+          "sourceSlot": 0,
+          "entityId": 435,
+          "entityType": 2,
+          "flags": 2147483652,
+          "positionOffset": 18960
+        },
+        {
+          "sourceSlot": 1,
+          "entityId": 0,
+          "entityType": 3,
+          "flags": 0,
+          "positionOffset": 20832
+        },
+        {
+          "sourceSlot": 2,
+          "entityId": 0,
+          "entityType": 3,
+          "flags": 0,
+          "positionOffset": 24576
+        },
+        {
+          "sourceSlot": 3,
+          "entityId": 0,
+          "entityType": 3,
+          "flags": 0,
+          "positionOffset": 26448
+        },
+        {
+          "sourceSlot": 4,
+          "entityId": 1,
+          "entityType": 0,
+          "flags": 2147483652,
+          "positionOffset": 22708
+        }
+      ],
+      "inventoryAfter": [],
+      "replayCommands": [
+        {
+          "kind": "bandage",
+          "source": "P0",
+          "target": "P0"
+        },
+        {
+          "kind": "enemy",
+          "source": "E1",
+          "target": "P2"
+        },
+        {
+          "kind": "party",
+          "source": "P2",
+          "target": "E0"
+        },
+        {
+          "kind": "enemy",
+          "source": "E0",
+          "target": "P0"
+        },
+        {
+          "kind": "party",
+          "source": "P2",
+          "target": "E0"
+        },
+        {
+          "kind": "party",
+          "source": "P0",
+          "target": "E0"
+        },
+        {
+          "kind": "enemy",
+          "source": "E1",
+          "target": "P0"
+        },
+        {
+          "kind": "party",
+          "source": "P2",
+          "target": "E0"
+        },
+        {
+          "kind": "enemy",
+          "source": "E0",
+          "target": "P2"
+        }
+      ]
+    },
+    "victory47": {
+      "policy": "Level1 synthetic settlement is a test vector, not a played victory. Level5 diagnostic is a genuine runtime result with an explicitly higher-level ORC-derived test seed, not a reached campaign level.",
+      "forecast": {
+        "kind": "conditional-victory-forecast",
+        "money": 20,
+        "totalExperience": 16,
+        "creativePoints": 6,
+        "scenarios": [
+          {
+            "survivors": 2,
+            "experiencePerSurvivor": 8,
+            "possibleSurvivors": [
+              {
+                "entityId": 435,
+                "levelAfter": 3,
+                "experienceAfter": 10,
+                "maxHpAfter": 23,
+                "maxMpAfter": 7,
+                "learning": [
+                  {
+                    "level": 3,
+                    "itemId": 11,
+                    "name": "大米罵人"
+                  }
+                ],
+                "complete": true
+              },
+              {
+                "entityId": 1,
+                "levelAfter": 3,
+                "experienceAfter": 10,
+                "maxHpAfter": 25,
+                "maxMpAfter": 8,
+                "learning": [
+                  {
+                    "level": 2,
+                    "itemId": 9,
+                    "name": "呼叫灰灰"
+                  }
+                ],
+                "complete": true
+              }
+            ]
+          },
+          {
+            "survivors": 1,
+            "experiencePerSurvivor": 16,
+            "possibleSurvivors": [
+              {
+                "entityId": 435,
+                "levelAfter": 3,
+                "experienceAfter": 18,
+                "maxHpAfter": 23,
+                "maxMpAfter": 7,
+                "learning": [
+                  {
+                    "level": 3,
+                    "itemId": 11,
+                    "name": "大米罵人"
+                  }
+                ],
+                "complete": true
+              },
+              {
+                "entityId": 1,
+                "levelAfter": 3,
+                "experienceAfter": 18,
+                "maxHpAfter": 25,
+                "maxMpAfter": 8,
+                "learning": [
+                  {
+                    "level": 2,
+                    "itemId": 9,
+                    "name": "呼叫灰灰"
+                  }
+                ],
+                "complete": true
+              }
+            ]
+          }
+        ]
+      },
+      "syntheticProjection": {
+        "kind": "battle2-victory-projection",
+        "complete": false,
+        "commitAllowed": false,
+        "money": 150,
+        "creativePoints": 8,
+        "rngCursor": 320,
+        "completed": [
+          "202/1",
+          "202/2"
+        ],
+        "inventory": [],
+        "consumedBandages": 1,
+        "reward": {
+          "money": 20,
+          "totalExperience": 16,
+          "experiencePerSurvivor": 8,
+          "creativePoints": 6,
+          "survivors": 2
+        },
+        "slots": [
+          {
+            "slot": 0,
+            "entityId": 435,
+            "active": true,
+            "hp": 23,
+            "maxHp": 23,
+            "mp": 7,
+            "maxMp": 7,
+            "level": 3,
+            "experience": 10,
+            "base": [
+              8,
+              5,
+              20
+            ],
+            "eligible": true,
+            "learning": [
+              {
+                "level": 3,
+                "itemId": 11,
+                "name": "大米罵人"
+              }
+            ],
+            "skillSlots": [
+              11,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "equipment": [
+              152,
+              6,
+              6,
+              6
+            ],
+            "stats": [
+              9,
+              5,
+              20
+            ],
+            "effectMask": 0,
+            "actionId": 1
+          },
+          {
+            "slot": 1,
+            "entityId": 0,
+            "active": false,
+            "hp": 1,
+            "maxHp": 1,
+            "mp": 0,
+            "maxMp": 0,
+            "level": 1,
+            "experience": 0,
+            "base": [
+              0,
+              0,
+              0
+            ],
+            "eligible": false,
+            "learning": [],
+            "skillSlots": [],
+            "equipment": [
+              6,
+              6,
+              6,
+              6
+            ],
+            "stats": [
+              0,
+              0,
+              0
+            ],
+            "effectMask": 0,
+            "actionId": 1
+          },
+          {
+            "slot": 2,
+            "entityId": 0,
+            "active": false,
+            "hp": 1,
+            "maxHp": 1,
+            "mp": 0,
+            "maxMp": 0,
+            "level": 1,
+            "experience": 0,
+            "base": [
+              0,
+              0,
+              0
+            ],
+            "eligible": false,
+            "learning": [],
+            "skillSlots": [],
+            "equipment": [
+              6,
+              6,
+              6,
+              6
+            ],
+            "stats": [
+              0,
+              0,
+              0
+            ],
+            "effectMask": 0,
+            "actionId": 1
+          },
+          {
+            "slot": 3,
+            "entityId": 0,
+            "active": false,
+            "hp": 1,
+            "maxHp": 1,
+            "mp": 0,
+            "maxMp": 0,
+            "level": 1,
+            "experience": 0,
+            "base": [
+              0,
+              0,
+              0
+            ],
+            "eligible": false,
+            "learning": [],
+            "skillSlots": [],
+            "equipment": [
+              6,
+              6,
+              6,
+              6
+            ],
+            "stats": [
+              0,
+              0,
+              0
+            ],
+            "effectMask": 0,
+            "actionId": 1
+          },
+          {
+            "slot": 4,
+            "entityId": 1,
+            "active": true,
+            "hp": 25,
+            "maxHp": 25,
+            "mp": 8,
+            "maxMp": 8,
+            "level": 3,
+            "experience": 10,
+            "base": [
+              10,
+              7,
+              25
+            ],
+            "eligible": true,
+            "learning": [
+              {
+                "level": 2,
+                "itemId": 9,
+                "name": "呼叫灰灰"
+              }
+            ],
+            "skillSlots": [
+              9,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "equipment": [
+              151,
+              218,
+              6,
+              6
+            ],
+            "stats": [
+              11,
+              9,
+              25
+            ],
+            "effectMask": 0,
+            "actionId": 13
+          }
+        ],
+        "enemyReset": [
+          {
+            "entityId": 562,
+            "sceneEntityIndex": 52,
+            "hpBefore": 0,
+            "hpAfter": 45,
+            "type3OnVictory": true
+          },
+          {
+            "entityId": 545,
+            "sceneEntityIndex": 53,
+            "hpBefore": 0,
+            "hpAfter": 40,
+            "type3OnVictory": true
+          }
+        ]
+      },
+      "syntheticStory": {
+        "events": 31,
+        "trace": [
+          {
+            "chapter": 2,
+            "offset": 19563,
+            "opcode": 82,
+            "detail": "52 247 ID 435: 18960 -> 22672, 11 grouped steps"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 18960 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 18960 -> 19896 (1/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #1 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 19896 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 19896 -> 20832 (2/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #2 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 20832 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 20832 -> 21768 (3/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #3 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 21768 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 21768 -> 22700 (4/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #4 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 22700 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 22700 -> 22696 (5/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #5 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 22696 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 22696 -> 22692 (6/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #6 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 22692 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 22692 -> 22688 (7/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #7 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 22688 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 22688 -> 22684 (8/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #8 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 22684 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 22684 -> 22680 (9/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #9 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 22680 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 22680 -> 22676 (10/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #10 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 22676 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 22676 -> 22672 (11/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #11 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 22672 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19587,
+            "opcode": 28,
+            "detail": "Player animation -> 33890"
+          },
+          {
+            "chapter": 2,
+            "offset": 19593,
+            "opcode": 42,
+            "detail": "Audio configuration stored (playback not migrated)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19615,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 33017"
+          },
+          {
+            "chapter": 2,
+            "offset": 19621,
+            "opcode": 29,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 19653,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 33017"
+          },
+          {
+            "chapter": 2,
+            "offset": 19659,
+            "opcode": 29,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 19691,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 33020"
+          },
+          {
+            "chapter": 2,
+            "offset": 19697,
+            "opcode": 28,
+            "detail": "Player animation -> 84"
+          },
+          {
+            "chapter": 2,
+            "offset": 19703,
+            "opcode": 27,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 19721,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 252"
+          },
+          {
+            "chapter": 2,
+            "offset": 19727,
+            "opcode": 28,
+            "detail": "Player animation -> 84"
+          },
+          {
+            "chapter": 2,
+            "offset": 19733,
+            "opcode": 86,
+            "detail": "56 entity 1 · animation 84 · step 2 · WSK 623/1"
+          },
+          {
+            "chapter": 2,
+            "offset": 19737,
+            "opcode": 27,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 19771,
+            "opcode": 21,
+            "detail": "Header 58358 live: 1 field10 -> 6"
+          },
+          {
+            "chapter": 2,
+            "offset": 19781,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 33006"
+          },
+          {
+            "chapter": 2,
+            "offset": 19787,
+            "opcode": 86,
+            "detail": "56 entity 435 · animation 33006 · step 2 · WSK 670/1"
+          },
+          {
+            "chapter": 2,
+            "offset": 19791,
+            "opcode": 29,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 19825,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 238"
+          },
+          {
+            "chapter": 2,
+            "offset": 19831,
+            "opcode": 28,
+            "detail": "Player animation -> 84"
+          },
+          {
+            "chapter": 2,
+            "offset": 19837,
+            "opcode": 29,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 19891,
+            "opcode": 28,
+            "detail": "Player animation -> 83"
+          },
+          {
+            "chapter": 2,
+            "offset": 19897,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 244"
+          },
+          {
+            "chapter": 2,
+            "offset": 19903,
+            "opcode": 86,
+            "detail": "56 entity 435 · animation 244 · step 2 · WSK 679/35"
+          },
+          {
+            "chapter": 2,
+            "offset": 19907,
+            "opcode": 29,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 19949,
+            "opcode": 28,
+            "detail": "Player animation -> 84"
+          },
+          {
+            "chapter": 2,
+            "offset": 19955,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 33022"
+          },
+          {
+            "chapter": 2,
+            "offset": 19961,
+            "opcode": 27,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 20003,
+            "opcode": 21,
+            "detail": "Header 58358 live: 1 field11 -> 1"
+          },
+          {
+            "chapter": 2,
+            "offset": 20013,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 33014"
+          },
+          {
+            "chapter": 2,
+            "offset": 20019,
+            "opcode": 28,
+            "detail": "Player animation -> 84"
+          },
+          {
+            "chapter": 2,
+            "offset": 20025,
+            "opcode": 86,
+            "detail": "56 entity 1 · animation 84 · step 2 · WSK 623/1"
+          },
+          {
+            "chapter": 2,
+            "offset": 20029,
+            "opcode": 27,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 20065,
+            "opcode": 21,
+            "detail": "Header 58358 live: 1 field11 -> 0"
+          },
+          {
+            "chapter": 2,
+            "offset": 20075,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 33014"
+          },
+          {
+            "chapter": 2,
+            "offset": 20081,
+            "opcode": 28,
+            "detail": "Player animation -> 84"
+          },
+          {
+            "chapter": 2,
+            "offset": 20087,
+            "opcode": 29,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 20109,
+            "opcode": 21,
+            "detail": "Header 58358 live: 1 field11 -> 1"
+          },
+          {
+            "chapter": 2,
+            "offset": 20119,
+            "opcode": 28,
+            "detail": "Player animation -> 1131"
+          },
+          {
+            "chapter": 2,
+            "offset": 20125,
+            "opcode": 29,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 20163,
+            "opcode": 28,
+            "detail": "Player animation -> 83"
+          },
+          {
+            "chapter": 2,
+            "offset": 20169,
+            "opcode": 86,
+            "detail": "56 entity 1 · animation 83 · step 2 · WSK 611/1"
+          },
+          {
+            "chapter": 2,
+            "offset": 20173,
+            "opcode": 30,
+            "detail": "Tracked actor/camera update #12 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 20175,
+            "opcode": 86,
+            "detail": "56 entity 1 · animation 83 · step 3 · WSK 611/2"
+          },
+          {
+            "chapter": 2,
+            "offset": 20179,
+            "opcode": 30,
+            "detail": "Tracked actor/camera update #13 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 20181,
+            "opcode": 86,
+            "detail": "56 entity 1 · animation 83 · step 4 · WSK 611/3"
+          },
+          {
+            "chapter": 2,
+            "offset": 20185,
+            "opcode": 30,
+            "detail": "Tracked actor/camera update #14 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 20187,
+            "opcode": 86,
+            "detail": "56 entity 1 · animation 83 · step 5 · WSK 611/4"
+          },
+          {
+            "chapter": 2,
+            "offset": 20191,
+            "opcode": 30,
+            "detail": "Tracked actor/camera update #15 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 20193,
+            "opcode": 86,
+            "detail": "56 entity 1 · animation 83 · step 6 · WSK 611/4"
+          },
+          {
+            "chapter": 2,
+            "offset": 20197,
+            "opcode": 30,
+            "detail": "Tracked actor/camera update #16 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 20199,
+            "opcode": 86,
+            "detail": "56 entity 1 · animation 83 · step 7 · WSK 611/4"
+          },
+          {
+            "chapter": 2,
+            "offset": 20203,
+            "opcode": 30,
+            "detail": "Tracked actor/camera update #17 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 20205,
+            "opcode": 86,
+            "detail": "56 entity 1 · animation 83 · step 8 · WSK 611/4"
+          },
+          {
+            "chapter": 2,
+            "offset": 20209,
+            "opcode": 30,
+            "detail": "Tracked actor/camera update #18 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 20211,
+            "opcode": 86,
+            "detail": "56 entity 1 · animation 83 · step 9 · WSK 611/4"
+          },
+          {
+            "chapter": 2,
+            "offset": 20215,
+            "opcode": 30,
+            "detail": "Tracked actor/camera update #19 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 20217,
+            "opcode": 65,
+            "detail": "Wait 800 original timer ticks"
+          },
+          {
+            "chapter": 2,
+            "offset": 20221,
+            "opcode": 42,
+            "detail": "Audio configuration stored (playback not migrated)"
+          },
+          {
+            "chapter": 2,
+            "offset": 20243,
+            "opcode": 21,
+            "detail": "Header 58358 live: 1 field11 -> 3"
+          },
+          {
+            "chapter": 2,
+            "offset": 20253,
+            "opcode": 21,
+            "detail": "Header 67828 remote: 1 field16 -> 331"
+          },
+          {
+            "chapter": 2,
+            "offset": 20263,
+            "opcode": 21,
+            "detail": "Header 67828 remote: 1 field12 -> 0"
+          },
+          {
+            "chapter": 2,
+            "offset": 20273,
+            "opcode": 21,
+            "detail": "Header 67828 remote: 1 field08 -> 2"
+          },
+          {
+            "chapter": 2,
+            "offset": 20283,
+            "opcode": 21,
+            "detail": "Header 58358 live: 1 field12 -> 381"
+          },
+          {
+            "chapter": 2,
+            "offset": 20293,
+            "opcode": 21,
+            "detail": "Header 58358 live: 1 field08 -> 3"
+          },
+          {
+            "chapter": 2,
+            "offset": 20303,
+            "opcode": 21,
+            "detail": "Header 58358 live: 1 field08 -> 3"
+          },
+          {
+            "chapter": 2,
+            "offset": 20313,
+            "opcode": 21,
+            "detail": "Header 63796 remote: 1 field08 -> 0"
+          },
+          {
+            "chapter": 2,
+            "offset": 20323,
+            "opcode": 11,
+            "detail": "Flag 506 = true"
+          },
+          {
+            "chapter": 2,
+            "offset": 20329,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 242"
+          },
+          {
+            "chapter": 2,
+            "offset": 20335,
+            "opcode": 28,
+            "detail": "Player animation -> 23"
+          },
+          {
+            "chapter": 2,
+            "offset": 20341,
+            "opcode": 11,
+            "detail": "Flag 507 = false"
+          },
+          {
+            "chapter": 2,
+            "offset": 20347,
+            "opcode": 21,
+            "detail": "Header 58358 live: 1 field08 -> 0"
+          },
+          {
+            "chapter": 2,
+            "offset": 20357,
+            "opcode": 21,
+            "detail": "Header 58358 live: 2 field08 -> 5"
+          },
+          {
+            "chapter": 2,
+            "offset": 20367,
+            "opcode": 16448,
+            "detail": "@@"
+          }
+        ],
+        "finalFlags": [
+          42,
+          46,
+          50,
+          52,
+          53,
+          54,
+          141,
+          154,
+          157,
+          158,
+          309,
+          310,
+          311,
+          504,
+          506,
+          730,
+          841,
+          842,
+          1078
+        ],
+        "finalPlayer": {
+          "x": 56,
+          "y": 24
+        },
+        "finalFollower": 22672
+      },
+      "projectionReject": [
+        "reward money",
+        "survivor count",
+        "growth delta",
+        "enemy HP",
+        "inventory addition",
+        "wrong initial cursor"
+      ],
+      "retrySyntheticStory": {
+        "events": 31,
+        "finalFlags": [
+          42,
+          46,
+          50,
+          52,
+          53,
+          54,
+          141,
+          154,
+          157,
+          158,
+          309,
+          310,
+          311,
+          504,
+          506,
+          730,
+          841,
+          842,
+          1078
+        ],
+        "trace": [
+          {
+            "chapter": 2,
+            "offset": 19563,
+            "opcode": 82,
+            "detail": "52 247 ID 435: 18960 -> 22672, 11 grouped steps"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 18960 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 18960 -> 19896 (1/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #1 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 19896 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 19896 -> 20832 (2/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #2 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 20832 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 20832 -> 21768 (3/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #3 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 21768 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 21768 -> 22700 (4/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #4 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 22700 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 22700 -> 22696 (5/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #5 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 22696 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 22696 -> 22692 (6/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #6 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 22692 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 22692 -> 22688 (7/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #7 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 22688 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 22688 -> 22684 (8/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #8 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 22684 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 22684 -> 22680 (9/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #9 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 22680 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 22680 -> 22676 (10/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #10 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 22676 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 22676 -> 22672 (11/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #11 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 22672 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19587,
+            "opcode": 28,
+            "detail": "Player animation -> 33890"
+          },
+          {
+            "chapter": 2,
+            "offset": 19593,
+            "opcode": 42,
+            "detail": "Audio configuration stored (playback not migrated)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19615,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 33017"
+          },
+          {
+            "chapter": 2,
+            "offset": 19621,
+            "opcode": 29,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 19653,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 33017"
+          },
+          {
+            "chapter": 2,
+            "offset": 19659,
+            "opcode": 29,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 19691,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 33020"
+          },
+          {
+            "chapter": 2,
+            "offset": 19697,
+            "opcode": 28,
+            "detail": "Player animation -> 84"
+          },
+          {
+            "chapter": 2,
+            "offset": 19703,
+            "opcode": 27,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 19721,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 252"
+          },
+          {
+            "chapter": 2,
+            "offset": 19727,
+            "opcode": 28,
+            "detail": "Player animation -> 84"
+          },
+          {
+            "chapter": 2,
+            "offset": 19733,
+            "opcode": 86,
+            "detail": "56 entity 1 · animation 84 · step 2 · WSK 623/1"
+          },
+          {
+            "chapter": 2,
+            "offset": 19737,
+            "opcode": 27,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 19771,
+            "opcode": 21,
+            "detail": "Header 58358 live: 1 field10 -> 6"
+          },
+          {
+            "chapter": 2,
+            "offset": 19781,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 33006"
+          },
+          {
+            "chapter": 2,
+            "offset": 19787,
+            "opcode": 86,
+            "detail": "56 entity 435 · animation 33006 · step 2 · WSK 670/1"
+          },
+          {
+            "chapter": 2,
+            "offset": 19791,
+            "opcode": 29,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 19825,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 238"
+          },
+          {
+            "chapter": 2,
+            "offset": 19831,
+            "opcode": 28,
+            "detail": "Player animation -> 84"
+          },
+          {
+            "chapter": 2,
+            "offset": 19837,
+            "opcode": 29,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 19891,
+            "opcode": 28,
+            "detail": "Player animation -> 83"
+          },
+          {
+            "chapter": 2,
+            "offset": 19897,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 244"
+          },
+          {
+            "chapter": 2,
+            "offset": 19903,
+            "opcode": 86,
+            "detail": "56 entity 435 · animation 244 · step 2 · WSK 679/35"
+          },
+          {
+            "chapter": 2,
+            "offset": 19907,
+            "opcode": 29,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 19949,
+            "opcode": 28,
+            "detail": "Player animation -> 84"
+          },
+          {
+            "chapter": 2,
+            "offset": 19955,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 33022"
+          },
+          {
+            "chapter": 2,
+            "offset": 19961,
+            "opcode": 27,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 20003,
+            "opcode": 21,
+            "detail": "Header 58358 live: 1 field11 -> 1"
+          },
+          {
+            "chapter": 2,
+            "offset": 20013,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 33014"
+          },
+          {
+            "chapter": 2,
+            "offset": 20019,
+            "opcode": 28,
+            "detail": "Player animation -> 84"
+          },
+          {
+            "chapter": 2,
+            "offset": 20025,
+            "opcode": 86,
+            "detail": "56 entity 1 · animation 84 · step 2 · WSK 623/1"
+          },
+          {
+            "chapter": 2,
+            "offset": 20029,
+            "opcode": 27,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 20065,
+            "opcode": 21,
+            "detail": "Header 58358 live: 1 field11 -> 0"
+          },
+          {
+            "chapter": 2,
+            "offset": 20075,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 33014"
+          },
+          {
+            "chapter": 2,
+            "offset": 20081,
+            "opcode": 28,
+            "detail": "Player animation -> 84"
+          },
+          {
+            "chapter": 2,
+            "offset": 20087,
+            "opcode": 29,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 20109,
+            "opcode": 21,
+            "detail": "Header 58358 live: 1 field11 -> 1"
+          },
+          {
+            "chapter": 2,
+            "offset": 20119,
+            "opcode": 28,
+            "detail": "Player animation -> 1131"
+          },
+          {
+            "chapter": 2,
+            "offset": 20125,
+            "opcode": 29,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 20163,
+            "opcode": 28,
+            "detail": "Player animation -> 83"
+          },
+          {
+            "chapter": 2,
+            "offset": 20169,
+            "opcode": 86,
+            "detail": "56 entity 1 · animation 83 · step 2 · WSK 611/1"
+          },
+          {
+            "chapter": 2,
+            "offset": 20173,
+            "opcode": 30,
+            "detail": "Tracked actor/camera update #12 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 20175,
+            "opcode": 86,
+            "detail": "56 entity 1 · animation 83 · step 3 · WSK 611/2"
+          },
+          {
+            "chapter": 2,
+            "offset": 20179,
+            "opcode": 30,
+            "detail": "Tracked actor/camera update #13 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 20181,
+            "opcode": 86,
+            "detail": "56 entity 1 · animation 83 · step 4 · WSK 611/3"
+          },
+          {
+            "chapter": 2,
+            "offset": 20185,
+            "opcode": 30,
+            "detail": "Tracked actor/camera update #14 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 20187,
+            "opcode": 86,
+            "detail": "56 entity 1 · animation 83 · step 5 · WSK 611/4"
+          },
+          {
+            "chapter": 2,
+            "offset": 20191,
+            "opcode": 30,
+            "detail": "Tracked actor/camera update #15 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 20193,
+            "opcode": 86,
+            "detail": "56 entity 1 · animation 83 · step 6 · WSK 611/4"
+          },
+          {
+            "chapter": 2,
+            "offset": 20197,
+            "opcode": 30,
+            "detail": "Tracked actor/camera update #16 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 20199,
+            "opcode": 86,
+            "detail": "56 entity 1 · animation 83 · step 7 · WSK 611/4"
+          },
+          {
+            "chapter": 2,
+            "offset": 20203,
+            "opcode": 30,
+            "detail": "Tracked actor/camera update #17 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 20205,
+            "opcode": 86,
+            "detail": "56 entity 1 · animation 83 · step 8 · WSK 611/4"
+          },
+          {
+            "chapter": 2,
+            "offset": 20209,
+            "opcode": 30,
+            "detail": "Tracked actor/camera update #18 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 20211,
+            "opcode": 86,
+            "detail": "56 entity 1 · animation 83 · step 9 · WSK 611/4"
+          },
+          {
+            "chapter": 2,
+            "offset": 20215,
+            "opcode": 30,
+            "detail": "Tracked actor/camera update #19 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 20217,
+            "opcode": 65,
+            "detail": "Wait 800 original timer ticks"
+          },
+          {
+            "chapter": 2,
+            "offset": 20221,
+            "opcode": 42,
+            "detail": "Audio configuration stored (playback not migrated)"
+          },
+          {
+            "chapter": 2,
+            "offset": 20243,
+            "opcode": 21,
+            "detail": "Header 58358 live: 1 field11 -> 3"
+          },
+          {
+            "chapter": 2,
+            "offset": 20253,
+            "opcode": 21,
+            "detail": "Header 67828 remote: 1 field16 -> 331"
+          },
+          {
+            "chapter": 2,
+            "offset": 20263,
+            "opcode": 21,
+            "detail": "Header 67828 remote: 1 field12 -> 0"
+          },
+          {
+            "chapter": 2,
+            "offset": 20273,
+            "opcode": 21,
+            "detail": "Header 67828 remote: 1 field08 -> 2"
+          },
+          {
+            "chapter": 2,
+            "offset": 20283,
+            "opcode": 21,
+            "detail": "Header 58358 live: 1 field12 -> 381"
+          },
+          {
+            "chapter": 2,
+            "offset": 20293,
+            "opcode": 21,
+            "detail": "Header 58358 live: 1 field08 -> 3"
+          },
+          {
+            "chapter": 2,
+            "offset": 20303,
+            "opcode": 21,
+            "detail": "Header 58358 live: 1 field08 -> 3"
+          },
+          {
+            "chapter": 2,
+            "offset": 20313,
+            "opcode": 21,
+            "detail": "Header 63796 remote: 1 field08 -> 0"
+          },
+          {
+            "chapter": 2,
+            "offset": 20323,
+            "opcode": 11,
+            "detail": "Flag 506 = true"
+          },
+          {
+            "chapter": 2,
+            "offset": 20329,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 242"
+          },
+          {
+            "chapter": 2,
+            "offset": 20335,
+            "opcode": 28,
+            "detail": "Player animation -> 23"
+          },
+          {
+            "chapter": 2,
+            "offset": 20341,
+            "opcode": 11,
+            "detail": "Flag 507 = false"
+          },
+          {
+            "chapter": 2,
+            "offset": 20347,
+            "opcode": 21,
+            "detail": "Header 58358 live: 1 field08 -> 0"
+          },
+          {
+            "chapter": 2,
+            "offset": 20357,
+            "opcode": 21,
+            "detail": "Header 58358 live: 2 field08 -> 5"
+          },
+          {
+            "chapter": 2,
+            "offset": 20367,
+            "opcode": 16448,
+            "detail": "@@"
+          }
+        ]
+      },
+      "diagnostic": {
+        "level": 5,
+        "result": {
+          "sceneId": 202,
+          "encounterId": 2,
+          "initialCursor": 168,
+          "outcome": 2,
+          "actions": 21,
+          "rngCursor": 484,
+          "party": [
+            {
+              "sourceSlot": 0,
+              "entityId": 435,
+              "eligible": false,
+              "hp": 0,
+              "maxHp": 28
+            },
+            {
+              "sourceSlot": 1,
+              "entityId": 0,
+              "eligible": false,
+              "hp": 1,
+              "maxHp": 1
+            },
+            {
+              "sourceSlot": 2,
+              "entityId": 0,
+              "eligible": false,
+              "hp": 1,
+              "maxHp": 1
+            },
+            {
+              "sourceSlot": 3,
+              "entityId": 0,
+              "eligible": false,
+              "hp": 1,
+              "maxHp": 1
+            },
+            {
+              "sourceSlot": 4,
+              "entityId": 1,
+              "eligible": true,
+              "hp": 13,
+              "maxHp": 31,
+              "growth": {
+                "levelBefore": 5,
+                "levelAfter": 5,
+                "experienceBefore": 32,
+                "experienceAfter": 48,
+                "hpIncrease": 0,
+                "mpIncrease": 0,
+                "attackIncrease": 0,
+                "defenseIncrease": 0,
+                "rateIncrease": 0,
+                "learning": [],
+                "complete": true
+              }
+            }
+          ],
+          "enemyReset": [
+            {
+              "entityId": 562,
+              "sceneEntityIndex": 52,
+              "hpBefore": 0,
+              "hpAfter": 45,
+              "type3OnVictory": true
+            },
+            {
+              "entityId": 545,
+              "sceneEntityIndex": 53,
+              "hpBefore": 0,
+              "hpAfter": 40,
+              "type3OnVictory": true
+            }
+          ],
+          "reward": {
+            "money": 20,
+            "totalExperience": 16,
+            "experiencePerSurvivor": 16,
+            "creativePoints": 6,
+            "survivors": 1
+          },
+          "inventoryAfter": [
+            {
+              "id": 331,
+              "count": 1
+            }
+          ],
+          "replayCommands": [
+            {
+              "kind": "party",
+              "source": "P0",
+              "target": "E1"
+            },
+            {
+              "kind": "enemy",
+              "source": "E1",
+              "target": "P2"
+            },
+            {
+              "kind": "party",
+              "source": "P2",
+              "target": "E1"
+            },
+            {
+              "kind": "enemy",
+              "source": "E0",
+              "target": "P0"
+            },
+            {
+              "kind": "party",
+              "source": "P2",
+              "target": "E1"
+            },
+            {
+              "kind": "party",
+              "source": "P0",
+              "target": "E1"
+            },
+            {
+              "kind": "enemy",
+              "source": "E1",
+              "target": "P2"
+            },
+            {
+              "kind": "party",
+              "source": "P2",
+              "target": "E1"
+            },
+            {
+              "kind": "enemy",
+              "source": "E0",
+              "target": "P0"
+            },
+            {
+              "kind": "party",
+              "source": "P0",
+              "target": "E1"
+            },
+            {
+              "kind": "party",
+              "source": "P2",
+              "target": "E1"
+            },
+            {
+              "kind": "party",
+              "source": "P0",
+              "target": "E1"
+            },
+            {
+              "kind": "enemy",
+              "source": "E1",
+              "target": "P2"
+            },
+            {
+              "kind": "party",
+              "source": "P2",
+              "target": "E1"
+            },
+            {
+              "kind": "enemy",
+              "source": "E0",
+              "target": "P2"
+            },
+            {
+              "kind": "party",
+              "source": "P0",
+              "target": "E0"
+            },
+            {
+              "kind": "party",
+              "source": "P2",
+              "target": "E0"
+            },
+            {
+              "kind": "party",
+              "source": "P0",
+              "target": "E0"
+            },
+            {
+              "kind": "party",
+              "source": "P2",
+              "target": "E0"
+            },
+            {
+              "kind": "enemy",
+              "source": "E0",
+              "target": "P0"
+            },
+            {
+              "kind": "party",
+              "source": "P2",
+              "target": "E0"
+            }
+          ]
+        },
+        "projection": {
+          "kind": "battle2-victory-projection",
+          "complete": false,
+          "commitAllowed": false,
+          "money": 150,
+          "creativePoints": 8,
+          "rngCursor": 484,
+          "completed": [
+            "202/1",
+            "202/2"
+          ],
+          "inventory": [
+            {
+              "id": 331,
+              "count": 1
+            }
+          ],
+          "consumedBandages": 0,
+          "reward": {
+            "money": 20,
+            "totalExperience": 16,
+            "experiencePerSurvivor": 16,
+            "creativePoints": 6,
+            "survivors": 1
+          },
+          "slots": [
+            {
+              "slot": 0,
+              "entityId": 435,
+              "active": true,
+              "hp": 0,
+              "maxHp": 28,
+              "mp": 10,
+              "maxMp": 10,
+              "level": 5,
+              "experience": 32,
+              "base": [
+                10,
+                8,
+                21
+              ],
+              "eligible": false,
+              "learning": [],
+              "skillSlots": [
+                11,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "equipment": [
+                152,
+                6,
+                6,
+                6
+              ],
+              "stats": [
+                11,
+                8,
+                21
+              ],
+              "effectMask": 0,
+              "actionId": 1
+            },
+            {
+              "slot": 1,
+              "entityId": 0,
+              "active": false,
+              "hp": 1,
+              "maxHp": 1,
+              "mp": 0,
+              "maxMp": 0,
+              "level": 1,
+              "experience": 0,
+              "base": [
+                0,
+                0,
+                0
+              ],
+              "eligible": false,
+              "learning": [],
+              "skillSlots": [],
+              "equipment": [
+                6,
+                6,
+                6,
+                6
+              ],
+              "stats": [
+                0,
+                0,
+                0
+              ],
+              "effectMask": 0,
+              "actionId": 1
+            },
+            {
+              "slot": 2,
+              "entityId": 0,
+              "active": false,
+              "hp": 1,
+              "maxHp": 1,
+              "mp": 0,
+              "maxMp": 0,
+              "level": 1,
+              "experience": 0,
+              "base": [
+                0,
+                0,
+                0
+              ],
+              "eligible": false,
+              "learning": [],
+              "skillSlots": [],
+              "equipment": [
+                6,
+                6,
+                6,
+                6
+              ],
+              "stats": [
+                0,
+                0,
+                0
+              ],
+              "effectMask": 0,
+              "actionId": 1
+            },
+            {
+              "slot": 3,
+              "entityId": 0,
+              "active": false,
+              "hp": 1,
+              "maxHp": 1,
+              "mp": 0,
+              "maxMp": 0,
+              "level": 1,
+              "experience": 0,
+              "base": [
+                0,
+                0,
+                0
+              ],
+              "eligible": false,
+              "learning": [],
+              "skillSlots": [],
+              "equipment": [
+                6,
+                6,
+                6,
+                6
+              ],
+              "stats": [
+                0,
+                0,
+                0
+              ],
+              "effectMask": 0,
+              "actionId": 1
+            },
+            {
+              "slot": 4,
+              "entityId": 1,
+              "active": true,
+              "hp": 13,
+              "maxHp": 31,
+              "mp": 15,
+              "maxMp": 15,
+              "level": 5,
+              "experience": 48,
+              "base": [
+                13,
+                9,
+                25
+              ],
+              "eligible": true,
+              "learning": [],
+              "skillSlots": [
+                9,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "equipment": [
+                151,
+                218,
+                6,
+                6
+              ],
+              "stats": [
+                14,
+                11,
+                25
+              ],
+              "effectMask": 0,
+              "actionId": 13
+            }
+          ],
+          "enemyReset": [
+            {
+              "entityId": 562,
+              "sceneEntityIndex": 52,
+              "hpBefore": 0,
+              "hpAfter": 45,
+              "type3OnVictory": true
+            },
+            {
+              "entityId": 545,
+              "sceneEntityIndex": 53,
+              "hpBefore": 0,
+              "hpAfter": 40,
+              "type3OnVictory": true
+            }
+          ]
+        },
+        "storyEvents": 31,
+        "storyTrace": [
+          {
+            "chapter": 2,
+            "offset": 19563,
+            "opcode": 82,
+            "detail": "52 247 ID 435: 18960 -> 22672, 11 grouped steps"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 18960 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 18960 -> 19896 (1/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #1 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 19896 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 19896 -> 20832 (2/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #2 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 20832 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 20832 -> 21768 (3/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #3 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 21768 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 21768 -> 22700 (4/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #4 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 22700 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 22700 -> 22696 (5/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #5 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 22696 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 22696 -> 22692 (6/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #6 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 22692 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 22692 -> 22688 (7/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #7 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 22688 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 22688 -> 22684 (8/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #8 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 22684 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 22684 -> 22680 (9/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #9 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 22680 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 22680 -> 22676 (10/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #10 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 22676 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19577,
+            "opcode": 83,
+            "detail": "53 247 ID 435: 22676 -> 22672 (11/11; 1 grouped updates)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19581,
+            "opcode": 15,
+            "detail": "Draw only #11 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 19583,
+            "opcode": 16,
+            "detail": "Jump -> 0x4c73"
+          },
+          {
+            "chapter": 2,
+            "offset": 19571,
+            "opcode": 33,
+            "detail": "21 ID 435 at 22672 / 22672"
+          },
+          {
+            "chapter": 2,
+            "offset": 19587,
+            "opcode": 28,
+            "detail": "Player animation -> 33890"
+          },
+          {
+            "chapter": 2,
+            "offset": 19593,
+            "opcode": 42,
+            "detail": "Audio configuration stored (playback not migrated)"
+          },
+          {
+            "chapter": 2,
+            "offset": 19615,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 33017"
+          },
+          {
+            "chapter": 2,
+            "offset": 19621,
+            "opcode": 29,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 19653,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 33017"
+          },
+          {
+            "chapter": 2,
+            "offset": 19659,
+            "opcode": 29,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 19691,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 33020"
+          },
+          {
+            "chapter": 2,
+            "offset": 19697,
+            "opcode": 28,
+            "detail": "Player animation -> 84"
+          },
+          {
+            "chapter": 2,
+            "offset": 19703,
+            "opcode": 27,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 19721,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 252"
+          },
+          {
+            "chapter": 2,
+            "offset": 19727,
+            "opcode": 28,
+            "detail": "Player animation -> 84"
+          },
+          {
+            "chapter": 2,
+            "offset": 19733,
+            "opcode": 86,
+            "detail": "56 entity 1 · animation 84 · step 2 · WSK 623/1"
+          },
+          {
+            "chapter": 2,
+            "offset": 19737,
+            "opcode": 27,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 19771,
+            "opcode": 21,
+            "detail": "Header 58358 live: 1 field10 -> 6"
+          },
+          {
+            "chapter": 2,
+            "offset": 19781,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 33006"
+          },
+          {
+            "chapter": 2,
+            "offset": 19787,
+            "opcode": 86,
+            "detail": "56 entity 435 · animation 33006 · step 2 · WSK 670/1"
+          },
+          {
+            "chapter": 2,
+            "offset": 19791,
+            "opcode": 29,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 19825,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 238"
+          },
+          {
+            "chapter": 2,
+            "offset": 19831,
+            "opcode": 28,
+            "detail": "Player animation -> 84"
+          },
+          {
+            "chapter": 2,
+            "offset": 19837,
+            "opcode": 29,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 19891,
+            "opcode": 28,
+            "detail": "Player animation -> 83"
+          },
+          {
+            "chapter": 2,
+            "offset": 19897,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 244"
+          },
+          {
+            "chapter": 2,
+            "offset": 19903,
+            "opcode": 86,
+            "detail": "56 entity 435 · animation 244 · step 2 · WSK 679/35"
+          },
+          {
+            "chapter": 2,
+            "offset": 19907,
+            "opcode": 29,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 19949,
+            "opcode": 28,
+            "detail": "Player animation -> 84"
+          },
+          {
+            "chapter": 2,
+            "offset": 19955,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 33022"
+          },
+          {
+            "chapter": 2,
+            "offset": 19961,
+            "opcode": 27,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 20003,
+            "opcode": 21,
+            "detail": "Header 58358 live: 1 field11 -> 1"
+          },
+          {
+            "chapter": 2,
+            "offset": 20013,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 33014"
+          },
+          {
+            "chapter": 2,
+            "offset": 20019,
+            "opcode": 28,
+            "detail": "Player animation -> 84"
+          },
+          {
+            "chapter": 2,
+            "offset": 20025,
+            "opcode": 86,
+            "detail": "56 entity 1 · animation 84 · step 2 · WSK 623/1"
+          },
+          {
+            "chapter": 2,
+            "offset": 20029,
+            "opcode": 27,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 20065,
+            "opcode": 21,
+            "detail": "Header 58358 live: 1 field11 -> 0"
+          },
+          {
+            "chapter": 2,
+            "offset": 20075,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 33014"
+          },
+          {
+            "chapter": 2,
+            "offset": 20081,
+            "opcode": 28,
+            "detail": "Player animation -> 84"
+          },
+          {
+            "chapter": 2,
+            "offset": 20087,
+            "opcode": 29,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 20109,
+            "opcode": 21,
+            "detail": "Header 58358 live: 1 field11 -> 1"
+          },
+          {
+            "chapter": 2,
+            "offset": 20119,
+            "opcode": 28,
+            "detail": "Player animation -> 1131"
+          },
+          {
+            "chapter": 2,
+            "offset": 20125,
+            "opcode": 29,
+            "detail": "Dialogue"
+          },
+          {
+            "chapter": 2,
+            "offset": 20163,
+            "opcode": 28,
+            "detail": "Player animation -> 83"
+          },
+          {
+            "chapter": 2,
+            "offset": 20169,
+            "opcode": 86,
+            "detail": "56 entity 1 · animation 83 · step 2 · WSK 611/1"
+          },
+          {
+            "chapter": 2,
+            "offset": 20173,
+            "opcode": 30,
+            "detail": "Tracked actor/camera update #12 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 20175,
+            "opcode": 86,
+            "detail": "56 entity 1 · animation 83 · step 3 · WSK 611/2"
+          },
+          {
+            "chapter": 2,
+            "offset": 20179,
+            "opcode": 30,
+            "detail": "Tracked actor/camera update #13 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 20181,
+            "opcode": 86,
+            "detail": "56 entity 1 · animation 83 · step 4 · WSK 611/3"
+          },
+          {
+            "chapter": 2,
+            "offset": 20185,
+            "opcode": 30,
+            "detail": "Tracked actor/camera update #14 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 20187,
+            "opcode": 86,
+            "detail": "56 entity 1 · animation 83 · step 5 · WSK 611/4"
+          },
+          {
+            "chapter": 2,
+            "offset": 20191,
+            "opcode": 30,
+            "detail": "Tracked actor/camera update #15 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 20193,
+            "opcode": 86,
+            "detail": "56 entity 1 · animation 83 · step 6 · WSK 611/4"
+          },
+          {
+            "chapter": 2,
+            "offset": 20197,
+            "opcode": 30,
+            "detail": "Tracked actor/camera update #16 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 20199,
+            "opcode": 86,
+            "detail": "56 entity 1 · animation 83 · step 7 · WSK 611/4"
+          },
+          {
+            "chapter": 2,
+            "offset": 20203,
+            "opcode": 30,
+            "detail": "Tracked actor/camera update #17 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 20205,
+            "opcode": 86,
+            "detail": "56 entity 1 · animation 83 · step 8 · WSK 611/4"
+          },
+          {
+            "chapter": 2,
+            "offset": 20209,
+            "opcode": 30,
+            "detail": "Tracked actor/camera update #18 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 20211,
+            "opcode": 86,
+            "detail": "56 entity 1 · animation 83 · step 9 · WSK 611/4"
+          },
+          {
+            "chapter": 2,
+            "offset": 20215,
+            "opcode": 30,
+            "detail": "Tracked actor/camera update #19 · camera 37,5 -> 37,5"
+          },
+          {
+            "chapter": 2,
+            "offset": 20217,
+            "opcode": 65,
+            "detail": "Wait 800 original timer ticks"
+          },
+          {
+            "chapter": 2,
+            "offset": 20221,
+            "opcode": 42,
+            "detail": "Audio configuration stored (playback not migrated)"
+          },
+          {
+            "chapter": 2,
+            "offset": 20243,
+            "opcode": 21,
+            "detail": "Header 58358 live: 1 field11 -> 3"
+          },
+          {
+            "chapter": 2,
+            "offset": 20253,
+            "opcode": 21,
+            "detail": "Header 67828 remote: 1 field16 -> 331"
+          },
+          {
+            "chapter": 2,
+            "offset": 20263,
+            "opcode": 21,
+            "detail": "Header 67828 remote: 1 field12 -> 0"
+          },
+          {
+            "chapter": 2,
+            "offset": 20273,
+            "opcode": 21,
+            "detail": "Header 67828 remote: 1 field08 -> 2"
+          },
+          {
+            "chapter": 2,
+            "offset": 20283,
+            "opcode": 21,
+            "detail": "Header 58358 live: 1 field12 -> 381"
+          },
+          {
+            "chapter": 2,
+            "offset": 20293,
+            "opcode": 21,
+            "detail": "Header 58358 live: 1 field08 -> 3"
+          },
+          {
+            "chapter": 2,
+            "offset": 20303,
+            "opcode": 21,
+            "detail": "Header 58358 live: 1 field08 -> 3"
+          },
+          {
+            "chapter": 2,
+            "offset": 20313,
+            "opcode": 21,
+            "detail": "Header 63796 remote: 1 field08 -> 0"
+          },
+          {
+            "chapter": 2,
+            "offset": 20323,
+            "opcode": 11,
+            "detail": "Flag 506 = true"
+          },
+          {
+            "chapter": 2,
+            "offset": 20329,
+            "opcode": 28,
+            "detail": "Entity 0 animation -> 242"
+          },
+          {
+            "chapter": 2,
+            "offset": 20335,
+            "opcode": 28,
+            "detail": "Player animation -> 23"
+          },
+          {
+            "chapter": 2,
+            "offset": 20341,
+            "opcode": 11,
+            "detail": "Flag 507 = false"
+          },
+          {
+            "chapter": 2,
+            "offset": 20347,
+            "opcode": 21,
+            "detail": "Header 58358 live: 1 field08 -> 0"
+          },
+          {
+            "chapter": 2,
+            "offset": 20357,
+            "opcode": 21,
+            "detail": "Header 58358 live: 2 field08 -> 5"
+          },
+          {
+            "chapter": 2,
+            "offset": 20367,
+            "opcode": 16448,
+            "detail": "@@"
+          }
+        ],
+        "finalFlags": [
+          42,
+          46,
+          50,
+          52,
+          53,
+          54,
+          141,
+          154,
+          157,
+          158,
+          309,
+          310,
+          311,
+          504,
+          506,
+          730,
+          841,
+          842,
+          1078
+        ]
+      },
+      "diagnosticLevels": [
+        {
+          "level": 2,
+          "outcome": 1,
+          "hp": [
+            0,
+            0
+          ],
+          "actions": 15
+        },
+        {
+          "level": 3,
+          "outcome": 1,
+          "hp": [
+            0,
+            0
+          ],
+          "actions": 17
+        },
+        {
+          "level": 4,
+          "outcome": 1,
+          "hp": [
+            0,
+            0
+          ],
+          "actions": 23
+        },
+        {
+          "level": 5,
+          "outcome": 2,
+          "hp": [
+            0,
+            13
+          ],
+          "actions": 21
+        }
+      ],
+      "level1Search": {
+        "first": {
+          "nodes": 1229,
+          "defeats": 312,
+          "blocked": 0
+        },
+        "retry": {
+          "nodes": 3719,
+          "defeats": 1024,
+          "blocked": 0
+        }
+      }
+    },
+    "recovery46": {
+      "moves": [
+        {
+          "trigger": false,
+          "position": {
+            "x": 76,
+            "y": 24
+          },
+          "ticks": 330
+        },
+        {
+          "trigger": false,
+          "position": {
+            "x": 75,
+            "y": 24
+          },
+          "ticks": 337
+        },
+        {
+          "trigger": false,
+          "position": {
+            "x": 74,
+            "y": 24
+          },
+          "ticks": 337
+        },
+        {
+          "trigger": false,
+          "position": {
+            "x": 73,
+            "y": 24
+          },
+          "ticks": 337
+        },
+        {
+          "trigger": false,
+          "position": {
+            "x": 72,
+            "y": 24
+          },
+          "ticks": 337
+        },
+        {
+          "trigger": false,
+          "position": {
+            "x": 71,
+            "y": 24
+          },
+          "ticks": 337
+        },
+        {
+          "trigger": false,
+          "position": {
+            "x": 70,
+            "y": 24
+          },
+          "ticks": 337
+        },
+        {
+          "trigger": false,
+          "position": {
+            "x": 69,
+            "y": 24
+          },
+          "ticks": 337
+        },
+        {
+          "trigger": false,
+          "position": {
+            "x": 68,
+            "y": 24
+          },
+          "ticks": 337
+        },
+        {
+          "trigger": false,
+          "position": {
+            "x": 67,
+            "y": 24
+          },
+          "ticks": 337
+        },
+        {
+          "trigger": false,
+          "position": {
+            "x": 66,
+            "y": 24
+          },
+          "ticks": 337
+        },
+        {
+          "trigger": false,
+          "position": {
+            "x": 65,
+            "y": 24
+          },
+          "ticks": 337
+        },
+        {
+          "trigger": false,
+          "position": {
+            "x": 64,
+            "y": 24
+          },
+          "ticks": 337
+        },
+        {
+          "trigger": false,
+          "position": {
+            "x": 63,
+            "y": 24
+          },
+          "ticks": 337
+        },
+        {
+          "trigger": false,
+          "position": {
+            "x": 62,
+            "y": 24
+          },
+          "ticks": 337
+        },
+        {
+          "trigger": false,
+          "position": {
+            "x": 61,
+            "y": 24
+          },
+          "ticks": 337
+        },
+        {
+          "trigger": false,
+          "position": {
+            "x": 60,
+            "y": 24
+          },
+          "ticks": 337
+        },
+        {
+          "trigger": false,
+          "position": {
+            "x": 59,
+            "y": 24
+          },
+          "ticks": 337
+        },
+        {
+          "trigger": false,
+          "position": {
+            "x": 58,
+            "y": 24
+          },
+          "ticks": 337
+        },
+        {
+          "trigger": true,
+          "position": {
+            "x": 57,
+            "y": 24
+          },
+          "ticks": 337
+        }
+      ],
+      "branchOperations": 31,
+      "branchCommands": 9,
+      "branchRoundtrip": true,
+      "rejected": [
+        "wrong actor",
+        "missing action",
+        "unknown op",
+        "forged baseline",
+        "invalid step"
+      ],
+      "retryTrace": [
+        {
+          "chapter": 2,
+          "offset": 18301,
+          "opcode": 12,
+          "detail": "Flag 0: false"
+        },
+        {
+          "chapter": 2,
+          "offset": 18307,
+          "opcode": 12,
+          "detail": "Flag 507: true -> 0x4bf1"
+        },
+        {
+          "chapter": 2,
+          "offset": 19441,
+          "opcode": 21,
+          "detail": "Header 263728 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 2,
+          "offset": 19451,
+          "opcode": 21,
+          "detail": "Header 263728 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 2,
+          "offset": 19461,
+          "opcode": 21,
+          "detail": "Header 263728 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 2,
+          "offset": 19471,
+          "opcode": 21,
+          "detail": "Header 263728 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 2,
+          "offset": 19481,
+          "opcode": 21,
+          "detail": "Header 58358 live: 1 field08 -> 22"
+        },
+        {
+          "chapter": 2,
+          "offset": 19491,
+          "opcode": 21,
+          "detail": "Header 58358 live: 1 field08 -> 22"
+        },
+        {
+          "chapter": 2,
+          "offset": 19501,
+          "opcode": 21,
+          "detail": "Header 58358 live: 1 field08 -> 22"
+        },
+        {
+          "chapter": 2,
+          "offset": 19511,
+          "opcode": 21,
+          "detail": "Header 58358 live: 1 field08 -> 22"
+        },
+        {
+          "chapter": 2,
+          "offset": 19521,
+          "opcode": 21,
+          "detail": "Header 58358 live: 1 field08 -> 22"
+        },
+        {
+          "chapter": 2,
+          "offset": 19531,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 2,
+          "offset": 19553,
+          "opcode": 31,
+          "detail": "Battle 2 · outcome script 0x4f91 (suspended)"
+        }
+      ],
+      "retrySeed": {
+        "party": [
+          {
+            "id": 1
+          }
+        ],
+        "followers": [
+          {
+            "entityId": 435
+          }
+        ],
+        "entities": [
+          {
+            "id": 435,
+            "type": 2
+          },
+          {
+            "id": 0,
+            "type": 3
+          },
+          {
+            "id": 0,
+            "type": 3
+          },
+          {
+            "id": 0,
+            "type": 3
+          },
+          {
+            "id": 0,
+            "type": 3
+          }
+        ],
+        "combatProfiles": [
+          {
+            "slot": 0,
+            "hp": 19,
+            "maxHp": 19,
+            "shownHp": 19,
+            "mp": 5,
+            "maxMp": 5,
+            "gauge": 0,
+            "gaugeCap": 999,
+            "actionParameter": 1,
+            "evadeWord": 0,
+            "runtimeFlags": 0,
+            "persistentFlags": 0,
+            "effectMarker": 2
+          },
+          {
+            "slot": 1,
+            "hp": 1,
+            "maxHp": 1,
+            "shownHp": 1,
+            "mp": 0,
+            "maxMp": 0,
+            "gauge": 0,
+            "gaugeCap": 999,
+            "actionParameter": 1,
+            "evadeWord": 0,
+            "runtimeFlags": 0,
+            "persistentFlags": 0,
+            "effectMarker": 0
+          },
+          {
+            "slot": 2,
+            "hp": 1,
+            "maxHp": 1,
+            "shownHp": 1,
+            "mp": 0,
+            "maxMp": 0,
+            "gauge": 0,
+            "gaugeCap": 999,
+            "actionParameter": 1,
+            "evadeWord": 0,
+            "runtimeFlags": 0,
+            "persistentFlags": 0,
+            "effectMarker": 0
+          },
+          {
+            "slot": 3,
+            "hp": 1,
+            "maxHp": 1,
+            "shownHp": 1,
+            "mp": 0,
+            "maxMp": 0,
+            "gauge": 0,
+            "gaugeCap": 999,
+            "actionParameter": 1,
+            "evadeWord": 0,
+            "runtimeFlags": 0,
+            "persistentFlags": 0,
+            "effectMarker": 0
+          },
+          {
+            "slot": 4,
+            "hp": 21,
+            "maxHp": 21,
+            "shownHp": 21,
+            "mp": 5,
+            "maxMp": 5,
+            "gauge": 0,
+            "gaugeCap": 999,
+            "actionParameter": 1,
+            "evadeWord": 0,
+            "runtimeFlags": 0,
+            "persistentFlags": 0,
+            "effectMarker": 2
+          }
+        ],
+        "equipmentSlots": [
+          {
+            "slot": 0,
+            "equipment": [
+              152,
+              6,
+              6,
+              6
+            ],
+            "base": [
+              6,
+              4,
+              20
+            ],
+            "calculated": [
+              7,
+              4,
+              20
+            ],
+            "actionId": 1,
+            "effectMask": 0
+          },
+          {
+            "slot": 1,
+            "equipment": [
+              6,
+              6,
+              6,
+              6
+            ],
+            "base": [
+              0,
+              0,
+              0
+            ],
+            "calculated": [
+              0,
+              0,
+              0
+            ],
+            "actionId": 1,
+            "effectMask": 0
+          },
+          {
+            "slot": 2,
+            "equipment": [
+              6,
+              6,
+              6,
+              6
+            ],
+            "base": [
+              0,
+              0,
+              0
+            ],
+            "calculated": [
+              0,
+              0,
+              0
+            ],
+            "actionId": 1,
+            "effectMask": 0
+          },
+          {
+            "slot": 3,
+            "equipment": [
+              6,
+              6,
+              6,
+              6
+            ],
+            "base": [
+              0,
+              0,
+              0
+            ],
+            "calculated": [
+              0,
+              0,
+              0
+            ],
+            "actionId": 1,
+            "effectMask": 0
+          },
+          {
+            "slot": 4,
+            "equipment": [
+              151,
+              218,
+              6,
+              6
+            ],
+            "base": [
+              8,
+              6,
+              25
+            ],
+            "calculated": [
+              9,
+              8,
+              25
+            ],
+            "actionId": 13,
+            "effectMask": 0
+          }
+        ],
+        "rngCursor": 320,
+        "inventory": []
+      },
+      "retryInitial": {
+        "sceneId": 202,
+        "encounterId": 2,
+        "initialCursor": 320,
+        "party": [
+          {
+            "name": "随行槽 0 · ID 435",
+            "hp": 19,
+            "maxHp": 19,
+            "attack": 7,
+            "defense": 4,
+            "actionId": 1,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 0,
+            "gauge": 912,
+            "shownHp": 19,
+            "previousHp": 19,
+            "flags": 2147483648,
+            "effectMarker": 2,
+            "key": "P0",
+            "side": "party",
+            "slot": 0,
+            "sourceSlot": 0,
+            "entityId": 435,
+            "entityType": 2,
+            "active": true,
+            "gaugeRate": 20,
+            "gaugeCap": 999,
+            "positionOffset": 18960
+          },
+          {
+            "name": "空槽 1",
+            "hp": 1,
+            "maxHp": 1,
+            "attack": 0,
+            "defense": 0,
+            "actionId": 1,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 0,
+            "gauge": 879,
+            "shownHp": 1,
+            "previousHp": 1,
+            "flags": 0,
+            "effectMarker": 0,
+            "key": "P1",
+            "side": "party",
+            "slot": 1,
+            "sourceSlot": 1,
+            "entityId": 0,
+            "entityType": 3,
+            "active": false,
+            "gaugeRate": 0,
+            "gaugeCap": 999,
+            "positionOffset": 20832
+          },
+          {
+            "name": "主角 ID 1",
+            "hp": 21,
+            "maxHp": 21,
+            "attack": 9,
+            "defense": 8,
+            "actionId": 13,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 0,
+            "gauge": 965,
+            "shownHp": 21,
+            "previousHp": 21,
+            "flags": 2147483648,
+            "effectMarker": 2,
+            "key": "P2",
+            "side": "party",
+            "slot": 2,
+            "sourceSlot": 4,
+            "entityId": 1,
+            "entityType": 0,
+            "active": true,
+            "gaugeRate": 25,
+            "gaugeCap": 999,
+            "positionOffset": 22708
+          },
+          {
+            "name": "空槽 2",
+            "hp": 1,
+            "maxHp": 1,
+            "attack": 0,
+            "defense": 0,
+            "actionId": 1,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 0,
+            "gauge": 942,
+            "shownHp": 1,
+            "previousHp": 1,
+            "flags": 0,
+            "effectMarker": 0,
+            "key": "P3",
+            "side": "party",
+            "slot": 3,
+            "sourceSlot": 2,
+            "entityId": 0,
+            "entityType": 3,
+            "active": false,
+            "gaugeRate": 0,
+            "gaugeCap": 999,
+            "positionOffset": 24576
+          },
+          {
+            "name": "空槽 3",
+            "hp": 1,
+            "maxHp": 1,
+            "attack": 0,
+            "defense": 0,
+            "actionId": 1,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 0,
+            "gauge": 715,
+            "shownHp": 1,
+            "previousHp": 1,
+            "flags": 0,
+            "effectMarker": 0,
+            "key": "P4",
+            "side": "party",
+            "slot": 4,
+            "sourceSlot": 3,
+            "entityId": 0,
+            "entityType": 3,
+            "active": false,
+            "gaugeRate": 0,
+            "gaugeCap": 999,
+            "positionOffset": 26448
+          }
+        ],
+        "enemies": [
+          {
+            "name": "土頭",
+            "hp": 45,
+            "maxHp": 45,
+            "attack": 13,
+            "defense": 8,
+            "actionId": 1,
+            "actionParameter": 5,
+            "effectMask": 0,
+            "evadeWord": 16777219,
+            "gauge": 714,
+            "shownHp": 45,
+            "previousHp": 45,
+            "flags": 2147483648,
+            "effectMarker": 8,
+            "key": "E0",
+            "side": "enemy",
+            "slot": 0,
+            "entityId": 562,
+            "entityType": 0,
+            "active": true,
+            "sceneEntityIndex": 52,
+            "gaugeRate": 15,
+            "gaugeCap": 999,
+            "positionOffset": 20748,
+            "stocks": [
+              {
+                "itemId": 280,
+                "count": 2
+              },
+              {
+                "itemId": 0,
+                "count": 0
+              },
+              {
+                "itemId": 0,
+                "count": 0
+              },
+              {
+                "itemId": 0,
+                "count": 0
+              },
+              {
+                "itemId": 0,
+                "count": 0
+              },
+              {
+                "itemId": 331,
+                "count": 1
+              },
+              {
+                "itemId": 0,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "漢堡走路",
+            "hp": 40,
+            "maxHp": 40,
+            "attack": 10,
+            "defense": 10,
+            "actionId": 1,
+            "actionParameter": 5,
+            "effectMask": 0,
+            "evadeWord": 16777219,
+            "gauge": 704,
+            "shownHp": 40,
+            "previousHp": 40,
+            "flags": 2147483648,
+            "effectMarker": 8,
+            "key": "E1",
+            "side": "enemy",
+            "slot": 1,
+            "entityId": 545,
+            "entityType": 0,
+            "active": true,
+            "sceneEntityIndex": 53,
+            "gaugeRate": 13,
+            "gaugeCap": 999,
+            "positionOffset": 24492,
+            "stocks": [
+              {
+                "itemId": 269,
+                "count": 2
+              },
+              {
+                "itemId": 0,
+                "count": 0
+              },
+              {
+                "itemId": 0,
+                "count": 0
+              },
+              {
+                "itemId": 0,
+                "count": 0
+              },
+              {
+                "itemId": 0,
+                "count": 0
+              },
+              {
+                "itemId": 0,
+                "count": 0
+              },
+              {
+                "itemId": 0,
+                "count": 0
+              }
+            ]
+          }
+        ],
+        "inventory": [],
+        "rngCursor": 348,
+        "counters": {
+          "evadeCounter": 0,
+          "criticalCounter": 0,
+          "suppressRandom": false
+        },
+        "ticks": 0,
+        "actions": 0,
+        "outcome": 0,
+        "ready": {}
+      },
+      "retryActions": 17,
+      "retryFinal": {
+        "sceneId": 202,
+        "encounterId": 2,
+        "initialCursor": 320,
+        "party": [
+          {
+            "name": "随行槽 0 · ID 435",
+            "hp": 0,
+            "maxHp": 19,
+            "attack": 7,
+            "defense": 4,
+            "actionId": 1,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 0,
+            "gauge": 0,
+            "shownHp": 0,
+            "previousHp": 0,
+            "flags": 2147483652,
+            "effectMarker": 2,
+            "key": "P0",
+            "side": "party",
+            "slot": 0,
+            "sourceSlot": 0,
+            "entityId": 435,
+            "entityType": 2,
+            "active": true,
+            "gaugeRate": 20,
+            "gaugeCap": 999,
+            "positionOffset": 18960
+          },
+          {
+            "name": "空槽 1",
+            "hp": 1,
+            "maxHp": 1,
+            "attack": 0,
+            "defense": 0,
+            "actionId": 1,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 0,
+            "gauge": 879,
+            "shownHp": 1,
+            "previousHp": 1,
+            "flags": 0,
+            "effectMarker": 0,
+            "key": "P1",
+            "side": "party",
+            "slot": 1,
+            "sourceSlot": 1,
+            "entityId": 0,
+            "entityType": 3,
+            "active": false,
+            "gaugeRate": 0,
+            "gaugeCap": 999,
+            "positionOffset": 20832
+          },
+          {
+            "name": "主角 ID 1",
+            "hp": 0,
+            "maxHp": 21,
+            "attack": 9,
+            "defense": 8,
+            "actionId": 13,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 0,
+            "gauge": 0,
+            "shownHp": 0,
+            "previousHp": 0,
+            "flags": 2147483652,
+            "effectMarker": 2,
+            "key": "P2",
+            "side": "party",
+            "slot": 2,
+            "sourceSlot": 4,
+            "entityId": 1,
+            "entityType": 0,
+            "active": true,
+            "gaugeRate": 25,
+            "gaugeCap": 999,
+            "positionOffset": 22708
+          },
+          {
+            "name": "空槽 2",
+            "hp": 1,
+            "maxHp": 1,
+            "attack": 0,
+            "defense": 0,
+            "actionId": 1,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 0,
+            "gauge": 942,
+            "shownHp": 1,
+            "previousHp": 1,
+            "flags": 0,
+            "effectMarker": 0,
+            "key": "P3",
+            "side": "party",
+            "slot": 3,
+            "sourceSlot": 2,
+            "entityId": 0,
+            "entityType": 3,
+            "active": false,
+            "gaugeRate": 0,
+            "gaugeCap": 999,
+            "positionOffset": 24576
+          },
+          {
+            "name": "空槽 3",
+            "hp": 1,
+            "maxHp": 1,
+            "attack": 0,
+            "defense": 0,
+            "actionId": 1,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 0,
+            "gauge": 715,
+            "shownHp": 1,
+            "previousHp": 1,
+            "flags": 0,
+            "effectMarker": 0,
+            "key": "P4",
+            "side": "party",
+            "slot": 4,
+            "sourceSlot": 3,
+            "entityId": 0,
+            "entityType": 3,
+            "active": false,
+            "gaugeRate": 0,
+            "gaugeCap": 999,
+            "positionOffset": 26448
+          }
+        ],
+        "enemies": [
+          {
+            "name": "土頭",
+            "hp": 27,
+            "maxHp": 45,
+            "attack": 13,
+            "defense": 8,
+            "actionId": 1,
+            "actionParameter": 5,
+            "effectMask": 0,
+            "evadeWord": 16777219,
+            "gauge": 0,
+            "shownHp": 27,
+            "previousHp": 27,
+            "flags": 2147483648,
+            "effectMarker": 67108872,
+            "key": "E0",
+            "side": "enemy",
+            "slot": 0,
+            "entityId": 562,
+            "entityType": 0,
+            "active": true,
+            "sceneEntityIndex": 52,
+            "gaugeRate": 15,
+            "gaugeCap": 999,
+            "positionOffset": 20748,
+            "stocks": [
+              {
+                "itemId": 280,
+                "count": 0
+              },
+              {
+                "itemId": 0,
+                "count": 0
+              },
+              {
+                "itemId": 0,
+                "count": 0
+              },
+              {
+                "itemId": 0,
+                "count": 0
+              },
+              {
+                "itemId": 0,
+                "count": 0
+              },
+              {
+                "itemId": 331,
+                "count": 1
+              },
+              {
+                "itemId": 0,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "漢堡走路",
+            "hp": 40,
+            "maxHp": 40,
+            "attack": 10,
+            "defense": 10,
+            "actionId": 1,
+            "actionParameter": 5,
+            "effectMask": 0,
+            "evadeWord": 16777219,
+            "gauge": 987,
+            "shownHp": 40,
+            "previousHp": 40,
+            "flags": 2147483648,
+            "effectMarker": 8,
+            "key": "E1",
+            "side": "enemy",
+            "slot": 1,
+            "entityId": 545,
+            "entityType": 0,
+            "active": true,
+            "sceneEntityIndex": 53,
+            "gaugeRate": 13,
+            "gaugeCap": 999,
+            "positionOffset": 24492,
+            "stocks": [
+              {
+                "itemId": 269,
+                "count": 2
+              },
+              {
+                "itemId": 0,
+                "count": 0
+              },
+              {
+                "itemId": 0,
+                "count": 0
+              },
+              {
+                "itemId": 0,
+                "count": 0
+              },
+              {
+                "itemId": 0,
+                "count": 0
+              },
+              {
+                "itemId": 0,
+                "count": 0
+              },
+              {
+                "itemId": 0,
+                "count": 0
+              }
+            ]
+          }
+        ],
+        "inventory": [],
+        "rngCursor": 588,
+        "counters": {
+          "evadeCounter": 0,
+          "criticalCounter": 10,
+          "suppressRandom": false
+        },
+        "ticks": 1094,
+        "actions": 17,
+        "outcome": 1,
+        "ready": {}
+      },
+      "retryStop": {
+        "kind": "stopped",
+        "reason": "Opcode 0x25: original restoration boundary reached; complete DOS array restoration not migrated"
+      }
+    },
+    "rollbackExact": true
+  },
+  "browser": {
+    "events": 88,
+    "actions": 9,
+    "receipt": "结果 1 · 原版反向槽位交换 (3,4),(2,4)\n战败：不分配胜利奖励\n原槽 0 · ID 435 · HP 0/19\n原槽 4 · ID 1 · HP 0/21\n敌方 ID 562: HP 36→45\n敌方 ID 545: HP 40→40\n结算在原脚本 @@ 前均为暂存；未启用提交的预览不保存。",
+    "audit": "Opcode 0x25: original restoration boundary reached; complete DOS array restoration not migrated。正式存档保持不变；取消返回触发线。\n\n【42 · 原战败恢复字段审计】\nORC 撤退锚点：(77, 25) / 23728。原47准备五锚点，25写回四个随行实体位置；主角位置仍待验证。\n原槽0 · ID 435 · HP 0/19；原槽4 · ID 1 · HP 0/21\nRNG 320；敌人HP恢复到 45/40，战败不执行胜利隐藏分支。无自动回血、无507提交。\n【43 · 47/25 坐标推导】原25读取逆槽序主角槽4。按当前数值战斗站位，撤退候选 (77, 24)，镜头 (59, 5)，屏幕 (144, 152)。这不是DOS战后实测位置；移动动画、旧位移及地图重载仍需核验。",
+    "rollbackExact": true,
+    "replaySweeps": 23,
+    "suffix": "CHNA2 +0x4fb1 [2a] Audio configuration stored (playback not migrated)\nCHNA2 +0x4fc7 [b] Flag 507 = true\nCHNA2 +0x4fcd [4040] @@\n独立草稿 flag507=1；正式状态仍未恢复、未提交，原25边界保持。",
+    "integratedDraft": "隔离草稿 · 候选恢复地图 · 禁止保存\n乐乐 (77,24)；大米偏移 23728；镜头 (59,5) · 已走 0 格\n恢复步行区域 x57–85 / y24–28；两名活动角色 HP>0 才开放，时间按独立数值节点推进。\n大米 · HP 0/19 · MP 5/5 · ATK/DEF/SPD 7/4/20 · Lv1\n樂樂 · HP 0/21 · MP 5/5 · ATK/DEF/SPD 9/8/25 · Lv1\n金钱 130 · 创意点 2 · RNG 320 · 背包 空 · 绷带消耗 1\n敌方 HP 重置 45/40；不隐藏敌人\n草稿 flag507=0；正式 flag507=0\n世界时间：未知（V3 无此字段）",
+    "dayRecovery": "隔离草稿 · 候选恢复地图 · 禁止保存\n乐乐 (77,24)；大米偏移 23728；镜头 (59,5) · 已走 0 格\n恢复步行区域 x57–85 / y24–28；两名活动角色 HP>0 才开放，时间按独立数值节点推进。\n大米 · HP 1/19 · MP 5/5 · ATK/DEF/SPD 7/4/20 · Lv1\n樂樂 · HP 1/21 · MP 5/5 · ATK/DEF/SPD 9/8/25 · Lv1\n金钱 130 · 创意点 2 · RNG 320 · 背包 空 · 绷带消耗 1\n敌方 HP 重置 45/40；不隐藏敌人\n草稿 flag507=1；正式 flag507=0\n实验世界时间 06:10 · 数值调用 1 · 06:09 · 白天恢复\n原恢复节点 day-recovery · 1",
+    "nightHourLoop": "隔离草稿 · 候选恢复地图 · 禁止保存\n乐乐 (77,24)；大米偏移 23728；镜头 (59,5) · 已走 0 格\n恢复步行区域 x57–85 / y24–28；两名活动角色 HP>0 才开放，时间按独立数值节点推进。\n大米 · HP 0/19 · MP 5/5 · ATK/DEF/SPD 7/4/20 · Lv1\n樂樂 · HP 0/21 · MP 5/5 · ATK/DEF/SPD 9/8/25 · Lv1\n金钱 130 · 创意点 2 · RNG 320 · 背包 空 · 绷带消耗 1\n敌方 HP 重置 45/40；不隐藏敌人\n草稿 flag507=1；正式 flag507=0\n实验世界时间 06:00 · 数值调用 12 · 20:29 · 傍晚扣减\n原小时推进：21 → 22 → 23 → 24 → 0 → 1 → 2 → 3 → 4 → 5 → 6（无HP恢复脉冲）",
+    "recoveryBranchRoundtrip": true,
+    "victoryForecast": "47 · 原版胜利奖励预估（尚未胜利）ORC: 金钱 +20 / 总经验 16 / 创意点 +6\n2 名幸存者 · 每名 EXP +8\n大米（若幸存）→ Lv3 · EXP 10 · 最大HP/MP 23/7 · 大米罵人\n樂樂（若幸存）→ Lv3 · EXP 10 · 最大HP/MP 25/8 · 呼叫灰灰\n1 名幸存者 · 每名 EXP +16\n大米（若幸存）→ Lv3 · EXP 18 · 最大HP/MP 23/7 · 大米罵人\n樂樂（若幸存）→ Lv3 · EXP 18 · 最大HP/MP 25/8 · 呼叫灰灰\n只有真实普通战斗胜利并通过原随机流命令重放，才开放胜利后半段。",
+    "retryTrace": "CHNA2.EXE +0x477d  [c]  Flag 0: false\nCHNA2.EXE +0x4783  [c]  Flag 507: true -> 0x4bf1\nCHNA2.EXE +0x4bf1  [15]  Header 263728 remote: 1 field08 -> 22\nCHNA2.EXE +0x4bfb  [15]  Header 263728 remote: 1 field08 -> 22\nCHNA2.EXE +0x4c05  [15]  Header 263728 remote: 1 field08 -> 22\nCHNA2.EXE +0x4c0f  [15]  Header 263728 remote: 1 field08 -> 22\nCHNA2.EXE +0x4c19  [15]  Header 58358 live: 1 field08 -> 22\nCHNA2.EXE +0x4c23  [15]  Header 58358 live: 1 field08 -> 22\nCHNA2.EXE +0x4c2d  [15]  Header 58358 live: 1 field08 -> 22\nCHNA2.EXE +0x4c37  [15]  Header 58358 live: 1 field08 -> 22\nCHNA2.EXE +0x4c41  [15]  Header 58358 live: 1 field08 -> 22\nCHNA2.EXE +0x4c4b  [2a]  Audio configuration stored (playback not migrated)\nCHNA2.EXE +0x4c61  [1f]  Battle 2 · outcome script 0x4f91 (suspended)",
+    "retryActions": 17,
+    "pageErrors": [],
+    "httpRequests": []
+  }
+}

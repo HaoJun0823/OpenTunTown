@@ -1,0 +1,295 @@
+{
+  "sha256": "625f50dbb0242b8209729b6d999919891b7ca5495eb9f821d852ece427b5b4d3",
+  "comparedAssemblyBytes": 7702,
+  "layout": "LE declared object bases 0x10000 and 0x50000, not measured DOS runtime bases",
+  "profiles": [
+    {
+      "slot": 0,
+      "hp": 19,
+      "maxHp": 19,
+      "shownHp": 21,
+      "mp": 5,
+      "maxMp": 5,
+      "gauge": 0,
+      "gaugeCap": 999,
+      "actionParameter": 1,
+      "evadeWord": 16777216,
+      "runtimeFlags": 0,
+      "persistentFlags": 0,
+      "effectMarker": 0
+    },
+    {
+      "slot": 1,
+      "hp": 21,
+      "maxHp": 21,
+      "shownHp": 21,
+      "mp": 5,
+      "maxMp": 5,
+      "gauge": 0,
+      "gaugeCap": 999,
+      "actionParameter": 1,
+      "evadeWord": 16777216,
+      "runtimeFlags": 0,
+      "persistentFlags": 0,
+      "effectMarker": 0
+    },
+    {
+      "slot": 2,
+      "hp": 21,
+      "maxHp": 21,
+      "shownHp": 21,
+      "mp": 5,
+      "maxMp": 5,
+      "gauge": 0,
+      "gaugeCap": 999,
+      "actionParameter": 1,
+      "evadeWord": 16777216,
+      "runtimeFlags": 0,
+      "persistentFlags": 0,
+      "effectMarker": 0
+    },
+    {
+      "slot": 3,
+      "hp": 99,
+      "maxHp": 99,
+      "shownHp": 21,
+      "mp": 99,
+      "maxMp": 99,
+      "gauge": 0,
+      "gaugeCap": 999,
+      "actionParameter": 1,
+      "evadeWord": 16777216,
+      "runtimeFlags": 0,
+      "persistentFlags": 0,
+      "effectMarker": 0
+    },
+    {
+      "slot": 4,
+      "hp": 21,
+      "maxHp": 21,
+      "shownHp": 21,
+      "mp": 5,
+      "maxMp": 5,
+      "gauge": 0,
+      "gaugeCap": 999,
+      "actionParameter": 1,
+      "evadeWord": 16777216,
+      "runtimeFlags": 0,
+      "persistentFlags": 0,
+      "effectMarker": 0
+    }
+  ],
+  "equipment": [
+    {
+      "slot": 0,
+      "stats": [
+        6,
+        4,
+        20
+      ],
+      "action": 1,
+      "mask": 0
+    },
+    {
+      "slot": 1,
+      "stats": [
+        0,
+        0,
+        0
+      ],
+      "action": 1,
+      "mask": 0
+    },
+    {
+      "slot": 2,
+      "stats": [
+        0,
+        0,
+        0
+      ],
+      "action": 1,
+      "mask": 0
+    },
+    {
+      "slot": 3,
+      "stats": [
+        9,
+        8,
+        25
+      ],
+      "action": 13,
+      "mask": 0
+    },
+    {
+      "slot": 4,
+      "stats": [
+        9,
+        8,
+        25
+      ],
+      "action": 13,
+      "mask": 0
+    }
+  ],
+  "rngCursor": 0,
+  "enemyToParty": {
+    "source": {
+      "name": "大都市噪音團主唱",
+      "hp": 92,
+      "maxHp": 92,
+      "attack": 40,
+      "defense": 25,
+      "actionId": 1,
+      "actionParameter": 18,
+      "effectMask": 0,
+      "evadeWord": 16777219,
+      "gauge": 999,
+      "shownHp": 92,
+      "previousHp": 92,
+      "flags": 2147483648,
+      "effectMarker": 0
+    },
+    "target": {
+      "name": "Saved slot 0",
+      "hp": 19,
+      "maxHp": 19,
+      "attack": 6,
+      "defense": 4,
+      "actionId": 1,
+      "actionParameter": 1,
+      "effectMask": 0,
+      "evadeWord": 16777216,
+      "gauge": 0,
+      "shownHp": 0,
+      "previousHp": 19,
+      "flags": 2147483660,
+      "effectMarker": 0
+    },
+    "counters": {
+      "evadeCounter": 0,
+      "criticalCounter": 0,
+      "suppressRandom": false
+    },
+    "random": [
+      {
+        "cursor": 0,
+        "word": 2895449483,
+        "divisor": 10,
+        "remainder": 3,
+        "nextCursor": 4
+      },
+      {
+        "cursor": 4,
+        "word": 12255237,
+        "divisor": 11,
+        "remainder": 5,
+        "nextCursor": 8
+      }
+    ],
+    "nextCursor": 8,
+    "power": 40,
+    "afterDefense": 36,
+    "afterResistance": 36,
+    "amount": 42,
+    "kind": "damage",
+    "doubled": false,
+    "lethal": true,
+    "trace": [
+      "3238A defense 40 -> 36, effect -> 36, evasion 3/1",
+      "3258B random bonus 6 (divisor 11)",
+      "322F3 pending HP 19 -> 0 (defeat bit set)"
+    ]
+  },
+  "partyToEnemy": {
+    "source": {
+      "name": "Saved slot 0",
+      "hp": 19,
+      "maxHp": 19,
+      "attack": 6,
+      "defense": 4,
+      "actionId": 1,
+      "actionParameter": 1,
+      "effectMask": 0,
+      "evadeWord": 16777216,
+      "gauge": 0,
+      "shownHp": 19,
+      "previousHp": 19,
+      "flags": 2147483648,
+      "effectMarker": 0
+    },
+    "target": {
+      "name": "大都市噪音團主唱",
+      "hp": 92,
+      "maxHp": 92,
+      "attack": 40,
+      "defense": 25,
+      "actionId": 1,
+      "actionParameter": 18,
+      "effectMask": 0,
+      "evadeWord": 16777219,
+      "gauge": 999,
+      "shownHp": 91,
+      "previousHp": 92,
+      "flags": 2147483656,
+      "effectMarker": 0
+    },
+    "counters": {
+      "evadeCounter": 0,
+      "criticalCounter": 0,
+      "suppressRandom": false
+    },
+    "random": [
+      {
+        "cursor": 0,
+        "word": 2895449483,
+        "divisor": 10,
+        "remainder": 3,
+        "nextCursor": 4
+      },
+      {
+        "cursor": 4,
+        "word": 12255237,
+        "divisor": 10,
+        "remainder": 7,
+        "nextCursor": 8
+      },
+      {
+        "cursor": 8,
+        "word": 2332033024,
+        "divisor": 2,
+        "remainder": 0,
+        "nextCursor": 12
+      }
+    ],
+    "nextCursor": 12,
+    "power": 6,
+    "afterDefense": 0,
+    "afterResistance": 0,
+    "amount": 1,
+    "kind": "damage",
+    "doubled": false,
+    "lethal": false,
+    "trace": [
+      "31001 counter branch: roll 3, threshold 8, doubled false",
+      "3238A defense 6 -> 0, effect -> 0, evasion 7/1",
+      "3258B random bonus 1 (divisor 2)",
+      "322F3 pending HP 92 -> 91"
+    ]
+  },
+  "settled": {
+    "name": "大都市噪音團主唱",
+    "hp": 91,
+    "maxHp": 92,
+    "attack": 40,
+    "defense": 25,
+    "actionId": 1,
+    "actionParameter": 18,
+    "effectMask": 0,
+    "evadeWord": 16777219,
+    "gauge": 999,
+    "shownHp": 91,
+    "previousHp": 91,
+    "flags": 2147483648,
+    "effectMarker": 0
+  }
+}

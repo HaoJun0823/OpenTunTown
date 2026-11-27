@@ -1,0 +1,438 @@
+{
+  "batch": 42,
+  "typecheck": "TypeScript 5.9.3 passed",
+  "coreCompile": "passed",
+  "standaloneBuild": "passed",
+  "nodeTestAdapter": {
+    "tests": 347,
+    "passed": 347,
+    "failed": 0
+  },
+  "vitest": "blocked by missing @rollup/rollup-linux-x64-gnu",
+  "vite": "blocked by missing @rollup/rollup-linux-x64-gnu",
+  "realCampaign": {
+    "suppliedEquippedCheckpointExact": true,
+    "visibleEvents": 88,
+    "actions": 9,
+    "rngBefore": 168,
+    "rngAfter": 320,
+    "defeatPlan": {
+      "sceneId": 202,
+      "encounterId": 2,
+      "retreatOffset": 23728,
+      "retreatTile": {
+        "x": 77,
+        "y": 25
+      },
+      "retainedParty": [
+        {
+          "sourceSlot": 0,
+          "entityId": 435,
+          "hp": 0,
+          "maxHp": 19
+        },
+        {
+          "sourceSlot": 1,
+          "entityId": 0,
+          "hp": 1,
+          "maxHp": 1
+        },
+        {
+          "sourceSlot": 2,
+          "entityId": 0,
+          "hp": 1,
+          "maxHp": 1
+        },
+        {
+          "sourceSlot": 3,
+          "entityId": 0,
+          "hp": 1,
+          "maxHp": 1
+        },
+        {
+          "sourceSlot": 4,
+          "entityId": 1,
+          "hp": 0,
+          "maxHp": 21
+        }
+      ],
+      "enemyReset": [
+        {
+          "entityId": 562,
+          "sceneEntityIndex": 52,
+          "hpBefore": 36,
+          "hpAfter": 45,
+          "type3OnVictory": false
+        },
+        {
+          "entityId": 545,
+          "sceneEntityIndex": 53,
+          "hpBefore": 40,
+          "hpAfter": 40,
+          "type3OnVictory": false
+        }
+      ],
+      "rngCursor": 320,
+      "transfer": {
+        "arrayCount": 66,
+        "partySlots": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "tailStart": 444954,
+        "scalarWords": [
+          {
+            "from": 370881,
+            "to": 370881
+          },
+          {
+            "from": 371766,
+            "to": 371766
+          },
+          {
+            "from": 371833,
+            "to": 371833
+          },
+          {
+            "from": 371837,
+            "to": 371837
+          },
+          {
+            "from": 374281,
+            "to": 370689
+          },
+          {
+            "from": 448457,
+            "to": 448457
+          }
+        ],
+        "controlByte": 444962
+      },
+      "cleanup": {
+        "preparedAnchors": [
+          23728,
+          23728,
+          23728,
+          23728,
+          23728
+        ],
+        "followerPositions": [
+          {
+            "slot": 0,
+            "anchorLane": 0,
+            "positionOffset": 23728
+          },
+          {
+            "slot": 1,
+            "anchorLane": 1,
+            "positionOffset": 23728
+          },
+          {
+            "slot": 2,
+            "anchorLane": 3,
+            "positionOffset": 23728
+          },
+          {
+            "slot": 3,
+            "anchorLane": 4,
+            "positionOffset": 23728
+          }
+        ],
+        "leadAnimation": 23,
+        "leadPositionKnown": false,
+        "clearedSlotFields": [
+          390265,
+          388665,
+          386265,
+          392665,
+          406265,
+          387865
+        ],
+        "lowWordFields": [
+          413465,
+          422265
+        ],
+        "defeatSkipsEnemyType3": true,
+        "complete": false,
+        "unresolved": [
+          "lead path and camera",
+          "MA/occupancy and animation helpers",
+          "effect cleanup and equipment recalculation",
+          "original runtime control restoration"
+        ]
+      },
+      "complete": false,
+      "reason": "Direct cleanup fields are projected; exact DOS reload, lead path, map and helper effects remain unprojected"
+    },
+    "stop": {
+      "kind": "stopped",
+      "reason": "Opcode 0x25: original restoration boundary reached; complete DOS array restoration not migrated"
+    },
+    "rollbackExact": true
+  },
+  "realSMShapeSyntheticPost47": {
+    "policy": "Original SM0 layout and synthetic post-47 field vectors, not actual DOS post-defeat memory. No game file written. No lead placement, map or helper calls simulated.",
+    "restore": {
+      "preparedAnchors": [
+        23728,
+        23728,
+        23728,
+        23728,
+        23728
+      ],
+      "followerPositions": [
+        {
+          "slot": 0,
+          "anchorLane": 0,
+          "positionOffset": 23728
+        },
+        {
+          "slot": 1,
+          "anchorLane": 1,
+          "positionOffset": 23728
+        },
+        {
+          "slot": 2,
+          "anchorLane": 3,
+          "positionOffset": 23728
+        },
+        {
+          "slot": 3,
+          "anchorLane": 4,
+          "positionOffset": 23728
+        }
+      ],
+      "leadAnimation": 23,
+      "leadPositionKnown": false,
+      "clearedSlotFields": [
+        390265,
+        388665,
+        386265,
+        392665,
+        406265,
+        387865
+      ],
+      "lowWordFields": [
+        413465,
+        422265
+      ],
+      "defeatSkipsEnemyType3": true,
+      "complete": false,
+      "unresolved": [
+        "lead path and camera",
+        "MA/occupancy and animation helpers",
+        "effect cleanup and equipment recalculation",
+        "original runtime control restoration"
+      ],
+      "transfer": {
+        "entityCount": 88,
+        "retainedSlots": [
+          17,
+          18,
+          19,
+          28,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "arrayCount": 66,
+        "partySlots": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "tailBytes": 5930,
+        "tailEndAddress": 450884,
+        "scalarWords": [
+          {
+            "from": 370881,
+            "to": 370881
+          },
+          {
+            "from": 371766,
+            "to": 371766
+          },
+          {
+            "from": 371833,
+            "to": 371833
+          },
+          {
+            "from": 371837,
+            "to": 371837
+          },
+          {
+            "from": 374281,
+            "to": 370689
+          },
+          {
+            "from": 448457,
+            "to": 448457
+          }
+        ],
+        "controlByte": 444962
+      },
+      "followers": 1,
+      "partyTypes": [
+        17,
+        3,
+        3,
+        3,
+        3
+      ],
+      "retainedPersistentFlags": [
+        16777216,
+        0,
+        0,
+        0,
+        16777216
+      ]
+    },
+    "clock": {
+      "original": {
+        "hour": 19,
+        "minute": 27,
+        "subtick": 2,
+        "elapsedHours": 14,
+        "elapsedMinutes": 25,
+        "elapsedSubtick": 2,
+        "control": 55
+      },
+      "drain": {
+        "clock": {
+          "hour": 20,
+          "minute": 30,
+          "subtick": 0,
+          "elapsedHours": 14,
+          "elapsedMinutes": 25,
+          "elapsedSubtick": 6,
+          "control": 51
+        },
+        "party": [
+          {
+            "hp": 0,
+            "maxHp": 21,
+            "mp": 3,
+            "maxMp": 5
+          },
+          {
+            "hp": 0,
+            "maxHp": 21,
+            "mp": 3,
+            "maxMp": 5
+          },
+          {
+            "hp": 1,
+            "maxHp": 21,
+            "mp": 3,
+            "maxMp": 5
+          },
+          {
+            "hp": 3,
+            "maxHp": 21,
+            "mp": 3,
+            "maxMp": 5
+          },
+          {
+            "hp": 4,
+            "maxHp": 21,
+            "mp": 3,
+            "maxMp": 5
+          }
+        ],
+        "pulse": {
+          "kind": "evening-drain",
+          "hour": 20,
+          "minute": 30,
+          "amount": 16,
+          "slotAmounts": [
+            16,
+            8,
+            4,
+            2,
+            1
+          ]
+        }
+      },
+      "loop": {
+        "clock": {
+          "hour": 6,
+          "minute": 0,
+          "subtick": 0,
+          "elapsedHours": 14,
+          "elapsedMinutes": 33,
+          "elapsedSubtick": 6,
+          "control": 55
+        },
+        "party": [
+          {
+            "hp": 5,
+            "maxHp": 21,
+            "mp": 3,
+            "maxMp": 5
+          },
+          {
+            "hp": 5,
+            "maxHp": 21,
+            "mp": 3,
+            "maxMp": 5
+          },
+          {
+            "hp": 5,
+            "maxHp": 21,
+            "mp": 3,
+            "maxMp": 5
+          },
+          {
+            "hp": 5,
+            "maxHp": 21,
+            "mp": 3,
+            "maxMp": 5
+          },
+          {
+            "hp": 5,
+            "maxHp": 21,
+            "mp": 3,
+            "maxMp": 5
+          }
+        ],
+        "hours": [
+          21,
+          22,
+          23,
+          24,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "complete": false
+      }
+    },
+    "immutable": true
+  },
+  "browser": {
+    "status": "passed",
+    "mode": "Chromium HTML-content test",
+    "result": {
+      "events": 88,
+      "actions": 9,
+      "receipt": "结果 1 · 原版反向槽位交换 (3,4),(2,4)\n战败：不分配胜利奖励\n原槽 0 · ID 435 · HP 0/19\n原槽 4 · ID 1 · HP 0/21\n敌方 ID 562: HP 36→45\n敌方 ID 545: HP 40→40\n结算在原脚本 @@ 前均为暂存；未启用提交的预览不保存。",
+      "audit": "Opcode 0x25: original restoration boundary reached; complete DOS array restoration not migrated。正式存档保持不变；取消返回触发线。\n\n【42 · 原战败恢复字段审计】\nORC 撤退锚点：(77, 25) / 23728。原47准备五锚点，25写回四个随行实体位置；主角位置仍待验证。\n原槽0 · ID 435 · HP 0/19；原槽4 · ID 1 · HP 0/21\nRNG 320；敌人HP恢复到 45/40，战败不执行胜利隐藏分支。无自动回血、无507提交。",
+      "rollbackExact": true,
+      "pageErrors": [],
+      "httpRequests": []
+    }
+  }
+}

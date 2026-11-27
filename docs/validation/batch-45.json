@@ -1,0 +1,1414 @@
+{
+  "batch": 45,
+  "typescript": "5.9.3 passed",
+  "standaloneBuild": "passed",
+  "nodeTestAdapter": {
+    "tests": 374,
+    "pass": 374,
+    "fail": 0
+  },
+  "controlByteCases": 65536,
+  "formalVitestVite": "not rerun; prior native Linux Rollup dependency blocker",
+  "realCampaign": {
+    "events": 88,
+    "settlement": {
+      "sceneId": 202,
+      "encounterId": 2,
+      "initialCursor": 168,
+      "outcome": 1,
+      "actions": 9,
+      "rngCursor": 320,
+      "party": [
+        {
+          "sourceSlot": 0,
+          "entityId": 435,
+          "eligible": false,
+          "hp": 0,
+          "maxHp": 19
+        },
+        {
+          "sourceSlot": 1,
+          "entityId": 0,
+          "eligible": false,
+          "hp": 1,
+          "maxHp": 1
+        },
+        {
+          "sourceSlot": 2,
+          "entityId": 0,
+          "eligible": false,
+          "hp": 1,
+          "maxHp": 1
+        },
+        {
+          "sourceSlot": 3,
+          "entityId": 0,
+          "eligible": false,
+          "hp": 1,
+          "maxHp": 1
+        },
+        {
+          "sourceSlot": 4,
+          "entityId": 1,
+          "eligible": false,
+          "hp": 0,
+          "maxHp": 21
+        }
+      ],
+      "enemyReset": [
+        {
+          "entityId": 562,
+          "sceneEntityIndex": 52,
+          "hpBefore": 36,
+          "hpAfter": 45,
+          "type3OnVictory": false
+        },
+        {
+          "entityId": 545,
+          "sceneEntityIndex": 53,
+          "hpBefore": 40,
+          "hpAfter": 40,
+          "type3OnVictory": false
+        }
+      ],
+      "defeatGeometry": [
+        {
+          "sourceSlot": 0,
+          "entityId": 435,
+          "entityType": 2,
+          "flags": 2147483652,
+          "positionOffset": 18960
+        },
+        {
+          "sourceSlot": 1,
+          "entityId": 0,
+          "entityType": 3,
+          "flags": 0,
+          "positionOffset": 20832
+        },
+        {
+          "sourceSlot": 2,
+          "entityId": 0,
+          "entityType": 3,
+          "flags": 0,
+          "positionOffset": 24576
+        },
+        {
+          "sourceSlot": 3,
+          "entityId": 0,
+          "entityType": 3,
+          "flags": 0,
+          "positionOffset": 26448
+        },
+        {
+          "sourceSlot": 4,
+          "entityId": 1,
+          "entityType": 0,
+          "flags": 2147483652,
+          "positionOffset": 22708
+        }
+      ],
+      "inventoryAfter": []
+    },
+    "recovery45": {
+      "initial": {
+        "draft": {
+          "kind": "defeat-recovery-rehearsal",
+          "complete": false,
+          "commitAllowed": false,
+          "phase": "restored-numeric-draft",
+          "money": 130,
+          "inventory": [],
+          "consumedBandages": 1,
+          "creativePoints": 2,
+          "completed": [
+            "202/1"
+          ],
+          "rngCursor": 320,
+          "flags": [
+            42,
+            46,
+            50,
+            52,
+            53,
+            54,
+            141,
+            154,
+            157,
+            158,
+            309,
+            310,
+            311,
+            504,
+            730,
+            841,
+            842,
+            1078
+          ],
+          "audio": {
+            "current": [
+              43,
+              0,
+              0,
+              0,
+              0,
+              4095,
+              0,
+              0,
+              0,
+              0
+            ],
+            "saved": [
+              37,
+              27,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "slots": [
+            {
+              "slot": 0,
+              "entityId": 435,
+              "active": true,
+              "hp": 0,
+              "maxHp": 19,
+              "mp": 5,
+              "maxMp": 5,
+              "level": 1,
+              "experience": 2,
+              "base": [
+                6,
+                4,
+                20
+              ],
+              "calculated": [
+                7,
+                4,
+                20
+              ],
+              "actionId": 1,
+              "effectMask": 0
+            },
+            {
+              "slot": 1,
+              "entityId": 0,
+              "active": false,
+              "hp": 1,
+              "maxHp": 1,
+              "mp": 0,
+              "maxMp": 0,
+              "level": 1,
+              "experience": 0,
+              "base": [
+                0,
+                0,
+                0
+              ],
+              "calculated": [
+                0,
+                0,
+                0
+              ],
+              "actionId": 1,
+              "effectMask": 0
+            },
+            {
+              "slot": 2,
+              "entityId": 0,
+              "active": false,
+              "hp": 1,
+              "maxHp": 1,
+              "mp": 0,
+              "maxMp": 0,
+              "level": 1,
+              "experience": 0,
+              "base": [
+                0,
+                0,
+                0
+              ],
+              "calculated": [
+                0,
+                0,
+                0
+              ],
+              "actionId": 1,
+              "effectMask": 0
+            },
+            {
+              "slot": 3,
+              "entityId": 0,
+              "active": false,
+              "hp": 1,
+              "maxHp": 1,
+              "mp": 0,
+              "maxMp": 0,
+              "level": 1,
+              "experience": 0,
+              "base": [
+                0,
+                0,
+                0
+              ],
+              "calculated": [
+                0,
+                0,
+                0
+              ],
+              "actionId": 1,
+              "effectMask": 0
+            },
+            {
+              "slot": 4,
+              "entityId": 1,
+              "active": true,
+              "hp": 0,
+              "maxHp": 21,
+              "mp": 5,
+              "maxMp": 5,
+              "level": 1,
+              "experience": 2,
+              "base": [
+                8,
+                6,
+                25
+              ],
+              "calculated": [
+                9,
+                8,
+                25
+              ],
+              "actionId": 13,
+              "effectMask": 0
+            }
+          ],
+          "enemyReset": [
+            {
+              "entityId": 562,
+              "sceneEntityIndex": 52,
+              "hpBefore": 36,
+              "hpAfter": 45,
+              "type3OnVictory": false
+            },
+            {
+              "entityId": 545,
+              "sceneEntityIndex": 53,
+              "hpBefore": 40,
+              "hpAfter": 40,
+              "type3OnVictory": false
+            }
+          ],
+          "leadCandidate": {
+            "leadOffset": 22792,
+            "lead": {
+              "x": 77,
+              "y": 24
+            },
+            "camera": {
+              "x": 59,
+              "y": 5
+            },
+            "scrollOffset": 4936,
+            "screen": {
+              "x": 144,
+              "y": 152
+            }
+          },
+          "followerAnchor": {
+            "x": 77,
+            "y": 25
+          },
+          "pathSweeps": 23,
+          "clockCalls": 0
+        },
+        "scene": {
+          "complete": false,
+          "lead": {
+            "leadOffset": 22792,
+            "lead": {
+              "x": 77,
+              "y": 24
+            },
+            "camera": {
+              "x": 59,
+              "y": 5
+            },
+            "scrollOffset": 4936,
+            "screen": {
+              "x": 144,
+              "y": 152
+            }
+          },
+          "leadFootprint": {
+            "positionOffset": 22792,
+            "width": 3,
+            "height": 1
+          },
+          "follower": {
+            "positionOffset": 23728,
+            "frame": {
+              "spriteId": 435,
+              "frameIndex": 0,
+              "frameWord": 32768,
+              "flipX": true,
+              "offsetX": -8,
+              "offsetY": -21,
+              "tileOffsetX": 0,
+              "tileOffsetY": 0,
+              "footprintWidth": 4,
+              "footprintHeight": 1
+            }
+          },
+          "occupancyMarked": 3,
+          "enemyEntryPoses": [
+            {
+              "slot": 52,
+              "entityId": 562,
+              "offset": 19696,
+              "type": 2
+            },
+            {
+              "slot": 53,
+              "entityId": 545,
+              "offset": 23472,
+              "type": 2
+            }
+          ]
+        }
+      },
+      "finished": {
+        "kind": "defeat-recovery-rehearsal",
+        "complete": false,
+        "commitAllowed": false,
+        "phase": "suffix-completed",
+        "money": 130,
+        "inventory": [],
+        "consumedBandages": 1,
+        "creativePoints": 2,
+        "completed": [
+          "202/1"
+        ],
+        "rngCursor": 320,
+        "flags": [
+          42,
+          46,
+          50,
+          52,
+          53,
+          54,
+          141,
+          154,
+          157,
+          158,
+          309,
+          310,
+          311,
+          504,
+          507,
+          730,
+          841,
+          842,
+          1078
+        ],
+        "audio": {
+          "current": [
+            4,
+            0,
+            0,
+            0,
+            0,
+            4095,
+            0,
+            0,
+            0,
+            0
+          ],
+          "saved": [
+            43,
+            0,
+            0,
+            0,
+            0,
+            4095,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "slots": [
+          {
+            "slot": 0,
+            "entityId": 435,
+            "active": true,
+            "hp": 0,
+            "maxHp": 19,
+            "mp": 5,
+            "maxMp": 5,
+            "level": 1,
+            "experience": 2,
+            "base": [
+              6,
+              4,
+              20
+            ],
+            "calculated": [
+              7,
+              4,
+              20
+            ],
+            "actionId": 1,
+            "effectMask": 0
+          },
+          {
+            "slot": 1,
+            "entityId": 0,
+            "active": false,
+            "hp": 1,
+            "maxHp": 1,
+            "mp": 0,
+            "maxMp": 0,
+            "level": 1,
+            "experience": 0,
+            "base": [
+              0,
+              0,
+              0
+            ],
+            "calculated": [
+              0,
+              0,
+              0
+            ],
+            "actionId": 1,
+            "effectMask": 0
+          },
+          {
+            "slot": 2,
+            "entityId": 0,
+            "active": false,
+            "hp": 1,
+            "maxHp": 1,
+            "mp": 0,
+            "maxMp": 0,
+            "level": 1,
+            "experience": 0,
+            "base": [
+              0,
+              0,
+              0
+            ],
+            "calculated": [
+              0,
+              0,
+              0
+            ],
+            "actionId": 1,
+            "effectMask": 0
+          },
+          {
+            "slot": 3,
+            "entityId": 0,
+            "active": false,
+            "hp": 1,
+            "maxHp": 1,
+            "mp": 0,
+            "maxMp": 0,
+            "level": 1,
+            "experience": 0,
+            "base": [
+              0,
+              0,
+              0
+            ],
+            "calculated": [
+              0,
+              0,
+              0
+            ],
+            "actionId": 1,
+            "effectMask": 0
+          },
+          {
+            "slot": 4,
+            "entityId": 1,
+            "active": true,
+            "hp": 0,
+            "maxHp": 21,
+            "mp": 5,
+            "maxMp": 5,
+            "level": 1,
+            "experience": 2,
+            "base": [
+              8,
+              6,
+              25
+            ],
+            "calculated": [
+              9,
+              8,
+              25
+            ],
+            "actionId": 13,
+            "effectMask": 0
+          }
+        ],
+        "enemyReset": [
+          {
+            "entityId": 562,
+            "sceneEntityIndex": 52,
+            "hpBefore": 36,
+            "hpAfter": 45,
+            "type3OnVictory": false
+          },
+          {
+            "entityId": 545,
+            "sceneEntityIndex": 53,
+            "hpBefore": 40,
+            "hpAfter": 40,
+            "type3OnVictory": false
+          }
+        ],
+        "leadCandidate": {
+          "leadOffset": 22792,
+          "lead": {
+            "x": 77,
+            "y": 24
+          },
+          "camera": {
+            "x": 59,
+            "y": 5
+          },
+          "scrollOffset": 4936,
+          "screen": {
+            "x": 144,
+            "y": 152
+          }
+        },
+        "followerAnchor": {
+          "x": 77,
+          "y": 25
+        },
+        "pathSweeps": 23,
+        "trace": [
+          {
+            "chapter": 2,
+            "offset": 20401,
+            "opcode": 42,
+            "detail": "Audio configuration stored (playback not migrated)"
+          },
+          {
+            "chapter": 2,
+            "offset": 20423,
+            "opcode": 11,
+            "detail": "Flag 507 = true"
+          },
+          {
+            "chapter": 2,
+            "offset": 20429,
+            "opcode": 16448,
+            "detail": "@@"
+          }
+        ],
+        "clockCalls": 0
+      },
+      "dayPulse": {
+        "kind": "defeat-recovery-rehearsal",
+        "complete": false,
+        "commitAllowed": false,
+        "phase": "clock-experiment",
+        "money": 130,
+        "inventory": [],
+        "consumedBandages": 1,
+        "creativePoints": 2,
+        "completed": [
+          "202/1"
+        ],
+        "rngCursor": 320,
+        "flags": [
+          42,
+          46,
+          50,
+          52,
+          53,
+          54,
+          141,
+          154,
+          157,
+          158,
+          309,
+          310,
+          311,
+          504,
+          507,
+          730,
+          841,
+          842,
+          1078
+        ],
+        "audio": {
+          "current": [
+            4,
+            0,
+            0,
+            0,
+            0,
+            4095,
+            0,
+            0,
+            0,
+            0
+          ],
+          "saved": [
+            43,
+            0,
+            0,
+            0,
+            0,
+            4095,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "slots": [
+          {
+            "slot": 0,
+            "entityId": 435,
+            "active": true,
+            "hp": 1,
+            "maxHp": 19,
+            "mp": 5,
+            "maxMp": 5,
+            "level": 1,
+            "experience": 2,
+            "base": [
+              6,
+              4,
+              20
+            ],
+            "calculated": [
+              7,
+              4,
+              20
+            ],
+            "actionId": 1,
+            "effectMask": 0
+          },
+          {
+            "slot": 1,
+            "entityId": 0,
+            "active": false,
+            "hp": 1,
+            "maxHp": 1,
+            "mp": 0,
+            "maxMp": 0,
+            "level": 1,
+            "experience": 0,
+            "base": [
+              0,
+              0,
+              0
+            ],
+            "calculated": [
+              0,
+              0,
+              0
+            ],
+            "actionId": 1,
+            "effectMask": 0
+          },
+          {
+            "slot": 2,
+            "entityId": 0,
+            "active": false,
+            "hp": 1,
+            "maxHp": 1,
+            "mp": 0,
+            "maxMp": 0,
+            "level": 1,
+            "experience": 0,
+            "base": [
+              0,
+              0,
+              0
+            ],
+            "calculated": [
+              0,
+              0,
+              0
+            ],
+            "actionId": 1,
+            "effectMask": 0
+          },
+          {
+            "slot": 3,
+            "entityId": 0,
+            "active": false,
+            "hp": 1,
+            "maxHp": 1,
+            "mp": 0,
+            "maxMp": 0,
+            "level": 1,
+            "experience": 0,
+            "base": [
+              0,
+              0,
+              0
+            ],
+            "calculated": [
+              0,
+              0,
+              0
+            ],
+            "actionId": 1,
+            "effectMask": 0
+          },
+          {
+            "slot": 4,
+            "entityId": 1,
+            "active": true,
+            "hp": 1,
+            "maxHp": 21,
+            "mp": 5,
+            "maxMp": 5,
+            "level": 1,
+            "experience": 2,
+            "base": [
+              8,
+              6,
+              25
+            ],
+            "calculated": [
+              9,
+              8,
+              25
+            ],
+            "actionId": 13,
+            "effectMask": 0
+          }
+        ],
+        "enemyReset": [
+          {
+            "entityId": 562,
+            "sceneEntityIndex": 52,
+            "hpBefore": 36,
+            "hpAfter": 45,
+            "type3OnVictory": false
+          },
+          {
+            "entityId": 545,
+            "sceneEntityIndex": 53,
+            "hpBefore": 40,
+            "hpAfter": 40,
+            "type3OnVictory": false
+          }
+        ],
+        "leadCandidate": {
+          "leadOffset": 22792,
+          "lead": {
+            "x": 77,
+            "y": 24
+          },
+          "camera": {
+            "x": 59,
+            "y": 5
+          },
+          "scrollOffset": 4936,
+          "screen": {
+            "x": 144,
+            "y": 152
+          }
+        },
+        "followerAnchor": {
+          "x": 77,
+          "y": 25
+        },
+        "pathSweeps": 23,
+        "trace": [
+          {
+            "chapter": 2,
+            "offset": 20401,
+            "opcode": 42,
+            "detail": "Audio configuration stored (playback not migrated)"
+          },
+          {
+            "chapter": 2,
+            "offset": 20423,
+            "opcode": 11,
+            "detail": "Flag 507 = true"
+          },
+          {
+            "chapter": 2,
+            "offset": 20429,
+            "opcode": 16448,
+            "detail": "@@"
+          }
+        ],
+        "clock": {
+          "hour": 6,
+          "minute": 10,
+          "subtick": 0,
+          "control": 4,
+          "elapsedHours": 0,
+          "elapsedMinutes": 0,
+          "elapsedSubtick": 5
+        },
+        "clockLabel": "explicit day example",
+        "clockCalls": 1,
+        "lastPulse": {
+          "kind": "day-recovery",
+          "hour": 6,
+          "minute": 10,
+          "amount": 1
+        }
+      },
+      "eveningDrain": {
+        "kind": "defeat-recovery-rehearsal",
+        "complete": false,
+        "commitAllowed": false,
+        "phase": "clock-experiment",
+        "money": 130,
+        "inventory": [],
+        "consumedBandages": 1,
+        "creativePoints": 2,
+        "completed": [
+          "202/1"
+        ],
+        "rngCursor": 320,
+        "flags": [
+          42,
+          46,
+          50,
+          52,
+          53,
+          54,
+          141,
+          154,
+          157,
+          158,
+          309,
+          310,
+          311,
+          504,
+          507,
+          730,
+          841,
+          842,
+          1078
+        ],
+        "audio": {
+          "current": [
+            4,
+            0,
+            0,
+            0,
+            0,
+            4095,
+            0,
+            0,
+            0,
+            0
+          ],
+          "saved": [
+            43,
+            0,
+            0,
+            0,
+            0,
+            4095,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "slots": [
+          {
+            "slot": 0,
+            "entityId": 435,
+            "active": true,
+            "hp": 0,
+            "maxHp": 19,
+            "mp": 5,
+            "maxMp": 5,
+            "level": 1,
+            "experience": 2,
+            "base": [
+              6,
+              4,
+              20
+            ],
+            "calculated": [
+              7,
+              4,
+              20
+            ],
+            "actionId": 1,
+            "effectMask": 0
+          },
+          {
+            "slot": 1,
+            "entityId": 0,
+            "active": false,
+            "hp": 0,
+            "maxHp": 1,
+            "mp": 0,
+            "maxMp": 0,
+            "level": 1,
+            "experience": 0,
+            "base": [
+              0,
+              0,
+              0
+            ],
+            "calculated": [
+              0,
+              0,
+              0
+            ],
+            "actionId": 1,
+            "effectMask": 0
+          },
+          {
+            "slot": 2,
+            "entityId": 0,
+            "active": false,
+            "hp": 0,
+            "maxHp": 1,
+            "mp": 0,
+            "maxMp": 0,
+            "level": 1,
+            "experience": 0,
+            "base": [
+              0,
+              0,
+              0
+            ],
+            "calculated": [
+              0,
+              0,
+              0
+            ],
+            "actionId": 1,
+            "effectMask": 0
+          },
+          {
+            "slot": 3,
+            "entityId": 0,
+            "active": false,
+            "hp": 0,
+            "maxHp": 1,
+            "mp": 0,
+            "maxMp": 0,
+            "level": 1,
+            "experience": 0,
+            "base": [
+              0,
+              0,
+              0
+            ],
+            "calculated": [
+              0,
+              0,
+              0
+            ],
+            "actionId": 1,
+            "effectMask": 0
+          },
+          {
+            "slot": 4,
+            "entityId": 1,
+            "active": true,
+            "hp": 0,
+            "maxHp": 21,
+            "mp": 5,
+            "maxMp": 5,
+            "level": 1,
+            "experience": 2,
+            "base": [
+              8,
+              6,
+              25
+            ],
+            "calculated": [
+              9,
+              8,
+              25
+            ],
+            "actionId": 13,
+            "effectMask": 0
+          }
+        ],
+        "enemyReset": [
+          {
+            "entityId": 562,
+            "sceneEntityIndex": 52,
+            "hpBefore": 36,
+            "hpAfter": 45,
+            "type3OnVictory": false
+          },
+          {
+            "entityId": 545,
+            "sceneEntityIndex": 53,
+            "hpBefore": 40,
+            "hpAfter": 40,
+            "type3OnVictory": false
+          }
+        ],
+        "leadCandidate": {
+          "leadOffset": 22792,
+          "lead": {
+            "x": 77,
+            "y": 24
+          },
+          "camera": {
+            "x": 59,
+            "y": 5
+          },
+          "scrollOffset": 4936,
+          "screen": {
+            "x": 144,
+            "y": 152
+          }
+        },
+        "followerAnchor": {
+          "x": 77,
+          "y": 25
+        },
+        "pathSweeps": 23,
+        "trace": [
+          {
+            "chapter": 2,
+            "offset": 20401,
+            "opcode": 42,
+            "detail": "Audio configuration stored (playback not migrated)"
+          },
+          {
+            "chapter": 2,
+            "offset": 20423,
+            "opcode": 11,
+            "detail": "Flag 507 = true"
+          },
+          {
+            "chapter": 2,
+            "offset": 20429,
+            "opcode": 16448,
+            "detail": "@@"
+          }
+        ],
+        "clock": {
+          "hour": 20,
+          "minute": 30,
+          "subtick": 0,
+          "control": 0,
+          "elapsedHours": 0,
+          "elapsedMinutes": 0,
+          "elapsedSubtick": 0
+        },
+        "clockLabel": "explicit night transition",
+        "clockCalls": 1,
+        "lastPulse": {
+          "kind": "evening-drain",
+          "hour": 20,
+          "minute": 30,
+          "amount": 1,
+          "slotAmounts": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "hourLoop": {
+        "snapshot": {
+          "kind": "defeat-recovery-rehearsal",
+          "complete": false,
+          "commitAllowed": false,
+          "phase": "clock-experiment",
+          "money": 130,
+          "inventory": [],
+          "consumedBandages": 1,
+          "creativePoints": 2,
+          "completed": [
+            "202/1"
+          ],
+          "rngCursor": 320,
+          "flags": [
+            42,
+            46,
+            50,
+            52,
+            53,
+            54,
+            141,
+            154,
+            157,
+            158,
+            309,
+            310,
+            311,
+            504,
+            507,
+            730,
+            841,
+            842,
+            1078
+          ],
+          "audio": {
+            "current": [
+              4,
+              0,
+              0,
+              0,
+              0,
+              4095,
+              0,
+              0,
+              0,
+              0
+            ],
+            "saved": [
+              43,
+              0,
+              0,
+              0,
+              0,
+              4095,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "slots": [
+            {
+              "slot": 0,
+              "entityId": 435,
+              "active": true,
+              "hp": 0,
+              "maxHp": 19,
+              "mp": 5,
+              "maxMp": 5,
+              "level": 1,
+              "experience": 2,
+              "base": [
+                6,
+                4,
+                20
+              ],
+              "calculated": [
+                7,
+                4,
+                20
+              ],
+              "actionId": 1,
+              "effectMask": 0
+            },
+            {
+              "slot": 1,
+              "entityId": 0,
+              "active": false,
+              "hp": 0,
+              "maxHp": 1,
+              "mp": 0,
+              "maxMp": 0,
+              "level": 1,
+              "experience": 0,
+              "base": [
+                0,
+                0,
+                0
+              ],
+              "calculated": [
+                0,
+                0,
+                0
+              ],
+              "actionId": 1,
+              "effectMask": 0
+            },
+            {
+              "slot": 2,
+              "entityId": 0,
+              "active": false,
+              "hp": 0,
+              "maxHp": 1,
+              "mp": 0,
+              "maxMp": 0,
+              "level": 1,
+              "experience": 0,
+              "base": [
+                0,
+                0,
+                0
+              ],
+              "calculated": [
+                0,
+                0,
+                0
+              ],
+              "actionId": 1,
+              "effectMask": 0
+            },
+            {
+              "slot": 3,
+              "entityId": 0,
+              "active": false,
+              "hp": 0,
+              "maxHp": 1,
+              "mp": 0,
+              "maxMp": 0,
+              "level": 1,
+              "experience": 0,
+              "base": [
+                0,
+                0,
+                0
+              ],
+              "calculated": [
+                0,
+                0,
+                0
+              ],
+              "actionId": 1,
+              "effectMask": 0
+            },
+            {
+              "slot": 4,
+              "entityId": 1,
+              "active": true,
+              "hp": 0,
+              "maxHp": 21,
+              "mp": 5,
+              "maxMp": 5,
+              "level": 1,
+              "experience": 2,
+              "base": [
+                8,
+                6,
+                25
+              ],
+              "calculated": [
+                9,
+                8,
+                25
+              ],
+              "actionId": 13,
+              "effectMask": 0
+            }
+          ],
+          "enemyReset": [
+            {
+              "entityId": 562,
+              "sceneEntityIndex": 52,
+              "hpBefore": 36,
+              "hpAfter": 45,
+              "type3OnVictory": false
+            },
+            {
+              "entityId": 545,
+              "sceneEntityIndex": 53,
+              "hpBefore": 40,
+              "hpAfter": 40,
+              "type3OnVictory": false
+            }
+          ],
+          "leadCandidate": {
+            "leadOffset": 22792,
+            "lead": {
+              "x": 77,
+              "y": 24
+            },
+            "camera": {
+              "x": 59,
+              "y": 5
+            },
+            "scrollOffset": 4936,
+            "screen": {
+              "x": 144,
+              "y": 152
+            }
+          },
+          "followerAnchor": {
+            "x": 77,
+            "y": 25
+          },
+          "pathSweeps": 23,
+          "trace": [
+            {
+              "chapter": 2,
+              "offset": 20401,
+              "opcode": 42,
+              "detail": "Audio configuration stored (playback not migrated)"
+            },
+            {
+              "chapter": 2,
+              "offset": 20423,
+              "opcode": 11,
+              "detail": "Flag 507 = true"
+            },
+            {
+              "chapter": 2,
+              "offset": 20429,
+              "opcode": 16448,
+              "detail": "@@"
+            }
+          ],
+          "clock": {
+            "hour": 6,
+            "minute": 0,
+            "subtick": 0,
+            "control": 4,
+            "elapsedHours": 0,
+            "elapsedMinutes": 8,
+            "elapsedSubtick": 6
+          },
+          "clockLabel": "explicit night transition",
+          "clockCalls": 12
+        },
+        "hours": [
+          21,
+          22,
+          23,
+          24,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    "stop": {
+      "kind": "stopped",
+      "reason": "Opcode 0x25: original restoration boundary reached; complete DOS array restoration not migrated"
+    },
+    "rollbackExact": true
+  },
+  "browser": {
+    "events": 88,
+    "actions": 9,
+    "receipt": "结果 1 · 原版反向槽位交换 (3,4),(2,4)\n战败：不分配胜利奖励\n原槽 0 · ID 435 · HP 0/19\n原槽 4 · ID 1 · HP 0/21\n敌方 ID 562: HP 36→45\n敌方 ID 545: HP 40→40\n结算在原脚本 @@ 前均为暂存；未启用提交的预览不保存。",
+    "audit": "Opcode 0x25: original restoration boundary reached; complete DOS array restoration not migrated。正式存档保持不变；取消返回触发线。\n\n【42 · 原战败恢复字段审计】\nORC 撤退锚点：(77, 25) / 23728。原47准备五锚点，25写回四个随行实体位置；主角位置仍待验证。\n原槽0 · ID 435 · HP 0/19；原槽4 · ID 1 · HP 0/21\nRNG 320；敌人HP恢复到 45/40，战败不执行胜利隐藏分支。无自动回血、无507提交。\n【43 · 47/25 坐标推导】原25读取逆槽序主角槽4。按当前数值战斗站位，撤退候选 (77, 24)，镜头 (59, 5)，屏幕 (144, 152)。这不是DOS战后实测位置；移动动画、旧位移及地图重载仍需核验。",
+    "rollbackExact": true,
+    "replaySweeps": 23,
+    "suffix": "CHNA2 +0x4fb1 [2a] Audio configuration stored (playback not migrated)\nCHNA2 +0x4fc7 [b] Flag 507 = true\nCHNA2 +0x4fcd [4040] @@\n独立草稿 flag507=1；正式状态仍未恢复、未提交，原25边界保持。",
+    "integratedDraft": "隔离草稿 · 候选恢复地图 · 禁止保存\n乐乐 (77,24)；大米 (77,25)；镜头 (59,5)\n大米 · HP 0/19 · MP 5/5 · ATK/DEF/SPD 7/4/20 · Lv1\n樂樂 · HP 0/21 · MP 5/5 · ATK/DEF/SPD 9/8/25 · Lv1\n金钱 130 · 创意点 2 · RNG 320 · 背包 空 · 绷带消耗 1\n敌方 HP 重置 45/40；不隐藏敌人\n草稿 flag507=0；正式 flag507=0\n世界时间：未知（V3 无此字段）",
+    "dayRecovery": "隔离草稿 · 候选恢复地图 · 禁止保存\n乐乐 (77,24)；大米 (77,25)；镜头 (59,5)\n大米 · HP 1/19 · MP 5/5 · ATK/DEF/SPD 7/4/20 · Lv1\n樂樂 · HP 1/21 · MP 5/5 · ATK/DEF/SPD 9/8/25 · Lv1\n金钱 130 · 创意点 2 · RNG 320 · 背包 空 · 绷带消耗 1\n敌方 HP 重置 45/40；不隐藏敌人\n草稿 flag507=1；正式 flag507=0\n实验世界时间 06:10 · 数值调用 1 · 06:09 · 白天恢复\n原恢复节点 day-recovery · 1",
+    "nightHourLoop": "隔离草稿 · 候选恢复地图 · 禁止保存\n乐乐 (77,24)；大米 (77,25)；镜头 (59,5)\n大米 · HP 0/19 · MP 5/5 · ATK/DEF/SPD 7/4/20 · Lv1\n樂樂 · HP 0/21 · MP 5/5 · ATK/DEF/SPD 9/8/25 · Lv1\n金钱 130 · 创意点 2 · RNG 320 · 背包 空 · 绷带消耗 1\n敌方 HP 重置 45/40；不隐藏敌人\n草稿 flag507=1；正式 flag507=0\n实验世界时间 06:00 · 数值调用 12 · 20:29 · 傍晚扣减\n原小时推进：21 → 22 → 23 → 24 → 0 → 1 → 2 → 3 → 4 → 5 → 6（无HP恢复脉冲）",
+    "pageErrors": [],
+    "httpRequests": []
+  }
+}

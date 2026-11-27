@@ -1,0 +1,702 @@
+import type {ChnaPartyState,RecruitmentResource} from '../src/core/scene/ChnaParty.js';
+import {describe,it,expect} from 'vitest';
+import {ChnaWorldSession} from '../src/core/scene/ChnaWorldSession.js';
+import {MapwScriptSession} from '../src/core/scene/MapwScriptSession.js';
+import {ChapterScripts} from '../src/core/script/ChapterScripts.js';
+import {createScriptState} from '../src/core/script/ScriptVM.js';
+import {MapwArchive} from '../src/core/scene/MapwArchive.js';
+import {MapwVM,type MapwGlobals} from '../src/core/scene/MapwVM.js';
+import {MapwWorldRuntime, type MapwWorldState} from '../src/core/scene/MapwWorldRuntime.js';
+import {SceneCatalog} from '../src/core/scene/SceneCatalog.js';
+import {SceneWorld} from '../src/core/scene/SceneWorld.js';
+import {AnimationCatalog} from '../src/core/scene/Animation.js';
+import type {TileGrid} from '../src/core/graphics/MapGraphics.js';
+const grid:TileGrid={width:10,height:10,dataOffset:20,cells:new Uint32Array(100)};
+const pos=(x:number,y:number)=>20+4*(y*10+x);
+function archive(words:number[]){
+ const end=10+2*words.length,b=new Uint8Array(512+end+2),v=new DataView(b.buffer);
+ v.setUint16(0,0x5a4d,true);
+ [end,8,end,65535,10,...words,65535].forEach((n,i)=>v.setUint16(512+i*2,n,true));
+ return new MapwArchive(b);
+}
+function catalog(options?:{sceneTransition?:true;destinationFlags?:number}){
+ const b=new Uint8Array(700),v=new DataView(b.buffer);
+ v.setUint32(0,696,true);v.setUint32(696,65535,true);v.setUint32(8,112,true);b.set([68,79,77,79],12);
+ [28,54,80].forEach((p,i)=>{v.setUint32(16+4*i,p,true);v.setUint32(p,pos(2,2),true);v.setUint32(p+22,i===2?360:132,true);});
+ v.setUint32(112,132,true);v.setUint32(116,360,true);v.setUint32(120,65535,true);
+ if(options?.sceneTransition){
+   const at=(x:number,y:number)=>20+4*(y*80+x);
+   v.setUint32(28,at(20,13),true);v.setUint32(32,2,true);
+   v.setUint32(54,at(30,14),true);v.setUint32(58,6,true);
+   v.setUint32(80,at(61,27),true);v.setUint32(84,4,true);
+   v.setUint16(132,0x4000,true);b[132+14]=1;
+   v.setUint16(360,options.destinationFlags??0x2000,true);b[360+14]=2;
+   for(let i=0;i<10;i++){v.setUint16(132+16+2*i,10+i,true);v.setUint16(360+16+2*i,30+i,true);}
+ }
+ for(const h of [132,360]){
+   v.setUint16(h+36,7,true);
+   for(let i=0;i<7;i++){
+     v.setUint32(h+38+4*i,i===6?pos(7,7):h===132?pos(2,2):pos(5,5),true);
+     const p=h+38+28+22*i;
+     if(i<5){if(options?.sceneTransition)b[p+8]=3;continue;}
+     v.setUint16(p,i===5?7:8,true);v.setUint16(p+6,257,true);b[p+8]=h===360?3:0;
+     v.setUint16(p+12,i===5?1:0,true);v.setUint16(p+14,42,true);v.setUint16(p+16,1,true);
+   }
+ }
+ return new SceneCatalog(b);
+}
+function animation(){
+ const b=new Uint8Array(1800),v=new DataView(b.buffer);
+ v.setUint32(0,8,true);b.set([68,79,77,79],4);
+ for(let i=0;i<405;i++)v.setUint32(8+4*i,1640,true);
+ for(let i=0;i<4;i++)v.setUint32(1640+4*i,1660,true);
+ b.set([253,0,11,0,0,0,1,1,0,0,0,0,1,0,79,68,255,255],1660);
+ return new AnimationCatalog(b);
+}
+function setup(words:number[],g:TileGrid=grid,leader?:MapwWorldState['leader'],runtime:{randomCursor?:number;viewportX?:number}={},recruitment?:(id:number)=>RecruitmentResource){
+ const globals:MapwGlobals={flags:[],variables:Array(15).fill(0),worldTime:{hour:10,minute:0},elapsedTime:{hours:0,minutes:0},
+ mapFlags:0,palette:{base:[128,128,128],target:[128,128,128],transition:0}};
+ const randomStream=new Uint8Array(8192),rv=new DataView(randomStream.buffer);
+ rv.setUint32(5052,33,true);rv.setUint32(5056,45,true);
+ const world=new SceneWorld(catalog()),rt=new MapwWorldRuntime(new MapwVM(archive(words)),{loadGrid:()=>g,loadPalette:()=>Array(768).fill(30),animations:animation(),randomStream,recruitment,validateFrame:f=>{if(f.spriteId!==11)throw new Error('bad synthetic WSK');}});
+ return {rt,s:rt.create(world,4,globals,leader,runtime),world};
+}
+const record=(s:MapwWorldState,slot=5)=>s.world.entry(s.entryId).entities.records[slot];
+const offset=(s:MapwWorldState,slot=5)=>s.world.entry(s.entryId).entities.prefixValues[slot];
+describe('Shared MAPW world services',()=>{
+ it('executes real directory op2 and op27 with direction reset and explicit animation pose',()=>{
+   const {rt,s}=setup([2,6,27,2,1]);
+   const a=rt.tick(s,5);expect(a.kind).toBe('advanced');expect(record(a.state).field10).toBe(6);
+   expect(a.state.actors[5].pose?.spriteId).toBe(11);expect(record(s).field20).toBe(0);
+   const b=rt.tick(a.state,5);expect(b.kind).toBe('advanced');expect(record(b.state).field16).toBe(2);
+   expect(b.state.actors[5].cursor?.steps).toBe(1);
+ });
+ it('uses the shared marked-path algorithm and consumes termination in a separate instruction',()=>{
+   const {rt,s}=setup([3,pos(5,2),0,7,1]);
+   let q=rt.tick(s,5);expect(q.state.actors[5].pathSlot).toBe(0);expect(record(q.state).field20).toBe(6);
+   for(let i=0;i<3;i++){q=rt.tick(q.state,5);expect(q.kind).toBe('waiting');expect(record(q.state).field20).toBe(6);}
+   expect(offset(q.state)).toBe(pos(5,2));
+   q=rt.tick(q.state,5);expect(q.state.actors[5].path).toBe(undefined);expect(record(q.state).field20).toBe(8);
+   expect(rt.tick(q.state,5).kind).toBe('stopped');expect(offset(s)).toBe(pos(2,2));
+ });
+ it('keeps the accepted vertical displacement if the later horizontal leg hits hard terrain',()=>{
+   const g={...grid,cells:grid.cells.slice()};g.cells[3*10+3]=0x80000000;
+   const {rt,s}=setup([12,pos(3,3),0,1],g);
+   const q=rt.tick(s,5);expect(q.kind).toBe('waiting');expect(offset(q.state)).toBe(pos(2,3));
+   expect(record(q.state).field10).toBe(2);expect(record(q.state).field20).toBe(0);
+   expect(q.events.map(e=>e.kind)).toEqual(['frame','move','collision']);
+   g.cells[33]=0;const next=rt.tick(q.state,5);expect(offset(next.state)).toBe(pos(3,3));expect(record(next.state).field20).toBe(6);
+ });
+ it('permits a horizontal step after the vertical attempt was blocked',()=>{
+   const g={...grid,cells:grid.cells.slice()};g.cells[3*10+2]=0x80000000;
+   const {rt,s}=setup([12,pos(3,3),0,1],g);
+   const q=rt.tick(s,5);expect(offset(q.state)).toBe(pos(3,2));expect(record(q.state).field20).toBe(0);
+   expect(q.events.map(e=>e.kind)).toEqual(['frame','collision','move','frame']);
+ });
+ it('retains accepted vertical movement and records original ordinary contact counter',()=>{
+   const {rt,s}=setup([12,pos(3,3),0,1],grid,{offset:pos(3,3),width:1,height:1});
+   const before=s.world.exportEdits(),q=rt.tick(s,5);
+   expect(q.kind).toBe('waiting');expect(q.state.actors[5].contactWord).toBe(65536+record(s).field18);
+   expect(q.events.some(e=>e.kind==='collision'&&e.collision==='leader')).toBe(true);
+   expect(s.world.exportEdits()).toEqual(before);expect(offset(s)).toBe(pos(2,2));expect(offset(q.state)).toBe(pos(2,3));
+ });
+ it('executes high-byte delay writes and advances the original relative PC',()=>{
+   const {rt,s}=setup([11,0x8000,0x800b,7,0x0204,4,1]);
+   let q=rt.tick(s,5);expect(record(q.state).field11).toBe(4);expect(q.state.actors[5].remainingDelay).toBe(2);
+   expect(record(q.state).field20).toBe(10);
+   q=rt.tick(q.state,5);expect(q.kind).toBe('delay');expect(q.state.actors[5].remainingDelay).toBe(1);
+   q=rt.tick(q.state,5);expect(q.kind).toBe('delay');
+   q=rt.tick(q.state,5);expect(q.kind).toBe('advanced');expect(q.state.actors[5].remainingDelay).toBe(4);
+ });
+ it('writes remote records by exact width and matches all original IDs when high bit set',()=>{
+   const {rt,s}=setup([11,2,0x800b,0x8007,9,11,2,65535,7,pos(4,4),0,1]);
+   let q=rt.tick(s,5);expect(q.state.world.entry(6).entities.records[5].field11).toBe(9);
+   q=rt.tick(q.state,5);expect(q.state.world.entry(6).entities.prefixValues[5]).toBe(pos(4,4));
+   expect(s.world.entry(6).entities.prefixValues[5]).toBe(pos(5,5));
+ });
+ it('switches entity type by original explicit slot rather than actor identity',()=>{
+   const {rt,s}=setup([10,0x8006,3,1]);
+   const q=rt.tick(s,5);expect(q.kind).toBe('advanced');expect(record(q.state,6).field08).toBe(3);
+   expect(record(q.state).field08).toBe(0);expect(rt.tick(q.state,6).kind).toBe('inactive');
+ });
+ it('transfers packed behavior fields to the original destination anchor and resumes there',()=>{
+   const {rt,s}=setup([13,0,7,2,7,2,6,1]);
+   const q=rt.tick(s,5);expect(q.kind).toBe('advanced');expect(record(q.state).field08).toBe(3);
+   const dest=q.state.world.entry(6);expect(dest.entities.records[5].field08).toBe(0);
+   expect(dest.entities.records[5].field20).toBe(10);expect(dest.entities.prefixValues[5]).toBe(pos(5,5));
+   expect(q.state.world.entry(5).entities.records[5].field08).toBe(3);
+   const target=rt.create(q.state.world,6,q.state.globals);const next=rt.tick(target,5);
+   expect(next.kind).toBe('advanced');expect(record(next.state).field20).toBe(14);expect(record(next.state).field10).toBe(6);
+   expect(offset(next.state)).toBe(pos(5,5));expect(rt.tick(next.state,5).kind).toBe('stopped');
+ });
+ it('rolls back a selected ordered sweep when a later slot cannot execute',()=>{
+   const {rt,s}=setup([2,6,1]);const sec=s.world.editHeader(132);sec.records[6].field12=2;
+   const q=rt.sweep(s,[5,6]);expect(q.kind).toBe('blocked');expect(q.state).toBe(s);
+   expect(record(s).field20).toBe(0);expect(q.results).toEqual([]);
+ });
+ it('blocks an unsupported self-modifying target rather than modifying an arbitrary instruction',()=>{
+   const {rt,s}=setup([18,4,1],grid,{offset:pos(5,2),width:1,height:1});const q=rt.tick(s,5);
+   expect(q.kind).toBe('blocked');expect(q.state).toBe(s);expect(s.actors[5].prepared).toBe(false);
+   expect(q.opcode).toBe(18);expect(q.events).toEqual([]);
+ });
+});
+
+describe('Original MAPW random, zero-footprint and relative path semantics',()=>{
+ it('lets a genuinely zero-footprint actor bypass hard and leader occupancy without unsafe grid access',()=>{
+   const g={...grid,cells:grid.cells.slice()};g.cells[23]=0x80000000;
+   const {rt,s}=setup([12,pos(3,2),0,1],g,{offset:pos(3,2),width:1,height:1});
+   const sec=s.world.editHeader(132);sec.records[5].field06=0;sec.records[5].field16=0;
+   const q=rt.tick(s,5);
+   expect(q.kind).toBe('advanced');expect(offset(q.state)).toBe(pos(3,2));expect(record(q.state).field20).toBe(6);
+   expect(q.events.map(e=>e.kind)).toEqual(['move']);
+ });
+ it('uses the zero-footprint exception for marked search but preserves bounds',()=>{
+   const g={...grid,cells:grid.cells.slice()};g.cells[23]=g.cells[24]=0x80000000;
+   const {rt,s}=setup([3,pos(4,2),0,7,1],g);
+   const r=s.world.editHeader(132).records[5];r.field06=0;r.field16=0;
+   const a=rt.tick(s,5);expect(a.state.actors[5].path?.steps.map(p=>p.offset)).toEqual([pos(3,2),pos(4,2)]);
+   const b=rt.tick(a.state,5);expect(offset(b.state)).toBe(pos(3,2));
+   const c=rt.tick(b.state,5);expect(offset(c.state)).toBe(pos(4,2));
+ });
+ it('uses height then width divisors and clears the random target while keeping the allocated path',()=>{
+   const {rt,s}=setup([16,7,1],grid,undefined,{randomCursor:5052});
+   const q=rt.tick(s,5);
+   expect(q.kind).toBe('advanced');expect(q.state.randomCursor).toBe(5060);expect(s.randomCursor).toBe(5052);
+   expect(q.state.actors[5].target).toBe(undefined);expect(q.state.actors[5].path?.target).toBe(pos(5,3));
+   expect(q.events.map(e=>e.kind)).toEqual(['frame','random','random','path-search']);
+   expect(record(q.state).field20).toBe(2);
+ });
+ it('requires explicit original RNG state and rolls back before the first draw on missing state',()=>{
+   const {rt,s}=setup([16,7,1]);const q=rt.tick(s,5);
+   expect(q.kind).toBe('blocked');expect(q.state).toBe(s);expect(q.events).toEqual([]);
+ });
+ it('uses original unsigned row-byte displacement test, including equality and underflow rejection',()=>{
+   for(const [lead,delta,target] of [[pos(8,2),8,pos(0,3)],[pos(8,2),12,pos(8,2)],[pos(1,2),0xfff8,pos(1,2)],[pos(4,2),0xfffc,pos(3,2)]]){
+     const {rt,s}=setup([26,0xffff,delta,7,1],grid,{offset:lead,width:1,height:1});
+     const q=rt.tick(s,5);expect(q.kind).toBe('advanced');expect(q.state.actors[5].target).toBe(target);
+     expect(record(q.state).field20).toBe(6);
+   }
+ });
+ it('clears only the target for 19, and does not consume the next opcode as an operand',()=>{
+   const {rt,s}=setup([19,7,1],grid,{offset:pos(6,2),width:1,height:1});
+   const q=rt.tick(s,5);expect(q.state.actors[5].target).toBe(undefined);
+   expect(q.state.actors[5].path?.target).toBe(pos(6,2));expect(record(q.state).field20).toBe(2);
+ });
+ it('advances an on-screen path once per 28 invocation but consumes multiple steps off screen',()=>{
+   for(const viewportX of [0,800]){
+     const {rt,s}=setup([3,pos(6,2),0,28,1],grid,undefined,{viewportX});
+     const a=rt.tick(s,5),b=rt.tick(a.state,5);
+     expect(offset(b.state)).toBe(viewportX===0?pos(3,2):pos(6,2));
+     expect(record(b.state).field20).toBe(viewportX===0?6:8);
+     expect(b.events.filter(e=>e.kind==='move').length).toBe(viewportX===0?1:4);
+   }
+ });
+ it('releases a repeatedly obstructed offscreen path at the original 20-call limit',()=>{
+   const g={...grid,cells:grid.cells.slice()};
+   const {rt,s}=setup([3,pos(6,2),0,28,1],g,undefined,{viewportX:800});
+   const a=rt.tick(s,5);g.cells[23]=0x80000000;
+   const b=rt.tick(a.state,5);
+   expect(b.kind).toBe('advanced');expect(record(b.state).field20).toBe(8);expect(b.state.actors[5].path).toBe(undefined);
+   expect(b.events.filter(e=>e.kind==='collision').length).toBe(20);expect(offset(b.state)).toBe(pos(2,2));
+ });
+ it('resets variant/delay without drawing until a subsequent animation call',()=>{
+   const {rt,s}=setup([29,2,1]);const a=rt.prepare(s,5);
+   const q=rt.tick(a.state,5);
+   expect(q.kind).toBe('advanced');expect(q.state.actors[5].variant).toBe(2);
+   expect(q.state.actors[5].cursor).toBe(undefined);expect(q.events).toEqual([]);
+ });
+ it('faces the leader using original unsigned screen X, not an ordinary signed world-X comparison',()=>{
+   for(const [viewportX,dir] of [[0,6],[24,4]]){
+     const {rt,s}=setup([30,1],grid,{offset:pos(5,2),width:1,height:1},{viewportX});
+     const q=rt.tick(s,5);expect(q.kind).toBe('advanced');expect(record(q.state).field10).toBe(dir);
+   }
+ });
+});
+
+// Chapter fixture uses an original 1700-entry directory and terminator.
+function chapter78(blocks:number[][]){
+ const bytes=new Uint8Array(512+3400+blocks.reduce((n,b)=>n+2*b.length,0)+2),v=new DataView(bytes.buffer);
+ v.setUint16(0,0x5a4d,true);
+ for(let i=0;i<1700;i++)v.setUint16(512+2*i,3400,true);
+ let p=3400;
+ blocks.forEach((block,i)=>{v.setUint16(512+2*i,p,true);for(const word of block){v.setUint16(512+p,word,true);p+=2;}});
+ v.setUint16(512+p,65535,true);return new ChapterScripts(bytes);
+}
+const script78=(words:number[])=>new Map([[0,chapter78([words])]]);
+describe('Original MAPW -> CHNA and runtime bytecode patches',()=>{
+ it('dispatches 17 to the original chapter, freezes all actors and commits original flags only at @@',()=>{
+   const {rt,s}=setup([17,0,1]);const q=rt.tick(s,5);
+   expect(q.kind).toBe('script');expect(q.state.pendingScript).toEqual({scene:4,slot:5,reference:0,cause:'instruction'});
+   expect(record(q.state).field20).toBe(4);
+   expect(rt.tick(q.state,6).kind).toBe('blocked');
+   const session=new MapwScriptSession(rt,q.state,script78([0x0b,42,1,0x4040]),createScriptState());
+   expect(()=>session.finish()).toThrow();expect(session.run().kind).toBe('end');
+   expect(q.state.globals.flags).toEqual([]);
+   const result=session.finish();expect(result.world.kind).toBe('advanced');expect(result.script?.flags).toEqual([42]);
+   expect(result.world.state.globals.flags).toEqual([42]);expect(result.world.state.pendingScript).toBe(undefined);
+   expect(rt.tick(result.world.state,5).kind).toBe('stopped');expect(()=>session.finish()).toThrow();
+ });
+ it('rejects stale CHNA shared flags and keeps the suspended state on unsupported instructions',()=>{
+   const {rt,s}=setup([17,0,1]);const q=rt.tick(s,5),seed=createScriptState();seed.flags=[99];
+   expect(()=>new MapwScriptSession(rt,q.state,script78([0x4040]),seed)).toThrow();
+   const session=new MapwScriptSession(rt,q.state,script78([0x0b,42,1,0x76,0x4040]),createScriptState());
+   expect(session.run().kind).toBe('stopped');expect(()=>session.finish()).toThrow();
+   expect(q.state.globals.flags).toEqual([]);
+ });
+ it('uses current entity field14 for proximity only when the expanded original footprint hits the lead',()=>{
+   const a=setup([31,1],grid,{offset:pos(4,2),width:1,height:1});
+   const q=a.rt.tick(a.s,5);expect(q.kind).toBe('script');
+   expect(q.state.pendingScript?.reference).toBe(42);expect(q.state.pendingScript?.cause).toBe('proximity');
+   expect(record(q.state).field20).toBe(2);
+   const b=setup([31,1],grid,{offset:pos(5,2),width:1,height:1});
+   expect(b.rt.tick(b.s,5).kind).toBe('advanced');
+ });
+ it('moves then checks proximity for 32, leaving the PC on an incomplete move',()=>{
+   const {rt,s}=setup([32,pos(6,2),0,1],grid,{offset:pos(5,2),width:1,height:1});
+   const q=rt.tick(s,5);expect(q.kind).toBe('script');
+   expect(offset(q.state)).toBe(pos(3,2));expect(record(q.state).field20).toBe(0);
+   expect(q.state.pendingScript?.cause).toBe('proximity');
+ });
+ it('type22 collision dispatches field18, then resumes 32 proximity as a separate request',()=>{
+   const {rt,s}=setup([32,pos(5,2),0,1],grid,{offset:pos(3,2),width:1,height:1});
+   const r=s.world.editHeader(132).records[5];r.field08=22;r.field18=0x8000;r.field14=0;
+   const q=rt.tick(s,5);expect(q.kind).toBe('script');expect(q.state.pendingScript?.cause).toBe('collision');
+   expect(q.state.resumeProximity).toBe(true);expect(offset(q.state)).toBe(pos(2,2));
+   const session=new MapwScriptSession(rt,q.state,script78([0x4040]),createScriptState());session.run();
+   const after=session.finish().world;expect(after.kind).toBe('script');expect(after.state.pendingScript?.cause).toBe('proximity');
+   expect(after.state.resumeProximity).toBe(undefined);
+   const second=new MapwScriptSession(rt,after.state,script78([0x4040]),createScriptState());second.run();
+   expect(second.finish().world.state.pendingScript).toBe(undefined);
+ });
+ it('ordinary collision counter uses prior bit19 before dispatch and respects packed suppression',()=>{
+   const {rt,s}=setup([12,pos(5,2),0,1],grid,{offset:pos(3,2),width:1,height:1});
+   const r=s.world.editHeader(132).records[5];r.field18=42;
+   let q=rt.tick(s,5);
+   for(let i=1;i<8;i++){expect(q.kind).toBe('waiting');q=rt.tick(q.state,5);}
+   expect(q.state.actors[5].contactWord).toBe(0x80000+42);
+   q=rt.tick(q.state,5);expect(q.kind).toBe('script');expect(q.state.pendingScript?.reference).toBe(42);
+   expect(q.state.actors[5].contactWord).toBe(0x10000000+42);
+   const b=setup([12,pos(5,2),0,1],grid,{offset:pos(3,2),width:1,height:1});
+   b.s.world.editHeader(132).records[5].field18=0x8000|42;
+   expect(b.rt.tick(b.s,5).state.actors[5].contactWord).toBe(undefined);
+ });
+ it('patches the next dword target, recursively dispatches once and shares the patch across actors',()=>{
+   const {rt,s}=setup([18,3,pos(7,7),0,7,1],grid,{offset:pos(5,2),width:1,height:1});
+   const sec=s.world.editHeader(132);sec.records[6].field12=1;sec.records[6].field20=2;sec.prefixValues[6]=pos(2,3);
+   const q=rt.tick(s,5);expect(q.kind).toBe('advanced');expect(q.opcode).toBe(18);
+   expect(q.state.patches).toEqual([{bank:'MAPW',address:12,target:pos(5,2)}]);
+   expect(record(q.state).field20).toBe(8);expect(q.state.actors[5].target).toBe(undefined);
+   expect(q.state.actors[5].path?.target).toBe(pos(5,2));expect(s.patches).toBe(undefined);
+   const second=rt.tick(q.state,6);expect(second.kind).toBe('advanced');
+   expect(second.state.actors[6].path?.target).toBe(pos(5,2));expect(rt.vm.archive(1).instruction(1,12).operands).toEqual([pos(7,7),0]);
+ });
+ it('suspends ordered sweeps at the first script instead of dispatching a later actor',()=>{
+   const {rt,s}=setup([17,0,1]);s.world.editHeader(132).records[6].field12=1;
+   const q=rt.sweep(s,[5,6]);expect(q.kind).toBe('script');expect(q.results.length).toBe(1);
+   expect(q.state.pendingScript?.slot).toBe(5);expect(record(q.state,6).field20).toBe(0);
+ });
+});
+
+describe('CHNA live commit boundary',()=>{
+ it('does not commit a presentation command simply because its final packed value is unchanged',()=>{
+   const {rt,s}=setup([17,0,1]);
+   const q=rt.tick(s,5);
+   const session=new MapwScriptSession(rt,q.state,script78([0x1c,7,1,0x0b,42,1,0x4040]),createScriptState());
+   expect(session.run().kind).toBe('end');expect(()=>session.finish()).toThrow();
+   expect(q.state.globals.flags).toEqual([]);
+ });
+});
+
+describe('Shared CHNA scene transaction',()=>{
+ function session(words:number[],behavior:number[]=[1],options:{sweepPhase?:number;camera?:{x:number;y:number}}={},g:TileGrid=grid){
+   const {rt,s}=setup(behavior,g,undefined,{randomCursor:5052,viewportX:0});
+   s.pendingScript={scene:4,slot:5,reference:0,cause:'instruction'};
+   return {rt,s,vm:new ChnaWorldSession(rt,s,script78(words),createScriptState(),options)};
+ }
+ it('uses native CHNA type update without MAPW type-change animation, then shares explicit GF cursor',()=>{
+   const {s,vm}=session([1,2,0x1c,65535,2,0x56,7,0x0b,42,1,0x4040]);
+   expect(vm.run().kind).toBe('end');
+   const draft=vm.worldDraft;expect(record(draft).field08).toBe(2);expect(record(draft).field16).toBe(2);
+   expect(draft.actors[5].cursor?.steps).toBe(2);
+   expect(vm.events.map(e=>e.kind)).toEqual(['type','frame','frame']);
+   expect(record(s).field08).toBe(0);expect(s.actors[5].cursor).toBe(undefined);
+   const done=vm.finish();expect(done.world.kind).toBe('advanced');
+   expect(done.world.state.globals.flags).toEqual([42]);expect(done.world.state.actors[5].cursor?.steps).toBe(3);
+   expect(()=>vm.finish()).toThrow();
+ });
+ it('shares explicit slot reference edit and original remote packed transfer, retaining destination anchor',()=>{
+   const {s,vm}=session([0x0a,0x8005,77,0x15,2,0x800b,7,9,0x17,0,7,2,7,0x4040]);
+   expect(vm.run().kind).toBe('end');const done=vm.finish().world;
+   expect(done.kind).toBe('advanced');expect(record(done.state).field08).toBe(3);
+   const r=done.state.world.entry(6).entities.records[5];
+   expect(r.field14).toBe(77);expect(r.field08).toBe(0);
+   expect(done.state.world.entry(6).entities.prefixValues[5]).toBe(pos(5,5));
+   expect(record(s).field14).toBe(42);
+ });
+ it('retains a single camera state across queue, explicit update and original camera comparison',()=>{
+   const wide={width:50,height:30,dataOffset:20,cells:new Uint32Array(1500)};
+   const {s,rt}=session([0x4040],[1],{sweepPhase:0,camera:{x:0,y:0}},wide);
+   // The fixture points every unassigned directory index at the first
+   // entry. Use a separate terminator entry for the camera branch.
+   const m=new ChnaWorldSession(rt,s, new Map([[0,chapter78([[0x13,2,0x12,1,0x1e,0x11,65535,1,1,0x0b,99,1,0x4040],[0x0b,42,1,0x4040]])]]),createScriptState(),{sweepPhase:0,camera:{x:0,y:0}});
+   expect(m.run().kind).toBe('wait');expect(m.worldDraft.chnaCamera?.x).toBe(0);
+   expect(m.worldDraft.chnaCamera?.targetX).toBe(2);
+   expect(()=>m.advance()).toThrow();expect(m.advanceWorldFrame().kind).toBe('end');
+   expect(m.worldDraft.chnaCamera).toEqual({x:1,y:1,targetX:2,targetY:1,frame:1});
+   expect(m.worldDraft.chnaSweepPhase).toBe(1);
+   const done=m.finish();expect(done.script?.flags).toEqual([42]);expect(done.world.state.viewportX).toBe(8);
+   expect(s.chnaCamera).toBe(undefined);expect(s.globals.flags).toEqual([]);
+ });
+ it('executes actual shared MAPW path search then movement during two explicit CHNA updates',()=>{
+   const {s,vm}=session([0x1e,0x1e,0x4040],[3,pos(5,2),0,7,1],{sweepPhase:0});
+   expect(vm.run().kind).toBe('wait');expect(vm.advanceWorldFrame().kind).toBe('wait');
+   expect(vm.worldDraft.actors[5].path?.target).toBe(pos(5,2));
+   expect(vm.advanceWorldFrame().kind).toBe('end');expect(offset(vm.worldDraft)).toBe(pos(3,2));
+   expect(vm.events.filter(e=>e.kind==='move').length).toBe(1);
+   expect(vm.finish().world.state.chnaSweepPhase).toBe(2);expect(offset(s)).toBe(pos(2,2));
+ });
+ it('keeps MAPW and CHNA RNG cursor synchronized across an actual world update',()=>{
+   const {s,vm}=session([0x1e,0x4040],[16,7,1],{sweepPhase:0});
+   expect(vm.run().kind).toBe('wait');expect(vm.advanceWorldFrame().kind).toBe('end');
+   expect(vm.worldDraft.randomCursor).toBe(5060);
+   expect(vm.finish().world.state.randomCursor).toBe(5060);expect(s.randomCursor).toBe(5052);
+ });
+ it('does not consume native 25-sweep callback or nested request as an ordinary frame',()=>{
+   for(const [behavior,phase] of [[[1],24],[[17,0,1],0]] as [number[],number][]){
+     const {s,vm}=session([0x1e,0x0b,42,1,0x4040],behavior,{sweepPhase:phase});
+     const event=vm.run();expect(event.kind).toBe('wait');
+     expect(()=>vm.advanceWorldFrame()).toThrow();
+     expect(vm.event).toBe(event);expect(vm.scriptDraft.flags).toEqual([]);
+     expect(vm.worldDraft.chnaSweepPhase).toBe(phase);expect(record(s).field20).toBe(0);
+     expect(()=>vm.finish()).toThrow();
+   }
+ });
+ it('rolls back a failed entity service and cannot commit a partially executed script',()=>{
+   const {s,vm}=session([0x0b,42,1,0x15,0x8000,0x4000,7,1,0x4040]);
+   expect(vm.run().kind).toBe('stopped');expect(vm.scriptDraft.flags).toEqual([42]);
+   expect(s.globals.flags).toEqual([]);expect(()=>vm.finish()).toThrow();
+ });
+});
+
+describe('Native CHNA script paths shared with MAPW',()=>{
+ const lead={offset:pos(2,2),width:1,height:1};
+ const frame={spriteId:11,frameWord:0,frameIndex:0,flipX:false,offsetX:0,offsetY:0,tileOffsetX:0,tileOffsetY:0,footprintWidth:1,footprintHeight:1};
+ const player={id:1,animation:23,direction:6,frame};
+ function fixture(words:number[],g:TileGrid=grid,viewportX=0){
+   const {rt,s}=setup([1],g,lead,{viewportX,randomCursor:5052});
+   s.world.editHeader(132).records[4].field08=3;
+   s.pendingScript={scene:4,slot:5,reference:0,cause:'instruction'};
+   return {rt,s,vm:new ChnaWorldSession(rt,s,script78(words),createScriptState(),{player,sweepPhase:0})};
+ }
+ it('executes original 52 relative byte target, cancels autonomous program, and 53 ignores lead occupancy',()=>{
+   const {rt,s}=fixture([0x4040]);
+   const seeded=rt.seedChna(s,player,undefined,0);
+   // actor at x2,y2 starts on the lead. Its next cell is occupied by
+   // a three-cell lead; explicit script mode does not trigger contact.
+   seeded.leader!.width=3;
+   const p=rt.chnaCommand(seeded,5,0x52,[7,65535,16]);
+   expect(p.kind).toBe('advanced');expect(record(p.state).field12).toBe(0);
+   expect(p.state.actors[5].target).toBe(pos(6,2));expect(p.state.actors[5].pathSlot).toBe(0);
+   const q=rt.chnaCommand(p.state,5,0x53,[7]);
+   expect(q.kind).toBe('advanced');expect(offset(q.state)).toBe(pos(3,2));
+   expect(q.events.some(e=>e.kind==='collision')).toBe(false);
+   expect(rt.chnaPathReached(q.state,7)).toBe(false);expect(offset(s)).toBe(pos(2,2));
+ });
+ it('takes 21 only when live target equals the actor anchor, including arrival before consuming the terminator',()=>{
+   const {rt,s}=fixture([0x4040]);
+   const ch=chapter78([[0x52,7,pos(4,2),0,0x53,7,0x21,7,2,0x53,7,0x21,7,1,0x4040],[0x0b,42,1,0x4040],[0x0b,99,1,0x4040]]);
+   const vm=new ChnaWorldSession(rt,s,new Map([[0,ch]]),createScriptState(),{player,sweepPhase:0});
+   expect(vm.run().kind).toBe('end');expect(vm.scriptDraft.flags).toEqual([42]);
+   expect(offset(vm.worldDraft)).toBe(pos(4,2));
+   expect(vm.events.filter(e=>e.kind==='move').length).toBe(2);
+   expect(vm.finish().world.kind).toBe('advanced');expect(s.globals.flags).toEqual([]);
+ });
+ it('uses original 53 offscreen loop and preserves a one-step on-screen invocation',()=>{
+   for(const viewportX of [0,800]){
+     const {rt,s}=fixture([0x4040],grid,viewportX);
+     const p=rt.chnaCommand(rt.seedChna(s,player,undefined),5,0x52,[7,pos(6,2),0]);
+     const q=rt.chnaCommand(p.state,5,0x53,[7]);expect(q.kind).toBe('advanced');
+     expect(offset(q.state)).toBe(viewportX===0?pos(3,2):pos(6,2));
+     expect(q.events.filter(e=>e.kind==='move').length).toBe(viewportX===0?1:4);
+   }
+ });
+ it('models native failed-search placement as a distinct event, not a walked route',()=>{
+   const g={...grid,cells:grid.cells.slice()};g.cells[pos(4,2)/4-grid.dataOffset/4]=0x80000000;
+   const {rt,s}=fixture([0x4040],g);
+   const q=rt.chnaCommand(rt.seedChna(s,player,undefined),5,0x52,[7,pos(4,2),0]);
+   expect(q.kind).toBe('advanced');expect(offset(q.state)).toBe(pos(4,2));
+   expect(q.events.some(e=>e.kind==='place'&&e.reason==='search-failed')).toBe(true);
+   expect(q.events.some(e=>e.kind==='move')).toBe(false);
+   expect(q.state.actors[5].path).toBe(undefined);
+   expect(rt.chnaPathReached(q.state,7)).toBe(true);
+ });
+ it('keeps hard-obstructed on-screen path pending and rolls back an offscreen no-progress loop',()=>{
+   const g={...grid,cells:grid.cells.slice()};const {rt,s}=fixture([0x4040],g);
+   const p=rt.chnaCommand(rt.seedChna(s,player,undefined),5,0x52,[7,pos(6,2),0]);
+   g.cells[23]=0x80000000;
+   const q=rt.chnaCommand(p.state,5,0x53,[7]);expect(q.kind).toBe('advanced');expect(offset(q.state)).toBe(pos(2,2));
+   expect(q.state.actors[5].path?.index).toBe(0);
+   const off={...p.state,viewportX:800};
+   const b=rt.chnaCommand(off,5,0x53,[7]);expect(b.kind).toBe('blocked');expect(b.state).toBe(off);expect(b.events).toEqual([]);
+ });
+ it('creates reserved slot4, advances only on 39, and restores the actual current lead anchor',()=>{
+   const {rt,s}=fixture([0x4040]);
+   const seeded=rt.seedChna(s,player,undefined,0),before=seeded.world.entry(4).entities.records[4];
+   const p=rt.chnaCommand(seeded,5,0x38,[pos(6,2),0]);
+   expect(p.kind).toBe('advanced');expect(record(p.state,4).field00).toBe(1);expect(record(p.state,4).field16).toBe(405);
+   const q=rt.chnaCommand(p.state,5,0x39,[]);
+   expect(q.kind).toBe('advanced');expect(offset(q.state,4)).toBe(pos(3,2));
+   expect(q.state.leader?.offset).toBe(pos(2,2));
+   const z=rt.chnaCommand(q.state,5,0x3a,[]);
+   expect(z.kind).toBe('advanced');expect(z.state.leader?.offset).toBe(pos(3,2));
+   expect(z.state.chnaLead?.animation).toBe(23);expect(z.state.chnaTemporaryLead).toBe(undefined);
+   expect(record(z.state,4)).toEqual(before);expect(seeded.leader?.offset).toBe(pos(2,2));
+ });
+ it('handles 38 FFFFFFFF sentinel without a path and preserves explicit 3B placement distinct from movement',()=>{
+   const {rt,s}=fixture([0x4040]),seeded=rt.seedChna(s,player,undefined);
+   const noPath=rt.chnaCommand(seeded,5,0x38,[65535,65535]);expect(noPath.kind).toBe('advanced');
+   expect(noPath.state.actors[4].target).toBe(undefined);
+   expect(rt.chnaCommand(noPath.state,5,0x39,[]).kind).toBe('blocked');
+   const p=rt.chnaCommand(seeded,5,0x38,[pos(6,2),0]),q=rt.chnaCommand(p.state,5,0x3b,[]);
+   expect(q.kind).toBe('advanced');expect(offset(q.state,4)).toBe(pos(6,2));
+   expect(q.events).toEqual([{kind:'place',slot:4,from:pos(2,2),to:pos(6,2),reason:'explicit-target'}]);
+   expect(record(q.state,4).field16).toBe(23);expect(q.state.actors[4].cursor).toBe(undefined);
+   expect(rt.chnaPathReached(q.state,1)).toBe(true);
+   const z=rt.chnaCommand(q.state,5,0x3a,[]);expect(z.state.leader?.offset).toBe(pos(6,2));
+ });
+ it('does not commit a CHNA terminator while temporary lead is still active or fabricate a missing path actor',()=>{
+   const {s,vm}=fixture([0x38,65535,65535,0x4040]);expect(vm.run().kind).toBe('end');
+   const q=vm.finish().world;expect(q.kind).toBe('blocked');expect(q.state).toBe(s);
+   const bad=fixture([0x52,99,pos(6,2),0,0x4040]);expect(bad.vm.run().kind).toBe('stopped');expect(()=>bad.vm.finish()).toThrow();
+ });
+});
+
+function expectSceneLoad(event:unknown,expected:Record<string,unknown>){
+ expect(event===undefined).toBe(false);
+ const actual=event as Record<string,unknown>;
+ for(const [k,v] of Object.entries(expected))expect(actual[k]).toEqual(v);
+}
+describe('Native CHNA 27 packed map lifecycle',()=>{
+ const wide:TileGrid={width:80,height:40,dataOffset:20,cells:new Uint32Array(3200)};
+ const at=(x:number,y:number)=>20+4*(y*80+x);
+ const pose={spriteId:11,frameWord:0,frameIndex:0,flipX:false,offsetX:0,offsetY:0,tileOffsetX:0,tileOffsetY:0,footprintWidth:1,footprintHeight:1};
+ const player={id:1,animation:23,direction:2,frame:pose};
+ const audio={current:Array.from({length:10},(_,i)=>100+i),saved:Array.from({length:10},(_,i)=>200+i)};
+ function fixture(program:number[][],flags=0x2000,second:number[][]=[[0x4040],[0x0b,77,1,0x4040]]){
+   const globals:MapwGlobals={flags:[],variables:Array(15).fill(0),worldTime:{hour:10,minute:3},elapsedTime:{hours:0,minutes:3},mapFlags:0,palette:{base:[128,128,128],target:[120,121,122],transition:0}};
+   const cat=catalog({sceneTransition:true,destinationFlags:flags}),world=new SceneWorld(cat);
+   const randomStream=new Uint8Array(8192);
+   const rt=new MapwWorldRuntime(new MapwVM(archive([1])),{loadGrid:()=>wide,animations:animation(),randomStream,validateFrame:f=>{if(f.spriteId!==11)throw new Error('bad synthetic WSK');}});
+   const s=rt.create(world,4,globals,{offset:at(20,13),width:1,height:1},{viewportX:0,randomCursor:5052});
+   s.pendingScript={scene:4,slot:5,reference:0,cause:'instruction'};
+   const chapters=new Map([[1,chapter78(program)],[2,chapter78(second)]]);
+   const script={...createScriptState(),audio:structuredClone(audio)};
+   return {rt,s,chapters,script,vm:new ChnaWorldSession(rt,s,chapters,script,{player,camera:{x:0,y:0},sweepPhase:3})};
+ }
+ it('packs nonzero original targets, reloads aliased header, clears path leases, and preserves world registers',()=>{
+   const {rt,s}=fixture([[0x4040]]);
+   const seeded=rt.seedChna(s,player,{x:0,y:0},3);
+   const prepared=rt.chnaCommand(seeded,5,0x52,[7,at(12,3),0]);
+   expect(prepared.kind).toBe('advanced');expect(prepared.state.actors[5].pathSlot).toBe(0);
+   const before=prepared.state.world.exportEdits(),q=rt.chnaTransition(prepared.state,[10]);
+   expect(q.kind).toBe('advanced');expect(q.state.entryId).toBe(5);
+   expect(q.state.world.entry(4).entities.prefixValues[5]).toBe(at(12,3));
+   expect(q.state.world.entry(5).entities.prefixValues[5]).toBe(at(12,3));
+   expect(q.state.actors[5].pathSlot).toBe(undefined);expect(q.state.actors[5].target).toBe(undefined);
+   expect(q.state.world.entry(4).entities.records.slice(0,4).map(r=>r.field08)).toEqual([3,3,3,3]);
+   expect(q.state.leader?.offset).toBe(at(30,14));expect(q.state.chnaLead?.direction).toBe(6);
+   expect(q.state.chnaCamera).toEqual({x:12,y:2,targetX:12,targetY:2,frame:0});
+   expect(q.state.randomCursor).toBe(5052);expect(q.state.chnaSweepPhase).toBe(3);
+   expect(q.state.globals.worldTime).toEqual({hour:10,minute:3});
+   expectSceneLoad(q.events.find(e=>e.kind==='scene-load'),{from:4,to:5,mode:'ordinary',packedTargets:1,releasedPaths:1});
+   expect(prepared.state.world.exportEdits()).toEqual(before);expect(prepared.state.actors[5].pathSlot).toBe(0);
+ });
+ it('keeps the active script chapter for plain load, but resolves subsequent local jump in new scene chapter',()=>{
+   const {s,vm}=fixture([[0x27,12,0x0b,42,1,0x10,1,0x4040]]);
+   expect(vm.run().kind).toBe('end');expect(vm.scriptDraft.flags).toEqual([42,77]);
+   expect(vm.trace.map(t=>t.chapter)).toEqual([1,1,1,2,2]);
+   const q=vm.finish();expect(q.world.kind).toBe('advanced');expect(q.world.state.entryId).toBe(6);
+   expect(q.world.state.activeChapter).toBe(2);expect(q.world.state.leader?.offset).toBe(at(61,27));
+   expect(q.world.state.chnaCamera).toEqual({x:40,y:15,targetX:40,targetY:15,frame:0});
+   expect(q.script?.audio).toEqual({current:Array.from({length:10},(_,i)=>30+i),saved:audio.saved});
+   expect(q.world.state.pendingScript).toBe(undefined);expect(q.world.state.chnaLoads).toBe(undefined);
+   expect(s.entryId).toBe(4);expect(s.globals.flags).toEqual([]);
+ });
+ it('GO enters target local chapter immediately and does not execute old fallthrough',()=>{
+   const {vm}=fixture([[0x27,12,0x474f,1,0x0b,99,1,0x4040]]);
+   expect(vm.run().kind).toBe('end');expect(vm.scriptDraft.flags).toEqual([77]);
+   expect(vm.trace.map(t=>t.chapter)).toEqual([1,2,2]);
+   expectSceneLoad(vm.events.find(e=>e.kind==='scene-load'),{mode:'GO',sceneChapter:2,music:'replace'});
+   expect(vm.finish().world.state.activeChapter).toBe(2);
+ });
+ it('TS preserves both audio arrays; BN still packs old records but skips native exit presentation',()=>{
+   const ts=fixture([[0x27,12,0x5354,0x4040]]);
+   expect(ts.vm.run().kind).toBe('end');expect(ts.vm.finish().script?.audio).toEqual(audio);
+   const {rt,s}=fixture([[0x4040]]);
+   const p=rt.seedChna(s,player,undefined,3);
+   p.world.editHeader(132).records[5].field14=88;
+   p.actors[5].target=at(4,4);
+   const q=rt.chnaTransition(p,[12,0x4e42]);
+   expect(q.kind).toBe('advanced');
+   expect(q.state.world.entry(4).entities.records[5].field14).toBe(88);
+   expect(q.state.world.entry(4).entities.prefixValues[5]).toBe(at(4,4));
+   expectSceneLoad(q.events.find(e=>e.kind==='scene-load'),{mode:'BN',exitPresentation:false,music:'replace'});
+ });
+ it('MT uses three temporary palette words while preserving native base register values',()=>{
+   const {vm}=fixture([[0x27,12,0x544d,20,40,60,0x4040]]);
+   expect(vm.run().kind).toBe('end');
+   const q=vm.finish().world;expect(q.kind).toBe('advanced');
+   expect(q.state.globals.palette.base).toEqual([128,128,128]);expect(q.state.globals.palette.target).toEqual([20,40,60]);
+   expectSceneLoad(vm.events.find(e=>e.kind==='scene-load'),{mode:'MT',paletteWords:[20,40,60]});
+ });
+ it('hidden destination projects hidden lead with no visible frame event and no exit presentation',()=>{
+   const {vm}=fixture([[0x27,12,0x4040]],0x8000);
+   expect(vm.run().kind).toBe('end');expect(vm.finish().world.state.chnaLeadHidden).toBe(true);
+   expect(vm.events.some(e=>e.kind==='frame')).toBe(false);
+   expectSceneLoad(vm.events.find(e=>e.kind==='scene-load'),{hiddenLead:true,exitPresentation:false});
+ });
+ it('does not mutate source on invalid raw index, temporary party or unresolved collision continuation',()=>{
+   const {rt,s}=fixture([[0x4040]]);
+   const seeded=rt.seedChna(s,player,undefined,3);
+   const before=seeded.world.exportEdits();
+   for(const args of [[9],[9998],[12,0x1234],[12,0x474f]]){
+     const q=rt.chnaTransition(seeded,args);expect(q.kind).toBe('blocked');expect(q.state).toBe(seeded);expect(q.events).toEqual([]);
+   }
+   const pending={...seeded,resumeProximity:true};
+   expect(rt.chnaTransition(pending,[12]).state).toBe(pending);
+   const temp=rt.chnaCommand(seeded,5,0x38,[65535,65535]);
+   expect(temp.kind).toBe('advanced');expect(rt.chnaTransition(temp.state,[12]).state).toBe(temp.state);
+   expect(seeded.world.exportEdits()).toEqual(before);
+ });
+ it('prevents post-load implicit current actor edits from mutating unrelated destination NPCs',()=>{
+   const {s,vm}=fixture([[0x27,12,0x01,0,0x4040]]);
+   expect(vm.run().kind).toBe('stopped');expect(()=>vm.finish()).toThrow();
+   expect(s.entryId).toBe(4);expect(s.world.entry(6).entities.records[5].field08).toBe(3);
+ });
+ it('reports the destination scene, not the initiating room, in a later battle request',()=>{
+   const {vm}=fixture([[0x27,12,0x1f,20,0,0x4040]]);
+   const e=vm.run();expect(e.kind).toBe('battle');
+   if(e.kind!=='battle')throw new Error('Expected original battle request');
+   expect(e.sceneId).toBe(6);expect(e.encounterId).toBe(20);expect(()=>vm.finish()).toThrow();
+ });
+});
+
+describe('Native 25-sweep packed map callback and CHNA controls',()=>{
+ it('executes the original off-map handler, forces another sweep, and preserves active and source state',()=>{
+   const {rt,s}=setup([2,6,1],grid,undefined,{randomCursor:5052,viewportX:0});
+   s.world.editHeader(360).records[5].field08=0;
+   s.pendingScript={scene:4,slot:5,reference:0,cause:'instruction'};
+   const seed=rt.seedChna(s,undefined,undefined,24,{packedSweeps:true});
+   const first=rt.chnaFrame(seed,true);expect(first.kind).toBe('advanced');
+   expect(first.state.world.entry(6).entities.records[5].field10).toBe(6);
+   expect(first.state.world.entry(6).entities.records[5].field20).toBe(4);
+   expect(first.state.chnaSweepPhase).toBe(30);
+   expect(first.events.find(e=>e.kind==='packed-sweep')).toEqual({kind:'packed-sweep',headers:2,visited:1,executed:1,opcodes:{2:1},nextPhase:30});
+   const second=rt.chnaFrame(first.state,true);expect(second.kind).toBe('advanced');
+   expect(second.state.world.entry(6).entities.records[5].field12).toBe(0);
+   expect(second.state.chnaSweepPhase).toBe(0);
+   expect(seed.world.entry(6).entities.records[5].field20).toBe(0);
+   expect(seed.globals.worldTime).toEqual(second.state.globals.worldTime);
+ });
+ it('rolls back a remote callback error including earlier live changes',()=>{
+   const {rt,s}=setup([2,6,1],grid,undefined,{randomCursor:5052,viewportX:0});
+   const r=s.world.editHeader(360).records[5];r.field08=0;r.field20=0x7fff;
+   s.pendingScript={scene:4,slot:5,reference:0,cause:'instruction'};
+   const seed=rt.seedChna(s,undefined,undefined,24,{packedSweeps:true}),q=rt.chnaFrame(seed,true);
+   expect(q.kind).toBe('blocked');expect(q.state).toBe(seed);expect(q.events).toEqual([]);
+   expect(record(seed).field10).toBe(0);expect(seed.chnaSweepPhase).toBe(24);
+ });
+ it('implements HUD coordinate/control bits, saved mask, timer request and elapsed reset with no invented world ticks',()=>{
+   const {rt,s}=setup([1]);s.pendingScript={scene:4,slot:5,reference:0,cause:'instruction'};
+   s.globals.elapsedTime={hours:2,minutes:10};
+   const vm=new ChnaWorldSession(rt,s,script78([0x36,10,20,0x37,0x3d,0x3e,0x42,25,0x14,33,0x2f,0x4040]),createScriptState(),{controls:{control:4},elapsedSubtick:5});
+   expect(vm.run()).toEqual({kind:'wait',ticks:33});expect(vm.worldDraft.chnaControls?.control).toBe(36);
+   expect(vm.worldDraft.chnaControls?.hudX).toBe(10);expect(vm.worldDraft.chnaControls?.hudY).toBe(20);
+   expect(vm.worldDraft.chnaControls?.dialogueTimer).toBe(25);
+   expect(vm.advance().kind).toBe('end');const q=vm.finish().world;expect(q.kind).toBe('advanced');
+   expect(q.state.globals.elapsedTime).toEqual({hours:0,minutes:0});expect(q.state.elapsedSubtick).toBe(0);
+   expect(q.state.chnaControls?.dialogueTimer).toBe(0);expect(s.globals.elapsedTime).toEqual({hours:2,minutes:10});
+ });
+ it('branches on the shared elapsed timer and requires a real saved control mask',()=>{
+   const {rt,s}=setup([1]);s.pendingScript={scene:4,slot:5,reference:0,cause:'instruction'};s.globals.elapsedTime={hours:1,minutes:30};
+   const chapters=new Map([[0,chapter78([[0x30,1,30,1,0x0b,99,1,0x4040],[0x0b,42,1,0x4040]])]]);
+   const vm=new ChnaWorldSession(rt,s,chapters,createScriptState(),{controls:{control:4}});
+   expect(vm.run().kind).toBe('end');expect(vm.finish().script?.flags).toEqual([42]);
+   const bad=new ChnaWorldSession(rt,s,script78([0x3e,0x4040]),createScriptState(),{controls:{control:4}});
+   expect(bad.run().kind).toBe('stopped');expect(()=>bad.finish()).toThrow();
+ });
+});
+
+describe('Native CHNA five-slot party and presentation services',()=>{
+ const party=():ChnaPartyState=>({count:0,creativePoints:7,slots:Array.from({length:5},(_,i)=>({
+   id:i===4?1:0,hp:1,maxHp:21,mp:2,maxMp:5,equipment:[151,218,6,6,0],skills:[0,6,0],level:1,experience:0,base:[8,6,25],calculated:[8,6,25],actionId:1,effectMask:0,field6D871:200,field6D8AD:1
+ }))});
+ const frame={spriteId:11,frameWord:0,frameIndex:0,flipX:false,offsetX:0,offsetY:0,tileOffsetX:0,tileOffsetY:0,footprintWidth:1,footprintHeight:1};
+ const player={id:1,animation:23,direction:2,frame};
+ const profile=(id:number):RecruitmentResource=>({profile:{entityId:id,level:2,experience:8,field6D871:222,field6D8AD:2,
+   hp:23,maxHp:23,mp:6,maxMp:6,base:[9,7,25],calculated:[9,7,25],equipment:[6,6,6,6],actionId:1,effectMask:0},skills:[11,0,6]});
+ function fixture(words:number[]){
+   const {rt,s}=setup([1],grid,{offset:pos(2,2),width:1,height:1},{viewportX:0,randomCursor:5052},profile);
+   s.pendingScript={scene:4,slot:5,reference:0,cause:'instruction'};
+   return {rt,s,vm:new ChnaWorldSession(rt,s,script78(words),createScriptState(),{player,party:party(),
+     presentation:{fadeStep:4,frameDelay:25},paletteEffects:true})};
+ }
+ it('allocates original follower slot, copies source anchor and GF, installs original profile and skills, hides source',()=>{
+   const {s,vm}=fixture([0x43,7,1,0x6a,7,12,0x6b,0x66,4,0x4040]);
+   expect(vm.run().kind).toBe('end');const q=vm.finish().world;expect(q.kind).toBe('advanced');
+   expect(q.state.chnaParty?.count).toBe(1);expect(q.state.chnaParty?.slots[0].id).toBe(7);
+   expect(q.state.chnaParty?.slots[0].skills).toEqual([11,12,6]);expect(q.state.chnaParty?.slots[0].hp).toBe(23);
+   expect(q.state.chnaParty?.slots[4].hp).toBe(21);expect(q.state.chnaParty?.creativePoints).toBe(11);
+   expect(record(q.state,0).field08).toBe(17);expect(record(q.state,5).field08).toBe(3);
+   expect(offset(q.state,0)).toBe(offset(s,5));expect(record(s,5).field08).toBe(0);expect(s.chnaParty).toBe(undefined);
+ });
+ it('does not duplicate an existing member and blocks unknown actor or unsupported party sweep',()=>{
+   const {vm}=fixture([0x43,7,1,0x43,7,1,0x4040]);expect(vm.run().kind).toBe('end');expect(vm.worldDraft.chnaParty?.count).toBe(1);
+   const {rt,s}=fixture([0x4040]),q=rt.seedChna(s,player,undefined,0,{party:party()});
+   const bad=rt.chnaCommand(q,5,0x43,[99,1]);expect(bad.kind).toBe('blocked');expect(bad.state).toBe(q);
+   const a=rt.chnaCommand(q,5,0x43,[7,1]);expect(rt.chnaFrame(a.state,true).kind).toBe('blocked');
+ });
+ it('restores all five original numeric slots, including inactive slots, with no fabricated experience',()=>{
+   const {vm}=fixture([0x6b,0x4040]);expect(vm.run().kind).toBe('end');const q=vm.finish().world.state.chnaParty!;
+   expect(q.slots.map(s=>[s.hp,s.mp,s.experience])).toEqual(Array.from({length:5},()=>[21,5,0]));
+ });
+ it('replaces first matching equipment across five original rows without recomputing stats, branches on miss',()=>{
+   const {rt,s}=fixture([0x4040]),seed=rt.seedChna(s,player,undefined,0,{party:party()});
+   const hit=rt.chnaReplaceEquipment(seed,[1,151,6,1]);expect(hit.matched).toBe(true);
+   expect(hit.result.state.chnaParty?.slots[4].equipment).toEqual([6,218,6,6,0]);
+   expect(hit.result.state.chnaParty?.slots[4].calculated).toEqual([8,6,25]);
+   const miss=rt.chnaReplaceEquipment(hit.result.state,[1,999,6,1]);expect(miss.matched).toBe(false);
+   expect(seed.chnaParty?.slots[4].equipment).toEqual([151,218,6,6,0]);
+   const ch=new Map([[0,chapter78([[0x61,1,999,6,1,0x0b,99,1,0x4040],[0x0b,42,1,0x4040]])]]);
+   const vm=new ChnaWorldSession(rt,s,ch,createScriptState(),{player,party:party()});expect(vm.run().kind).toBe('end');expect(vm.scriptDraft.flags).toEqual([42]);
+ });
+ it('translates timing and palette words, issues explicit fade/cursor/music presentation requests',()=>{
+   const {vm}=fixture([7,33,8,1,2,3,0x44,64,128,256,0x45,128,100,80,7,0x4e,0x4d,0x26,0x2c,0x4040]);
+   expect(vm.run().kind).toBe('end');const q=vm.finish().world;
+   expect(q.kind).toBe('advanced');expect(q.state.chnaPresentation?.frameDelay).toBe(33);
+   expect(q.state.chnaPresentation?.timingWords).toEqual([1,2,3]);
+   expect(q.state.chnaPresentation?.hudSuppressed).toBe(false);
+   expect(q.state.chnaPalette?.current).toEqual(Array(768).fill(0));
+   expect(q.state.chnaPresentation?.musicReleaseRequested).toBe(true);
+   expect(vm.events.filter(e=>e.kind==='presentation-request').length).toBe(4);
+ });
+});
+
+describe('Shared native CHNA audio register transaction',()=>{
+ it('retains desired current/saved configuration and emits original configure/stop requests without performing playback',()=>{
+   const {rt,s}=setup([1]);s.pendingScript={scene:4,slot:5,reference:0,cause:'instruction'};
+   const initial=Array.from({length:10},(_,i)=>100+i),next=Array.from({length:10},(_,i)=>200+i);
+   const script={...createScriptState(),audio:{current:initial,saved:initial.slice()}};
+   const vm=new ChnaWorldSession(rt,s,script78([0x2a,...next,0x2e,3,0x2b,7,40,0x4040]),script,{presentation:{frameDelay:25,defaultFrameDelay:25}});
+   expect(vm.run().kind).toBe('end');expect(vm.worldDraft.chnaPresentation?.frameDelay).toBe(40);
+   const q=vm.finish();expect(q.world.kind).toBe('advanced');expect(q.world.state.chnaPresentation?.frameDelay).toBe(25);
+   expect(q.world.state.chnaAudio).toEqual({current:initial,saved:initial});
+   expect(q.script?.audio).toEqual(q.world.state.chnaAudio);
+   expect(vm.events.filter(e=>e.kind==='presentation-request')).toEqual([
+     {kind:'presentation-request',opcode:0x2a,words:next,service:'music-configure'},
+     {kind:'presentation-request',opcode:0x2e,words:[3],service:'sample-release'},
+     {kind:'presentation-request',opcode:0x2b,words:initial,service:'music-configure'}
+   ]);
+   expect(s.chnaAudio).toBe(undefined);expect(script.audio.current).toEqual(initial);
+ });
+});

@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "skipLibCheck": true,
+    "outDir": "../.lsk-check",
+    "rootDir": "..",
+    "types": []
+  },
+  "include": [
+    "../src/core/YjDecode.ts",
+    "../src/core/resource/*.ts",
+    "../src/core/graphics/*.ts",
+    "../src/core/scene/*.ts",
+    "../src/core/script/*.ts",
+    "../src/core/save/*.ts",
+    "../src/core/item/*.ts",
+    "../src/core/battle/*.ts",
+    "../src/core/time/*.ts",
+    "../src/compat/**/*.ts"
+  ]
+}

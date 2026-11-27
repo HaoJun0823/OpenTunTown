@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenTunTown · 场景实验室</title>
+<style>
+:root{color-scheme:dark;--ink:#e5eadf;--muted:#9caaa1;--line:#38483f;--panel:#1a2923;--bg:#101b17;--accent:#e8c27f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+header{padding:22px 30px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:18px;align-items:center}
+.brand{letter-spacing:.15em;text-transform:uppercase;color:var(--accent);font-size:11px;font-weight:750}
+h1{font-size:26px;margin:4px 0;line-height:1.2}p{margin:0;color:var(--muted)}.tag{border:1px solid var(--line);border-radius:5px;padding:5px 10px;font-size:12px;color:var(--accent)}
+main{display:grid;grid-template-columns:282px minmax(0,1fr);min-height:calc(100vh - 110px)}
+aside{background:var(--panel);border-right:1px solid var(--line);padding:20px}
+section{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:16px}
+h2{font-size:12px;color:var(--accent);letter-spacing:.06em;margin:0 0 9px}
+label{display:block;font-size:12px;color:var(--muted);margin:7px 0 4px}
+button,input,select{color:var(--ink);background:#14221c;border:1px solid var(--line);border-radius:5px;padding:7px;font:inherit;min-width:0}button{cursor:pointer;touch-action:none}button:hover{border-color:var(--accent)}
+input[type=file],select{width:100%}input[type=file]{font-size:11px}input[type=file]::file-selector-button{background:#34453a;color:var(--ink);border:0;border-radius:3px;padding:5px;margin-right:5px}
+.small{font-size:11px;line-height:1.6;color:var(--muted)}.file-list{margin-top:8px;overflow-wrap:anywhere}
+details{margin:10px 0}summary{color:var(--muted);font-size:12px;cursor:pointer}
+.check{display:flex;align-items:center;gap:5px;margin-top:10px}.check input{accent-color:var(--accent)}
+.pad{display:grid;grid-template-columns:repeat(3,44px);gap:6px;justify-content:center;margin-top:10px}.pad button{height:38px;font-size:18px}.pad button:first-child{grid-column:2}
+.pad button:nth-child(2){grid-column:1}
+.workspace{min-width:0;padding:22px 26px;display:flex;flex-direction:column;gap:14px}
+.topbar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.topbar h2{color:var(--ink);font-size:21px;letter-spacing:0;margin:0}
+.actions{display:flex;gap:8px;align-items:center}.actions select{width:auto}
+.stage{overflow:auto;background:#080f0c;border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;justify-content:flex-start}
+canvas{display:block;flex-shrink:0;image-rendering:pixelated;width:960px;height:600px;outline:none}
+#status{border-left:3px solid var(--accent);background:var(--panel);padding:9px 12px;border-radius:0 5px 5px 0}#status.error{border-color:#ec927f;color:#ffc8b8}
+.metrics{display:flex;gap:22px;flex-wrap:wrap;border:1px solid var(--line);border-radius:6px;padding:9px 13px}
+.metrics div{color:var(--muted);font-size:11px}.metrics strong{display:block;color:var(--ink);font:14px ui-monospace,monospace}
+#debug{font:11px/1.6 ui-monospace,monospace;color:var(--muted)}
+footer{font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:900px){main{grid-template-columns:235px minmax(0,1fr)}.workspace{padding:12px}canvas{max-width:none}.stage{padding:8px}}
+@media(max-width:640px){main{grid-template-columns:1fr}aside{border-right:0}header{padding:16px}header .tag{display:none}.workspace{padding:12px}}
+
+.script-panel{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:16px}
+.script-panel .topbar h2{font-size:16px}
+.script-controls{display:grid;grid-template-columns:minmax(100px,1fr) minmax(90px,110px) auto;align-items:end;gap:10px}
+.script-controls input{width:100%}
+.script-result{margin-top:12px;border:1px solid var(--line);border-radius:5px;background:#101b17;padding:10px;max-height:320px;overflow:auto;color:#d0ddd2;font:12px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.instruction{border-top:1px solid var(--line);padding:6px 0}.instruction small{color:var(--muted)}.instruction.unsupported{color:#e8c27f}
+.font-sample{width:auto;height:30px;max-width:100%;margin:6px 0;object-fit:contain;object-position:left;image-rendering:pixelated;background:transparent}.branch-actions{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.branch-actions button{font-size:11px}.instruction .dialogue{font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);margin:4px 0;white-space:pre-wrap}
+@media(max-width:640px){.script-controls{grid-template-columns:1fr 1fr}.script-controls button{grid-column:1/-1}}
+
+.vm-panel{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+.vm-panel .brand{font-size:10px}
+.vm-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:14px 0}
+.vm-controls input{width:120px}
+.vm-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.vm-stats>div{border:1px solid var(--line);padding:10px;border-radius:5px}
+.vm-stats span{display:block;font-size:11px;color:var(--muted)}
+.vm-stats strong{display:block;font-size:16px;margin-top:4px;overflow-wrap:anywhere}
+.vm-card{background:#12201a;border:1px solid var(--line);padding:13px;border-radius:6px;margin-top:8px}
+#vm-event .dialogue{white-space:pre-wrap;color:var(--ink);line-height:1.8;margin:10px 0}
+#vm-event .branch-actions button{font-size:13px;text-align:left}
+#vm-event .branch-actions button:hover{background:#315448}
+#vm-trace{white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;font-size:11px;color:var(--muted)}
+button:disabled{opacity:.48;cursor:default}
+.world-inspector{border:1px solid var(--line);padding:8px 12px;border-radius:6px}#world-diff{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);font-size:11px}
+
+.save-panel{border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--panel);display:grid;gap:10px}
+.save-panel h2{font-size:16px}.save-panel .brand{font-size:10px}
+.save-actions{display:flex;align-items:end;gap:10px;flex-wrap:wrap}
+.save-actions>div{min-width:200px;flex:1}
+#dos-info{background:#101b17;border:1px solid var(--line);border-radius:5px;padding:10px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;color:var(--muted);line-height:1.6}
+#save-status{white-space:pre-wrap;overflow-wrap:anywhere}.save-panel .error{color:#f2ab8f}
+
+.item-panel h3{font-size:14px;margin:0}
+#item-result{white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;font-size:12px;color:var(--muted)}
+.equipment-row{border-top:1px solid var(--line);padding:8px 0;font-size:12px}
+.equipment-row p{margin:4px 0;color:var(--muted);overflow-wrap:anywhere}
+
+#battle-panel h3{font-size:14px;margin:4px 0 0}#battle-request{border-left:2px solid #d9b66c;padding-left:9px}
+.battle-row{border-top:1px solid var(--line);padding:8px 0;font-size:12px}
+.battle-row p{margin:5px 0;color:var(--muted);overflow-wrap:anywhere}
+.battle-row progress{width:min(280px,72%);height:10px;accent-color:#80c9ac}
+.gauge-value{color:var(--ink);font-variant-numeric:tabular-nums;font-size:11px}
+#battle-math{white-space:pre-wrap;overflow-wrap:anywhere;background:#101b17;border:1px solid var(--line);padding:10px;font-size:12px;color:var(--muted)}
+
+#hit-trace{white-space:pre-wrap;overflow-wrap:anywhere;background:#101b17;border:1px solid var(--line);padding:10px;font-size:12px;color:var(--muted)}
+#hit-panel .battle-row progress{accent-color:#d9b66c}
+
+#rt-roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#rt-roster h3{font-size:14px;margin:6px 0}
+.rt-actor{border:1px solid var(--line);border-radius:6px;padding:8px;margin:7px 0;font-size:12px}
+.rt-actor p{margin:5px 0;color:var(--muted);overflow-wrap:anywhere}
+.rt-actor progress{display:block;width:100%;height:8px;accent-color:#80c9ac}
+.rt-actor progress.rt-hp{accent-color:#d9b66c}.rt-inactive{opacity:.58}
+#rt-log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:350px;overflow:auto;font-size:12px;color:var(--muted)}
+@media(max-width:650px){#rt-roster{grid-template-columns:1fr}}
+
+#install-warnings{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0}
+.actions{flex-wrap:wrap}.actions button,.stage-controls button{touch-action:manipulation}
+#game-stage{display:flex;flex-direction:column;align-items:center;gap:10px;overflow:visible}
+.stage-picture{width:100%;min-width:0;overflow:auto;display:block;text-align:center}
+#screen{margin:0 auto;image-rendering:pixelated;width:100%;height:auto;aspect-ratio:8/5}
+#screen[data-filter=smooth]{image-rendering:auto}
+#game-stage[data-zoom=fit] #screen{max-width:1280px;width:100%;height:auto}
+.stage-controls{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
+.stage-controls button{min-width:42px;min-height:42px}.stage-controls button[data-key]{touch-action:none}
+.stage-hint{text-align:center}
+body.focus-view-open{overflow:hidden}
+#game-stage.focus-view{position:fixed;inset:0;z-index:1000;margin:0;border:0;border-radius:0;background:#080f0c;padding:12px;display:flex;justify-content:center;align-items:center}
+#game-stage.focus-view .stage-picture{width:100%;flex:0 1 auto;overflow:hidden}
+#game-stage.focus-view #screen{width:min(100%,calc((100vh - 132px)*1.6))!important;height:auto!important;max-width:none!important}
+@supports(height:100dvh){#game-stage.focus-view #screen{width:min(100%,calc((100dvh - 132px)*1.6))!important}}
+[hidden]{display:none!important}
+@media(max-width:640px){.workspace{min-width:0}.actions{width:100%;gap:6px}.actions button{font-size:12px}.stage-hint{font-size:10px}.save-actions>div{min-width:min(200px,100%)}#rt-roster{grid-template-columns:1fr}}
+
+.rt-settlement{border:1px solid var(--line);border-radius:6px;padding:10px}
+#rt-settlement{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 ui-monospace,monospace;color:var(--muted);margin:6px 0}
+.wave-panel{border:1px solid var(--line);border-radius:8px;padding:12px;margin:12px 0}.wave-panel .actions{align-items:center;flex-wrap:wrap}.wave-panel h3{margin:0 0 6px}#explicit-animation{overflow-wrap:anywhere}
+#web-party-state{white-space:pre-wrap;overflow-wrap:anywhere}
+#campaign-talk-strip[hidden]{display:none}
+#campaign-talk-strip{width:100%;border:1px solid #56684c;background:#16241d;border-radius:7px;padding:12px 16px;margin-top:8px}
+#campaign-speaker{color:var(--accent);font-weight:650;font-size:12px}
+#campaign-line{color:var(--ink);font-size:16px;white-space:pre-wrap;line-height:1.65;margin:6px 0 10px;min-height:26px}
+#campaign-talk-strip .branch-actions{display:flex;gap:8px;flex-wrap:wrap}
+#campaign-equipment{margin-top:14px;padding:12px;border:1px solid #53644e;border-radius:8px;background:#18251d}
+#campaign-equipment h3{font-size:14px;margin:0 0 8px;color:var(--accent)}
+#campaign-equipment p{margin:6px 0 10px}
+
+#movie-dialog{width:min(720px,92vw);max-height:92vh;overflow:auto;padding:18px;border:1px solid #8d9278;border-radius:12px;background:#18231e;color:#f2ead5;box-sizing:border-box}
+#movie-dialog::backdrop{background:rgba(6,12,9,.86)}
+#movie-dialog h2{margin:0 0 8px;font-size:18px}
+#movie-screen{width:100%;height:auto;aspect-ratio:8/5;image-rendering:pixelated;display:block;background:black;border-radius:5px}
+#movie-caption{min-height:3.2em;white-space:pre-wrap;margin:10px 0;font-size:16px;line-height:1.55}
+#movie-detail{min-height:2em;font-size:12px;color:#c6cdbb}
+#movie-progress-bar{width:100%;accent-color:#d4bd87}
+#movie-dialog .branch-actions{margin-top:10px}
+.pda-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px;margin:10px 0}.pda-groups>div{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #b6b6a0;padding:6px;border-radius:5px}.pda-groups span{font-size:12px}.pda-groups button{padding:4px 10px}#pda-material{max-width:100%}#campaign-pda details p{margin:3px 0}
+</style></head>
+<body>
+<header><div><div class="brand">OpenTunTown / Reverse Engineering Lab · 50</div><h1>阿猫阿狗 · 场景实验室</h1><p>正版资源本地加载 · 连续任务、首场战斗及 V3 存档。</p></div><span class="tag">EXPERIMENTAL · NOT FULL GAME</span></header>
+<main><aside>
+<section><h2>01 / 本地资源</h2><label for="folder">选择解压后的 TunTown 文件夹</label><input id="folder" type="file" webkitdirectory multiple>
+<label for="install-zip">或选择正版资源 ZIP（无需预先解压）</label><input id="install-zip" type="file" accept=".zip,application/zip">
+<p id="install-source" class="small" aria-live="polite">尚未选择安装目录</p><p id="install-progress" class="small" aria-live="polite"></p>
+<pre id="install-warnings" class="small"></pre><p id="file-list" class="small file-list">○ MAPA.EXE　○ MAPZ.EXE　○ SMMAP.LSK　○ WSK.LSK</p>
+<details><summary>或逐个选择四个文件</summary>
+<label for="mapa">MAPA.EXE</label><input id="mapa" type="file" accept=".exe">
+<label for="mapz">MAPZ.EXE</label><input id="mapz" type="file" accept=".exe">
+<label for="smmap">MAP/SMMAP.LSK</label><input id="smmap" type="file" accept=".lsk">
+<label for="wsk">WSK/WSK.LSK</label><input id="wsk" type="file" accept=".lsk">
+</details><label for="chapter-files">可选：CHNA*.EXE / CHAIN.DSK</label><input id="chapter-files" type="file" multiple accept=".exe,.dsk"><p class="small">文件仅在浏览器内存中读取，不执行原 EXE，也不联网。</p></section>
+<section><h2>02 / 场景入口</h2><label for="scene">MAPA 场景索引</label><select id="scene" disabled><option>请先加载本地资源</option></select>
+<label class="check"><input id="collision" type="checkbox">显示碰撞调试层</label>
+<label class="check"><input id="animate-npc" type="checkbox" checked>播放可解码 NPC 动画</label>
+<label class="check"><input id="triggers" type="checkbox">显示原版触发区域</label>
+<label class="check"><input id="auto-script" type="checkbox">自动运行进入的剧情区域（实验）</label>
+<label class="check"><input id="auto-portal" type="checkbox" checked>进入门口自动切换场景</label><button id="reset" type="button" style="width:100%">回到入口 · R</button></section>
+<section><h2>03 / 角色移动</h2><p class="small">方向键 / WASD，或触屏方向按钮。移动为 8 像素图块步进。</p><div class="pad"><button data-key="ArrowUp" aria-label="向上">↑</button><button data-key="ArrowLeft" aria-label="向左">←</button><button data-key="ArrowDown" aria-label="向下">↓</button><button data-key="ArrowRight" aria-label="向右">→</button></div></section>
+<p class="small">已接入原版地图、部分动画、剧情及战斗实验；不是完整可通关版本。文件夹或 ZIP 从同一安装根目录加载，资源不上传。</p>
+</aside><div class="workspace">
+<div class="topbar"><div><h2 id="scene-name">等待进入木桶镇</h2><p id="map-info" class="small">320 × 200 · Indexed color viewport</p></div><div class="actions"><label for="zoom" style="margin:0">缩放</label><select id="zoom"><option value="fit" selected>适应屏幕</option><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option><option value="6">6×</option></select><label for="pixel-filter" style="margin:0">画面</label><select id="pixel-filter"><option value="pixel" selected>锐利像素</option><option value="smooth">平滑插值</option></select><button type="button" id="focus-view">大屏模式</button><button type="button" id="export-frame">导出 4× PNG</button></div></div>
+<div class="stage" id="game-stage" data-zoom="fit">
+<div class="stage-picture"><canvas id="screen" width="320" height="200" tabindex="0" aria-label="游戏场景"></canvas></div>
+<div class="stage-controls"><button data-key="ArrowLeft" aria-label="向左">←</button><button data-key="ArrowUp" aria-label="向上">↑</button><button data-key="ArrowDown" aria-label="向下">↓</button><button data-key="ArrowRight" aria-label="向右">→</button><button id="stage-talk" type="button">交互 / E</button><button id="stage-search" type="button" disabled hidden>调查 / F</button><button id="exit-focus" type="button" hidden>退出大屏 / Esc</button></div>
+<div id="campaign-talk-strip" hidden><div id="campaign-speaker"></div><p id="campaign-line" aria-live="polite"></p><div class="branch-actions"><button id="campaign-next" type="button">继续 / E</button><button id="campaign-cancel-talk" type="button">取消对白</button></div></div>
+<p class="small stage-hint">原版 320 × 200 · 保留像素比例，4× 导出为 1280 × 800；平滑模式仅插值，不重绘素材。</p></div>
+<div class="metrics"><div>Tile position<strong id="position">—</strong></div><div>Movement<strong id="motion">Ready</strong></div><div>Viewport<strong>320 × 200</strong></div></div>
+<div id="status" role="status">请选择原版 TunTown 文件夹，或逐个加载四个文件。</div><div id="debug"></div>
+<details class="world-inspector"><summary>场景运行时记录</summary><p id="world-status" class="small">尚未加载</p><pre id="world-diff">尚未加载</pre></details>
+<section class="save-panel">
+  <div class="topbar"><div><div class="brand">SAVE / RESTORE</div><h2>原版存档与 Web 快照</h2><p class="small">仅读取原文件；DOS 部分恢复与 Web JSON 存档是不同格式。V3 连续游戏恢复仅需匹配的原版资源，无需 SM/MA。</p></div></div>
+  <label for="dos-files">选择同编号 SM*.SAV + MA*.SAV（完整目录中会自动检测）</label>
+  <input id="dos-files" type="file" multiple accept=".sav">
+  <pre id="dos-info">尚未载入存档</pre>
+  <div class="save-actions"><button id="resume-dos" disabled type="button">从 DOS 存档部分恢复</button><button id="return-original" disabled type="button">返回原始实验地图</button></div>
+  <div class="save-actions"><button id="export-checkpoint" disabled type="button">导出 Web 存档 JSON</button><div><label for="import-checkpoint">读取 Web JSON 存档</label><input id="import-checkpoint" type="file" accept=".json,application/json" disabled></div></div>
+  <p class="small" id="save-status" aria-live="polite">先选择原版资源。不会写回 DOS 存档。</p>
+</section>
+<section class="save-panel item-panel">
+  <div class="brand">ITEM / EQUIPMENT</div><h2>原版道具与装备</h2>
+  <p id="item-info" class="small">读取 MAPZ 后自动建立目录。</p>
+  <div class="save-actions"><div><label for="item-id">原版定义 ID</label><input type="number" id="item-id" min="0" max="530" value="151"></div><button id="item-read" type="button">读取定义</button></div>
+  <h3 id="item-title">尚未读取</h3><p id="item-description"></p>
+  <details><summary>原始属性与解释器指令</summary><pre id="item-result"></pre></details>
+  <h3>原版存档装备计算对照（只读）</h3><p class="small">五组保存槽不等于五位当前队员。属性字段暂保留原始顺序，未猜测战斗含义。</p>
+  <div id="equipment-result"></div>
+</section>
+<section class="save-panel" id="battle-panel">
+  <div class="brand">BATTLE / ORIGINAL DATA</div><h2>战斗初始化与行动实验室</h2>
+  <p id="battle-info" class="small">完整目录可自动读取 ORC.EXE，也可单独选择。</p>
+  <p class="small" id="battle-request"></p>
+  <label for="orc-file">原版 ORC.EXE（数据读取，不执行 DOS 程序）</label>
+  <input type="file" id="orc-file" accept=".exe">
+  <div class="save-actions"><div><label for="battle-id">战斗定义 ID</label><input type="number" id="battle-id" value="1" min="0" max="172"></div><button type="button" id="battle-read">读取战斗</button></div>
+  <div class="save-actions"><div><label for="battle-cap">实验行动槽上限</label><input type="number" id="battle-cap" value="999" min="2" max="65535"></div><div><label for="battle-remainder">指定初始随机余数</label><input type="number" id="battle-remainder" value="0" min="0"></div><button type="button" id="battle-reset">初始化实验槽</button></div>
+  <p class="small">行动槽使用原版整数算法；假定角色处于允许增长的空闲状态。上限和随机余数为实验输入，不还原完整 RNG 与行动调度。</p>
+  <div class="save-actions"><button type="button" id="battle-tick">推进 1 tick</button><button type="button" id="battle-tick60">推进 60 ticks</button></div>
+  <p id="battle-message" class="small" aria-live="polite"></p><div id="battle-roster"></div>
+  <h3>普通攻击数值实验</h3>
+  <label for="battle-attacker">使用原版敌方定义</label><select id="battle-attacker"></select>
+  <div class="save-actions"><div><label for="battle-defense">实验目标防御</label><input type="number" id="battle-defense" min="0" value="4"></div><div><label for="battle-mask">实验目标效果位（可用 0x 十六进制）</label><input id="battle-mask" value="0x00000000"></div></div>
+  <label class="check"><input id="battle-double" type="checkbox">指定已满足原版攻击翻倍分支（不模拟触发概率）</label>
+  <pre id="battle-math"></pre>
+  <p class="small">上方是旧版局部算法；下方新增独立普通攻击及生命值实验。剧情仍在战斗入口暂停。</p>
+</section>
+<section class="save-panel" id="hit-panel">
+  <div class="brand">BATTLE / PHYSICAL HIT</div><h2>原版随机流与单次攻击</h2>
+  <p id="rng-info" class="small">等待 TunTown.EXE</p>
+  <label for="rng-file">选择原版 TunTown.EXE（仅读取重定位数据，不执行程序）</label><input id="rng-file" type="file" accept=".exe">
+  <label for="wave-file">可选：原版 WAV/WAV.LSK（文件夹/ZIP 自动选择）</label><input id="wave-file" type="file" accept=".lsk">
+  <p class="small">使用真实 ORC 敌方定义和原版 SM 保存属性槽，建立独立的普通攻击实验。它不是当前地图的完整参战队伍；不写回存档、世界或剧情。</p>
+  <div class="save-actions"><div><label for="hit-party-slot">存档属性槽</label><select id="hit-party-slot"></select></div><div><label for="hit-enemy-slot">当前战斗敌方定义</label><select id="hit-enemy-slot"></select></div></div>
+  <div class="save-actions"><div><label for="hit-cursor">随机游标（初始取 SM 保存值）</label><input id="hit-cursor" type="number" min="0" max="8188" step="4" value="0"></div><button id="hit-reset" type="button">重置独立实验</button></div>
+  <p class="small">随机流使用 LE 声明地址布局，DOS 实际加载地址尚待验证。初始计数器为0，假定普通空闲状态；不推进真实 AI 或攻击动画。</p>
+  <p id="hit-status" aria-live="polite" class="small"></p><p id="hit-rng" class="small"></p><div id="hit-actors"></div>
+  <div class="save-actions"><button id="hit-party-attack" type="button">存档角色攻击</button><button id="hit-enemy-attack" type="button">敌方攻击</button><button id="hit-settle" type="button">提交待更新 HP</button></div>
+  <pre id="hit-trace"></pre>
+  <p class="small">只支持行动标志 84000000 的普通物理攻击；保留原版闪避、效果位、随机附加值、待提交 HP 和击倒位的数值路径。特殊状态、道具、计时、反应动画与胜负回调未迁移。</p>
+</section>
+<section class="save-panel" id="runtime-panel">
+  <div class="brand">BATTLE / ROSTER RUNTIME</div><h2>多角色战斗运行时</h2>
+  <p class="small">以 SM 保存的五个队伍槽为投影，绑定当前场景中的 ORC 敌人。初始化按原版五槽顺序消耗随机数，再执行槽位交换。仅支持普通状态和普通攻击；敌方 AI 可按原版生命值、概率字段和七个库存槽选择行动；支持有限的单目标道具效果，遇到未迁移分支停止。</p>
+  <div class="save-actions"><div><label for="rt-cursor">初始化随机游标</label><input id="rt-cursor" type="number" value="0" min="0" max="8188" step="4"></div><button type="button" id="rt-start">初始化 / 重置多角色实验</button></div>
+  <label class="check"><input id="rt-ai" type="checkbox" checked>初始化时使用原版 AI（取消勾选为上一版强制普通攻击对照）</label>
+  <p id="rt-status" class="small" aria-live="polite"></p><p id="rt-summary" class="small"></p>
+  <div id="rt-roster"></div><p id="rt-ready"></p><p id="rt-outcome" class="small"></p>
+  <div class="rt-settlement"><h3>战后结算投影</h3><pre id="rt-settlement"></pre>
+  <button id="rt-story-preview" type="button" disabled>继续原版战后剧情</button>
+  <p class="small">仅当前剧情请求及原版AI子集实际完成的普通战斗可接续。只有主动开启的已验证胜利实验能在 @@ 后提交；其他路径仍撤销。</p></div>
+  <div class="save-actions"><button id="rt-tick" type="button">推进 1 tick</button><button id="rt-next" type="button">推进至下一次就绪</button></div>
+  <div class="save-actions"><div><label for="rt-target">选择敌方目标</label><select id="rt-target"></select></div><button type="button" id="rt-party">队伍普通攻击</button><button type="button" id="rt-enemy">敌方普通攻击</button><button id="rt-tactics-48" type="button" disabled>辅助战术：执行至多10次行动</button>
+<button type="button" id="rt-complete">完成行动 / 提交 HP</button></div>
+  <div class="save-actions"><div><label for="rt-ally">道具目标（存活队友）</label><select id="rt-ally"></select></div><button id="rt-bandage" type="button" disabled>使用繃帶</button></div>
+  <details><summary>初始化及行动追踪</summary><pre id="rt-log"></pre></details>
+  <p class="small">行动依序、逐步完成；撤退/延迟、群体技能、异常状态及未确认效果安全停止。尚未迁移实际走位、完整 AI、特效和 DOS 清理过程。结果码仅供对照，不会恢复正式剧情或修改存档。</p>
+</section>
+<div class="script-panel">
+<div class="topbar"><div><h2>原版剧情检查器</h2><p id="script-info" class="small">加载完整游戏文件夹可读取章节与字体。</p></div><div class="actions"><button id="inspect-nearby" type="button">只读检查</button><button id="talk-nearby" type="button">E · 执行附近对白</button></div></div>
+<p id="trigger-status" class="small" style="margin:9px 0">等待场景</p>
+<div class="script-controls"><div><label for="chapter">章节</label><select id="chapter"><option value="">未加载</option></select></div><div><label for="script-id">脚本索引</label><input id="script-id" type="number" min="0" max="1699" value="71" step="1"></div><button id="read-script" type="button">读取原版脚本</button></div>
+<div id="script-result" class="script-result">只读预览；不会运行剧情指令或改变游戏状态。</div>
+<div id="vm-panel" class="vm-panel">
+  <div class="topbar"><div><div class="brand">SCRIPT VM / EXECUTION</div><h2>剧情执行实验室</h2><p class="small">用原版 CHNA 字节码运行对白、选项、金钱与状态指令。手动运行独立脚本；E 键执行时绑定当前场景。正常结束才提交实验状态。</p></div><button type="button" id="vm-example">运行鞋店示例 · 1/71</button></div>
+  <div class="wave-panel">
+<h3>原版音效试听</h3><p id="wave-info" class="small"></p>
+<div class="actions"><label for="wave-id">音效编号</label><input id="wave-id" type="number" min="1" value="12" style="width:82px">
+<button id="wave-play" type="button">试听</button><button id="wave-stop" type="button">停止</button>
+<label for="wave-volume">音量</label><input id="wave-volume" type="range" min="0" max="100" value="50">
+<label class="check"><input id="wave-script" type="checkbox">启用脚本音效预览</label></div>
+<audio id="wave-audio" preload="none"></audio><p id="wave-status" class="small" aria-live="polite"></p>
+<p class="small">音效直接来自本地 WAV.LSK，支持独立指定通道的样本预览，不包含原版音乐或完整AIL调度。</p></div>
+<div class="wave-panel"><h3>已提交 Web 队伍状态</h3><pre id="web-party-state" class="small"></pre>
+<p class="small">入口498（原版配对存档）及旧入口78的战斗1普通胜利可提交；保留原版数据文件，Web JSON 独立保存。其他战斗继续预览。</p></div>
+<div class="wave-panel"><h3>原版战前演出实验</h3>
+<p class="small">先恢复原版存档498，再启动本轮预览。仅临时设置旗标315，未完成真实前置任务；不会写回剧情。三名已恢复演员按受限原版直线路径及动画规则推进；普通胜利可重演至原脚本 @@ 并验证奖励和恢复，全部撤销。</p>
+<div class="actions"><button id="vm-cinematic" type="button">完整胜利重演：区域242 → 战斗1 → @@</button><label class="check"><input id="cinematic-auto" type="checkbox">自动推进剧情帧（预览节奏）</label></div>
+<div class="actions"><button id="vm-introduction" type="button">初识大米 → 实验室 → 入队 → 首场战斗</button></div>
+<p class="small">初识无需原存档，使用原场景216、记录61和主角(102,21)。原脚本自行设置309并正常结束，再逐格进入区域16，继承状态并启动原搬运任务。本版完成原战斗1胜利后，可提交为独立 V3 连续游戏，导出队伍、战后属性、任务旗标及地图修改；重新载入后继续原街道移动。本版新增約翰的路双向出口、原路标事件和返基地前置路线；原物品、装备、NPC及V3存档继续保留。首次招募仍需只读SM/MA招募表；V3恢复不需要。</p>
+<div class="actions"><button id="vm-recruitment" type="button">重演原版大米入队（区域15 → @@）</button></div>
+<p class="small">需加载匹配 SM/MA 以读取初始数值，并处于原始地图基线。使用原场景216的区域15位置、临时309/310与记录71；原脚本自行设置315。若已载入 MAPW.EXE，完成入队后可继承实际结果，继续运行原版行为381。不会修改原存档或正式Web状态。</p>
+<p class="small" id="errand-state">—</p><p class="small" id="recruitment-state">—</p><p class="small" id="cinematic-state">—</p><p class="small" id="cinematic-path">—</p></div>
+<p class="small">原版场景文字（相对坐标预览）：<span id="scene-captions">—</span></p><p class="small">显式动画游标：<span id="explicit-animation">—</span></p>
+<div class="vm-controls"><button type="button" id="vm-battle1-replay">战斗1（不保存预览）</button><button type="button" id="vm-battle1-commit">从保存场景接续战斗1（可保存）</button><button type="button" id="vm-run">执行上方所选章节 / 索引</button><button type="button" id="vm-run-scene">在当前场景执行所选脚本（实验）</button><div><label for="vm-seed">实验初始金钱</label><input id="vm-seed" type="number" value="1000" min="0" max="99999"></div><button type="button" id="vm-reset">重置金钱与场景状态</button><button type="button" id="vm-cancel" disabled>取消本轮</button></div>
+  <div class="vm-stats"><div><span>已提交余额</span><strong id="vm-money">1000</strong></div><div><span>独立记录 ID / 原版文字</span><strong id="vm-records">—</strong></div><div><span>普通道具与数量</span><strong id="vm-inventory">—</strong></div><div><span>事件标志数 · 变量</span><strong id="vm-flags">0</strong></div></div>
+  <p id="vm-draft" class="small"></p><p class="small">音频配置（原始 5 个资源 ID + 5 个参数，仅状态）：<span id="vm-audio">—</span></p>
+  <div class="vm-card"><p id="vm-source" class="small">尚未开始</p><div id="vm-event" aria-live="polite">先载入完整游戏文件夹，再运行鞋店示例。</div></div>
+  <details><summary>查看真实指令执行轨迹</summary><pre id="vm-trace"></pre></details>
+</div>
+</div>
+<footer>ENGINE LAB / MAPA · MAPZ · SMMAP · WSK — DOS 存档只读、部分恢复；Web JSON 可读写实验状态。原版时序、全部实体与队伍尚未恢复。</footer>
+</div></main>
+
+<dialog id="movie-dialog" aria-labelledby="movie-heading">
+  <h2 id="movie-heading">約翰的路 · 原版剧情动画197</h2>
+  <p class="small" id="movie-summary">V0003.LSK · 320 × 200 · 原197完整事务 · 正常结束才提交</p>
+  <canvas id="movie-screen" width="320" height="200"></canvas>
+  <p id="movie-caption" aria-live="polite"></p>
+  <p id="movie-detail" class="small"></p>
+  <progress id="movie-progress-bar" value="0" max="471"></progress>
+  <p id="movie-progress" class="small"></p>
+  <div class="branch-actions">
+    <button type="button" id="movie-play">播放 / 继续</button>
+    <button type="button" id="movie-step">单步</button>
+    <button type="button" id="movie-restart">从头播放</button>
+    <button type="button" id="movie-continue" disabled>继续返基地（原27 TS）</button>
+    <button type="button" id="movie-close">取消并返回</button>
+  </div>
+  <p class="small">保留原帧、原对白及原音效调用；Web播放节奏与字幕布局是近似呈现，原XMI、DOS色板寄存器和实时调度仍为待迁移部分。</p>
+</dialog>
+<script type="module" src="/src/demo/main.ts"></script>
+</body></html>

@@ -1,0 +1,105 @@
+{
+  "policy": "Read-only evidence from actual pre-197 state. The isolated VM draft is not a completed campaign transaction.",
+  "region": 197,
+  "scene": 201,
+  "entryOffset": 14543,
+  "currentFlags": [
+    46,
+    50,
+    141,
+    154,
+    309,
+    310,
+    311,
+    525,
+    730,
+    841,
+    842,
+    1078
+  ],
+  "event": {
+    "kind": "stopped",
+    "reason": "Unsupported opcode 0x26 at chapter 1:0x38dd"
+  },
+  "trace": [
+    {
+      "chapter": 1,
+      "offset": 14543,
+      "opcode": 12,
+      "detail": "Flag 525: true -> 0x38d7"
+    },
+    {
+      "chapter": 1,
+      "offset": 14551,
+      "opcode": 11,
+      "detail": "Flag 525 = false"
+    },
+    {
+      "chapter": 1,
+      "offset": 14557,
+      "opcode": 38,
+      "detail": "Operand/control-flow semantics not migrated"
+    }
+  ],
+  "draftFlags": [
+    46,
+    50,
+    141,
+    154,
+    309,
+    310,
+    311,
+    730,
+    841,
+    842,
+    1078
+  ],
+  "committedUnchanged": true,
+  "flag504SetterCandidate": [
+    {
+      "kind": "command",
+      "opcode": 28,
+      "offset": 15741,
+      "operands": [
+        1,
+        23
+      ],
+      "name": "Set entity animation",
+      "nextOffset": 15747
+    },
+    {
+      "kind": "command",
+      "opcode": 7,
+      "offset": 15747,
+      "operands": [
+        50
+      ],
+      "name": "Set runtime value 575F1",
+      "nextOffset": 15751
+    },
+    {
+      "kind": "command",
+      "opcode": 21,
+      "offset": 15751,
+      "operands": [
+        166,
+        32776,
+        435,
+        17
+      ],
+      "name": "Patch scene/entity record",
+      "nextOffset": 15761
+    },
+    {
+      "kind": "command",
+      "opcode": 11,
+      "offset": 15761,
+      "operands": [
+        504,
+        1
+      ],
+      "name": "Set event flag",
+      "nextOffset": 15767
+    }
+  ]
+}

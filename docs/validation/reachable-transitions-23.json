@@ -1,0 +1,96 @@
+[
+  {
+    "scene": 478,
+    "name": "鬼屋中庭",
+    "start": {
+      "x": 3,
+      "y": 21
+    },
+    "position": {
+      "x": 0,
+      "y": 21
+    },
+    "keys": [
+      "ArrowLeft",
+      "ArrowLeft",
+      "ArrowLeft"
+    ],
+    "script": 110,
+    "dialogues": 0,
+    "firstText": "",
+    "destination": 479,
+    "trace": [
+      {
+        "chapter": 1,
+        "offset": 27261,
+        "opcode": 12,
+        "detail": "Flag 144: false"
+      },
+      {
+        "chapter": 1,
+        "offset": 27267,
+        "opcode": 39,
+        "detail": "Scene transition -> 479 · chapter 1"
+      },
+      {
+        "chapter": 1,
+        "offset": 27271,
+        "opcode": 16448,
+        "detail": "@@"
+      }
+    ],
+    "result": "end"
+  },
+  {
+    "scene": 599,
+    "name": "基地秘道",
+    "start": {
+      "x": 8,
+      "y": 3
+    },
+    "position": {
+      "x": 8,
+      "y": 2
+    },
+    "keys": [
+      "ArrowUp"
+    ],
+    "script": 784,
+    "dialogues": 0,
+    "firstText": "",
+    "destination": 591,
+    "trace": [
+      {
+        "chapter": 7,
+        "offset": 58395,
+        "opcode": 16,
+        "detail": "Jump -> 0x4b0"
+      },
+      {
+        "chapter": 12,
+        "offset": 3402,
+        "opcode": 12,
+        "detail": "Flag 663: false"
+      },
+      {
+        "chapter": 12,
+        "offset": 3408,
+        "opcode": 12,
+        "detail": "Flag 662: false"
+      },
+      {
+        "chapter": 12,
+        "offset": 3414,
+        "opcode": 39,
+        "detail": "Scene transition -> 591 · chapter 2"
+      },
+      {
+        "chapter": 12,
+        "offset": 3418,
+        "opcode": 16448,
+        "detail": "@@"
+      }
+    ],
+    "result": "end"
+  }
+]

@@ -1,0 +1,2936 @@
+{
+  "policy": "Full original campaign through V36 approach, then actual adjacent region101/197 branch in an isolated draft and a read-only audiovisual projection of the original 197 prefix. No quest commit or TS transition.",
+  "sourceScene": 201,
+  "player": {
+    "x": 60,
+    "y": 26,
+    "direction": 6,
+    "animation": 23
+  },
+  "sourceWalked": 375,
+  "sourceTransfers": 11,
+  "trigger": {
+    "sceneId": 201,
+    "x": 61,
+    "y": 26
+  },
+  "approachTrace": [
+    {
+      "chapter": 1,
+      "offset": 21739,
+      "opcode": 18,
+      "detail": "Camera target y=6"
+    },
+    {
+      "chapter": 1,
+      "offset": 21743,
+      "opcode": 16448,
+      "detail": "@@"
+    }
+  ],
+  "draftWalkTicks": 341,
+  "prefixTrace": [
+    {
+      "chapter": 1,
+      "offset": 14543,
+      "opcode": 12,
+      "detail": "Flag 525: true -> 0x38d7"
+    },
+    {
+      "chapter": 1,
+      "offset": 14551,
+      "opcode": 11,
+      "detail": "Flag 525 = false"
+    },
+    {
+      "chapter": 1,
+      "offset": 14557,
+      "opcode": 38,
+      "detail": "Decoded, not executable"
+    }
+  ],
+  "planActions": [
+    {
+      "kind": "display",
+      "offset": 14557,
+      "operation": "clear"
+    },
+    {
+      "kind": "mode",
+      "offset": 14559,
+      "opcode": 61
+    },
+    {
+      "kind": "display",
+      "offset": 14561,
+      "operation": "save-palette"
+    },
+    {
+      "kind": "display",
+      "offset": 14563,
+      "operation": "prepare"
+    },
+    {
+      "kind": "mode",
+      "offset": 14565,
+      "opcode": 66,
+      "value": 60
+    },
+    {
+      "kind": "mode",
+      "offset": 14569,
+      "opcode": 7,
+      "value": 65
+    },
+    {
+      "kind": "frames",
+      "offset": 14573,
+      "movie": 3,
+      "start": 0,
+      "count": 1,
+      "cadence": 65
+    },
+    {
+      "kind": "sound",
+      "offset": 14581,
+      "bank": 0,
+      "id": 108,
+      "channel": 0,
+      "parameter": 4
+    },
+    {
+      "kind": "frames",
+      "offset": 14591,
+      "movie": 3,
+      "start": 1,
+      "count": 5,
+      "cadence": 65
+    },
+    {
+      "kind": "music",
+      "offset": 14599,
+      "words": [
+        9,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "frames",
+      "offset": 14621,
+      "movie": 3,
+      "start": 6,
+      "count": 60,
+      "cadence": 65
+    },
+    {
+      "kind": "stop-sound",
+      "offset": 14629,
+      "channel": 0
+    },
+    {
+      "kind": "mode",
+      "offset": 14633,
+      "opcode": 7,
+      "value": 75
+    },
+    {
+      "kind": "frames",
+      "offset": 14637,
+      "movie": 3,
+      "start": 66,
+      "count": 14,
+      "cadence": 75
+    },
+    {
+      "kind": "mode",
+      "offset": 14645,
+      "opcode": 60
+    },
+    {
+      "kind": "dialogue",
+      "offset": 14647,
+      "instruction": {
+        "opcode": 79,
+        "offset": 14647,
+        "speaker": "screen",
+        "screenPosition": {
+          "x": 42,
+          "y": 164
+        },
+        "movieDelay": 0,
+        "width": 5,
+        "lines": 2,
+        "flags": 0,
+        "portraitWords": [],
+        "dialogue": {
+          "tokens": [
+            {
+              "kind": "text",
+              "value": "嗨",
+              "raw": [
+                182,
+                217
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "，",
+              "raw": [
+                161,
+                65
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "天",
+              "raw": [
+                164,
+                209
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "使",
+              "raw": [
+                168,
+                207
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "！",
+              "raw": [
+                161,
+                73
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "妳",
+              "raw": [
+                169,
+                112
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "好",
+              "raw": [
+                166,
+                110
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "嗎",
+              "raw": [
+                182,
+                220
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "？",
+              "raw": [
+                161,
+                72
+              ]
+            }
+          ],
+          "text": "嗨，天使！妳好嗎？",
+          "nextOffset": 14679,
+          "autoClose": false
+        }
+      },
+      "text": "嗨，天使！妳好嗎？"
+    },
+    {
+      "kind": "hold",
+      "offset": 14679,
+      "ticks": 500
+    },
+    {
+      "kind": "frames",
+      "offset": 14683,
+      "movie": 3,
+      "start": 80,
+      "count": 7,
+      "cadence": 75
+    },
+    {
+      "kind": "frames",
+      "offset": 14691,
+      "movie": 3,
+      "start": 87,
+      "count": 5,
+      "cadence": 75
+    },
+    {
+      "kind": "mode",
+      "offset": 14699,
+      "opcode": 60
+    },
+    {
+      "kind": "dialogue",
+      "offset": 14701,
+      "instruction": {
+        "opcode": 79,
+        "offset": 14701,
+        "speaker": "screen",
+        "screenPosition": {
+          "x": 154,
+          "y": 161
+        },
+        "movieDelay": 12,
+        "width": 7,
+        "lines": 2,
+        "flags": 0,
+        "portraitWords": [],
+        "dialogue": {
+          "tokens": [
+            {
+              "kind": "text",
+              "value": "來",
+              "raw": [
+                168,
+                211
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "，",
+              "raw": [
+                161,
+                65
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "來",
+              "raw": [
+                168,
+                211
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "！",
+              "raw": [
+                161,
+                73
+              ]
+            },
+            {
+              "kind": "newline",
+              "value": "\n"
+            },
+            {
+              "kind": "text",
+              "value": "好",
+              "raw": [
+                166,
+                110
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "可",
+              "raw": [
+                165,
+                105
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "愛",
+              "raw": [
+                183,
+                82
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "的",
+              "raw": [
+                170,
+                186
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "小",
+              "raw": [
+                164,
+                112
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "狗",
+              "raw": [
+                170,
+                175
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "！",
+              "raw": [
+                161,
+                73
+              ]
+            }
+          ],
+          "text": "來，來！\n好可愛的小狗！",
+          "nextOffset": 14739,
+          "autoClose": false
+        }
+      },
+      "text": "來，來！\n好可愛的小狗！"
+    },
+    {
+      "kind": "hold",
+      "offset": 14739,
+      "ticks": 500
+    },
+    {
+      "kind": "frames",
+      "offset": 14743,
+      "movie": 3,
+      "start": 92,
+      "count": 10,
+      "cadence": 75
+    },
+    {
+      "kind": "frames",
+      "offset": 14751,
+      "movie": 3,
+      "start": 102,
+      "count": 2,
+      "cadence": 75
+    },
+    {
+      "kind": "mode",
+      "offset": 14759,
+      "opcode": 60
+    },
+    {
+      "kind": "dialogue",
+      "offset": 14761,
+      "instruction": {
+        "opcode": 79,
+        "offset": 14761,
+        "speaker": "screen",
+        "screenPosition": {
+          "x": 42,
+          "y": 164
+        },
+        "movieDelay": 0,
+        "width": 6,
+        "lines": 3,
+        "flags": 0,
+        "portraitWords": [],
+        "dialogue": {
+          "tokens": [
+            {
+              "kind": "text",
+              "value": "牠",
+              "raw": [
+                168,
+                101
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "叫",
+              "raw": [
+                165,
+                115
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "做",
+              "raw": [
+                176,
+                181
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "大",
+              "raw": [
+                164,
+                106
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "米",
+              "raw": [
+                166,
+                204
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "，",
+              "raw": [
+                161,
+                65
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "是",
+              "raw": [
+                172,
+                79
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "我",
+              "raw": [
+                167,
+                218
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "剛",
+              "raw": [
+                173,
+                232
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "找",
+              "raw": [
+                167,
+                228
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "到",
+              "raw": [
+                168,
+                236
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "的",
+              "raw": [
+                170,
+                186
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "伙",
+              "raw": [
+                165,
+                235
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "伴",
+              "raw": [
+                166,
+                241
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "…",
+              "raw": [
+                161,
+                75
+              ]
+            }
+          ],
+          "text": "牠叫做大米，是我剛找到的伙伴…",
+          "nextOffset": 14805,
+          "autoClose": false
+        }
+      },
+      "text": "牠叫做大米，是我剛找到的伙伴…"
+    },
+    {
+      "kind": "hold",
+      "offset": 14805,
+      "ticks": 500
+    },
+    {
+      "kind": "frames",
+      "offset": 14809,
+      "movie": 3,
+      "start": 106,
+      "count": 37,
+      "cadence": 75
+    },
+    {
+      "kind": "mode",
+      "offset": 14817,
+      "opcode": 60
+    },
+    {
+      "kind": "dialogue",
+      "offset": 14819,
+      "instruction": {
+        "opcode": 79,
+        "offset": 14819,
+        "speaker": "screen",
+        "screenPosition": {
+          "x": 154,
+          "y": 173
+        },
+        "movieDelay": 12,
+        "width": 3,
+        "lines": 1,
+        "flags": 0,
+        "portraitWords": [],
+        "dialogue": {
+          "tokens": [
+            {
+              "kind": "text",
+              "value": "樂",
+              "raw": [
+                188,
+                214
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "樂",
+              "raw": [
+                188,
+                214
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "…",
+              "raw": [
+                161,
+                75
+              ]
+            }
+          ],
+          "text": "樂樂…",
+          "nextOffset": 14839,
+          "autoClose": false
+        }
+      },
+      "text": "樂樂…"
+    },
+    {
+      "kind": "hold",
+      "offset": 14839,
+      "ticks": 400
+    },
+    {
+      "kind": "frames",
+      "offset": 14843,
+      "movie": 3,
+      "start": 143,
+      "count": 4,
+      "cadence": 75
+    },
+    {
+      "kind": "mode",
+      "offset": 14851,
+      "opcode": 60
+    },
+    {
+      "kind": "dialogue",
+      "offset": 14853,
+      "instruction": {
+        "opcode": 79,
+        "offset": 14853,
+        "speaker": "screen",
+        "screenPosition": {
+          "x": 154,
+          "y": 173
+        },
+        "movieDelay": 12,
+        "width": 5,
+        "lines": 3,
+        "flags": 0,
+        "portraitWords": [],
+        "dialogue": {
+          "tokens": [
+            {
+              "kind": "text",
+              "value": "你",
+              "raw": [
+                167,
+                65
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "怎",
+              "raw": [
+                171,
+                231
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "麼",
+              "raw": [
+                187,
+                242
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "可",
+              "raw": [
+                165,
+                105
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "以",
+              "raw": [
+                165,
+                72
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "隨",
+              "raw": [
+                192,
+                72
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "便",
+              "raw": [
+                171,
+                75
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "和",
+              "raw": [
+                169,
+                77
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "貓",
+              "raw": [
+                191,
+                223
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "打",
+              "raw": [
+                165,
+                180
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "架",
+              "raw": [
+                172,
+                91
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "呢",
+              "raw": [
+                169,
+                79
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "？",
+              "raw": [
+                161,
+                72
+              ]
+            }
+          ],
+          "text": "你怎麼可以隨便和貓打架呢？",
+          "nextOffset": 14893,
+          "autoClose": false
+        }
+      },
+      "text": "你怎麼可以隨便和貓打架呢？"
+    },
+    {
+      "kind": "hold",
+      "offset": 14893,
+      "ticks": 500
+    },
+    {
+      "kind": "frames",
+      "offset": 14897,
+      "movie": 3,
+      "start": 147,
+      "count": 4,
+      "cadence": 75
+    },
+    {
+      "kind": "mode",
+      "offset": 14905,
+      "opcode": 60
+    },
+    {
+      "kind": "dialogue",
+      "offset": 14907,
+      "instruction": {
+        "opcode": 79,
+        "offset": 14907,
+        "speaker": "screen",
+        "screenPosition": {
+          "x": 42,
+          "y": 164
+        },
+        "movieDelay": 0,
+        "width": 4,
+        "lines": 2,
+        "flags": 0,
+        "portraitWords": [],
+        "dialogue": {
+          "tokens": [
+            {
+              "kind": "text",
+              "value": "那",
+              "raw": [
+                168,
+                186
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "…",
+              "raw": [
+                161,
+                75
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "那",
+              "raw": [
+                168,
+                186
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "是",
+              "raw": [
+                172,
+                79
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "因",
+              "raw": [
+                166,
+                93
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "為",
+              "raw": [
+                172,
+                176
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "…",
+              "raw": [
+                161,
+                75
+              ]
+            }
+          ],
+          "text": "那…那是因為…",
+          "nextOffset": 14935,
+          "autoClose": false
+        }
+      },
+      "text": "那…那是因為…"
+    },
+    {
+      "kind": "hold",
+      "offset": 14935,
+      "ticks": 500
+    },
+    {
+      "kind": "frames",
+      "offset": 14939,
+      "movie": 3,
+      "start": 151,
+      "count": 13,
+      "cadence": 75
+    },
+    {
+      "kind": "mode",
+      "offset": 14947,
+      "opcode": 60
+    },
+    {
+      "kind": "dialogue",
+      "offset": 14949,
+      "instruction": {
+        "opcode": 79,
+        "offset": 14949,
+        "speaker": "screen",
+        "screenPosition": {
+          "x": 154,
+          "y": 173
+        },
+        "movieDelay": 12,
+        "width": 7,
+        "lines": 3,
+        "flags": 0,
+        "portraitWords": [],
+        "dialogue": {
+          "tokens": [
+            {
+              "kind": "text",
+              "value": "打",
+              "raw": [
+                165,
+                180
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "架",
+              "raw": [
+                172,
+                91
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "不",
+              "raw": [
+                164,
+                163
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "論",
+              "raw": [
+                189,
+                215
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "誰",
+              "raw": [
+                189,
+                214
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "輸",
+              "raw": [
+                191,
+                233
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "誰",
+              "raw": [
+                189,
+                214
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "贏",
+              "raw": [
+                196,
+                185
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "，",
+              "raw": [
+                161,
+                65
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "都",
+              "raw": [
+                179,
+                163
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "一",
+              "raw": [
+                164,
+                64
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "定",
+              "raw": [
+                169,
+                119
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "會",
+              "raw": [
+                183,
+                124
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "有",
+              "raw": [
+                166,
+                179
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "人",
+              "raw": [
+                164,
+                72
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "受",
+              "raw": [
+                168,
+                252
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "傷",
+              "raw": [
+                182,
+                203
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "…",
+              "raw": [
+                161,
+                75
+              ]
+            }
+          ],
+          "text": "打架不論誰輸誰贏，都一定會有人受傷…",
+          "nextOffset": 14999,
+          "autoClose": false
+        }
+      },
+      "text": "打架不論誰輸誰贏，都一定會有人受傷…"
+    },
+    {
+      "kind": "hold",
+      "offset": 14999,
+      "ticks": 500
+    },
+    {
+      "kind": "frames",
+      "offset": 15003,
+      "movie": 3,
+      "start": 164,
+      "count": 6,
+      "cadence": 75
+    },
+    {
+      "kind": "frames",
+      "offset": 15011,
+      "movie": 3,
+      "start": 170,
+      "count": 3,
+      "cadence": 75
+    },
+    {
+      "kind": "mode",
+      "offset": 15019,
+      "opcode": 60
+    },
+    {
+      "kind": "dialogue",
+      "offset": 15021,
+      "instruction": {
+        "opcode": 79,
+        "offset": 15021,
+        "speaker": "screen",
+        "screenPosition": {
+          "x": 154,
+          "y": 173
+        },
+        "movieDelay": 12,
+        "width": 7,
+        "lines": 3,
+        "flags": 0,
+        "portraitWords": [],
+        "dialogue": {
+          "tokens": [
+            {
+              "kind": "text",
+              "value": "你",
+              "raw": [
+                167,
+                65
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "這",
+              "raw": [
+                179,
+                111
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "樣",
+              "raw": [
+                188,
+                203
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "子",
+              "raw": [
+                164,
+                108
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "，",
+              "raw": [
+                161,
+                65
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "我",
+              "raw": [
+                167,
+                218
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "會",
+              "raw": [
+                183,
+                124
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "替",
+              "raw": [
+                180,
+                192
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "那",
+              "raw": [
+                168,
+                186
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "些",
+              "raw": [
+                168,
+                199
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "受",
+              "raw": [
+                168,
+                252
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "傷",
+              "raw": [
+                182,
+                203
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "的",
+              "raw": [
+                170,
+                186
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "貓",
+              "raw": [
+                191,
+                223
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "兒",
+              "raw": [
+                168,
+                224
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "難",
+              "raw": [
+                195,
+                248
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "過",
+              "raw": [
+                185,
+                76
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "的",
+              "raw": [
+                170,
+                186
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "…",
+              "raw": [
+                161,
+                75
+              ]
+            }
+          ],
+          "text": "你這樣子，我會替那些受傷的貓兒難過的…",
+          "nextOffset": 15073,
+          "autoClose": false
+        }
+      },
+      "text": "你這樣子，我會替那些受傷的貓兒難過的…"
+    },
+    {
+      "kind": "hold",
+      "offset": 15073,
+      "ticks": 500
+    },
+    {
+      "kind": "sound",
+      "offset": 15077,
+      "bank": 1,
+      "id": 106,
+      "channel": 1,
+      "parameter": 1
+    },
+    {
+      "kind": "frames",
+      "offset": 15087,
+      "movie": 3,
+      "start": 173,
+      "count": 42,
+      "cadence": 75
+    },
+    {
+      "kind": "mode",
+      "offset": 15095,
+      "opcode": 60
+    },
+    {
+      "kind": "dialogue",
+      "offset": 15097,
+      "instruction": {
+        "opcode": 79,
+        "offset": 15097,
+        "speaker": "screen",
+        "screenPosition": {
+          "x": 128,
+          "y": 180
+        },
+        "movieDelay": 12,
+        "width": 2,
+        "lines": 1,
+        "flags": 0,
+        "portraitWords": [],
+        "dialogue": {
+          "tokens": [
+            {
+              "kind": "text",
+              "value": "嗯",
+              "raw": [
+                182,
+                226
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "？",
+              "raw": [
+                161,
+                72
+              ]
+            }
+          ],
+          "text": "嗯？",
+          "nextOffset": 15115,
+          "autoClose": false
+        }
+      },
+      "text": "嗯？"
+    },
+    {
+      "kind": "hold",
+      "offset": 15115,
+      "ticks": 500
+    },
+    {
+      "kind": "frames",
+      "offset": 15119,
+      "movie": 3,
+      "start": 215,
+      "count": 5,
+      "cadence": 75
+    },
+    {
+      "kind": "sound",
+      "offset": 15127,
+      "bank": 4,
+      "id": 113,
+      "channel": 4,
+      "parameter": 1
+    },
+    {
+      "kind": "frames",
+      "offset": 15137,
+      "movie": 3,
+      "start": 220,
+      "count": 5,
+      "cadence": 75
+    },
+    {
+      "kind": "mode",
+      "offset": 15145,
+      "opcode": 60
+    },
+    {
+      "kind": "dialogue",
+      "offset": 15147,
+      "instruction": {
+        "opcode": 79,
+        "offset": 15147,
+        "speaker": "screen",
+        "screenPosition": {
+          "x": 126,
+          "y": 183
+        },
+        "movieDelay": 12,
+        "width": 5,
+        "lines": 3,
+        "flags": 0,
+        "portraitWords": [],
+        "dialogue": {
+          "tokens": [
+            {
+              "kind": "text",
+              "value": "好",
+              "raw": [
+                166,
+                110
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "棒",
+              "raw": [
+                180,
+                206
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "哦",
+              "raw": [
+                174,
+                64
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "，",
+              "raw": [
+                161,
+                65
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "身",
+              "raw": [
+                168,
+                173
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "上",
+              "raw": [
+                164,
+                87
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "的",
+              "raw": [
+                170,
+                186
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "傷",
+              "raw": [
+                182,
+                203
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "都",
+              "raw": [
+                179,
+                163
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "好",
+              "raw": [
+                166,
+                110
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "了",
+              "raw": [
+                164,
+                70
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "！",
+              "raw": [
+                161,
+                73
+              ]
+            }
+          ],
+          "text": "好棒哦，身上的傷都好了！",
+          "nextOffset": 15185,
+          "autoClose": false
+        }
+      },
+      "text": "好棒哦，身上的傷都好了！"
+    },
+    {
+      "kind": "hold",
+      "offset": 15185,
+      "ticks": 500
+    },
+    {
+      "kind": "frames",
+      "offset": 15189,
+      "movie": 3,
+      "start": 225,
+      "count": 5,
+      "cadence": 75
+    },
+    {
+      "kind": "music",
+      "offset": 15197,
+      "words": [
+        11,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "frames",
+      "offset": 15219,
+      "movie": 3,
+      "start": 230,
+      "count": 5,
+      "cadence": 75
+    },
+    {
+      "kind": "mode",
+      "offset": 15227,
+      "opcode": 60
+    },
+    {
+      "kind": "dialogue",
+      "offset": 15229,
+      "instruction": {
+        "opcode": 79,
+        "offset": 15229,
+        "speaker": "screen",
+        "screenPosition": {
+          "x": 99,
+          "y": 164
+        },
+        "movieDelay": 0,
+        "width": 3,
+        "lines": 2,
+        "flags": 0,
+        "portraitWords": [],
+        "dialogue": {
+          "tokens": [
+            {
+              "kind": "text",
+              "value": "我",
+              "raw": [
+                167,
+                218
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "…",
+              "raw": [
+                161,
+                75
+              ]
+            },
+            {
+              "kind": "newline",
+              "value": "\n"
+            },
+            {
+              "kind": "text",
+              "value": "這",
+              "raw": [
+                179,
+                111
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "個",
+              "raw": [
+                173,
+                211
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "…",
+              "raw": [
+                161,
+                75
+              ]
+            }
+          ],
+          "text": "我…\n這個…",
+          "nextOffset": 15255,
+          "autoClose": false
+        }
+      },
+      "text": "我…\n這個…"
+    },
+    {
+      "kind": "hold",
+      "offset": 15255,
+      "ticks": 500
+    },
+    {
+      "kind": "frames",
+      "offset": 15259,
+      "movie": 3,
+      "start": 235,
+      "count": 88,
+      "cadence": 75
+    },
+    {
+      "kind": "mode",
+      "offset": 15267,
+      "opcode": 60
+    },
+    {
+      "kind": "dialogue",
+      "offset": 15269,
+      "instruction": {
+        "opcode": 79,
+        "offset": 15269,
+        "speaker": "screen",
+        "screenPosition": {
+          "x": 0,
+          "y": 169
+        },
+        "movieDelay": 12,
+        "width": 3,
+        "lines": 1,
+        "flags": 0,
+        "portraitWords": [],
+        "dialogue": {
+          "tokens": [
+            {
+              "kind": "text",
+              "value": "等",
+              "raw": [
+                181,
+                165
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "等",
+              "raw": [
+                181,
+                165
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "！",
+              "raw": [
+                161,
+                73
+              ]
+            }
+          ],
+          "text": "等等！",
+          "nextOffset": 15289,
+          "autoClose": false
+        }
+      },
+      "text": "等等！"
+    },
+    {
+      "kind": "hold",
+      "offset": 15289,
+      "ticks": 500
+    },
+    {
+      "kind": "frames",
+      "offset": 15293,
+      "movie": 3,
+      "start": 323,
+      "count": 52,
+      "cadence": 75
+    },
+    {
+      "kind": "sound",
+      "offset": 15301,
+      "bank": 2,
+      "id": 107,
+      "channel": 2,
+      "parameter": 1
+    },
+    {
+      "kind": "frames",
+      "offset": 15311,
+      "movie": 3,
+      "start": 375,
+      "count": 38,
+      "cadence": 75
+    },
+    {
+      "kind": "mode",
+      "offset": 15319,
+      "opcode": 60
+    },
+    {
+      "kind": "dialogue",
+      "offset": 15321,
+      "instruction": {
+        "opcode": 79,
+        "offset": 15321,
+        "speaker": "screen",
+        "screenPosition": {
+          "x": 236,
+          "y": 164
+        },
+        "movieDelay": 0,
+        "width": 4,
+        "lines": 1,
+        "flags": 0,
+        "portraitWords": [],
+        "dialogue": {
+          "tokens": [
+            {
+              "kind": "text",
+              "value": "謝",
+              "raw": [
+                193,
+                194
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "謝",
+              "raw": [
+                193,
+                194
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "妳",
+              "raw": [
+                169,
+                112
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "…",
+              "raw": [
+                161,
+                75
+              ]
+            }
+          ],
+          "text": "謝謝妳…",
+          "nextOffset": 15343,
+          "autoClose": false
+        }
+      },
+      "text": "謝謝妳…"
+    },
+    {
+      "kind": "hold",
+      "offset": 15343,
+      "ticks": 500
+    },
+    {
+      "kind": "frames",
+      "offset": 15347,
+      "movie": 3,
+      "start": 413,
+      "count": 45,
+      "cadence": 75
+    },
+    {
+      "kind": "mode",
+      "offset": 15355,
+      "opcode": 60
+    },
+    {
+      "kind": "dialogue",
+      "offset": 15357,
+      "instruction": {
+        "opcode": 79,
+        "offset": 15357,
+        "speaker": "screen",
+        "screenPosition": {
+          "x": 236,
+          "y": 195
+        },
+        "movieDelay": 12,
+        "width": 5,
+        "lines": 2,
+        "flags": 0,
+        "portraitWords": [],
+        "dialogue": {
+          "tokens": [
+            {
+              "kind": "text",
+              "value": "真",
+              "raw": [
+                175,
+                117
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "是",
+              "raw": [
+                172,
+                79
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "好",
+              "raw": [
+                166,
+                110
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "心",
+              "raw": [
+                164,
+                223
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "的",
+              "raw": [
+                170,
+                186
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "天",
+              "raw": [
+                164,
+                209
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "使",
+              "raw": [
+                168,
+                207
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "哪",
+              "raw": [
+                173,
+                254
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "。",
+              "raw": [
+                161,
+                67
+              ]
+            }
+          ],
+          "text": "真是好心的天使哪。",
+          "nextOffset": 15389,
+          "autoClose": false
+        }
+      },
+      "text": "真是好心的天使哪。"
+    },
+    {
+      "kind": "hold",
+      "offset": 15389,
+      "ticks": 500
+    },
+    {
+      "kind": "frames",
+      "offset": 15393,
+      "movie": 3,
+      "start": 458,
+      "count": 7,
+      "cadence": 75
+    },
+    {
+      "kind": "mode",
+      "offset": 15401,
+      "opcode": 60
+    },
+    {
+      "kind": "dialogue",
+      "offset": 15403,
+      "instruction": {
+        "opcode": 79,
+        "offset": 15403,
+        "speaker": "screen",
+        "screenPosition": {
+          "x": 214,
+          "y": 164
+        },
+        "movieDelay": 0,
+        "width": 3,
+        "lines": 2,
+        "flags": 0,
+        "portraitWords": [],
+        "dialogue": {
+          "tokens": [
+            {
+              "kind": "text",
+              "value": "嗯",
+              "raw": [
+                182,
+                226
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "…",
+              "raw": [
+                161,
+                75
+              ]
+            },
+            {
+              "kind": "newline",
+              "value": "\n"
+            },
+            {
+              "kind": "text",
+              "value": "是",
+              "raw": [
+                172,
+                79
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "啊",
+              "raw": [
+                176,
+                218
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "。",
+              "raw": [
+                161,
+                67
+              ]
+            }
+          ],
+          "text": "嗯…\n是啊。",
+          "nextOffset": 15429,
+          "autoClose": false
+        }
+      },
+      "text": "嗯…\n是啊。"
+    },
+    {
+      "kind": "hold",
+      "offset": 15429,
+      "ticks": 500
+    },
+    {
+      "kind": "mode",
+      "offset": 15433,
+      "opcode": 7,
+      "value": 87
+    },
+    {
+      "kind": "frames",
+      "offset": 15437,
+      "movie": 3,
+      "start": 467,
+      "count": 8,
+      "cadence": 87
+    },
+    {
+      "kind": "mode",
+      "offset": 15445,
+      "opcode": 7,
+      "value": 75
+    },
+    {
+      "kind": "display",
+      "offset": 15449,
+      "operation": "clear"
+    },
+    {
+      "kind": "display",
+      "offset": 15451,
+      "operation": "restore-palette"
+    },
+    {
+      "kind": "display",
+      "offset": 15453,
+      "operation": "black"
+    },
+    {
+      "kind": "boundary",
+      "offset": 15461,
+      "entryId": 511,
+      "suffix": 21332
+    }
+  ],
+  "status": {
+    "actions": 90,
+    "totalActions": 90,
+    "shown": 471,
+    "total": 471,
+    "frame": 474,
+    "complete": true
+  },
+  "allFrameCount": 475,
+  "decodedTotalWritten": 798140,
+  "frameHashes": [
+    "d1c1661052eef0b7be7a808b5b2e29d1dab675e346f2b16173164eba7471889a",
+    "92e36e3355c5e56c3ac6e6962e5a3aa13b536b6208d73891d4037a0dd4921b3c",
+    "7fdc19cc2bdfecb7938e29d07e2683cb39e5f296fad56362926ac2210acada3d",
+    "5cfcb4768a1d8171da591ffc5b08bba32aaaef295b8b07d7e4db3e4d106351ce",
+    "1269e069819e9f71b91accf510fd0c82e008ddebb55f33bb6a5b59f50b6117d5",
+    "29a5bcf358817080e4b7cc19e33f2d383370819167c895909fd0a31ebea0023f",
+    "b9893c0c22f9fdc07db38be391a6666208b799ffa13460e9a6ff1c1473f6a511",
+    "866e4dfab308e292c20cafd35daa13f69281edf54c44bf05813ccf7bea5d7b67",
+    "134ffd40a705082559712d959e45c977c959b3134eac71d9327d63e07616c50b",
+    "77f0b237ae150dbd9c81cf0ef5efd8f235cd0655e0a9d440546838ad148c3402",
+    "b78644de36dfd37f2aadc70fa5c4070c197b3e0be807eb5b6b6841eaedecf8a1",
+    "293002e22f7aea4bf642ba028ad74959155df293376a72e73c3813fe3665a0e7",
+    "453f1b7e318ab190610f79fae79e039066cdb88841dff720a8b332611f28d4ea",
+    "6fd8b63caeec7eef982f774af79dc399e45e280a70b74908dd9bc4a8170dc707",
+    "094ebe8b2cf3223f69d0302d7d37032ade36827e9eb51a58b4877aa97c4af07a",
+    "cc15a65130c00c95cbe2f0e6a1c049227c9b753aeb6f14138eadd2a9ebc0591a",
+    "02823b994d962b0762625047f9a694c3d494d7d7f267693efaa7fb2dc3bb5f7c",
+    "1550119d1614093af40bf9b929d47bccbc2556f1180cf5d1baca1644187a3e6f",
+    "18e28c4ff8fa73af6c74b845ca415d27fdf738cf99d464f69b15d9766ef8a708",
+    "f7df977a4341ed35a8e3e91e7e157ec4ce91702105145fd17f162a2db9a9deaa",
+    "d2e68d6523f2d900158d123abd2f3806ab30534553ff3a2e491b4e69cb227058",
+    "6a1f9941bf3a8e306d08efaf7ac2e140b206df7014e087b66ef8be3f4980b9a6",
+    "03455dd218b28c531bffa5c66fdcbc2a20f86280876cb671f9e5f1b2f6c12d0c",
+    "9a0ee02e54dd763e0c637aec92f96051444081e98943d2d9628731b9b0889985",
+    "e89d392cef8908f18b39932341d0228ab056b56486833f81de1c5c8bd6edada7",
+    "af5ea0d03085b93a3899ee8046921c565a224964656886bb834df8026a0b2e79",
+    "9bfd2bdec75544152c5749ee2bb083556dc069b197837a8d9f68373434f6d37e",
+    "be458c5494afc3c046953641abb8c7888acd32f2d6d2bade8163f85e8267e609",
+    "ecd0e6aacddbed6c46ca1ef9bca2a96e65175479b1cd1ef35326c217e7e2e45f",
+    "95e6fd53015f9e3ec55dc74e926af7c36f062c5f4c6be536f750ebe7110923fe",
+    "a699662955f4068623fa5e1826077185ae270432a0c1998ffb6107be9dd399ac",
+    "bd41e438bc39b21460c970229df1150098dc933babe784013ad9c4dbd0be65f3",
+    "d5f80dbb9f7f5e0e5609820f29ef538753c77400e6b8cf3c93ed8604f6134c0a",
+    "3e024835dd658ccb51e0da04d32a69bda75f0c5eb4d5d71cc469c584fea70642",
+    "a2743afa61f98445aa950ba28dea68557d81e865d7c409f256787a0e1bc2ea8f",
+    "4cc3f71aaa827f1c00595166a632d034610007723e88c1f0da51a29cd6e44b0d",
+    "4eef8d1e5860cb326ac16484de05610bbdb6922002bca5ffc29b68afeb9c3adf",
+    "ab6894148ed25e43908469f52fc3848e958b63d9c0099fe6b0a5682a84643d1a",
+    "793fb65727329b967718cf41fb15a4092cde85b6f5f8f9cb2c9d5f059c4148f4",
+    "4b542af67accb9273c4ddd1127ee76d8fb54dae6eedd407870b09bd1e9e770b2",
+    "bb4ca299eec6a31bbd5eb737d5ec0d254be5e57eb445ddc07a740ed599e411c6",
+    "31e125d70fab0fc3bd3f63f909bf5cdc2d96f223c5c2ed7b424c5565384937bd",
+    "59ddc480053e59a71131f63c2fe0c8d618398fe3ccf5e2c8fa26f2e114779a12",
+    "84dd45392640c92f63e932111b4da5ccbf0bf5a18930018c3cd62a59572ec233",
+    "7ea743b72d8dce1d0e7bb79f5cc83f4d2d8e1d9a590562cf25b96229025f5518",
+    "8fa7fdeb8911ffbc3cdb22ada7723af8a0cbe550319c09cd95731d09ee46d743",
+    "45adb645c2f5660ca804327223a083ccccf99fc9973efea1ee6003f287c90ce5",
+    "2a22fa291659d5bc8ac57d42c199bf27c7186553a355705dfa1c05e15bcbdc80",
+    "a4f459ca8492f47c87d4d22ac46fdcdbf8f5b1b75fcf62423a4e03389a22ed36",
+    "a70639f46bdbaaea6ba9973c60eba6161a640e890fc4267ab3831acd69700bf6",
+    "73586230aa4d6ef9d6ea56c6f21f0dceeaf1c777dfb84eb5bd50e195ef5e10f8",
+    "de6540303f55c2474016466c52626700dca779ffbb0392003cb62d38bed15955",
+    "808309fd4d1894af27e2b45ba61c0a0f21c33eca81c955d97d7a07f81adab1e5",
+    "81af59c509e37507d981b00a27ef20c54f305031588219c2c025c132330a6dc8",
+    "8d0f301d8919fd8548ffdc608f0f477c5b0379a019483483bce590b73ea2620f",
+    "387e36270fe4afee58bfa349e41c1099b9dd853164f68257dd4748689799a631",
+    "d5ab89f5bebaed34ce3a3be13d0c32e3b9a56a0af4ab5fb710cde550bb9d86bc",
+    "335c42c6c30eaa29957c3c4e2406da250fde6b89a1693b0de79c2581f1f42093",
+    "42432569572a15e153531f95c8e0372e61cd2e3adb0e605a58dce5236183f1c9",
+    "1818df91b72cde1e025b47fceeaa847df08c507f04350d212967977d076d6c05",
+    "b465fb8062cfb2fd2c520bb688dcc6f7b90c8380c35afb780b34389d4368637e",
+    "304ae9b43560dbf77b9aac5419908621cf56f22cd36117de8e2ff384f6abb63e",
+    "ec7ce0b296fad1408ffc085acd55c701cdc69b31c83522b4e4a423133425aa08",
+    "7d7ddf14e1783b1ecfc1464f2ad3cae67af98b52931adfa6c6391a7aed271890",
+    "2d8d709986a8c0ae061befe919bfcc34a0685561d326ca39cfa51bd58b1fdba6",
+    "58b662c31841b84fa85eadec4a4e4573db64e69116984c4fddb8855dbc626c46",
+    "db6d3f53748ed045dd0b60549a09354ab690558f02dcaa607a9e745569e7d654",
+    "911cc7ee548d8983721b6dad0c319dbe682d600e80b5377f4e2c536e6fe5abfe",
+    "af475d1da0c5a13370b63f494dc4eb2a88b8a840eb3f36d0eb839f2c2863b01c",
+    "c346d90e423b308a7c0f4391ed0bfd5a8fea0cb21f139020f5acfd2dcb51f786",
+    "baabbe3d9f057cae2085e3acda7fc3d86b86b72999c119c83748279781dcd058",
+    "67ec402057b019dfcda49afd54ebf6eab67a7a7a94309c37ec470e2db49cad1e",
+    "8b05e14a5c94189c36610ce74bf1b682a1ab813773ab6625132ee686c99f0b86",
+    "f7ac75659889a4e2d6972ac1beaf4f4274f630da2f9c5deb2ee89cf151aa17d1",
+    "aa450f5cbf72ef2d5b71b472d50221beda7e3ea3e4aec0795512f6402bcb4750",
+    "aa450f5cbf72ef2d5b71b472d50221beda7e3ea3e4aec0795512f6402bcb4750",
+    "aa450f5cbf72ef2d5b71b472d50221beda7e3ea3e4aec0795512f6402bcb4750",
+    "aa450f5cbf72ef2d5b71b472d50221beda7e3ea3e4aec0795512f6402bcb4750",
+    "b4bd91226b25807880f0c192f093d352667e056e9111519652dce7de4cdf4d9e",
+    "09c0f05822541524d92abc13acb9ec8fb723a1508dfe75d04dd4eb04bde6a388",
+    "6b47d2a535db9023997bbe7c58241c7cfdfa81f362de8b0a16ac12aed60d3d86",
+    "e8b20dffa6a1aa8a81ae830d5504634cb72766b6d433c8afd7a317d8747bb51f",
+    "839b4847aef1dff681cb547dfd7ad75ab7533c2fca18e1b269fa0f3f53c621e6",
+    "43c82a433d6c88ec1018be7779a0086d29bddc5b68488b746344b3cbae19d97e",
+    "1e075c728983ba4d13c91eee73d6ccbc880b9d7c9fabfe828a1928b7e89c0dd4",
+    "24d75f4bc67a0cbc740b1fcd4fbd67de44cb92b5f5316728b06aef2e1be91768",
+    "cca5ff039a289bdaf9d05e6f69469090ab0d3dcf4d55758cdded4dca6b99d291",
+    "b591098da2e7aac547f39ce147681848170bc729d8bf2cbe974bbd3ef14b1692",
+    "3bf93c1891da876c9fa7f983e5bedb9006f37143f03c803395732668ecb1752b",
+    "9f18a21fc0a754b61cfaf81697151b8582ba6af895e5f18b66d3924d9c496a37",
+    "b4a6cf98507fa5690bc1675ab2b42ac9d1f2b2c3d8b3a8045fd20d5a1826f407",
+    "29bfa3e8eea3bf6990b539387bb33e7d87c66d114d2ae8a754b8d0420d5665bd",
+    "29bfa3e8eea3bf6990b539387bb33e7d87c66d114d2ae8a754b8d0420d5665bd",
+    "c54cbc085b4e670e70b50be2ec4bedc3c6700a21bf9e8022be0566975d3cc9b1",
+    "5966bf75e0e2d3ebe041fa72f21b491fb8566914732e27fa63f98821ed66c279",
+    "ce905af5b42460c23d3e2b6ee47f9ef924b5bdac33b5b2cf34118f11ffdbb236",
+    "edd8f920844ffab89105e042e8da7772dd542945b64b517123f25ac15f1486cc",
+    "8ebdbc50bcec12eb4a05ca1a3b0190eaf6cd2488b5895287b2bf4a6db2fc5f41",
+    "c7eb0372d0153cf9abe9dce6872ccc3d7c37de9bc11e5a27b5e78d2c58ef162c",
+    "2333ce5ea125beba141b509bb460c55ad179db5c8009377fc842b7f65333f26d",
+    "f2f4791ea44627f97e8a2452cb61322f7789a7009de6194da847cdf24c37aa43",
+    "02effbc5c8cb28505de570b36dbdd3695f6996be636f3841d98bf96460b8b227",
+    "ec95eb3f97994fb62590d042e6c7b25ab8094efc8d7c741d44f1af014c282c8d",
+    "19db9886ec6fbc3e26c5d47fcf6a025a399cc7d7911cf8b6ca5958d5f7e8b7c8",
+    "41009db08f416cf145ae0b741c357d7110adf82b475ec36d24734bbc936aef8f",
+    "19db9886ec6fbc3e26c5d47fcf6a025a399cc7d7911cf8b6ca5958d5f7e8b7c8",
+    "86e907282d3924f6f9621bdc74a47bfaef821b91a1be5c12dae61c13d6941d7d",
+    "86e907282d3924f6f9621bdc74a47bfaef821b91a1be5c12dae61c13d6941d7d",
+    "8b2ddc5182c906b1cd05084e30a5fd846b0390ab071f50525d381f032fb33cbd",
+    "b2286230833755ce6d00a09201ea5c78e7efb09efc9bf4a63d75d6053062206b",
+    "2240430383dc4ed8a8222cd863da27a7b1148d7b83b3f3d4894f4664dc6b8b4d",
+    "b2286230833755ce6d00a09201ea5c78e7efb09efc9bf4a63d75d6053062206b",
+    "2240430383dc4ed8a8222cd863da27a7b1148d7b83b3f3d4894f4664dc6b8b4d",
+    "713001393715cde7042120eb168758c6d58b6392ea8eb0ee5403aef9d7eb5f4c",
+    "2c47a6a3129ab4c5627dd7d81b4badd95c1024345a47e160be335897194409f1",
+    "713001393715cde7042120eb168758c6d58b6392ea8eb0ee5403aef9d7eb5f4c",
+    "2c47a6a3129ab4c5627dd7d81b4badd95c1024345a47e160be335897194409f1",
+    "2c47a6a3129ab4c5627dd7d81b4badd95c1024345a47e160be335897194409f1",
+    "2c47a6a3129ab4c5627dd7d81b4badd95c1024345a47e160be335897194409f1",
+    "2c47a6a3129ab4c5627dd7d81b4badd95c1024345a47e160be335897194409f1",
+    "713001393715cde7042120eb168758c6d58b6392ea8eb0ee5403aef9d7eb5f4c",
+    "2c47a6a3129ab4c5627dd7d81b4badd95c1024345a47e160be335897194409f1",
+    "713001393715cde7042120eb168758c6d58b6392ea8eb0ee5403aef9d7eb5f4c",
+    "2c47a6a3129ab4c5627dd7d81b4badd95c1024345a47e160be335897194409f1",
+    "713001393715cde7042120eb168758c6d58b6392ea8eb0ee5403aef9d7eb5f4c",
+    "2c47a6a3129ab4c5627dd7d81b4badd95c1024345a47e160be335897194409f1",
+    "713001393715cde7042120eb168758c6d58b6392ea8eb0ee5403aef9d7eb5f4c",
+    "2c47a6a3129ab4c5627dd7d81b4badd95c1024345a47e160be335897194409f1",
+    "25507586bdf2c8bbf332dc1ffb89b1bbd58d81bf5eee966a535e2a36c120f3e2",
+    "25c4ecc773759e6a07ac293aed14fa31795e86d4148932bd4a05ef6fba9dfa97",
+    "25507586bdf2c8bbf332dc1ffb89b1bbd58d81bf5eee966a535e2a36c120f3e2",
+    "f4f77f9210d04d08a55791e34489da87aa95e4514adab5a1045aac03183b6590",
+    "ce3ff39a2a63f0dcf34d86a8fe68c46fa55d2927373cedc4707843d38529dbe6",
+    "ce3ff39a2a63f0dcf34d86a8fe68c46fa55d2927373cedc4707843d38529dbe6",
+    "ce3ff39a2a63f0dcf34d86a8fe68c46fa55d2927373cedc4707843d38529dbe6",
+    "ce3ff39a2a63f0dcf34d86a8fe68c46fa55d2927373cedc4707843d38529dbe6",
+    "ce3ff39a2a63f0dcf34d86a8fe68c46fa55d2927373cedc4707843d38529dbe6",
+    "ce3ff39a2a63f0dcf34d86a8fe68c46fa55d2927373cedc4707843d38529dbe6",
+    "ce3ff39a2a63f0dcf34d86a8fe68c46fa55d2927373cedc4707843d38529dbe6",
+    "bc08e6a7ebf2d610aca09ddbd91b318489cf4fca361d25bb293c8988b85c4065",
+    "bc08e6a7ebf2d610aca09ddbd91b318489cf4fca361d25bb293c8988b85c4065",
+    "9ce9891668b5ba822e39ce21ee480e88764e44e11f72351d39f8db32e31b33bc",
+    "374a639e6de89d300b422bd9aa8dfb89bcc1c6fb576b14abea5e1bc5d35d6fb6",
+    "9ce9891668b5ba822e39ce21ee480e88764e44e11f72351d39f8db32e31b33bc",
+    "374a639e6de89d300b422bd9aa8dfb89bcc1c6fb576b14abea5e1bc5d35d6fb6",
+    "785cdd9832a2e8913c37090ca8e8a19c4bf601f864d375c88634fae18714cdd2",
+    "f1dd82d31714703911c2c68b0e4f207157f49efab5f9c6dd6a71267f7c0c4de5",
+    "785cdd9832a2e8913c37090ca8e8a19c4bf601f864d375c88634fae18714cdd2",
+    "785cdd9832a2e8913c37090ca8e8a19c4bf601f864d375c88634fae18714cdd2",
+    "7cefa2e41d573a09329ace5baf1717b404ecdc0d081564f5027b7199aad4e69d",
+    "2eddfd98630a6c953b2d5c6291cf9f656e3e16fb5c01a65e91fff13d007532e1",
+    "1a81172adba9798bdfcae48ecb1635a3b6ceb7748c49e4c7796ce80af521d86c",
+    "7cefa2e41d573a09329ace5baf1717b404ecdc0d081564f5027b7199aad4e69d",
+    "2eddfd98630a6c953b2d5c6291cf9f656e3e16fb5c01a65e91fff13d007532e1",
+    "1a81172adba9798bdfcae48ecb1635a3b6ceb7748c49e4c7796ce80af521d86c",
+    "1a81172adba9798bdfcae48ecb1635a3b6ceb7748c49e4c7796ce80af521d86c",
+    "1a81172adba9798bdfcae48ecb1635a3b6ceb7748c49e4c7796ce80af521d86c",
+    "1a81172adba9798bdfcae48ecb1635a3b6ceb7748c49e4c7796ce80af521d86c",
+    "1a81172adba9798bdfcae48ecb1635a3b6ceb7748c49e4c7796ce80af521d86c",
+    "975a90c7556de28da1821c8d3569a54e49630e6b924e7ec397838c51718208b6",
+    "7f03dc07212d1a66266310cf6c36be896cbd23acc218b7da5ab75c136f7ad4de",
+    "806b3bf708eeec06926c694db6c32ecc915361c5a36fc70c77701535acb6d0bd",
+    "7f03dc07212d1a66266310cf6c36be896cbd23acc218b7da5ab75c136f7ad4de",
+    "d5635669d20ec290e4a54ee202061e6536547595d4af6267287d0063339f6f2f",
+    "7f03dc07212d1a66266310cf6c36be896cbd23acc218b7da5ab75c136f7ad4de",
+    "d5635669d20ec290e4a54ee202061e6536547595d4af6267287d0063339f6f2f",
+    "7f03dc07212d1a66266310cf6c36be896cbd23acc218b7da5ab75c136f7ad4de",
+    "7f03dc07212d1a66266310cf6c36be896cbd23acc218b7da5ab75c136f7ad4de",
+    "051263e32997ba95cb99d28a6b5d32d98efab5ce978e0247c043e228141c76c1",
+    "e02cb1ccd18cad05b6d3671f68c0487f02f896437ee4852cbd30239c5584d034",
+    "d4ac157598842e10dafb5655d44402cb9e993ee046083c16d280318d21db5b43",
+    "b8ef76788fdd9a95ca75a69a54cd8bc4e2cb426164cc894cedea57db8ac24329",
+    "d4ac157598842e10dafb5655d44402cb9e993ee046083c16d280318d21db5b43",
+    "b8ef76788fdd9a95ca75a69a54cd8bc4e2cb426164cc894cedea57db8ac24329",
+    "d4ac157598842e10dafb5655d44402cb9e993ee046083c16d280318d21db5b43",
+    "b8ef76788fdd9a95ca75a69a54cd8bc4e2cb426164cc894cedea57db8ac24329",
+    "e02cb1ccd18cad05b6d3671f68c0487f02f896437ee4852cbd30239c5584d034",
+    "051263e32997ba95cb99d28a6b5d32d98efab5ce978e0247c043e228141c76c1",
+    "e02cb1ccd18cad05b6d3671f68c0487f02f896437ee4852cbd30239c5584d034",
+    "051263e32997ba95cb99d28a6b5d32d98efab5ce978e0247c043e228141c76c1",
+    "e02cb1ccd18cad05b6d3671f68c0487f02f896437ee4852cbd30239c5584d034",
+    "051263e32997ba95cb99d28a6b5d32d98efab5ce978e0247c043e228141c76c1",
+    "e02cb1ccd18cad05b6d3671f68c0487f02f896437ee4852cbd30239c5584d034",
+    "22cb8cecbaa767ba8edf8f33158e36568c5bae1516e9c93c9b6c6fc211e0e281",
+    "d2c821af9e0c7c6cb93031553959a99df5f00292ab4b23e52f3a2621dca35dd7",
+    "a3494526834674e88b0fe5c89cd87b64ca4b79e9ad624839d48f068a41913d5c",
+    "d3c3764288c4a6f9ee4a19c7ee3996a837737a6659aa42374740d5f23b738970",
+    "4dc4ea58de492d6aae76c338e265576383b61c74faec3a7d6a0aa760160087bf",
+    "59a78e46b7a5b9bd2f0bcc1c526e9c8d9a2b2130c4c03af30a446317177d6aa2",
+    "ba559edc3474c1bac6ddc41e72756d71141eeea502eea704526f068b6918fe89",
+    "b9ee5d02100f6ee30c3f00683d9a3f02d9c29f784fe4163e76688a62911b4e0c",
+    "42430875f4ed31e07e37ebb56c81128f4e56b79024f4d5c65f42e0eaeb157782",
+    "d63d6c78f29b3d04fdab35aab69a100e421912f0a47d33aa7a79de06e3665234",
+    "869c1d86e47148e6d10ce19286f443ac91f4e2aad0b702422039f0c265dedeba",
+    "c439dc634c311eea3f7e3e426f7a70660121748cee85811f8317e133360bd685",
+    "96ac98acfc7a0996a187898b5ccd183c059b92c2a0973ed938e1d9d744de3db3",
+    "c3ad034d3c56eeb1433026ba0744ee069b9925bdcb2fb20bd56049bfb188c9a2",
+    "c19db6d3f1addec3e42e30e65a733fd598bd64eae7e93a0321e94f5fbf3bf02b",
+    "7215ce20d7706ed739f6ae36830964648d98a30ff55960375e63e3805b0aa13d",
+    "a3cf1d76a719a94ed8f059d8dc049c514c5df98a0f840bda8a333571515c8e7b",
+    "41d11fc09be73bbd3c8afa325b991b89920f6351a8d395726820d475b3cefb4a",
+    "8aaddb592d16b7460110f041353fb608f1531c9a8de78a8183cb9309c9946a25",
+    "fb2875a8874a26d1400678801d205cebeeb592a9d7ce33a389f2cdcb240d33bd",
+    "958f5beb42977bcd01a5fc8485889d631bdbda5605f502fe2104a05ade428104",
+    "28952da57bfbb5f53fc3102da6a0b3444e7d80c5b86cb01a0fa4b2b0857df8d3",
+    "d9ec94168f321e3d14251131548cefeeb9843b6a46a402dab5633af68c1b6f8c",
+    "ce1e9bedba434602832359cf7febf43aab8fa0beb4048cdfb0301f907039095a",
+    "070ff11d6797241bfeebfc1b877a12f203d9db07cfdff7cd990e7b1f42c95b9c",
+    "e2f67787c5e3efd247d37d34e81f5828971cc3d6e6a1b400c340dab480f2e66e",
+    "070ff11d6797241bfeebfc1b877a12f203d9db07cfdff7cd990e7b1f42c95b9c",
+    "4eceef2fecd0b1c5fc05fe277ac4f3ad0cac6e38d0d6b821359dc4d413fcd94c",
+    "a47d38b354c2827045bc506e8073604fa1b023f8e6d9e5fe3de696bc1fc7c407",
+    "fb5ee4c594459a6739533be9188b55844da029f12f74900a5aee3c41f871614f",
+    "fb5ee4c594459a6739533be9188b55844da029f12f74900a5aee3c41f871614f",
+    "981c719a656b4c5b147fcbaec82fdaf7e6a693234964f18330ef051472662836",
+    "74260ed14d539eef5bd09bbc4b4023265a833b431c2ef943a82be46a99df5878",
+    "74260ed14d539eef5bd09bbc4b4023265a833b431c2ef943a82be46a99df5878",
+    "981c719a656b4c5b147fcbaec82fdaf7e6a693234964f18330ef051472662836",
+    "981c719a656b4c5b147fcbaec82fdaf7e6a693234964f18330ef051472662836",
+    "e0ce9391284415beffd3aa2e0dc06f0b56956386fa70b8c80c0b4a0455a276ab",
+    "45005bd1c60d6a4034d05c2cdbbc783d492a232943d26a05635483a3e116737d",
+    "eaf047b2d000357446d7a480f7dca0511cd8790f963d34c8549d107cb770b63d",
+    "45005bd1c60d6a4034d05c2cdbbc783d492a232943d26a05635483a3e116737d",
+    "e0ce9391284415beffd3aa2e0dc06f0b56956386fa70b8c80c0b4a0455a276ab",
+    "45005bd1c60d6a4034d05c2cdbbc783d492a232943d26a05635483a3e116737d",
+    "75f90f39bf6cef272c36fcfe73cc5fec9a8fac19eee297e6fe16b3f98e506e2b",
+    "3575c3133ec7e7c761750a35c88c11ce8de3755d20786cbcdb8ed0932e512bd1",
+    "bbe635960162724d988311e00b222f93bb4837b791c2fb9385b5b15a762ff9a1",
+    "f8d42150890eb02f3330b25b2b0b5b2315b8fb00aa818e0112aeb47124703b36",
+    "e8cb4db082bfaa3a7e8e67c43390c73c8956be69bb1ae8ffbe2f5a50d9306fdb",
+    "84300a135c70dfe861a8504d7ebfa9234e171255c8da4a3f7fca2e9f8ee1366c",
+    "83c2952a1d01be30b1ebf5cce5beb07f537c7d050fec2ca7461eaf96a03846fc",
+    "106788ae2edf656de214133eaf56543c4736ab7a30b9e3f0994c6ebc7ef59446",
+    "b8449bac4062f82f784ca652c1b8f5a5d226362d2bc354085c76b75e03e3d790",
+    "faed0544fea81649ed6cebd817f6e8a4e8af5cae7620bb2193b1a568da3409a2",
+    "5596aee78dc5e154e5cbf233cb91d8b8cd3dd97ce3363aa0e610fa3ad7388c76",
+    "b014c8b5951e9136042ff60403b716dcf9ee96bc4e24f5a9ad82787f4d65c396",
+    "dc513ef4cf47b3b4c4c32a6b03eeb75c104665a8d8045b7b500cebc045f6df94",
+    "651af0d84e188d90efa65f680fa30276e8edaa6c6044fc6916cb7f69adc5aada",
+    "b153cd9c2afab95fe09d7a071f70ffe3de09d128f641ac5806d5df59a40484ba",
+    "ccd29f22ef5f6e9b7a8957b0a13d6b22c922e9e2ced014f8d75c8d7a8608726b",
+    "3553aa0c782a04e5b4c5001fb468b7b56aa5db09524b02bc9fe3cf46337192a7",
+    "5757cc1ec937558be56b43350bfce0e503bf72f635c190461725b58276213504",
+    "cd99de2df8ca4da639c4dc18ecc052acee4258bd3febd44534ebaf52191818d1",
+    "0b398b7cb2ce2dfcfadd86eeaff1787cbda56a0c60333632b4f161da85869750",
+    "b974f4e0ef651f3b891b375e4bad954d8a030aff9fd1005a7f50cf6e55e94c33",
+    "82e3656c777c1c855e07e4e028742e302f9c9ab29b921af1eebd798014f2b90f",
+    "997c3ec237a511fa45dc03d14e39a8ce6b2dcddcaf095d833189b1d9dcbe4635",
+    "1d8dede1717f0f4dfbdb9c4e1d9bb3a8af772a0e553fc94aa9b43b10ceda7018",
+    "fa86162bd99e90e14736ac7e12299e0654382e0a64fcf33727edf7dce8dd6144",
+    "d65885da178914ef4e525ac51a6307d9b2dd18d7b3b1b0a3b23bd673b3be1611",
+    "0b401c990c65c98a3516e81643fa5fa70f2458a33167defda7458f25675d9f00",
+    "71e9722d3e24185873a8ae0b621d70c91460f8bba86422443008219b2fb9018a",
+    "16655ad401c986296b73fadad3c81248acb7e6ced8583807d5737616f0b57cab",
+    "0e457d1d48300c3edb4cc5901d689bf12e10c60738ddfa0d368b2fd630d3dd2d",
+    "3360f20669124f8e85a039e9f061a3359f7dbf93db0a45f99da7d727a3cadd59",
+    "64c6192fcfc12573fb7773afe8159000a81b856f43c3d4ba0440b10c9e9d6f2c",
+    "f2e9143ea94bc01dc91d46f4b86787a40ec8fcbe5100245d182aab2fb958118f",
+    "6e217792939d2c1dd0eb894fadc9dd5e955da5f3e833bb7f6b9d4c0db5aab22c",
+    "6c6f5a764eaf5c237f62b79f457b4a76a7ed34ff382f675d33dcab8d63578018",
+    "72f1d9ba5b0576cbf4dc1dfae10eb9d7e14840d745609b09d8c1f39cf0c8f462",
+    "0ca5b3fb21ef7ceac05cf58a07f66a8eb03f17ddbb8928b22075c9ff3dc1fae4",
+    "5d68c53dc1c5b6cb35b2b4797d302df96609df8ae5e45cf5e9f65387c0801b82",
+    "a744ad3c3b83ca77fa77664e74ae57a6e9c7112a6b8eb018e110c26e158aa523",
+    "77b948a79ff83a2bae7227eb054bc33991ba061a53a0b4aa72ad34e9ca3e3f73",
+    "33a46d7f30be2fa78f9684cb3d95a1cc795fc27ed7aa70ea3973400fb08e5d89",
+    "1d9bae79946194080c084b30edb9d7d84c491718565deca95b1bf15eec580338",
+    "049ad1ded8a2181878366184fc750d3158dbcd1ac05d794cd4a6bcd0da5e56d4",
+    "a8359ffbdbaf86eaa60e280aa76b72cd29c246dd8f08a275fb6cf685e0f099c9",
+    "c7d7e6085043c334269487130e1d34bcaa3f0436646150ff45ccd910c7a83cb0",
+    "14712cb2a844a364948db52facb848ad94030b452195736e4ba202a741a40cf9",
+    "addf4b1a99117b0189b6aeebaffe9a3603750f03d4f6162b8eac0152a094d140",
+    "d7635047744c46bc944f871210772166ecd03c7aeaf13615d0df52a18caf1c45",
+    "10cccf90e90d6b70163c038ac652f2f53473da712836ffe73f853e3b46e2892d",
+    "5d85dd35ce3ca1e35d4e001a4cceb2e15965c357427c35789814a7baebe73e7f",
+    "7dbf25cc2c335d564cd9cd225c3ebd5d7f83f9b1fef0b3103e3d629c1ddaf4c2",
+    "65ad9e2e7c10bacdd4369cdc0c57d627005b3218d6403ef18fe7a60e1cec1184",
+    "a24872b48264d4fe0d9b0faa685c4d0a16bae8ec7d5620819cd3dabe4a4e7b95",
+    "eee14a86107c461749cf4ea06ca89cb9effbf4e1eb724332492fec7261a5ea0d",
+    "7e436581b648d955f9b07c8c6b24cd76744b670a4a3148a450ac402a3b8837a8",
+    "1825793e42603bed1a91e65ed4f90ba50f7d0be8cfdbd46b36156c8368acfcba",
+    "8ea101622269c640cecef1ea0e7174f387a7b1d8fd2325605819cc39edbe3491",
+    "24cb4e3bc7fc7b65873ed30083e1a0b41ca8a74651fd7498625c9a1a393572cb",
+    "29ef16e9bbba46b844f56e90ea7fccdf24ee7ea85ad198a8cfcca1e038a2e006",
+    "b60e970576d661497ea7dd386ee765cdaf1a0ef9b38bc61935b4b355503a7524",
+    "818ec4b98f505d9d31227df7e51756fcd069d370dc823f7b76a81807462863f5",
+    "d220f4c1a3bbe56661b0e16c102845cd7ff2241f19f4b0058e4149570251fd13",
+    "2663db0e09476b63e745663750169bcd6bee4daf1c3a164f57c0484d27b1451a",
+    "d84796a3ba4dadf6cb19eabb0e83eb323941983e224fff76d48e53a5d890985b",
+    "35c0986bf1039a24367b2c9e37827dbcbf4079740924dd8ac042cd5730f939f7",
+    "cef9b2d2ec6c75d6b7bc1f611357a5dadad003cea4c5f8cb24ffabb015656652",
+    "6117848414b2c820f9ee86495f7e56afd7e81c1b8aa7737d37f8d18bccdefee1",
+    "5eb891dd47947c9af39fe3a4909b4acb69c9105cabf7e84655675d39cbe8501b",
+    "eb70001cc4c10c46f94cdb93118232c6f04b6b54c3539ee6871a453497803dfc",
+    "7e62adc8ee8492aa7cf283e906176c34ccc042be226e71af396bd408e6067438",
+    "1046b58ff432930e691c68359d5f5e4a6ca16cfd5099048bef7ec557f4ea421b",
+    "c8a2b2a1f5be28cd1ee6b7346bcaf2057060a002eef6c2d0d7731dd1d170b5fb",
+    "27ae1076b1f4235c59f03f79ae35d0192c5fdf4c62930ee79f07747a5ef10486",
+    "bdfcc9940841aa089fef77f3bcd5ee6e235689074ab0b54466b3cb626ca4bbb8",
+    "06b76f5997899d3d4e2bac0972b6b2521213fae1142939fe6bc0c301659111e1",
+    "f0d6b6fb36e1112c1b9ad51cba81a2fdfa37c71bbbd14d5ca555982d89153722",
+    "b2d9f73559f20c119cd4afa9967449761aced06e61c382d57d34df9c18c3cbcb",
+    "811db486c0d68858f8b0302d9eb657d92529b26eb089a25499105d39a325a21e",
+    "cce515d0607784c24d337ce774a0cd57c8667664dd53842b5b5663da884c6ad5",
+    "a0d66bf5681512b8551c7ea06ad6d057e0e16f02832b988e35c83785041ab7e5",
+    "6c7b11a0b2c764ef5b26d9df8e173a0d5523def4f59c9d1e8c62070e92ebc220",
+    "a66b4e1a48e10be5d0587d17f7b0a98caea3920b5a63a3185b5ede051985b7fa",
+    "2dd1ae11cd3486eab3cb6de2c47d598b0f43febd23ead5067a8aa9a47f74e0cd",
+    "de37407cb0d0138b3102e26fda0aec02a8854b61d40602cb593d4cf3e0afb61b",
+    "e861360dbf726d080d6f3c8f0a1d034eddca75828d3e32acad312041341b39df",
+    "e4dcf0a984503bd44c5cc08076a19612a24ce04523661be4e574273ddf70f68a",
+    "82b3289f79cb3b820dbce0152841789cc1c8c37cb1eb9baa189be01103ad0ebe",
+    "0498e2385e5da537e25cf746963431b6d988357a98d119623cfd8ca3e4c466b8",
+    "ee5ae08bd2b6686746575646db77c35fc18fd8551eaabde9939964e806b1cf92",
+    "994209e300f98ab748b1fc30da7ea20a3e0f8abbd72a39f13cb3412ec28d52ec",
+    "cd9ac16de692ca695efd569fe9c08518ecd773ce96ddd45ba22697bd27e02561",
+    "b8577d9a95bbb9ae757251dc3040e94982474f9d724e05fba7a1f3fe5d4f3c34",
+    "e2ae8c3458b129823467bb92ab6342f06d11d30688b9b511d70e3aa44039b717",
+    "0474b3c23d76d235b1eafec903029ec1ba9d31381663d3334f54564edc77d874",
+    "0219ba41d26f06acc91f3f1654429336fdc6c23ed3d39ab389d8170b6e7d103c",
+    "250ae3a6d64cc1e81932e3d75c18cc646e2dfd2632f20329f137e6cb55e0b099",
+    "e750136cda52856af50832097ba11757783fac1ebe7b21030ac61452a65c262d",
+    "250ae3a6d64cc1e81932e3d75c18cc646e2dfd2632f20329f137e6cb55e0b099",
+    "80145b4c2a6103b258267992f53e56e28717fe7ec5c3918511d00d5a403c1dda",
+    "7ff7b02c8532ff7cbdfcf78443e10db336aced88b74d030ddb000580969d9338",
+    "a6a58bd1df67faddea7ff05bd930478e0b1de158ecf50653ff52d3916d37dd36",
+    "5d6c7d99bf26884d563717247735a2508484716b54cc986d803c2bc4b1522f69",
+    "c12ac8fc0cdb7d57efadb40b8beec47dac6d579c7e1d78d8e5467b6f99b5ca13",
+    "003bb81b2deb6afeaf1e7b767f7471b5e466c2a78a236336bf821072dff93418",
+    "c88b37c6195893cb3eb914c57b522a34d167033df06fcc9e241755cd31688be5",
+    "519319a20d93febf115738ff0d1fd2181bd1242df68ac994aaeb19d899db3b13",
+    "75cd028157ee9542a29f645685cc6c27a038423b270a922ce4ea25e55d9ca499",
+    "4d4eb35e602945e72022c84686e77f75b9381fe3ca388c640ee480c8ca42a3e0",
+    "25a950b95cd7f255550203fcda5b7620afc2a755a7b5e90e583a4b0f9c174eb5",
+    "96394d4c43e445fc4a2a7cdd8522de02875b42c4d0f0f993d677653529cc5f0e",
+    "cfdac132b195a070494af72754d14d4c8cd6cb0ba866c9b06a452d24bb205f2f",
+    "5c5cadbe59b267404982dc09166ce50e0c58c9ebf659336ec7036cb0299258bf",
+    "efe9bcacc19be3f2fbe137cd45861b6d51bd124aaa319f3f8724cec5728f116a",
+    "2d59618eb553c0353d877984bab6590a24ea9bb7642965618d31766c32d35491",
+    "074e5cf824eab5923bed290411b8166cc74b63a2a6d1a8b9d50870b5c9b9c2f2",
+    "d75e0910e0d0ee291d68a235fe2af89ee24471857ef466999a826509efaf0735",
+    "49f67e821382698ebb4b93b1577602b0d197c160be708d1ec667d76583c23acf",
+    "1c5d7f1177c8eb791d1f4a9f6a3d16f03806161d61690419f6b8e52b830cbb96",
+    "eb3c1aaae571442d0fd71429dc8578d20b4e3e000e3f5d5b117d2da50f223247",
+    "6814653d1007f6d1e9dfec62c3ff5ea2f5401c49db136bdf4543ddc6ed4b03f0",
+    "9ebafff51c9c1e61d42b6e9386102bd52700e790455f0a64daf76f0325ce313d",
+    "5d7dfaea95212bcd1a412b70504ed9d6fd305bb6d8302829229d0a7264d88525",
+    "595720d074601f097064c9708a159bac3a584c01eb141fc14b59043a345ba61e",
+    "19280a9b27c3e435594f22c9ede68f1bc73b2baefad405a167b3a75b0af54211",
+    "d5521ed6c64aa8a722897d44f4ffcf5ff7d6957b3880b95b28727a3413d19756",
+    "630da122dd6603d50ff162d7695405e8db1e886932b0c71ea203db120db1e6da",
+    "f05286d5af5846b9fdfd29416c245dc02401635e0b8a7eb88b58740fee3305c6",
+    "1169948ddb654da11ed154f0019ed628a7091b9d55318b0e1adb8c3b59d24bf1",
+    "88a5363c9bce2f2a3704ff411095dfd19fa9d96e3067bf0d5297e21a134c865d",
+    "df50ff8139a6e3e976622bafca32f8dec7604ba1c5619d2fa3c4579a3795bf27",
+    "0e9f64da14d90a18b944a400749bc03cdbf73d96fe927d7eeb01aa24eba59baa",
+    "87ddc6d9bd0a87d49075b5df8669fef5b81b0b9b36fb031e19c27bab5bab2168",
+    "8a1c2a0e1c515cad5960318be7c13d9ef60912d0645f1313e35cd6ec0aeb9d3f",
+    "ae5543b8e2fe8545f64fb08902164de2ab01b3ccf80621b3107bbe024433deb9",
+    "746943bcb0f83c118ad9b95c5d7b19e256a189a2c3ef614e9690f2749a12d16a",
+    "f72f96f6a927ec7f93a4e1a8c31514039006863b92bee1fbe4acc84eec292fbf",
+    "34c0550faee27881dfdc4595d8648b50c6caf408abdde853ada0ff8be3b796a6",
+    "d064f83a60c75c29cd858b066bea01bcd633791d8715c8f752467ba698d333d4",
+    "4898d59c640c43a6d010b2090ee98acbb83e9e26719cfe7e7945beba72b3de9f",
+    "2fb015a694b61990f83ab5289de6c9edc8be943d5622581755951f633694f913",
+    "dda2bda5f4518da994351c53c4b260a0b7a215c5d1148cabb5575784b468dfcf",
+    "a2981693a51a0766f8a7f4ba1d2dd8c428eb68b90e092306c086ff14e122c438",
+    "7c9302bad9dba5b027346e3976a216eeb7acaf5523383e24d4f39a755e19c205",
+    "6bd6f9912fb069403d704c72d61a18dd75c4ec66b0abba45e3813fdf9ff25900",
+    "5e320ca6170a75a1aa33d28b82fc7cfa830aa5ff2fe129abc15271906b9ddaad",
+    "403e2df6990ea84b5746d9bcc2fa967a28d22edcaa5c5ed7ccd3fbbad049f608",
+    "9956f48e7cab029e7ed1e6407c072813e8b07efdc7b17e1690e91ee30d290a16",
+    "fc59a392253fc43ee25c556e60e7f9e66cf2926fb15de8283a487e0d3d945963",
+    "030dcc1b01af3e8d8f9a2ee21fbc6ae6900657e6bfb7cb7b76d156683a00107f",
+    "318e9949f5d9bacfe1ea63df91b519d294c334adf2f2ced436a6da7982542b0a",
+    "c2c276d56a940bb8df54285f90ac819e2aadff2e3a83aebc201ae50f7bd69a1f",
+    "bb07d0f7b07b8800fa8012921ed4ec53ef7c501309fd159e3baefe6555efd92a",
+    "0f6a8d66db288f8d219ad5e831d1e793be1514e8e1c9b64680b0e5d24f79d213",
+    "a7d4d716cf94ba0e7b4a91be79ddebac2d51a00dd65c2347bd89ef32c262d386",
+    "a8818c826096c8d3ba3e3a15c46497d7f72bf3f9c64b1f19da9b3c71ad907003",
+    "eb300cd77aa28f09c9a30432585629e699b3124abc16e6026f64aa528b648067",
+    "82eb01cae4b8f784af6bc2c33f22ba8f5c06a987b8711eb418dffff9abb0c335",
+    "46d5b2fcc3e6c37073e058ca1a4b90d7c9426bde1b15d21b5ec3e9557a113b08",
+    "4025d41638d643eb1db3157141c9549ec44a5547473096a7848f0dbec41543c8",
+    "c6e27aa91514520c1710cbb0d8e123eb4c684fbc45bac517fadce37a14107462",
+    "7de8a48f88e3983e97be04815029cdd57b84a8b79d8874f9bc3cf268449107b3",
+    "d92e81e6c75583ee7599d4f5e743a224104e676b91b44378e60dc21aeafb9e3a",
+    "5a75852aa35cbe98ebc1bbec4342f0f4036d062f277c43b13d776dc2a9841eff",
+    "5bbd86e31c02085e9e47f3ae3844f005a8bbf6d94a0af1b68483e4a0888797c8",
+    "7b23c04085c75312dcac1c1610a5aeaed3008274ffe2ca7551ac2bb47176c846",
+    "b33ef75798353f471976bb02c67fe9084aadee9d188cb913f952a9053b2aa352",
+    "cd6b4d820cc6cca10e4117dd37ca0db0b280fc85d7cfbde00285b65f26edffef",
+    "85fb0b59497873725a721903c39ba4ecdeec370bf90e9d9a186630052e63d16d",
+    "2887d19d85052027b704e967a0dc950494caace7c9c50a09ffdbd0382b04c1be",
+    "2af7cf5366f27e751aff363858ec83048c1bdcb71e4cec682899c3dda74a3f74",
+    "7875da43600d8235838d433780cad2c39c143673397c898b4ad90467c975fc5f",
+    "1c0f817bc514b75cc72fe0f4cec4461a566e22be7379efb8f590b71497543026",
+    "b0b3f9c8078805321164cd513cf6787a355b6b8e1c2f80ba0142893cd582136c",
+    "89082eff7884c35e790ad1e49f329e54d35659b85acb6db9155034bafacb784a",
+    "f5dec14d527948b02ad1ea1d3aaf55db796f02e32a02b7eb263fdcfd75482383",
+    "819918bf908843a372067c094f15ebe36e7247eb870cc0dfea75e94102e5444b",
+    "82eb01cae4b8f784af6bc2c33f22ba8f5c06a987b8711eb418dffff9abb0c335",
+    "7f6624b80002180655c20ef425285551cc08d33e9d161d4d53b275d08ee127c9",
+    "7c9ff3ff311c3c23b4d4a8a7a29e47f8a730d8a34f830771d4bd99ae8165fc60",
+    "67f4516a2dc4b74e5cc88b930aea0f3863221b2c31f62dbb11a345e51f32ea42",
+    "71ffd5adeac4c20f41bc4d6d4ba15a2f7ca34d0edc5973365b2b08c33d7c1879",
+    "71ffd5adeac4c20f41bc4d6d4ba15a2f7ca34d0edc5973365b2b08c33d7c1879",
+    "71ffd5adeac4c20f41bc4d6d4ba15a2f7ca34d0edc5973365b2b08c33d7c1879",
+    "71ffd5adeac4c20f41bc4d6d4ba15a2f7ca34d0edc5973365b2b08c33d7c1879",
+    "9a7093b508cbc002af74aa80c4a1c6e6dc0cc19e40fa38396a713fd7da2bd735",
+    "338725525de37227c172ac3a9799a23988db4011556bae576e833175b235a079",
+    "d1f4c5400cbfd7f69d6022e1e14be0094d8a857979d191a88b95b30bbde2f853",
+    "9a7093b508cbc002af74aa80c4a1c6e6dc0cc19e40fa38396a713fd7da2bd735",
+    "338725525de37227c172ac3a9799a23988db4011556bae576e833175b235a079",
+    "d1f4c5400cbfd7f69d6022e1e14be0094d8a857979d191a88b95b30bbde2f853",
+    "43522b0e7e206fdbc1cbdd6aa9343a0bd39702d41976d09102076460d54d56cf",
+    "6201476d5d3b5a0ae7bb048fa033c4d10bac2eb40836eef793cfd11d5f256876",
+    "e92993a1c9e3a62c2063233e91ad8e9e1e2b0223a3d87a423410d017520ed284",
+    "7f5fc9af27d21c4607b8c484b00716d42daaad5ec3c029d0e311535412a6c9d0",
+    "7f5fc9af27d21c4607b8c484b00716d42daaad5ec3c029d0e311535412a6c9d0",
+    "7f5fc9af27d21c4607b8c484b00716d42daaad5ec3c029d0e311535412a6c9d0",
+    "883b94d6bc5f90ebd6b9e4049d200d0fc03529311786df676b5650afe0619935",
+    "116de71a70405635d6fba3408641b4b015dad039235f071d1b9ebe5cdda2d015",
+    "a8e9938a90c2fe3a99fd17365877f2e0e37904f5f4cbb3766bd6ffc1faea78b0",
+    "23c2c9a752f01408d412a040848da88e4618899fe1b3d05142edc82f8ca34956",
+    "5519f8a89c2fdd82d4ec0a32e5d1147211a80695910b9dc4dcb159775f156331",
+    "2ffc5be6186be66aea06b2d2b7bcb4a2c70135cd93a42d98b32edc6fe931f68e",
+    "3dc9f688cdfa96e60f0ebf74aa13936c75861fcb415e7345fbe66f6aabd33ee3",
+    "8cb855bcfd88016e64b1edbcf4fe32dff58c8bfa810e6a7b5a7e6f24cee46b27",
+    "68a8c77a9fca17634937053c1f02c62529fbc71434fcc86d343d21736da92afc",
+    "8434751335500c69cd80b14ec3a4dda7206946477c6681afb8327eab2d165e98",
+    "9be119f245a995c066ea8dba4d60dcb0b31188639c28d9e2065e2495a0acb51a",
+    "647aed3ce916a41395c30e9d4514e98b76901ac649ceab9ee6fbfbac9c7856e0",
+    "8b409b5a43c5a014b6d6d0b8cfca1791cfca61f1c6bfbf0b33336d2e15b19933",
+    "99a34e0d889f221e1e77cf8535edb659b01428ce097e3bb30a0a5af323c7fadc",
+    "d76f2565b3dca8253e7c63937885d9221069dd3d83af091191d5f1f782807103",
+    "6f19420cc7199d5572e363bcc48bcad823682057164ab4e1a7f088e25a72a005",
+    "a52f18ff3335ade41906f7f9e93a17b9a3cfdd1b53cf0f21ea726b1fa5ce8ab4",
+    "a2661c79c1b52b207803ca10b2a6aac4de2c5f1c739d76faf275060d53e43c31",
+    "6f03db8bb50b41bdd21bd44205a2605c9230d475f519ade4bd246a5dc01f23c4",
+    "1dd6578d7f86fd44925c037019715c4c2530620497839ea61e74372e276faf33",
+    "d3a268c55feb12cc92d5c1fd92b88708115728ac4ae1afd7c2a53a3f6630a74e",
+    "9f6d035806c6a4638bad3aafc6fdf3863c021aceb671061b7d87039f1692763d",
+    "3b02a930054a2579eceeb28a2bb4a67ddac927265fab7c561d73f4ee23feaaa7",
+    "b9e7548ebfc7d69cb4625958fb7b6333ea65d779e66d8555e379e8decb179fcb",
+    "174ee46d7955c666051c6c332af6d74b86e2477b3f3235ee456715d0916a5d72",
+    "50f85963745ee0a2dc28e3309aed96a3d55154dce7becce5eb331cf2b32593e9",
+    "f871929829d1bf8c7063a9d39152f0f2c7011538a313cb119f3740613f317978",
+    "6cb2c500400b62d326a1ec4350ebac4953a15a3bdc6eedf3fea35e0fd98943b5",
+    "ff1a63cc80e43d95eb9cda0b902f5956c18a5499e96e8e98a1cda6ae380c9f3c",
+    "b2c94b10430b4f08035aad7aa1429315ce015e108e81a34975a16aa248d69324",
+    "23ec9ab20ddc62e2db7f4780d8415963e00da71c717b04c8a7c4774a154c26c8",
+    "9d66c8c3144626d8b2095488f1ff007074e1029623a50f8f29f72929d5868e8b",
+    "3464c8cc99b5aafaf033b73975e6442237853491d16a467260a21a43148f396f",
+    "f2adff4f01c627e294a4b2b02a45ac374149389d8895f3cc2ba765f4d57c41ef",
+    "f2adff4f01c627e294a4b2b02a45ac374149389d8895f3cc2ba765f4d57c41ef",
+    "f2adff4f01c627e294a4b2b02a45ac374149389d8895f3cc2ba765f4d57c41ef",
+    "bf1a6c34eef19517d5d6967f44e4f27a969f2c474c794ce7bfd251378836ab73",
+    "f2adff4f01c627e294a4b2b02a45ac374149389d8895f3cc2ba765f4d57c41ef",
+    "eb25f0003ae6fff3d406322596fcb89473aacdb5894476e82a1d19da5f9df584",
+    "f2adff4f01c627e294a4b2b02a45ac374149389d8895f3cc2ba765f4d57c41ef",
+    "f2adff4f01c627e294a4b2b02a45ac374149389d8895f3cc2ba765f4d57c41ef",
+    "73b4e8bec285ad7f2b8b27a11ea1b0ffc0d80d02c59588d7ffed1aba7ac09fa3",
+    "8157944a0732a45a25698596103777c7b97d749229012e2265a7cf5a9168805a",
+    "73b4e8bec285ad7f2b8b27a11ea1b0ffc0d80d02c59588d7ffed1aba7ac09fa3",
+    "8157944a0732a45a25698596103777c7b97d749229012e2265a7cf5a9168805a",
+    "73b4e8bec285ad7f2b8b27a11ea1b0ffc0d80d02c59588d7ffed1aba7ac09fa3",
+    "8157944a0732a45a25698596103777c7b97d749229012e2265a7cf5a9168805a",
+    "8157944a0732a45a25698596103777c7b97d749229012e2265a7cf5a9168805a",
+    "8157944a0732a45a25698596103777c7b97d749229012e2265a7cf5a9168805a",
+    "8157944a0732a45a25698596103777c7b97d749229012e2265a7cf5a9168805a",
+    "8157944a0732a45a25698596103777c7b97d749229012e2265a7cf5a9168805a",
+    "8157944a0732a45a25698596103777c7b97d749229012e2265a7cf5a9168805a",
+    "8157944a0732a45a25698596103777c7b97d749229012e2265a7cf5a9168805a",
+    "8157944a0732a45a25698596103777c7b97d749229012e2265a7cf5a9168805a"
+  ],
+  "selectedFrameHashes": [
+    {
+      "kind": "frame",
+      "index": 0,
+      "offset": 14573,
+      "sha256": "d1c1661052eef0b7be7a808b5b2e29d1dab675e346f2b16173164eba7471889a"
+    },
+    {
+      "kind": "frame",
+      "index": 79,
+      "offset": 14637,
+      "sha256": "09c0f05822541524d92abc13acb9ec8fb723a1508dfe75d04dd4eb04bde6a388"
+    },
+    {
+      "kind": "frame",
+      "index": 172,
+      "offset": 15011,
+      "sha256": "d4ac157598842e10dafb5655d44402cb9e993ee046083c16d280318d21db5b43"
+    },
+    {
+      "kind": "frame",
+      "index": 322,
+      "offset": 15259,
+      "sha256": "250ae3a6d64cc1e81932e3d75c18cc646e2dfd2632f20329f137e6cb55e0b099"
+    },
+    {
+      "kind": "frame",
+      "index": 474,
+      "offset": 15437,
+      "sha256": "8157944a0732a45a25698596103777c7b97d749229012e2265a7cf5a9168805a"
+    }
+  ],
+  "omitted": [
+    104,
+    105,
+    465,
+    466
+  ],
+  "deltaDifferences": [],
+  "dialogues": [
+    {
+      "offset": 14647,
+      "text": "嗨，天使！妳好嗎？",
+      "position": {
+        "x": 42,
+        "y": 164
+      },
+      "dimensions": [
+        5,
+        2
+      ],
+      "delay": 0
+    },
+    {
+      "offset": 14701,
+      "text": "來，來！\n好可愛的小狗！",
+      "position": {
+        "x": 154,
+        "y": 161
+      },
+      "dimensions": [
+        7,
+        2
+      ],
+      "delay": 12
+    },
+    {
+      "offset": 14761,
+      "text": "牠叫做大米，是我剛找到的伙伴…",
+      "position": {
+        "x": 42,
+        "y": 164
+      },
+      "dimensions": [
+        6,
+        3
+      ],
+      "delay": 0
+    },
+    {
+      "offset": 14819,
+      "text": "樂樂…",
+      "position": {
+        "x": 154,
+        "y": 173
+      },
+      "dimensions": [
+        3,
+        1
+      ],
+      "delay": 12
+    },
+    {
+      "offset": 14853,
+      "text": "你怎麼可以隨便和貓打架呢？",
+      "position": {
+        "x": 154,
+        "y": 173
+      },
+      "dimensions": [
+        5,
+        3
+      ],
+      "delay": 12
+    },
+    {
+      "offset": 14907,
+      "text": "那…那是因為…",
+      "position": {
+        "x": 42,
+        "y": 164
+      },
+      "dimensions": [
+        4,
+        2
+      ],
+      "delay": 0
+    },
+    {
+      "offset": 14949,
+      "text": "打架不論誰輸誰贏，都一定會有人受傷…",
+      "position": {
+        "x": 154,
+        "y": 173
+      },
+      "dimensions": [
+        7,
+        3
+      ],
+      "delay": 12
+    },
+    {
+      "offset": 15021,
+      "text": "你這樣子，我會替那些受傷的貓兒難過的…",
+      "position": {
+        "x": 154,
+        "y": 173
+      },
+      "dimensions": [
+        7,
+        3
+      ],
+      "delay": 12
+    },
+    {
+      "offset": 15097,
+      "text": "嗯？",
+      "position": {
+        "x": 128,
+        "y": 180
+      },
+      "dimensions": [
+        2,
+        1
+      ],
+      "delay": 12
+    },
+    {
+      "offset": 15147,
+      "text": "好棒哦，身上的傷都好了！",
+      "position": {
+        "x": 126,
+        "y": 183
+      },
+      "dimensions": [
+        5,
+        3
+      ],
+      "delay": 12
+    },
+    {
+      "offset": 15229,
+      "text": "我…\n這個…",
+      "position": {
+        "x": 99,
+        "y": 164
+      },
+      "dimensions": [
+        3,
+        2
+      ],
+      "delay": 0
+    },
+    {
+      "offset": 15269,
+      "text": "等等！",
+      "position": {
+        "x": 0,
+        "y": 169
+      },
+      "dimensions": [
+        3,
+        1
+      ],
+      "delay": 12
+    },
+    {
+      "offset": 15321,
+      "text": "謝謝妳…",
+      "position": {
+        "x": 236,
+        "y": 164
+      },
+      "dimensions": [
+        4,
+        1
+      ],
+      "delay": 0
+    },
+    {
+      "offset": 15357,
+      "text": "真是好心的天使哪。",
+      "position": {
+        "x": 236,
+        "y": 195
+      },
+      "dimensions": [
+        5,
+        2
+      ],
+      "delay": 12
+    },
+    {
+      "offset": 15403,
+      "text": "嗯…\n是啊。",
+      "position": {
+        "x": 214,
+        "y": 164
+      },
+      "dimensions": [
+        3,
+        2
+      ],
+      "delay": 0
+    }
+  ],
+  "samples": [
+    {
+      "kind": "sound",
+      "offset": 14581,
+      "bank": 0,
+      "id": 108,
+      "channel": 0,
+      "parameter": 4,
+      "info": {
+        "channels": 1,
+        "sampleRate": 11025,
+        "bitsPerSample": 8,
+        "dataOffset": 44,
+        "dataBytes": 23205,
+        "duration": 2.104761904761905,
+        "riffBytes": 23332
+      }
+    },
+    {
+      "kind": "sound",
+      "offset": 15077,
+      "bank": 1,
+      "id": 106,
+      "channel": 1,
+      "parameter": 1,
+      "info": {
+        "channels": 1,
+        "sampleRate": 11025,
+        "bitsPerSample": 8,
+        "dataOffset": 44,
+        "dataBytes": 24374,
+        "duration": 2.2107936507936508,
+        "riffBytes": 24500
+      }
+    },
+    {
+      "kind": "sound",
+      "offset": 15127,
+      "bank": 4,
+      "id": 113,
+      "channel": 4,
+      "parameter": 1,
+      "info": {
+        "channels": 1,
+        "sampleRate": 11025,
+        "bitsPerSample": 8,
+        "dataOffset": 44,
+        "dataBytes": 11959,
+        "duration": 1.0847165532879819,
+        "riffBytes": 12096
+      }
+    },
+    {
+      "kind": "sound",
+      "offset": 15301,
+      "bank": 2,
+      "id": 107,
+      "channel": 2,
+      "parameter": 1,
+      "info": {
+        "channels": 1,
+        "sampleRate": 11025,
+        "bitsPerSample": 8,
+        "dataOffset": 44,
+        "dataBytes": 21436,
+        "duration": 1.9443083900226756,
+        "riffBytes": 21562
+      }
+    }
+  ],
+  "holds": [
+    {
+      "kind": "hold",
+      "offset": 14679,
+      "ticks": 500
+    },
+    {
+      "kind": "hold",
+      "offset": 14739,
+      "ticks": 500
+    },
+    {
+      "kind": "hold",
+      "offset": 14805,
+      "ticks": 500
+    },
+    {
+      "kind": "hold",
+      "offset": 14839,
+      "ticks": 400
+    },
+    {
+      "kind": "hold",
+      "offset": 14893,
+      "ticks": 500
+    },
+    {
+      "kind": "hold",
+      "offset": 14935,
+      "ticks": 500
+    },
+    {
+      "kind": "hold",
+      "offset": 14999,
+      "ticks": 500
+    },
+    {
+      "kind": "hold",
+      "offset": 15073,
+      "ticks": 500
+    },
+    {
+      "kind": "hold",
+      "offset": 15115,
+      "ticks": 500
+    },
+    {
+      "kind": "hold",
+      "offset": 15185,
+      "ticks": 500
+    },
+    {
+      "kind": "hold",
+      "offset": 15255,
+      "ticks": 500
+    },
+    {
+      "kind": "hold",
+      "offset": 15289,
+      "ticks": 500
+    },
+    {
+      "kind": "hold",
+      "offset": 15343,
+      "ticks": 500
+    },
+    {
+      "kind": "hold",
+      "offset": 15389,
+      "ticks": 500
+    },
+    {
+      "kind": "hold",
+      "offset": 15429,
+      "ticks": 500
+    }
+  ],
+  "rejected": [
+    "wrong archive shape",
+    "ordinary stable movement cannot commit incomplete 197",
+    "base preview before approach",
+    "missing victory flag",
+    "invented completion flag",
+    "advance after original transition boundary"
+  ],
+  "exactCheckpointRoundtrip": true,
+  "committedFlags": [
+    46,
+    50,
+    141,
+    154,
+    309,
+    310,
+    311,
+    525,
+    730,
+    841,
+    842,
+    843,
+    1078
+  ],
+  "draftFlags": [
+    46,
+    50,
+    141,
+    154,
+    309,
+    310,
+    311,
+    730,
+    841,
+    842,
+    843,
+    1078
+  ],
+  "nextEntry": 511,
+  "nextOffset": 15467
+}

@@ -1,0 +1,3792 @@
+{
+  "scope": "Original table, fixed-seed packed sweeps, isolated real instruction probes with explicit palette and media register seeds; not native DOS differential or natural campaign activation",
+  "table": {
+    "entries": 650,
+    "unique": 622,
+    "unlinked": [
+      63006
+    ],
+    "handlers": 33
+  },
+  "audit": {
+    "callbacks": 114,
+    "instructions": 37085,
+    "opcodes": {
+      "0": 2648,
+      "1": 15,
+      "2": 530,
+      "3": 8606,
+      "4": 717,
+      "6": 1396,
+      "7": 8251,
+      "8": 952,
+      "9": 2684,
+      "10": 22,
+      "11": 370,
+      "12": 4509,
+      "13": 1582,
+      "14": 338,
+      "15": 807,
+      "16": 141,
+      "24": 51,
+      "32": 3466
+    }
+  },
+  "direct": [
+    {
+      "phaseBefore": 24,
+      "phaseAfter": 30,
+      "remote": {
+        "kind": "packed-sweep",
+        "headers": 650,
+        "visited": 649,
+        "executed": 321,
+        "opcodes": {
+          "0": 4,
+          "1": 1,
+          "2": 1,
+          "3": 99,
+          "6": 32,
+          "7": 12,
+          "9": 68,
+          "11": 2,
+          "12": 36,
+          "14": 2,
+          "15": 12,
+          "16": 12,
+          "32": 40
+        },
+        "nextPhase": 30
+      },
+      "changedHeaders": 158,
+      "moves": 4
+    },
+    {
+      "phaseBefore": 30,
+      "phaseAfter": 30,
+      "remote": {
+        "kind": "packed-sweep",
+        "headers": 650,
+        "visited": 649,
+        "executed": 316,
+        "opcodes": {
+          "0": 7,
+          "2": 2,
+          "3": 77,
+          "4": 4,
+          "6": 7,
+          "7": 112,
+          "8": 4,
+          "9": 22,
+          "11": 10,
+          "12": 26,
+          "13": 1,
+          "14": 3,
+          "15": 1,
+          "32": 40
+        },
+        "nextPhase": 30
+      },
+      "changedHeaders": 159,
+      "moves": 10
+    },
+    {
+      "phaseBefore": 30,
+      "phaseAfter": 30,
+      "remote": {
+        "kind": "packed-sweep",
+        "headers": 650,
+        "visited": 649,
+        "executed": 317,
+        "opcodes": {
+          "0": 9,
+          "2": 8,
+          "3": 82,
+          "4": 5,
+          "6": 5,
+          "7": 77,
+          "8": 1,
+          "9": 24,
+          "10": 1,
+          "11": 10,
+          "12": 45,
+          "13": 1,
+          "14": 3,
+          "15": 5,
+          "24": 1,
+          "32": 40
+        },
+        "nextPhase": 30
+      },
+      "changedHeaders": 159,
+      "moves": 10
+    },
+    {
+      "phaseBefore": 30,
+      "phaseAfter": 30,
+      "remote": {
+        "kind": "packed-sweep",
+        "headers": 650,
+        "visited": 649,
+        "executed": 317,
+        "opcodes": {
+          "0": 43,
+          "1": 1,
+          "2": 8,
+          "3": 76,
+          "4": 5,
+          "6": 4,
+          "7": 81,
+          "8": 6,
+          "9": 13,
+          "10": 2,
+          "11": 3,
+          "12": 40,
+          "13": 19,
+          "14": 6,
+          "15": 3,
+          "32": 7
+        },
+        "nextPhase": 30
+      },
+      "changedHeaders": 168,
+      "moves": 10
+    },
+    {
+      "phaseBefore": 30,
+      "phaseAfter": 30,
+      "remote": {
+        "kind": "packed-sweep",
+        "headers": 650,
+        "visited": 649,
+        "executed": 321,
+        "opcodes": {
+          "0": 31,
+          "2": 6,
+          "3": 65,
+          "4": 4,
+          "6": 19,
+          "7": 76,
+          "8": 2,
+          "9": 11,
+          "11": 4,
+          "12": 39,
+          "13": 12,
+          "14": 4,
+          "15": 13,
+          "24": 1,
+          "32": 34
+        },
+        "nextPhase": 30
+      },
+      "changedHeaders": 176,
+      "moves": 10
+    }
+  ],
+  "staticCounts": {
+    "2": 140,
+    "3": 13,
+    "4": 34,
+    "5": 1,
+    "20": 793,
+    "47": 2,
+    "54": 10,
+    "55": 10,
+    "60": 33,
+    "61": 22,
+    "62": 23,
+    "66": 21,
+    "88": 23,
+    "89": 22,
+    "117": 2,
+    "118": 1
+  },
+  "media": [
+    {
+      "opcode": 118,
+      "chapter": 1,
+      "offset": 3402,
+      "mode": {
+        "mode": 0,
+        "currentCode": 69,
+        "acceptedCode": 55
+      },
+      "target": {
+        "chapter": 1,
+        "offset": 3408
+      }
+    },
+    {
+      "opcode": 118,
+      "chapter": 1,
+      "offset": 3402,
+      "mode": {
+        "mode": 1,
+        "currentCode": 55,
+        "acceptedCode": 55
+      },
+      "target": {
+        "chapter": 1,
+        "offset": 3408
+      }
+    },
+    {
+      "opcode": 118,
+      "chapter": 1,
+      "offset": 3402,
+      "mode": {
+        "mode": 1,
+        "currentCode": 69,
+        "acceptedCode": 55
+      },
+      "target": {
+        "chapter": 1,
+        "offset": 3410
+      }
+    },
+    {
+      "opcode": 118,
+      "chapter": 1,
+      "offset": 3402,
+      "mode": {
+        "mode": 1,
+        "currentCode": 55,
+        "acceptedCode": 69
+      },
+      "target": {
+        "chapter": 1,
+        "offset": 3577
+      }
+    },
+    {
+      "opcode": 117,
+      "chapter": 11,
+      "offset": 27765,
+      "mode": {
+        "mode": 0,
+        "currentCode": 69,
+        "acceptedCode": 55
+      },
+      "target": {
+        "chapter": 11,
+        "offset": 28002
+      }
+    },
+    {
+      "opcode": 117,
+      "chapter": 11,
+      "offset": 27765,
+      "mode": {
+        "mode": 1,
+        "currentCode": 55,
+        "acceptedCode": 55
+      },
+      "target": {
+        "chapter": 11,
+        "offset": 27769
+      }
+    },
+    {
+      "opcode": 117,
+      "chapter": 11,
+      "offset": 27765,
+      "mode": {
+        "mode": 1,
+        "currentCode": 69,
+        "acceptedCode": 55
+      },
+      "target": {
+        "chapter": 11,
+        "offset": 27769
+      }
+    },
+    {
+      "opcode": 117,
+      "chapter": 11,
+      "offset": 27765,
+      "mode": {
+        "mode": 1,
+        "currentCode": 55,
+        "acceptedCode": 69
+      },
+      "target": {
+        "chapter": 11,
+        "offset": 27769
+      }
+    },
+    {
+      "opcode": 117,
+      "chapter": 15,
+      "offset": 52385,
+      "mode": {
+        "mode": 0,
+        "currentCode": 69,
+        "acceptedCode": 55
+      },
+      "target": {
+        "chapter": 15,
+        "offset": 52541
+      }
+    },
+    {
+      "opcode": 117,
+      "chapter": 15,
+      "offset": 52385,
+      "mode": {
+        "mode": 1,
+        "currentCode": 55,
+        "acceptedCode": 55
+      },
+      "target": {
+        "chapter": 15,
+        "offset": 52389
+      }
+    },
+    {
+      "opcode": 117,
+      "chapter": 15,
+      "offset": 52385,
+      "mode": {
+        "mode": 1,
+        "currentCode": 69,
+        "acceptedCode": 55
+      },
+      "target": {
+        "chapter": 15,
+        "offset": 52389
+      }
+    },
+    {
+      "opcode": 117,
+      "chapter": 15,
+      "offset": 52385,
+      "mode": {
+        "mode": 1,
+        "currentCode": 55,
+        "acceptedCode": 69
+      },
+      "target": {
+        "chapter": 15,
+        "offset": 52389
+      }
+    }
+  ],
+  "palette": [
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 50817,
+      "scene": 4,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 692
+    },
+    {
+      "opcode": 88,
+      "chapter": 14,
+      "offset": 50845,
+      "scene": 4,
+      "operands": [],
+      "changedBytes": 0
+    },
+    {
+      "opcode": 89,
+      "chapter": 14,
+      "offset": 56707,
+      "scene": 4,
+      "operands": [],
+      "changedBytes": 712
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 56819,
+      "scene": 4,
+      "operands": [
+        0,
+        768,
+        70
+      ],
+      "changedBytes": 692
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 56857,
+      "scene": 4,
+      "operands": [
+        0,
+        768,
+        70
+      ],
+      "changedBytes": 692
+    },
+    {
+      "opcode": 4,
+      "chapter": 14,
+      "offset": 56881,
+      "scene": 4,
+      "operands": [
+        0,
+        768,
+        3
+      ],
+      "changedBytes": 712
+    },
+    {
+      "opcode": 88,
+      "chapter": 6,
+      "offset": 13079,
+      "scene": 56,
+      "operands": [],
+      "changedBytes": 0
+    },
+    {
+      "opcode": 2,
+      "chapter": 5,
+      "offset": 46709,
+      "scene": 56,
+      "operands": [
+        0,
+        768,
+        7
+      ],
+      "changedBytes": 676
+    },
+    {
+      "opcode": 2,
+      "chapter": 5,
+      "offset": 46767,
+      "scene": 56,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 676
+    },
+    {
+      "opcode": 88,
+      "chapter": 5,
+      "offset": 46817,
+      "scene": 56,
+      "operands": [],
+      "changedBytes": 0
+    },
+    {
+      "opcode": 2,
+      "chapter": 6,
+      "offset": 15933,
+      "scene": 56,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 676
+    },
+    {
+      "opcode": 89,
+      "chapter": 6,
+      "offset": 15963,
+      "scene": 56,
+      "operands": [],
+      "changedBytes": 711
+    },
+    {
+      "opcode": 2,
+      "chapter": 6,
+      "offset": 15965,
+      "scene": 56,
+      "operands": [
+        0,
+        768,
+        90
+      ],
+      "changedBytes": 676
+    },
+    {
+      "opcode": 89,
+      "chapter": 5,
+      "offset": 52535,
+      "scene": 56,
+      "operands": [],
+      "changedBytes": 711
+    },
+    {
+      "opcode": 2,
+      "chapter": 5,
+      "offset": 52537,
+      "scene": 56,
+      "operands": [
+        0,
+        768,
+        70
+      ],
+      "changedBytes": 676
+    },
+    {
+      "opcode": 2,
+      "chapter": 5,
+      "offset": 52661,
+      "scene": 56,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 676
+    },
+    {
+      "opcode": 4,
+      "chapter": 5,
+      "offset": 52773,
+      "scene": 56,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 711
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 15745,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        64
+      ],
+      "changedBytes": 670
+    },
+    {
+      "opcode": 4,
+      "chapter": 11,
+      "offset": 15847,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        13
+      ],
+      "changedBytes": 709
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 15889,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        13
+      ],
+      "changedBytes": 670
+    },
+    {
+      "opcode": 88,
+      "chapter": 11,
+      "offset": 15921,
+      "scene": 157,
+      "operands": [],
+      "changedBytes": 0
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 19175,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 670
+    },
+    {
+      "opcode": 89,
+      "chapter": 11,
+      "offset": 17535,
+      "scene": 157,
+      "operands": [],
+      "changedBytes": 709
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 19215,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 670
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 17539,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        70
+      ],
+      "changedBytes": 670
+    },
+    {
+      "opcode": 4,
+      "chapter": 11,
+      "offset": 19279,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 709
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 19321,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 670
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 19421,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        70
+      ],
+      "changedBytes": 670
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 19451,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        64
+      ],
+      "changedBytes": 670
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 19493,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        64
+      ],
+      "changedBytes": 670
+    },
+    {
+      "opcode": 4,
+      "chapter": 11,
+      "offset": 19531,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        13
+      ],
+      "changedBytes": 709
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 21249,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 670
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 21289,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        64
+      ],
+      "changedBytes": 670
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 21329,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 670
+    },
+    {
+      "opcode": 4,
+      "chapter": 11,
+      "offset": 21429,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 709
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 21471,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 670
+    },
+    {
+      "opcode": 4,
+      "chapter": 11,
+      "offset": 21511,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 709
+    },
+    {
+      "opcode": 88,
+      "chapter": 11,
+      "offset": 21537,
+      "scene": 157,
+      "operands": [],
+      "changedBytes": 0
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 27279,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 670
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 27319,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        64
+      ],
+      "changedBytes": 670
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 27359,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 670
+    },
+    {
+      "opcode": 4,
+      "chapter": 11,
+      "offset": 27452,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 709
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 27494,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 670
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 27532,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 670
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 27572,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        64
+      ],
+      "changedBytes": 670
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 27612,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 670
+    },
+    {
+      "opcode": 4,
+      "chapter": 11,
+      "offset": 27699,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 709
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 27741,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 670
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 27783,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 670
+    },
+    {
+      "opcode": 89,
+      "chapter": 11,
+      "offset": 28012,
+      "scene": 157,
+      "operands": [],
+      "changedBytes": 709
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 28718,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        70
+      ],
+      "changedBytes": 670
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 28744,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        64
+      ],
+      "changedBytes": 670
+    },
+    {
+      "opcode": 4,
+      "chapter": 11,
+      "offset": 28782,
+      "scene": 157,
+      "operands": [
+        0,
+        768,
+        13
+      ],
+      "changedBytes": 709
+    },
+    {
+      "opcode": 88,
+      "chapter": 12,
+      "offset": 3666,
+      "scene": 163,
+      "operands": [],
+      "changedBytes": 0
+    },
+    {
+      "opcode": 2,
+      "chapter": 12,
+      "offset": 6642,
+      "scene": 163,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 668
+    },
+    {
+      "opcode": 2,
+      "chapter": 12,
+      "offset": 6724,
+      "scene": 163,
+      "operands": [
+        0,
+        768,
+        70
+      ],
+      "changedBytes": 668
+    },
+    {
+      "opcode": 2,
+      "chapter": 12,
+      "offset": 6738,
+      "scene": 163,
+      "operands": [
+        0,
+        768,
+        30
+      ],
+      "changedBytes": 668
+    },
+    {
+      "opcode": 4,
+      "chapter": 12,
+      "offset": 6762,
+      "scene": 163,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 712
+    },
+    {
+      "opcode": 89,
+      "chapter": 12,
+      "offset": 5532,
+      "scene": 163,
+      "operands": [],
+      "changedBytes": 712
+    },
+    {
+      "opcode": 2,
+      "chapter": 12,
+      "offset": 5538,
+      "scene": 163,
+      "operands": [
+        0,
+        768,
+        70
+      ],
+      "changedBytes": 668
+    },
+    {
+      "opcode": 2,
+      "chapter": 12,
+      "offset": 10410,
+      "scene": 163,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 668
+    },
+    {
+      "opcode": 88,
+      "chapter": 12,
+      "offset": 10458,
+      "scene": 163,
+      "operands": [],
+      "changedBytes": 0
+    },
+    {
+      "opcode": 4,
+      "chapter": 12,
+      "offset": 10492,
+      "scene": 163,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 712
+    },
+    {
+      "opcode": 89,
+      "chapter": 12,
+      "offset": 13784,
+      "scene": 163,
+      "operands": [],
+      "changedBytes": 712
+    },
+    {
+      "opcode": 2,
+      "chapter": 12,
+      "offset": 13800,
+      "scene": 163,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 668
+    },
+    {
+      "opcode": 4,
+      "chapter": 12,
+      "offset": 13840,
+      "scene": 163,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 712
+    },
+    {
+      "opcode": 2,
+      "chapter": 5,
+      "offset": 29426,
+      "scene": 200,
+      "operands": [
+        0,
+        768,
+        3
+      ],
+      "changedBytes": 673
+    },
+    {
+      "opcode": 88,
+      "chapter": 1,
+      "offset": 14561,
+      "scene": 201,
+      "operands": [],
+      "changedBytes": 0
+    },
+    {
+      "opcode": 89,
+      "chapter": 1,
+      "offset": 15451,
+      "scene": 201,
+      "operands": [],
+      "changedBytes": 712
+    },
+    {
+      "opcode": 2,
+      "chapter": 1,
+      "offset": 15453,
+      "scene": 201,
+      "operands": [
+        0,
+        768,
+        70
+      ],
+      "changedBytes": 687
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 31215,
+      "scene": 273,
+      "operands": [
+        0,
+        768,
+        10
+      ],
+      "changedBytes": 688
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 31277,
+      "scene": 273,
+      "operands": [
+        0,
+        768,
+        10
+      ],
+      "changedBytes": 688
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 31307,
+      "scene": 273,
+      "operands": [
+        0,
+        768,
+        40
+      ],
+      "changedBytes": 688
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 31353,
+      "scene": 273,
+      "operands": [
+        0,
+        768,
+        10
+      ],
+      "changedBytes": 688
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 31383,
+      "scene": 273,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 688
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 31423,
+      "scene": 273,
+      "operands": [
+        0,
+        768,
+        64
+      ],
+      "changedBytes": 688
+    },
+    {
+      "opcode": 88,
+      "chapter": 11,
+      "offset": 31527,
+      "scene": 273,
+      "operands": [],
+      "changedBytes": 0
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 35285,
+      "scene": 273,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 688
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 35325,
+      "scene": 273,
+      "operands": [
+        0,
+        768,
+        64
+      ],
+      "changedBytes": 688
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 36457,
+      "scene": 273,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 688
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 36497,
+      "scene": 273,
+      "operands": [
+        0,
+        768,
+        64
+      ],
+      "changedBytes": 688
+    },
+    {
+      "opcode": 4,
+      "chapter": 11,
+      "offset": 36575,
+      "scene": 273,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 711
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 36617,
+      "scene": 273,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 688
+    },
+    {
+      "opcode": 89,
+      "chapter": 11,
+      "offset": 36643,
+      "scene": 273,
+      "operands": [],
+      "changedBytes": 711
+    },
+    {
+      "opcode": 2,
+      "chapter": 11,
+      "offset": 36737,
+      "scene": 273,
+      "operands": [
+        0,
+        768,
+        70
+      ],
+      "changedBytes": 688
+    },
+    {
+      "opcode": 4,
+      "chapter": 11,
+      "offset": 36761,
+      "scene": 273,
+      "operands": [
+        0,
+        768,
+        2
+      ],
+      "changedBytes": 711
+    },
+    {
+      "opcode": 2,
+      "chapter": 7,
+      "offset": 41388,
+      "scene": 273,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 688
+    },
+    {
+      "opcode": 2,
+      "chapter": 7,
+      "offset": 48376,
+      "scene": 274,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 680
+    },
+    {
+      "opcode": 2,
+      "chapter": 7,
+      "offset": 48434,
+      "scene": 274,
+      "operands": [
+        0,
+        768,
+        70
+      ],
+      "changedBytes": 680
+    },
+    {
+      "opcode": 2,
+      "chapter": 7,
+      "offset": 48516,
+      "scene": 274,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 680
+    },
+    {
+      "opcode": 4,
+      "chapter": 7,
+      "offset": 48554,
+      "scene": 274,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 713
+    },
+    {
+      "opcode": 2,
+      "chapter": 7,
+      "offset": 49036,
+      "scene": 274,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 680
+    },
+    {
+      "opcode": 2,
+      "chapter": 7,
+      "offset": 49096,
+      "scene": 274,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 680
+    },
+    {
+      "opcode": 4,
+      "chapter": 7,
+      "offset": 49186,
+      "scene": 274,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 713
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 20270,
+      "scene": 287,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 687
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 20310,
+      "scene": 287,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 687
+    },
+    {
+      "opcode": 88,
+      "chapter": 14,
+      "offset": 20334,
+      "scene": 287,
+      "operands": [],
+      "changedBytes": 0
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 20354,
+      "scene": 287,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 687
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 20394,
+      "scene": 287,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 687
+    },
+    {
+      "opcode": 4,
+      "chapter": 14,
+      "offset": 20442,
+      "scene": 287,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 713
+    },
+    {
+      "opcode": 89,
+      "chapter": 14,
+      "offset": 21058,
+      "scene": 287,
+      "operands": [],
+      "changedBytes": 713
+    },
+    {
+      "opcode": 88,
+      "chapter": 14,
+      "offset": 21544,
+      "scene": 287,
+      "operands": [],
+      "changedBytes": 0
+    },
+    {
+      "opcode": 89,
+      "chapter": 14,
+      "offset": 25320,
+      "scene": 287,
+      "operands": [],
+      "changedBytes": 713
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 25366,
+      "scene": 287,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 687
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 25406,
+      "scene": 287,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 687
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 25446,
+      "scene": 287,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 687
+    },
+    {
+      "opcode": 4,
+      "chapter": 14,
+      "offset": 25512,
+      "scene": 287,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 713
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 25554,
+      "scene": 287,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 687
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 25592,
+      "scene": 287,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 687
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 25632,
+      "scene": 287,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 687
+    },
+    {
+      "opcode": 88,
+      "chapter": 14,
+      "offset": 25656,
+      "scene": 287,
+      "operands": [],
+      "changedBytes": 0
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 25674,
+      "scene": 287,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 687
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 25714,
+      "scene": 287,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 687
+    },
+    {
+      "opcode": 4,
+      "chapter": 14,
+      "offset": 25762,
+      "scene": 287,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 713
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 26320,
+      "scene": 287,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 687
+    },
+    {
+      "opcode": 89,
+      "chapter": 14,
+      "offset": 26346,
+      "scene": 287,
+      "operands": [],
+      "changedBytes": 713
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 26510,
+      "scene": 287,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 687
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 26550,
+      "scene": 287,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 687
+    },
+    {
+      "opcode": 4,
+      "chapter": 14,
+      "offset": 26626,
+      "scene": 287,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 713
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 26668,
+      "scene": 287,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 687
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 26708,
+      "scene": 287,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 687
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 26754,
+      "scene": 287,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 687
+    },
+    {
+      "opcode": 4,
+      "chapter": 14,
+      "offset": 26828,
+      "scene": 287,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 713
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 28384,
+      "scene": 287,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 687
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 29818,
+      "scene": 287,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 687
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 29858,
+      "scene": 287,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 687
+    },
+    {
+      "opcode": 2,
+      "chapter": 1,
+      "offset": 42104,
+      "scene": 288,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 679
+    },
+    {
+      "opcode": 2,
+      "chapter": 1,
+      "offset": 42130,
+      "scene": 288,
+      "operands": [
+        0,
+        768,
+        70
+      ],
+      "changedBytes": 679
+    },
+    {
+      "opcode": 2,
+      "chapter": 1,
+      "offset": 9824,
+      "scene": 476,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 678
+    },
+    {
+      "opcode": 2,
+      "chapter": 1,
+      "offset": 9884,
+      "scene": 476,
+      "operands": [
+        0,
+        768,
+        10
+      ],
+      "changedBytes": 678
+    },
+    {
+      "opcode": 88,
+      "chapter": 1,
+      "offset": 9908,
+      "scene": 476,
+      "operands": [],
+      "changedBytes": 0
+    },
+    {
+      "opcode": 89,
+      "chapter": 1,
+      "offset": 11036,
+      "scene": 476,
+      "operands": [],
+      "changedBytes": 713
+    },
+    {
+      "opcode": 2,
+      "chapter": 1,
+      "offset": 11038,
+      "scene": 476,
+      "operands": [
+        0,
+        768,
+        70
+      ],
+      "changedBytes": 678
+    },
+    {
+      "opcode": 4,
+      "chapter": 11,
+      "offset": 51022,
+      "scene": 532,
+      "operands": [
+        0,
+        768,
+        13
+      ],
+      "changedBytes": 712
+    },
+    {
+      "opcode": 2,
+      "chapter": 7,
+      "offset": 54821,
+      "scene": 552,
+      "operands": [
+        0,
+        768,
+        15
+      ],
+      "changedBytes": 675
+    },
+    {
+      "opcode": 88,
+      "chapter": 12,
+      "offset": 19263,
+      "scene": 577,
+      "operands": [],
+      "changedBytes": 0
+    },
+    {
+      "opcode": 4,
+      "chapter": 12,
+      "offset": 19303,
+      "scene": 577,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 706
+    },
+    {
+      "opcode": 2,
+      "chapter": 12,
+      "offset": 20109,
+      "scene": 577,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 680
+    },
+    {
+      "opcode": 4,
+      "chapter": 12,
+      "offset": 20163,
+      "scene": 577,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 706
+    },
+    {
+      "opcode": 89,
+      "chapter": 12,
+      "offset": 20777,
+      "scene": 577,
+      "operands": [],
+      "changedBytes": 706
+    },
+    {
+      "opcode": 88,
+      "chapter": 16,
+      "offset": 43884,
+      "scene": 579,
+      "operands": [],
+      "changedBytes": 0
+    },
+    {
+      "opcode": 2,
+      "chapter": 16,
+      "offset": 49138,
+      "scene": 579,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 687
+    },
+    {
+      "opcode": 89,
+      "chapter": 16,
+      "offset": 49164,
+      "scene": 579,
+      "operands": [],
+      "changedBytes": 705
+    },
+    {
+      "opcode": 2,
+      "chapter": 16,
+      "offset": 49168,
+      "scene": 579,
+      "operands": [
+        0,
+        768,
+        70
+      ],
+      "changedBytes": 687
+    },
+    {
+      "opcode": 2,
+      "chapter": 12,
+      "offset": 39365,
+      "scene": 597,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 695
+    },
+    {
+      "opcode": 2,
+      "chapter": 12,
+      "offset": 39405,
+      "scene": 597,
+      "operands": [
+        0,
+        768,
+        64
+      ],
+      "changedBytes": 695
+    },
+    {
+      "opcode": 2,
+      "chapter": 12,
+      "offset": 39447,
+      "scene": 597,
+      "operands": [
+        0,
+        768,
+        64
+      ],
+      "changedBytes": 695
+    },
+    {
+      "opcode": 4,
+      "chapter": 12,
+      "offset": 39485,
+      "scene": 597,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 708
+    },
+    {
+      "opcode": 2,
+      "chapter": 12,
+      "offset": 38275,
+      "scene": 597,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 695
+    },
+    {
+      "opcode": 2,
+      "chapter": 12,
+      "offset": 38315,
+      "scene": 597,
+      "operands": [
+        0,
+        768,
+        64
+      ],
+      "changedBytes": 695
+    },
+    {
+      "opcode": 2,
+      "chapter": 12,
+      "offset": 38341,
+      "scene": 597,
+      "operands": [
+        0,
+        768,
+        70
+      ],
+      "changedBytes": 695
+    },
+    {
+      "opcode": 2,
+      "chapter": 12,
+      "offset": 38389,
+      "scene": 597,
+      "operands": [
+        0,
+        768,
+        64
+      ],
+      "changedBytes": 695
+    },
+    {
+      "opcode": 4,
+      "chapter": 12,
+      "offset": 38427,
+      "scene": 597,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 708
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 45794,
+      "scene": 597,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 695
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 45864,
+      "scene": 597,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 695
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 45908,
+      "scene": 597,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 695
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 45948,
+      "scene": 597,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 695
+    },
+    {
+      "opcode": 4,
+      "chapter": 14,
+      "offset": 46048,
+      "scene": 597,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 708
+    },
+    {
+      "opcode": 2,
+      "chapter": 6,
+      "offset": 36762,
+      "scene": 742,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 669
+    },
+    {
+      "opcode": 2,
+      "chapter": 6,
+      "offset": 36804,
+      "scene": 742,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 669
+    },
+    {
+      "opcode": 4,
+      "chapter": 6,
+      "offset": 36960,
+      "scene": 742,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 701
+    },
+    {
+      "opcode": 2,
+      "chapter": 6,
+      "offset": 37970,
+      "scene": 742,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 669
+    },
+    {
+      "opcode": 2,
+      "chapter": 6,
+      "offset": 39932,
+      "scene": 742,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 669
+    },
+    {
+      "opcode": 88,
+      "chapter": 6,
+      "offset": 40026,
+      "scene": 742,
+      "operands": [],
+      "changedBytes": 0
+    },
+    {
+      "opcode": 2,
+      "chapter": 6,
+      "offset": 41012,
+      "scene": 742,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 669
+    },
+    {
+      "opcode": 89,
+      "chapter": 6,
+      "offset": 41042,
+      "scene": 742,
+      "operands": [],
+      "changedBytes": 701
+    },
+    {
+      "opcode": 2,
+      "chapter": 6,
+      "offset": 41044,
+      "scene": 742,
+      "operands": [
+        0,
+        768,
+        70
+      ],
+      "changedBytes": 669
+    },
+    {
+      "opcode": 2,
+      "chapter": 6,
+      "offset": 32916,
+      "scene": 745,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 685
+    },
+    {
+      "opcode": 88,
+      "chapter": 6,
+      "offset": 32982,
+      "scene": 745,
+      "operands": [],
+      "changedBytes": 0
+    },
+    {
+      "opcode": 2,
+      "chapter": 6,
+      "offset": 33062,
+      "scene": 745,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 685
+    },
+    {
+      "opcode": 89,
+      "chapter": 6,
+      "offset": 33088,
+      "scene": 745,
+      "operands": [],
+      "changedBytes": 710
+    },
+    {
+      "opcode": 2,
+      "chapter": 6,
+      "offset": 33104,
+      "scene": 745,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 685
+    },
+    {
+      "opcode": 4,
+      "chapter": 6,
+      "offset": 33144,
+      "scene": 745,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 710
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 33610,
+      "scene": 746,
+      "operands": [
+        0,
+        768,
+        70
+      ],
+      "changedBytes": 671
+    },
+    {
+      "opcode": 88,
+      "chapter": 15,
+      "offset": 50989,
+      "scene": 893,
+      "operands": [],
+      "changedBytes": 0
+    },
+    {
+      "opcode": 3,
+      "chapter": 15,
+      "offset": 50431,
+      "scene": 893,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 726
+    },
+    {
+      "opcode": 3,
+      "chapter": 15,
+      "offset": 50441,
+      "scene": 893,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 726
+    },
+    {
+      "opcode": 3,
+      "chapter": 15,
+      "offset": 50451,
+      "scene": 893,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 726
+    },
+    {
+      "opcode": 3,
+      "chapter": 15,
+      "offset": 50461,
+      "scene": 893,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 726
+    },
+    {
+      "opcode": 3,
+      "chapter": 15,
+      "offset": 50471,
+      "scene": 893,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 726
+    },
+    {
+      "opcode": 3,
+      "chapter": 15,
+      "offset": 50481,
+      "scene": 893,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 726
+    },
+    {
+      "opcode": 3,
+      "chapter": 15,
+      "offset": 50491,
+      "scene": 893,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 726
+    },
+    {
+      "opcode": 3,
+      "chapter": 15,
+      "offset": 50501,
+      "scene": 893,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 726
+    },
+    {
+      "opcode": 3,
+      "chapter": 15,
+      "offset": 50511,
+      "scene": 893,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 726
+    },
+    {
+      "opcode": 3,
+      "chapter": 15,
+      "offset": 50521,
+      "scene": 893,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 726
+    },
+    {
+      "opcode": 3,
+      "chapter": 15,
+      "offset": 50531,
+      "scene": 893,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 726
+    },
+    {
+      "opcode": 3,
+      "chapter": 15,
+      "offset": 50541,
+      "scene": 893,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 726
+    },
+    {
+      "opcode": 3,
+      "chapter": 15,
+      "offset": 50551,
+      "scene": 893,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 726
+    },
+    {
+      "opcode": 5,
+      "chapter": 15,
+      "offset": 50621,
+      "scene": 893,
+      "operands": [
+        0,
+        768,
+        2
+      ],
+      "changedBytes": 702
+    },
+    {
+      "opcode": 2,
+      "chapter": 15,
+      "offset": 52361,
+      "scene": 893,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 681
+    },
+    {
+      "opcode": 88,
+      "chapter": 15,
+      "offset": 52549,
+      "scene": 893,
+      "operands": [],
+      "changedBytes": 0
+    },
+    {
+      "opcode": 2,
+      "chapter": 15,
+      "offset": 54534,
+      "scene": 893,
+      "operands": [
+        0,
+        768,
+        2
+      ],
+      "changedBytes": 681
+    },
+    {
+      "opcode": 2,
+      "chapter": 15,
+      "offset": 54616,
+      "scene": 893,
+      "operands": [
+        0,
+        768,
+        2
+      ],
+      "changedBytes": 681
+    },
+    {
+      "opcode": 2,
+      "chapter": 15,
+      "offset": 54664,
+      "scene": 893,
+      "operands": [
+        0,
+        768,
+        2
+      ],
+      "changedBytes": 681
+    },
+    {
+      "opcode": 2,
+      "chapter": 15,
+      "offset": 54712,
+      "scene": 893,
+      "operands": [
+        0,
+        768,
+        2
+      ],
+      "changedBytes": 681
+    },
+    {
+      "opcode": 2,
+      "chapter": 15,
+      "offset": 54760,
+      "scene": 893,
+      "operands": [
+        0,
+        768,
+        2
+      ],
+      "changedBytes": 681
+    },
+    {
+      "opcode": 2,
+      "chapter": 15,
+      "offset": 54808,
+      "scene": 893,
+      "operands": [
+        0,
+        768,
+        2
+      ],
+      "changedBytes": 681
+    },
+    {
+      "opcode": 2,
+      "chapter": 15,
+      "offset": 54856,
+      "scene": 893,
+      "operands": [
+        0,
+        768,
+        2
+      ],
+      "changedBytes": 681
+    },
+    {
+      "opcode": 2,
+      "chapter": 15,
+      "offset": 54904,
+      "scene": 893,
+      "operands": [
+        0,
+        768,
+        2
+      ],
+      "changedBytes": 681
+    },
+    {
+      "opcode": 2,
+      "chapter": 15,
+      "offset": 54952,
+      "scene": 893,
+      "operands": [
+        0,
+        768,
+        2
+      ],
+      "changedBytes": 681
+    },
+    {
+      "opcode": 2,
+      "chapter": 15,
+      "offset": 55000,
+      "scene": 893,
+      "operands": [
+        0,
+        768,
+        2
+      ],
+      "changedBytes": 681
+    },
+    {
+      "opcode": 2,
+      "chapter": 15,
+      "offset": 55048,
+      "scene": 893,
+      "operands": [
+        0,
+        768,
+        2
+      ],
+      "changedBytes": 681
+    },
+    {
+      "opcode": 2,
+      "chapter": 15,
+      "offset": 55096,
+      "scene": 893,
+      "operands": [
+        0,
+        768,
+        2
+      ],
+      "changedBytes": 681
+    },
+    {
+      "opcode": 2,
+      "chapter": 15,
+      "offset": 55144,
+      "scene": 893,
+      "operands": [
+        0,
+        768,
+        2
+      ],
+      "changedBytes": 681
+    },
+    {
+      "opcode": 89,
+      "chapter": 15,
+      "offset": 55174,
+      "scene": 893,
+      "operands": [],
+      "changedBytes": 702
+    },
+    {
+      "opcode": 88,
+      "chapter": 16,
+      "offset": 9626,
+      "scene": 895,
+      "operands": [],
+      "changedBytes": 0
+    },
+    {
+      "opcode": 89,
+      "chapter": 16,
+      "offset": 9656,
+      "scene": 895,
+      "operands": [],
+      "changedBytes": 711
+    },
+    {
+      "opcode": 2,
+      "chapter": 16,
+      "offset": 9658,
+      "scene": 895,
+      "operands": [
+        0,
+        768,
+        70
+      ],
+      "changedBytes": 681
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 37332,
+      "scene": 979,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 672
+    },
+    {
+      "opcode": 88,
+      "chapter": 14,
+      "offset": 37384,
+      "scene": 979,
+      "operands": [],
+      "changedBytes": 0
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 37408,
+      "scene": 979,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 672
+    },
+    {
+      "opcode": 4,
+      "chapter": 14,
+      "offset": 37458,
+      "scene": 979,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 712
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 38696,
+      "scene": 979,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 672
+    },
+    {
+      "opcode": 4,
+      "chapter": 14,
+      "offset": 38746,
+      "scene": 979,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 712
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 39046,
+      "scene": 979,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 672
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 42964,
+      "scene": 979,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 672
+    },
+    {
+      "opcode": 89,
+      "chapter": 14,
+      "offset": 43198,
+      "scene": 979,
+      "operands": [],
+      "changedBytes": 712
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 43202,
+      "scene": 979,
+      "operands": [
+        0,
+        768,
+        70
+      ],
+      "changedBytes": 672
+    },
+    {
+      "opcode": 2,
+      "chapter": 14,
+      "offset": 43216,
+      "scene": 979,
+      "operands": [
+        0,
+        768,
+        70
+      ],
+      "changedBytes": 672
+    },
+    {
+      "opcode": 4,
+      "chapter": 14,
+      "offset": 43252,
+      "scene": 979,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 712
+    },
+    {
+      "opcode": 2,
+      "chapter": 6,
+      "offset": 43630,
+      "scene": 979,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 672
+    },
+    {
+      "opcode": 88,
+      "chapter": 5,
+      "offset": 40819,
+      "scene": 984,
+      "operands": [],
+      "changedBytes": 0
+    },
+    {
+      "opcode": 2,
+      "chapter": 5,
+      "offset": 44041,
+      "scene": 984,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 670
+    },
+    {
+      "opcode": 89,
+      "chapter": 5,
+      "offset": 44069,
+      "scene": 984,
+      "operands": [],
+      "changedBytes": 707
+    },
+    {
+      "opcode": 2,
+      "chapter": 5,
+      "offset": 44071,
+      "scene": 984,
+      "operands": [
+        0,
+        768,
+        70
+      ],
+      "changedBytes": 670
+    },
+    {
+      "opcode": 2,
+      "chapter": 16,
+      "offset": 9896,
+      "scene": 988,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 687
+    },
+    {
+      "opcode": 88,
+      "chapter": 16,
+      "offset": 9922,
+      "scene": 988,
+      "operands": [],
+      "changedBytes": 0
+    },
+    {
+      "opcode": 89,
+      "chapter": 16,
+      "offset": 9964,
+      "scene": 988,
+      "operands": [],
+      "changedBytes": 706
+    },
+    {
+      "opcode": 2,
+      "chapter": 16,
+      "offset": 9986,
+      "scene": 988,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 687
+    },
+    {
+      "opcode": 2,
+      "chapter": 16,
+      "offset": 10026,
+      "scene": 988,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 687
+    },
+    {
+      "opcode": 2,
+      "chapter": 16,
+      "offset": 10068,
+      "scene": 988,
+      "operands": [
+        0,
+        768,
+        1
+      ],
+      "changedBytes": 687
+    },
+    {
+      "opcode": 4,
+      "chapter": 16,
+      "offset": 10108,
+      "scene": 988,
+      "operands": [
+        0,
+        768,
+        5
+      ],
+      "changedBytes": 706
+    },
+    {
+      "opcode": 2,
+      "chapter": 16,
+      "offset": 16185,
+      "scene": 988,
+      "operands": [
+        0,
+        768,
+        70
+      ],
+      "changedBytes": 687
+    }
+  ],
+  "controls": [
+    {
+      "opcode": 61,
+      "chapter": 14,
+      "offset": 50849,
+      "operands": []
+    },
+    {
+      "opcode": 62,
+      "chapter": 14,
+      "offset": 56703,
+      "operands": []
+    },
+    {
+      "opcode": 66,
+      "chapter": 15,
+      "offset": 33927,
+      "operands": [
+        1
+      ]
+    },
+    {
+      "opcode": 54,
+      "chapter": 15,
+      "offset": 33931,
+      "operands": [
+        50,
+        0
+      ]
+    },
+    {
+      "opcode": 55,
+      "chapter": 15,
+      "offset": 34052,
+      "operands": []
+    },
+    {
+      "opcode": 61,
+      "chapter": 6,
+      "offset": 13077,
+      "operands": []
+    },
+    {
+      "opcode": 62,
+      "chapter": 6,
+      "offset": 15959,
+      "operands": []
+    },
+    {
+      "opcode": 47,
+      "chapter": 1,
+      "offset": 36254,
+      "operands": []
+    },
+    {
+      "opcode": 54,
+      "chapter": 13,
+      "offset": 21967,
+      "operands": [
+        50,
+        0
+      ]
+    },
+    {
+      "opcode": 66,
+      "chapter": 13,
+      "offset": 21973,
+      "operands": [
+        1
+      ]
+    },
+    {
+      "opcode": 55,
+      "chapter": 13,
+      "offset": 22065,
+      "operands": []
+    },
+    {
+      "opcode": 54,
+      "chapter": 6,
+      "offset": 31620,
+      "operands": [
+        50,
+        0
+      ]
+    },
+    {
+      "opcode": 55,
+      "chapter": 6,
+      "offset": 31716,
+      "operands": []
+    },
+    {
+      "opcode": 66,
+      "chapter": 2,
+      "offset": 28419,
+      "operands": [
+        50
+      ]
+    },
+    {
+      "opcode": 66,
+      "chapter": 2,
+      "offset": 28465,
+      "operands": [
+        0
+      ]
+    },
+    {
+      "opcode": 60,
+      "chapter": 2,
+      "offset": 33542,
+      "operands": []
+    },
+    {
+      "opcode": 60,
+      "chapter": 2,
+      "offset": 33596,
+      "operands": []
+    },
+    {
+      "opcode": 60,
+      "chapter": 2,
+      "offset": 62274,
+      "operands": []
+    },
+    {
+      "opcode": 61,
+      "chapter": 1,
+      "offset": 23345,
+      "operands": []
+    },
+    {
+      "opcode": 62,
+      "chapter": 1,
+      "offset": 23465,
+      "operands": []
+    },
+    {
+      "opcode": 60,
+      "chapter": 1,
+      "offset": 23727,
+      "operands": []
+    },
+    {
+      "opcode": 60,
+      "chapter": 1,
+      "offset": 24301,
+      "operands": []
+    },
+    {
+      "opcode": 60,
+      "chapter": 1,
+      "offset": 27083,
+      "operands": []
+    },
+    {
+      "opcode": 61,
+      "chapter": 1,
+      "offset": 27717,
+      "operands": []
+    },
+    {
+      "opcode": 62,
+      "chapter": 1,
+      "offset": 27939,
+      "operands": []
+    },
+    {
+      "opcode": 62,
+      "chapter": 1,
+      "offset": 28011,
+      "operands": []
+    },
+    {
+      "opcode": 62,
+      "chapter": 1,
+      "offset": 27885,
+      "operands": []
+    },
+    {
+      "opcode": 61,
+      "chapter": 1,
+      "offset": 27465,
+      "operands": []
+    },
+    {
+      "opcode": 62,
+      "chapter": 1,
+      "offset": 27683,
+      "operands": []
+    },
+    {
+      "opcode": 61,
+      "chapter": 11,
+      "offset": 15919,
+      "operands": []
+    },
+    {
+      "opcode": 62,
+      "chapter": 11,
+      "offset": 17537,
+      "operands": []
+    },
+    {
+      "opcode": 61,
+      "chapter": 11,
+      "offset": 21535,
+      "operands": []
+    },
+    {
+      "opcode": 61,
+      "chapter": 12,
+      "offset": 3642,
+      "operands": []
+    },
+    {
+      "opcode": 62,
+      "chapter": 12,
+      "offset": 5534,
+      "operands": []
+    },
+    {
+      "opcode": 60,
+      "chapter": 2,
+      "offset": 4710,
+      "operands": []
+    },
+    {
+      "opcode": 47,
+      "chapter": 2,
+      "offset": 8729,
+      "operands": []
+    },
+    {
+      "opcode": 60,
+      "chapter": 2,
+      "offset": 4242,
+      "operands": []
+    },
+    {
+      "opcode": 60,
+      "chapter": 5,
+      "offset": 26975,
+      "operands": []
+    },
+    {
+      "opcode": 66,
+      "chapter": 5,
+      "offset": 26977,
+      "operands": [
+        50
+      ]
+    },
+    {
+      "opcode": 66,
+      "chapter": 5,
+      "offset": 27005,
+      "operands": [
+        0
+      ]
+    },
+    {
+      "opcode": 66,
+      "chapter": 1,
+      "offset": 12971,
+      "operands": [
+        0
+      ]
+    },
+    {
+      "opcode": 66,
+      "chapter": 1,
+      "offset": 13405,
+      "operands": [
+        0
+      ]
+    },
+    {
+      "opcode": 66,
+      "chapter": 1,
+      "offset": 13523,
+      "operands": [
+        0
+      ]
+    },
+    {
+      "opcode": 66,
+      "chapter": 1,
+      "offset": 13635,
+      "operands": [
+        0
+      ]
+    },
+    {
+      "opcode": 61,
+      "chapter": 1,
+      "offset": 14559,
+      "operands": []
+    },
+    {
+      "opcode": 66,
+      "chapter": 1,
+      "offset": 14565,
+      "operands": [
+        60
+      ]
+    },
+    {
+      "opcode": 60,
+      "chapter": 1,
+      "offset": 14645,
+      "operands": []
+    },
+    {
+      "opcode": 60,
+      "chapter": 1,
+      "offset": 14699,
+      "operands": []
+    },
+    {
+      "opcode": 60,
+      "chapter": 1,
+      "offset": 14759,
+      "operands": []
+    },
+    {
+      "opcode": 60,
+      "chapter": 1,
+      "offset": 14817,
+      "operands": []
+    },
+    {
+      "opcode": 60,
+      "chapter": 1,
+      "offset": 14851,
+      "operands": []
+    },
+    {
+      "opcode": 60,
+      "chapter": 1,
+      "offset": 14905,
+      "operands": []
+    },
+    {
+      "opcode": 60,
+      "chapter": 1,
+      "offset": 14947,
+      "operands": []
+    },
+    {
+      "opcode": 60,
+      "chapter": 1,
+      "offset": 15019,
+      "operands": []
+    },
+    {
+      "opcode": 60,
+      "chapter": 1,
+      "offset": 15095,
+      "operands": []
+    },
+    {
+      "opcode": 60,
+      "chapter": 1,
+      "offset": 15145,
+      "operands": []
+    },
+    {
+      "opcode": 60,
+      "chapter": 1,
+      "offset": 15227,
+      "operands": []
+    },
+    {
+      "opcode": 60,
+      "chapter": 1,
+      "offset": 15267,
+      "operands": []
+    },
+    {
+      "opcode": 60,
+      "chapter": 1,
+      "offset": 15319,
+      "operands": []
+    },
+    {
+      "opcode": 60,
+      "chapter": 1,
+      "offset": 15355,
+      "operands": []
+    },
+    {
+      "opcode": 60,
+      "chapter": 1,
+      "offset": 15401,
+      "operands": []
+    },
+    {
+      "opcode": 66,
+      "chapter": 1,
+      "offset": 15483,
+      "operands": [
+        50
+      ]
+    },
+    {
+      "opcode": 60,
+      "chapter": 1,
+      "offset": 15767,
+      "operands": []
+    },
+    {
+      "opcode": 66,
+      "chapter": 1,
+      "offset": 15799,
+      "operands": [
+        0
+      ]
+    },
+    {
+      "opcode": 62,
+      "chapter": 1,
+      "offset": 17268,
+      "operands": []
+    },
+    {
+      "opcode": 66,
+      "chapter": 6,
+      "offset": 8964,
+      "operands": [
+        1
+      ]
+    },
+    {
+      "opcode": 54,
+      "chapter": 6,
+      "offset": 9006,
+      "operands": [
+        50,
+        0
+      ]
+    },
+    {
+      "opcode": 55,
+      "chapter": 6,
+      "offset": 9217,
+      "operands": []
+    },
+    {
+      "opcode": 61,
+      "chapter": 11,
+      "offset": 31525,
+      "operands": []
+    },
+    {
+      "opcode": 62,
+      "chapter": 11,
+      "offset": 36645,
+      "operands": []
+    },
+    {
+      "opcode": 61,
+      "chapter": 14,
+      "offset": 18834,
+      "operands": []
+    },
+    {
+      "opcode": 60,
+      "chapter": 14,
+      "offset": 25808,
+      "operands": []
+    },
+    {
+      "opcode": 62,
+      "chapter": 14,
+      "offset": 26348,
+      "operands": []
+    },
+    {
+      "opcode": 66,
+      "chapter": 2,
+      "offset": 40279,
+      "operands": [
+        0
+      ]
+    },
+    {
+      "opcode": 66,
+      "chapter": 2,
+      "offset": 49587,
+      "operands": [
+        0
+      ]
+    },
+    {
+      "opcode": 66,
+      "chapter": 13,
+      "offset": 22339,
+      "operands": [
+        1
+      ]
+    },
+    {
+      "opcode": 54,
+      "chapter": 13,
+      "offset": 22343,
+      "operands": [
+        50,
+        0
+      ]
+    },
+    {
+      "opcode": 55,
+      "chapter": 13,
+      "offset": 22464,
+      "operands": []
+    },
+    {
+      "opcode": 66,
+      "chapter": 13,
+      "offset": 22964,
+      "operands": [
+        1
+      ]
+    },
+    {
+      "opcode": 54,
+      "chapter": 13,
+      "offset": 22968,
+      "operands": [
+        50,
+        0
+      ]
+    },
+    {
+      "opcode": 55,
+      "chapter": 13,
+      "offset": 23066,
+      "operands": []
+    },
+    {
+      "opcode": 60,
+      "chapter": 1,
+      "offset": 20649,
+      "operands": []
+    },
+    {
+      "opcode": 60,
+      "chapter": 1,
+      "offset": 21019,
+      "operands": []
+    },
+    {
+      "opcode": 60,
+      "chapter": 1,
+      "offset": 21417,
+      "operands": []
+    },
+    {
+      "opcode": 61,
+      "chapter": 1,
+      "offset": 9906,
+      "operands": []
+    },
+    {
+      "opcode": 60,
+      "chapter": 1,
+      "offset": 10468,
+      "operands": []
+    },
+    {
+      "opcode": 66,
+      "chapter": 1,
+      "offset": 11016,
+      "operands": [
+        0
+      ]
+    },
+    {
+      "opcode": 62,
+      "chapter": 1,
+      "offset": 11024,
+      "operands": []
+    },
+    {
+      "opcode": 61,
+      "chapter": 1,
+      "offset": 28973,
+      "operands": []
+    },
+    {
+      "opcode": 62,
+      "chapter": 1,
+      "offset": 29065,
+      "operands": []
+    },
+    {
+      "opcode": 60,
+      "chapter": 1,
+      "offset": 27283,
+      "operands": []
+    },
+    {
+      "opcode": 60,
+      "chapter": 1,
+      "offset": 27327,
+      "operands": []
+    },
+    {
+      "opcode": 61,
+      "chapter": 16,
+      "offset": 43880,
+      "operands": []
+    },
+    {
+      "opcode": 62,
+      "chapter": 16,
+      "offset": 49166,
+      "operands": []
+    },
+    {
+      "opcode": 61,
+      "chapter": 14,
+      "offset": 43498,
+      "operands": []
+    },
+    {
+      "opcode": 62,
+      "chapter": 14,
+      "offset": 48689,
+      "operands": []
+    },
+    {
+      "opcode": 61,
+      "chapter": 6,
+      "offset": 40030,
+      "operands": []
+    },
+    {
+      "opcode": 62,
+      "chapter": 6,
+      "offset": 41040,
+      "operands": []
+    },
+    {
+      "opcode": 61,
+      "chapter": 15,
+      "offset": 50993,
+      "operands": []
+    },
+    {
+      "opcode": 62,
+      "chapter": 15,
+      "offset": 55170,
+      "operands": []
+    },
+    {
+      "opcode": 61,
+      "chapter": 16,
+      "offset": 9630,
+      "operands": []
+    },
+    {
+      "opcode": 62,
+      "chapter": 16,
+      "offset": 9654,
+      "operands": []
+    },
+    {
+      "opcode": 54,
+      "chapter": 13,
+      "offset": 29374,
+      "operands": [
+        50,
+        0
+      ]
+    },
+    {
+      "opcode": 55,
+      "chapter": 13,
+      "offset": 29454,
+      "operands": []
+    },
+    {
+      "opcode": 54,
+      "chapter": 13,
+      "offset": 29063,
+      "operands": [
+        50,
+        0
+      ]
+    },
+    {
+      "opcode": 66,
+      "chapter": 13,
+      "offset": 29069,
+      "operands": [
+        1
+      ]
+    },
+    {
+      "opcode": 55,
+      "chapter": 13,
+      "offset": 29146,
+      "operands": []
+    },
+    {
+      "opcode": 61,
+      "chapter": 14,
+      "offset": 37382,
+      "operands": []
+    },
+    {
+      "opcode": 62,
+      "chapter": 14,
+      "offset": 43200,
+      "operands": []
+    },
+    {
+      "opcode": 61,
+      "chapter": 6,
+      "offset": 41184,
+      "operands": []
+    },
+    {
+      "opcode": 60,
+      "chapter": 6,
+      "offset": 41690,
+      "operands": []
+    },
+    {
+      "opcode": 62,
+      "chapter": 6,
+      "offset": 41714,
+      "operands": []
+    },
+    {
+      "opcode": 61,
+      "chapter": 5,
+      "offset": 40817,
+      "operands": []
+    },
+    {
+      "opcode": 62,
+      "chapter": 5,
+      "offset": 44067,
+      "operands": []
+    },
+    {
+      "opcode": 61,
+      "chapter": 16,
+      "offset": 9926,
+      "operands": []
+    },
+    {
+      "opcode": 62,
+      "chapter": 16,
+      "offset": 9962,
+      "operands": []
+    },
+    {
+      "opcode": 54,
+      "chapter": 15,
+      "offset": 34504,
+      "operands": [
+        50,
+        0
+      ]
+    },
+    {
+      "opcode": 55,
+      "chapter": 15,
+      "offset": 34717,
+      "operands": []
+    },
+    {
+      "opcode": 54,
+      "chapter": 15,
+      "offset": 33324,
+      "operands": [
+        50,
+        0
+      ]
+    },
+    {
+      "opcode": 66,
+      "chapter": 15,
+      "offset": 33330,
+      "operands": [
+        1
+      ]
+    },
+    {
+      "opcode": 55,
+      "chapter": 15,
+      "offset": 33403,
+      "operands": []
+    }
+  ]
+}

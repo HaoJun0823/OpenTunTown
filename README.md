@@ -1,0 +1,101 @@
+# OpenTunTown
+
+大宇资讯 1998 年 DOS 游戏《阿猫阿狗》（TunTown）的现代跨平台引擎语义重实现。**原始文件驱动游戏内容，不逐个重写剧情。**
+
+> Batch 84：通用五槽队伍、原33招募行及CHNA辅助服务；415原引用343结束及提交、47战斗请求，13处原43隔离验证。保留 Batch 73 的连续游戏验证基线（4924 条 V4 操作）；尚不是完整可通关版本。
+
+项目目标与验收原则见 [docs/PROJECT_GOALS.md](docs/PROJECT_GOALS.md)，协作规范见 [AGENTS.md](AGENTS.md)。
+
+## 源码布局
+
+- `src/core/`：资源读取、渲染数据、脚本语义、场景/战斗/道具/时间/存档规则（仍有待通用化的旧逻辑）。
+- `src/compat/campaign/`：历史剧情、专用路径与行为执行器、V3/V4 连续战役兼容；新通用机制不得反向依赖该层。
+- `src/demo/`：当前可运行的开发验证界面；`src/viewer/`：资源查看器。
+- `tests/`：单元及语义回归测试。
+- `tools/`：离线审计、构建、真实原资源与浏览器验证。
+- `docs/`：架构、原数据格式证据、历次迁移与验证报告。
+
+## 快速开始
+
+完整源码发行包不需要再叠加 11-25 原项目。首次使用需安装当前平台的 Node.js（Vite 7 要求 Node 20.19+ 或 22.12+）及锁定的 npm 依赖：
+
+```bash
+npm ci
+npm run typecheck
+npm test
+npm run audit:architecture
+npm run build:core
+npm run build:standalone
+```
+
+`npm run dev` 启动开发服务器，打开 `scene-demo.html` 进入游戏开发验证界面，`resource-viewer.html` 查看原资源。`npm run build:standalone` 生成独立 HTML，运行时选择自己提供的 CHS.zip，不内嵌原素材。`index.html` 为项目导航入口。
+
+当前离线测试环境的 Rollup/Vitest 原生平台依赖仍不齐备；若标准测试工具链无法启动，可用 `npm run test:core` 执行本项目同步核心测试的严格 Node 断言适配器。该适配器并非完整 Vitest 实现。不要将此回退视为标准 Vite/Vitest 构建已经通过。
+
+## 原文件覆盖审计
+
+```bash
+npm run build:core
+node tools/audit-mapw.mjs /path/to/TunTown report-mapw.json
+node tools/audit-engine-coverage.mjs /path/to/TunTown report-engine.json
+```
+
+MAPW 审计覆盖两个原行为文件及全33项布局；383个MAPA静态引用行为全部完整扫描。使用 `node tools/verify-mapw-vm.mjs /path/to/TunTown report-vm.json` 验证通用状态指令与服务请求。静态扫描不表示完整运行。`node tools/verify-mapw-world-78.mjs /path/to/TunTown report-world.json` 进行真实原记录有界运行测试。完整工程目标、混合模块及未解问题见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) 与 [docs/ENGINE_INVENTORY.md](docs/ENGINE_INVENTORY.md)。
+
+## 文档索引
+
+- [项目目标](docs/PROJECT_GOALS.md) · [源码架构](docs/ARCHITECTURE.md) · [引擎库存](docs/ENGINE_INVENTORY.md)
+- [技术决策](docs/DECISIONS.md) · [原 EXE 侦察](docs/RECON.md) · [问题记录](docs/bringup.md)
+- [Batch 74 整理说明](docs/MIGRATION-74.md) · [模块迁移映射](docs/source-moves-74.json)
+- [MAPW/MAPWA 原操作码目录](docs/formats/MAPW_OPCODES.md) · [Batch 75](docs/MIGRATION-75.md) · [Batch 76](docs/MIGRATION-76.md) · [Batch 77](docs/MIGRATION-77.md) · [Batch 78](docs/MIGRATION-78.md) · [Batch 79](docs/MIGRATION-79.md) · [Batch 80](docs/MIGRATION-80.md) · [Batch 81](docs/MIGRATION-81.md) · [Batch 82](docs/MIGRATION-82.md) · [Batch 83](docs/MIGRATION-83.md) · [Batch 84](docs/MIGRATION-84.md)
+- `docs/formats/`：原格式与汇编语义证据；`docs/validation/`：可复现验证记录；`docs/MIGRATION-*.md`：历史日志（旧路径通过迁移映射定位）。
+
+## 版权
+
+MIT 许可证仅适用于本项目自研代码和工具，不覆盖原游戏程序、美术、文字、音频等资产。原文件由用户自行从合法渠道取得；本项目不附原游戏、解包资产、CD 镜像或 IDA 数据库。
+
+### CHNA 审计（79）
+
+- `node tools/audit-chna.mjs /path/to/TunTown report-chna.json`
+- `node tools/verify-chna-79.mjs /path/to/TunTown report-chna.json report-execution.json`
+- [原CHNA操作码目录](docs/formats/CHNA_OPCODES.md)
+
+静态图完整不等于全部指令执行或完整游戏兼容。
+
+### 共享世界审计（80）
+
+- `node tools/verify-chna-world-80.mjs /path/to/TunTown report-world.json`
+- `node tools/verify-chna-frame-80.mjs /path/to/TunTown report-frame.json`
+
+详见 [Batch 80](docs/MIGRATION-80.md)。现有HTML仍为历史兼容入口。
+
+### 通用剧情路径审计（81）
+
+- `node tools/verify-chna-world-81.mjs /path/to/TunTown report-world.json`
+- `node tools/verify-chna-path-81.mjs /path/to/TunTown report-path.json`
+- `node tools/verify-chna-frame-81.mjs /path/to/TunTown report-frame.json`
+
+原场景156/109完整两条路径及@@提交；场景78/130实际到战斗20。详见 [Batch 81](docs/MIGRATION-81.md)。
+
+### 通用地图生命周期审计（82）
+
+- `node tools/verify-chna-world-82.mjs /path/to/TunTown report-world.json`
+- `node tools/verify-chna-transition-82.mjs /path/to/TunTown report-world.json report-transition.json`
+
+详见 [Batch 82](docs/MIGRATION-82.md)。独立HTML仍为旧兼容入口；通用运行时尚未接通完整原队伍及演出。
+
+### 离屏MAPW及CHNA辅助指令审计（83）
+
+- `node tools/verify-chna-world-83.mjs /path/to/TunTown report-world.json`
+- `node tools/verify-packed-mapw-83.mjs /path/to/TunTown report-world.json report-packed.json`
+- [原离屏MAPW分派目录](docs/formats/PACKED_MAPW_OPCODES.md)
+
+详见 [Batch 83](docs/MIGRATION-83.md)。回调为离屏实体调度，不是世界时钟tick；独立HTML仍为历史兼容入口。
+
+### Batch 84 队伍审计和全项目复盘
+
+- `node tools/verify-chna-world-84.mjs /path/to/TunTown report-world.json`
+- `node tools/verify-chna-party-84.mjs /path/to/TunTown report-party.json`
+- [项目复盘](docs/PROJECT_REVIEW-84.md) · [迁移说明](docs/MIGRATION-84.md)
+
+通用队伍数值和招募已接通，完整队伍移动/转场、战斗返回、实际音频/演出及玩家入口仍待完成。

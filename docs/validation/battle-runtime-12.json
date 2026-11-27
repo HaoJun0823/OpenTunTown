@@ -1,0 +1,1478 @@
+{
+  "policy": "Saved five-slot projection, clean ordinary states, forced normal attacks, enemy original five-slot target selection, first live enemy chosen for party actions, explicit completion; not authentic DOS playthrough",
+  "cases": [
+    {
+      "scene": 78,
+      "encounter": 1,
+      "initialization": [
+        {
+          "key": "P0",
+          "entityId": 435,
+          "gauge": 985,
+          "draw": {
+            "cursor": 0,
+            "word": 2895449483,
+            "divisor": 499,
+            "remainder": 486,
+            "nextCursor": 4
+          }
+        },
+        {
+          "key": "P1",
+          "entityId": 0,
+          "gauge": 795,
+          "draw": {
+            "cursor": 4,
+            "word": 12255237,
+            "divisor": 499,
+            "remainder": 296,
+            "nextCursor": 8
+          }
+        },
+        {
+          "key": "P2",
+          "entityId": 0,
+          "gauge": 935,
+          "draw": {
+            "cursor": 8,
+            "word": 2332033024,
+            "divisor": 499,
+            "remainder": 436,
+            "nextCursor": 12
+          }
+        },
+        {
+          "key": "P3",
+          "entityId": 0,
+          "gauge": 898,
+          "draw": {
+            "cursor": 12,
+            "word": 96221571,
+            "divisor": 499,
+            "remainder": 399,
+            "nextCursor": 16
+          }
+        },
+        {
+          "key": "P4",
+          "entityId": 1,
+          "gauge": 660,
+          "draw": {
+            "cursor": 16,
+            "word": 86724864,
+            "divisor": 499,
+            "remainder": 161,
+            "nextCursor": 20
+          }
+        },
+        {
+          "key": "E0",
+          "entityId": 465,
+          "gauge": 514,
+          "draw": {
+            "cursor": 20,
+            "word": 371770,
+            "divisor": 499,
+            "remainder": 15,
+            "nextCursor": 24
+          }
+        },
+        {
+          "key": "E1",
+          "entityId": 466,
+          "gauge": 961,
+          "draw": {
+            "cursor": 24,
+            "word": 2893090187,
+            "divisor": 499,
+            "remainder": 462,
+            "nextCursor": 28
+          }
+        }
+      ],
+      "initial": {
+        "sceneId": 78,
+        "encounterId": 1,
+        "party": [
+          {
+            "name": "随行槽 0 · ID 435",
+            "hp": 19,
+            "maxHp": 19,
+            "attack": 6,
+            "defense": 4,
+            "actionId": 1,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 16777216,
+            "gauge": 985,
+            "shownHp": 19,
+            "previousHp": 19,
+            "flags": 2147483648,
+            "effectMarker": 0,
+            "key": "P0",
+            "side": "party",
+            "slot": 0,
+            "sourceSlot": 0,
+            "entityId": 435,
+            "entityType": 20,
+            "active": true,
+            "gaugeRate": 20,
+            "gaugeCap": 999,
+            "positionOffset": 20400
+          },
+          {
+            "name": "空槽 1",
+            "hp": 21,
+            "maxHp": 21,
+            "attack": 0,
+            "defense": 0,
+            "actionId": 1,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 16777216,
+            "gauge": 795,
+            "shownHp": 21,
+            "previousHp": 21,
+            "flags": 0,
+            "effectMarker": 0,
+            "key": "P1",
+            "side": "party",
+            "slot": 1,
+            "sourceSlot": 1,
+            "entityId": 0,
+            "entityType": 3,
+            "active": false,
+            "gaugeRate": 0,
+            "gaugeCap": 999,
+            "positionOffset": 18528
+          },
+          {
+            "name": "主角 ID 1",
+            "hp": 21,
+            "maxHp": 21,
+            "attack": 9,
+            "defense": 8,
+            "actionId": 13,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 16777216,
+            "gauge": 660,
+            "shownHp": 21,
+            "previousHp": 21,
+            "flags": 2147483648,
+            "effectMarker": 0,
+            "key": "P2",
+            "side": "party",
+            "slot": 2,
+            "sourceSlot": 4,
+            "entityId": 1,
+            "entityType": 0,
+            "active": true,
+            "gaugeRate": 25,
+            "gaugeCap": 999,
+            "positionOffset": 24156
+          },
+          {
+            "name": "空槽 2",
+            "hp": 21,
+            "maxHp": 21,
+            "attack": 0,
+            "defense": 0,
+            "actionId": 1,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 16777216,
+            "gauge": 935,
+            "shownHp": 21,
+            "previousHp": 21,
+            "flags": 0,
+            "effectMarker": 0,
+            "key": "P3",
+            "side": "party",
+            "slot": 3,
+            "sourceSlot": 2,
+            "entityId": 0,
+            "entityType": 3,
+            "active": false,
+            "gaugeRate": 0,
+            "gaugeCap": 999,
+            "positionOffset": 22272
+          },
+          {
+            "name": "空槽 3",
+            "hp": 99,
+            "maxHp": 99,
+            "attack": 9,
+            "defense": 8,
+            "actionId": 13,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 16777216,
+            "gauge": 898,
+            "shownHp": 99,
+            "previousHp": 99,
+            "flags": 0,
+            "effectMarker": 0,
+            "key": "P4",
+            "side": "party",
+            "slot": 4,
+            "sourceSlot": 3,
+            "entityId": 0,
+            "entityType": 3,
+            "active": false,
+            "gaugeRate": 25,
+            "gaugeCap": 999,
+            "positionOffset": 26016
+          }
+        ],
+        "enemies": [
+          {
+            "name": "一咪姐",
+            "hp": 20,
+            "maxHp": 20,
+            "attack": 6,
+            "defense": 4,
+            "actionId": 1,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 16777216,
+            "gauge": 514,
+            "shownHp": 20,
+            "previousHp": 20,
+            "flags": 2147483648,
+            "effectMarker": 2,
+            "key": "E0",
+            "side": "enemy",
+            "slot": 0,
+            "entityId": 465,
+            "entityType": 0,
+            "active": true,
+            "sceneEntityIndex": 34,
+            "gaugeRate": 12,
+            "gaugeCap": 999,
+            "positionOffset": 21424
+          },
+          {
+            "name": "二咪妹",
+            "hp": 15,
+            "maxHp": 15,
+            "attack": 5,
+            "defense": 3,
+            "actionId": 1,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 33554432,
+            "gauge": 961,
+            "shownHp": 15,
+            "previousHp": 15,
+            "flags": 2147483648,
+            "effectMarker": 2,
+            "key": "E1",
+            "side": "enemy",
+            "slot": 1,
+            "entityId": 466,
+            "entityType": 0,
+            "active": true,
+            "sceneEntityIndex": 35,
+            "gaugeRate": 8,
+            "gaugeCap": 999,
+            "positionOffset": 24232
+          }
+        ],
+        "rngCursor": 28,
+        "counters": {
+          "evadeCounter": 0,
+          "criticalCounter": 0,
+          "suppressRandom": false
+        },
+        "ticks": 0,
+        "actions": 0,
+        "outcome": 0,
+        "ready": {}
+      },
+      "actions": [
+        {
+          "ticks": 3,
+          "ready": {
+            "party": "P0"
+          },
+          "source": "P0",
+          "target": "E0",
+          "amount": 4,
+          "kind": "damage",
+          "random": [
+            [
+              28,
+              1
+            ],
+            [
+              32,
+              2
+            ],
+            [
+              36,
+              1
+            ]
+          ],
+          "hpBefore": 20,
+          "pendingHp": 16,
+          "hpAfter": 16,
+          "outcome": 0,
+          "cursor": 40
+        },
+        {
+          "ticks": 16,
+          "ready": {
+            "enemy": "E1"
+          },
+          "source": "E1",
+          "target": "P2",
+          "amount": 2,
+          "kind": "damage",
+          "random": [
+            [
+              44,
+              3
+            ],
+            [
+              48,
+              1
+            ]
+          ],
+          "targetDraw": {
+            "cursor": 40,
+            "word": 227271377,
+            "divisor": 5,
+            "remainder": 2,
+            "nextCursor": 44
+          },
+          "hpBefore": 21,
+          "pendingHp": 19,
+          "hpAfter": 19,
+          "outcome": 0,
+          "cursor": 52
+        },
+        {
+          "ticks": 38,
+          "ready": {
+            "party": "P2"
+          },
+          "source": "P2",
+          "target": "E0",
+          "amount": 0,
+          "kind": "miss",
+          "random": [
+            [
+              52,
+              1
+            ],
+            [
+              56,
+              0
+            ]
+          ],
+          "hpBefore": 16,
+          "pendingHp": 16,
+          "hpAfter": 16,
+          "outcome": 0,
+          "cursor": 60
+        },
+        {
+          "ticks": 105,
+          "ready": {
+            "enemy": "E0"
+          },
+          "source": "E0",
+          "target": "P2",
+          "amount": 2,
+          "kind": "damage",
+          "random": [
+            [
+              64,
+              9
+            ],
+            [
+              68,
+              1
+            ]
+          ],
+          "targetDraw": {
+            "cursor": 60,
+            "word": 3240821729,
+            "divisor": 5,
+            "remainder": 4,
+            "nextCursor": 64
+          },
+          "hpBefore": 19,
+          "pendingHp": 17,
+          "hpAfter": 17,
+          "outcome": 0,
+          "cursor": 72
+        },
+        {
+          "ticks": 41,
+          "ready": {
+            "party": "P0"
+          },
+          "source": "P0",
+          "target": "E0",
+          "amount": 4,
+          "kind": "damage",
+          "random": [
+            [
+              72,
+              5
+            ],
+            [
+              76,
+              5
+            ],
+            [
+              80,
+              1
+            ]
+          ],
+          "hpBefore": 16,
+          "pendingHp": 12,
+          "hpAfter": 12,
+          "outcome": 0,
+          "cursor": 84
+        },
+        {
+          "ticks": 21,
+          "ready": {
+            "party": "P2"
+          },
+          "source": "P2",
+          "target": "E0",
+          "amount": 7,
+          "kind": "damage",
+          "random": [
+            [
+              84,
+              8
+            ],
+            [
+              88,
+              4
+            ],
+            [
+              92,
+              1
+            ]
+          ],
+          "hpBefore": 12,
+          "pendingHp": 5,
+          "hpAfter": 5,
+          "outcome": 0,
+          "cursor": 96
+        },
+        {
+          "ticks": 167,
+          "ready": {
+            "party": "P2"
+          },
+          "source": "P2",
+          "target": "E0",
+          "amount": 7,
+          "kind": "damage",
+          "random": [
+            [
+              96,
+              4
+            ],
+            [
+              100,
+              2
+            ],
+            [
+              104,
+              1
+            ]
+          ],
+          "hpBefore": 5,
+          "pendingHp": 0,
+          "hpAfter": 0,
+          "outcome": 0,
+          "cursor": 108
+        },
+        {
+          "ticks": 12,
+          "ready": {
+            "party": "P0"
+          },
+          "source": "P0",
+          "target": "E1",
+          "amount": 5,
+          "kind": "damage",
+          "random": [
+            [
+              108,
+              5
+            ],
+            [
+              112,
+              5
+            ],
+            [
+              116,
+              1
+            ]
+          ],
+          "hpBefore": 15,
+          "pendingHp": 10,
+          "hpAfter": 10,
+          "outcome": 0,
+          "cursor": 120
+        },
+        {
+          "ticks": 116,
+          "ready": {
+            "enemy": "E1"
+          },
+          "source": "E1",
+          "target": "P0",
+          "amount": 3,
+          "kind": "damage",
+          "random": [
+            [
+              124,
+              1
+            ],
+            [
+              128,
+              1
+            ]
+          ],
+          "targetDraw": {
+            "cursor": 120,
+            "word": 96862213,
+            "divisor": 5,
+            "remainder": 3,
+            "nextCursor": 124
+          },
+          "hpBefore": 19,
+          "pendingHp": 16,
+          "hpAfter": 16,
+          "outcome": 0,
+          "cursor": 132
+        },
+        {
+          "ticks": 39,
+          "ready": {
+            "party": "P2"
+          },
+          "source": "P2",
+          "target": "E1",
+          "amount": 8,
+          "kind": "damage",
+          "random": [
+            [
+              132,
+              6
+            ],
+            [
+              136,
+              4
+            ],
+            [
+              140,
+              1
+            ]
+          ],
+          "hpBefore": 10,
+          "pendingHp": 2,
+          "hpAfter": 2,
+          "outcome": 0,
+          "cursor": 144
+        },
+        {
+          "ticks": 45,
+          "ready": {
+            "party": "P0"
+          },
+          "source": "P0",
+          "target": "E1",
+          "amount": 5,
+          "kind": "damage",
+          "random": [
+            [
+              144,
+              4
+            ],
+            [
+              148,
+              0
+            ],
+            [
+              152,
+              1
+            ]
+          ],
+          "hpBefore": 2,
+          "pendingHp": 0,
+          "hpAfter": 0,
+          "outcome": 2,
+          "cursor": 156
+        }
+      ],
+      "final": {
+        "sceneId": 78,
+        "encounterId": 1,
+        "party": [
+          {
+            "name": "随行槽 0 · ID 435",
+            "hp": 16,
+            "maxHp": 19,
+            "attack": 6,
+            "defense": 4,
+            "actionId": 1,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 16777216,
+            "gauge": 0,
+            "shownHp": 16,
+            "previousHp": 16,
+            "flags": 2147483648,
+            "effectMarker": 0,
+            "key": "P0",
+            "side": "party",
+            "slot": 0,
+            "sourceSlot": 0,
+            "entityId": 435,
+            "entityType": 20,
+            "active": true,
+            "gaugeRate": 20,
+            "gaugeCap": 999,
+            "positionOffset": 20400
+          },
+          {
+            "name": "空槽 1",
+            "hp": 21,
+            "maxHp": 21,
+            "attack": 0,
+            "defense": 0,
+            "actionId": 1,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 16777216,
+            "gauge": 795,
+            "shownHp": 21,
+            "previousHp": 21,
+            "flags": 0,
+            "effectMarker": 0,
+            "key": "P1",
+            "side": "party",
+            "slot": 1,
+            "sourceSlot": 1,
+            "entityId": 0,
+            "entityType": 3,
+            "active": false,
+            "gaugeRate": 0,
+            "gaugeCap": 999,
+            "positionOffset": 18528
+          },
+          {
+            "name": "主角 ID 1",
+            "hp": 17,
+            "maxHp": 21,
+            "attack": 9,
+            "defense": 8,
+            "actionId": 13,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 16777216,
+            "gauge": 270,
+            "shownHp": 17,
+            "previousHp": 17,
+            "flags": 2147483648,
+            "effectMarker": 0,
+            "key": "P2",
+            "side": "party",
+            "slot": 2,
+            "sourceSlot": 4,
+            "entityId": 1,
+            "entityType": 0,
+            "active": true,
+            "gaugeRate": 25,
+            "gaugeCap": 999,
+            "positionOffset": 24156
+          },
+          {
+            "name": "空槽 2",
+            "hp": 21,
+            "maxHp": 21,
+            "attack": 0,
+            "defense": 0,
+            "actionId": 1,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 16777216,
+            "gauge": 935,
+            "shownHp": 21,
+            "previousHp": 21,
+            "flags": 0,
+            "effectMarker": 0,
+            "key": "P3",
+            "side": "party",
+            "slot": 3,
+            "sourceSlot": 2,
+            "entityId": 0,
+            "entityType": 3,
+            "active": false,
+            "gaugeRate": 0,
+            "gaugeCap": 999,
+            "positionOffset": 22272
+          },
+          {
+            "name": "空槽 3",
+            "hp": 99,
+            "maxHp": 99,
+            "attack": 9,
+            "defense": 8,
+            "actionId": 13,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 16777216,
+            "gauge": 898,
+            "shownHp": 99,
+            "previousHp": 99,
+            "flags": 0,
+            "effectMarker": 0,
+            "key": "P4",
+            "side": "party",
+            "slot": 4,
+            "sourceSlot": 3,
+            "entityId": 0,
+            "entityType": 3,
+            "active": false,
+            "gaugeRate": 25,
+            "gaugeCap": 999,
+            "positionOffset": 26016
+          }
+        ],
+        "enemies": [
+          {
+            "name": "一咪姐",
+            "hp": 0,
+            "maxHp": 20,
+            "attack": 6,
+            "defense": 4,
+            "actionId": 1,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 16777216,
+            "gauge": 0,
+            "shownHp": 0,
+            "previousHp": 0,
+            "flags": 2147483652,
+            "effectMarker": 2,
+            "key": "E0",
+            "side": "enemy",
+            "slot": 0,
+            "entityId": 465,
+            "entityType": 0,
+            "active": true,
+            "sceneEntityIndex": 34,
+            "gaugeRate": 12,
+            "gaugeCap": 999,
+            "positionOffset": 21424
+          },
+          {
+            "name": "二咪妹",
+            "hp": 0,
+            "maxHp": 15,
+            "attack": 5,
+            "defense": 3,
+            "actionId": 1,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 33554432,
+            "gauge": 0,
+            "shownHp": 0,
+            "previousHp": 0,
+            "flags": 2147483652,
+            "effectMarker": 2,
+            "key": "E1",
+            "side": "enemy",
+            "slot": 1,
+            "entityId": 466,
+            "entityType": 0,
+            "active": true,
+            "sceneEntityIndex": 35,
+            "gaugeRate": 8,
+            "gaugeCap": 999,
+            "positionOffset": 24232
+          }
+        ],
+        "rngCursor": 156,
+        "counters": {
+          "evadeCounter": 0,
+          "criticalCounter": 8,
+          "suppressRandom": false
+        },
+        "ticks": 603,
+        "actions": 11,
+        "outcome": 2,
+        "ready": {}
+      },
+      "route": {
+        "kind": "continue"
+      }
+    },
+    {
+      "scene": 692,
+      "encounter": 141,
+      "initialization": [
+        {
+          "key": "P0",
+          "entityId": 435,
+          "gauge": 985,
+          "draw": {
+            "cursor": 0,
+            "word": 2895449483,
+            "divisor": 499,
+            "remainder": 486,
+            "nextCursor": 4
+          }
+        },
+        {
+          "key": "P1",
+          "entityId": 0,
+          "gauge": 795,
+          "draw": {
+            "cursor": 4,
+            "word": 12255237,
+            "divisor": 499,
+            "remainder": 296,
+            "nextCursor": 8
+          }
+        },
+        {
+          "key": "P2",
+          "entityId": 0,
+          "gauge": 935,
+          "draw": {
+            "cursor": 8,
+            "word": 2332033024,
+            "divisor": 499,
+            "remainder": 436,
+            "nextCursor": 12
+          }
+        },
+        {
+          "key": "P3",
+          "entityId": 0,
+          "gauge": 898,
+          "draw": {
+            "cursor": 12,
+            "word": 96221571,
+            "divisor": 499,
+            "remainder": 399,
+            "nextCursor": 16
+          }
+        },
+        {
+          "key": "P4",
+          "entityId": 1,
+          "gauge": 660,
+          "draw": {
+            "cursor": 16,
+            "word": 86724864,
+            "divisor": 499,
+            "remainder": 161,
+            "nextCursor": 20
+          }
+        },
+        {
+          "key": "E0",
+          "entityId": 6000,
+          "gauge": 514,
+          "draw": {
+            "cursor": 20,
+            "word": 371770,
+            "divisor": 499,
+            "remainder": 15,
+            "nextCursor": 24
+          }
+        },
+        {
+          "key": "E1",
+          "entityId": 6001,
+          "gauge": 961,
+          "draw": {
+            "cursor": 24,
+            "word": 2893090187,
+            "divisor": 499,
+            "remainder": 462,
+            "nextCursor": 28
+          }
+        },
+        {
+          "key": "E2",
+          "entityId": 6002,
+          "gauge": 628,
+          "draw": {
+            "cursor": 28,
+            "word": 12189701,
+            "divisor": 499,
+            "remainder": 129,
+            "nextCursor": 32
+          }
+        }
+      ],
+      "initial": {
+        "sceneId": 692,
+        "encounterId": 141,
+        "party": [
+          {
+            "name": "随行槽 0 · ID 435",
+            "hp": 19,
+            "maxHp": 19,
+            "attack": 6,
+            "defense": 4,
+            "actionId": 1,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 16777216,
+            "gauge": 985,
+            "shownHp": 19,
+            "previousHp": 19,
+            "flags": 2147483648,
+            "effectMarker": 0,
+            "key": "P0",
+            "side": "party",
+            "slot": 0,
+            "sourceSlot": 0,
+            "entityId": 435,
+            "entityType": 20,
+            "active": true,
+            "gaugeRate": 20,
+            "gaugeCap": 999,
+            "positionOffset": 3316
+          },
+          {
+            "name": "空槽 1",
+            "hp": 21,
+            "maxHp": 21,
+            "attack": 0,
+            "defense": 0,
+            "actionId": 1,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 16777216,
+            "gauge": 795,
+            "shownHp": 21,
+            "previousHp": 21,
+            "flags": 0,
+            "effectMarker": 0,
+            "key": "P1",
+            "side": "party",
+            "slot": 1,
+            "sourceSlot": 1,
+            "entityId": 0,
+            "entityType": 3,
+            "active": false,
+            "gaugeRate": 0,
+            "gaugeCap": 999,
+            "positionOffset": 3472
+          },
+          {
+            "name": "主角 ID 1",
+            "hp": 21,
+            "maxHp": 21,
+            "attack": 9,
+            "defense": 8,
+            "actionId": 13,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 16777216,
+            "gauge": 660,
+            "shownHp": 21,
+            "previousHp": 21,
+            "flags": 2147483648,
+            "effectMarker": 0,
+            "key": "P2",
+            "side": "party",
+            "slot": 2,
+            "sourceSlot": 4,
+            "entityId": 1,
+            "entityType": 0,
+            "active": true,
+            "gaugeRate": 25,
+            "gaugeCap": 999,
+            "positionOffset": 3628
+          },
+          {
+            "name": "空槽 2",
+            "hp": 21,
+            "maxHp": 21,
+            "attack": 0,
+            "defense": 0,
+            "actionId": 1,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 16777216,
+            "gauge": 935,
+            "shownHp": 21,
+            "previousHp": 21,
+            "flags": 0,
+            "effectMarker": 0,
+            "key": "P3",
+            "side": "party",
+            "slot": 3,
+            "sourceSlot": 2,
+            "entityId": 0,
+            "entityType": 3,
+            "active": false,
+            "gaugeRate": 0,
+            "gaugeCap": 999,
+            "positionOffset": 3784
+          },
+          {
+            "name": "空槽 3",
+            "hp": 99,
+            "maxHp": 99,
+            "attack": 9,
+            "defense": 8,
+            "actionId": 13,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 16777216,
+            "gauge": 898,
+            "shownHp": 99,
+            "previousHp": 99,
+            "flags": 0,
+            "effectMarker": 0,
+            "key": "P4",
+            "side": "party",
+            "slot": 4,
+            "sourceSlot": 3,
+            "entityId": 0,
+            "entityType": 3,
+            "active": false,
+            "gaugeRate": 25,
+            "gaugeCap": 999,
+            "positionOffset": 3940
+          }
+        ],
+        "enemies": [
+          {
+            "name": "保鑣",
+            "hp": 200,
+            "maxHp": 200,
+            "attack": 50,
+            "defense": 36,
+            "actionId": 1,
+            "actionParameter": 18,
+            "effectMask": 0,
+            "evadeWord": 16777219,
+            "gauge": 514,
+            "shownHp": 200,
+            "previousHp": 200,
+            "flags": 2147483648,
+            "effectMarker": 22,
+            "key": "E0",
+            "side": "enemy",
+            "slot": 0,
+            "entityId": 6000,
+            "entityType": 0,
+            "active": true,
+            "sceneEntityIndex": 9,
+            "gaugeRate": 20,
+            "gaugeCap": 999,
+            "positionOffset": 3248
+          },
+          {
+            "name": "捕狗隊隊員",
+            "hp": 120,
+            "maxHp": 120,
+            "attack": 33,
+            "defense": 22,
+            "actionId": 1,
+            "actionParameter": 12,
+            "effectMask": 0,
+            "evadeWord": 16781316,
+            "gauge": 961,
+            "shownHp": 120,
+            "previousHp": 120,
+            "flags": 2147483648,
+            "effectMarker": 8,
+            "key": "E1",
+            "side": "enemy",
+            "slot": 1,
+            "entityId": 6001,
+            "entityType": 0,
+            "active": true,
+            "sceneEntityIndex": 10,
+            "gaugeRate": 19,
+            "gaugeCap": 999,
+            "positionOffset": 3556
+          },
+          {
+            "name": "保鑣",
+            "hp": 200,
+            "maxHp": 200,
+            "attack": 50,
+            "defense": 36,
+            "actionId": 1,
+            "actionParameter": 18,
+            "effectMask": 0,
+            "evadeWord": 16777219,
+            "gauge": 628,
+            "shownHp": 200,
+            "previousHp": 200,
+            "flags": 2147483648,
+            "effectMarker": 22,
+            "key": "E2",
+            "side": "enemy",
+            "slot": 2,
+            "entityId": 6002,
+            "entityType": 0,
+            "active": true,
+            "sceneEntityIndex": 11,
+            "gaugeRate": 20,
+            "gaugeCap": 999,
+            "positionOffset": 3864
+          }
+        ],
+        "rngCursor": 32,
+        "counters": {
+          "evadeCounter": 0,
+          "criticalCounter": 0,
+          "suppressRandom": false
+        },
+        "ticks": 0,
+        "actions": 0,
+        "outcome": 0,
+        "ready": {}
+      },
+      "actions": [
+        {
+          "ticks": 3,
+          "ready": {
+            "party": "P0"
+          },
+          "source": "P0",
+          "target": "E0",
+          "amount": 2,
+          "kind": "damage",
+          "random": [
+            [
+              32,
+              2
+            ],
+            [
+              36,
+              1
+            ],
+            [
+              40,
+              1
+            ]
+          ],
+          "hpBefore": 200,
+          "pendingHp": 198,
+          "hpAfter": 198,
+          "outcome": 0,
+          "cursor": 44
+        },
+        {
+          "ticks": 7,
+          "ready": {
+            "enemy": "E1"
+          },
+          "source": "E1",
+          "target": "P2",
+          "amount": 27,
+          "kind": "damage",
+          "random": [
+            [
+              48,
+              9
+            ],
+            [
+              52,
+              1
+            ]
+          ],
+          "targetDraw": {
+            "cursor": 44,
+            "word": 371833,
+            "divisor": 5,
+            "remainder": 3,
+            "nextCursor": 48
+          },
+          "hpBefore": 21,
+          "pendingHp": 0,
+          "hpAfter": 0,
+          "outcome": 0,
+          "cursor": 56
+        },
+        {
+          "ticks": 65,
+          "ready": {
+            "enemy": "E2"
+          },
+          "source": "E2",
+          "target": "P0",
+          "amount": 49,
+          "kind": "damage",
+          "random": [
+            [
+              60,
+              9
+            ],
+            [
+              64,
+              2
+            ]
+          ],
+          "targetDraw": {
+            "cursor": 56,
+            "word": 3238004140,
+            "divisor": 5,
+            "remainder": 0,
+            "nextCursor": 60
+          },
+          "hpBefore": 19,
+          "pendingHp": 0,
+          "hpAfter": 0,
+          "outcome": 1,
+          "cursor": 68
+        }
+      ],
+      "final": {
+        "sceneId": 692,
+        "encounterId": 141,
+        "party": [
+          {
+            "name": "随行槽 0 · ID 435",
+            "hp": 0,
+            "maxHp": 19,
+            "attack": 6,
+            "defense": 4,
+            "actionId": 1,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 16777216,
+            "gauge": 0,
+            "shownHp": 0,
+            "previousHp": 0,
+            "flags": 2147483652,
+            "effectMarker": 0,
+            "key": "P0",
+            "side": "party",
+            "slot": 0,
+            "sourceSlot": 0,
+            "entityId": 435,
+            "entityType": 20,
+            "active": true,
+            "gaugeRate": 20,
+            "gaugeCap": 999,
+            "positionOffset": 3316
+          },
+          {
+            "name": "空槽 1",
+            "hp": 21,
+            "maxHp": 21,
+            "attack": 0,
+            "defense": 0,
+            "actionId": 1,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 16777216,
+            "gauge": 795,
+            "shownHp": 21,
+            "previousHp": 21,
+            "flags": 0,
+            "effectMarker": 0,
+            "key": "P1",
+            "side": "party",
+            "slot": 1,
+            "sourceSlot": 1,
+            "entityId": 0,
+            "entityType": 3,
+            "active": false,
+            "gaugeRate": 0,
+            "gaugeCap": 999,
+            "positionOffset": 3472
+          },
+          {
+            "name": "主角 ID 1",
+            "hp": 0,
+            "maxHp": 21,
+            "attack": 9,
+            "defense": 8,
+            "actionId": 13,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 16777216,
+            "gauge": 0,
+            "shownHp": 0,
+            "previousHp": 0,
+            "flags": 2147483652,
+            "effectMarker": 0,
+            "key": "P2",
+            "side": "party",
+            "slot": 2,
+            "sourceSlot": 4,
+            "entityId": 1,
+            "entityType": 0,
+            "active": true,
+            "gaugeRate": 25,
+            "gaugeCap": 999,
+            "positionOffset": 3628
+          },
+          {
+            "name": "空槽 2",
+            "hp": 21,
+            "maxHp": 21,
+            "attack": 0,
+            "defense": 0,
+            "actionId": 1,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 16777216,
+            "gauge": 935,
+            "shownHp": 21,
+            "previousHp": 21,
+            "flags": 0,
+            "effectMarker": 0,
+            "key": "P3",
+            "side": "party",
+            "slot": 3,
+            "sourceSlot": 2,
+            "entityId": 0,
+            "entityType": 3,
+            "active": false,
+            "gaugeRate": 0,
+            "gaugeCap": 999,
+            "positionOffset": 3784
+          },
+          {
+            "name": "空槽 3",
+            "hp": 99,
+            "maxHp": 99,
+            "attack": 9,
+            "defense": 8,
+            "actionId": 13,
+            "actionParameter": 1,
+            "effectMask": 0,
+            "evadeWord": 16777216,
+            "gauge": 898,
+            "shownHp": 99,
+            "previousHp": 99,
+            "flags": 0,
+            "effectMarker": 0,
+            "key": "P4",
+            "side": "party",
+            "slot": 4,
+            "sourceSlot": 3,
+            "entityId": 0,
+            "entityType": 3,
+            "active": false,
+            "gaugeRate": 25,
+            "gaugeCap": 999,
+            "positionOffset": 3940
+          }
+        ],
+        "enemies": [
+          {
+            "name": "保鑣",
+            "hp": 198,
+            "maxHp": 200,
+            "attack": 50,
+            "defense": 36,
+            "actionId": 1,
+            "actionParameter": 18,
+            "effectMask": 0,
+            "evadeWord": 16777219,
+            "gauge": 889,
+            "shownHp": 198,
+            "previousHp": 198,
+            "flags": 2147483648,
+            "effectMarker": 22,
+            "key": "E0",
+            "side": "enemy",
+            "slot": 0,
+            "entityId": 6000,
+            "entityType": 0,
+            "active": true,
+            "sceneEntityIndex": 9,
+            "gaugeRate": 20,
+            "gaugeCap": 999,
+            "positionOffset": 3248
+          },
+          {
+            "name": "捕狗隊隊員",
+            "hp": 120,
+            "maxHp": 120,
+            "attack": 33,
+            "defense": 22,
+            "actionId": 1,
+            "actionParameter": 12,
+            "effectMask": 0,
+            "evadeWord": 16781316,
+            "gauge": 260,
+            "shownHp": 120,
+            "previousHp": 120,
+            "flags": 2147483648,
+            "effectMarker": 8,
+            "key": "E1",
+            "side": "enemy",
+            "slot": 1,
+            "entityId": 6001,
+            "entityType": 0,
+            "active": true,
+            "sceneEntityIndex": 10,
+            "gaugeRate": 19,
+            "gaugeCap": 999,
+            "positionOffset": 3556
+          },
+          {
+            "name": "保鑣",
+            "hp": 200,
+            "maxHp": 200,
+            "attack": 50,
+            "defense": 36,
+            "actionId": 1,
+            "actionParameter": 18,
+            "effectMask": 0,
+            "evadeWord": 16777219,
+            "gauge": 0,
+            "shownHp": 200,
+            "previousHp": 200,
+            "flags": 2147483648,
+            "effectMarker": 22,
+            "key": "E2",
+            "side": "enemy",
+            "slot": 2,
+            "entityId": 6002,
+            "entityType": 0,
+            "active": true,
+            "sceneEntityIndex": 11,
+            "gaugeRate": 20,
+            "gaugeCap": 999,
+            "positionOffset": 3864
+          }
+        ],
+        "rngCursor": 68,
+        "counters": {
+          "evadeCounter": 0,
+          "criticalCounter": 1,
+          "suppressRandom": false
+        },
+        "ticks": 75,
+        "actions": 3,
+        "outcome": 1,
+        "ready": {}
+      },
+      "route": {
+        "kind": "call",
+        "scriptId": 3458
+      }
+    }
+  ],
+  "rejectedInputs": 5
+}

@@ -1,0 +1,490 @@
+{
+  "policy": "Manually bound CHNA2+384A victory, native Web subset only; no DOS save mutation or natural trigger claim",
+  "seed": {
+    "source": "ORC:c6ea-2a1d4f7e|RNG:2000-80fd1a38|SM:13a2d-08603270",
+    "rngCursor": 0,
+    "creativePoints": 0,
+    "slots": [
+      {
+        "slot": 0,
+        "entityId": 435,
+        "active": true,
+        "hp": 19,
+        "maxHp": 19,
+        "mp": 5,
+        "maxMp": 5,
+        "level": 1,
+        "experience": 0,
+        "base": [
+          6,
+          4,
+          20
+        ]
+      },
+      {
+        "slot": 1,
+        "entityId": 0,
+        "active": false,
+        "hp": 21,
+        "maxHp": 21,
+        "mp": 5,
+        "maxMp": 5,
+        "level": 1,
+        "experience": 0,
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "slot": 2,
+        "entityId": 0,
+        "active": false,
+        "hp": 21,
+        "maxHp": 21,
+        "mp": 5,
+        "maxMp": 5,
+        "level": 1,
+        "experience": 0,
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "slot": 3,
+        "entityId": 0,
+        "active": false,
+        "hp": 99,
+        "maxHp": 99,
+        "mp": 99,
+        "maxMp": 99,
+        "level": 1,
+        "experience": 0,
+        "base": [
+          8,
+          6,
+          25
+        ]
+      },
+      {
+        "slot": 4,
+        "entityId": 1,
+        "active": true,
+        "hp": 21,
+        "maxHp": 21,
+        "mp": 5,
+        "maxMp": 5,
+        "level": 1,
+        "experience": 0,
+        "base": [
+          8,
+          6,
+          25
+        ]
+      }
+    ],
+    "completed": []
+  },
+  "receipt": {
+    "sceneId": 78,
+    "encounterId": 1,
+    "initialCursor": 0,
+    "outcome": 2,
+    "actions": 10,
+    "rngCursor": 156,
+    "party": [
+      {
+        "sourceSlot": 0,
+        "entityId": 435,
+        "eligible": true,
+        "hp": 12,
+        "maxHp": 19,
+        "growth": {
+          "levelBefore": 1,
+          "levelAfter": 1,
+          "experienceBefore": 0,
+          "experienceAfter": 2,
+          "hpIncrease": 0,
+          "mpIncrease": 0,
+          "attackIncrease": 0,
+          "defenseIncrease": 0,
+          "rateIncrease": 0,
+          "learning": [],
+          "complete": true
+        }
+      },
+      {
+        "sourceSlot": 1,
+        "entityId": 0,
+        "eligible": false,
+        "hp": 21,
+        "maxHp": 21
+      },
+      {
+        "sourceSlot": 2,
+        "entityId": 0,
+        "eligible": false,
+        "hp": 21,
+        "maxHp": 21
+      },
+      {
+        "sourceSlot": 3,
+        "entityId": 0,
+        "eligible": false,
+        "hp": 99,
+        "maxHp": 99
+      },
+      {
+        "sourceSlot": 4,
+        "entityId": 1,
+        "eligible": true,
+        "hp": 19,
+        "maxHp": 21,
+        "growth": {
+          "levelBefore": 1,
+          "levelAfter": 1,
+          "experienceBefore": 0,
+          "experienceAfter": 2,
+          "hpIncrease": 0,
+          "mpIncrease": 0,
+          "attackIncrease": 0,
+          "defenseIncrease": 0,
+          "rateIncrease": 0,
+          "learning": [],
+          "complete": true
+        }
+      }
+    ],
+    "enemyReset": [
+      {
+        "entityId": 465,
+        "sceneEntityIndex": 34,
+        "hpBefore": 0,
+        "hpAfter": 20,
+        "type3OnVictory": true
+      },
+      {
+        "entityId": 466,
+        "sceneEntityIndex": 35,
+        "hpBefore": 0,
+        "hpAfter": 15,
+        "type3OnVictory": true
+      }
+    ],
+    "reward": {
+      "money": 20,
+      "totalExperience": 4,
+      "experiencePerSurvivor": 2,
+      "creativePoints": 3,
+      "survivors": 2
+    }
+  },
+  "dialogues": [
+    "大姊，這小子還真厲害！",
+    "哼，下次我們再還牠們顏色，走！",
+    "好辛苦！\n看來我應該加強作戰工具…"
+  ],
+  "trace": [
+    {
+      "chapter": 2,
+      "offset": 14410,
+      "opcode": 31,
+      "detail": "Battle 1 · outcome script 0x3854 (suspended)"
+    },
+    {
+      "chapter": 2,
+      "offset": 14416,
+      "opcode": 31,
+      "detail": "WEB VICTORY outcome 2: continue after operand"
+    },
+    {
+      "chapter": 2,
+      "offset": 14416,
+      "opcode": 16,
+      "detail": "Jump -> 0x3908"
+    },
+    {
+      "chapter": 2,
+      "offset": 14600,
+      "opcode": 28,
+      "detail": "Entity 35 animation -> 285"
+    },
+    {
+      "chapter": 2,
+      "offset": 14606,
+      "opcode": 29,
+      "detail": "Dialogue"
+    },
+    {
+      "chapter": 2,
+      "offset": 14642,
+      "opcode": 28,
+      "detail": "Entity 34 animation -> 281"
+    },
+    {
+      "chapter": 2,
+      "offset": 14648,
+      "opcode": 86,
+      "detail": "56 entity 465 · animation 281 · step 2 · WSK 657/6"
+    },
+    {
+      "chapter": 2,
+      "offset": 14652,
+      "opcode": 86,
+      "detail": "56 entity 465 · animation 281 · step 3 · WSK 657/6"
+    },
+    {
+      "chapter": 2,
+      "offset": 14656,
+      "opcode": 86,
+      "detail": "56 entity 465 · animation 281 · step 4 · WSK 657/0"
+    },
+    {
+      "chapter": 2,
+      "offset": 14660,
+      "opcode": 86,
+      "detail": "56 entity 465 · animation 281 · step 5 · WSK 657/1"
+    },
+    {
+      "chapter": 2,
+      "offset": 14664,
+      "opcode": 86,
+      "detail": "56 entity 465 · animation 281 · step 6 · WSK 657/2 · sound play#12"
+    },
+    {
+      "chapter": 2,
+      "offset": 14668,
+      "opcode": 29,
+      "detail": "Dialogue"
+    },
+    {
+      "chapter": 2,
+      "offset": 14708,
+      "opcode": 28,
+      "detail": "Entity 34 animation -> 411"
+    },
+    {
+      "chapter": 2,
+      "offset": 14714,
+      "opcode": 28,
+      "detail": "Entity 35 animation -> 412"
+    },
+    {
+      "chapter": 2,
+      "offset": 14720,
+      "opcode": 70,
+      "detail": "46 staged @33E04: money 20, total experience 4, creative 3; entity movement omitted"
+    },
+    {
+      "chapter": 2,
+      "offset": 14722,
+      "opcode": 28,
+      "detail": "Player animation -> 33890"
+    },
+    {
+      "chapter": 2,
+      "offset": 14728,
+      "opcode": 27,
+      "detail": "Dialogue"
+    },
+    {
+      "chapter": 2,
+      "offset": 14770,
+      "opcode": 28,
+      "detail": "Player animation -> 23"
+    },
+    {
+      "chapter": 2,
+      "offset": 14776,
+      "opcode": 72,
+      "detail": "48 native Web restore: money +20, EXP +2, creative +3, RNG 156; staged only"
+    },
+    {
+      "chapter": 2,
+      "offset": 14778,
+      "opcode": 42,
+      "detail": "Audio configuration stored (playback not migrated)"
+    },
+    {
+      "chapter": 2,
+      "offset": 14800,
+      "opcode": 11,
+      "detail": "Flag 525 = true"
+    },
+    {
+      "chapter": 2,
+      "offset": 14806,
+      "opcode": 16448,
+      "detail": "@@"
+    }
+  ],
+  "state": {
+    "money": 1020,
+    "battle": {
+      "source": "ORC:c6ea-2a1d4f7e|RNG:2000-80fd1a38|SM:13a2d-08603270",
+      "rngCursor": 156,
+      "creativePoints": 3,
+      "slots": [
+        {
+          "slot": 0,
+          "entityId": 435,
+          "active": true,
+          "hp": 12,
+          "maxHp": 19,
+          "mp": 5,
+          "maxMp": 5,
+          "level": 1,
+          "experience": 2,
+          "base": [
+            6,
+            4,
+            20
+          ]
+        },
+        {
+          "slot": 1,
+          "entityId": 0,
+          "active": false,
+          "hp": 21,
+          "maxHp": 21,
+          "mp": 5,
+          "maxMp": 5,
+          "level": 1,
+          "experience": 0,
+          "base": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "slot": 2,
+          "entityId": 0,
+          "active": false,
+          "hp": 21,
+          "maxHp": 21,
+          "mp": 5,
+          "maxMp": 5,
+          "level": 1,
+          "experience": 0,
+          "base": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "slot": 3,
+          "entityId": 0,
+          "active": false,
+          "hp": 99,
+          "maxHp": 99,
+          "mp": 99,
+          "maxMp": 99,
+          "level": 1,
+          "experience": 0,
+          "base": [
+            8,
+            6,
+            25
+          ]
+        },
+        {
+          "slot": 4,
+          "entityId": 1,
+          "active": true,
+          "hp": 19,
+          "maxHp": 21,
+          "mp": 5,
+          "maxMp": 5,
+          "level": 1,
+          "experience": 2,
+          "base": [
+            8,
+            6,
+            25
+          ]
+        }
+      ],
+      "completed": [
+        "78/1"
+      ]
+    },
+    "recordIds": [],
+    "inventory": [],
+    "flags": [
+      525
+    ],
+    "variables": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "audio": {
+      "current": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        4095,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "scene": {
+    "id": 78,
+    "header": 235750,
+    "changedHeaders": [
+      235750
+    ],
+    "types": [
+      3,
+      3
+    ],
+    "restoredAnimations": [
+      268,
+      282
+    ]
+  },
+  "checkpointVersion": 2,
+  "wrongCursorRejected": true,
+  "staleRequestRejected": true,
+  "duplicateCommitRejected": true,
+  "wrongSourceRejected": true,
+  "secondBattle": {
+    "scene": 692,
+    "encounter": 141,
+    "initialCursor": 156,
+    "party": [
+      {
+        "id": 435,
+        "hp": 12,
+        "experience": 2
+      },
+      {
+        "id": 1,
+        "hp": 19,
+        "experience": 2
+      }
+    ]
+  }
+}

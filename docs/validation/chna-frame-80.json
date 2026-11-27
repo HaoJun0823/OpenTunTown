@@ -1,0 +1,150 @@
+{
+  "scope": "Explicit test activation and original resource sweep; no DOS renderer or native party/time callback",
+  "roadFrames": [
+    {
+      "kind": "advanced",
+      "moves": 4,
+      "frames": 12,
+      "phase": 1
+    },
+    {
+      "kind": "advanced",
+      "moves": 10,
+      "frames": 10,
+      "phase": 2
+    },
+    {
+      "kind": "advanced",
+      "moves": 10,
+      "frames": 10,
+      "phase": 3
+    },
+    {
+      "kind": "advanced",
+      "moves": 10,
+      "frames": 10,
+      "phase": 4
+    },
+    {
+      "kind": "advanced",
+      "moves": 10,
+      "frames": 10,
+      "phase": 5
+    },
+    {
+      "kind": "advanced",
+      "moves": 10,
+      "frames": 10,
+      "phase": 6
+    },
+    {
+      "kind": "advanced",
+      "moves": 10,
+      "frames": 10,
+      "phase": 7
+    },
+    {
+      "kind": "advanced",
+      "moves": 10,
+      "frames": 10,
+      "phase": 8
+    },
+    {
+      "kind": "advanced",
+      "moves": 10,
+      "frames": 10,
+      "phase": 9
+    },
+    {
+      "kind": "advanced",
+      "moves": 10,
+      "frames": 10,
+      "phase": 10
+    },
+    {
+      "kind": "advanced",
+      "moves": 10,
+      "frames": 10,
+      "phase": 11
+    },
+    {
+      "kind": "advanced",
+      "moves": 11,
+      "frames": 10,
+      "phase": 12
+    }
+  ],
+  "direct": {
+    "scene": 478,
+    "program": 370,
+    "reference": 116,
+    "testActivation": true,
+    "testPlayer": true,
+    "frames": 0,
+    "result": "stopped",
+    "reason": "Opcode 0x38 decoded but execution is not implemented",
+    "trace": [
+      {
+        "opcode": 85,
+        "offset": 28847
+      },
+      {
+        "opcode": 11,
+        "offset": 28853
+      },
+      {
+        "opcode": 21,
+        "offset": 28859
+      },
+      {
+        "opcode": 19,
+        "offset": 28869
+      }
+    ],
+    "last": {
+      "chapter": 1,
+      "offset": 28869,
+      "opcode": 19,
+      "detail": "Original shared CHNA 0x13"
+    },
+    "camera": {
+      "x": 0,
+      "y": 0,
+      "targetX": 15,
+      "targetY": 0,
+      "frame": 0
+    }
+  },
+  "hidden": [
+    {
+      "scene": 200,
+      "slot": 58,
+      "reference": 902,
+      "testActivation": true,
+      "result": "stopped",
+      "reason": "Original base controls require explicit scope",
+      "phase": 1,
+      "last": {
+        "chapter": 9,
+        "offset": 3582,
+        "opcode": 12,
+        "detail": "Flag 1590: false"
+      }
+    },
+    {
+      "scene": 200,
+      "slot": 59,
+      "reference": 902,
+      "testActivation": true,
+      "result": "stopped",
+      "reason": "Original base controls require explicit scope",
+      "phase": 1,
+      "last": {
+        "chapter": 9,
+        "offset": 3582,
+        "opcode": 12,
+        "detail": "Flag 1590: false"
+      }
+    }
+  ]
+}

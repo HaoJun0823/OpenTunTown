@@ -1,0 +1,77 @@
+{
+  "unitTests": {
+    "passed": 339,
+    "failed": 0,
+    "runner": "Node test + strict assert adapter"
+  },
+  "newOriginalResourceVerifier": "verify-pda-development.mjs PASS",
+  "oldFresh": {
+    "verify-campaign-plot247.mjs": {
+      "returnCode": 0,
+      "error": ""
+    },
+    "verify-items.mjs": {
+      "returnCode": 0,
+      "error": ""
+    },
+    "verify-battle-runtime.mjs": {
+      "returnCode": 0,
+      "error": ""
+    },
+    "verify-enemy-ai.mjs": {
+      "returnCode": 0,
+      "error": ""
+    },
+    "verify-settlement.mjs": {
+      "returnCode": 0,
+      "error": ""
+    },
+    "verify-restore-transfer.mjs": {
+      "returnCode": 0,
+      "error": ""
+    },
+    "verify-campaign-equipment.mjs": {
+      "returnCode": 124,
+      "error": "18s timeout"
+    },
+    "verify-save.mjs": {
+      "returnCode": 0,
+      "error": ""
+    },
+    "verify-shop-vm.mjs": {
+      "returnCode": 0,
+      "error": ""
+    },
+    "verify-scene-vm.mjs": {
+      "returnCode": 0,
+      "error": ""
+    }
+  },
+  "oldFreshPassed": 9,
+  "browser": {
+    "oldV40Exact": true,
+    "pdaTutorials": 2,
+    "products": 3,
+    "money": 130,
+    "creativePoints": 2,
+    "heroEquipment": [
+      151,
+      218,
+      6,
+      6
+    ],
+    "heroStats": [
+      9,
+      8,
+      25
+    ],
+    "bandageUsed": true,
+    "battleActions": 9,
+    "outcome": 1,
+    "restoreBoundary": "0x4FAF",
+    "rollbackExact": true,
+    "pageErrors": [],
+    "httpRequests": []
+  },
+  "scope": "No full defeat commit; original clock and combination are isolated core projections."
+}

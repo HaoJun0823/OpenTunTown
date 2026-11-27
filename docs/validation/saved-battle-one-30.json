@@ -1,0 +1,820 @@
+{
+  "policy": "Saved SM0/MA0 scene 498, manually resumed verified CHNA2+384A; native Web subset only",
+  "route": {
+    "sourceScene": 200,
+    "saveScene": 498,
+    "header": 58358,
+    "region": {
+      "index": 17,
+      "left": 185,
+      "top": 19,
+      "right": 185,
+      "bottom": 28,
+      "word": 134217970,
+      "action": {
+        "kind": "script",
+        "scriptId": 242
+      }
+    },
+    "chapter": 2,
+    "index": 242,
+    "entryOffset": 12766,
+    "saveFlags": {
+      "flag315": false,
+      "flag1077": true
+    },
+    "savedEnemyTypes": [
+      2,
+      2
+    ],
+    "projectedPoses": [
+      {
+        "index": 48,
+        "offset": 27000,
+        "record": {
+          "field00": 465,
+          "field02": 0,
+          "signed04": -29,
+          "signed05": 2,
+          "field06": 769,
+          "field08": 2,
+          "field09": 0,
+          "field10": 4,
+          "field11": 2,
+          "field12": 0,
+          "field14": 0,
+          "field16": 268,
+          "field18": 0,
+          "field20": 0
+        }
+      },
+      {
+        "index": 49,
+        "offset": 24208,
+        "record": {
+          "field00": 466,
+          "field02": 1,
+          "signed04": -21,
+          "signed05": -4,
+          "field06": 769,
+          "field08": 2,
+          "field09": 0,
+          "field10": 4,
+          "field11": 2,
+          "field12": 0,
+          "field14": 0,
+          "field16": 282,
+          "field18": 0,
+          "field20": 0
+        }
+      }
+    ],
+    "absent": {
+      "event": {
+        "kind": "end",
+        "state": {
+          "money": 1000,
+          "recordIds": [],
+          "inventory": [],
+          "flags": [
+            1077
+          ],
+          "variables": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "caption": {
+        "target": 87,
+        "entityId": 314,
+        "dx": 0,
+        "dy": -18,
+        "text": "圓圈路"
+      },
+      "trace": [
+        {
+          "chapter": 2,
+          "offset": 12766,
+          "opcode": 12,
+          "detail": "Flag 1077: false"
+        },
+        {
+          "chapter": 2,
+          "offset": 12772,
+          "opcode": 21,
+          "detail": "Header 58358 live: 1 field08 -> 5"
+        },
+        {
+          "chapter": 2,
+          "offset": 12782,
+          "opcode": 11,
+          "detail": "Flag 1077 = true"
+        },
+        {
+          "chapter": 2,
+          "offset": 12788,
+          "opcode": 35,
+          "detail": "Caption set ID 314 (1 targets): 圓圈路"
+        },
+        {
+          "chapter": 2,
+          "offset": 12812,
+          "opcode": 12,
+          "detail": "Flag 0: false"
+        },
+        {
+          "chapter": 2,
+          "offset": 12818,
+          "opcode": 12,
+          "detail": "Flag 315: false"
+        },
+        {
+          "chapter": 2,
+          "offset": 12824,
+          "opcode": 16,
+          "detail": "Jump -> 0x39d6"
+        },
+        {
+          "chapter": 2,
+          "offset": 14806,
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    "armed": {
+      "event": {
+        "kind": "stopped",
+        "reason": "Error: Animation step requires tracked 1C cursor for 466"
+      },
+      "trace": [
+        {
+          "chapter": 2,
+          "offset": 12766,
+          "opcode": 12,
+          "detail": "Flag 1077: false"
+        },
+        {
+          "chapter": 2,
+          "offset": 12772,
+          "opcode": 21,
+          "detail": "Header 58358 live: 1 field08 -> 5"
+        },
+        {
+          "chapter": 2,
+          "offset": 12782,
+          "opcode": 11,
+          "detail": "Flag 1077 = true"
+        },
+        {
+          "chapter": 2,
+          "offset": 12788,
+          "opcode": 35,
+          "detail": "Caption set ID 314 (1 targets): 圓圈路"
+        },
+        {
+          "chapter": 2,
+          "offset": 12812,
+          "opcode": 12,
+          "detail": "Flag 0: false"
+        },
+        {
+          "chapter": 2,
+          "offset": 12818,
+          "opcode": 12,
+          "detail": "Flag 315: true -> 0x321c"
+        },
+        {
+          "chapter": 2,
+          "offset": 12828,
+          "opcode": 11,
+          "detail": "Flag 315 = false"
+        },
+        {
+          "chapter": 2,
+          "offset": 12834,
+          "opcode": 41,
+          "detail": "Player direction -> 6"
+        },
+        {
+          "chapter": 2,
+          "offset": 12838,
+          "opcode": 28,
+          "detail": "Player animation -> 14"
+        },
+        {
+          "chapter": 2,
+          "offset": 12844,
+          "opcode": 86,
+          "detail": "Error: Animation step requires tracked 1C cursor for 466"
+        }
+      ]
+    }
+  },
+  "seed": {
+    "source": "ORC:c6ea-2a1d4f7e|RNG:2000-80fd1a38|SM:13a2d-08603270",
+    "rngCursor": 0,
+    "creativePoints": 0,
+    "slots": [
+      {
+        "slot": 0,
+        "entityId": 435,
+        "active": true,
+        "hp": 19,
+        "maxHp": 19,
+        "mp": 5,
+        "maxMp": 5,
+        "level": 1,
+        "experience": 0,
+        "base": [
+          6,
+          4,
+          20
+        ]
+      },
+      {
+        "slot": 1,
+        "entityId": 0,
+        "active": false,
+        "hp": 21,
+        "maxHp": 21,
+        "mp": 5,
+        "maxMp": 5,
+        "level": 1,
+        "experience": 0,
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "slot": 2,
+        "entityId": 0,
+        "active": false,
+        "hp": 21,
+        "maxHp": 21,
+        "mp": 5,
+        "maxMp": 5,
+        "level": 1,
+        "experience": 0,
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "slot": 3,
+        "entityId": 0,
+        "active": false,
+        "hp": 99,
+        "maxHp": 99,
+        "mp": 99,
+        "maxMp": 99,
+        "level": 1,
+        "experience": 0,
+        "base": [
+          8,
+          6,
+          25
+        ]
+      },
+      {
+        "slot": 4,
+        "entityId": 1,
+        "active": true,
+        "hp": 21,
+        "maxHp": 21,
+        "mp": 5,
+        "maxMp": 5,
+        "level": 1,
+        "experience": 0,
+        "base": [
+          8,
+          6,
+          25
+        ]
+      }
+    ],
+    "completed": []
+  },
+  "receipt": {
+    "sceneId": 498,
+    "encounterId": 1,
+    "initialCursor": 0,
+    "outcome": 2,
+    "actions": 10,
+    "rngCursor": 156,
+    "party": [
+      {
+        "sourceSlot": 0,
+        "entityId": 435,
+        "eligible": true,
+        "hp": 12,
+        "maxHp": 19,
+        "growth": {
+          "levelBefore": 1,
+          "levelAfter": 1,
+          "experienceBefore": 0,
+          "experienceAfter": 2,
+          "hpIncrease": 0,
+          "mpIncrease": 0,
+          "attackIncrease": 0,
+          "defenseIncrease": 0,
+          "rateIncrease": 0,
+          "learning": [],
+          "complete": true
+        }
+      },
+      {
+        "sourceSlot": 1,
+        "entityId": 0,
+        "eligible": false,
+        "hp": 21,
+        "maxHp": 21
+      },
+      {
+        "sourceSlot": 2,
+        "entityId": 0,
+        "eligible": false,
+        "hp": 21,
+        "maxHp": 21
+      },
+      {
+        "sourceSlot": 3,
+        "entityId": 0,
+        "eligible": false,
+        "hp": 99,
+        "maxHp": 99
+      },
+      {
+        "sourceSlot": 4,
+        "entityId": 1,
+        "eligible": true,
+        "hp": 19,
+        "maxHp": 21,
+        "growth": {
+          "levelBefore": 1,
+          "levelAfter": 1,
+          "experienceBefore": 0,
+          "experienceAfter": 2,
+          "hpIncrease": 0,
+          "mpIncrease": 0,
+          "attackIncrease": 0,
+          "defenseIncrease": 0,
+          "rateIncrease": 0,
+          "learning": [],
+          "complete": true
+        }
+      }
+    ],
+    "enemyReset": [
+      {
+        "entityId": 465,
+        "sceneEntityIndex": 48,
+        "hpBefore": 0,
+        "hpAfter": 20,
+        "type3OnVictory": true
+      },
+      {
+        "entityId": 466,
+        "sceneEntityIndex": 49,
+        "hpBefore": 0,
+        "hpAfter": 15,
+        "type3OnVictory": true
+      }
+    ],
+    "reward": {
+      "money": 20,
+      "totalExperience": 4,
+      "experiencePerSurvivor": 2,
+      "creativePoints": 3,
+      "survivors": 2
+    }
+  },
+  "dialogues": [
+    "大姊，這小子還真厲害！",
+    "哼，下次我們再還牠們顏色，走！",
+    "好辛苦！\n看來我應該加強作戰工具…"
+  ],
+  "trace": [
+    {
+      "chapter": 2,
+      "offset": 14410,
+      "opcode": 31,
+      "detail": "Battle 1 · outcome script 0x3854 (suspended)"
+    },
+    {
+      "chapter": 2,
+      "offset": 14416,
+      "opcode": 31,
+      "detail": "WEB VICTORY outcome 2: continue after operand"
+    },
+    {
+      "chapter": 2,
+      "offset": 14416,
+      "opcode": 16,
+      "detail": "Jump -> 0x3908"
+    },
+    {
+      "chapter": 2,
+      "offset": 14600,
+      "opcode": 28,
+      "detail": "Entity 49 animation -> 285"
+    },
+    {
+      "chapter": 2,
+      "offset": 14606,
+      "opcode": 29,
+      "detail": "Dialogue"
+    },
+    {
+      "chapter": 2,
+      "offset": 14642,
+      "opcode": 28,
+      "detail": "Entity 48 animation -> 281"
+    },
+    {
+      "chapter": 2,
+      "offset": 14648,
+      "opcode": 86,
+      "detail": "56 entity 465 · animation 281 · step 2 · WSK 657/6"
+    },
+    {
+      "chapter": 2,
+      "offset": 14652,
+      "opcode": 86,
+      "detail": "56 entity 465 · animation 281 · step 3 · WSK 657/6"
+    },
+    {
+      "chapter": 2,
+      "offset": 14656,
+      "opcode": 86,
+      "detail": "56 entity 465 · animation 281 · step 4 · WSK 657/0"
+    },
+    {
+      "chapter": 2,
+      "offset": 14660,
+      "opcode": 86,
+      "detail": "56 entity 465 · animation 281 · step 5 · WSK 657/1"
+    },
+    {
+      "chapter": 2,
+      "offset": 14664,
+      "opcode": 86,
+      "detail": "56 entity 465 · animation 281 · step 6 · WSK 657/2 · sound play#12"
+    },
+    {
+      "chapter": 2,
+      "offset": 14668,
+      "opcode": 29,
+      "detail": "Dialogue"
+    },
+    {
+      "chapter": 2,
+      "offset": 14708,
+      "opcode": 28,
+      "detail": "Entity 48 animation -> 411"
+    },
+    {
+      "chapter": 2,
+      "offset": 14714,
+      "opcode": 28,
+      "detail": "Entity 49 animation -> 412"
+    },
+    {
+      "chapter": 2,
+      "offset": 14720,
+      "opcode": 70,
+      "detail": "46 staged @33E04: money 20, total experience 4, creative 3; entity movement omitted"
+    },
+    {
+      "chapter": 2,
+      "offset": 14722,
+      "opcode": 28,
+      "detail": "Player animation -> 33890"
+    },
+    {
+      "chapter": 2,
+      "offset": 14728,
+      "opcode": 27,
+      "detail": "Dialogue"
+    },
+    {
+      "chapter": 2,
+      "offset": 14770,
+      "opcode": 28,
+      "detail": "Player animation -> 23"
+    },
+    {
+      "chapter": 2,
+      "offset": 14776,
+      "opcode": 72,
+      "detail": "48 native Web restore: money +20, EXP +2, creative +3, RNG 156; staged only"
+    },
+    {
+      "chapter": 2,
+      "offset": 14778,
+      "opcode": 42,
+      "detail": "Audio configuration stored (playback not migrated)"
+    },
+    {
+      "chapter": 2,
+      "offset": 14800,
+      "opcode": 11,
+      "detail": "Flag 525 = true"
+    },
+    {
+      "chapter": 2,
+      "offset": 14806,
+      "opcode": 16448,
+      "detail": "@@"
+    }
+  ],
+  "state": {
+    "money": 520,
+    "battle": {
+      "source": "ORC:c6ea-2a1d4f7e|RNG:2000-80fd1a38|SM:13a2d-08603270",
+      "rngCursor": 156,
+      "creativePoints": 3,
+      "slots": [
+        {
+          "slot": 0,
+          "entityId": 435,
+          "active": true,
+          "hp": 12,
+          "maxHp": 19,
+          "mp": 5,
+          "maxMp": 5,
+          "level": 1,
+          "experience": 2,
+          "base": [
+            6,
+            4,
+            20
+          ]
+        },
+        {
+          "slot": 1,
+          "entityId": 0,
+          "active": false,
+          "hp": 21,
+          "maxHp": 21,
+          "mp": 5,
+          "maxMp": 5,
+          "level": 1,
+          "experience": 0,
+          "base": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "slot": 2,
+          "entityId": 0,
+          "active": false,
+          "hp": 21,
+          "maxHp": 21,
+          "mp": 5,
+          "maxMp": 5,
+          "level": 1,
+          "experience": 0,
+          "base": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "slot": 3,
+          "entityId": 0,
+          "active": false,
+          "hp": 99,
+          "maxHp": 99,
+          "mp": 99,
+          "maxMp": 99,
+          "level": 1,
+          "experience": 0,
+          "base": [
+            8,
+            6,
+            25
+          ]
+        },
+        {
+          "slot": 4,
+          "entityId": 1,
+          "active": true,
+          "hp": 19,
+          "maxHp": 21,
+          "mp": 5,
+          "maxMp": 5,
+          "level": 1,
+          "experience": 2,
+          "base": [
+            8,
+            6,
+            25
+          ]
+        }
+      ],
+      "completed": [
+        "498/1"
+      ]
+    },
+    "recordIds": [
+      62
+    ],
+    "inventory": [
+      {
+        "id": 95,
+        "count": 0
+      },
+      {
+        "id": 96,
+        "count": 0
+      },
+      {
+        "id": 97,
+        "count": 0
+      },
+      {
+        "id": 96,
+        "count": 0
+      },
+      {
+        "id": 101,
+        "count": 0
+      },
+      {
+        "id": 96,
+        "count": 0
+      },
+      {
+        "id": 98,
+        "count": 0
+      },
+      {
+        "id": 96,
+        "count": 0
+      },
+      {
+        "id": 99,
+        "count": 0
+      },
+      {
+        "id": 96,
+        "count": 0
+      },
+      {
+        "id": 100,
+        "count": 0
+      },
+      {
+        "id": 96,
+        "count": 0
+      }
+    ],
+    "flags": [
+      40,
+      43,
+      50,
+      51,
+      62,
+      140,
+      141,
+      142,
+      143,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      156,
+      159,
+      185,
+      212,
+      220,
+      229,
+      237,
+      238,
+      242,
+      247,
+      269,
+      280,
+      281,
+      309,
+      310,
+      311,
+      391,
+      525,
+      722,
+      737,
+      738,
+      794,
+      821,
+      983,
+      984,
+      985,
+      986,
+      994,
+      1013,
+      1014,
+      1015,
+      1016,
+      1026,
+      1077,
+      1078,
+      1596
+    ],
+    "variables": [
+      150,
+      39,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "audio": {
+      "current": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        4095,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "scene": {
+    "id": 498,
+    "header": 58358,
+    "changedHeaders": [
+      58358
+    ],
+    "types": [
+      3,
+      3
+    ],
+    "restoredAnimations": [
+      268,
+      282
+    ]
+  },
+  "checkpointVersion": 2,
+  "wrongCursorRejected": true,
+  "staleRequestRejected": true,
+  "duplicateCommitRejected": true,
+  "wrongSourceRejected": true,
+  "secondBattle": {
+    "scene": 692,
+    "encounter": 141,
+    "initialCursor": 156,
+    "party": [
+      {
+        "id": 435,
+        "hp": 12,
+        "experience": 2
+      },
+      {
+        "id": 1,
+        "hp": 19,
+        "experience": 2
+      }
+    ]
+  }
+}

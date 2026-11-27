@@ -1,0 +1,6037 @@
+{
+  "policy": "One representative per MAPA header; original initial NPC record reference; 1000 money, empty flags and inventory, scene audio seed, preview player ID 1; first menu option; skip unsupported graphics; acknowledge waits manually.",
+  "headers": 621,
+  "entities": 2985,
+  "animation": {
+    "attempted": 1149,
+    "valid": 906,
+    "unsupported": 243
+  },
+  "script": {
+    "references": 424,
+    "empty": 9,
+    "ended": 296,
+    "stopped": 76,
+    "errors": 0,
+    "dialogue": 274,
+    "endedWithDialogue": 261,
+    "endedWithSceneMutation": 220,
+    "battleRequests": 43
+  },
+  "examples": [
+    {
+      "scene": 7,
+      "name": "第一張地圖",
+      "entity": 9,
+      "script": 309,
+      "chapter": 1,
+      "dialogues": 6,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 101: false"
+        },
+        {
+          "opcode": 16,
+          "detail": "Jump -> 0xc87e"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 101 = true"
+        },
+        {
+          "opcode": 16,
+          "detail": "Jump -> 0x60b"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 3 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 8,
+      "name": "圓圈路",
+      "entity": 6,
+      "script": 401,
+      "chapter": 4,
+      "dialogues": 2,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 21: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 397: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 27: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 690: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 16: false"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 29,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1117"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 8,
+      "name": "圓圈路",
+      "entity": 28,
+      "script": 610,
+      "chapter": 6,
+      "dialogues": 2,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 8,
+      "name": "圓圈路",
+      "entity": 29,
+      "script": 611,
+      "chapter": 6,
+      "dialogues": 2,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 8,
+      "name": "圓圈路",
+      "entity": 30,
+      "script": 612,
+      "chapter": 6,
+      "dialogues": 1,
+      "changedHeaders": [],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 8,
+      "name": "圓圈路",
+      "entity": 31,
+      "script": 613,
+      "chapter": 6,
+      "dialogues": 2,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 8,
+      "name": "圓圈路",
+      "entity": 32,
+      "script": 614,
+      "chapter": 6,
+      "dialogues": 2,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 8,
+      "name": "圓圈路",
+      "entity": 33,
+      "script": 615,
+      "chapter": 6,
+      "dialogues": 2,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 8,
+      "name": "圓圈路",
+      "entity": 34,
+      "script": 616,
+      "chapter": 6,
+      "dialogues": 1,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 8,
+      "name": "圓圈路",
+      "entity": 35,
+      "script": 618,
+      "chapter": 6,
+      "dialogues": 1,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 8,
+      "name": "圓圈路",
+      "entity": 37,
+      "script": 617,
+      "chapter": 6,
+      "dialogues": 2,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 8,
+      "name": "圓圈路",
+      "entity": 38,
+      "script": 620,
+      "chapter": 6,
+      "dialogues": 2,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 10,
+      "name": "圓圈路地圖",
+      "entity": 44,
+      "script": 401,
+      "chapter": 4,
+      "dialogues": 2,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 21: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 397: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 27: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 690: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 16: false"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 29,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1117"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 20,
+      "name": "阿公阿婆之家",
+      "entity": 7,
+      "script": 309,
+      "chapter": 1,
+      "dialogues": 6,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 101: false"
+        },
+        {
+          "opcode": 16,
+          "detail": "Jump -> 0xc87e"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 101 = true"
+        },
+        {
+          "opcode": 16,
+          "detail": "Jump -> 0x60b"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 3 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 20,
+      "name": "阿公阿婆之家",
+      "entity": 8,
+      "script": 310,
+      "chapter": 1,
+      "dialogues": 7,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 16,
+          "detail": "Jump -> 0x60d"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 109: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 109 = true"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1116"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 14"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1124"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 29,
+      "name": "咖啡老闆之家",
+      "entity": 6,
+      "script": 307,
+      "chapter": 1,
+      "dialogues": 2,
+      "changedHeaders": [],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 16,
+          "detail": "Jump -> 0xcab4"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 29,
+      "name": "咖啡老闆之家",
+      "entity": 7,
+      "script": 305,
+      "chapter": 1,
+      "dialogues": 1,
+      "changedHeaders": [],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 40,
+      "name": "嬰兒房間",
+      "entity": 8,
+      "script": 335,
+      "chapter": 1,
+      "dialogues": 1,
+      "changedHeaders": [],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 40,
+      "name": "嬰兒房間",
+      "entity": 9,
+      "script": 374,
+      "chapter": 1,
+      "dialogues": 1,
+      "changedHeaders": [],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 46,
+      "name": "報社老闆家",
+      "entity": 11,
+      "script": 69,
+      "chapter": 1,
+      "dialogues": 1,
+      "changedHeaders": [],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 13: false"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 46,
+      "name": "報社老闆家",
+      "entity": 12,
+      "script": 78,
+      "chapter": 1,
+      "dialogues": 1,
+      "changedHeaders": [],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 13: false"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 51,
+      "name": "報社老闆家",
+      "entity": 6,
+      "script": 366,
+      "chapter": 1,
+      "dialogues": 2,
+      "changedHeaders": [],
+      "playerAnimation": 1044,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 120: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 116: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 114: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 108: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 121: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 123: false"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 123 = true"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 51,
+      "name": "報社老闆家",
+      "entity": 7,
+      "script": 380,
+      "chapter": 1,
+      "dialogues": 2,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 120: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 122: false"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 104: false"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 52,
+      "name": "報社老闆家",
+      "entity": 7,
+      "script": 385,
+      "chapter": 1,
+      "dialogues": 1,
+      "changedHeaders": [],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 389: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 118: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 110: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 120: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 116: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 114: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 119: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 134: false"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 134 = true"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 58,
+      "name": "木桶報社",
+      "entity": 13,
+      "script": 77,
+      "chapter": 1,
+      "dialogues": 1,
+      "changedHeaders": [],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 130: false"
+        },
+        {
+          "opcode": 51,
+          "detail": "Record ID 0 -> 181"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 130 = true"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 64,
+      "name": "木桶學術機構",
+      "entity": 10,
+      "script": 1341,
+      "chapter": 13,
+      "dialogues": 7,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 182: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 182 = true"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 70,
+      "name": "餐廳廚師的家",
+      "entity": 8,
+      "script": 377,
+      "chapter": 1,
+      "dialogues": 1,
+      "changedHeaders": [],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 29,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 70,
+      "name": "餐廳廚師的家",
+      "entity": 10,
+      "script": 81,
+      "chapter": 1,
+      "dialogues": 1,
+      "changedHeaders": [],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 391: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 133: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 124: false"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 70,
+      "name": "餐廳廚師的家",
+      "entity": 11,
+      "script": 68,
+      "chapter": 1,
+      "dialogues": 4,
+      "changedHeaders": [],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 13: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 391: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 132: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 124: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 127: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 128: false"
+        },
+        {
+          "opcode": 53,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 32,
+          "detail": "Menu: 2 choices"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 32,
+          "detail": "Menu: 4 choices"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 16,
+          "detail": "Jump -> 0x47fb"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 127 = true"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 74,
+      "name": "餐廳廚師的家",
+      "entity": 8,
+      "script": 381,
+      "chapter": 1,
+      "dialogues": 1,
+      "changedHeaders": [],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 88,
+      "name": "鞋店",
+      "entity": 6,
+      "script": 1309,
+      "chapter": 13,
+      "dialogues": 2,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 982: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 981: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 90,
+      "name": "鞋店",
+      "entity": 7,
+      "script": 1308,
+      "chapter": 13,
+      "dialogues": 2,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 980: false"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 92,
+      "name": "雜貨兄弟的家",
+      "entity": 8,
+      "script": 384,
+      "chapter": 1,
+      "dialogues": 2,
+      "changedHeaders": [],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 279: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 279 = true"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 114,
+      "name": "書店老闆家",
+      "entity": 7,
+      "script": 211,
+      "chapter": 1,
+      "dialogues": 3,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 974: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 974 = true"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 139,
+      "name": "酒    　吧",
+      "entity": 10,
+      "script": 642,
+      "chapter": 6,
+      "dialogues": 3,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 139,
+      "name": "酒    　吧",
+      "entity": 11,
+      "script": 643,
+      "chapter": 6,
+      "dialogues": 1,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 141,
+      "name": "海洋貿易宿舍",
+      "entity": 6,
+      "script": 640,
+      "chapter": 6,
+      "dialogues": 5,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 967: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 967 = true"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 141,
+      "name": "海洋貿易宿舍",
+      "entity": 7,
+      "script": 641,
+      "chapter": 6,
+      "dialogues": 2,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 970: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 970 = true"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 141,
+      "name": "海洋貿易宿舍",
+      "entity": 8,
+      "script": 644,
+      "chapter": 6,
+      "dialogues": 2,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 971: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 971 = true"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 143,
+      "name": "大兵路",
+      "entity": 10,
+      "script": 443,
+      "chapter": 4,
+      "dialogues": 1,
+      "changedHeaders": [],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 10: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 745: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 745 = true"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 143,
+      "name": "大兵路",
+      "entity": 11,
+      "script": 444,
+      "chapter": 4,
+      "dialogues": 2,
+      "changedHeaders": [],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 746: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 746 = true"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 143,
+      "name": "大兵路",
+      "entity": 12,
+      "script": 445,
+      "chapter": 4,
+      "dialogues": 5,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 748: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 747: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 747 = true"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 40,
+          "detail": "Inventory source 127 absent; continue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 143,
+      "name": "大兵路",
+      "entity": 13,
+      "script": 446,
+      "chapter": 4,
+      "dialogues": 1,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 797: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 798: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 799: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 797 = true"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 143,
+      "name": "大兵路",
+      "entity": 14,
+      "script": 447,
+      "chapter": 4,
+      "dialogues": 2,
+      "changedHeaders": [],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 749: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 749 = true"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 143,
+      "name": "大兵路",
+      "entity": 15,
+      "script": 452,
+      "chapter": 4,
+      "dialogues": 1,
+      "changedHeaders": [],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 790: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 789: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 789 = true"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 143,
+      "name": "大兵路",
+      "entity": 16,
+      "script": 451,
+      "chapter": 4,
+      "dialogues": 1,
+      "changedHeaders": [],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 792: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 791: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 791 = true"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 143,
+      "name": "大兵路",
+      "entity": 17,
+      "script": 450,
+      "chapter": 4,
+      "dialogues": 1,
+      "changedHeaders": [],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 793: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 793 = true"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 143,
+      "name": "大兵路",
+      "entity": 18,
+      "script": 455,
+      "chapter": 4,
+      "dialogues": 1,
+      "changedHeaders": [],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 785: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 786: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 785 = true"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 143,
+      "name": "大兵路",
+      "entity": 25,
+      "script": 456,
+      "chapter": 4,
+      "dialogues": 1,
+      "changedHeaders": [],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 294: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 294 = true"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 143,
+      "name": "大兵路",
+      "entity": 26,
+      "script": 457,
+      "chapter": 4,
+      "dialogues": 1,
+      "changedHeaders": [],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 782: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 781: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 781 = true"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 147,
+      "name": "亞歷山大家庭",
+      "entity": 6,
+      "script": 605,
+      "chapter": 6,
+      "dialogues": 2,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 867: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 867 = true"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 147,
+      "name": "亞歷山大家庭",
+      "entity": 7,
+      "script": 606,
+      "chapter": 6,
+      "dialogues": 6,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 16: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 870: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 870 = true"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 147,
+      "name": "亞歷山大家庭",
+      "entity": 8,
+      "script": 607,
+      "chapter": 6,
+      "dialogues": 4,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 13: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 844: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 844 = true"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 147,
+      "name": "亞歷山大家庭",
+      "entity": 9,
+      "script": 608,
+      "chapter": 6,
+      "dialogues": 10,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 13: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 32: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 10: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 861: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 861 = true"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1043"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1043 · step 2 · WSK 997/0"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 155,
+      "name": "蛋糕北路",
+      "entity": 11,
+      "script": 327,
+      "chapter": 2,
+      "dialogues": 5,
+      "changedHeaders": [
+        80516
+      ],
+      "playerAnimation": 23,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 0: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 723: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 719: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 719 = true"
+        },
+        {
+          "opcode": 28,
+          "detail": "Entity 46 animation -> 33022"
+        },
+        {
+          "opcode": 28,
+          "detail": "Animation: entity ID 563 not present (original lookup miss)"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Entity 11 animation -> 328"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 542 · animation 328 · step 2 · WSK 812/19"
+        },
+        {
+          "opcode": 29,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Entity 11 animation -> 328"
+        },
+        {
+          "opcode": 29,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 29,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1116"
+        },
+        {
+          "opcode": 28,
+          "detail": "Entity 11 animation -> 33098"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 23"
+        },
+        {
+          "opcode": 28,
+          "detail": "Entity 46 animation -> 242"
+        },
+        {
+          "opcode": 28,
+          "detail": "Animation: entity ID 563 not present (original lookup miss)"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 167,
+      "name": "樂樂基地秘道",
+      "entity": 9,
+      "script": 995,
+      "chapter": 9,
+      "dialogues": 1,
+      "changedHeaders": [
+        301930
+      ],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 28,
+          "detail": "Entity 9 animation -> 2317"
+        },
+        {
+          "opcode": 10,
+          "detail": "Entity 9 conversation -> 0"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 65,
+          "detail": "Wait 300 original timer ticks"
+        },
+        {
+          "opcode": 51,
+          "detail": "Record ID 0 -> 189"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 167,
+      "name": "樂樂基地秘道",
+      "entity": 10,
+      "script": 996,
+      "chapter": 9,
+      "dialogues": 1,
+      "changedHeaders": [
+        301930
+      ],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 28,
+          "detail": "Entity 10 animation -> 2317"
+        },
+        {
+          "opcode": 10,
+          "detail": "Entity 10 conversation -> 0"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 65,
+          "detail": "Wait 300 original timer ticks"
+        },
+        {
+          "opcode": 51,
+          "detail": "Record ID 0 -> 204"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 175,
+      "name": "樂樂基地秘道",
+      "entity": 9,
+      "script": 993,
+      "chapter": 9,
+      "dialogues": 1,
+      "changedHeaders": [
+        303056
+      ],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 28,
+          "detail": "Entity 9 animation -> 2317"
+        },
+        {
+          "opcode": 10,
+          "detail": "Entity 9 conversation -> 0"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 65,
+          "detail": "Wait 300 original timer ticks"
+        },
+        {
+          "opcode": 51,
+          "detail": "Record ID 0 -> 176"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 175,
+      "name": "樂樂基地秘道",
+      "entity": 10,
+      "script": 994,
+      "chapter": 9,
+      "dialogues": 1,
+      "changedHeaders": [
+        303056
+      ],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 28,
+          "detail": "Entity 10 animation -> 2317"
+        },
+        {
+          "opcode": 10,
+          "detail": "Entity 10 conversation -> 0"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 65,
+          "detail": "Wait 300 original timer ticks"
+        },
+        {
+          "opcode": 51,
+          "detail": "Record ID 0 -> 184"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 185,
+      "name": "樂樂基地秘道",
+      "entity": 6,
+      "script": 992,
+      "chapter": 9,
+      "dialogues": 1,
+      "changedHeaders": [
+        304182
+      ],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 28,
+          "detail": "Entity 6 animation -> 2317"
+        },
+        {
+          "opcode": 10,
+          "detail": "Entity 6 conversation -> 0"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 65,
+          "detail": "Wait 300 original timer ticks"
+        },
+        {
+          "opcode": 51,
+          "detail": "Record ID 0 -> 171"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 195,
+      "name": "樂樂基地秘道",
+      "entity": 10,
+      "script": 991,
+      "chapter": 9,
+      "dialogues": 1,
+      "changedHeaders": [
+        304908
+      ],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 28,
+          "detail": "Entity 10 animation -> 2317"
+        },
+        {
+          "opcode": 10,
+          "detail": "Entity 10 conversation -> 0"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 65,
+          "detail": "Wait 300 original timer ticks"
+        },
+        {
+          "opcode": 51,
+          "detail": "Record ID 0 -> 230"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 200,
+      "name": "不是約翰的路",
+      "entity": 20,
+      "script": 234,
+      "chapter": 2,
+      "dialogues": 5,
+      "changedHeaders": [],
+      "playerAnimation": 23,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 13: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 10: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 730: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 730 = true"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 23"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 200,
+      "name": "不是約翰的路",
+      "entity": 21,
+      "script": 440,
+      "chapter": 4,
+      "dialogues": 4,
+      "changedHeaders": [],
+      "playerAnimation": 23,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 737: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 737 = true"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 23"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 200,
+      "name": "不是約翰的路",
+      "entity": 27,
+      "script": 441,
+      "chapter": 4,
+      "dialogues": 4,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 16,
+          "detail": "Jump -> 0x60e"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 740: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 740 = true"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 200,
+      "name": "不是約翰的路",
+      "entity": 28,
+      "script": 439,
+      "chapter": 4,
+      "dialogues": 5,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 734: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 734 = true"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1117"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 200,
+      "name": "不是約翰的路",
+      "entity": 29,
+      "script": 448,
+      "chapter": 4,
+      "dialogues": 1,
+      "changedHeaders": [],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 794: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 794 = true"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 200,
+      "name": "不是約翰的路",
+      "entity": 30,
+      "script": 449,
+      "chapter": 4,
+      "dialogues": 1,
+      "changedHeaders": [],
+      "playerAnimation": null,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 794: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 795: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 796: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 794 = true"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 200,
+      "name": "不是約翰的路",
+      "entity": 32,
+      "script": 442,
+      "chapter": 4,
+      "dialogues": 4,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 742: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 742 = true"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1117"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 203,
+      "name": "幽浮電氣行",
+      "entity": 15,
+      "script": 609,
+      "chapter": 6,
+      "dialogues": 3,
+      "changedHeaders": [
+        60842
+      ],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 840: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 839: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 839 = true"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Entity 15 animation -> 33315"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 28,
+          "detail": "Entity 15 animation -> 543"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 205,
+      "name": "安婆婆的家",
+      "entity": 8,
+      "script": 487,
+      "chapter": 4,
+      "dialogues": 8,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 16,
+          "detail": "Jump -> 0x697"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 841: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 841 = true"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 33892"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 82"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1120"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 213,
+      "name": "小歐尼爾的房間",
+      "entity": 8,
+      "script": 604,
+      "chapter": 6,
+      "dialogues": 7,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 16: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 13: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 32: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 931: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 931 = true"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 219,
+      "name": "小蘭的房間",
+      "entity": 6,
+      "script": 254,
+      "chapter": 2,
+      "dialogues": 8,
+      "changedHeaders": [
+        66820
+      ],
+      "playerAnimation": 23,
+      "trace": [
+        {
+          "opcode": 16,
+          "detail": "Jump -> 0x44c"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 33892"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 717: false"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 85"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 10,
+          "detail": "Entity 6 conversation -> 255"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 23"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 237,
+      "name": "豬舍",
+      "entity": 6,
+      "script": 461,
+      "chapter": 4,
+      "dialogues": 17,
+      "changedHeaders": [],
+      "playerAnimation": 23,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 295: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 295 = true"
+        },
+        {
+          "opcode": 41,
+          "detail": "Player direction -> 4"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 83"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 14"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1116"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 23"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 241,
+      "name": "閣樓",
+      "entity": 8,
+      "script": 243,
+      "chapter": 2,
+      "dialogues": 14,
+      "changedHeaders": [],
+      "playerAnimation": 23,
+      "trace": [
+        {
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 76: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 76 = true"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1124"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 29,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 82"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 82 · step 2 · WSK 619/0"
+        },
+        {
+          "opcode": 29,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1124"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1124 · step 2 · WSK 669/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 82"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 82 · step 2 · WSK 619/0"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1131"
+        },
+        {
+          "opcode": 29,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 23"
+        },
+        {
+          "opcode": 29,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1120"
+        },
+        {
+          "opcode": 29,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1131"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 33899"
+        },
+        {
+          "opcode": 29,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1116"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1116"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 14"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 23"
+        },
+        {
+          "opcode": 29,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1131"
+        },
+        {
+          "opcode": 29,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 29,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 32851"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 23"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 247,
+      "name": "法蘭克的房間",
+      "entity": 6,
+      "script": 601,
+      "chapter": 6,
+      "dialogues": 5,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 16,
+          "detail": "Jump -> 0x46b"
+        },
+        {
+          "opcode": 16,
+          "detail": "Jump -> 0x6a0"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 857: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 856: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 855: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 858: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 852: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 852 = true"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 877 = true"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1137"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 52,
+          "detail": "Record ID 0 -> 74"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 259,
+      "name": "老約瑟的臥房",
+      "entity": 6,
+      "script": 244,
+      "chapter": 2,
+      "dialogues": 4,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 718: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 879: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 879 = true"
+        },
+        {
+          "opcode": 29,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 271,
+      "name": "韓特夫妻臥房",
+      "entity": 6,
+      "script": 602,
+      "chapter": 6,
+      "dialogues": 14,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 16,
+          "detail": "Jump -> 0x4da"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 849: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 849 = true"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1120"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 33892"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 271,
+      "name": "韓特夫妻臥房",
+      "entity": 7,
+      "script": 603,
+      "chapter": 6,
+      "dialogues": 11,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 16,
+          "detail": "Jump -> 0x4db"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 846: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 846 = true"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1043"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 285,
+      "name": "神祕房間",
+      "entity": 8,
+      "script": 666,
+      "chapter": 6,
+      "dialogues": 2,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 1501: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 1501 = true"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "scene": 297,
+      "name": "珍妮佛的房間",
+      "entity": 7,
+      "script": 600,
+      "chapter": 6,
+      "dialogues": 11,
+      "changedHeaders": [],
+      "playerAnimation": 1,
+      "trace": [
+        {
+          "opcode": 16,
+          "detail": "Jump -> 0x46a"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 13: false"
+        },
+        {
+          "opcode": 12,
+          "detail": "Flag 873: false"
+        },
+        {
+          "opcode": 11,
+          "detail": "Flag 873 = true"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    }
+  ],
+  "battles": [
+    {
+      "scene": 56,
+      "name": "愛神街",
+      "entity": 50,
+      "script": 915,
+      "chapter": 9,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 32,
+        "returnScript": 3568,
+        "special": false,
+        "sceneId": 56
+      },
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 5528,
+          "opcode": 12,
+          "detail": "Flag 1590: false"
+        },
+        {
+          "chapter": 9,
+          "offset": 5534,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 5556,
+          "opcode": 31,
+          "detail": "Battle 32 · outcome script 0xdf0 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 56,
+      "name": "愛神街",
+      "entity": 51,
+      "script": 918,
+      "chapter": 9,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 33,
+        "returnScript": 3568,
+        "special": false,
+        "sceneId": 56
+      },
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 5642,
+          "opcode": 12,
+          "detail": "Flag 1590: false"
+        },
+        {
+          "chapter": 9,
+          "offset": 5648,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 5670,
+          "opcode": 31,
+          "detail": "Battle 33 · outcome script 0xdf0 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 78,
+      "name": "決鬥街",
+      "entity": 43,
+      "script": 919,
+      "chapter": 9,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 34,
+        "returnScript": 3568,
+        "special": false,
+        "sceneId": 78
+      },
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 5734,
+          "opcode": 12,
+          "detail": "Flag 1590: false"
+        },
+        {
+          "chapter": 9,
+          "offset": 5740,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 5762,
+          "opcode": 31,
+          "detail": "Battle 34 · outcome script 0xdf0 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 78,
+      "name": "決鬥街",
+      "entity": 44,
+      "script": 920,
+      "chapter": 9,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 35,
+        "returnScript": 3568,
+        "special": false,
+        "sceneId": 78
+      },
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 5848,
+          "opcode": 12,
+          "detail": "Flag 1590: false"
+        },
+        {
+          "chapter": 9,
+          "offset": 5854,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 5876,
+          "opcode": 31,
+          "detail": "Battle 35 · outcome script 0xdf0 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 122,
+      "name": "釣魚路",
+      "entity": 81,
+      "script": 916,
+      "chapter": 9,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 30,
+        "returnScript": 3568,
+        "special": false,
+        "sceneId": 122
+      },
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 5322,
+          "opcode": 12,
+          "detail": "Flag 1590: false"
+        },
+        {
+          "chapter": 9,
+          "offset": 5328,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 5350,
+          "opcode": 31,
+          "detail": "Battle 30 · outcome script 0xdf0 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 122,
+      "name": "釣魚路",
+      "entity": 82,
+      "script": 917,
+      "chapter": 9,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 31,
+        "returnScript": 3568,
+        "special": false,
+        "sceneId": 122
+      },
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 5436,
+          "opcode": 12,
+          "detail": "Flag 1590: false"
+        },
+        {
+          "chapter": 9,
+          "offset": 5442,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 5464,
+          "opcode": 31,
+          "detail": "Battle 31 · outcome script 0xdf0 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 122,
+      "name": "釣魚路",
+      "entity": 87,
+      "script": 923,
+      "chapter": 9,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 39,
+        "returnScript": 3568,
+        "special": false,
+        "sceneId": 122
+      },
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 6146,
+          "opcode": 12,
+          "detail": "Flag 1590: false"
+        },
+        {
+          "chapter": 9,
+          "offset": 6152,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 6174,
+          "opcode": 31,
+          "detail": "Battle 39 · outcome script 0xdf0 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 157,
+      "name": "偉  人  路",
+      "entity": 28,
+      "script": 924,
+      "chapter": 9,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 40,
+        "returnScript": 3568,
+        "special": false,
+        "sceneId": 157
+      },
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 6260,
+          "opcode": 12,
+          "detail": "Flag 1590: false"
+        },
+        {
+          "chapter": 9,
+          "offset": 6266,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 6288,
+          "opcode": 31,
+          "detail": "Battle 40 · outcome script 0xdf0 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 157,
+      "name": "偉  人  路",
+      "entity": 29,
+      "script": 925,
+      "chapter": 9,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 41,
+        "returnScript": 3568,
+        "special": false,
+        "sceneId": 157
+      },
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 6360,
+          "opcode": 12,
+          "detail": "Flag 1590: false"
+        },
+        {
+          "chapter": 9,
+          "offset": 6366,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 6388,
+          "opcode": 31,
+          "detail": "Battle 41 · outcome script 0xdf0 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 159,
+      "name": "樂樂基地秘道",
+      "entity": 8,
+      "script": 990,
+      "chapter": 9,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 114,
+        "returnScript": 6354,
+        "special": false,
+        "sceneId": 159
+      },
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 9398,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 9420,
+          "opcode": 21,
+          "detail": "Header 302656 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 9430,
+          "opcode": 21,
+          "detail": "Header 302280 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 9440,
+          "opcode": 21,
+          "detail": "Header 300326 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 9450,
+          "opcode": 31,
+          "detail": "Battle 114 · outcome script 0x18d2 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 160,
+      "name": "樂樂基地秘道",
+      "entity": 7,
+      "script": 989,
+      "chapter": 9,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 113,
+        "returnScript": 6354,
+        "special": false,
+        "sceneId": 160
+      },
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 9334,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 9356,
+          "opcode": 21,
+          "detail": "Header 303844 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 9366,
+          "opcode": 21,
+          "detail": "Header 304908 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 9376,
+          "opcode": 21,
+          "detail": "Header 303430 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 9386,
+          "opcode": 31,
+          "detail": "Battle 113 · outcome script 0x18d2 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 169,
+      "name": "樂樂基地秘道",
+      "entity": 7,
+      "script": 988,
+      "chapter": 9,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 112,
+        "returnScript": 6354,
+        "special": false,
+        "sceneId": 169
+      },
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 9270,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 9292,
+          "opcode": 21,
+          "detail": "Header 303844 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 9302,
+          "opcode": 21,
+          "detail": "Header 304908 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 9312,
+          "opcode": 21,
+          "detail": "Header 303430 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 9322,
+          "opcode": 31,
+          "detail": "Battle 112 · outcome script 0x18d2 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 171,
+      "name": "樂樂基地秘道",
+      "entity": 7,
+      "script": 987,
+      "chapter": 9,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 111,
+        "returnScript": 6354,
+        "special": false,
+        "sceneId": 171
+      },
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 9206,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 9228,
+          "opcode": 21,
+          "detail": "Header 303844 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 9238,
+          "opcode": 21,
+          "detail": "Header 304908 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 9248,
+          "opcode": 21,
+          "detail": "Header 303430 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 9258,
+          "opcode": 31,
+          "detail": "Battle 111 · outcome script 0x18d2 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 181,
+      "name": "樂樂基地秘道",
+      "entity": 9,
+      "script": 986,
+      "chapter": 9,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 110,
+        "returnScript": 6354,
+        "special": false,
+        "sceneId": 181
+      },
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 9172,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 9194,
+          "opcode": 31,
+          "detail": "Battle 110 · outcome script 0x18d2 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 192,
+      "name": "樂樂基地秘道",
+      "entity": 8,
+      "script": 984,
+      "chapter": 9,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 108,
+        "returnScript": 6354,
+        "special": false,
+        "sceneId": 192
+      },
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 9104,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 9126,
+          "opcode": 31,
+          "detail": "Battle 108 · outcome script 0x18d2 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 195,
+      "name": "樂樂基地秘道",
+      "entity": 6,
+      "script": 985,
+      "chapter": 9,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 109,
+        "returnScript": 6354,
+        "special": false,
+        "sceneId": 195
+      },
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 9138,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 9160,
+          "opcode": 31,
+          "detail": "Battle 109 · outcome script 0x18d2 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 274,
+      "name": "早安一路",
+      "entity": 56,
+      "script": 921,
+      "chapter": 9,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 36,
+        "returnScript": 3568,
+        "special": false,
+        "sceneId": 274
+      },
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 5940,
+          "opcode": 12,
+          "detail": "Flag 1590: false"
+        },
+        {
+          "chapter": 9,
+          "offset": 5946,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 5968,
+          "opcode": 31,
+          "detail": "Battle 36 · outcome script 0xdf0 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 274,
+      "name": "早安一路",
+      "entity": 57,
+      "script": 922,
+      "chapter": 9,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 37,
+        "returnScript": 3568,
+        "special": false,
+        "sceneId": 274
+      },
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 6054,
+          "opcode": 12,
+          "detail": "Flag 1590: false"
+        },
+        {
+          "chapter": 9,
+          "offset": 6060,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 6082,
+          "opcode": 31,
+          "detail": "Battle 37 · outcome script 0xdf0 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 603,
+      "name": "大都市企業",
+      "entity": 13,
+      "script": 1600,
+      "chapter": 16,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 115,
+        "returnScript": 3458,
+        "special": false,
+        "sceneId": 603
+      },
+      "trace": [
+        {
+          "chapter": 16,
+          "offset": 3424,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 16,
+          "offset": 3446,
+          "opcode": 31,
+          "detail": "Battle 115 · outcome script 0xd82 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 608,
+      "name": "大都市企業",
+      "entity": 7,
+      "script": 1601,
+      "chapter": 16,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 116,
+        "returnScript": 3458,
+        "special": false,
+        "sceneId": 608
+      },
+      "trace": [
+        {
+          "chapter": 16,
+          "offset": 3464,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 16,
+          "offset": 3486,
+          "opcode": 31,
+          "detail": "Battle 116 · outcome script 0xd82 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 614,
+      "name": "大都市企業",
+      "entity": 7,
+      "script": 1602,
+      "chapter": 16,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 117,
+        "returnScript": 3458,
+        "special": false,
+        "sceneId": 614
+      },
+      "trace": [
+        {
+          "chapter": 16,
+          "offset": 3498,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 16,
+          "offset": 3520,
+          "opcode": 31,
+          "detail": "Battle 117 · outcome script 0xd82 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 634,
+      "name": "大都市企業",
+      "entity": 7,
+      "script": 1603,
+      "chapter": 16,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 118,
+        "returnScript": 3458,
+        "special": false,
+        "sceneId": 634
+      },
+      "trace": [
+        {
+          "chapter": 16,
+          "offset": 3532,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 16,
+          "offset": 3554,
+          "opcode": 31,
+          "detail": "Battle 118 · outcome script 0xd82 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 660,
+      "name": "大都市企業",
+      "entity": 11,
+      "script": 1605,
+      "chapter": 16,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 120,
+        "returnScript": 3458,
+        "special": false,
+        "sceneId": 660
+      },
+      "trace": [
+        {
+          "chapter": 16,
+          "offset": 3600,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 16,
+          "offset": 3622,
+          "opcode": 31,
+          "detail": "Battle 120 · outcome script 0xd82 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 672,
+      "name": "大都市企業",
+      "entity": 7,
+      "script": 1604,
+      "chapter": 16,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 119,
+        "returnScript": 3458,
+        "special": false,
+        "sceneId": 672
+      },
+      "trace": [
+        {
+          "chapter": 16,
+          "offset": 3566,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 16,
+          "offset": 3588,
+          "opcode": 31,
+          "detail": "Battle 119 · outcome script 0xd82 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 686,
+      "name": "大都市企業",
+      "entity": 7,
+      "script": 1645,
+      "chapter": 16,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 143,
+        "returnScript": 3458,
+        "special": false,
+        "sceneId": 686
+      },
+      "trace": [
+        {
+          "chapter": 16,
+          "offset": 5316,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 16,
+          "offset": 5338,
+          "opcode": 31,
+          "detail": "Battle 143 · outcome script 0xd82 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 690,
+      "name": "大都市企業",
+      "entity": 7,
+      "script": 1644,
+      "chapter": 16,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 142,
+        "returnScript": 3458,
+        "special": false,
+        "sceneId": 690
+      },
+      "trace": [
+        {
+          "chapter": 16,
+          "offset": 5282,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 16,
+          "offset": 5304,
+          "opcode": 31,
+          "detail": "Battle 142 · outcome script 0xd82 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 692,
+      "name": "大都市企業",
+      "entity": 9,
+      "script": 1643,
+      "chapter": 16,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 141,
+        "returnScript": 3458,
+        "special": false,
+        "sceneId": 692
+      },
+      "trace": [
+        {
+          "chapter": 16,
+          "offset": 5248,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 16,
+          "offset": 5270,
+          "opcode": 31,
+          "detail": "Battle 141 · outcome script 0xd82 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 706,
+      "name": "大都市企業",
+      "entity": 9,
+      "script": 1646,
+      "chapter": 16,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 144,
+        "returnScript": 3458,
+        "special": false,
+        "sceneId": 706
+      },
+      "trace": [
+        {
+          "chapter": 16,
+          "offset": 5350,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 16,
+          "offset": 5372,
+          "opcode": 31,
+          "detail": "Battle 144 · outcome script 0xd82 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 712,
+      "name": "大都市企業",
+      "entity": 14,
+      "script": 1647,
+      "chapter": 16,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 145,
+        "returnScript": 3458,
+        "special": false,
+        "sceneId": 712
+      },
+      "trace": [
+        {
+          "chapter": 16,
+          "offset": 5384,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 16,
+          "offset": 5406,
+          "opcode": 31,
+          "detail": "Battle 145 · outcome script 0xd82 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 714,
+      "name": "大都市企業",
+      "entity": 14,
+      "script": 1648,
+      "chapter": 16,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 146,
+        "returnScript": 3458,
+        "special": false,
+        "sceneId": 714
+      },
+      "trace": [
+        {
+          "chapter": 16,
+          "offset": 5418,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 16,
+          "offset": 5440,
+          "opcode": 31,
+          "detail": "Battle 146 · outcome script 0xd82 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 716,
+      "name": "大都市企業",
+      "entity": 9,
+      "script": 1649,
+      "chapter": 16,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 147,
+        "returnScript": 3458,
+        "special": false,
+        "sceneId": 716
+      },
+      "trace": [
+        {
+          "chapter": 16,
+          "offset": 5452,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 16,
+          "offset": 5474,
+          "opcode": 31,
+          "detail": "Battle 147 · outcome script 0xd82 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 1246,
+      "name": "金字塔",
+      "entity": 8,
+      "script": 956,
+      "chapter": 9,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 85,
+        "returnScript": 6354,
+        "special": false,
+        "sceneId": 1246
+      },
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 7770,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 7792,
+          "opcode": 31,
+          "detail": "Battle 85 · outcome script 0x18d2 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 1254,
+      "name": "金字塔",
+      "entity": 9,
+      "script": 954,
+      "chapter": 9,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 83,
+        "returnScript": 6354,
+        "special": false,
+        "sceneId": 1254
+      },
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 7702,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 7724,
+          "opcode": 31,
+          "detail": "Battle 83 · outcome script 0x18d2 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 1260,
+      "name": "金字塔",
+      "entity": 7,
+      "script": 957,
+      "chapter": 9,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 86,
+        "returnScript": 6354,
+        "special": false,
+        "sceneId": 1260
+      },
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 7804,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 7826,
+          "opcode": 31,
+          "detail": "Battle 86 · outcome script 0x18d2 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 1264,
+      "name": "金字塔",
+      "entity": 7,
+      "script": 953,
+      "chapter": 9,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 82,
+        "returnScript": 6354,
+        "special": false,
+        "sceneId": 1264
+      },
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 7668,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 7690,
+          "opcode": 31,
+          "detail": "Battle 82 · outcome script 0x18d2 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 1267,
+      "name": "金字塔",
+      "entity": 8,
+      "script": 960,
+      "chapter": 9,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 89,
+        "returnScript": 6354,
+        "special": false,
+        "sceneId": 1267
+      },
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 7946,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 7968,
+          "opcode": 21,
+          "detail": "Header 213560 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 7978,
+          "opcode": 21,
+          "detail": "Header 214698 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 7988,
+          "opcode": 21,
+          "detail": "Header 216252 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 7998,
+          "opcode": 21,
+          "detail": "Header 218646 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 8008,
+          "opcode": 31,
+          "detail": "Battle 89 · outcome script 0x18d2 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 1272,
+      "name": "金字塔",
+      "entity": 9,
+      "script": 961,
+      "chapter": 9,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 90,
+        "returnScript": 6354,
+        "special": false,
+        "sceneId": 1272
+      },
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 8020,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 8042,
+          "opcode": 21,
+          "detail": "Header 217948 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 8052,
+          "opcode": 21,
+          "detail": "Header 215566 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 8062,
+          "opcode": 31,
+          "detail": "Battle 90 · outcome script 0x18d2 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 1272,
+      "name": "金字塔",
+      "entity": 10,
+      "script": 961,
+      "chapter": 9,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 90,
+        "returnScript": 6354,
+        "special": false,
+        "sceneId": 1272
+      },
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 8020,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 8042,
+          "opcode": 21,
+          "detail": "Header 217948 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 8052,
+          "opcode": 21,
+          "detail": "Header 215566 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 8062,
+          "opcode": 31,
+          "detail": "Battle 90 · outcome script 0x18d2 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 1274,
+      "name": "金字塔",
+      "entity": 8,
+      "script": 959,
+      "chapter": 9,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 88,
+        "returnScript": 6354,
+        "special": false,
+        "sceneId": 1274
+      },
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 7872,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 7894,
+          "opcode": 21,
+          "detail": "Header 213560 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 7904,
+          "opcode": 21,
+          "detail": "Header 214698 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 7914,
+          "opcode": 21,
+          "detail": "Header 216252 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 7924,
+          "opcode": 21,
+          "detail": "Header 218646 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 7934,
+          "opcode": 31,
+          "detail": "Battle 88 · outcome script 0x18d2 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 1276,
+      "name": "金字塔",
+      "entity": 8,
+      "script": 955,
+      "chapter": 9,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 84,
+        "returnScript": 6354,
+        "special": false,
+        "sceneId": 1276
+      },
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 7736,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 7758,
+          "opcode": 31,
+          "detail": "Battle 84 · outcome script 0x18d2 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 1291,
+      "name": "金字塔",
+      "entity": 8,
+      "script": 952,
+      "chapter": 9,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 81,
+        "returnScript": 6354,
+        "special": false,
+        "sceneId": 1291
+      },
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 7594,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 7616,
+          "opcode": 21,
+          "detail": "Header 213560 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 7626,
+          "opcode": 21,
+          "detail": "Header 214698 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 7636,
+          "opcode": 21,
+          "detail": "Header 216252 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 7646,
+          "opcode": 21,
+          "detail": "Header 218646 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 7656,
+          "opcode": 31,
+          "detail": "Battle 81 · outcome script 0x18d2 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 1296,
+      "name": "金字塔",
+      "entity": 6,
+      "script": 958,
+      "chapter": 9,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 87,
+        "returnScript": 6354,
+        "special": false,
+        "sceneId": 1296
+      },
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 7838,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 7860,
+          "opcode": 31,
+          "detail": "Battle 87 · outcome script 0x18d2 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 1300,
+      "name": "金字塔",
+      "entity": 8,
+      "script": 951,
+      "chapter": 9,
+      "dialogues": 0,
+      "request": {
+        "kind": "battle",
+        "encounterId": 80,
+        "returnScript": 6354,
+        "special": false,
+        "sceneId": 1300
+      },
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 7540,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 7562,
+          "opcode": 21,
+          "detail": "Header 219318 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 7572,
+          "opcode": 21,
+          "detail": "Header 216848 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 7582,
+          "opcode": 31,
+          "detail": "Battle 80 · outcome script 0x18d2 (suspended)"
+        }
+      ]
+    }
+  ],
+  "stops": {
+    "Unsupported opcode 0x76 at chapter 1:0xd4a": 1,
+    "Unsupported opcode 0x52 at chapter 1:0x8dec": 1,
+    "Unsupported opcode 0xf at chapter 1:0xd4b0": 1,
+    "Unsupported opcode 0x13 at chapter 1:0x888e": 2,
+    "Unsupported opcode 0x52 at chapter 1:0x8c6c": 1,
+    "Unsupported opcode 0x52 at chapter 1:0x7b82": 2,
+    "Unsupported opcode 0x13 at chapter 1:0x83fe": 2,
+    "Unsupported opcode 0xf at chapter 6:0x7b82": 1,
+    "Unsupported opcode 0x1e at chapter 1:0x585f": 1,
+    "Opcode 0x38 decoded but execution is not implemented": 6,
+    "Unsupported opcode 0x55 at chapter 16:0xcffe": 1,
+    "Unsupported opcode 0x1e at chapter 2:0x120c": 1,
+    "Unsupported opcode 0x1e at chapter 2:0xef8": 1,
+    "Unsupported opcode 0x1e at chapter 2:0x171d": 1,
+    "Unsupported opcode 0x55 at chapter 2:0x414a": 1,
+    "Unsupported opcode 0x52 at chapter 1:0x73ce": 1,
+    "Unsupported opcode 0x13 at chapter 1:0x931c": 1,
+    "Unsupported opcode 0xf at chapter 6:0xce30": 1,
+    "Unsupported opcode 0x6b at chapter 4:0x997e": 1,
+    "Unsupported opcode 0x1e at chapter 4:0x5ace": 1,
+    "Unsupported opcode 0x52 at chapter 5:0x4c37": 1,
+    "eventLimit": 1,
+    "Original dialogue mode/timer not migrated outside recruitment preview": 3,
+    "Unsupported opcode 0x55 at chapter 5:0x86ac": 1,
+    "Unsupported opcode 0x52 at chapter 11:0x3439": 1,
+    "Unsupported opcode 0xe at chapter 11:0x395b": 1,
+    "Unsupported opcode 0x55 at chapter 7:0xc8e0": 1,
+    "Unsupported opcode 0x55 at chapter 6:0x44e5": 2,
+    "Unsupported opcode 0x55 at chapter 12:0xc22f": 1,
+    "Unsupported opcode 0x55 at chapter 12:0xb573": 2,
+    "Unsupported opcode 0x55 at chapter 15:0x1b82": 5,
+    "Opcode 0x14 decoded but execution is not implemented": 2,
+    "Unsupported opcode 0x13 at chapter 16:0x2798": 1,
+    "Error: Special scene transition initialization not migrated": 19,
+    "Unsupported opcode 0x36 at chapter 15:0x86c8": 3,
+    "Unsupported opcode 0x52 at chapter 15:0x74d7": 1,
+    "Unsupported opcode 0x55 at chapter 15:0x7a62": 1,
+    "Unsupported opcode 0x12 at chapter 16:0x2da5": 1,
+    "Unsupported opcode 0x2c at chapter 13:0xd397": 1
+  }
+}

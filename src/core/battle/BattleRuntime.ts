@@ -1,0 +1,453 @@
+import {isReviewedFieldEncounter} from './FieldEncounterScope.js';
+import {projectWithdrawal,type RetreatPlan,type WithdrawalTransition} from './EnemyWithdrawal.js';
+import {exchangeInventory,validateInventory,type ItemStack} from '../item/InventoryExchange.js';
+import {projectBattleSettlement,type BattleReplayCommand} from './BattleSettlement.js';
+import {planEnemyAction,unpackEnemyStocks,consumeEnemyStock,type EnemyDecision,type EnemyStock} from './EnemyAI.js';
+import type {ItemCatalog} from '../item/ItemCatalog.js';
+import type {BattleCatalog,EncounterDefinition} from './BattleCatalog.js';
+import {matchEncounter} from './BattleCatalog.js';
+import {advanceGauge,initialGauge} from './BattleMath.js';
+import {newHitActor,resolvePhysicalHit,resolveStockHit,supportsStockHit,settleHit,type HitActor,type HitCounters,type HitResult} from './PhysicalHit.js';
+import {OriginalRandom,type RandomDraw} from './OriginalRandom.js';
+import type {SceneEntry} from '../scene/SceneCatalog.js';
+import type {DosSave} from '../save/DosSave.js';
+
+export const READY_GAUGE=999;
+export interface RuntimeActor extends HitActor{
+  key:string;side:'party'|'enemy';slot:number;sourceSlot?:number;
+  entityId:number;entityType:number;gaugeRate:number;gaugeCap:number;
+  active:boolean;positionOffset:number;sceneEntityIndex?:number;stocks?:EnemyStock[];
+  mp?:number;maxMp?:number;skills?:number[];formationBack?:true;withdrawn?:true;rewardMoney?:number;delayUpdates?:number;
+}
+export interface InitializationDraw{
+  key:string;entityId:number;gauge:number;draw?:RandomDraw;
+}
+export interface ReadyState{party?:string;enemy?:string}
+export interface BattleAction{
+  source:string;target:string;targetDraw?:RandomDraw;result:HitResult;
+  withdrawal?:WithdrawalTransition;
+  areaHits?:{target:string;result:HitResult}[];
+  partySkillUse?:{skillId:8|9|10|11;name:string;actionId:number;mpBefore:number;mpAfter:number};
+  partyItemUse?:{itemId:number;name:string;actionId:number;before:number;after:number};
+  decision?:EnemyDecision;stockUse?:{itemId:number;name:string;actionId:number;before:number;after:number};
+}
+export interface BlockedEnemyTurn{actor:string;decision:EnemyDecision;reason:string}
+export type EnemyTurn={kind:'action';action:BattleAction}|{kind:'blocked';blocked:BlockedEnemyTurn};
+export type OutcomeCode=0|1|2;
+export const alive=(a:RuntimeActor)=>a.active&&a.entityType!==3&&!(a.flags&0x200004)&&a.hp>0;
+export const ready=(a:RuntimeActor)=>alive(a)&&!a.delayUpdates&&a.gauge>=READY_GAUGE;
+/** @3040D followed by @303BF. Status/type predicates are kept separately
+ * from the lab's active/HP guard; no story commit is implied. */
+export function checkOutcome(party:readonly RuntimeActor[],enemies:readonly RuntimeActor[]):OutcomeCode{
+  const remaining=(a:RuntimeActor)=>a.entityType!==3&&!(a.flags&0x200004);
+  let outcome:OutcomeCode=party.some(remaining)?0:1;
+  if(!enemies.some(remaining))outcome=2;
+  return outcome;
+}
+/** @1FB3A..1FB4C reads the result word, skips its script call iff
+ * byte_5898B==2. This only predicts the route, not DOS cleanup. */
+export function outcomeRoute(code:1|2,returnScript:number){
+  return code===2?{kind:'continue' as const}:{kind:'call' as const,scriptId:returnScript};
+}
+function initGauge(rng:OriginalRandom,cap:number,entityId:number){
+  if(entityId===0x182)return {gauge:0};
+  const draw=rng.draw(cap>>>1);
+  return {gauge:initialGauge(cap,draw.remainder,entityId),draw};
+}
+/** Partial pre-battle projection of the five SM slots. @2FFC3 copies
+ * the lead ID into slot4 and sets its type=0. @2F449 copies attributes,
+ * @2F4D6 initializes *all five* gauges before swaps (2,4),(3,4).
+ * No unconfirmed parallel arrays are synthesized as DOS memory.
+ */
+export type BattlePartyInput={
+  party:Pick<DosSave['party'][number],'id'>[];
+  followers:Pick<DosSave['followers'][number],'entityId'>[];
+  entities:Pick<DosSave['entities'][number],'id'|'type'>[];
+  combatProfiles:DosSave['combatProfiles'];equipmentSlots:DosSave['equipmentSlots'];rngCursor:number;
+  inventory?:ItemStack[];
+  skillSlots?:number[][];
+};
+export function projectSavedParty(save:BattlePartyInput,rng:OriginalRandom,encounter:EncounterDefinition){
+  if(save.party.length!==1||save.party[0].id===0||save.entities.length<5||
+    save.combatProfiles.length!==5||save.equipmentSlots.length!==5)
+    throw new Error('Only one saved controllable lead and five original slots are supported');
+  const actors:RuntimeActor[]=[],initialization:InitializationDraw[]=[];
+  for(let slot=0;slot<5;slot++){
+    const p=save.combatProfiles[slot],eq=save.equipmentSlots[slot],e=save.entities[slot];
+    const entityId=slot===4?save.party[0].id:e.id,entityType=slot===4?0:e.type;
+    const active=entityType!==3;
+    if(p.gaugeCap!==READY_GAUGE)throw new Error('Special saved gauge cap not migrated');
+    if(active&&(!entityId||p.runtimeFlags||p.persistentFlags||p.hp===0))throw new Error('Special saved party status not migrated');
+    const g=initGauge(rng,p.gaugeCap,entityId);
+    const actor=newHitActor({name:slot===4?`主角 ID ${entityId}`:active?`随行槽 ${slot} · ID ${entityId}`:`空槽 ${slot}`,
+      hp:p.hp,maxHp:p.maxHp,attack:eq.calculated[0],defense:eq.calculated[1],actionId:eq.actionId,
+      actionParameter:p.actionParameter,effectMask:eq.effectMask,evadeWord:p.evadeWord,gauge:g.gauge});
+    const key=`P${slot}`;
+    actors.push({...actor,key,side:'party',slot,sourceSlot:slot,entityId,entityType,active,
+      flags:active?actor.flags:0,effectMarker:p.effectMarker,gaugeRate:eq.calculated[2],gaugeCap:p.gaugeCap,positionOffset:0});
+    if(save.skillSlots){
+      if(save.skillSlots.length!==5||!Array.isArray(save.skillSlots[slot])||save.skillSlots[slot].length>64||
+         save.skillSlots[slot].some(id=>!Number.isSafeInteger(id)||id<0||id>65534)||
+         p.mp===undefined||p.maxMp===undefined||!Number.isSafeInteger(p.mp)||!Number.isSafeInteger(p.maxMp)||p.mp<0||p.mp>p.maxMp||p.maxMp>65535)
+        throw new Error('Invalid original MP/skill seed');
+      Object.assign(actors[slot],{mp:p.mp,maxMp:p.maxMp,skills:save.skillSlots[slot].slice()});
+    }
+    initialization.push({key,entityId,...g});
+  }
+  [actors[2],actors[4]]=[actors[4],actors[2]];
+  [actors[3],actors[4]]=[actors[4],actors[3]];
+  return {actors:actors.map((actor,slot)=>({...actor,slot,key:`P${slot}`,positionOffset:encounter.partyPositions[slot]})),initialization};
+}
+
+/** Scene-bound, multi-actor ordinary-action laboratory.
+ * Real enemy bindings and a saved roster projection; no world mutations.
+ * Legacy forced normal attack and original decision subset are separate paths.
+ * User-controlled timing collapses the animation callbacks to one
+ * complete() step. Unmigrated flags/targets are rejected before setup.
+ */
+export class BattleRuntime{
+  private readonly ordinaryContact:boolean;
+  private party:RuntimeActor[];
+  private inventory?:ItemStack[];
+  private enemies:RuntimeActor[];
+  private rng:OriginalRandom;
+  private counters:HitCounters={evadeCounter:0,criticalCounter:0,suppressRandom:false};
+  private partyCursor=0;
+  private fallbackCursor=0; // experiment seed; original 5900E initial state not established.
+  private pending?:BattleAction;
+  private blocked?:BlockedEnemyTurn;
+  private elapsed=0;
+  private count=0;
+  private replayCommands:BattleReplayCommand[]=[];
+  private replayable=true;
+  private code:OutcomeCode=0;
+  readonly initialization:InitializationDraw[];
+  readonly sceneId:number;
+  readonly encounterId:number;
+  readonly initialCursor:number;
+  private readonly followers:number;
+  constructor(private readonly catalog:BattleCatalog,encounter:EncounterDefinition,scene:SceneEntry,
+    save:BattlePartyInput,stream:Uint8Array,cursor=save.rngCursor,private readonly retreatPlan?:(actor:RuntimeActor)=>RetreatPlan){
+    this.ordinaryContact=isReviewedFieldEncounter(scene.id,encounter,scene.headerOffset);
+    if(save.inventory!==undefined){
+      if(!(scene.id===202&&encounter.id===2||(scene.id===222&&encounter.id===4||this.ordinaryContact)&&save.skillSlots))throw new Error('Carried items require an approved battle scope');
+      validateInventory(save.inventory);this.inventory=save.inventory.map(x=>({...x}));
+    }
+    if(save.skillSlots&&!this.ordinaryContact&&(scene.id!==222||encounter.id!==4))throw new Error('Learned skill actions require original duel scope');
+    this.sceneId=scene.id;this.encounterId=encounter.id;this.initialCursor=cursor;this.followers=save.followers.length;
+    const matches=matchEncounter(encounter,scene);
+    if(!matches.length||matches.some(m=>m.index<5)||new Set(matches.map(m=>m.index)).size!==matches.length)
+      throw new Error('Encounter requires distinct existing scene enemies');
+    if(matches.some(m=>m.binding.flags!==0)&&!this.ordinaryContact)throw new Error('Special encounter status flags not migrated');
+    this.rng=new OriginalRandom(stream,cursor);
+    const projected=projectSavedParty(save,this.rng,encounter);
+    this.party=projected.actors;this.initialization=projected.initialization;
+    this.enemies=matches.map(({binding,index},slot)=>{
+      const d=binding.definition,g=initGauge(this.rng,READY_GAUGE,binding.entityId),key=`E${slot}`;
+      this.initialization.push({key,entityId:binding.entityId,...g});
+      return {...newHitActor({name:d.name,hp:d.hp,maxHp:d.maxHp,attack:d.attack,defense:d.defense,
+        actionId:d.normalAction,actionParameter:d.actionParameter,effectMask:d.effectMask,
+        evadeWord:d.rawDwords[0],gauge:g.gauge}),key,side:'enemy' as const,slot,
+        entityId:binding.entityId,entityType:0,active:true,sceneEntityIndex:index,
+        gaugeRate:d.gaugeRate,gaugeCap:READY_GAUGE,positionOffset:binding.targetOffset,effectMarker:d.field36,stocks:unpackEnemyStocks(d.rawDwords),...(binding.flags===0x01000000?{formationBack:true as const}:{})};
+    });
+    for(const actor of [...this.party,...this.enemies].filter(a=>a.active)){
+      if(!actor.hp||this.catalog.action(actor.actionId).flags!==0x84000000||actor.actionId===0)
+        throw new Error('Nonordinary action or HP in roster');
+    }
+  }
+  settlement(){
+    const r=projectBattleSettlement(this.snapshot,this.catalog.encounter(this.encounterId),this.catalog.growth());
+    if((this.sceneId===202&&this.encounterId===2||this.sceneId===222&&this.encounterId===4||this.ordinaryContact)&&this.replayable&&this.replayCommands.length===this.count)
+      r.replayCommands=structuredClone(this.replayCommands);
+    return r;
+  }
+  get snapshot(){
+    return {sceneId:this.sceneId,encounterId:this.encounterId,initialCursor:this.initialCursor,party:this.party.map(a=>({...a,...(a.skills?{skills:a.skills.slice()}: {})})),enemies:this.enemies.map(a=>({...a,stocks:a.stocks?.map(s=>({...s}))})),
+      ...(this.inventory?{inventory:this.inventory.map(x=>({...x}))}:{}),rngCursor:this.rng.cursor,counters:{...this.counters},ticks:this.elapsed,actions:this.count,outcome:this.code,
+      pending:this.pending?structuredClone(this.pending):undefined,blocked:this.blocked?structuredClone(this.blocked):undefined,ready:this.readyActors()};
+  }
+  readyActors():ReadyState{
+    if(this.pending||this.code||this.blocked)return {};
+    let party:RuntimeActor|undefined;
+    for(let j=0;j<5;j++){const a=this.party[(this.partyCursor+j)%5];if(ready(a)){party=a;break;}}
+    const enemy=this.enemies.find(ready);
+    return {party:party?.key,enemy:enemy?.key};
+  }
+  /** Advance only until a ready actor appears, so UI cannot skip turns.
+   * @31C75 idle gauge arithmetic; scheduling is explicit in this host. */
+  advance(limit=1):number{
+    if(!Number.isSafeInteger(limit)||limit<1||limit>10000)throw new Error('Invalid tick budget');
+    if(this.code||this.pending||this.blocked)return 0;
+    let n=0;
+    while(n<limit){
+      const r=this.readyActors();if(r.party||r.enemy)break;
+      for(const a of [...this.party,...this.enemies])if(alive(a)){
+        // @31C75: phase16 freezes gauge until the last @3362A
+        // update clears it, then normal idle gain resumes.
+        if(a.delayUpdates){if(--a.delayUpdates)continue;delete a.delayUpdates;}
+        a.gauge=advanceGauge(a.gauge,a.gaugeCap,a.gaugeRate);
+      }
+      this.elapsed++;n++;
+    }
+    return n;
+  }
+  /** @356DA..35790: random among five slots, then persistent fallback
+   * cursor for inactive or defeated slots. Escape statuses are excluded
+   * by this lab's initialization; no arbitrary target is fabricated. */
+  private selectEnemyTarget(rng:OriginalRandom){
+    const draw=rng.draw(5);
+    let index=draw.remainder,fall=this.fallbackCursor;
+    for(let i=0;i<=5;i++){
+      if(alive(this.party[index]))return {target:this.party[index],draw,fallback:fall};
+      fall=(fall+1)%5;index=fall;
+    }
+    throw new Error('No eligible party target');
+  }
+  attackParty(targetKey:string):BattleAction{
+    const r=this.readyActors();
+    if(!r.party)throw new Error('No ready party actor');
+    const source=this.party.find(a=>a.key===r.party)!,target=this.enemies.find(a=>a.key===targetKey);
+    if(!target||!alive(target))throw new Error('Invalid enemy target');
+    return this.attack(source,target,this.rng.fork());
+  }
+  /** Original 334D6..33594 selects MAPZ carried items and their ORC
+   * action, with consumable marker; 32846 removes one carried item.
+   * Scope: single-target bandage (331/21), living ally only.
+   * Host completes the animation callback as one explicit action.
+   * No enemy target RNG or physical critical draw is inserted. */
+  usePartyItem(items:ItemCatalog,id:number,targetKey:string):BattleAction{
+    const ready=this.readyActors(),source=this.party.find(a=>a.key===ready.party),target=this.party.find(a=>a.key===targetKey);
+    const count=this.inventory?.find(x=>x.id===id)?.count??0;
+    if(!this.inventory||!source||!target||!alive(target)||id!==331||!count)throw new Error('No eligible carried bandage action');
+    const item=items.definition(id),action=this.catalog.action(item.fields[4]);
+    if(item.name!=='繃帶'||item.fields[3]!==0x80||action.id!==21||action.flags!==0xe2000000||!supportsStockHit(action))
+      throw new Error('Original bandage signature mismatch');
+    const bag=exchangeInventory(this.inventory,id,0);if(!bag)throw new Error('Missing carried item');
+    const random=this.rng.fork(),result=resolveStockHit(source,target,action,random,this.counters,this.formation(source,target));
+    for(const d of result.random)this.rngAdvance(random,d);
+    Object.assign(source,result.source);Object.assign(target,result.target);source.gauge=0;
+    this.inventory=bag;this.rng=random;this.counters={...result.counters};
+    this.pending={source:source.key,target:target.key,result,partyItemUse:{itemId:id,name:item.name,actionId:action.id,before:count,after:count-1}};
+    this.count++;return structuredClone(this.pending);
+  }
+  /** Original 333D4 selects learned MAPZ skill, 31133 loads ORC,
+   * 32EAB..32ED6 checks/subtracts low word of action flags, 3238A..
+   * 325C4 uses base power without the ordinary attack addition.
+   * Restrict to original Rice roll / one living target, no DOS timing. */
+  useRiceRoll(items:ItemCatalog,targetKey:string):BattleAction{return this.useDuelSkill(items,8,targetKey);}
+  /** Numeric single-hit projection only. The original animation/summon
+   * choreography is deliberately not represented by the HP callback. */
+  useDuelSkill(items:ItemCatalog,id:8|9|10|11,targetKey:string):BattleAction{
+    if(id===10)return this.useBalloonSkill(items,targetKey);
+    const specs={8:{actor:435,slot:0,name:'大米滾蛋',action:5,flags:0xa008000a,power:15,animation:15},
+      9:{actor:1,slot:4,name:'呼叫灰灰',action:7,flags:0x80000005,power:8,animation:11},
+      11:{actor:435,slot:0,name:'大米罵人',action:9,flags:0x80080005,power:8,animation:15}} as const;
+    const spec=specs[id],r=this.readyActors(),source=this.party.find(a=>a.key===r.party),target=this.enemies.find(a=>a.key===targetKey);
+    if(!this.ordinaryContact&&(this.sceneId!==222||this.encounterId!==4)||!Object.hasOwn(specs,id)||!spec||!source||
+       source.entityId!==spec.actor||source.sourceSlot!==spec.slot||!source.skills?.includes(id)||
+       source.mp===undefined||!target||!alive(target))throw new Error('No eligible original duel skill action');
+    const item=items.definition(id),action=this.catalog.action(item.fields[4]);
+    if(item.name!==spec.name||item.fields[3]!==64||action.id!==spec.action||action.flags!==spec.flags||
+       action.basePower!==spec.power||action.animation!==spec.animation||!supportsStockHit(action))throw new Error('Original duel skill signature mismatch');
+    const cost=action.flags&65535,mp=source.mp;
+    if(mp<cost)throw new Error(`MP不足：需要${cost}，目前${mp}`);
+    const random=this.rng.fork(),result=resolveStockHit(source,target,action,random,this.counters,this.formation(source,target));
+    for(const d of result.random)this.rngAdvance(random,d);
+    Object.assign(source,result.source,{gauge:0,mp:mp-cost});Object.assign(target,result.target);
+    this.rng=random;this.counters={...result.counters};
+    this.pending={source:source.key,target:target.key,result,partySkillUse:{skillId:id,name:item.name,actionId:action.id,mpBefore:mp,mpAfter:mp-cost}};
+    this.count++;return structuredClone(this.pending);
+  }
+  /** Original @32B19..32B39 selects FALL; @33348..333C9
+   * traverses the ORC enemy binding list. One MP debit and one action,
+   * each eligible target gets its own ordinary HP callback and RNG.
+   * Recompute row protection against the successive draft, because
+   * the original defeat bit is set before the next callback. */
+  private useBalloonSkill(items:ItemCatalog,targetKey:string):BattleAction{
+    const ready=this.readyActors(),source=this.party.find(a=>a.key===ready.party);
+    if(!this.ordinaryContact||targetKey!=='FALL'||!source||source.entityId!==1||source.sourceSlot!==4||
+       !source.skills?.includes(10)||source.mp===undefined||source.mp<12)
+      throw new Error('No eligible learned original all-enemy balloon skill');
+    const item=items.definition(10),action=this.catalog.action(item.fields[4]);
+    if(item.name!=='炸氣球'||item.fields[3]!==64||action.id!==8||action.flags!==0xb008000c||
+       action.basePower!==7||action.animation!==15)
+      throw new Error('Original balloon action signature mismatch');
+    const normalized={...action,flags:(action.flags&0xefffffff)>>>0};
+    if(!supportsStockHit(normalized))throw new Error('Unreviewed all-enemy damage callback');
+    const random=this.rng.fork(),enemies=this.enemies.map(a=>({...a})),hits:{target:string;result:HitResult}[]=[];
+    let counters={...this.counters},caster={...source};
+    for(const target of enemies){
+      if(!alive(target)||target.flags&0x80000)continue;
+      const formation={sourceProtected:!!caster.formationBack&&this.party.some(a=>alive(a)&&!a.formationBack),
+        targetProtected:!!target.formationBack&&enemies.some(a=>alive(a)&&!a.formationBack)};
+      const result=resolveStockHit(caster,target,normalized,random,counters,formation);
+      for(const draw of result.random)this.rngAdvance(random,draw);
+      counters={...result.counters};Object.assign(caster,result.source);Object.assign(target,result.target);
+      hits.push({target:target.key,result});
+    }
+    if(!hits.length)throw new Error('No eligible original FALL target');
+    const mp=source.mp;
+    Object.assign(source,caster,{mp:mp-12,gauge:0});
+    for(const hit of hits)Object.assign(this.enemies.find(a=>a.key===hit.target)!,hit.result.target);
+    this.rng=random;this.counters=counters;
+    this.pending={source:source.key,target:'FALL',result:hits[0].result,areaHits:hits,
+      partySkillUse:{skillId:10,name:item.name,actionId:8,mpBefore:mp,mpAfter:mp-12}};
+    this.count++;
+    return structuredClone(this.pending);
+  }
+  attackEnemy():BattleAction{
+    const r=this.readyActors();
+    if(r.party)throw new Error('Finish the ready party action first (lab scheduling policy)');
+    if(!r.enemy)throw new Error('No ready enemy');
+    const source=this.enemies.find(a=>a.key===r.enemy)!,random=this.rng.fork(),selection=this.selectEnemyTarget(random);
+    const action=this.attack(source,selection.target,random,selection.draw);
+    this.fallbackCursor=selection.fallback;
+    return action;
+  }
+
+  /** Original enemy decision branch. A selected unmigrated effect is retained
+   * as a blocked decision; no stock or RNG is committed and no forced attack
+   * may bypass the stop. Only resetting the experiment clears it. */
+  actEnemy(items:ItemCatalog):EnemyTurn{
+    const r=this.readyActors();
+    if(r.party)throw new Error('Finish the ready party action first (lab scheduling policy)');
+    if(!r.enemy)throw new Error('No ready enemy');
+    const source=this.enemies.find(a=>a.key===r.enemy)!;
+    const random=this.rng.fork(),decision=planEnemyAction({hp:source.hp,maxHp:source.maxHp,
+      behaviorWord:source.evadeWord,normalAction:source.actionId,stocks:source.stocks!},random);
+    const block=(reason:string):EnemyTurn=>{
+      this.blocked={actor:source.key,decision,reason};return {kind:'blocked',blocked:structuredClone(this.blocked)};
+    };
+    if(decision.kind==='delay'||decision.kind==='retreat'){
+      if(!this.ordinaryContact||!this.retreatPlan)return block('Original retreat/delay animation and state transitions not migrated');
+      const b=this.catalog.encounter(this.encounterId).bindings[source.slot];
+      let transition:WithdrawalTransition;
+      try{
+        transition=projectWithdrawal(decision,source.gauge,source.effectMarker&65535,b.definition.field38&4095,
+          source.evadeWord,decision.kind==='retreat'?this.retreatPlan(source):undefined);
+      }catch(e){return block(String(e));}
+      for(const d of decision.draws)this.rngAdvance(random,d);
+      // A non-hit command: self key is the journal actor, never an
+      // attack target. No target draw, HP/critical/evasion callback.
+      const projected={...source,gauge:transition.gaugeAfter};
+      const result:HitResult={source:{...projected},target:{...projected},counters:{...this.counters},
+        random:[],nextCursor:random.cursor,power:0,afterDefense:0,afterResistance:0,amount:0,kind:'noop',
+        doubled:false,lethal:false,trace:[transition.kind==='retreat'?'35468 -> 33091 retreat (no HP callback)':'35449 -> 3362A delay (no HP callback)']};
+      this.rng=random;source.gauge=transition.gaugeAfter;
+      this.pending={source:source.key,target:source.key,result,decision,withdrawal:transition};this.count++;
+      return {kind:'action',action:structuredClone(this.pending)};
+    }
+    if(decision.kind==='idle')return block('Original zero-action wait not migrated');
+    for(const d of decision.draws)this.rngAdvance(random,d);
+    if(decision.kind==='normal'){
+      const selection=this.selectEnemyTarget(random);
+      this.attack(source,selection.target,random,selection.draw);
+      this.fallbackCursor=selection.fallback;
+      this.pending!.decision=decision;
+      return {kind:'action',action:structuredClone(this.pending!)};
+    }
+    if(decision.kind!=='stock')return block('Unknown enemy decision');
+    let item,action;
+    try{item=items.definition(decision.itemId);action=this.catalog.action(item.fields[4]);}
+    catch(e){return block(String(e));}
+    if(this.sceneId===222&&this.encounterId===4&&source.entityId===558&&decision.group==='second'&&
+      item.id===23&&item.name==='流星雨'&&action.id===31&&action.flags===0xb0080008&&action.basePower===6&&action.animation===15){
+      // @355CA strips the low word; @356DA sets ABCD without a mod5
+      // draw; @332B8..33343 walks the five party slots in order.
+      const targets=this.party.filter(alive),remaining=consumeEnemyStock(source.stocks!,decision);
+      const normalized={...action,flags:(action.flags&0xefffffff)>>>0};
+      const hits:{target:string;result:HitResult}[]=[];
+      let counters={...this.counters};
+      for(const target of targets){
+        const result=resolveStockHit(source,target,normalized,random,counters,this.formation(source,target));
+        for(const d of result.random)this.rngAdvance(random,d);
+        counters={...result.counters};hits.push({target:target.key,result});
+      }
+      if(!hits.length)throw new Error('No eligible original all-party targets');
+      for(const hit of hits)Object.assign(this.party.find(p=>p.key===hit.target)!,hit.result.target);
+      source.gauge=0;source.stocks=remaining;source.effectMarker=(source.effectMarker&0xfbffffff)>>>0;
+      this.rng=random;this.counters=counters;
+      this.pending={source:source.key,target:'ABCD',result:hits[0].result,areaHits:hits,decision,
+        stockUse:{itemId:item.id,name:item.name,actionId:action.id,before:decision.before,after:decision.after}};
+      this.count++;
+      return {kind:'action',action:structuredClone(this.pending)};
+    }
+    if(!supportsStockHit(action))return block(`Selected item ${item.id} (${item.name}), action ${action.id}, flags 0x${action.flags.toString(16)} not migrated`);
+    const healing=((action.flags&0xffff0000)>>>0)===0xe2000000;
+    if(healing!==(decision.group==='recovery'))return block('Unsupported recovery/target group combination');
+    // @35592 first calls @356DA even for a low-HP recovery choice; @353BB
+    // overwrites its target with the actor itself. Preserve the first draw.
+    const selection=this.selectEnemyTarget(random);
+    const target=healing?source:selection.target;
+    const remaining=consumeEnemyStock(source.stocks!,decision);
+    const result=resolveStockHit(source,target,action,random,this.counters,this.formation(source,target));
+    // Replay/validate draws before committing the isolated battle state.
+    for(const d of result.random)this.rngAdvance(random,d);
+    Object.assign(source,result.source);
+    Object.assign(target,result.target);
+    source.gauge=0;source.stocks=remaining;
+    source.effectMarker=decision.group==='second'?(source.effectMarker&0xfbffffff)>>>0:(source.effectMarker|0x04000000)>>>0;
+    this.rng=random;this.counters={...result.counters};this.fallbackCursor=selection.fallback;
+    this.pending={source:source.key,target:target.key,targetDraw:selection.draw,result,decision,
+      stockUse:{itemId:item.id,name:item.name,actionId:action.id,before:decision.before,after:decision.after}};
+    this.count++;
+    return {kind:'action',action:structuredClone(this.pending)};
+  }
+  private formation(source:RuntimeActor,target:RuntimeActor){
+    const protectedByFront=(a:RuntimeActor)=>!!a.formationBack&&(a.side==='party'?this.party:this.enemies).some(b=>alive(b)&&!b.formationBack);
+    return this.ordinaryContact?{sourceProtected:protectedByFront(source),targetProtected:protectedByFront(target)}:undefined;
+  }
+  private attack(source:RuntimeActor,target:RuntimeActor,random:OriginalRandom,targetDraw?:RandomDraw):BattleAction{
+    const result=resolvePhysicalHit(source,target,this.catalog.action(source.actionId),random,this.counters,
+      source.side==='party'?'party':'direct',this.followers,this.formation(source,target));
+    // Update the shared RNG only after the whole action succeeds.
+    for(const d of result.random)this.rngAdvance(random,d);
+    Object.assign(source,result.source,{gauge:0});Object.assign(target,result.target);
+    this.rng=random;this.counters={...result.counters};
+    this.pending={source:source.key,target:target.key,targetDraw,result};
+    this.count++;
+    return structuredClone(this.pending);
+  }
+  private rngAdvance(random:OriginalRandom,expected:RandomDraw){
+    const actual=random.draw(expected.divisor);
+    if(actual.cursor!==expected.cursor||actual.word!==expected.word)throw new Error('Random trace mismatch');
+  }
+  /** Explicit host boundary replacing the original animation callbacks.
+   * @32239 settles HP; @32F10 increments party critical byte;
+   * @32B9F/32BBF consumes gauge and advances the party scan cursor.
+   * @3040D/@303BF evaluate the projected roster after settlement.
+   */
+  complete():OutcomeCode{
+    if(!this.pending)throw new Error('No pending action');
+    const source=this.party.find(a=>a.key===this.pending!.source);
+    for(const actor of [...this.party,...this.enemies].filter(a=>a.active)){
+      Object.assign(actor,settleHit(actor));
+      actor.flags=(actor.flags&~0x10)>>>0; // lab clears visual recovery marker at boundary
+    }
+    const withdrawal=this.pending.withdrawal;
+    if(withdrawal){
+      const a=this.enemies.find(a=>a.key===this.pending!.source)!;
+      if(withdrawal.kind==='delay')a.delayUpdates=withdrawal.remainingUpdates;
+      else{
+        // Original phase10: path completed OR no path slot -> type3,
+        // clear 200000h. Keep HP distinct from a killed enemy.
+        a.positionOffset=withdrawal.plan.finalOffset;a.entityType=3;a.withdrawn=true;
+        a.effectMarker=((a.effectMarker&0xffff0000)|withdrawal.experienceAfter)>>>0;
+        a.rewardMoney=withdrawal.moneyAfter;a.gauge=0;
+        delete a.delayUpdates;
+      }
+    }
+    if(source){this.counters.criticalCounter=(this.counters.criticalCounter+1)&255;this.partyCursor=(source.slot+1)%5;}
+    if(this.sceneId===202&&this.encounterId===2||this.sceneId===222&&this.encounterId===4||this.ordinaryContact){
+      if(!source&&!this.pending.decision)this.replayable=false; // forced enemy attack is not original AI
+      if(this.replayable){
+        const {source:actor,target,partySkillUse}=this.pending;
+        this.replayCommands.push(partySkillUse?{kind:'skill',source:actor,target,skillId:partySkillUse.skillId}:
+          {kind:source?(this.pending.partyItemUse?'bandage':'party'):'enemy',source:actor,target});
+      }
+    }
+    this.pending=undefined;this.code=checkOutcome(this.party,this.enemies);
+    return this.code;
+  }
+}

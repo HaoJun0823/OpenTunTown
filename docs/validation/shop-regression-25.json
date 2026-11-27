@@ -1,0 +1,418 @@
+{
+  "chapterCount": 15,
+  "journalEntries": 250,
+  "blankRecordIds": [
+    39,
+    40,
+    41,
+    42,
+    43
+  ],
+  "verificationCases": 17,
+  "results": [
+    {
+      "case": "buy-1",
+      "initial": 1000,
+      "final": 550,
+      "recordIds": [
+        39
+      ],
+      "trace": [
+        {
+          "chapter": 1,
+          "offset": 18729,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 1,
+          "offset": 18771,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 1,
+          "offset": 18921,
+          "opcode": 32,
+          "detail": "Menu: 6 choices"
+        },
+        {
+          "chapter": 1,
+          "offset": 18939,
+          "opcode": 49,
+          "detail": "Money 1000 - 450 = 550"
+        },
+        {
+          "chapter": 1,
+          "offset": 18945,
+          "opcode": 51,
+          "detail": "Record ID 0 -> 39"
+        },
+        {
+          "chapter": 1,
+          "offset": 18953,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 1,
+          "offset": 18975,
+          "opcode": 16,
+          "detail": "Jump -> 0x4ac5"
+        },
+        {
+          "chapter": 1,
+          "offset": 19141,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 1,
+          "offset": 19169,
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "case": "exact-1",
+      "initial": 450,
+      "final": 0,
+      "recordIds": [
+        39
+      ]
+    },
+    {
+      "case": "insufficient-1",
+      "initial": 449,
+      "final": 449,
+      "recordIds": []
+    },
+    {
+      "case": "buy-2",
+      "initial": 1000,
+      "final": 340,
+      "recordIds": [
+        40
+      ],
+      "trace": [
+        {
+          "chapter": 1,
+          "offset": 18729,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 1,
+          "offset": 18771,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 1,
+          "offset": 18921,
+          "opcode": 32,
+          "detail": "Menu: 6 choices"
+        },
+        {
+          "chapter": 1,
+          "offset": 18979,
+          "opcode": 49,
+          "detail": "Money 1000 - 660 = 340"
+        },
+        {
+          "chapter": 1,
+          "offset": 18985,
+          "opcode": 51,
+          "detail": "Record ID 0 -> 40"
+        },
+        {
+          "chapter": 1,
+          "offset": 18993,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 1,
+          "offset": 19017,
+          "opcode": 16,
+          "detail": "Jump -> 0x4ac5"
+        },
+        {
+          "chapter": 1,
+          "offset": 19141,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 1,
+          "offset": 19169,
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "case": "exact-2",
+      "initial": 660,
+      "final": 0,
+      "recordIds": [
+        40
+      ]
+    },
+    {
+      "case": "insufficient-2",
+      "initial": 659,
+      "final": 659,
+      "recordIds": []
+    },
+    {
+      "case": "buy-3",
+      "initial": 1000,
+      "final": 770,
+      "recordIds": [
+        41
+      ],
+      "trace": [
+        {
+          "chapter": 1,
+          "offset": 18729,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 1,
+          "offset": 18771,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 1,
+          "offset": 18921,
+          "opcode": 32,
+          "detail": "Menu: 6 choices"
+        },
+        {
+          "chapter": 1,
+          "offset": 19021,
+          "opcode": 49,
+          "detail": "Money 1000 - 230 = 770"
+        },
+        {
+          "chapter": 1,
+          "offset": 19027,
+          "opcode": 51,
+          "detail": "Record ID 0 -> 41"
+        },
+        {
+          "chapter": 1,
+          "offset": 19035,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 1,
+          "offset": 19057,
+          "opcode": 16,
+          "detail": "Jump -> 0x4ac5"
+        },
+        {
+          "chapter": 1,
+          "offset": 19141,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 1,
+          "offset": 19169,
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "case": "exact-3",
+      "initial": 230,
+      "final": 0,
+      "recordIds": [
+        41
+      ]
+    },
+    {
+      "case": "insufficient-3",
+      "initial": 229,
+      "final": 229,
+      "recordIds": []
+    },
+    {
+      "case": "buy-4",
+      "initial": 1000,
+      "final": 120,
+      "recordIds": [
+        42
+      ],
+      "trace": [
+        {
+          "chapter": 1,
+          "offset": 18729,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 1,
+          "offset": 18771,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 1,
+          "offset": 18921,
+          "opcode": 32,
+          "detail": "Menu: 6 choices"
+        },
+        {
+          "chapter": 1,
+          "offset": 19061,
+          "opcode": 49,
+          "detail": "Money 1000 - 880 = 120"
+        },
+        {
+          "chapter": 1,
+          "offset": 19067,
+          "opcode": 51,
+          "detail": "Record ID 0 -> 42"
+        },
+        {
+          "chapter": 1,
+          "offset": 19075,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 1,
+          "offset": 19097,
+          "opcode": 16,
+          "detail": "Jump -> 0x4ac5"
+        },
+        {
+          "chapter": 1,
+          "offset": 19141,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 1,
+          "offset": 19169,
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "case": "exact-4",
+      "initial": 880,
+      "final": 0,
+      "recordIds": [
+        42
+      ]
+    },
+    {
+      "case": "insufficient-4",
+      "initial": 879,
+      "final": 879,
+      "recordIds": []
+    },
+    {
+      "case": "buy-5",
+      "initial": 1000,
+      "final": 950,
+      "recordIds": [
+        43
+      ],
+      "trace": [
+        {
+          "chapter": 1,
+          "offset": 18729,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 1,
+          "offset": 18771,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 1,
+          "offset": 18921,
+          "opcode": 32,
+          "detail": "Menu: 6 choices"
+        },
+        {
+          "chapter": 1,
+          "offset": 19101,
+          "opcode": 49,
+          "detail": "Money 1000 - 50 = 950"
+        },
+        {
+          "chapter": 1,
+          "offset": 19107,
+          "opcode": 51,
+          "detail": "Record ID 0 -> 43"
+        },
+        {
+          "chapter": 1,
+          "offset": 19115,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 1,
+          "offset": 19137,
+          "opcode": 16,
+          "detail": "Jump -> 0x4ac5"
+        },
+        {
+          "chapter": 1,
+          "offset": 19141,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 1,
+          "offset": 19169,
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ]
+    },
+    {
+      "case": "exact-5",
+      "initial": 50,
+      "final": 0,
+      "recordIds": [
+        43
+      ]
+    },
+    {
+      "case": "insufficient-5",
+      "initial": 49,
+      "final": 49,
+      "recordIds": []
+    },
+    {
+      "case": "no-purchase",
+      "initial": 1000,
+      "final": 1000,
+      "recordIds": []
+    },
+    {
+      "case": "duplicate-original-semantics",
+      "initial": 550,
+      "final": 100,
+      "recordIds": [
+        39
+      ]
+    }
+  ]
+}

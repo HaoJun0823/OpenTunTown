@@ -1,0 +1,216 @@
+{
+  "directoryEntries": 173,
+  "supportedEncounters": 172,
+  "actionCount": 150,
+  "bindings": 748,
+  "optionalPositions": 465,
+  "uniqueEnemyDefinitions": 110,
+  "normalActionRefs": 748,
+  "cases": [
+    {
+      "scene": 672,
+      "entity": 7,
+      "script": 1604,
+      "request": {
+        "kind": "battle",
+        "encounterId": 119,
+        "returnScript": 3458,
+        "special": false,
+        "sceneId": 672
+      },
+      "matched": [
+        {
+          "entityId": 6000,
+          "index": 7,
+          "name": "大都市噪音團主唱",
+          "hp": 92
+        },
+        {
+          "entityId": 6001,
+          "index": 8,
+          "name": "大都市噪音團吉它手",
+          "hp": 92
+        },
+        {
+          "entityId": 6002,
+          "index": 9,
+          "name": "大都市噪音團鼓手",
+          "hp": 92
+        },
+        {
+          "entityId": 6003,
+          "index": 10,
+          "name": "大都市噪音團鍵盤手",
+          "hp": 92
+        }
+      ],
+      "trace": [
+        {
+          "chapter": 16,
+          "offset": 3566,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 16,
+          "offset": 3588,
+          "opcode": 31,
+          "detail": "Battle 119 · outcome script 0xd82 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 159,
+      "entity": 8,
+      "script": 990,
+      "request": {
+        "kind": "battle",
+        "encounterId": 114,
+        "returnScript": 6354,
+        "special": false,
+        "sceneId": 159
+      },
+      "matched": [
+        {
+          "entityId": 6005,
+          "index": 13,
+          "name": "蛋糕章魚",
+          "hp": 100
+        },
+        {
+          "entityId": 6001,
+          "index": 9,
+          "name": "電燈泡魚",
+          "hp": 102
+        },
+        {
+          "entityId": 6002,
+          "index": 10,
+          "name": "輻射水母",
+          "hp": 102
+        },
+        {
+          "entityId": 6003,
+          "index": 11,
+          "name": "化學香水",
+          "hp": 102
+        },
+        {
+          "entityId": 6004,
+          "index": 12,
+          "name": "實驗果醬一號",
+          "hp": 152
+        },
+        {
+          "entityId": 6000,
+          "index": 8,
+          "name": "實驗果醬二號",
+          "hp": 152
+        }
+      ],
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 9398,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 9420,
+          "opcode": 21,
+          "detail": "Header 302656 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 9430,
+          "opcode": 21,
+          "detail": "Header 302280 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 9440,
+          "opcode": 21,
+          "detail": "Header 300326 remote: 1 field08 -> 22"
+        },
+        {
+          "chapter": 9,
+          "offset": 9450,
+          "opcode": 31,
+          "detail": "Battle 114 · outcome script 0x18d2 (suspended)"
+        }
+      ]
+    },
+    {
+      "scene": 1296,
+      "entity": 6,
+      "script": 958,
+      "request": {
+        "kind": "battle",
+        "encounterId": 87,
+        "returnScript": 6354,
+        "special": false,
+        "sceneId": 1296
+      },
+      "matched": [
+        {
+          "entityId": 6000,
+          "index": 6,
+          "name": "木乃伊恐龍",
+          "hp": 152
+        },
+        {
+          "entityId": 6001,
+          "index": 7,
+          "name": "木乃伊恐龍",
+          "hp": 152
+        },
+        {
+          "entityId": 6002,
+          "index": 8,
+          "name": "木乃伊恐龍",
+          "hp": 152
+        },
+        {
+          "entityId": 6003,
+          "index": 9,
+          "name": "木乃伊狗",
+          "hp": 112
+        },
+        {
+          "entityId": 6004,
+          "index": 10,
+          "name": "木乃伊狗",
+          "hp": 112
+        }
+      ],
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 7838,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 9,
+          "offset": 7860,
+          "opcode": 31,
+          "detail": "Battle 87 · outcome script 0x18d2 (suspended)"
+        }
+      ]
+    }
+  ],
+  "mathExample": {
+    "source": "ORC encounter119 first binding",
+    "attack": 40,
+    "action": 1,
+    "basePower": 0,
+    "power": 40,
+    "experimentalDefense": 4,
+    "afterDefense": 36,
+    "experimentalGaugeCap": 999,
+    "initialRemainder": 0,
+    "initialGauge": 499,
+    "oneTick": 504
+  }
+}

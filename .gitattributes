@@ -1,0 +1,15 @@
+# 统一换行，避免 Windows 下反复出现整文件 diff
+* text=auto eol=lf
+
+# 二进制与素材一律按字节处理（正常情况下这些文件不应进仓库）
+*.png binary
+*.jpg binary
+*.gif binary
+*.wav binary
+*.ogg binary
+*.pcx binary
+*.dsk binary
+*.lsk binary
+*.exe binary
+*.i64 binary
+*.idb binary

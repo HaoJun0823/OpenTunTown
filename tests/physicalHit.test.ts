@@ -1,0 +1,123 @@
+import {describe,expect,it} from 'vitest';
+import {OriginalRandom,readRandomStream} from '../src/core/battle/OriginalRandom.js';
+import {newHitActor,resolvePhysicalHit,resolveStockHit,settleHit,type HitActor} from '../src/core/battle/PhysicalHit.js';
+import type {ActionDefinition} from '../src/core/battle/BattleCatalog.js';
+
+const action:ActionDefinition={id:1,offset:0,animation:1,basePower:0,field04:0,field06:0,flags:0x84000000,field0e:1071,field10:0,field14:4};
+const actor=(overrides:Partial<HitActor>={})=>newHitActor({name:'Synthetic actor',hp:100,maxHp:100,attack:40,defense:4,actionId:1,
+  actionParameter:18,effectMask:0,evadeWord:0,gauge:499,...overrides});
+const counters=()=>({evadeCounter:0,criticalCounter:0,suppressRandom:false});
+function rng(...words:number[]){
+  const b=new Uint8Array(8192),v=new DataView(b.buffer);
+  words.forEach((n,i)=>v.setUint32(i*4,n,true));return new OriginalRandom(b);
+}
+describe('Original executable random stream',()=>{
+  it('uses unsigned dwords and wraps from 1FFC to 1000 rather than zero',()=>{
+    const bytes=new Uint8Array(8192),v=new DataView(bytes.buffer);
+    v.setUint32(0x1ffc,0xffffffff,true);v.setUint32(0x1000,123,true);
+    const r=new OriginalRandom(bytes,0x1ffc);
+    expect(r.draw(10)).toEqual({cursor:0x1ffc,word:0xffffffff,divisor:10,remainder:5,nextCursor:0x1000});
+    expect(r.draw(10).remainder).toBe(3);
+  });
+  it('forks the cursor and owns its bytes, and rejects bad inputs',()=>{
+    const bytes=new Uint8Array(8192);bytes[0]=7;
+    const r=new OriginalRandom(bytes);bytes[0]=9;
+    expect(r.fork().draw(10).remainder).toBe(7);expect(r.cursor).toBe(0);
+    expect(()=>r.draw(0)).toThrow();expect(r.cursor).toBe(0);
+    expect(()=>new OriginalRandom(bytes,1)).toThrow();expect(()=>new OriginalRandom(bytes,8192)).toThrow();
+    expect(()=>readRandomStream(new Uint8Array(10))).toThrow();
+  });
+});
+describe('Ordinary physical attack subset',()=>{
+  it('applies defense, evasion and random bonus; delays HP field write until settle',()=>{
+    const s=actor(),t=actor(),r=rng(3,5),c=counters();
+    const hit=resolvePhysicalHit(s,t,action,r,c);
+    expect(hit.amount).toBe(42);expect(hit.kind).toBe('damage');
+    expect(hit.target.hp).toBe(100);expect(hit.target.shownHp).toBe(58);
+    expect(hit.target.flags).toBe(0x80000008);expect(hit.nextCursor).toBe(8);
+    expect(settleHit(hit.target).hp).toBe(58);expect(settleHit(hit.target).flags).toBe(0x80000000);
+    expect(t.hp).toBe(100);expect(r.cursor).toBe(0);expect(c.evadeCounter).toBe(0);
+  });
+  it('commits prior pending damage before applying a second hit',()=>{
+    const first=resolvePhysicalHit(actor(),actor(),action,rng(3,5),counters());
+    const second=resolvePhysicalHit(first.source,first.target,action,rng(3,5),first.counters);
+    expect(second.target.hp).toBe(58);expect(second.target.shownHp).toBe(16);
+  });
+  it('sets original lethal bit and zeroes gauge before final HP commit',()=>{
+    const hit=resolvePhysicalHit(actor(),actor({hp:19,maxHp:19}),action,rng(3,5),counters());
+    expect(hit.lethal).toBe(true);expect(hit.target.flags).toBe(0x8000000c);
+    expect(hit.target.gauge).toBe(0);expect(hit.target.hp).toBe(19);expect(hit.target.shownHp).toBe(0);
+    const settled=settleHit(hit.target);expect(settled.hp).toBe(0);expect(settled.flags).toBe(0x80000004);
+    expect(()=>resolvePhysicalHit(actor(),hit.target,action,rng(3),counters())).toThrow();
+  });
+  it('misses on an even shared evasion counter, then bypasses and resets on an odd counter',()=>{
+    const target=actor({evadeWord:0x01000000});
+    const miss=resolvePhysicalHit(actor(),target,action,rng(0),counters());
+    expect(miss.kind).toBe('miss');expect(miss.amount).toBe(0);expect(miss.nextCursor).toBe(4);
+    expect(miss.counters.evadeCounter).toBe(1);expect(miss.target.effectMarker).toBe(0xa0000000);
+    const hit=resolvePhysicalHit(miss.source,miss.target,action,rng(0,5),miss.counters);
+    expect(hit.kind).toBe('damage');expect(hit.counters.evadeCounter).toBe(0);expect(hit.amount).toBe(42);
+  });
+  it('always misses at evasion byte >=10 and wraps shared counter as a byte',()=>{
+    const hit=resolvePhysicalHit(actor(),actor({evadeWord:0x0a000000}),action,rng(9),{...counters(),evadeCounter:255});
+    expect(hit.kind).toBe('miss');expect(hit.counters.evadeCounter).toBe(0);expect(hit.random.length).toBe(1);
+  });
+  it('immune target suppresses the bonus, but still consumes evasion draw',()=>{
+    const hit=resolvePhysicalHit(actor(),actor({effectMask:0x80000000}),action,rng(3,5),counters());
+    expect(hit.amount).toBe(0);expect(hit.nextCursor).toBe(4);
+    expect(hit.counters.suppressRandom).toBe(false);
+    expect(hit.target.shownHp).toBe(100);
+  });
+  it('retains the random suppression latch on an early miss, then clears it on the next hit',()=>{
+    const miss=resolvePhysicalHit(actor(),actor({effectMask:0x80000000,evadeWord:0x0a000000}),action,rng(0),counters());
+    expect(miss.counters.suppressRandom).toBe(true);
+    const hit=resolvePhysicalHit(actor(),actor(),action,rng(3,5),miss.counters);
+    expect(hit.amount).toBe(36);expect(hit.nextCursor).toBe(4);expect(hit.counters.suppressRandom).toBe(false);
+  });
+  it('applies effect bit group before the random bonus',()=>{
+    const half=resolvePhysicalHit(actor(),actor({effectMask:0x40000000}),action,rng(3,5),counters());
+    expect(half.afterResistance).toBe(18);expect(half.amount).toBe(24);
+    const triple=resolvePhysicalHit(actor(),actor({effectMask:0x20000000}),action,rng(3,5),counters());
+    expect(triple.amount).toBe(114);
+  });
+  it('recovery bit updates HP immediately and respects max HP',()=>{
+    const hit=resolvePhysicalHit(actor(),actor({hp:90,effectMask:0x08000000}),action,rng(3,5),counters());
+    expect(hit.kind).toBe('heal');expect(hit.amount).toBe(42);
+    expect(hit.target.hp).toBe(100);expect(hit.target.shownHp).toBe(100);
+    expect(hit.target.flags).toBe(0x80000018);
+  });
+  it('normal party preparation always draws mod10 and doubles at original counter thresholds',()=>{
+    const c={...counters(),criticalCounter:8};
+    const critical=resolvePhysicalHit(actor(),actor(),action,rng(8,3,5),c,'party',1);
+    expect(critical.doubled).toBe(true);expect(critical.power).toBe(80);
+    expect(critical.counters.criticalCounter).toBe(0);expect(critical.source.effectMarker).toBe(0x10000000);
+    const regular=resolvePhysicalHit(actor(),actor(),action,rng(7,3,5),c,'party',1);
+    expect(regular.doubled).toBe(false);expect(regular.random.length).toBe(3);
+    const guaranteed=resolvePhysicalHit(actor(),actor(),action,rng(0,3,5),{...c,criticalCounter:13},'party',1);
+    expect(guaranteed.doubled).toBe(true);
+  });
+  it('zero prepared power skips effect calculation and RNG on the direct path',()=>{
+    const hit=resolvePhysicalHit(actor({attack:0}),actor(),action,rng(3,5),counters());
+    expect(hit.kind).toBe('noop');expect(hit.random.length).toBe(0);expect(hit.target.hp).toBe(100);
+  });
+  it('rejects unknown action flags and unsupported actor statuses without consuming RNG',()=>{
+    const r=rng(3,5),t=actor(),s=actor();
+    expect(()=>resolvePhysicalHit(s,t,{...action,flags:0x84080000},r,counters())).toThrow();
+    expect(()=>resolvePhysicalHit({...s,flags:0x81000000},t,action,r,counters())).toThrow();
+    expect(r.cursor).toBe(0);expect(t.hp).toBe(100);
+  });
+});
+
+describe('Original formation protection before random bonus',()=>{
+ const stock={...action,id:5,basePower:15,flags:0xa008000a};
+ it('halves protected source and target independently before bonus, preserving RNG',()=>{
+   const q=resolvePhysicalHit(actor(),actor(),action,rng(3,5),counters(),'direct',0,{sourceProtected:true,targetProtected:true});
+   expect(q.amount).toBe(15);expect(q.random.length).toBe(2);expect(q.nextCursor).toBe(8);
+   const h=resolveStockHit(actor(),actor(),stock,rng(5),counters(),{sourceProtected:false,targetProtected:true});
+   expect(h.amount).toBe(13);expect(h.random.length).toBe(1);
+ });
+ it('leaves front-row or unprotected damage unchanged',()=>{
+   const q=resolveStockHit(actor(),actor(),stock,rng(5),counters(),{sourceProtected:false,targetProtected:false});
+   expect(q.amount).toBe(21);expect(q.nextCursor).toBe(4);
+ });
+});

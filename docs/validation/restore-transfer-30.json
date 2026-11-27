@@ -1,0 +1,107 @@
+{
+  "policy": "actual SM0 baseline + explicitly synthetic postbattle patches; only raw transfer before @34757, not a playable or exportable DOS save",
+  "identity": true,
+  "report": {
+    "entityCount": 88,
+    "retainedSlots": [
+      17,
+      18,
+      19,
+      28,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "arrayCount": 66,
+    "partySlots": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "tailBytes": 5930,
+    "tailEndAddress": 450884,
+    "scalarWords": [
+      {
+        "from": 370881,
+        "to": 370881
+      },
+      {
+        "from": 371766,
+        "to": 371766
+      },
+      {
+        "from": 371833,
+        "to": 371833
+      },
+      {
+        "from": 371837,
+        "to": 371837
+      },
+      {
+        "from": 374281,
+        "to": 370689
+      },
+      {
+        "from": 448457,
+        "to": 448457
+      }
+    ],
+    "controlByte": 444962
+  },
+  "patches": [
+    {
+      "address": "61d19",
+      "label": "party HP",
+      "before": 19,
+      "syntheticPost": 7,
+      "transferred": 7
+    },
+    {
+      "address": "61d5d",
+      "label": "marked entity HP",
+      "before": 21,
+      "syntheticPost": 123,
+      "transferred": 123
+    },
+    {
+      "address": "61d69",
+      "label": "unmarked entity HP",
+      "before": 21,
+      "syntheticPost": 456,
+      "transferred": 21
+    },
+    {
+      "address": "6ca1e",
+      "label": "money",
+      "before": 500,
+      "syntheticPost": 520,
+      "transferred": 520
+    },
+    {
+      "address": "6d7c9",
+      "label": "random cursor",
+      "before": 0,
+      "syntheticPost": 156,
+      "transferred": 156
+    },
+    {
+      "address": "5ac79",
+      "label": "camera X",
+      "before": 174,
+      "syntheticPost": 123,
+      "transferred": 123
+    }
+  ],
+  "directionSourceToDestination": {
+    "from": "5b609",
+    "to": "5a801",
+    "transferred": 4
+  },
+  "layoutMismatchRejected": true
+}

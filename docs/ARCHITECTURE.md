@@ -1,0 +1,80 @@
+# 架构契约（Batch 84）
+
+## 目标与依赖
+
+原始游戏数据 → 通用解析器 → 原语义运行时 → 世界状态/事件 → 浏览器适配。
+兼容层只用于历史连续战役与旧存档的重放验证。
+
+```
+src/core/
+  resource/ graphics/  原始字节、解码、渲染数据
+  scene/ script/      地图、动画、行为与剧情语义
+  battle/ item/ time/ 数值、战斗、物品、计时
+  save/               DOS 存档及共享状态辅助
+src/compat/campaign/
+  save/ scene/ battle/  Batch 01–73 专用执行器与 V3/V4 兼容
+src/demo/ src/viewer/  开发验证界面、资源查看器
+src/render/ src/ui/ src/platform/  后续产品化适配
+```
+
+依赖只允许 frontend → compat/core、compat → core。core 不反向依赖 compat，不依赖 DOM/Node/Pixi 模块。`tools/audit-architecture.mjs` 使用 TypeScript AST 检查静态模块方向及本地路径；检查通过不代表全部逻辑已通用化。
+
+## 运行时建设方向（尚待实现）
+
+- 原文件装配统一为可只读加载的资源目录；原始程序 ID 和原指令地址是诊断依据。
+- CHNA VM 产生通用状态/外部请求，统一处理对话、菜单、等待、门户、动画、战斗。
+- MAPW/MAPWA VM 复用统一的实体寄存器、延迟、PC、路径与动画服务；原操作码语义不以角色名分支。
+- 世界调度器统一原时钟和实体更新、原碰撞、鼠标命中及场景激活。跨场景事务保留真实状态。
+- 战斗按 ORC 等原定义初始化、行动、结算；正式进度支持多人队伍和可恢复的通用世界快照。
+- 未知行为或分支明确报告，不静默跳过，不伪造剧情状态。场景专用预期值保留在回归测试。
+
+## 当前实现
+
+现有独立 HTML 仍是历史兼容运行版。Batch 74 的主要变化是职责和路径整理、MAPW 通用静态扫描、发布包及回归门槛。尚未替换旧 NPC 执行器或改写 V4 存档。SceneWorld、ScriptVM、BattleRuntime 等仍有混合耦合，详见 ENGINE_INVENTORY.md。
+
+渲染层优先维持原生像素表现；现代 UI、Pixi 后处理和桌面/移动适配不应改变已验证的原游戏语义。
+
+## Batch 75 通用行为接口
+`MapwArchive` 支持 MAPW/MAPWA 两bank及原33项操作数布局；`MapwVM` 执行15项状态型操作，统一相对PC、旗标、变量、双时钟及原延迟字节。其他18项按原指令发出未完成服务请求，不推进PC。完整世界服务与旧兼容层仍待替换。详见 formats/MAPW_OPCODES.md。
+
+## Batch 76 世界行为草稿
+
+MapwWorldRuntime 在 core/scene 内依赖通用 MapwVM、SceneWorld、
+AnimationCatalog、OriginalMarkedPath、ErrandLeadPath，不反向依赖compat。
+基于原记录构造槽状态，原操作码分派至8项有界服务；
+tick与槽序sweep都保持输入状态不变，未知服务原子阻塞。
+跨header记录迁移与packed PC重新加载已实测。
+现有历史浏览器入口仍不使用此通用世界服务；完整接触、
+全局时钟、地图生命周期及原存档持久化仍待接入。
+
+## Batch 77 原随机和相对状态
+MapwWorldState持有显式randomCursor、leader原网格锚点及viewportX，
+统一槽序共享原随机数流。OriginalMarkedPath通过显式原语义选项
+处理零足迹及bit28方向预标，默认保持旧兼容调用不变。
+MapwWorldRuntime接入14项有界服务；未接入17/18/31/32。
+下一步统一脚本分派、接触规则和动态程序，再完善正式世界调度。
+
+## Batch 78 MAPW→CHNA
+通用行为世界状态持有pendingScript、activeChapter及共享bank
+patches。MapwScriptSession以原reference解析CHNA，沿用ScriptVM，
+暂停其他槽；只在原@@与有界同地图安全事务时提交。战斗与复杂
+演出未完成，保持诊断/暂停；需要通用脚本继续栈、同一世界调度与
+战斗接口。核心无compat依赖。现有demo仍为历史兼容入口。
+
+## Batch 79 CHNA 指令与静态图
+ChnaOpcodes提供原119分派地址及条件目标位置；ChapterScripts解析全部布局，ChnaGraph独立跟踪活动章和场景章。ScriptVM以显式原RNG/世界时钟执行0D/16；MapwScriptSession事务提交游标。显式朝向上下文及世界更新请求不会假造完整演出，尚需通用世界调度/战斗续演。
+
+## Batch 80 共享场景事务
+ScriptVM显式worldService，ChnaWorldSession通过MapwWorldRuntime统一实体字段、GF游标、显式lead、相机和非队伍有界sweep。@@才提交；原输入不变。完整party/25轮回调/嵌套/渲染暂不接入，旧兼容路径不变。详见 MIGRATION-80.md。
+
+## Batch 81 共享剧情路径
+ChnaWorldSession 复用 MapwWorldRuntime 标记路径、原GF和路径池；ScriptVM的0x21直接查询共享目标/anchor。原临时lead投影占用slot4直到3A，区别move与place；仅支持明确单lead，不假造队伍/原临时查找槽。完整路径池scratch、地图生命周期、25轮回调及战斗结算仍待迁移。
+
+## Batch 82 地图生命周期
+ChnaWorldSession通过MapwWorldRuntime.chnaTransition复用SceneWorld原header写回与加载，原目标地址pack、路径lease清理、显式lead/相机重建。ScriptVM动态sceneId/sceneChapter，普通加载保留活动章，GO按新场景解析。BN离场标志、TS音频配置、MT有限palette寄存器。跨图隐式父槽和复杂调用栈拒绝，原表现与全队伍待接入。
+
+## Batch 83 离屏MAPW与CHNA辅助状态
+PackedMapw独立实现原1E80A/1E8E7分派，按MAPA第三原头目录执行，远端packed与当前live服务不同；原force-next phase30保留。ChnaPalette原VGA缓冲、共享elapsed及控制寄存器、媒体条件与wait元数据。新世界事务显式装配，未迁移完整时钟/队伍/原渲染/媒体加载；旧兼容层不变。
+
+## Batch 84 通用队伍数值与辅助请求
+ChnaParty解析原五槽数值、DOMO招募行+ORC成长+MAPZ装备；ChnaWorldSession共享招募、技能/装备/CP/恢复及期望音频配置。宿主请求明确记录，不代表实际播放。原full party sweep/转场仍拒绝；原通用战斗及玩家入口需接入。详见 MIGRATION-84.md 与 PROJECT_REVIEW-84.md。

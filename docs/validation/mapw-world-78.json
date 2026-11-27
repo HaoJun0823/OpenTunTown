@@ -1,0 +1,810 @@
+{
+  "scope": "Batch77 fixed original resource comparison plus separate contact and CHNA probes; no DOS differential or battle settlement",
+  "comparison": {
+    "actors": 257,
+    "identicalRows": true,
+    "withoutBlocker": 257,
+    "moveChecks": 5964,
+    "atomicChecks": 28021,
+    "ticks": 27904,
+    "movedActors": 226,
+    "fieldGroup": {
+      "scene": 300,
+      "slots": [
+        19,
+        20,
+        21,
+        23,
+        25,
+        26,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "sweeps": 120,
+      "moves": 333,
+      "draws": 24,
+      "seed": 5052,
+      "finalCursor": 5148
+    }
+  },
+  "contactRows": [
+    {
+      "scene": 56,
+      "slot": 50,
+      "entity": 6005,
+      "program": 21,
+      "leader": 13392,
+      "ticks": 240,
+      "moves": 88
+    },
+    {
+      "scene": 56,
+      "slot": 51,
+      "entity": 6006,
+      "program": 22,
+      "leader": 13392,
+      "ticks": 240,
+      "moves": 81
+    },
+    {
+      "scene": 78,
+      "slot": 29,
+      "entity": 473,
+      "program": 375,
+      "leader": 10300,
+      "ticks": 240,
+      "moves": 155
+    },
+    {
+      "scene": 78,
+      "slot": 43,
+      "entity": 6006,
+      "program": 24,
+      "leader": 10300,
+      "ticks": 240,
+      "moves": 107
+    },
+    {
+      "scene": 78,
+      "slot": 44,
+      "entity": 6007,
+      "program": 25,
+      "leader": 10300,
+      "ticks": 240,
+      "moves": 71
+    },
+    {
+      "scene": 122,
+      "slot": 81,
+      "entity": 6004,
+      "program": 18,
+      "leader": 12884,
+      "ticks": 240,
+      "moves": 57
+    },
+    {
+      "scene": 122,
+      "slot": 82,
+      "entity": 6005,
+      "program": 19,
+      "leader": 12884,
+      "ticks": 240,
+      "moves": 50
+    },
+    {
+      "scene": 122,
+      "slot": 87,
+      "entity": 6007,
+      "program": 28,
+      "leader": 12884,
+      "ticks": 240,
+      "moves": 56
+    },
+    {
+      "scene": 157,
+      "slot": 28,
+      "entity": 6000,
+      "program": 29,
+      "leader": 40620,
+      "ticks": 240,
+      "moves": 64
+    },
+    {
+      "scene": 157,
+      "slot": 29,
+      "entity": 6001,
+      "program": 30,
+      "leader": 40620,
+      "ticks": 20,
+      "moves": 10,
+      "request": {
+        "scene": 157,
+        "slot": 29,
+        "reference": 925,
+        "cause": "proximity",
+        "program": 30,
+        "opcode": 32,
+        "position": 41588,
+        "pc": 0,
+        "address": {
+          "chapter": 9,
+          "kind": "index",
+          "value": 25
+        },
+        "event": "battle",
+        "battle": 41,
+        "returnScript": 3568,
+        "trace": [
+          {
+            "chapter": 9,
+            "offset": 6360,
+            "opcode": 12
+          },
+          {
+            "chapter": 9,
+            "offset": 6366,
+            "opcode": 42
+          },
+          {
+            "chapter": 9,
+            "offset": 6388,
+            "opcode": 31
+          }
+        ]
+      }
+    },
+    {
+      "scene": 159,
+      "slot": 8,
+      "entity": 6000,
+      "program": 103,
+      "leader": 20420,
+      "ticks": 240,
+      "moves": 50
+    },
+    {
+      "scene": 160,
+      "slot": 7,
+      "entity": 6000,
+      "program": 102,
+      "leader": 7432,
+      "ticks": 240,
+      "moves": 56
+    },
+    {
+      "scene": 169,
+      "slot": 7,
+      "entity": 6000,
+      "program": 101,
+      "leader": 52300,
+      "ticks": 240,
+      "moves": 64
+    },
+    {
+      "scene": 171,
+      "slot": 7,
+      "entity": 6000,
+      "program": 100,
+      "leader": 60312,
+      "ticks": 240,
+      "moves": 62
+    },
+    {
+      "scene": 181,
+      "slot": 9,
+      "entity": 6000,
+      "program": 99,
+      "leader": 76336,
+      "ticks": 240,
+      "moves": 56
+    },
+    {
+      "scene": 192,
+      "slot": 8,
+      "entity": 6000,
+      "program": 97,
+      "leader": 87552,
+      "ticks": 32,
+      "moves": 14,
+      "request": {
+        "scene": 192,
+        "slot": 8,
+        "reference": 984,
+        "cause": "proximity",
+        "program": 97,
+        "opcode": 32,
+        "position": 86924,
+        "pc": 6,
+        "address": {
+          "chapter": 9,
+          "kind": "index",
+          "value": 84
+        },
+        "event": "battle",
+        "battle": 108,
+        "returnScript": 6354,
+        "trace": [
+          {
+            "chapter": 9,
+            "offset": 9104,
+            "opcode": 42
+          },
+          {
+            "chapter": 9,
+            "offset": 9126,
+            "opcode": 31
+          }
+        ]
+      }
+    },
+    {
+      "scene": 195,
+      "slot": 6,
+      "entity": 6000,
+      "program": 98,
+      "leader": 116396,
+      "ticks": 240,
+      "moves": 54
+    },
+    {
+      "scene": 274,
+      "slot": 56,
+      "entity": 6008,
+      "program": 26,
+      "leader": 12384,
+      "ticks": 240,
+      "moves": 69
+    },
+    {
+      "scene": 274,
+      "slot": 57,
+      "entity": 6009,
+      "program": 27,
+      "leader": 12384,
+      "ticks": 240,
+      "moves": 66
+    },
+    {
+      "scene": 603,
+      "slot": 13,
+      "entity": 6000,
+      "program": 104,
+      "leader": 7000,
+      "ticks": 240,
+      "moves": 52
+    },
+    {
+      "scene": 608,
+      "slot": 7,
+      "entity": 6000,
+      "program": 105,
+      "leader": 15276,
+      "ticks": 240,
+      "moves": 57
+    },
+    {
+      "scene": 614,
+      "slot": 7,
+      "entity": 6000,
+      "program": 106,
+      "leader": 3228,
+      "ticks": 240,
+      "moves": 101
+    },
+    {
+      "scene": 634,
+      "slot": 7,
+      "entity": 6000,
+      "program": 107,
+      "leader": 3228,
+      "ticks": 240,
+      "moves": 73
+    },
+    {
+      "scene": 686,
+      "slot": 7,
+      "entity": 6000,
+      "program": 132,
+      "leader": 3228,
+      "ticks": 240,
+      "moves": 74
+    },
+    {
+      "scene": 690,
+      "slot": 7,
+      "entity": 6000,
+      "program": 131,
+      "leader": 3228,
+      "ticks": 240,
+      "moves": 73
+    },
+    {
+      "scene": 692,
+      "slot": 9,
+      "entity": 6000,
+      "program": 130,
+      "leader": 3548,
+      "ticks": 240,
+      "moves": 69
+    },
+    {
+      "scene": 706,
+      "slot": 9,
+      "entity": 6000,
+      "program": 133,
+      "leader": 7000,
+      "ticks": 240,
+      "moves": 83
+    },
+    {
+      "scene": 712,
+      "slot": 14,
+      "entity": 6000,
+      "program": 134,
+      "leader": 6448,
+      "ticks": 240,
+      "moves": 65
+    },
+    {
+      "scene": 714,
+      "slot": 14,
+      "entity": 6000,
+      "program": 135,
+      "leader": 6448,
+      "ticks": 240,
+      "moves": 92
+    },
+    {
+      "scene": 716,
+      "slot": 9,
+      "entity": 6000,
+      "program": 136,
+      "leader": 7000,
+      "ticks": 240,
+      "moves": 67
+    },
+    {
+      "scene": 1246,
+      "slot": 8,
+      "entity": 6000,
+      "program": 77,
+      "leader": 6508,
+      "ticks": 240,
+      "moves": 79
+    },
+    {
+      "scene": 1254,
+      "slot": 9,
+      "entity": 6000,
+      "program": 75,
+      "leader": 5820,
+      "ticks": 240,
+      "moves": 83
+    },
+    {
+      "scene": 1260,
+      "slot": 7,
+      "entity": 6000,
+      "program": 78,
+      "leader": 4660,
+      "ticks": 240,
+      "moves": 66
+    },
+    {
+      "scene": 1264,
+      "slot": 7,
+      "entity": 6000,
+      "program": 74,
+      "leader": 4220,
+      "ticks": 240,
+      "moves": 60
+    },
+    {
+      "scene": 1267,
+      "slot": 8,
+      "entity": 6000,
+      "program": 73,
+      "leader": 1036,
+      "ticks": 4,
+      "moves": 0,
+      "blocker": "Error: Invalid grid cell offset 4542"
+    },
+    {
+      "scene": 1274,
+      "slot": 8,
+      "entity": 6000,
+      "program": 76,
+      "leader": 4220,
+      "ticks": 240,
+      "moves": 68
+    },
+    {
+      "scene": 1276,
+      "slot": 8,
+      "entity": 6000,
+      "program": 76,
+      "leader": 4220,
+      "ticks": 240,
+      "moves": 90
+    },
+    {
+      "scene": 1291,
+      "slot": 8,
+      "entity": 6000,
+      "program": 73,
+      "leader": 1036,
+      "ticks": 4,
+      "moves": 0,
+      "blocker": "Error: Invalid grid cell offset 4542"
+    },
+    {
+      "scene": 1296,
+      "slot": 6,
+      "entity": 6000,
+      "program": 79,
+      "leader": 4420,
+      "ticks": 240,
+      "moves": 62
+    },
+    {
+      "scene": 1300,
+      "slot": 8,
+      "entity": 6000,
+      "program": 72,
+      "leader": 4620,
+      "ticks": 240,
+      "moves": 48
+    }
+  ],
+  "requests": [
+    {
+      "scene": 157,
+      "slot": 29,
+      "reference": 925,
+      "cause": "proximity",
+      "program": 30,
+      "opcode": 32,
+      "position": 41588,
+      "pc": 0,
+      "address": {
+        "chapter": 9,
+        "kind": "index",
+        "value": 25
+      },
+      "event": "battle",
+      "battle": 41,
+      "returnScript": 3568,
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 6360,
+          "opcode": 12
+        },
+        {
+          "chapter": 9,
+          "offset": 6366,
+          "opcode": 42
+        },
+        {
+          "chapter": 9,
+          "offset": 6388,
+          "opcode": 31
+        }
+      ]
+    },
+    {
+      "scene": 192,
+      "slot": 8,
+      "reference": 984,
+      "cause": "proximity",
+      "program": 97,
+      "opcode": 32,
+      "position": 86924,
+      "pc": 6,
+      "address": {
+        "chapter": 9,
+        "kind": "index",
+        "value": 84
+      },
+      "event": "battle",
+      "battle": 108,
+      "returnScript": 6354,
+      "trace": [
+        {
+          "chapter": 9,
+          "offset": 9104,
+          "opcode": 42
+        },
+        {
+          "chapter": 9,
+          "offset": 9126,
+          "opcode": 31
+        }
+      ]
+    }
+  ],
+  "hiddenContacts": [
+    {
+      "scene": 200,
+      "slot": 58,
+      "program": 9,
+      "testActivation": true,
+      "testLeader": true,
+      "trace": [
+        29,
+        30,
+        31
+      ],
+      "request": {
+        "scene": 200,
+        "slot": 58,
+        "reference": 902,
+        "cause": "proximity"
+      },
+      "address": {
+        "chapter": 9,
+        "kind": "index",
+        "value": 2
+      },
+      "event": "stopped",
+      "reason": "Unsupported opcode 0x1e at chapter 9:0xdf6"
+    },
+    {
+      "scene": 200,
+      "slot": 59,
+      "program": 9,
+      "testActivation": true,
+      "testLeader": true,
+      "trace": [
+        29,
+        30,
+        31
+      ],
+      "request": {
+        "scene": 200,
+        "slot": 59,
+        "reference": 902,
+        "cause": "proximity"
+      },
+      "address": {
+        "chapter": 9,
+        "kind": "index",
+        "value": 2
+      },
+      "event": "stopped",
+      "reason": "Unsupported opcode 0x1e at chapter 9:0xdf6"
+    },
+    {
+      "scene": 200,
+      "slot": 66,
+      "program": 9,
+      "testActivation": true,
+      "testLeader": true,
+      "trace": [
+        29,
+        30,
+        31
+      ],
+      "request": {
+        "scene": 200,
+        "slot": 66,
+        "reference": 904,
+        "cause": "proximity"
+      },
+      "address": {
+        "chapter": 9,
+        "kind": "index",
+        "value": 4
+      },
+      "event": "battle",
+      "battle": 14
+    },
+    {
+      "scene": 200,
+      "slot": 67,
+      "program": 9,
+      "testActivation": true,
+      "testLeader": true,
+      "trace": [
+        29,
+        30,
+        31
+      ],
+      "request": {
+        "scene": 200,
+        "slot": 67,
+        "reference": 904,
+        "cause": "proximity"
+      },
+      "address": {
+        "chapter": 9,
+        "kind": "index",
+        "value": 4
+      },
+      "event": "battle",
+      "battle": 14
+    },
+    {
+      "scene": 300,
+      "slot": 59,
+      "program": 9,
+      "testActivation": true,
+      "testLeader": true,
+      "trace": [
+        29,
+        30,
+        31
+      ],
+      "request": {
+        "scene": 300,
+        "slot": 59,
+        "reference": 906,
+        "cause": "proximity"
+      },
+      "address": {
+        "chapter": 9,
+        "kind": "index",
+        "value": 6
+      },
+      "event": "battle",
+      "battle": 16
+    },
+    {
+      "scene": 300,
+      "slot": 60,
+      "program": 9,
+      "testActivation": true,
+      "testLeader": true,
+      "trace": [
+        29,
+        30,
+        31
+      ],
+      "request": {
+        "scene": 300,
+        "slot": 60,
+        "reference": 906,
+        "cause": "proximity"
+      },
+      "address": {
+        "chapter": 9,
+        "kind": "index",
+        "value": 6
+      },
+      "event": "battle",
+      "battle": 16
+    }
+  ],
+  "directProbe": {
+    "scene": 478,
+    "slot": 13,
+    "program": 370,
+    "testActivation": true,
+    "testInstructionCursor": true,
+    "request": {
+      "scene": 478,
+      "slot": 13,
+      "reference": 116,
+      "cause": "instruction"
+    },
+    "address": {
+      "chapter": 1,
+      "kind": "index",
+      "value": 116
+    },
+    "event": "stopped",
+    "reason": "Error: Unverified horizontal facing context"
+  },
+  "committedConversations": [
+    {
+      "scene": 310,
+      "slot": 9,
+      "reference": 458,
+      "testRequest": true,
+      "dialogues": 2,
+      "events": [
+        "dialogue",
+        "dialogue",
+        "end"
+      ],
+      "flags": [
+        800
+      ],
+      "trace": [
+        {
+          "chapter": 4,
+          "offset": 18628,
+          "opcode": 12
+        },
+        {
+          "chapter": 4,
+          "offset": 18634,
+          "opcode": 12
+        },
+        {
+          "chapter": 4,
+          "offset": 18640,
+          "opcode": 11
+        },
+        {
+          "chapter": 4,
+          "offset": 18646,
+          "opcode": 53
+        },
+        {
+          "chapter": 4,
+          "offset": 18674,
+          "opcode": 53
+        },
+        {
+          "chapter": 4,
+          "offset": 18698,
+          "opcode": 16448
+        }
+      ]
+    },
+    {
+      "scene": 306,
+      "slot": 19,
+      "reference": 459,
+      "testRequest": true,
+      "dialogues": 1,
+      "events": [
+        "dialogue",
+        "end"
+      ],
+      "flags": [
+        802
+      ],
+      "trace": [
+        {
+          "chapter": 4,
+          "offset": 19220,
+          "opcode": 12
+        },
+        {
+          "chapter": 4,
+          "offset": 19226,
+          "opcode": 12
+        },
+        {
+          "chapter": 4,
+          "offset": 19232,
+          "opcode": 12
+        },
+        {
+          "chapter": 4,
+          "offset": 19238,
+          "opcode": 12
+        },
+        {
+          "chapter": 4,
+          "offset": 19244,
+          "opcode": 11
+        },
+        {
+          "chapter": 4,
+          "offset": 19250,
+          "opcode": 0
+        },
+        {
+          "chapter": 4,
+          "offset": 19290,
+          "opcode": 16448
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "activeContactActors": 40,
+    "requests": 2,
+    "battles": 2,
+    "stoppedScripts": 0,
+    "blockedActors": 2,
+    "hiddenContacts": 6
+  }
+}

@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';import path from 'node:path';
+import {readDosPair} from '../.lsk-check/src/core/save/DosSave.js';
+import {SceneCatalog} from '../.lsk-check/src/core/scene/SceneCatalog.js';
+import {SceneWorld} from '../.lsk-check/src/core/scene/SceneWorld.js';
+import {AnimationCatalog} from '../.lsk-check/src/core/scene/Animation.js';
+import {LskArchive} from '../.lsk-check/src/core/resource/LskArchive.js';
+import {loadSceneMap} from '../.lsk-check/src/core/scene/SceneGraphics.js';
+import {SpriteArchive} from '../.lsk-check/src/core/graphics/SpriteArchive.js';
+import {projectSavedEncounterActors} from '../.lsk-check/src/core/save/SavedEncounterActors.js';
+import {savedEncounterCursors} from '../.lsk-check/src/core/save/SavedAnimationCursors.js';
+import {ChapterScripts} from '../.lsk-check/src/core/script/ChapterScripts.js';
+import {ScriptVM} from '../.lsk-check/src/core/script/ScriptVM.js';
+const root=process.argv[2],read=n=>new Uint8Array(fs.readFileSync(path.join(root,n)));
+const original=new SceneCatalog(read('MAPA.EXE')),pair=readDosPair(read('SAVE/SM0.SAV'),read('SAVE/MA0.SAV'),original);
+const animations=new AnimationCatalog(read('MAPZ.EXE')),wsk=new LskArchive(read('WSK/WSK.LSK')),maps=new LskArchive(read('MAP/SMMAP.LSK'));
+const base=new SceneWorld(pair.catalog),grid=loadSceneMap(maps,base.entry(498)).grid;
+const validateFrame=(sprite,frame)=>new SpriteArchive(wsk.decode(sprite)).frame(frame);
+const world=projectSavedEncounterActors(base,pair.save,grid,validateFrame),initialCursors=savedEncounterCursors(pair.save,world,animations,validateFrame);
+const chapters=new Map(fs.readdirSync(root).filter(n=>/^CHNA[0-9A-Z]\.EXE$/.test(n)).map(n=>[parseInt(n[4],36),new ChapterScripts(read(n))]));
+const context={world,entryId:498,previewPlayerId:1,playerDirection:pair.save.party[0].direction,animations,validateFrame:f=>validateFrame(f.spriteId,f.frameIndex),cinematic:{camera:pair.save.camera,bounds:{x:grid.width-40,y:grid.height-25},initialCursors}};
+const seed={...pair.save.state,flags:[...new Set([...pair.save.state.flags,315])]};
+const vm=new ScriptVM(chapters,{chapter:2,kind:'index',value:242},seed,{sceneChapter:2,previewOnly:true,scene:context});
+const events=[];let event=vm.run();
+for(let i=0;i<200&&(event.kind==='wait'||event.kind==='dialogue');i++){
+ const snap=vm.sceneSnapshot;
+ events.push({event,frames:snap.presentationFrames,camera:snap.cinematicCamera,poses:snap.explicitFrames.map(({target,cursor})=>({target,steps:cursor.steps,sprite:cursor.frame.spriteId,frame:cursor.frame.frameIndex})),captions:snap.captions,delays:snap.animationDelays,audio:snap.audioCues});
+ event=vm.advance();
+}
+
+assert.deepEqual(initialCursors.map(c=>[c.target,c.cursor.id,c.cursor.nextOffset-c.cursor.start,c.cursor.frame.frameIndex,c.delayWord]),[[48,268,12,0,514],[49,282,12,1,258]]);
+assert.equal(pair.save.state.flags.includes(315),false);
+assert.equal(vm.previewOnly,true);assert.equal(event.kind,'stopped');assert(event.reason.includes('0x34f8'));
+assert.equal(events.filter(e=>e.event.frame==='draw').length,14);
+assert.equal(events.filter(e=>e.event.frame==='update').length,10);
+assert.deepEqual(events.filter(e=>e.event.kind==='dialogue').map(e=>e.event.text),['一咪大姊，前面有一個沒看過的傢伙出現！','還不都是那些沒用的人類！別管他！']);
+assert.deepEqual(events[0].poses.filter(p=>p.target!== 'player').map(p=>[p.target,p.frame]),[[48,0],[49,2]]);
+assert.deepEqual(events[0].delays,[{target:48,word:258},{target:49,word:2}]);
+assert.deepEqual(events[1].delays,[{target:48,word:2},{target:49,word:514}]);
+assert.equal(events[1].poses.find(p=>p.target===49).frame,3);
+assert.equal(events[2].poses.find(p=>p.target===48).frame,1);
+assert.deepEqual(vm.sceneSnapshot.cinematicCamera,{x:174,y:5,targetX:174,targetY:5,frame:10});
+assert.deepEqual(vm.sceneSnapshot.audioCues,[{serial:0,kind:'music-release'},{serial:1,kind:'channel-stop',channel:3},{serial:2,kind:'channel-stop',channel:4},{serial:3,kind:'channel-stop',channel:5},{serial:4,kind:'channel-play',bank:3,id:234,channel:3,parameter:1}]);
+assert.equal(vm.snapshot.flags.includes(315),false);assert.equal(pair.save.state.money,500);
+assert.deepEqual(base.changedHeaders,[]);assert.equal(world.entry(498).entities.records[49].field16,282);
+const bad={...pair.save,entities:pair.save.entities.map((e,i)=>i===49?{...e,animationCursor:10}:e)};
+assert.throws(()=>savedEncounterCursors(bad,world,animations,validateFrame));
+console.log(JSON.stringify({policy:'Original saved scene 498, actual script242, explicitly synthetic flag315 in isolated preview; no natural trigger or complete cutscene claim',initialCursors,events,terminal:event,trace:vm.trace,final:vm.sceneSnapshot},(k,v)=>k==='world'?undefined:v,2));

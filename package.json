@@ -1,0 +1,27 @@
+{
+  "name": "opentuntown",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Data-driven semantic reimplementation of the DOS TunTown engine (1998)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:core": "node tools/run-node-core-tests.cjs",
+    "build:core": "tsc -p tools/tsconfig.lsk.json",
+    "build:standalone": "node tools/build-scene-demo.mjs",
+    "audit:architecture": "node tools/audit-architecture.mjs",
+    "audit:mapw": "node tools/audit-mapw.mjs"
+  },
+  "dependencies": {
+    "pixi.js": "^8.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0",
+    "vitest": "^3.2.0"
+  }
+}

@@ -1,0 +1,2959 @@
+{
+  "policy": "Actual original full chain -> V32 stable house state -> V33 transactional NPC dialogues. First-time and repeat branches execute original CHNA; no new dialogue text or forced flags. Range, save extension and dialogue commit policy are Web safety choices.",
+  "initial": {
+    "scene": 205,
+    "player": {
+      "x": 17,
+      "y": 23,
+      "direction": 4,
+      "animation": 23
+    },
+    "walked": 110,
+    "updates": 35216
+  },
+  "cancellation": true,
+  "rejections": [
+    "out-of-range actor",
+    "invented slot",
+    "move during transaction",
+    "replace active NPC transaction",
+    "NPC extension on old consumer",
+    "missing extension",
+    "wrong extension",
+    "invented dialogue reference",
+    "unrelated actor mutation",
+    "unrelated flag",
+    "impossible toggle"
+  ],
+  "conversations": [
+    {
+      "target": {
+        "slot": 7,
+        "entityId": 157,
+        "reference": 227,
+        "distance": 4,
+        "name": "安婆婆",
+        "supported": true
+      },
+      "events": [
+        {
+          "kind": "dialogue",
+          "text": "安婆婆！",
+          "speaker": "player"
+        },
+        {
+          "kind": "dialogue",
+          "text": "安婆婆：\n咦，你不是以前那個小樂樂嗎？跑回來玩呀？",
+          "speaker": "current-entity"
+        },
+        {
+          "kind": "dialogue",
+          "text": "婆婆，請問您知道這附近的狗，都聚集在哪兒嗎？",
+          "speaker": "player"
+        },
+        {
+          "kind": "dialogue",
+          "text": "狗…？\n你找狗做啥麼哪？",
+          "speaker": "current-entity"
+        },
+        {
+          "kind": "dialogue",
+          "text": "我聽說最近鎮上貓群到處搗蛋，我想幫大家好好解決這問題！",
+          "speaker": "player"
+        },
+        {
+          "kind": "dialogue",
+          "text": "所以，我需要找一些狗來幫忙…",
+          "speaker": "player"
+        },
+        {
+          "kind": "dialogue",
+          "text": "哼，\n貓哪！",
+          "speaker": "current-entity"
+        },
+        {
+          "kind": "dialogue",
+          "text": "提到牠們我就生氣，最近這群傢伙真是無法無天！",
+          "speaker": "current-entity"
+        },
+        {
+          "kind": "wait",
+          "ticks": 0,
+          "frame": "update"
+        },
+        {
+          "kind": "dialogue",
+          "text": "前幾天，我可愛的孫子平平去上學，身上帶著我做的烤魚堡…",
+          "speaker": "current-entity"
+        },
+        {
+          "kind": "dialogue",
+          "text": "結果走到半路，出現一群瘋貓，追得他到處跑，還跌倒受了傷！",
+          "speaker": "current-entity"
+        },
+        {
+          "kind": "dialogue",
+          "text": "真是過分！這群貓…",
+          "speaker": "player"
+        },
+        {
+          "kind": "dialogue",
+          "text": "你想要找狗的話，牠們都在這附近一帶，",
+          "speaker": "current-entity"
+        },
+        {
+          "kind": "dialogue",
+          "text": "不過這些飯桶被貓也整得很慘，我看牠們大概也沒啥用哪！",
+          "speaker": "current-entity"
+        }
+      ],
+      "trace": [
+        {
+          "chapter": 2,
+          "offset": 5517,
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "chapter": 2,
+          "offset": 5523,
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "chapter": 2,
+          "offset": 5529,
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "chapter": 2,
+          "offset": 5535,
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "chapter": 2,
+          "offset": 5539,
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 2,
+          "offset": 5555,
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "chapter": 2,
+          "offset": 5561,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 2,
+          "offset": 5619,
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "chapter": 2,
+          "offset": 5625,
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "chapter": 2,
+          "offset": 5629,
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 2,
+          "offset": 5681,
+          "opcode": 28,
+          "detail": "Player animation -> 85"
+        },
+        {
+          "chapter": 2,
+          "offset": 5687,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 2,
+          "offset": 5719,
+          "opcode": 28,
+          "detail": "Player animation -> 33905"
+        },
+        {
+          "chapter": 2,
+          "offset": 5725,
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 2,
+          "offset": 5787,
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "chapter": 2,
+          "offset": 5793,
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "chapter": 2,
+          "offset": 5797,
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 2,
+          "offset": 5833,
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "chapter": 2,
+          "offset": 5839,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 2,
+          "offset": 5859,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 2,
+          "offset": 5911,
+          "opcode": 28,
+          "detail": "Player animation -> 82"
+        },
+        {
+          "chapter": 2,
+          "offset": 5917,
+          "opcode": 30,
+          "detail": "Tracked actor/camera update #1 · camera 0,0 -> 0,0"
+        },
+        {
+          "chapter": 2,
+          "offset": 5919,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 2,
+          "offset": 5981,
+          "opcode": 28,
+          "detail": "Player animation -> 1131"
+        },
+        {
+          "chapter": 2,
+          "offset": 5987,
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1131 · step 2 · WSK 626/1"
+        },
+        {
+          "chapter": 2,
+          "offset": 5991,
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1131 · step 3 · WSK 626/2"
+        },
+        {
+          "chapter": 2,
+          "offset": 5995,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 2,
+          "offset": 6059,
+          "opcode": 28,
+          "detail": "Player animation -> 1116"
+        },
+        {
+          "chapter": 2,
+          "offset": 6065,
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 2,
+          "offset": 6091,
+          "opcode": 28,
+          "detail": "Player animation -> 14"
+        },
+        {
+          "chapter": 2,
+          "offset": 6097,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 2,
+          "offset": 6141,
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "chapter": 2,
+          "offset": 6147,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 2,
+          "offset": 6207,
+          "opcode": 21,
+          "detail": "Header 61322 live: 1 field14 -> 228"
+        },
+        {
+          "chapter": 2,
+          "offset": 6217,
+          "opcode": 28,
+          "detail": "Player animation -> 23"
+        },
+        {
+          "chapter": 2,
+          "offset": 6223,
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ],
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        1078
+      ],
+      "referenceAfter": 228
+    },
+    {
+      "target": {
+        "slot": 7,
+        "entityId": 157,
+        "reference": 228,
+        "distance": 4,
+        "name": "安婆婆",
+        "supported": true
+      },
+      "events": [
+        {
+          "kind": "dialogue",
+          "text": "安婆婆：\n婆婆，您說狗都在附近這一帶是嗎？",
+          "speaker": "player"
+        },
+        {
+          "kind": "dialogue",
+          "text": "沒錯呀，都在小鎮這西半邊一帶哪。",
+          "speaker": "current-entity"
+        },
+        {
+          "kind": "dialogue",
+          "text": "那東半邊呢？",
+          "speaker": "player"
+        },
+        {
+          "kind": "dialogue",
+          "text": "本來那裡也有狗，",
+          "speaker": "current-entity"
+        },
+        {
+          "kind": "dialogue",
+          "text": "不過牠們最近都被貓打敗，所以全部逃到這一帶來了。",
+          "speaker": "current-entity"
+        },
+        {
+          "kind": "dialogue",
+          "text": "嗯…謝謝您，我曉得了。",
+          "speaker": "player"
+        }
+      ],
+      "trace": [
+        {
+          "chapter": 2,
+          "offset": 6227,
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "chapter": 2,
+          "offset": 6233,
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "chapter": 2,
+          "offset": 6239,
+          "opcode": 12,
+          "detail": "Flag 842: false"
+        },
+        {
+          "chapter": 2,
+          "offset": 6245,
+          "opcode": 11,
+          "detail": "Flag 842 = true"
+        },
+        {
+          "chapter": 2,
+          "offset": 6251,
+          "opcode": 28,
+          "detail": "Player animation -> 1124"
+        },
+        {
+          "chapter": 2,
+          "offset": 6257,
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 2,
+          "offset": 6307,
+          "opcode": 28,
+          "detail": "Player animation -> 85"
+        },
+        {
+          "chapter": 2,
+          "offset": 6313,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 2,
+          "offset": 6353,
+          "opcode": 28,
+          "detail": "Player animation -> 1124"
+        },
+        {
+          "chapter": 2,
+          "offset": 6359,
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 2,
+          "offset": 6379,
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "chapter": 2,
+          "offset": 6385,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 2,
+          "offset": 6409,
+          "opcode": 28,
+          "detail": "Player animation -> 1043"
+        },
+        {
+          "chapter": 2,
+          "offset": 6415,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 2,
+          "offset": 6471,
+          "opcode": 28,
+          "detail": "Player animation -> 1117"
+        },
+        {
+          "chapter": 2,
+          "offset": 6477,
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 2,
+          "offset": 6507,
+          "opcode": 28,
+          "detail": "Player animation -> 23"
+        },
+        {
+          "chapter": 2,
+          "offset": 6513,
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ],
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        842,
+        1078
+      ],
+      "referenceAfter": 228
+    },
+    {
+      "target": {
+        "slot": 7,
+        "entityId": 157,
+        "reference": 228,
+        "distance": 4,
+        "name": "安婆婆",
+        "supported": true
+      },
+      "events": [
+        {
+          "kind": "dialogue",
+          "text": "安婆婆：\n小琴和小蘭真是一對好女孩，有愛心，又體貼知道我年紀大，還會主動來幫我，我真幸運。",
+          "speaker": "current-entity"
+        }
+      ],
+      "trace": [
+        {
+          "chapter": 2,
+          "offset": 6227,
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "chapter": 2,
+          "offset": 6233,
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "chapter": 2,
+          "offset": 6239,
+          "opcode": 12,
+          "detail": "Flag 842: true -> 0x1973"
+        },
+        {
+          "chapter": 2,
+          "offset": 6515,
+          "opcode": 12,
+          "detail": "Flag 843: false"
+        },
+        {
+          "chapter": 2,
+          "offset": 6521,
+          "opcode": 11,
+          "detail": "Flag 843 = true"
+        },
+        {
+          "chapter": 2,
+          "offset": 6527,
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "chapter": 2,
+          "offset": 6533,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 2,
+          "offset": 6631,
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "chapter": 2,
+          "offset": 6637,
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ],
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        842,
+        843,
+        1078
+      ],
+      "referenceAfter": 228
+    },
+    {
+      "target": {
+        "slot": 7,
+        "entityId": 157,
+        "reference": 228,
+        "distance": 4,
+        "name": "安婆婆",
+        "supported": true
+      },
+      "events": [
+        {
+          "kind": "dialogue",
+          "text": "安婆婆：\n勞倫斯老夫妻真是好人，怕有外地人來沒地方住，所以特地留了客房預備著，真是好心。",
+          "speaker": "current-entity"
+        }
+      ],
+      "trace": [
+        {
+          "chapter": 2,
+          "offset": 6227,
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "chapter": 2,
+          "offset": 6233,
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "chapter": 2,
+          "offset": 6239,
+          "opcode": 12,
+          "detail": "Flag 842: true -> 0x1973"
+        },
+        {
+          "chapter": 2,
+          "offset": 6515,
+          "opcode": 12,
+          "detail": "Flag 843: true -> 0x19ef"
+        },
+        {
+          "chapter": 2,
+          "offset": 6639,
+          "opcode": 11,
+          "detail": "Flag 843 = false"
+        },
+        {
+          "chapter": 2,
+          "offset": 6645,
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "chapter": 2,
+          "offset": 6651,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 2,
+          "offset": 6747,
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "chapter": 2,
+          "offset": 6753,
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ],
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        842,
+        1078
+      ],
+      "referenceAfter": 228
+    },
+    {
+      "target": {
+        "slot": 8,
+        "entityId": 432,
+        "reference": 487,
+        "distance": 4,
+        "name": "平平",
+        "supported": true
+      },
+      "events": [
+        {
+          "kind": "dialogue",
+          "text": "嗨，平平，我是樂樂，好久不見。",
+          "speaker": "player"
+        },
+        {
+          "kind": "dialogue",
+          "text": "樂樂…？",
+          "speaker": "current-entity"
+        },
+        {
+          "kind": "dialogue",
+          "text": "對了，我離開小鎮時，你還很小，難怪不認得我。",
+          "speaker": "player"
+        },
+        {
+          "kind": "dialogue",
+          "text": "你好…",
+          "speaker": "current-entity"
+        },
+        {
+          "kind": "dialogue",
+          "text": "天氣這麼好，要不要陪大哥哥一起到外頭找狗狗？",
+          "speaker": "player"
+        },
+        {
+          "kind": "dialogue",
+          "text": "不要，外頭的世界好可怕，有好多可怕的貓！",
+          "speaker": "current-entity"
+        },
+        {
+          "kind": "dialogue",
+          "text": "上次我帶了一個漢堡出門，結果被貓追得好慘，還被抓了好幾下…",
+          "speaker": "current-entity"
+        },
+        {
+          "kind": "dialogue",
+          "text": "平平，你放心，大哥哥我一定會為你解決貓的問題。",
+          "speaker": "player"
+        }
+      ],
+      "trace": [
+        {
+          "chapter": 4,
+          "offset": 43822,
+          "opcode": 16,
+          "detail": "Jump -> 0x697"
+        },
+        {
+          "chapter": 16,
+          "offset": 39587,
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "chapter": 16,
+          "offset": 39593,
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "chapter": 16,
+          "offset": 39599,
+          "opcode": 12,
+          "detail": "Flag 841: false"
+        },
+        {
+          "chapter": 16,
+          "offset": 39605,
+          "opcode": 11,
+          "detail": "Flag 841 = true"
+        },
+        {
+          "chapter": 16,
+          "offset": 39611,
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "chapter": 16,
+          "offset": 39617,
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "chapter": 16,
+          "offset": 39621,
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 16,
+          "offset": 39659,
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "chapter": 16,
+          "offset": 39665,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 16,
+          "offset": 39681,
+          "opcode": 28,
+          "detail": "Player animation -> 33892"
+        },
+        {
+          "chapter": 16,
+          "offset": 39687,
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 16,
+          "offset": 39739,
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "chapter": 16,
+          "offset": 39745,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 16,
+          "offset": 39759,
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "chapter": 16,
+          "offset": 39765,
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "chapter": 16,
+          "offset": 39769,
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 16,
+          "offset": 39821,
+          "opcode": 28,
+          "detail": "Player animation -> 82"
+        },
+        {
+          "chapter": 16,
+          "offset": 39827,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 16,
+          "offset": 39875,
+          "opcode": 28,
+          "detail": "Player animation -> 1120"
+        },
+        {
+          "chapter": 16,
+          "offset": 39881,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 16,
+          "offset": 39947,
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 16,
+          "offset": 40001,
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "chapter": 16,
+          "offset": 40007,
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ],
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1078
+      ],
+      "referenceAfter": 487
+    },
+    {
+      "target": {
+        "slot": 8,
+        "entityId": 432,
+        "reference": 487,
+        "distance": 4,
+        "name": "平平",
+        "supported": true
+      },
+      "events": [
+        {
+          "kind": "dialogue",
+          "text": "平平，要不要一起到外面逛逛？",
+          "speaker": "player"
+        },
+        {
+          "kind": "dialogue",
+          "text": "平平：\n我不要出門！貓會吃掉我！",
+          "speaker": "current-entity"
+        }
+      ],
+      "trace": [
+        {
+          "chapter": 4,
+          "offset": 43822,
+          "opcode": 16,
+          "detail": "Jump -> 0x697"
+        },
+        {
+          "chapter": 16,
+          "offset": 39587,
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "chapter": 16,
+          "offset": 39593,
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "chapter": 16,
+          "offset": 39599,
+          "opcode": 12,
+          "detail": "Flag 841: true -> 0x9c49"
+        },
+        {
+          "chapter": 16,
+          "offset": 40009,
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "chapter": 16,
+          "offset": 40015,
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "chapter": 16,
+          "offset": 40019,
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 16,
+          "offset": 40055,
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "chapter": 16,
+          "offset": 40061,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 16,
+          "offset": 40101,
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "chapter": 16,
+          "offset": 40107,
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ],
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1078
+      ],
+      "referenceAfter": 487
+    },
+    {
+      "target": {
+        "slot": 20,
+        "entityId": 413,
+        "reference": 234,
+        "distance": 5,
+        "name": "呱呱鴨老爺",
+        "supported": true
+      },
+      "events": [
+        {
+          "kind": "dialogue",
+          "text": "呱呱，小朋友，我好像沒有見過你。",
+          "speaker": "current-entity"
+        },
+        {
+          "kind": "dialogue",
+          "text": "我是樂樂，您好。",
+          "speaker": "player"
+        },
+        {
+          "kind": "dialogue",
+          "text": "呱，大家都叫我呱呱鴨老爺，在這街上還有點名望的，呱呱。",
+          "speaker": "current-entity"
+        },
+        {
+          "kind": "dialogue",
+          "text": "你很有禮貌，我請你吃些我吃剩的殘羹剩飯，過來吧。",
+          "speaker": "current-entity"
+        },
+        {
+          "kind": "dialogue",
+          "text": "不用了，謝謝。",
+          "speaker": "player"
+        }
+      ],
+      "trace": [
+        {
+          "chapter": 2,
+          "offset": 7007,
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "chapter": 2,
+          "offset": 7013,
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "chapter": 2,
+          "offset": 7019,
+          "opcode": 12,
+          "detail": "Flag 13: false"
+        },
+        {
+          "chapter": 2,
+          "offset": 7025,
+          "opcode": 12,
+          "detail": "Flag 10: false"
+        },
+        {
+          "chapter": 2,
+          "offset": 7031,
+          "opcode": 12,
+          "detail": "Flag 730: false"
+        },
+        {
+          "chapter": 2,
+          "offset": 7037,
+          "opcode": 11,
+          "detail": "Flag 730 = true"
+        },
+        {
+          "chapter": 2,
+          "offset": 7043,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 2,
+          "offset": 7083,
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "chapter": 2,
+          "offset": 7089,
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "chapter": 2,
+          "offset": 7093,
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 2,
+          "offset": 7117,
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "chapter": 2,
+          "offset": 7123,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 2,
+          "offset": 7185,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 2,
+          "offset": 7241,
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "chapter": 2,
+          "offset": 7247,
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "chapter": 2,
+          "offset": 7251,
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 2,
+          "offset": 7273,
+          "opcode": 28,
+          "detail": "Player animation -> 23"
+        },
+        {
+          "chapter": 2,
+          "offset": 7279,
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ],
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1077,
+        1078
+      ],
+      "referenceAfter": 234
+    },
+    {
+      "target": {
+        "slot": 20,
+        "entityId": 413,
+        "reference": 234,
+        "distance": 5,
+        "name": "呱呱鴨老爺",
+        "supported": true
+      },
+      "events": [
+        {
+          "kind": "dialogue",
+          "text": "我常常請別人吃東西，所以別人才叫我鴨老爺。",
+          "speaker": "current-entity"
+        }
+      ],
+      "trace": [
+        {
+          "chapter": 2,
+          "offset": 7007,
+          "opcode": 12,
+          "detail": "Flag 23: false"
+        },
+        {
+          "chapter": 2,
+          "offset": 7013,
+          "opcode": 12,
+          "detail": "Flag 17: false"
+        },
+        {
+          "chapter": 2,
+          "offset": 7019,
+          "opcode": 12,
+          "detail": "Flag 13: false"
+        },
+        {
+          "chapter": 2,
+          "offset": 7025,
+          "opcode": 12,
+          "detail": "Flag 10: false"
+        },
+        {
+          "chapter": 2,
+          "offset": 7031,
+          "opcode": 12,
+          "detail": "Flag 730: true -> 0x1c71"
+        },
+        {
+          "chapter": 2,
+          "offset": 7281,
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "chapter": 2,
+          "offset": 7287,
+          "opcode": 86,
+          "detail": "56 entity 1 · animation 1044 · step 2 · WSK 998/1"
+        },
+        {
+          "chapter": 2,
+          "offset": 7291,
+          "opcode": 0,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 2,
+          "offset": 7341,
+          "opcode": 28,
+          "detail": "Player animation -> 23"
+        },
+        {
+          "chapter": 2,
+          "offset": 7347,
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ],
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1077,
+        1078
+      ],
+      "referenceAfter": 234
+    },
+    {
+      "target": {
+        "slot": 44,
+        "entityId": 26,
+        "reference": 401,
+        "distance": 1,
+        "name": "阿康",
+        "supported": true
+      },
+      "events": [
+        {
+          "kind": "dialogue",
+          "text": "阿康：\n樂樂，看板的宣傳效果很好，現在已經很多人知道我們木桶小隊了。",
+          "speaker": "selected-entity"
+        },
+        {
+          "kind": "dialogue",
+          "text": "辛苦你了！阿康。",
+          "speaker": "player"
+        }
+      ],
+      "trace": [
+        {
+          "chapter": 4,
+          "offset": 3408,
+          "opcode": 12,
+          "detail": "Flag 21: false"
+        },
+        {
+          "chapter": 4,
+          "offset": 3414,
+          "opcode": 12,
+          "detail": "Flag 397: false"
+        },
+        {
+          "chapter": 4,
+          "offset": 3420,
+          "opcode": 12,
+          "detail": "Flag 27: false"
+        },
+        {
+          "chapter": 4,
+          "offset": 3426,
+          "opcode": 12,
+          "detail": "Flag 690: false"
+        },
+        {
+          "chapter": 4,
+          "offset": 3432,
+          "opcode": 12,
+          "detail": "Flag 16: false"
+        },
+        {
+          "chapter": 4,
+          "offset": 3438,
+          "opcode": 28,
+          "detail": "Player animation -> 1044"
+        },
+        {
+          "chapter": 4,
+          "offset": 3444,
+          "opcode": 29,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 4,
+          "offset": 3522,
+          "opcode": 28,
+          "detail": "Player animation -> 1117"
+        },
+        {
+          "chapter": 4,
+          "offset": 3528,
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 4,
+          "offset": 3552,
+          "opcode": 28,
+          "detail": "Player animation -> 1"
+        },
+        {
+          "chapter": 4,
+          "offset": 3558,
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ],
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1078
+      ],
+      "referenceAfter": 401
+    }
+  ],
+  "movement": [
+    {
+      "scene": 205,
+      "player": {
+        "x": 18,
+        "y": 23,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 205,
+      "player": {
+        "x": 19,
+        "y": 23,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 205,
+      "player": {
+        "x": 20,
+        "y": 23,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 205,
+      "player": {
+        "x": 21,
+        "y": 23,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 205,
+      "player": {
+        "x": 22,
+        "y": 23,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 205,
+      "player": {
+        "x": 21,
+        "y": 23,
+        "direction": 4,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 205,
+      "player": {
+        "x": 20,
+        "y": 23,
+        "direction": 4,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 205,
+      "player": {
+        "x": 19,
+        "y": 23,
+        "direction": 4,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 205,
+      "player": {
+        "x": 18,
+        "y": 23,
+        "direction": 4,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 167,
+        "y": 20,
+        "direction": 2,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 167,
+        "y": 21,
+        "direction": 2,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 167,
+        "y": 22,
+        "direction": 2,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 167,
+        "y": 23,
+        "direction": 2,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 167,
+        "y": 24,
+        "direction": 2,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 167,
+        "y": 25,
+        "direction": 2,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 167,
+        "y": 26,
+        "direction": 2,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 168,
+        "y": 26,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 169,
+        "y": 26,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 170,
+        "y": 26,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 171,
+        "y": 26,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 172,
+        "y": 26,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 173,
+        "y": 26,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 174,
+        "y": 26,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 175,
+        "y": 26,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 176,
+        "y": 26,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 177,
+        "y": 26,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 178,
+        "y": 26,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 179,
+        "y": 26,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 180,
+        "y": 26,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 181,
+        "y": 26,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 182,
+        "y": 26,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 183,
+        "y": 26,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 184,
+        "y": 26,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 185,
+        "y": 26,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        841,
+        842,
+        1077,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 186,
+        "y": 26,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1077,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 187,
+        "y": 26,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1077,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 188,
+        "y": 26,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1077,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 189,
+        "y": 26,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1077,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 190,
+        "y": 26,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1077,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 191,
+        "y": 26,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1077,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 192,
+        "y": 26,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1077,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 193,
+        "y": 26,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1077,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 194,
+        "y": 26,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1077,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 194,
+        "y": 27,
+        "direction": 2,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1077,
+        1078
+      ]
+    },
+    {
+      "scene": 208,
+      "player": {
+        "x": 194,
+        "y": 28,
+        "direction": 2,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1077,
+        1078
+      ]
+    },
+    {
+      "scene": 262,
+      "player": {
+        "x": 2,
+        "y": 30,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 262,
+      "player": {
+        "x": 3,
+        "y": 30,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 262,
+      "player": {
+        "x": 4,
+        "y": 30,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 262,
+      "player": {
+        "x": 5,
+        "y": 30,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 262,
+      "player": {
+        "x": 6,
+        "y": 30,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 262,
+      "player": {
+        "x": 7,
+        "y": 30,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 262,
+      "player": {
+        "x": 8,
+        "y": 30,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 262,
+      "player": {
+        "x": 9,
+        "y": 30,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 262,
+      "player": {
+        "x": 10,
+        "y": 30,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 262,
+      "player": {
+        "x": 11,
+        "y": 30,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 262,
+      "player": {
+        "x": 12,
+        "y": 30,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 262,
+      "player": {
+        "x": 13,
+        "y": 30,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 262,
+      "player": {
+        "x": 14,
+        "y": 30,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 262,
+      "player": {
+        "x": 15,
+        "y": 30,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 262,
+      "player": {
+        "x": 16,
+        "y": 30,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 262,
+      "player": {
+        "x": 17,
+        "y": 30,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 262,
+      "player": {
+        "x": 18,
+        "y": 30,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 262,
+      "player": {
+        "x": 19,
+        "y": 30,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1078
+      ]
+    },
+    {
+      "scene": 262,
+      "player": {
+        "x": 20,
+        "y": 30,
+        "direction": 6,
+        "animation": 23
+      },
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1078
+      ]
+    }
+  ],
+  "roundTrips": 73,
+  "final": {
+    "status": {
+      "sceneId": 262,
+      "expanded": true,
+      "wide": true,
+      "baseReturned": false,
+      "baseApproach": false,
+      "hiddenFollower": false,
+      "transfers": 5,
+      "player": {
+        "x": 20,
+        "y": 30,
+        "direction": 6,
+        "animation": 23
+      },
+      "walked": 174,
+      "updates": 53626,
+      "lastScripts": [],
+      "followerOffset": 43524
+    },
+    "state": {
+      "money": 520,
+      "battle": {
+        "source": "continuous-campaign-v30",
+        "rngCursor": 168,
+        "creativePoints": 3,
+        "slots": [
+          {
+            "slot": 0,
+            "entityId": 435,
+            "active": true,
+            "hp": 12,
+            "maxHp": 19,
+            "mp": 5,
+            "maxMp": 5,
+            "level": 1,
+            "experience": 2,
+            "base": [
+              6,
+              4,
+              20
+            ]
+          },
+          {
+            "slot": 1,
+            "entityId": 0,
+            "active": false,
+            "hp": 1,
+            "maxHp": 1,
+            "mp": 0,
+            "maxMp": 0,
+            "level": 1,
+            "experience": 0,
+            "base": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "slot": 2,
+            "entityId": 0,
+            "active": false,
+            "hp": 1,
+            "maxHp": 1,
+            "mp": 0,
+            "maxMp": 0,
+            "level": 1,
+            "experience": 0,
+            "base": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "slot": 3,
+            "entityId": 0,
+            "active": false,
+            "hp": 1,
+            "maxHp": 1,
+            "mp": 0,
+            "maxMp": 0,
+            "level": 1,
+            "experience": 0,
+            "base": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "slot": 4,
+            "entityId": 1,
+            "active": true,
+            "hp": 19,
+            "maxHp": 21,
+            "mp": 5,
+            "maxMp": 5,
+            "level": 1,
+            "experience": 2,
+            "base": [
+              8,
+              6,
+              25
+            ]
+          }
+        ],
+        "completed": [
+          "202/1"
+        ]
+      },
+      "recordIds": [
+        62
+      ],
+      "inventory": [],
+      "flags": [
+        50,
+        141,
+        154,
+        309,
+        310,
+        311,
+        525,
+        730,
+        841,
+        842,
+        1078
+      ],
+      "variables": [
+        150,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "audio": {
+        "current": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          4095,
+          0,
+          0,
+          0,
+          0
+        ],
+        "saved": [
+          42,
+          0,
+          0,
+          0,
+          0,
+          4095,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "follower": {
+      "slot": 0,
+      "sourceIndex": 26,
+      "entityId": 435,
+      "type": 17,
+      "behavior": 381,
+      "animation": 242,
+      "delayWord": 257,
+      "positionOffset": 43524,
+      "profile": {
+        "entityId": 435,
+        "level": 1,
+        "experience": 2,
+        "field6D871": 202,
+        "field6D8AD": 2,
+        "hp": 12,
+        "maxHp": 19,
+        "mp": 5,
+        "maxMp": 5,
+        "base": [
+          6,
+          4,
+          20
+        ],
+        "equipment": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "calculated": [
+          6,
+          4,
+          20
+        ],
+        "actionId": 1,
+        "effectMask": 0
+      },
+      "skillSlots": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

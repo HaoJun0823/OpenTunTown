@@ -1,8 +1,8 @@
-import {ChnaBattleSession,type SharedBattleResources,type OrdinaryVictoryPlan} from './ChnaBattleSession.js';
+import {ChnaBattleSession,type SharedBattleResources,type OrdinaryVictoryPlan,type OrdinaryDefeatPlan} from './ChnaBattleSession.js';
 import {ScriptVM,cloneScriptState,type ScriptState,type VMEvent,type ChnaWorldService} from '../script/ScriptVM.js';
 import {resolveScriptId,type ChapterScripts} from '../script/ChapterScripts.js';
 import {MapwWorldRuntime,type MapwWorldState,type MapwWorldEvent,type MapwWorldResult,type ChnaLeadPose} from './MapwWorldRuntime.js';
-export const CHNA_SHARED_OPS=Object.freeze([1,10,0x15,0x17,0x1c,0x56,0x29,0x55,0x12,0x13,0x0e,0x0f,0x1e,0x38,0x39,0x3a,0x3b,0x52,0x53,0x36,0x37,0x3c,0x3d,0x3e,0x42,0x2f,2,3,4,5,6,0x58,0x59,0x43,0x6b,0x6a,0x66,7,8,0x44,0x45,0x4d,0x4e,0x26,0x2c,0x2e,0x60]);
+export const CHNA_SHARED_OPS=Object.freeze([1,10,0x15,0x17,0x1c,0x56,0x29,0x55,0x12,0x13,0x0e,0x0f,0x1e,0x38,0x39,0x3a,0x3b,0x52,0x53,0x36,0x37,0x3c,0x3d,0x3e,0x42,0x2f,2,3,4,5,6,0x58,0x59,0x43,0x6b,0x6a,0x66,7,8,0x44,0x45,0x4d,0x4e,0x26,0x2c,0x2d,0x2e,0x60]);
 /** One isolated world draft through all supported CHNA operations.
  * No legacy SceneScriptDraft fallback. The complete original script
  * must terminate before the host obtains a committed world. */
@@ -14,6 +14,7 @@ export class ChnaWorldSession{
   private combat?:ChnaBattleSession;
   private combatPhase?:'running'|'resolved'|'prepared';
   private victory?:OrdinaryVictoryPlan;
+  private defeat?:OrdinaryDefeatPlan;
 
   constructor(private readonly runtime:MapwWorldRuntime,private readonly source:MapwWorldState,
     chapters:ReadonlyMap<number,ChapterScripts>,script:ScriptState,seed:{player?:ChnaLeadPose;camera?:{x:number;y:number};sweepPhase?:number;packedSweeps?:true;controls?:MapwWorldState['chnaControls'];elapsedSubtick?:number;worldSubtick?:number;paletteEffects?:true;party?:MapwWorldState['chnaParty'];presentation?:MapwWorldState['chnaPresentation'];mediaState?:{mode:number;currentCode:number;acceptedCode:number}}={}){
@@ -58,7 +59,7 @@ export class ChnaWorldSession{
           }
           // The known music/sample release registers are independent
           // of battle actor geometry. Other world operations stay blocked.
-          if(op!==0x2c&&op!==0x2e)requireRestored();
+          if(op!==0x2c&&op!==0x2d&&op!==0x2e)requireRestored();
         }else requireRestored();
         if(op!==0x0f&&op!==0x1e)accept(runtime.chnaCommand(sync(s,rng),request.slot,op,args));
         return 'Original shared CHNA 0x'+op.toString(16);
@@ -93,9 +94,25 @@ export class ChnaWorldSession{
         if(this.combatPhase!=='prepared'||!this.victory)throw new Error('Original 48 requires 46');
         const money=s.money+this.victory.settlement.reward!.money;
         if(money>99999)throw new Error('Original monetary reward exceeds supported Web range');
-        accept(runtime.restoreOrdinaryVictory(sync(s,rng),this.victory));
+        accept(runtime.restoreOrdinaryBattle(sync(s,rng),this.victory));
         this.combat=undefined;this.combatPhase=undefined;this.victory=undefined;
         return money;
+      },
+      battleDefeat:(op,s,rng)=>{
+        const b=this.combat;
+        if(!b)throw new Error('Original shared defeat required');
+        if(op===0x47){
+          if(this.combatPhase!=='resolved')throw new Error('Original 47 must occur once after defeat');
+          this.defeat=runtime.prepareOrdinaryDefeat(this.staged,grid=>b.defeatPlan(grid));
+          this.combatPhase='prepared';
+          const r=this.defeat.settlement;
+          this.history.push({kind:'battle-retreat',encounter:r.encounterId,...structuredClone(this.defeat.retreat)});
+          this.history.push({kind:'battle-result',encounter:r.encounterId,outcome:1,phase:'prepared',actions:r.actions,rngCursor:r.rngCursor});
+          return;
+        }
+        if(this.combatPhase!=='prepared'||!this.defeat)throw new Error('Original defeat 25 requires 47');
+        accept(runtime.restoreOrdinaryBattle(sync(s,rng),this.defeat));
+        this.combat=undefined;this.combatPhase=undefined;this.defeat=undefined;
       },
       worldTime:()=>({...this.staged.globals.worldTime}),
       elapsedTime:()=>({...this.staged.globals.elapsedTime}),

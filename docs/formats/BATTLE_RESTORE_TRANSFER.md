@@ -47,3 +47,6 @@ HP、赏金、游标、相机与方向：
 > 批次44：1D10F路径字节、33D2E轮次/超时/最终写回、1C6B0普通几何及1CD03/1CD4C占用子集已独立投影。仍缺完整DOS恢复时序及快照，见 `../MIGRATION-44.md`。
 
 > 批次45：2060B/2061D控制字节捕获/掩码还原已验证；统一Web恢复演练串联实际数值结算、候选地图、装备和原时钟数值节点。不是完整SM/MA恢复；详见 `../MIGRATION-45.md`。
+
+## Batch 88
+Batch88接通有界共享restoreOrdinaryBattle，原败北lead取数值post47位置、followers取589DC统一锚点，不是全66列/SM-MA或bit1覆盖。 详见 MIGRATION-88.md。

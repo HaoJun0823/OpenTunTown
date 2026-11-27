@@ -71,6 +71,7 @@ export interface ChnaWorldService{
   worldTime?():{hour:number;minute:number};
   completedBattle?(request:Extract<VMEvent,{kind:'battle'}>):{outcome:1|2;inventory:ScriptState['inventory'];rngCursor:number};
   battleReward?(opcode:0x46|0x48,state:ScriptState,randomCursor?:number):number;
+  battleDefeat?(opcode:0x47|0x25,state:ScriptState,randomCursor?:number):void;
   dialoguePresentation?():{timer?:number;skipPause?:boolean};
   dialogueAcknowledged?(instruction:DialogueInstruction):void;
   readonly sceneId:number;
@@ -457,8 +458,10 @@ export class ScriptVM {
             return this.stop('Opcode 0x48: numeric reward preview complete; full original map/party restoration not migrated');
           }
           case 0x47:{
-            if(this.options.worldService?.completedBattle)
-              return this.stop('Original defeat movement and 25 restoration not migrated');
+            if(this.options.worldService?.battleDefeat){
+              this.options.worldService.battleDefeat(0x47,this.snapshot,this.randomCursor);
+              record('Original shared defeat retreat preparation');break;
+            }
             if(!this.preview||this.settlement?.outcome!==1||this.lossPrepared)
               return this.stop('Defeat restoration requires a fresh defeat preview');
             this.lossPrepared=true;
@@ -466,6 +469,10 @@ export class ScriptVM {
             break;
           }
           case 0x25:{
+            if(this.options.worldService?.battleDefeat){
+              this.options.worldService.battleDefeat(0x25,this.snapshot,this.randomCursor);
+              record('Original shared defeat restoration');break;
+            }
             if(this.preview&&this.lossPrepared){
               record('25 @1FF62 -> @34587: original reloads battle-entry SM0/MA0, reapplies selected postbattle arrays, rebuilds map');
               return this.stop('Opcode 0x25: original restoration boundary reached; complete DOS array restoration not migrated');

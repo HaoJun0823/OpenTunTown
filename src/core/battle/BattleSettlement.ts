@@ -67,7 +67,7 @@ export function projectBattleSettlement(s:SettlementInput,encounter:EncounterDef
     return {entityId:a.entityId,sceneEntityIndex:a.sceneEntityIndex,hpBefore:a.hp,hpAfter:a.maxHp,
       type3OnVictory:s.outcome===2&&!(b.definition.field38&0x4000)&&a.entityType!==0x18,...(a.withdrawn?{withdrawn:true as const,rewardMoney:a.rewardMoney,rewardExperience:a.effectMarker&65535}:{})};
   });
-  const defeatGeometry=s.outcome===1&&(s.sceneId===202&&s.encounterId===2||s.sceneId===222&&s.encounterId===4)?
+  const defeatGeometry=s.outcome===1&&(mode==='shared-ordinary'||s.sceneId===202&&s.encounterId===2||s.sceneId===222&&s.encounterId===4)?
     ordered.map((a,i)=>({sourceSlot:i,entityId:a.entityId,entityType:a.entityType,flags:a.flags,positionOffset:a.positionOffset})):undefined;
   if(s.inventory!==undefined){
     if(mode!=='shared-ordinary'&&!(s.sceneId===202&&s.encounterId===2||s.sceneId===222&&s.encounterId===4||isReviewedFieldEncounter(s.sceneId,encounter)))throw new Error('Unexpected battle settlement carried inventory scope');

@@ -132,3 +132,6 @@ Chromium实测在692从(3,22)向右两格再按E，真实请求与实验结束�
 
 ## Batch 87
 shared-ordinary按原binding/action/status形状而非剧情ID，接通当前队伍、原RNG、普通行动、可支持的单体/范围库存/技能及原AI。47请求45种ORC、145行动。 详见 MIGRATION-87.md。
+
+## Batch 88
+RetreatPathRuntime通用原语提升至core，原33C61 raw modulo与marked path/零footprint、末端释放、33DEE最终target写回，非DOS动画计时。 详见 MIGRATION-88.md。

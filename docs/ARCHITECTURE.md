@@ -1,4 +1,4 @@
-# 架构契约（Batch 87）
+# 架构契约（Batch 88）
 
 ## 目标与依赖
 
@@ -87,3 +87,6 @@ ChnaPartyState分离五槽数值、resident follower load words及可变招募�
 
 ## Batch 87 共享普通战斗与有界胜利返回
 ChnaBattleSession绑定真实1F请求和BattleRuntime shared-ordinary数据形状模式。复用原数值行动/AI、通用area与MP/库存，原46/48有界成长和地图恢复，原1C/56仅独立GF演出请求。47请求45种ORC均装配，145行动41败北6状态阻塞，原1/2三次独立胜利@@提交。原47/25败北恢复、混合幸存者、完整并行数组和battle呈现/相机仍未迁移。见 MIGRATION-87.md。
+
+## Batch 88 原普通战败与混合幸存者
+47/25原败北raw byte撤退及有界恢复，原41次败北中40完成@@，781数值路径步、1次原target最终写回；两份真实原ORC混合胜利。原2D WAV资源请求，415组344提交47暂停。仍缺特殊状态、非战斗演员battle演出、0HP再入战、全DOS数组/计时及通用玩家入口。详见 MIGRATION-88.md。

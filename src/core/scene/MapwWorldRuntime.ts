@@ -1,4 +1,5 @@
-import type {OrdinaryVictoryPlan} from './ChnaBattleSession.js';
+import type {WaveInfo} from '../resource/WaveArchive.js';
+import type {OrdinaryRestorePlan,OrdinaryDefeatPlan} from './ChnaBattleSession.js';
 import {restoreBattleClockControl} from '../time/WorldRecoveryClock.js';
 import {tickWorldRecovery,type RecoveryPulse,type WorldRecoveryClock} from '../time/WorldRecoveryClock.js';
 import {exchangeInventory,validateInventory,type ItemStack} from '../item/InventoryExchange.js';
@@ -73,9 +74,10 @@ export type MapwWorldEvent=
   |{kind:'palette';opcode:number;words:number[]}
   |{kind:'party';opcode:number;id?:number;slot?:number;words:number[]}
   |{kind:'battle-presentation';opcode:0x1c|0x56;id:number;animation:number;advances:number}
+  |{kind:'battle-retreat';encounter:number;anchor:number;sweeps:number;actors:OrdinaryDefeatPlan['retreat']['actors']}
   |{kind:'battle-result';encounter:number;outcome:1|2;phase:'resolved'|'prepared'|'restored';actions:number;rngCursor:number}
 
-  |{kind:'presentation-request';opcode:number;words:number[];service:'fade-refresh'|'cursor-hud'|'music-release'|'music-configure'|'sample-release'}
+  |{kind:'presentation-request';opcode:number;words:number[];service:'fade-refresh'|'cursor-hud'|'music-release'|'music-configure'|'sample-release'|'sample-play'|'map-restore'}
   |{kind:'scene-load';from:number;to:number;raw:number;mode:'ordinary'|'GO'|'BN'|'TS'|'MT';sourceHeader:number;destinationHeader:number;sceneChapter:number;spawn:number;direction:number;hiddenLead:boolean;exitPresentation:boolean;packedTargets:number;releasedPaths:number;music:'replace'|'preserve';paletteWords?:number[]}
   |{kind:'type';slot:number;type:number}
   |{kind:'sound';slot:number;sound:AnimationSound}
@@ -96,6 +98,7 @@ export interface MapwWorldResult{
 export interface MapwWorldResources{
   loadGrid:(entry:SceneEntry)=>TileGrid;
   loadPalette?:(entry:SceneEntry)=>readonly number[];
+  sampleInfo?:(id:number)=>WaveInfo;
   recruitment?:(id:number,override?:RecruitmentOverride)=>RecruitmentResource;
   animations:AnimationCatalog;
   validateFrame:(frame:AnimationFrame)=>void;
@@ -687,7 +690,7 @@ class Draft{
         else p.creativePoints=(p.creativePoints+a)>>>0;
         this.events.push({kind:'party',opcode:op,words:args.slice()});break;
       }
-      case 7:case 8:case 0x45:case 0x4d:case 0x4e:case 0x26:case 0x2c:case 0x2e:{
+      case 7:case 8:case 0x45:case 0x4d:case 0x4e:case 0x26:case 0x2c:case 0x2d:case 0x2e:{
         const p=this.state.chnaPresentation;
         if(!p)throw new Error('Explicit native presentation register seed required');
         if(op===7)p.frameDelay=a;
@@ -705,6 +708,15 @@ class Draft{
           p.paletteCurrent=this.state.globals.palette.base.slice();
           this.state.globals.palette.target=this.state.globals.palette.base.slice() as [number,number,number];
           this.events.push({kind:'presentation-request',opcode:op,words:args.slice(),service:'fade-refresh'});
+        }else if(op===0x2d){
+          // @201E4 reads buffer index, one-based WAV entry, channel,
+          // play parameter. Retain the original register/request
+          // contract; no assertion of physical audio playback.
+          const info=this.res.sampleInfo?.(args[1]);
+          if(!info||args.length!==4||!args.every(n=>uint(n,65535))||
+             !args[1]||!uint(info.riffBytes,0xffffffff)||!info.dataBytes)
+            throw new Error('Original direct sample needs bounded WAV resource');
+          this.events.push({kind:'presentation-request',opcode:op,words:args.slice(),service:'sample-play'});
         }else if(op===0x2e){
           this.events.push({kind:'presentation-request',opcode:op,words:args.slice(),service:'sample-release'});
         }else{
@@ -955,11 +967,15 @@ export class MapwWorldRuntime {
       return {kind:'advanced',state:next.state,events:[event,...next.events],slot,opcode:0x27};
     }catch(error){return {kind:'blocked',state,events:[],slot,opcode:0x27,reason:String(error)};}
   }
-  /** Ordinary numeric restoration after 46/48. Preserves the
-   * battle-entry world rather than installing transient battle
-   * actors. Projects known final anchors and enemy hiding; no
-   * intermediate battle/reward movement or DOS array copy implied. */
-  restoreOrdinaryVictory(state:MapwWorldState,plan:OrdinaryVictoryPlan):MapwWorldResult{
+  /** Ordinary numeric restoration after 46/48 or 47/25. Preserves
+   * the battle-entry map projection instead of installing transient
+   * battle actors. Known final anchors, victory-only enemy hiding,
+   * retained party registers; no full DOS array copy implied. */
+  prepareOrdinaryDefeat(state:MapwWorldState,plan:(grid:TileGrid)=>OrdinaryDefeatPlan){
+    // 47 owns the isolated numeric retreat, not the exploration map.
+    return plan(this.res.loadGrid(state.world.entry(state.entryId)));
+  }
+  restoreOrdinaryBattle(state:MapwWorldState,plan:OrdinaryRestorePlan):MapwWorldResult{
     const slot=state.pendingScript?.slot??-1;
     try{
       const d=new Draft(state,this.res),p=d.state.chnaParty,lead=d.state.leader,c=d.state.chnaControls;
@@ -967,21 +983,27 @@ export class MapwWorldRuntime {
          plan.party.count!==p.count||plan.party.slots.some((s,i)=>s.id!==p.slots[i].id))
         throw new Error('Original victory restoration roster mismatch');
       const r=plan.settlement;
-      if(r.outcome!==2||!r.reward||r.encounterId!==plan.encounterId||r.sceneId!==plan.sceneId)
-        throw new Error('Original victory settlement mismatch');
+      const victory=r.outcome===2,opcode=victory?0x48:0x25;
+      if(victory!==!!r.reward||r.encounterId!==plan.encounterId||r.sceneId!==plan.sceneId)
+        throw new Error('Original battle settlement mismatch');
       direction(plan.direction);
       for(const enemy of r.enemyReset){
         const i=enemy.sceneEntityIndex;
-        if(i===undefined||i<5||d.sec.records[i]?.field00!==enemy.entityId||!enemy.type3OnVictory)
+        if(i===undefined||i<5||d.sec.records[i]?.field00!==enemy.entityId||enemy.type3OnVictory!==victory)
           throw new Error('Original victory enemy binding mismatch');
-        const a=d.state.actors[i];d.release(a);delete a.target;
-        d.sec.records[i].field08=3;d.events.push({kind:'type',slot:i,type:3});
+        // @2FAE9 returns immediately on defeat: the entry actor
+        // remains present with its original noncombat map state.
+        if(victory){
+          const a=d.state.actors[i];d.release(a);delete a.target;
+          d.sec.records[i].field08=3;d.sec.records[i].field20=0;
+          d.events.push({kind:'type',slot:i,type:3});
+        }
       }
       d.state.chnaParty=structuredClone(plan.party);
       for(let i=0;i<p.count;i++){
         const {r,a}=d.actor(i),target=plan.positions[i],pos=offsetToTile(d.grid,target);
         const from=d.sec.prefixValues[i];d.release(a);delete a.target;delete a.variant;
-        d.sec.prefixValues[i]=target;r.field08=17;r.field10=plan.direction;
+        d.sec.prefixValues[i]=target;r.field08=17;r.field10=plan.followerDirections?.[i]??plan.direction;r.field20=0;
         // Native @348B6/@348C1 recalculates equipment and restores
         // map GF from the original resident/animation binding.
         // Known map GF is retained; no battle frame is persisted.
@@ -998,9 +1020,10 @@ export class MapwWorldRuntime {
       c.control=restoreBattleClockControl(c.control,plan.capturedControl);
       d.state.randomCursor=state.randomCursor??r.rngCursor;
       writeEntitySection(d.sec);
-      d.events.push({kind:'battle-result',encounter:r.encounterId,outcome:2,phase:'restored',actions:r.actions,rngCursor:r.rngCursor});
-      return {kind:'advanced',state:d.state,events:d.events,slot,opcode:0x48};
-    }catch(error){return {kind:'blocked',state,events:[],slot,opcode:0x48,reason:String(error)};}
+      d.events.push({kind:'presentation-request',opcode,words:[],service:'map-restore'});
+      d.events.push({kind:'battle-result',encounter:r.encounterId,outcome:r.outcome,phase:'restored',actions:r.actions,rngCursor:r.rngCursor});
+      return {kind:'advanced',state:d.state,events:d.events,slot,opcode};
+    }catch(error){return {kind:'blocked',state,events:[],slot,opcode:plan.settlement.outcome===2?0x48:0x25,reason:String(error)};}
   }
   /** Fresh room entry with resident SM roster registers. Use only
    * for a newly activated room; live-save geometry/cursors need a

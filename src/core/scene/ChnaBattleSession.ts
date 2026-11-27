@@ -6,6 +6,8 @@ import {insertSkillSlot} from '../battle/SkillSlots.js';
 import {SM_BASE,SM_LENGTH} from '../save/DosSave.js';
 import type {VMEvent,ScriptState} from '../script/ScriptVM.js';
 import {validateChnaParty,type ChnaPartyState} from './ChnaParty.js';
+import type {TileGrid} from '../graphics/MapGraphics.js';
+import {replayOriginalBattleRetreat} from '../battle/RetreatPathRuntime.js';
 import type {MapwWorldState} from './MapwWorldRuntime.js';
 
 export type BattleRequest=Extract<VMEvent,{kind:'battle'}>;
@@ -22,9 +24,14 @@ export function readOrdinaryBattleRegisters(sm:Uint8Array):OrdinaryBattleRegiste
     runtimeFlags:w(0x5fdd9+4*i),persistentFlags:w(0x6d899+4*i)})),enemyGaugeCap:w(0x63619+5*4)};
 }
 export interface SharedBattleResources{catalog:BattleCatalog;items:ItemCatalog;registers:OrdinaryBattleRegisters}
-export interface OrdinaryVictoryPlan{
+export interface OrdinaryRestorePlan{
   sceneId:number;encounterId:number;party:ChnaPartyState;settlement:BattleSettlement;
   positions:number[];direction:number;capturedControl:number;
+  followerDirections?:number[];
+}
+export type OrdinaryVictoryPlan=OrdinaryRestorePlan;
+export interface OrdinaryDefeatPlan extends OrdinaryRestorePlan{
+  retreat:{anchor:number;sweeps:number;actors:{sourceSlot:number;entityId:number;from:number;target:number;direction:number;moves:number;found:boolean;finalWrite:boolean}[]};
 }
 /** One actual numeric battle owned by the current CHNA transaction.
  * No campaign IDs, no externally supplied outcome, no world mutation
@@ -104,40 +111,80 @@ export class ChnaBattleSession{
     }
     return {id,...this.explicitAnimations.get(id)!};
   }
-  /** @33F74, @341D4..34448, @34884..348F1 numeric writes.
-   * Only all-active-survive ordinary restoration is supported.
-   * All growth and learning are checked before any world write. */
-  victoryPlan():OrdinaryVictoryPlan{
-    const settlement=this.result(),r=settlement.reward,snap=this.snapshot;
-    if(settlement.outcome!==2||!r)throw new Error('Original victory result required');
-    const p=structuredClone(this.originalParty);
-    const active=(i:number)=>i<p.count||i===4;
-    if(r.survivors!==p.count+1||settlement.enemyReset.some(e=>!e.type3OnVictory||e.withdrawn))
-      throw new Error('Original mixed survivors or special enemy cleanup not migrated');
+  /** Five inverse-swapped numeric slots retained by 34587. For
+   * ordinary status, defeat bit4 means HP0, NOT an implicit revival.
+   * Original 341D4 awards XP only to survivors; 34884/24CAB
+   * normalize words and recalculate equipment on all five slots. */
+  private postParty(settlement:BattleSettlement):ChnaPartyState{
+    const p=structuredClone(this.originalParty),snap=this.snapshot,r=settlement.reward;
+    let surviving=0;
     for(let i=0;i<5;i++){
-      const s=p.slots[i],q=settlement.party[i],a=snap.party.find(x=>x.sourceSlot===i);
-      if(!a||q.sourceSlot!==i||q.eligible!==active(i)||a.maxHp!==s.maxHp||a.maxMp!==s.maxMp||
-        active(i)&&(a.entityId!==s.id||!alive(a)||a.mp===undefined))
-        throw new Error('Original victory slot identity mismatch');
-      if(!active(i))continue;
-      const g=q.growth;
-      if(!g?.complete||g.levelBefore!==s.level||g.experienceBefore!==s.experience)
-        throw new Error('Original growth row unavailable');
-      s.hp=q.hp;s.mp=a.mp!;
-      s.experience=g.experienceAfter&65535;s.level=g.levelAfter;
-      if(g.levelAfter>g.levelBefore){
-        s.maxHp+=g.hpIncrease;s.maxMp+=g.mpIncrease;s.hp=s.maxHp;s.mp=s.maxMp;
-        s.base=[s.base[0]+g.attackIncrease,s.base[1]+g.defenseIncrease,s.base[2]+g.rateIncrease];
-        for(const skill of g.learning)s.skills=insertSkillSlot(s.skills,skill.itemId);
+      const s=p.slots[i],q=settlement.party[i],a=snap.party.find(x=>x.sourceSlot===i),active=i<p.count||i===4;
+      if(!a||q.sourceSlot!==i||a.active!==active||a.maxHp!==s.maxHp||a.maxMp!==s.maxMp||
+        (active&&(a.entityId!==s.id||a.mp===undefined||a.entityType===3||a.flags&0x200000))||
+        q.eligible!==alive(a)||!active&&q.eligible)
+        throw new Error('Original postbattle slot identity/status mismatch');
+      if(active){
+        if(!q.eligible&&(!(a.flags&4)||q.hp!==0))throw new Error('Original nonordinary defeated slot');
+        s.hp=q.hp;s.mp=a.mp!;
+        if(q.eligible){
+          surviving++;
+          const g=q.growth;
+          if(!r||!g?.complete||g.levelBefore!==s.level||g.experienceBefore!==s.experience)
+            throw new Error('Original growth row unavailable');
+          s.experience=g.experienceAfter&65535;s.level=g.levelAfter;
+          if(g.levelAfter>g.levelBefore){
+            s.maxHp+=g.hpIncrease;s.maxMp+=g.mpIncrease;s.hp=s.maxHp;s.mp=s.maxMp;
+            s.base=[s.base[0]+g.attackIncrease,s.base[1]+g.defenseIncrease,s.base[2]+g.rateIncrease];
+            for(const skill of g.learning)s.skills=insertSkillSlot(s.skills,skill.itemId);
+          }
+        }
       }
+      // All five slots undergo the original low-word cleanup/recalculate.
+      s.level&=65535;s.experience&=65535;
       const calc=calculateEquipment(this.items,s.base as StatTriplet,s.equipment.slice(0,4));
       s.calculated=calc.stats;s.actionId=calc.actionId;s.effectMask=calc.effectMask;
     }
-    p.creativePoints=(p.creativePoints+r.creativePoints)>>>0;validateChnaParty(p);
-    // @2FA10 inverse permutation, @347C7..347EA anchors 0/1/3/4;
-    // @34141 uses 589E4 (battle position 2) for independent lead.
-    const f=this.encounter.partyPositions;
+    if(settlement.outcome===1?(surviving!==0||!!r):(!r||surviving!==r.survivors||!surviving))
+      throw new Error('Original outcome survivor count mismatch');
+    if(r)p.creativePoints=(p.creativePoints+r.creativePoints)>>>0;
+    validateChnaParty(p);return p;
+  }
+  /** @33F74, @341D4..34448 and 34884..348F1.
+   * Mixed ordinary survivors preserve defeated HP0 and omit their
+   * XP reward. Explicitly reject withdrawal/special enemy cleanup. */
+  victoryPlan():OrdinaryVictoryPlan{
+    const settlement=this.result();
+    if(settlement.outcome!==2||!settlement.reward||
+       settlement.enemyReset.some(e=>!e.type3OnVictory||e.withdrawn))
+      throw new Error('Original ordinary victory result required');
+    const p=this.postParty(settlement),f=this.encounter.partyPositions;
     return {sceneId:settlement.sceneId,encounterId:settlement.encounterId,party:p,settlement,
       positions:[f[0],f[1],f[3],f[4],f[2]],direction:this.encounter.partyDirection,capturedControl:this.capturedControl};
+  }
+  /** @33C61..33C90, @33D2E, @33CD9..33CEF, @1FF68.
+   * Numeric formation is the bounded combat geometry, not a DOS
+   * animation trace. The path is replayed with battle collision off,
+   * clean scratch and original paired byte/release order.
+   * 589DC all five anchors are the ORC retreat word; separate lead
+   * instead uses its post-path slot4 position and direction. */
+  defeatPlan(grid:TileGrid):OrdinaryDefeatPlan{
+    const settlement=this.result();
+    if(settlement.outcome!==1||settlement.reward||settlement.enemyReset.some(e=>e.type3OnVictory||e.withdrawn))
+      throw new Error('Original ordinary defeat result required');
+    const p=this.postParty(settlement),anchor=this.encounter.rawHeader[4],
+      geometry=this.snapshot.party.slice().sort((a,b)=>a.sourceSlot!-b.sourceSlot!).map(a=>({
+        sourceSlot:a.sourceSlot!,entityId:a.entityId,entityType:a.entityType,flags:a.flags,
+        positionOffset:a.positionOffset,direction:this.encounter.partyDirection}));
+    if(geometry.some((a,i)=>a.sourceSlot!==i))throw new Error('Original inverse retreat slots mismatch');
+    const replay=replayOriginalBattleRetreat(grid,geometry,anchor),actors=replay.actors;
+    const lead=actors.find(a=>a.sourceSlot===4);
+    if(!lead||actors.length!==p.count+1)throw new Error('Original retreat party geometry mismatch');
+    const positions=Array<number>(5).fill(anchor);positions[4]=lead.target;
+    const followerDirections=Array<number>(4).fill(this.encounter.partyDirection);
+    for(const a of actors)if(a.sourceSlot<4)followerDirections[a.sourceSlot]=a.direction;
+    return {sceneId:settlement.sceneId,encounterId:settlement.encounterId,party:p,settlement,positions,
+      direction:lead.direction,followerDirections,capturedControl:this.capturedControl,
+      retreat:{anchor,sweeps:replay.sweeps,actors}};
   }
 }

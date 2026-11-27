@@ -180,3 +180,6 @@
 
 ## Batch 87
 1F实际owned battle结果，46/48有界胜利奖励与恢复，战斗1C/56独立GF请求。47/25明确未迁移；三次原胜利@@验证。 详见 MIGRATION-87.md。
+
+## Batch 88
+47/25原败北路径与有界restore；2D原四word WAV采样请求，46/48混合幸存者，原40败北与2混合胜利@@。 详见 MIGRATION-88.md。

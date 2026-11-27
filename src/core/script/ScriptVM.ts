@@ -65,6 +65,7 @@ export interface ChnaWorldService{
   cameraValue(axis:'x'|'y'):number;
   pathReached?(id:number):boolean;
   replaceEquipment?(args:number[],state:ScriptState,randomCursor?:number):boolean;
+  dismissFollower?(id:number,state:ScriptState,randomCursor?:number):ScriptState['inventory'];
   audioChanged?(opcode:number,state:ScriptState):void;
   elapsedTime?():{hours:number;minutes:number};
   dialoguePresentation?():{timer?:number;skipPause?:boolean};
@@ -638,6 +639,11 @@ export class ScriptVM {
               return this.stop('Original skill insertion outside Rice training suffix');
             this.trainingSkills=insertSkillSlot(this.trainingSkills,b);
             record('6A original Rice skill insertion 8 into first 0/6 slot');break;
+          }
+          case 0x54:{
+            if(!this.options.worldService?.dismissFollower)return this.stop('Original dismissal needs shared party service');
+            state.inventory=this.options.worldService.dismissFollower(a,this.snapshot,this.randomCursor);
+            record('Original follower dismissal '+a);break;
           }
           case 0x61:{
             if(this.options.worldService?.replaceEquipment){

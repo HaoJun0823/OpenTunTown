@@ -1,4 +1,5 @@
-import {validateChnaParty,partyIndex,restoreParty,replacePartyEquipment,insertPartySkill,makeRecruitedSlot,type ChnaPartyState,type RecruitmentResource} from './ChnaParty.js';
+import {exchangeInventory,validateInventory,type ItemStack} from '../item/InventoryExchange.js';
+import {validateChnaParty,partyIndex,restoreParty,replacePartyEquipment,insertPartySkill,makeRecruitedSlot,dismissPartySlot,type ChnaPartyState,type RecruitmentResource,type RecruitmentOverride} from './ChnaParty.js';
 import {applyChnaPalette,createChnaPalette,type ChnaPaletteState} from './ChnaPalette.js';
 import {stepPackedMapw} from './PackedMapw.js';
 import {originalHorizontalFacingX,originalHorizontalFacing} from './OriginalHorizontalFacing.js';
@@ -86,7 +87,7 @@ export interface MapwWorldResult{
 export interface MapwWorldResources{
   loadGrid:(entry:SceneEntry)=>TileGrid;
   loadPalette?:(entry:SceneEntry)=>readonly number[];
-  recruitment?:(id:number)=>RecruitmentResource;
+  recruitment?:(id:number,override?:RecruitmentOverride)=>RecruitmentResource;
   animations:AnimationCatalog;
   validateFrame:(frame:AnimationFrame)=>void;
   randomStream?:Uint8Array;
@@ -408,7 +409,10 @@ class Draft{
   }
   /** @1FEC2: map entity lookup, distinct from party-first 1FA1B. */
   scriptPathSlot(id:number){
-    const slot=this.sec.records.findIndex((r,i)=>r.field00===id&&id!==0&&(i>=5||i===4&&!!this.state.chnaTemporaryLead||i<(this.state.chnaParty?.count??0)));
+    const slot=this.sec.records.findIndex((r,i)=>r.field00===id&&id!==0&&
+      (i>=5||i===4&&!!this.state.chnaTemporaryLead||i<(this.state.chnaParty?.count??0)));
+    // No ID whitelist: the separately held lead needs 38's native
+    // temporary record to participate in this map-only lookup.
     if(slot<0)throw new Error('Original CHNA path actor lookup miss: '+id);
     return slot;
   }
@@ -517,9 +521,20 @@ class Draft{
     if(!dest||dest.field00!==0&&dest.field08!==3||this.state.chnaTemporaryLead)
       throw new Error('Original recruitment destination is not a free follower slot');
     if(hidden(r.field08)||a.path)throw new Error('Original recruitment source hidden or moving');
-    const profile=this.res.recruitment(id);
+    if(p.count&&!p.followers)throw new Error('Original persistent follower words required');
+    const profile=this.res.recruitment(id,p.recruitmentOverrides?.[id]);
     const next=makeRecruitedSlot(profile,p.slots[slot].equipment[4]);
-    p.slots[slot]=next;p.count++;
+    p.slots[slot]=next;
+    // @207AE..2082B installs the original roster's GF and behavior;
+    // conversation/contact words in the resident roster slot are not
+    // copied from the source actor by 43. Preserve explicit original
+    // dormant words; synthetic callers without the resident array
+    // must provide a clear reserved slot.
+    const persistent=p.dormantLoad?.[slot];
+    if(!persistent&&(dest.field14||dest.field18))throw new Error('Explicit dormant follower words required');
+    (p.followers??=[]).push({id,animation:r.field16,behavior,conversation:persistent?.conversation??0,
+      contactWord:persistent?.contactWord??0,delayWord:(a.remainingDelay<<8)|r.field11});
+    p.count++;
     this.sec.prefixValues[slot]=this.sec.prefixValues[source];
     Object.assign(dest,{field00:id,field02:r.field02,signed04:r.signed04,signed05:r.signed05,
       field06:r.field06,field08:17,field11:r.field11,field12:behavior,field16:r.field16,field20:0});
@@ -531,6 +546,37 @@ class Draft{
       throw new Error('Original recruited footprint outside map');
     r.field08=3;validateChnaParty(p);
     this.events.push({kind:'party',opcode:0x43,id,slot,words:[id,behavior]});
+  }
+  dismiss(id:number,inventory:readonly ItemStack[]):ItemStack[]{
+    const p=this.state.chnaParty;
+    if(!p)throw new Error('Explicit native party registers required');
+    validateInventory(inventory);
+    if(!p.count)return inventory.map(x=>({...x}));
+    const slot=p.slots.slice(0,p.count).findIndex(s=>s.id===id);
+    // @20D76/20D9F: zero count, lookup miss or nonparty is a no-op.
+    if(slot<0)return inventory.map(x=>({...x}));
+    const {r,a}=this.actor(slot);
+    if(r.field00!==id)throw new Error('Original dismissal slot identity mismatch');
+    if(a.path||a.pathSlot!==undefined)throw new Error('Original dismissal of a leased path not migrated');
+    if(!this.res.recruitment)throw new Error('Original mutable recruitment row binding required');
+    const original=this.res.recruitment(id,p.recruitmentOverrides?.[id]);
+    if(original.skills.length!==p.slots[slot].skills.length)throw new Error('Original recruitment skill storage size mismatch');
+    let bag=inventory.map(x=>({...x}));
+    for(const item of dismissPartySlot(p,slot)){
+      const next=exchangeInventory(bag,0,item);
+      if(!next)throw new Error('Original dismissal inventory exchange failed');
+      bag=next;
+    }
+    r.field00=0;r.field08=3;
+    // @300E8 swaps all live arrays through slot3, including dormant
+    // records. This is not a respawn of the original hidden NPC.
+    for(let i=slot;i<3;i++){
+      [this.sec.records[i],this.sec.records[i+1]]=[this.sec.records[i+1],this.sec.records[i]];
+      [this.sec.prefixValues[i],this.sec.prefixValues[i+1]]=[this.sec.prefixValues[i+1],this.sec.prefixValues[i]];
+      [this.state.actors[i],this.state.actors[i+1]]=[this.state.actors[i+1],this.state.actors[i]];
+    }
+    this.events.push({kind:'party',opcode:0x54,id,slot,words:[id]});
+    return bag;
   }
   scriptCommand(slot:number,op:number,args:number[]){
     const [a,b]=args;
@@ -785,14 +831,21 @@ export class MapwWorldRuntime {
         suffix===0x544d&&args.length===5?'MT':undefined;
       if(!mode||args.some(n=>!uint(n,65535)))throw new Error('Invalid original transition suffix');
       const source=new Draft(state,this.res),destination=source.state.world.entry(raw/2);
-      if(state.chnaParty?.count||source.sec.records.slice(0,5).some(r=>r.field00)||destination.entities.records.slice(0,5).some(r=>r.field00))
-        throw new Error('CHNA transition with full packed party not migrated');
+      const count=state.chnaParty?.count??0,followers=state.chnaParty?.followers??[];
+      if(followers.length!==count||
+        source.sec.records.slice(0,count).some((r,i)=>r.field00!==followers[i].id)||
+        source.sec.records.slice(count,5).some(r=>r.field00)||
+        (destination.headerOffset!==source.entry.headerOffset&&destination.entities.records.slice(0,5).some(r=>r.field00)))
+        throw new Error('CHNA transition with unbound party slots not migrated');
       const g=this.res.loadGrid(destination),spawn=offsetToTile(g,destination.spawnOffset),dir=direction(destination.direction);
       if(g.width<40||g.height<25)throw new Error('Original transition viewport below native 40x25 bounds');
       let packedTargets=0,releasedPaths=0;
       // @15128 clears the first four live party records before pack.
       // In this projection no actual packed party member is present.
-      for(let i=0;i<4;i++){source.sec.records[i].field00=0;source.sec.records[i].field08=3;}
+      for(let i=0;i<4;i++){
+        if(source.state.actors[i].pathSlot!==undefined)releasedPaths++;
+        source.sec.records[i].field00=0;source.sec.records[i].field08=3;
+      }
       // @151A5: nonzero live targets replace the position array
       // BEFORE the original records are written. This is not a walk.
       for(let i=5;i<source.sec.records.length;i++){
@@ -835,6 +888,20 @@ export class MapwWorldRuntime {
       const next=new Draft(loaded,this.res);
       next.scriptLeadDraw(23,dir);
       if(loaded.chnaLeadHidden)next.events.splice(0,next.events.length);
+      // @148F0..14971: place each follower at the common entry
+      // anchor/direction, clear path/GF/PC, restore resident roster
+      // words. Hidden destinations use type3. Exit gathering is
+      // still a host presentation request; no fake old-map walk.
+      for(let i=0;i<count;i++){
+        const f=followers[i],r=next.sec.records[i];
+        if(!r||r.field00)throw new Error('Original destination follower slot unavailable');
+        next.sec.prefixValues[i]=destination.spawnOffset;
+        Object.assign(r,{field00:f.id,field08:loaded.chnaLeadHidden?3:17,field10:dir,
+          field11:f.delayWord&255,field12:f.behavior,field14:f.conversation,field16:f.animation,
+          field18:f.contactWord&65535,field20:0});
+        next.state.actors[i]={prepared:false,remainingDelay:f.delayWord>>>8,contactWord:f.contactWord};
+        if(!loaded.chnaLeadHidden)next.prepare(i);
+      }
       // @14A92: lead x-18, y-12, clipped to the native viewport.
       next.saveCamera(new CinematicCamera({x:Math.max(0,Math.min(g.width-40,spawn.x-18)),y:Math.max(0,Math.min(g.height-25,spawn.y-12))},{x:g.width-40,y:g.height-25}));
       writeEntitySection(next.sec);
@@ -845,6 +912,13 @@ export class MapwWorldRuntime {
         packedTargets,releasedPaths,music:mode==='TS'?'preserve':'replace',...(paletteWords?{paletteWords}:{})};
       return {kind:'advanced',state:next.state,events:[event,...next.events],slot,opcode:0x27};
     }catch(error){return {kind:'blocked',state,events:[],slot,opcode:0x27,reason:String(error)};}
+  }
+  chnaDismiss(state:MapwWorldState,id:number,inventory:readonly ItemStack[]):{result:MapwWorldResult;inventory:ItemStack[]}{
+    const slot=state.pendingScript?.slot??-1;
+    try{
+      const d=new Draft(state,this.res),bag=d.dismiss(id,inventory);writeEntitySection(d.sec);
+      return {result:{kind:'advanced',state:d.state,events:d.events,slot,opcode:0x54},inventory:bag};
+    }catch(error){return {result:{kind:'blocked',state,events:[],slot,opcode:0x54,reason:String(error)},inventory:inventory.map(x=>({...x}))};}
   }
   chnaReplaceEquipment(state:MapwWorldState,args:number[]):{result:MapwWorldResult;matched:boolean}{
     const slot=state.pendingScript?.slot??-1;
@@ -928,7 +1002,10 @@ export class MapwWorldRuntime {
       if(!state.pendingScript)throw new Error('CHNA frame requires suspended parent request');
       const d=new Draft(state,this.res);
       if(!update)return {kind:'advanced',state:d.state,events:d.events,slot};
-      if(d.sec.records.slice(0,d.state.chnaTemporaryLead?4:5).some(r=>r.field00))throw new Error('CHNA full party sweep not migrated');
+      const count=d.state.chnaParty?.count??0;
+      if(d.sec.records.slice(0,count).some((r,i)=>r.field00!==d.state.chnaParty!.slots[i].id)||
+         d.sec.records.slice(count,d.state.chnaTemporaryLead?4:5).some(r=>r.field00))
+        throw new Error('CHNA unbound packed party slots not migrated');
       const phase=d.state.chnaSweepPhase;
       if(phase===undefined||phase>=24&&!d.state.packedSweeps)throw new Error('CHNA native packed-map callback needs explicit phase and scheduler');
       const parent=d.state.pendingScript,continuation=d.state.resumeProximity;
@@ -1109,8 +1186,9 @@ export class MapwWorldRuntime {
    * unimplemented service. A caller may explicitly test a subset.
    * Original global 25-sweep callbacks are not yet implemented. */
   sweep(state:MapwWorldState,slots?:readonly number[]){
-    const list=slots??state.actors.map((_,i)=>i).filter(i=>i>=5);
-    if(list.some((n,i)=>!uint(n,state.actors.length-1)||n<5||i>0&&n<=list[i-1]))throw new Error('Invalid slot-ordered sweep');
+    const count=state.chnaParty?.count??0,allowed=(n:number)=>n<count||n>=5;
+    const list=slots??state.actors.map((_,i)=>i).filter(allowed);
+    if(list.some((n,i)=>!uint(n,state.actors.length-1)||!allowed(n)||i>0&&n<=list[i-1]))throw new Error('Invalid slot-ordered sweep');
     let current=state;const results:MapwWorldResult[]=[];
     for(const slot of list){
       const q=this.tick(current,slot);

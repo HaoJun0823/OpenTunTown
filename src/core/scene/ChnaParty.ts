@@ -14,7 +14,19 @@ export interface ChnaPartySlot{
  level:number;experience:number;base:number[];calculated:number[];
  actionId:number;effectMask:number;field6D871:number;field6D8AD:number;
 }
-export interface ChnaPartyState{count:number;slots:ChnaPartySlot[];creativePoints:number}
+export interface FollowerLoadWords{
+ id:number;animation:number;behavior:number;conversation:number;contactWord:number;delayWord:number;
+}
+export interface RecruitmentOverride{level:number;experience:number;skills:number[]}
+export interface ChnaPartyState{
+ count:number;slots:ChnaPartySlot[];creativePoints:number;
+ /** Known original persistent follower words, in active roster order. */
+ followers?:FollowerLoadWords[];
+ /** Original five resident conversation/contact words, including dormant slots. */
+ dormantLoad?:{conversation:number;contactWord:number}[];
+ /** Mutable original recruitment-table rows, keyed by original ID. */
+ recruitmentOverrides?:Record<string,RecruitmentOverride>;
+}
 const uint=(n:number,max=0xffffffff)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
 export function validateChnaParty(p:ChnaPartyState){
  if(!uint(p.count,4)||p.slots.length!==5||!uint(p.creativePoints))throw new Error('Invalid original party registers');
@@ -25,6 +37,18 @@ export function validateChnaParty(p:ChnaPartyState){
  }
  const ids=[...p.slots.slice(0,p.count),p.slots[4]].map(s=>s.id);
  if(ids.includes(0)||new Set(ids).size!==ids.length)throw new Error('Invalid active party identity');
+ if(p.followers&&(p.followers.length!==p.count||p.followers.some((f,i)=>f.id!==p.slots[i].id||
+   ![f.animation,f.behavior,f.conversation,f.delayWord].every(n=>uint(n,65535))||!uint(f.contactWord))))
+   throw new Error('Invalid original persistent follower load words');
+ if(p.dormantLoad&&(p.dormantLoad.length!==5||p.dormantLoad.some(x=>!uint(x.conversation,65535)||!uint(x.contactWord))))
+   throw new Error('Invalid original dormant follower words');
+ if(p.followers&&p.dormantLoad&&p.followers.some((f,i)=>f.conversation!==p.dormantLoad![i].conversation||f.contactWord!==p.dormantLoad![i].contactWord))
+   throw new Error('Original resident roster load words disagree');
+ for(const [id,r] of Object.entries(p.recruitmentOverrides??{})){
+  if(!uint(Number(id),65534)||!Number(id)||!uint(r.level,65535)||!r.level||
+   !uint(r.experience,65535)||!r.skills.length||r.skills.length>64||r.skills.some(n=>!uint(n,65534)))
+   throw new Error('Invalid original mutable recruitment row');
+ }
 }
 /** Read known original SM numeric arrays. The explicit roster count
  * is checked against scene binding by the world service, not guessed
@@ -42,7 +66,17 @@ export function readPartyRegisters(sm:Uint8Array,skillsBySlot:readonly (readonly
    calculated:[get(0x6d911),get(0x6d925),get(0x6d939)],actionId:get(0x6d885),effectMask:get(0x65559),
    field6D871:get(0x6d871),field6D8AD:get(0x6d8ad)};
  });
- const p={count:word(0x6d7cd),slots,creativePoints:word(0x6ca1a)};validateChnaParty(p);return p;
+ const count=word(0x6d7cd);
+ if(!uint(count,4))throw new Error('Invalid original follower count');
+ const followers=Array.from({length:count},(_,i)=>{
+   const o=word(0x6d7d1+4*i);
+   // The numerical projection uses the confirmed identity order.
+   if(o!==4*i)throw new Error('Nonidentity original roster index not migrated');
+   return {id:word(0x6d80d+o),animation:word(0x6d821+o),behavior:word(0x6d85d+o),
+     conversation:word(0x6d7e5+o),contactWord:word(0x6d7f9+o),delayWord:word(0x6d835+o)};
+ });
+ const dormantLoad=Array.from({length:5},(_,i)=>({conversation:word(0x6d7e5+4*i),contactWord:word(0x6d7f9+4*i)}));
+ const p={count,slots,creativePoints:word(0x6ca1a),followers,dormantLoad};validateChnaParty(p);return p;
 }
 export function partyIndex(p:ChnaPartyState,id:number){
  if(p.slots[4].id===id)return 4;
@@ -68,9 +102,11 @@ export class RecruitmentCatalog{
   for(const row of readRecruitmentRows(sm))this.rows.set(row.entityId,row);
  }
  get ids(){return [...this.rows.keys()];}
- profile(id:number):RecruitmentResource{
+ profile(id:number,override?:RecruitmentOverride):RecruitmentResource{
   const row=this.rows.get(id);if(!row)throw new Error('Original recruitment row missing: '+id);
-  return {profile:projectRecruitmentSeed(row,this.growth,this.items),skills:row.skillSlots.slice()};
+  if(override&&override.skills.length!==row.skillSlots.length)throw new Error('Original recruitment skill storage size changed');
+  return {profile:projectRecruitmentSeed(override?{...row,level:override.level,experience:override.experience}:row,this.growth,this.items),
+    skills:(override?.skills??row.skillSlots).slice()};
  }
 }
 export function makeRecruitedSlot(r:RecruitmentResource,previousFifth:number):ChnaPartySlot{
@@ -78,4 +114,22 @@ export function makeRecruitedSlot(r:RecruitmentResource,previousFifth:number):Ch
  return {id:p.entityId,hp:p.hp,maxHp:p.maxHp,mp:p.mp,maxMp:p.maxMp,equipment:[...p.equipment,previousFifth],skills:r.skills.slice(),
    level:p.level,experience:p.experience,base:p.base.slice(),calculated:p.calculated.slice(),actionId:p.actionId,
    effectMask:p.effectMask,field6D871:p.field6D871,field6D8AD:p.field6D8AD};
+}
+
+/** @20DDD..20E78: retain level/experience in the mutable recruitment
+ * row, compact active numeric slots. The native 25 parallel arrays
+ * copy through slot4 for removals before slot3; slot4 stays unchanged.
+ * Return items separately: the caller performs the bag transaction. */
+export function dismissPartySlot(p:ChnaPartyState,slot:number):number[]{
+ if(!uint(slot,3)||slot>=p.count||!p.followers)throw new Error('Original dismissal requires bound follower roster');
+ const old=p.slots[slot];
+ const equipment=old.equipment.slice(0,4);
+ if(!old.skills.length)throw new Error('Original mutable recruitment skill storage required');
+ (p.recruitmentOverrides??={})[old.id]={level:old.level&65535,experience:old.experience&65535,skills:old.skills.slice()};
+ if(slot<3)for(let i=slot;i<4;i++){
+   p.slots[i]=structuredClone(p.slots[i+1]);
+   if(p.dormantLoad)p.dormantLoad[i]={...p.dormantLoad[i+1]};
+ }
+ p.followers.splice(slot,1);p.count--;
+ validateChnaParty(p);return equipment;
 }

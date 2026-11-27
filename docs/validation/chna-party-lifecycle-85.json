@@ -1,0 +1,907 @@
+{
+  "scope": "Original raw recruit/load/remove operands and actual map/GF/ORC/SM resources; explicit isolated fixture, not natural plot or complete DOS differential",
+  "recruits": [
+    {
+      "offset": 54881,
+      "args": [
+        26,
+        390
+      ],
+      "roster": [
+        26
+      ]
+    },
+    {
+      "offset": 54887,
+      "args": [
+        11,
+        236
+      ],
+      "roster": [
+        26,
+        11
+      ]
+    },
+    {
+      "offset": 54893,
+      "args": [
+        397,
+        237
+      ],
+      "roster": [
+        26,
+        11,
+        397
+      ]
+    },
+    {
+      "offset": 54899,
+      "args": [
+        358,
+        235
+      ],
+      "roster": [
+        26,
+        11,
+        397,
+        358
+      ]
+    }
+  ],
+  "load": {
+    "chapter": 7,
+    "offset": 54973,
+    "args": [
+      1062
+    ],
+    "event": {
+      "kind": "scene-load",
+      "from": 552,
+      "to": 531,
+      "raw": 1062,
+      "mode": "ordinary",
+      "sourceHeader": 98166,
+      "destinationHeader": 98516,
+      "sceneChapter": 2,
+      "spawn": 528,
+      "direction": 6,
+      "hiddenLead": false,
+      "exitPresentation": true,
+      "packedTargets": 0,
+      "releasedPaths": 0,
+      "music": "replace"
+    },
+    "roster": [
+      26,
+      11,
+      397,
+      358
+    ],
+    "positions": [
+      528,
+      528,
+      528,
+      528
+    ],
+    "types": [
+      17,
+      17,
+      17,
+      17
+    ]
+  },
+  "removals": [
+    {
+      "chapter": 11,
+      "offset": 52314,
+      "id": 397,
+      "index": 2,
+      "roster": [
+        26,
+        11,
+        358
+      ],
+      "bag": [
+        {
+          "id": 151,
+          "count": 99
+        },
+        {
+          "id": 218,
+          "count": 1
+        }
+      ],
+      "override": {
+        "level": 18,
+        "experience": 401,
+        "skills": [
+          114,
+          0
+        ]
+      }
+    },
+    {
+      "chapter": 11,
+      "offset": 53580,
+      "id": 11,
+      "index": 1,
+      "roster": [
+        26,
+        358
+      ],
+      "bag": [
+        {
+          "id": 151,
+          "count": 99
+        },
+        {
+          "id": 218,
+          "count": 2
+        }
+      ],
+      "override": {
+        "level": 18,
+        "experience": 401,
+        "skills": [
+          113,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "chapter": 11,
+      "offset": 53576,
+      "id": 358,
+      "index": 1,
+      "roster": [
+        26
+      ],
+      "bag": [
+        {
+          "id": 151,
+          "count": 99
+        },
+        {
+          "id": 218,
+          "count": 3
+        }
+      ],
+      "override": {
+        "level": 17,
+        "experience": 371,
+        "skills": [
+          115,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "chapter": 11,
+      "offset": 36659,
+      "id": 26,
+      "index": 0,
+      "roster": [],
+      "bag": [
+        {
+          "id": 151,
+          "count": 99
+        },
+        {
+          "id": 218,
+          "count": 4
+        }
+      ],
+      "override": {
+        "level": 13,
+        "experience": 241,
+        "skills": [
+          108,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "finalBag": [
+    {
+      "id": 151,
+      "count": 99
+    },
+    {
+      "id": 218,
+      "count": 4
+    }
+  ],
+  "follow": {
+    "ticks": 120,
+    "steps": [
+      {
+        "result": "delay",
+        "position": 19992,
+        "moves": 0
+      },
+      {
+        "result": "delay",
+        "position": 19992,
+        "moves": 0
+      },
+      {
+        "result": "delay",
+        "position": 19992,
+        "moves": 0
+      },
+      {
+        "result": "advanced",
+        "opcode": 11,
+        "position": 19992,
+        "moves": 0
+      },
+      {
+        "result": "delay",
+        "position": 19992,
+        "moves": 0
+      },
+      {
+        "result": "delay",
+        "position": 19992,
+        "moves": 0
+      },
+      {
+        "result": "delay",
+        "position": 19992,
+        "moves": 0
+      },
+      {
+        "result": "advanced",
+        "opcode": 11,
+        "position": 19992,
+        "moves": 0
+      },
+      {
+        "result": "advanced",
+        "opcode": 19,
+        "position": 19992,
+        "moves": 0
+      },
+      {
+        "result": "delay",
+        "position": 19992,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22728,
+        "moves": 20
+      },
+      {
+        "result": "delay",
+        "position": 22728,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22684,
+        "moves": 11
+      },
+      {
+        "result": "delay",
+        "position": 22684,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22680,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22680,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22676,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22676,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22672,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22672,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22668,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22668,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22664,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22664,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22660,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22660,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22656,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22656,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22652,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22652,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22648,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22648,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22644,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22644,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22640,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22640,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22636,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22636,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22632,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22632,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22628,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22628,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22624,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22624,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22620,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22620,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22616,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22616,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22612,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22612,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22608,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22608,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22604,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22604,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22600,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22600,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22596,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22596,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22592,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22592,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22588,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22588,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22584,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22584,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22580,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22580,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22576,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22576,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22572,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22572,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22568,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22568,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22564,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22564,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22560,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22560,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22556,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22556,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22552,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22552,
+        "moves": 0
+      },
+      {
+        "result": "waiting",
+        "opcode": 28,
+        "position": 22548,
+        "moves": 1
+      },
+      {
+        "result": "delay",
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "advanced",
+        "opcode": 28,
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "delay",
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "advanced",
+        "opcode": 11,
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "delay",
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "advanced",
+        "opcode": 11,
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "advanced",
+        "opcode": 2,
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "delay",
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "advanced",
+        "opcode": 2,
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "delay",
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "advanced",
+        "opcode": 2,
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "delay",
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "advanced",
+        "opcode": 2,
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "delay",
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "advanced",
+        "opcode": 2,
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "delay",
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "advanced",
+        "opcode": 2,
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "delay",
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "advanced",
+        "opcode": 2,
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "delay",
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "advanced",
+        "opcode": 2,
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "delay",
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "advanced",
+        "opcode": 2,
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "delay",
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "advanced",
+        "opcode": 2,
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "delay",
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "advanced",
+        "opcode": 11,
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "delay",
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "advanced",
+        "opcode": 2,
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "delay",
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "advanced",
+        "opcode": 2,
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "delay",
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "advanced",
+        "opcode": 2,
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "delay",
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "advanced",
+        "opcode": 2,
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "delay",
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "advanced",
+        "opcode": 2,
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "delay",
+        "position": 22548,
+        "moves": 0
+      },
+      {
+        "result": "advanced",
+        "opcode": 2,
+        "position": 22548,
+        "moves": 0
+      }
+    ],
+    "moveCount": 65
+  },
+  "rejoin": {
+    "id": 435,
+    "level": 2,
+    "experience": 10,
+    "hp": 21,
+    "mp": 5,
+    "skills": [
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

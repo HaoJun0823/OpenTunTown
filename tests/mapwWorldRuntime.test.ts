@@ -650,11 +650,13 @@ describe('Native CHNA five-slot party and presentation services',()=>{
    expect(record(q.state,0).field08).toBe(17);expect(record(q.state,5).field08).toBe(3);
    expect(offset(q.state,0)).toBe(offset(s,5));expect(record(s,5).field08).toBe(0);expect(s.chnaParty).toBe(undefined);
  });
- it('does not duplicate an existing member and blocks unknown actor or unsupported party sweep',()=>{
+ it('does not duplicate an existing member, rejects unknown actor, and dispatches a bound follower',()=>{
    const {vm}=fixture([0x43,7,1,0x43,7,1,0x4040]);expect(vm.run().kind).toBe('end');expect(vm.worldDraft.chnaParty?.count).toBe(1);
    const {rt,s}=fixture([0x4040]),q=rt.seedChna(s,player,undefined,0,{party:party()});
    const bad=rt.chnaCommand(q,5,0x43,[99,1]);expect(bad.kind).toBe('blocked');expect(bad.state).toBe(q);
-   const a=rt.chnaCommand(q,5,0x43,[7,1]);expect(rt.chnaFrame(a.state,true).kind).toBe('blocked');
+   const a=rt.chnaCommand(q,5,0x43,[7,1]);expect(a.kind).toBe('advanced');
+   const b=rt.chnaFrame(a.state,true);expect(b.kind).toBe('advanced');
+   expect(record(b.state,0).field12).toBe(0);expect(record(a.state,0).field12).toBe(1);
  });
  it('restores all five original numeric slots, including inactive slots, with no fabricated experience',()=>{
    const {vm}=fixture([0x6b,0x4040]);expect(vm.run().kind).toBe('end');const q=vm.finish().world.state.chnaParty!;
@@ -669,6 +671,62 @@ describe('Native CHNA five-slot party and presentation services',()=>{
    expect(seed.chnaParty?.slots[4].equipment).toEqual([151,218,6,6,0]);
    const ch=new Map([[0,chapter78([[0x61,1,999,6,1,0x0b,99,1,0x4040],[0x0b,42,1,0x4040]])]]);
    const vm=new ChnaWorldSession(rt,s,ch,createScriptState(),{player,party:party()});expect(vm.run().kind).toBe('end');expect(vm.scriptDraft.flags).toEqual([42]);
+ });
+ it('executes 54 through the shared VM, compacts active slots, and retains the original mutable row',()=>{
+   const {rt,s}=fixture([0x4040]);
+   const chapters=script78([0x43,7,1,0x43,8,1,0x6a,7,12,0x61,7,6,151,0,0x54,7,0x4040]);
+   const initial=createScriptState();initial.inventory=[{id:151,count:98}];
+   const vm=new ChnaWorldSession(rt,s,chapters,initial,{player,party:party()});
+   expect(vm.run().kind).toBe('end');const q=vm.finish();
+   expect(q.world.kind).toBe('advanced');expect(q.script?.inventory).toEqual([{id:151,count:99}]);
+   const p=q.world.state.chnaParty!;
+   expect(p.count).toBe(1);expect(p.slots[0].id).toBe(8);expect(p.followers?.map(x=>x.id)).toEqual([8]);
+   expect(record(q.world.state,0).field00).toBe(8);expect(record(q.world.state,1).field00).toBe(0);
+   expect(p.recruitmentOverrides?.[7]).toEqual({level:2,experience:8,skills:[11,12,6]});
+   expect(record(s,5).field08).toBe(0);expect(initial.inventory).toEqual([{id:151,count:98}]);
+ });
+ it('leaves source, equipment and bag unchanged when native dismissal cannot fit inventory',()=>{
+   const {rt,s}=fixture([0x4040]),a=rt.seedChna(s,player,undefined,0,{party:party()});
+   const recruited=rt.chnaCommand(a,5,0x43,[7,1]);expect(recruited.kind).toBe('advanced');
+   const st=recruited.state;st.chnaParty!.slots[0].equipment[0]=500;
+   const bag=Array.from({length:293},(_,i)=>({id:1000+i,count:1}));
+   const before=st.world.exportEdits(),q=rt.chnaDismiss(st,7,bag);
+   expect(q.result.kind).toBe('blocked');expect(q.result.state).toBe(st);expect(q.inventory).toEqual(bag);
+   expect(st.chnaParty?.count).toBe(1);expect(st.chnaParty?.recruitmentOverrides).toBe(undefined);expect(st.world.exportEdits()).toEqual(before);
+ });
+ it('does not fabricate a path release in 54; returns no-op for a nonmember',()=>{
+   const {rt,s}=fixture([0x4040]),a=rt.seedChna(s,player,undefined,0,{party:party()});
+   const recruited=rt.chnaCommand(a,5,0x43,[7,1]);expect(recruited.kind).toBe('advanced');
+   const st=recruited.state;
+   const missing=rt.chnaDismiss(st,99,[]);expect(missing.result.kind).toBe('advanced');expect(missing.result.state.chnaParty?.count).toBe(1);
+   const q=rt.chnaCommand(st,5,0x52,[7,pos(5,2),0]);expect(q.kind).toBe('advanced');expect(q.state.actors[0].pathSlot).toBe(0);
+   const b=rt.chnaDismiss(q.state,7,[]);expect(b.result.kind).toBe('blocked');expect(b.result.state).toBe(q.state);
+ });
+ it('reloads persistent roster words instead of live GF/PC/path across ordinary and hidden destinations',()=>{
+   const wide:TileGrid={width:80,height:40,dataOffset:20,cells:new Uint32Array(3200)};
+   const at=(x:number,y:number)=>20+4*(y*80+x);
+   for(const flags of [0x2000,0x8000]){
+     const world=new SceneWorld(catalog({sceneTransition:true,destinationFlags:flags}));
+     const globals:MapwGlobals={flags:[],variables:Array(15).fill(0),worldTime:{hour:10,minute:0},elapsedTime:{hours:0,minutes:0},mapFlags:0,palette:{base:[128,128,128],target:[128,128,128],transition:0}};
+     const rt=new MapwWorldRuntime(new MapwVM(archive([1])),{loadGrid:()=>wide,animations:animation(),validateFrame:()=>{},recruitment:profile});
+     const source=rt.create(world,4,globals,{offset:at(20,13),width:1,height:1},{viewportX:0});
+     source.pendingScript={scene:4,slot:5,reference:0,cause:'instruction'};
+     const seed=rt.seedChna(source,player,undefined,0,{party:party()});
+     const a=rt.chnaCommand(seed,5,0x43,[7,1]);expect(a.kind).toBe('advanced');
+     const b=rt.chnaCommand(a.state,5,0x43,[8,1]);expect(b.kind).toBe('advanced');
+     const c=rt.chnaCommand(b.state,5,0x1c,[7,2]);expect(c.kind).toBe('advanced');
+     const d=rt.chnaCommand(c.state,5,0x52,[7,at(25,2),0]);expect(d.kind).toBe('advanced');
+     expect(d.state.actors[0].pathSlot).toBe(0);
+     const q=rt.chnaTransition(d.state,[12]);expect(q.kind).toBe('advanced');
+     expect(q.state.chnaParty?.followers?.map(x=>x.id)).toEqual([7,8]);
+     expect(q.state.world.entry(4).entities.records.slice(0,4).map(r=>r.field00)).toEqual([0,0,0,0]);
+     expect(q.state.world.entry(6).entities.records.slice(0,2).map(r=>[r.field00,r.field08,r.field10,r.field12,r.field16,r.field20])).toEqual([[7,flags&0x8000?3:17,4,1,1,0],[8,flags&0x8000?3:17,4,1,1,0]]);
+     expect(q.state.world.entry(6).entities.prefixValues.slice(0,2)).toEqual([at(61,27),at(61,27)]);
+     expect(q.state.actors[0].pathSlot).toBe(undefined);expect(d.state.actors[0].pathSlot).toBe(0);
+     const ev=q.events.find(e=>e.kind==='scene-load');
+     if(!ev||ev.kind!=='scene-load')throw new Error('Missing original load event');
+     expect(ev.releasedPaths).toBe(1);
+   }
  });
  it('translates timing and palette words, issues explicit fade/cursor/music presentation requests',()=>{
    const {vm}=fixture([7,33,8,1,2,3,0x44,64,128,256,0x45,128,100,80,7,0x4e,0x4d,0x26,0x2c,0x4040]);

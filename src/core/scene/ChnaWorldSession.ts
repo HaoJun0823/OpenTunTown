@@ -63,6 +63,9 @@ export class ChnaWorldSession{
         this.staged={...this.staged,chnaAudio:structuredClone(s.audio)};
         this.history.push({kind:'presentation-request',opcode:op,words:s.audio.current.slice(),service:'music-configure'});
       },
+      dismissFollower:(id,s,rng)=>{
+        const q=runtime.chnaDismiss(sync(s,rng),id,s.inventory);accept(q.result);return q.inventory;
+      },
       replaceEquipment:(args,s,rng)=>{
         const q=runtime.chnaReplaceEquipment(sync(s,rng),args);accept(q.result);return q.matched;
       },

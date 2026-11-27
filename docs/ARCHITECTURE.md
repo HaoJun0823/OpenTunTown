@@ -1,4 +1,4 @@
-# 架构契约（Batch 84）
+# 架构契约（Batch 85）
 
 ## 目标与依赖
 
@@ -78,3 +78,6 @@ PackedMapw独立实现原1E80A/1E8E7分派，按MAPA第三原头目录执行，�
 
 ## Batch 84 通用队伍数值与辅助请求
 ChnaParty解析原五槽数值、DOMO招募行+ORC成长+MAPZ装备；ChnaWorldSession共享招募、技能/装备/CP/恢复及期望音频配置。宿主请求明确记录，不代表实际播放。原full party sweep/转场仍拒绝；原通用战斗及玩家入口需接入。详见 MIGRATION-84.md 与 PROJECT_REVIEW-84.md。
+
+## Batch 85 原队伍持久化与离队
+ChnaPartyState分离五槽数值、resident follower load words及可变招募行。MapwWorldRuntime按active roster+非队伍槽序执行原MAPW，原27清源槽并按148F0重建目的跟随者（原spawn/dir、type17或3、GF/行为/对话/接触/延迟，PC清零）。54独立世界+背包事务、原装备返还、数值槽压缩、可变招募行保存；路径已占用的离队明确拒绝，原代码未见pool释放。完整lead/临时槽/嵌套/战斗仍待迁移。engine/legacy分支契约见 ADR-008。

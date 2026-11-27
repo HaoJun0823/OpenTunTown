@@ -1,3 +1,5 @@
+import type {OrdinaryVictoryPlan} from './ChnaBattleSession.js';
+import {restoreBattleClockControl} from '../time/WorldRecoveryClock.js';
 import {tickWorldRecovery,type RecoveryPulse,type WorldRecoveryClock} from '../time/WorldRecoveryClock.js';
 import {exchangeInventory,validateInventory,type ItemStack} from '../item/InventoryExchange.js';
 import {validateChnaParty,partyIndex,restoreParty,replacePartyEquipment,insertPartySkill,makeRecruitedSlot,dismissPartySlot,type ChnaPartyState,type RecruitmentResource,type RecruitmentOverride} from './ChnaParty.js';
@@ -70,6 +72,9 @@ export type MapwWorldEvent=
   |{kind:'clock';source:'chna-60'|'main-frame';before:WorldRecoveryClock;after:WorldRecoveryClock;pulse?:RecoveryPulse}
   |{kind:'palette';opcode:number;words:number[]}
   |{kind:'party';opcode:number;id?:number;slot?:number;words:number[]}
+  |{kind:'battle-presentation';opcode:0x1c|0x56;id:number;animation:number;advances:number}
+  |{kind:'battle-result';encounter:number;outcome:1|2;phase:'resolved'|'prepared'|'restored';actions:number;rngCursor:number}
+
   |{kind:'presentation-request';opcode:number;words:number[];service:'fade-refresh'|'cursor-hud'|'music-release'|'music-configure'|'sample-release'}
   |{kind:'scene-load';from:number;to:number;raw:number;mode:'ordinary'|'GO'|'BN'|'TS'|'MT';sourceHeader:number;destinationHeader:number;sceneChapter:number;spawn:number;direction:number;hiddenLead:boolean;exitPresentation:boolean;packedTargets:number;releasedPaths:number;music:'replace'|'preserve';paletteWords?:number[]}
   |{kind:'type';slot:number;type:number}
@@ -949,6 +954,53 @@ export class MapwWorldRuntime {
         packedTargets,releasedPaths,music:mode==='TS'?'preserve':'replace',...(paletteWords?{paletteWords}:{})};
       return {kind:'advanced',state:next.state,events:[event,...next.events],slot,opcode:0x27};
     }catch(error){return {kind:'blocked',state,events:[],slot,opcode:0x27,reason:String(error)};}
+  }
+  /** Ordinary numeric restoration after 46/48. Preserves the
+   * battle-entry world rather than installing transient battle
+   * actors. Projects known final anchors and enemy hiding; no
+   * intermediate battle/reward movement or DOS array copy implied. */
+  restoreOrdinaryVictory(state:MapwWorldState,plan:OrdinaryVictoryPlan):MapwWorldResult{
+    const slot=state.pendingScript?.slot??-1;
+    try{
+      const d=new Draft(state,this.res),p=d.state.chnaParty,lead=d.state.leader,c=d.state.chnaControls;
+      if(!p||!lead||!c||!d.state.chnaLead||d.state.chnaTemporaryLead||state.entryId!==plan.sceneId||
+         plan.party.count!==p.count||plan.party.slots.some((s,i)=>s.id!==p.slots[i].id))
+        throw new Error('Original victory restoration roster mismatch');
+      const r=plan.settlement;
+      if(r.outcome!==2||!r.reward||r.encounterId!==plan.encounterId||r.sceneId!==plan.sceneId)
+        throw new Error('Original victory settlement mismatch');
+      direction(plan.direction);
+      for(const enemy of r.enemyReset){
+        const i=enemy.sceneEntityIndex;
+        if(i===undefined||i<5||d.sec.records[i]?.field00!==enemy.entityId||!enemy.type3OnVictory)
+          throw new Error('Original victory enemy binding mismatch');
+        const a=d.state.actors[i];d.release(a);delete a.target;
+        d.sec.records[i].field08=3;d.events.push({kind:'type',slot:i,type:3});
+      }
+      d.state.chnaParty=structuredClone(plan.party);
+      for(let i=0;i<p.count;i++){
+        const {r,a}=d.actor(i),target=plan.positions[i],pos=offsetToTile(d.grid,target);
+        const from=d.sec.prefixValues[i];d.release(a);delete a.target;delete a.variant;
+        d.sec.prefixValues[i]=target;r.field08=17;r.field10=plan.direction;
+        // Native @348B6/@348C1 recalculates equipment and restores
+        // map GF from the original resident/animation binding.
+        // Known map GF is retained; no battle frame is persisted.
+        d.draw(i,r.field10,true);
+        const g=d.footprint(i);if(pos.x+g.width>d.grid.width||pos.y+g.height>d.grid.height)
+          throw new Error('Original victory follower footprint outside map');
+        if(from!==target)d.events.push({kind:'place',slot:i,from,to:target,reason:'explicit-target'});
+      }
+      lead.offset=plan.positions[4];offsetToTile(d.grid,lead.offset);
+      d.scriptLeadDraw(23,plan.direction);
+      const pos=offsetToTile(d.grid,lead.offset);
+      d.saveCamera(new CinematicCamera({x:Math.max(0,Math.min(d.grid.width-40,pos.x-18)),y:Math.max(0,Math.min(d.grid.height-25,pos.y-12))},
+        {x:Math.max(0,d.grid.width-40),y:Math.max(0,d.grid.height-25)}));
+      c.control=restoreBattleClockControl(c.control,plan.capturedControl);
+      d.state.randomCursor=state.randomCursor??r.rngCursor;
+      writeEntitySection(d.sec);
+      d.events.push({kind:'battle-result',encounter:r.encounterId,outcome:2,phase:'restored',actions:r.actions,rngCursor:r.rngCursor});
+      return {kind:'advanced',state:d.state,events:d.events,slot,opcode:0x48};
+    }catch(error){return {kind:'blocked',state,events:[],slot,opcode:0x48,reason:String(error)};}
   }
   /** Fresh room entry with resident SM roster registers. Use only
    * for a newly activated room; live-save geometry/cursors need a

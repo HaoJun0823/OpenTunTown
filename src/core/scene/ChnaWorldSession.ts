@@ -1,3 +1,4 @@
+import {ChnaBattleSession,type SharedBattleResources,type OrdinaryVictoryPlan} from './ChnaBattleSession.js';
 import {ScriptVM,cloneScriptState,type ScriptState,type VMEvent,type ChnaWorldService} from '../script/ScriptVM.js';
 import {resolveScriptId,type ChapterScripts} from '../script/ChapterScripts.js';
 import {MapwWorldRuntime,type MapwWorldState,type MapwWorldEvent,type MapwWorldResult,type ChnaLeadPose} from './MapwWorldRuntime.js';
@@ -10,6 +11,10 @@ export class ChnaWorldSession{
   private readonly machine:ScriptVM;
   private readonly history:MapwWorldEvent[]=[];
   private committed=false;
+  private combat?:ChnaBattleSession;
+  private combatPhase?:'running'|'resolved'|'prepared';
+  private victory?:OrdinaryVictoryPlan;
+
   constructor(private readonly runtime:MapwWorldRuntime,private readonly source:MapwWorldState,
     chapters:ReadonlyMap<number,ChapterScripts>,script:ScriptState,seed:{player?:ChnaLeadPose;camera?:{x:number;y:number};sweepPhase?:number;packedSweeps?:true;controls?:MapwWorldState['chnaControls'];elapsedSubtick?:number;worldSubtick?:number;paletteEffects?:true;party?:MapwWorldState['chnaParty'];presentation?:MapwWorldState['chnaPresentation'];mediaState?:{mode:number;currentCode:number;acceptedCode:number}}={}){
     const request=source.pendingScript;if(!request||request.scene!==source.entryId||request.slot<5)
@@ -26,11 +31,15 @@ export class ChnaWorldSession{
       if(q.kind==='blocked')throw new Error(q.reason);
       this.staged=q.state;this.history.push(...q.events);
     };
+    const requireRestored=()=>{
+      if(this.combatPhase)throw new Error('Original battle restoration must finish before world services');
+    };
     const current=()=>this.staged.world.entry(this.staged.entryId);
     const service:ChnaWorldService={
       get sceneId(){return current().id;},
       get sceneChapter(){return current().headerByte14;},
       transition:(args,s,rng)=>{
+        requireRestored();
         accept(runtime.chnaTransition(sync(s,rng),args));
         const entry=current();
         if(args[1]===0x5354)return {};
@@ -41,12 +50,52 @@ export class ChnaWorldSession{
       },
       command:(op,args,s,rng)=>{
         if(!CHNA_SHARED_OPS.includes(op))return undefined;
+        if(this.combatPhase==='resolved'||this.combatPhase==='prepared'){
+          if(op===0x1c||op===0x56){
+            const q=this.combat!.presentation(op,args);
+            if(q)this.history.push({kind:'battle-presentation',opcode:op,...q});
+            return 'Original battle actor GF presentation request';
+          }
+          // The known music/sample release registers are independent
+          // of battle actor geometry. Other world operations stay blocked.
+          if(op!==0x2c&&op!==0x2e)requireRestored();
+        }else requireRestored();
         if(op!==0x0f&&op!==0x1e)accept(runtime.chnaCommand(sync(s,rng),request.slot,op,args));
         return 'Original shared CHNA 0x'+op.toString(16);
       },
       frame:(update,s,rng)=>{
+        requireRestored();
         accept(runtime.chnaFrame(sync(s,rng),update));
         return {flags:this.staged.globals.flags.slice(),variables:this.staged.globals.variables.slice(),randomCursor:this.staged.randomCursor};
+      },
+      completedBattle:req=>{
+        const b=this.combat;
+        if(!b||this.combatPhase!=='running'||JSON.stringify(b.request)!==JSON.stringify(req))
+          throw new Error('Original battle owner/request mismatch');
+        const r=b.result();
+        if(!r.inventoryAfter)throw new Error('Original carried inventory result missing');
+        this.combatPhase='resolved';
+        this.staged={...this.staged,randomCursor:r.rngCursor,
+          chnaControls:{...this.staged.chnaControls!,control:this.staged.chnaControls!.control|0x14}};
+        this.history.push({kind:'battle-result',encounter:r.encounterId,outcome:r.outcome,phase:'resolved',actions:r.actions,rngCursor:r.rngCursor});
+        return {outcome:r.outcome,inventory:r.inventoryAfter,rngCursor:r.rngCursor};
+      },
+      battleReward:(op,s,rng)=>{
+        const b=this.combat;
+        if(!b)throw new Error('Original shared victory required');
+        if(op===0x46){
+          if(this.combatPhase!=='resolved')throw new Error('Original reward preparation must occur once');
+          this.victory=b.victoryPlan();this.combatPhase='prepared';
+          const r=this.victory.settlement;
+          this.history.push({kind:'battle-result',encounter:r.encounterId,outcome:2,phase:'prepared',actions:r.actions,rngCursor:r.rngCursor});
+          return s.money;
+        }
+        if(this.combatPhase!=='prepared'||!this.victory)throw new Error('Original 48 requires 46');
+        const money=s.money+this.victory.settlement.reward!.money;
+        if(money>99999)throw new Error('Original monetary reward exceeds supported Web range');
+        accept(runtime.restoreOrdinaryVictory(sync(s,rng),this.victory));
+        this.combat=undefined;this.combatPhase=undefined;this.victory=undefined;
+        return money;
       },
       worldTime:()=>({...this.staged.globals.worldTime}),
       elapsedTime:()=>({...this.staged.globals.elapsedTime}),
@@ -65,9 +114,11 @@ export class ChnaWorldSession{
         this.history.push({kind:'presentation-request',opcode:op,words:s.audio.current.slice(),service:'music-configure'});
       },
       dismissFollower:(id,s,rng)=>{
+        requireRestored();
         const q=runtime.chnaDismiss(sync(s,rng),id,s.inventory);accept(q.result);return q.inventory;
       },
       replaceEquipment:(args,s,rng)=>{
+        requireRestored();
         const q=runtime.chnaReplaceEquipment(sync(s,rng),args);accept(q.result);return q.matched;
       },
       pathReached:id=>runtime.chnaPathReached(this.staged,id),
@@ -77,6 +128,20 @@ export class ChnaWorldSession{
     this.machine=new ScriptVM(chapters,address,initial,{sceneChapter:entry.headerByte14,previewOnly:true,
       worldTime:{...source.globals.worldTime},mediaState:seed.mediaState,random:runtime.scriptRandom(source),worldService:service});
   }
+  beginBattle(resources:SharedBattleResources){
+    const e=this.machine.event;
+    if(this.committed||e?.kind!=='battle'||this.combatPhase)
+      throw new Error('Original fresh battle request required');
+    const s=this.machine.snapshot,state={...this.staged,
+      globals:{...this.staged.globals,flags:s.flags.slice(),variables:s.variables.slice()},
+      randomCursor:this.machine.randomCursor};
+    const random=this.runtime.scriptRandom(state);
+    if(!random)throw new Error('Original battle RNG required');
+    const b=new ChnaBattleSession(e,state,s,random.stream,resources);
+    this.staged=state;this.combat=b;this.combatPhase='running';
+    return b;
+  }
+  resumeBattle(){return this.machine.resumeSharedBattle();}
   run(){return this.machine.run();}
   advance(){return this.machine.advance();}
   choose(index:number){return this.machine.choose(index);}
@@ -87,7 +152,7 @@ export class ChnaWorldSession{
   get scriptDraft(){return this.machine.snapshot;}
   get worldDraft(){return this.runtime.seedChna(this.staged,undefined,undefined);}
   finish():{world:MapwWorldResult;script?:ScriptState}{
-    if(this.committed||this.machine.event?.kind!=='end')throw new Error('CHNA transaction not at fresh @@');
+    if(this.committed||this.combatPhase||this.machine.event?.kind!=='end')throw new Error('CHNA transaction not at fresh @@');
     // Commit original registers and world state; queued presentation requests
     // do not assert audio driver playback or renderer completion.
     const s=this.machine.snapshot;

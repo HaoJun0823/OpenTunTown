@@ -69,6 +69,8 @@ export interface ChnaWorldService{
   audioChanged?(opcode:number,state:ScriptState):void;
   elapsedTime?():{hours:number;minutes:number};
   worldTime?():{hour:number;minute:number};
+  completedBattle?(request:Extract<VMEvent,{kind:'battle'}>):{outcome:1|2;inventory:ScriptState['inventory'];rngCursor:number};
+  battleReward?(opcode:0x46|0x48,state:ScriptState,randomCursor?:number):number;
   dialoguePresentation?():{timer?:number;skipPause?:boolean};
   dialogueAcknowledged?(instruction:DialogueInstruction):void;
   readonly sceneId:number;
@@ -418,6 +420,10 @@ export class ScriptVM {
             return this.pending={kind:'battle',encounterId:a,returnScript,special,sceneId:this.options.worldService?.sceneId??this.sceneDraft?.snapshot().entryId};
           }
           case 0x46:{
+            if(this.options.worldService?.battleReward){
+              state.money=this.options.worldService.battleReward(0x46,this.snapshot,this.randomCursor);
+              record('Original shared victory reward preparation');break;
+            }
             if((!this.preview&&!this.commitArmed)||!this.settlement?.reward||this.rewardPrepared||this.rewardApplied)
               return this.stop('Battle reward preparation requires a fresh victory preview');
             this.rewardPrepared=true;
@@ -426,6 +432,10 @@ export class ScriptVM {
             break;
           }
           case 0x48:{
+            if(this.options.worldService?.battleReward){
+              state.money=this.options.worldService.battleReward(0x48,this.snapshot,this.randomCursor);
+              record('Original shared victory reward and bounded restoration');break;
+            }
             const r=this.settlement?.reward;
             if((!this.preview&&!this.commitArmed)||!r||!this.rewardPrepared||this.rewardApplied)
               return this.stop('Battle reward application requires opcode 46 in this preview');
@@ -447,6 +457,8 @@ export class ScriptVM {
             return this.stop('Opcode 0x48: numeric reward preview complete; full original map/party restoration not migrated');
           }
           case 0x47:{
+            if(this.options.worldService?.completedBattle)
+              return this.stop('Original defeat movement and 25 restoration not migrated');
             if(!this.preview||this.settlement?.outcome!==1||this.lossPrepared)
               return this.stop('Defeat restoration requires a fresh defeat preview');
             this.lossPrepared=true;
@@ -704,6 +716,20 @@ export class ScriptVM {
   /** Continue the *same suspended cursor* using a completed experiment.
    * All subsequent events are preview-only, even after dialogue/choice or
    * another battle. The host must discard, not commit, this draft. */
+  /** Resolve the original 1F result branch through the installed
+   * owner. The host cannot pass an arbitrary win/loss payload. */
+  resumeSharedBattle():VMEvent{
+    const e=this.pending,svc=this.options.worldService;
+    if(e?.kind!=='battle'||e.special||!svc?.completedBattle||!this.options.random)
+      throw new Error('No shared ordinary battle pending');
+    const r=svc.completedBattle(e);
+    const next=cloneScriptState({...this.draft,inventory:r.inventory});
+    const rng=new OriginalRandom(this.options.random.stream,r.rngCursor);
+    this.draft=next;this.random=rng;this.pending=undefined;
+    this.history.push({chapter:this.chapter,offset:this.pc,opcode:0x1f,detail:'Shared original outcome '+r.outcome});
+    try{if(r.outcome===1)this.jump(e.returnScript);return this.run();}
+    catch(error){return this.stop(String(error));}
+  }
   resumeBattlePreview(request:Extract<VMEvent,{kind:'battle'}>,result:BattleSettlement):VMEvent{
     return this.resumeBattle(request,result,false);
   }

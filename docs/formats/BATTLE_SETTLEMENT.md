@@ -111,3 +111,6 @@ UI只允许真实当前剧情请求的原版AI实验结果继续；
 
 所有结果均为现有原版数据驱动的实验子集，不是DOS实战逐帧对照。
 参见 docs/validation/settlement-15.json 和 browser-settlement-15.json。
+
+## Batch 87
+通用46/48有界恢复、逆交换、经验/学习/装备重算、创意点及原锚点，三份独立原胜利@@提交。非完整DOS恢复，败北与混合幸存者仍缺。 详见 MIGRATION-87.md。

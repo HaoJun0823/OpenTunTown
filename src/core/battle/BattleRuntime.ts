@@ -27,6 +27,7 @@ export interface BattleAction{
   source:string;target:string;targetDraw?:RandomDraw;result:HitResult;
   withdrawal?:WithdrawalTransition;
   areaHits?:{target:string;result:HitResult}[];
+  sharedSkillUse?:{skillId:number;name:string;actionId:number;mpBefore:number;mpAfter:number};
   partySkillUse?:{skillId:8|9|10|11;name:string;actionId:number;mpBefore:number;mpAfter:number};
   partyItemUse?:{itemId:number;name:string;actionId:number;before:number;after:number};
   decision?:EnemyDecision;stockUse?:{itemId:number;name:string;actionId:number;before:number;after:number};
@@ -107,6 +108,7 @@ export function projectSavedParty(save:BattlePartyInput,rng:OriginalRandom,encou
  */
 export class BattleRuntime{
   private readonly ordinaryContact:boolean;
+  private readonly sharedOrdinary:boolean;
   private party:RuntimeActor[];
   private inventory?:ItemStack[];
   private enemies:RuntimeActor[];
@@ -127,8 +129,12 @@ export class BattleRuntime{
   readonly initialCursor:number;
   private readonly followers:number;
   constructor(private readonly catalog:BattleCatalog,encounter:EncounterDefinition,scene:SceneEntry,
-    save:BattlePartyInput,stream:Uint8Array,cursor=save.rngCursor,private readonly retreatPlan?:(actor:RuntimeActor)=>RetreatPlan){
-    this.ordinaryContact=isReviewedFieldEncounter(scene.id,encounter,scene.headerOffset);
+    save:BattlePartyInput,stream:Uint8Array,cursor=save.rngCursor,private readonly retreatPlan?:(actor:RuntimeActor)=>RetreatPlan,
+    mode:'legacy'|'shared-ordinary'='legacy'){
+    // Shared mode is selected by the generic CHNA session, then
+    // constrained by original record/action/status shapes, not IDs.
+    this.sharedOrdinary=mode==='shared-ordinary';
+    this.ordinaryContact=this.sharedOrdinary||isReviewedFieldEncounter(scene.id,encounter,scene.headerOffset);
     if(save.inventory!==undefined){
       if(!(scene.id===202&&encounter.id===2||(scene.id===222&&encounter.id===4||this.ordinaryContact)&&save.skillSlots))throw new Error('Carried items require an approved battle scope');
       validateInventory(save.inventory);this.inventory=save.inventory.map(x=>({...x}));
@@ -138,6 +144,8 @@ export class BattleRuntime{
     const matches=matchEncounter(encounter,scene);
     if(!matches.length||matches.some(m=>m.index<5)||new Set(matches.map(m=>m.index)).size!==matches.length)
       throw new Error('Encounter requires distinct existing scene enemies');
+    if(this.sharedOrdinary&&matches.some(m=>![0,0x01000000].includes(m.binding.flags)||
+      m.binding.definition.field38&0x7000))throw new Error('Original special battle status/reward field not migrated');
     if(matches.some(m=>m.binding.flags!==0)&&!this.ordinaryContact)throw new Error('Special encounter status flags not migrated');
     this.rng=new OriginalRandom(stream,cursor);
     const projected=projectSavedParty(save,this.rng,encounter);
@@ -157,8 +165,8 @@ export class BattleRuntime{
     }
   }
   settlement(){
-    const r=projectBattleSettlement(this.snapshot,this.catalog.encounter(this.encounterId),this.catalog.growth());
-    if((this.sceneId===202&&this.encounterId===2||this.sceneId===222&&this.encounterId===4||this.ordinaryContact)&&this.replayable&&this.replayCommands.length===this.count)
+    const r=projectBattleSettlement(this.snapshot,this.catalog.encounter(this.encounterId),this.catalog.growth(),this.sharedOrdinary?'shared-ordinary':'legacy');
+    if(!this.sharedOrdinary&&(this.sceneId===202&&this.encounterId===2||this.sceneId===222&&this.encounterId===4||this.ordinaryContact)&&this.replayable&&this.replayCommands.length===this.count)
       r.replayCommands=structuredClone(this.replayCommands);
     return r;
   }
@@ -210,6 +218,53 @@ export class BattleRuntime{
     const source=this.party.find(a=>a.key===r.party)!,target=this.enemies.find(a=>a.key===targetKey);
     if(!target||!alive(target))throw new Error('Invalid enemy target');
     return this.attack(source,target,this.rng.fork());
+  }
+  useSharedStock(items:ItemCatalog,id:number,targetKey:string,skill:boolean):BattleAction{
+    if(!this.sharedOrdinary)throw new Error('Shared stock action needs shared battle mode');
+    const r=this.readyActors(),source=this.party.find(a=>a.key===r.party);
+    if(!source)throw new Error('No ready original party actor');
+    const item=items.definition(id),action=this.catalog.action(item.fields[4]),
+      area=!!(action.flags&0x10000000),normalized=area?{...action,flags:(action.flags&0xefffffff)>>>0}:action;
+    if(item.kind!=='definition'||item.fields[3]!== (skill?64:128)||!supportsStockHit(normalized))
+      throw new Error('Original numeric stock action shape not migrated');
+    const healing=(normalized.flags&0xffff0000)>>>0===0xe2000000;
+    if(area&&(healing||targetKey!=='FALL'))throw new Error('Original shared area action needs enemy binding list');
+    const target=(healing?this.party:this.enemies).find(a=>a.key===targetKey);
+    if(!area&&(!target||!alive(target)))throw new Error('Invalid original stock target');
+    const count=this.inventory?.find(x=>x.id===id)?.count??0,mp=source.mp,cost=action.flags&65535;
+    if(skill?(!source.skills?.includes(id)||mp===undefined||mp<cost):(!this.inventory||!count))
+      throw new Error('Original skill or carried item unavailable');
+    const bag=skill?undefined:exchangeInventory(this.inventory!,id,0);
+    if(!skill&&!bag)throw new Error('Original carried item missing');
+    const rng=this.rng.fork(),hits:{target:string;result:HitResult}[]=[];
+    let counters={...this.counters},caster={...source};
+    if(area){
+      const draft=this.enemies.map(a=>({...a}));
+      for(const t of draft){
+        if(!alive(t)||t.flags&0x80000)continue;
+        const formation={sourceProtected:!!caster.formationBack&&this.party.some(a=>alive(a)&&!a.formationBack),
+          targetProtected:!!t.formationBack&&draft.some(a=>alive(a)&&!a.formationBack)};
+        const result=resolveStockHit(caster,t,normalized,rng,counters,formation);
+        for(const d of result.random)this.rngAdvance(rng,d);
+        counters={...result.counters};Object.assign(caster,result.source);Object.assign(t,result.target);
+        hits.push({target:t.key,result});
+      }
+    }else{
+      const result=resolveStockHit(caster,target!,normalized,rng,counters,this.formation(caster,target!));
+      for(const d of result.random)this.rngAdvance(rng,d);
+      counters={...result.counters};Object.assign(caster,result.source);
+      hits.push({target:target!.key,result});
+    }
+    if(!hits.length)throw new Error('No eligible original stock targets');
+    Object.assign(source,caster);
+    for(const hit of hits)Object.assign([...this.party,...this.enemies].find(a=>a.key===hit.target)!,hit.result.target);
+    source.gauge=0;
+    if(skill)source.mp=mp!-cost;else this.inventory=bag!;
+    this.rng=rng;this.counters=counters;
+    this.pending={source:source.key,target:targetKey,result:hits[0].result,...(area?{areaHits:hits}:{}),
+      ...(skill?{sharedSkillUse:{skillId:id,name:item.name,actionId:action.id,mpBefore:mp!,mpAfter:mp!-cost}}:
+      {partyItemUse:{itemId:id,name:item.name,actionId:action.id,before:count,after:count-1}})};
+    this.count++;return structuredClone(this.pending);
   }
   /** Original 334D6..33594 selects MAPZ carried items and their ORC
    * action, with consumable marker; 32846 removes one carried item.
@@ -320,12 +375,12 @@ export class BattleRuntime{
       this.blocked={actor:source.key,decision,reason};return {kind:'blocked',blocked:structuredClone(this.blocked)};
     };
     if(decision.kind==='delay'||decision.kind==='retreat'){
-      if(!this.ordinaryContact||!this.retreatPlan)return block('Original retreat/delay animation and state transitions not migrated');
+      if(!this.ordinaryContact||decision.kind==='retreat'&&!this.retreatPlan||!this.sharedOrdinary&&!this.retreatPlan)return block('Original retreat/delay animation and state transitions not migrated');
       const b=this.catalog.encounter(this.encounterId).bindings[source.slot];
       let transition:WithdrawalTransition;
       try{
         transition=projectWithdrawal(decision,source.gauge,source.effectMarker&65535,b.definition.field38&4095,
-          source.evadeWord,decision.kind==='retreat'?this.retreatPlan(source):undefined);
+          source.evadeWord,decision.kind==='retreat'?this.retreatPlan!(source):undefined);
       }catch(e){return block(String(e));}
       for(const d of decision.draws)this.rngAdvance(random,d);
       // A non-hit command: self key is the journal actor, never an
@@ -351,11 +406,14 @@ export class BattleRuntime{
     let item,action;
     try{item=items.definition(decision.itemId);action=this.catalog.action(item.fields[4]);}
     catch(e){return block(String(e));}
-    if(this.sceneId===222&&this.encounterId===4&&source.entityId===558&&decision.group==='second'&&
+    const normalizedArea={...action,flags:(action.flags&0xefffffff)>>>0};
+    const numericArea=!!(action.flags&0x10000000)&&supportsStockHit(normalizedArea)&&
+      ((normalizedArea.flags&0xffff0000)>>>0)!==0xe2000000&&decision.group!=='recovery';
+    if(this.sharedOrdinary&&numericArea||!this.sharedOrdinary&&this.sceneId===222&&this.encounterId===4&&source.entityId===558&&decision.group==='second'&&
       item.id===23&&item.name==='流星雨'&&action.id===31&&action.flags===0xb0080008&&action.basePower===6&&action.animation===15){
       // @355CA strips the low word; @356DA sets ABCD without a mod5
       // draw; @332B8..33343 walks the five party slots in order.
-      const targets=this.party.filter(alive),remaining=consumeEnemyStock(source.stocks!,decision);
+      const targets=this.party.filter(a=>alive(a)&&!(a.flags&0x80000)),remaining=consumeEnemyStock(source.stocks!,decision);
       const normalized={...action,flags:(action.flags&0xefffffff)>>>0};
       const hits:{target:string;result:HitResult}[]=[];
       let counters={...this.counters};
@@ -366,7 +424,7 @@ export class BattleRuntime{
       }
       if(!hits.length)throw new Error('No eligible original all-party targets');
       for(const hit of hits)Object.assign(this.party.find(p=>p.key===hit.target)!,hit.result.target);
-      source.gauge=0;source.stocks=remaining;source.effectMarker=(source.effectMarker&0xfbffffff)>>>0;
+      source.gauge=0;source.stocks=remaining;source.effectMarker=decision.group==='second'?(source.effectMarker&0xfbffffff)>>>0:(source.effectMarker|0x04000000)>>>0;
       this.rng=random;this.counters=counters;
       this.pending={source:source.key,target:'ABCD',result:hits[0].result,areaHits:hits,decision,
         stockUse:{itemId:item.id,name:item.name,actionId:action.id,before:decision.before,after:decision.after}};
@@ -439,7 +497,7 @@ export class BattleRuntime{
       }
     }
     if(source){this.counters.criticalCounter=(this.counters.criticalCounter+1)&255;this.partyCursor=(source.slot+1)%5;}
-    if(this.sceneId===202&&this.encounterId===2||this.sceneId===222&&this.encounterId===4||this.ordinaryContact){
+    if(!this.sharedOrdinary&&(this.sceneId===202&&this.encounterId===2||this.sceneId===222&&this.encounterId===4||this.ordinaryContact)){
       if(!source&&!this.pending.decision)this.replayable=false; // forced enemy attack is not original AI
       if(this.replayable){
         const {source:actor,target,partySkillUse}=this.pending;

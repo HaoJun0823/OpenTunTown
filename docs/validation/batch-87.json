@@ -1,0 +1,59 @@
+{
+  "batch": 87,
+  "scope": "Owned CHNA battle, original ordinary numeric actions/AI and bounded all-survivor victory restoration; no full defeat/animation/SM-MA recovery",
+  "typescript": "strict passed",
+  "coreBuild": "passed",
+  "nodeTestAdapter": {
+    "tests": 599,
+    "pass": 599,
+    "fail": 0,
+    "runner": "tools/run-node-core-tests.cjs"
+  },
+  "standardVitestVite": "previous native platform dependency blocker; not rerun",
+  "architecture": {
+    "scope": "Static module dependency directions, not full semantic generality or DOM-global proof",
+    "counts": {
+      "compat": 64,
+      "core": 78,
+      "frontend": 10
+    },
+    "imports": 868,
+    "edges": {
+      "compat -> core": 416,
+      "compat -> compat": 146,
+      "core -> core": 205,
+      "frontend -> core": 74,
+      "frontend -> frontend": 8,
+      "frontend -> compat": 18,
+      "frontend -> external": 1
+    },
+    "violations": []
+  },
+  "world": "docs/validation/chna-world-87.json",
+  "battle": "docs/validation/chna-battle-87.json",
+  "clockParty86Identical": true,
+  "legacy": {
+    "branch": "legacy/batch84",
+    "rerunThisBatch": false,
+    "browserRebuiltThisBatch": false
+  },
+  "engineBranch": "engine",
+  "fixedReferenceResults": {
+    "stopped": 24,
+    "end": 343,
+    "battle": 47,
+    "event-limit": 1
+  },
+  "committedBeforeBattle": 343,
+  "battleVerification": {
+    "requests": 47,
+    "distinctOrc": 45,
+    "bindings": 239,
+    "initialized": 47,
+    "actions": 145,
+    "defeat": 41,
+    "blocked": 6,
+    "independentVictoryCommits": 3,
+    "distinctVictoryOrc": 2
+  }
+}

@@ -29,7 +29,7 @@ const surviving=(a:RuntimeActor)=>a.entityType!==3&&!(a.flags&0x200004);
 /** @30EBB enemy HP reset, @2FA10 inverse slot swaps, @2FA42
  * survivor count, @33E04 sums, @33F74 division and monetary reward.
  * Immutable projection; not a serialized DOS state or complete cleanup. */
-export function projectBattleSettlement(s:SettlementInput,encounter:EncounterDefinition,growth?:GrowthCatalog):BattleSettlement{
+export function projectBattleSettlement(s:SettlementInput,encounter:EncounterDefinition,growth?:GrowthCatalog,mode:'legacy'|'shared-ordinary'='legacy'):BattleSettlement{
   if(s.pending||s.blocked||!s.outcome||s.encounterId!==encounter.id||s.party.length!==5||s.enemies.length!==encounter.bindings.length||!s.actions)
     throw new Error('Battle has no completed settlement');
   if(s.outcome===1&&s.party.some(surviving)||s.outcome===2&&s.enemies.some(surviving))
@@ -70,7 +70,7 @@ export function projectBattleSettlement(s:SettlementInput,encounter:EncounterDef
   const defeatGeometry=s.outcome===1&&(s.sceneId===202&&s.encounterId===2||s.sceneId===222&&s.encounterId===4)?
     ordered.map((a,i)=>({sourceSlot:i,entityId:a.entityId,entityType:a.entityType,flags:a.flags,positionOffset:a.positionOffset})):undefined;
   if(s.inventory!==undefined){
-    if(!(s.sceneId===202&&s.encounterId===2||s.sceneId===222&&s.encounterId===4||isReviewedFieldEncounter(s.sceneId,encounter)))throw new Error('Unexpected battle settlement carried inventory scope');
+    if(mode!=='shared-ordinary'&&!(s.sceneId===202&&s.encounterId===2||s.sceneId===222&&s.encounterId===4||isReviewedFieldEncounter(s.sceneId,encounter)))throw new Error('Unexpected battle settlement carried inventory scope');
     validateInventory(s.inventory);
   }
   return {sceneId:s.sceneId,encounterId:s.encounterId,initialCursor:s.initialCursor,outcome:s.outcome,actions:s.actions,rngCursor:s.rngCursor,party,enemyReset,reward,

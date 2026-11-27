@@ -1,3 +1,6 @@
+import type {SharedBattleResources} from '../src/core/scene/ChnaBattleSession.js';
+import type {BattleCatalog,EncounterDefinition,ActionDefinition} from '../src/core/battle/BattleCatalog.js';
+import type {ItemCatalog} from '../src/core/item/ItemCatalog.js';
 import type {ChnaPartyState,RecruitmentResource} from '../src/core/scene/ChnaParty.js';
 import {describe,it,expect} from 'vitest';
 import {ChnaWorldSession} from '../src/core/scene/ChnaWorldSession.js';
@@ -776,6 +779,75 @@ describe('Native CHNA five-slot party and presentation services',()=>{
    expect(q.kind).toBe('advanced');expect(q.state.worldSubtick).toBe(0);expect(q.state.globals.worldTime).toEqual({hour:10,minute:1});
    expect(q.events[0].kind).toBe('clock');expect(seed.worldSubtick).toBe(17);
    const missing=rt.chnaCommand(s,5,0x60,[]);expect(missing.kind).toBe('blocked');expect(missing.state).toBe(s);
+ });
+ function combatResources(options:{defeat?:boolean;area?:boolean;special?:boolean}={}):SharedBattleResources{
+   const action=(id:number):ActionDefinition=>({id,offset:0,animation:1,basePower:id===1?0:10,field04:0,field06:0,
+     flags:id===1?0x84000000:id===2?0xe2000000:id===3?0xb0080002:0x80000002,field0e:0,field10:0,field14:0});
+   const enc:EncounterDefinition={id:77,offset:0,partyDirection:6,enemyDirection:4,rawHeader:[6,4,0,0,0,0,3],
+     partyPositions:[pos(3,4),pos(3,5),pos(4,4),pos(3,6),pos(3,7)],alternatePartyPositions:[],
+     bindings:(options.area?[7,8]:[7]).map((id,i)=>({entityId:id,targetOffset:pos(6,4+i),flags:options.special?4:i?0x1000000:0,
+       definition:{offset:0,definitionId:id,name:'synthetic',animation:1,attack:options.defeat?100:1,defense:0,
+       gaugeRate:options.defeat?1000:1,normalAction:1,actionParameter:1,effectMask:0,hp:2,maxHp:2,
+       rawDwords:Array(8).fill(0),field36:4,field38:12}}))};
+   const catalog={encounter:(id:number)=>{if(id!==77)throw new Error('wrong encounter');return enc;},action,
+     growth:()=>({rows:()=>[
+       {level:1,experience:0,hp:21,mp:5,attack:30,defense:6,rate:80,field0c:0,learnItem:6},
+       {level:2,experience:2,hp:23,mp:7,attack:31,defense:7,rate:80,field0c:0,learnItem:9},
+       {level:3,experience:59999,hp:23,mp:7,attack:31,defense:7,rate:80,field0c:0,learnItem:6}
+     ]})} as unknown as BattleCatalog;
+   const items={definition:(id:number)=>{const fields=Array(13).fill(0);fields[3]=id===331?128:id===10?64:0;
+      fields[4]=id===331?2:id===10?3:1;return {id,name:'synthetic',kind:'definition',fields};}} as unknown as ItemCatalog;
+   return {catalog,items,registers:{enemyGaugeCap:999,slots:Array.from({length:5},()=>({gaugeCap:999,evadeWord:0,runtimeFlags:0,persistentFlags:0}))}};
+ }
+ function combatFixture(words:number[],defeat=false){
+   const {rt,s}=fixture([0x4040]),p=party();
+   const lead=p.slots[4];lead.hp=defeat?1:21;lead.mp=5;lead.base=[30,6,80];lead.calculated=[30,6,80];lead.skills=[10,0,6];
+   const ch=new Map([[0,chapter78([words,[0x0b,99,1,0x47,0x4040]])]]);
+   const initial=createScriptState(100);initial.inventory=[{id:331,count:2}];
+   const vm=new ChnaWorldSession(rt,s,ch,initial,{player,party:p,controls:{control:4}});
+   return {vm,s,initial,p};
+ }
+ it('owns a generic original battle, runs actual 46/48 and commits growth/learning/flags only at @@',()=>{
+   const {vm,s,initial,p}=combatFixture([0x1f,77,1,0x1c,7,1,0x56,7,0x46,0x48,0x0b,42,1,0x4040]);
+   expect(vm.run().kind).toBe('battle');expect(()=>vm.resumeBattle()).toThrow();
+   const b=vm.beginBattle(combatResources());expect(()=>vm.beginBattle(combatResources())).toThrow();
+   expect(()=>vm.resumeBattle()).toThrow();expect(b.snapshot.party.map(x=>x.sourceSlot)).toEqual([0,1,4,2,3]);
+   b.advance();b.attack('E0');expect(()=>vm.resumeBattle()).toThrow();expect(b.complete()).toBe(2);
+   expect(vm.resumeBattle().kind).toBe('end');
+   const q=vm.finish();expect(q.world.kind).toBe('advanced');expect(q.script?.money).toBe(112);expect(q.script?.flags).toEqual([42]);
+   const member=q.world.state.chnaParty!.slots[4];
+   expect([member.id,member.level,member.experience,member.hp,member.maxHp,member.mp,member.maxMp]).toEqual([1,2,4,23,23,7,7]);
+   expect(member.skills).toEqual([10,9,6]);
+   expect(q.world.state.chnaParty?.creativePoints).toBe(10);expect(record(q.world.state,5).field08).toBe(3);
+   expect(q.world.state.leader?.offset).toBe(pos(4,4));expect(q.world.state.randomCursor).toBe(b.snapshot.rngCursor);
+   expect(vm.events.filter(e=>e.kind==='battle-presentation').length).toBe(2);
+   expect(q.world.state.chnaControls?.control).toBe(4);expect(record(s,5).field08).toBe(0);
+   expect(p.slots[4].level).toBe(1);expect(initial.money).toBe(100);expect(()=>vm.finish()).toThrow();
+ });
+ it('accepts data-defined area skill and consumes MP only once, independent of encounter ID',()=>{
+   const {vm}=combatFixture([0x1f,77,1,0x46,0x48,0x4040]);
+   vm.run();const b=vm.beginBattle(combatResources({area:true}));b.advance();
+   const before=b.snapshot;expect(()=>b.skill(10,'E0')).toThrow();expect(b.snapshot).toEqual(before);
+   const a=b.skill(10,'FALL');expect(a.areaHits?.map(x=>x.target)).toEqual(['E0','E1']);
+   expect(a.sharedSkillUse?.mpBefore).toBe(5);expect(a.sharedSkillUse?.mpAfter).toBe(3);
+   expect(b.complete()).toBe(2);expect(vm.resumeBattle().kind).toBe('end');
+   expect(vm.finish().world.state.chnaParty?.slots[4].skills).toEqual([10,9,6]);
+ });
+ it('uses the original defeat branch but refuses to commit unimplemented 47/25 restoration',()=>{
+   const {vm,s}=combatFixture([0x1f,77,1,0x0b,42,1,0x4040],true);
+   vm.run();const b=vm.beginBattle(combatResources({defeat:true}));b.advance();
+   expect(b.enemy().kind).toBe('action');expect(b.complete()).toBe(1);
+   const e=vm.resumeBattle();expect(e.kind).toBe('stopped');expect(vm.scriptDraft.flags).toEqual([99]);
+   expect(()=>vm.finish()).toThrow();expect(s.globals.flags).toEqual([]);expect(record(s,5).field08).toBe(0);
+ });
+ it('rejects unsupported binding flags, unfinished or missing reward restoration atomically',()=>{
+   const {vm,s}=combatFixture([0x1f,77,1,0x48,0x4040]);
+   vm.run();expect(()=>vm.beginBattle(combatResources({special:true}))).toThrow();
+   const b=vm.beginBattle(combatResources());b.advance();b.attack('E0');b.complete();
+   expect(vm.resumeBattle().kind).toBe('stopped');expect(()=>vm.finish()).toThrow();expect(record(s,5).field08).toBe(0);
+   const q=combatFixture([0x1f,77,1,0x4040]).vm;q.run();
+   const c=q.beginBattle(combatResources());c.advance();c.attack('E0');c.complete();
+   expect(q.resumeBattle().kind).toBe('end');expect(()=>q.finish()).toThrow();
  });
  it('translates timing and palette words, issues explicit fade/cursor/music presentation requests',()=>{
    const {vm}=fixture([7,33,8,1,2,3,0x44,64,128,256,0x45,128,100,80,7,0x4e,0x4d,0x26,0x2c,0x4040]);

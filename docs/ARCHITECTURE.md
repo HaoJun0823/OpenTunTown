@@ -1,4 +1,4 @@
-# 架构契约（Batch 86）
+# 架构契约（Batch 87）
 
 ## 目标与依赖
 
@@ -84,3 +84,6 @@ ChnaPartyState分离五槽数值、resident follower load words及可变招募�
 
 ## Batch 86 原时钟与临时主角
 原60直接更新11C57数值，16动态读取共享时钟；1E不推进时钟。mainFrameClock为普通帧显式数值边界，尚未接通完整玩家主循环。activateParty从resident词构造新地图跟随者，38/3A与active followers共存。原slot190查找fallback仍未迁移。详见 MIGRATION-86.md。
+
+## Batch 87 共享普通战斗与有界胜利返回
+ChnaBattleSession绑定真实1F请求和BattleRuntime shared-ordinary数据形状模式。复用原数值行动/AI、通用area与MP/库存，原46/48有界成长和地图恢复，原1C/56仅独立GF演出请求。47请求45种ORC均装配，145行动41败北6状态阻塞，原1/2三次独立胜利@@提交。原47/25败北恢复、混合幸存者、完整并行数组和battle呈现/相机仍未迁移。见 MIGRATION-87.md。

@@ -21,7 +21,7 @@ export class ChnaWorldSession{
   private movieImage?:IndexedMovieFrame;
 
   constructor(private readonly runtime:MapwWorldRuntime,private readonly source:MapwWorldState,
-    chapters:ReadonlyMap<number,ChapterScripts>,script:ScriptState,seed:{player?:ChnaLeadPose;camera?:{x:number;y:number};sweepPhase?:number;packedSweeps?:true;controls?:MapwWorldState['chnaControls'];elapsedSubtick?:number;worldSubtick?:number;paletteEffects?:true;party?:MapwWorldState['chnaParty'];presentation?:MapwWorldState['chnaPresentation'];mediaState?:{mode:number;currentCode:number;acceptedCode:number};loadMovie?:(id:number)=>Uint8Array;loadMapImages?:(id:number)=>MapImageArchive}={}){
+    chapters:ReadonlyMap<number,ChapterScripts>,script:ScriptState,seed:{player?:ChnaLeadPose;camera?:{x:number;y:number};sweepPhase?:number;packedSweeps?:true;controls?:MapwWorldState['chnaControls'];elapsedSubtick?:number;worldSubtick?:number;paletteEffects?:true;party?:MapwWorldState['chnaParty'];presentation?:MapwWorldState['chnaPresentation'];mediaState?:{mode:number;currentCode:number;acceptedCode:number};loadMovie?:(id:number)=>Uint8Array;loadMapImages?:(id:number)=>MapImageArchive;resetDisplayResources?:()=>void;instructionLimit?:number}={}){
     const request=source.pendingScript;if(!request||request.scene!==source.entryId||request.slot<5&&request.cause!=='system'&&request.cause!=='region')
       throw new Error('Original CHNA request required');
     const initial=cloneScriptState(script);
@@ -42,11 +42,14 @@ export class ChnaWorldSession{
     const current=()=>this.staged.world.entry(this.staged.entryId);
     const service:ChnaWorldService={
       ...(seed.loadMovie?{
+        movieDialogue:i=>!!this.movieImage&&!!i.screenPosition&&!i.portraitWords.length&&
+          i.screenPosition.x<320&&i.screenPosition.y<200&&i.width>0&&i.width<=40&&i.lines>0&&i.lines<=12,
         beginMovie:(args:number[])=>{
           requireRestored();
-          if(seed.loadMapImages&&this.staged.chnaPresentation?.mapImageIndex!==undefined)
-            throw new Error('Original map image to movie display release not migrated');
           const [id,start,count,mt]=args;
+          const p=this.staged.chnaPresentation;
+          if(p?.mapImageIndex!==undefined&&(!p.mapImageReleased||start!==0))
+            throw new Error('Original map image to movie display release not migrated');
           if(![id,start,count].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=65535)||!count||
              args.length!==3&&!(args.length===4&&mt===0x544d&&start===0))
             throw new Error('Unsupported original movie range');
@@ -56,17 +59,24 @@ export class ChnaWorldSession{
             this.movie={id,decoder,next:0,end:count,black:mt===0x544d};
           }else{
             const m=this.movie;
-            if(!m||m.id!==id||m.next!==start||m.end!==start||start+count>m.decoder.count)
-              throw new Error('Original non-contiguous movie range not migrated');
-            m.end=start+count;
+            if(!m||m.id!==id||m.next!==m.end||start+count>m.decoder.count)
+              throw new Error('Original movie range lacks matching archive/palette');
+            // Original 214DB reads only the requested frames, not gap frames.
+            m.next=start;m.end=start+count;
           }
         },
         movieFrame:(id:number,index:number)=>{
           const m=this.movie;
           if(!m||m.id!==id||m.next!==index||index>=m.end)throw new Error('Original movie ownership mismatch');
           if(index===0&&!this.staged.chnaPalette)throw new Error('Original movie palette seed required');
-          const frame=m.decoder.next(index);
+          const frame=m.decoder.applyRequested(index);
           if(index===0){
+            if(frame.skipped!==0)throw new Error('Original first movie frame needs previous indexed framebuffer');
+            const present=this.staged.chnaPresentation;
+            if(present?.mapImageIndex!==undefined){
+              this.staged={...this.staged,chnaPresentation:{...present,mapImageArchive:undefined,
+                mapImageNext:undefined,mapImageIndex:undefined,mapImageReleased:undefined}};
+            }
             const p=this.staged.chnaPalette;
             if(!p)throw new Error('Original movie palette seed required');
             const colors=Array.from(frame.palette6);
@@ -108,18 +118,28 @@ export class ChnaWorldSession{
         return {audio};
       },
       command:(op,args,s,rng)=>{
-        if(seed.loadMapImages&&[0x50,0x4a,0x4c].includes(op)){
+        if(seed.loadMapImages&&[0x50,0x51,0x4a,0x4c].includes(op)){
           requireRestored();
           const p=this.staged.chnaPresentation,palette=this.staged.chnaPalette;
           if(!p||!palette)throw new Error('Original display register and VGA palette required');
           if(op===0x50){
             // 20C5E: OR byte [5234D], 1. Separate from party control.
-            this.staged={...this.staged,chnaPresentation:{...p,mapImageControl:(p.mapImageControl??0)|1}};
+            this.staged={...this.staged,chnaPalette:{...palette,renderControl:palette.renderControl|1},
+              chnaPresentation:{...p,mapImageControl:(p.mapImageControl??0)|1}};
+          }else if(op===0x51){
+            // 20C66 ORs [5234D] with 2, writes FFFF to the resource
+            // usage list and calls 14C27. Reloading immutable resource
+            // caches is the Web projection, not an entity/flag reset.
+            if(p.mapImageIndex===undefined||!(palette.renderControl&1)||!seed.resetDisplayResources)
+              throw new Error('Original 51 outside owned image display not migrated');
+            seed.resetDisplayResources();
+            this.staged={...this.staged,chnaPalette:{...palette,renderControl:palette.renderControl|2},
+              chnaPresentation:{...p,mapImageControl:(p.mapImageControl??0)|2,mapImageReleased:true}};
           }else if(op===0x4a){
             // 20ACB: load bank and reset native image cursor.
             const a=seed.loadMapImages(args[0]),colors=Array.from(a.palette6);
             this.staged={...this.staged,chnaPalette:{...palette,current:colors.slice(),reference:colors.slice(),fadeBase:colors.slice()},
-              chnaPresentation:{...p,mapImageArchive:args[0],mapImageNext:0,mapImageIndex:undefined}};
+              chnaPresentation:{...p,mapImageArchive:args[0],mapImageNext:0,mapImageIndex:undefined,mapImageReleased:false}};
             this.movieImage=undefined;
           }else{
             if(p.mapImageArchive===undefined)throw new Error('Original 4C image bank required');
@@ -129,7 +149,7 @@ export class ChnaWorldSession{
           this.history.push({kind:'control',opcode:op,words:args.slice()});
           return 'Original map image control 0x'+op.toString(16);
         }
-        if(!CHNA_SHARED_OPS.includes(op)&&!(op===0x49&&seed.loadMovie))return undefined;
+        if(!CHNA_SHARED_OPS.includes(op)&&!([0x49,0x5f].includes(op)&&seed.loadMovie))return undefined;
         if(this.combatPhase==='resolved'||this.combatPhase==='prepared'){
           if(op===0x1c||op===0x56){
             const q=this.combat!.presentation(op,args,request.slot,(slot,dir,gf,prior,evacuated)=>
@@ -146,7 +166,15 @@ export class ChnaWorldSession{
       },
       frame:(update,s,rng)=>{
         requireRestored();
+        const p=this.staged.chnaPresentation;
+        if(p?.mapImageIndex!==undefined&&!p.mapImageReleased)
+          throw new Error('Original map-image release requires display refresh');
         accept(runtime.chnaFrame(sync(s,rng),update));
+        if(p?.mapImageIndex!==undefined){
+          this.staged={...this.staged,chnaPresentation:{...this.staged.chnaPresentation,
+            mapImageArchive:undefined,mapImageNext:undefined,mapImageIndex:undefined,mapImageReleased:undefined}};
+        }
+        this.movieImage=undefined;
         return {flags:this.staged.globals.flags.slice(),variables:this.staged.globals.variables.slice(),randomCursor:this.staged.randomCursor};
       },
       completedBattle:req=>{
@@ -230,7 +258,7 @@ export class ChnaWorldSession{
     };
     const entry=source.world.entry(source.entryId),address=resolveScriptId(request.reference,entry.headerByte14,source.activeChapter);
     this.machine=new ScriptVM(chapters,address,initial,{sceneChapter:entry.headerByte14,previewOnly:true,
-      worldTime:{...source.globals.worldTime},mediaState:seed.mediaState,random:runtime.scriptRandom(source),worldService:service});
+      worldTime:{...source.globals.worldTime},instructionLimit:seed.instructionLimit,mediaState:seed.mediaState,random:runtime.scriptRandom(source),worldService:service});
   }
   beginBattle(resources:SharedBattleResources){
     const e=this.machine.event;

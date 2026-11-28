@@ -60,3 +60,27 @@ describe('Original optional movie resource selection',()=>{
    expect(selected.find(x=>x.name==='V0004.LSK')?.value).toBe(3);
  });
 });
+
+describe('Native explicitly requested delta replay',()=>{
+ function archive(frames:Uint8Array[]){
+   const table=4*(frames.length+1),size=table+frames.reduce((n,b)=>n+12+b.length,0);
+   const data=new Uint8Array(size),v=new DataView(data.buffer);let at=table;
+   frames.forEach((b,i)=>{
+     v.setUint32(i*4,at,true);data.set([89,74,95,50],at);
+     v.setUint32(at+4,b.length,true);v.setUint32(at+8,12+b.length,true);
+     data.set(b,at+12);at+=12+b.length;
+   });
+   v.setUint32(frames.length*4,at,true);return new MovieArchive(data);
+ }
+ it('keeps the current pixels through a backward delta and never decodes hidden frames',()=>{
+   const a=archive([delta([],MOVIE_PIXELS,1,true),
+      delta([1,2],MOVIE_PIXELS-1,254),delta([1,254,1,3],MOVIE_PIXELS-2,254)]);
+   expect(()=>a.applyRequested(1)).toThrow();
+   a.next(0);expect(Array.from(a.applyRequested(2).indices.slice(0,3))).toEqual([1,3,1]);
+   expect(()=>a.next(1)).toThrow();
+   expect(Array.from(a.applyRequested(1).indices.slice(0,3))).toEqual([2,3,1]);
+   expect(a.applyRequested(1).palette6).toEqual(palette());
+   expect(()=>a.applyRequested(0)).toThrow();expect(()=>a.applyRequested(3)).toThrow();
+   a.reset();expect(a.next(0).indices[0]).toBe(1);
+ });
+});

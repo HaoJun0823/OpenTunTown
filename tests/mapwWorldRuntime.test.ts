@@ -1206,3 +1206,23 @@ describe('Shared field owner primitives',()=>{
   expect(second.state.leader?.offset).toBe(pos(3,2));expect(second.state.worldSubtick).toBe(0);
  });
 });
+
+describe('Native 270F bounded raw header word',()=>{
+ it('updates the first music word on all aliases, retaining isolation and fork persistence',()=>{
+   const {rt,s}=setup([1]);s.pendingScript={scene:4,slot:0,reference:0,cause:'system'};
+   const m=new ChnaWorldSession(rt,s,script78([0x15,0,9999,16,33,0x4040]),createScriptState());
+   const e=m.run();if(e.kind==='stopped')throw Error(e.reason);expect(e.kind).toBe('end');expect(s.world.entry(4).musicIds[0]).toBe(0);
+   const q=m.finish();expect(q.world.kind).toBe('advanced');
+   expect(q.world.state.world.entry(4).musicIds[0]).toBe(33);
+   expect(q.world.state.world.entry(5).musicIds[0]).toBe(33);
+   expect(q.world.state.world.fork().entry(5).musicIds[0]).toBe(33);
+   expect(q.world.state.world.entry(6).musicIds[0]).toBe(0);
+   expect(m.events.filter(e=>e.kind==='header-edit')).toEqual([{kind:'header-edit',header:132,offset:16,value:33}]);
+ });
+ it('refuses other raw fields without mutating the original map',()=>{
+   const {rt,s}=setup([1]);s.pendingScript={scene:4,slot:0,reference:0,cause:'system'};
+   const m=new ChnaWorldSession(rt,s,script78([0x15,0,9999,14,33,0x4040]),createScriptState());
+   expect(m.run().kind).toBe('stopped');expect(s.world.entry(4).musicIds[0]).toBe(0);
+   expect(()=>m.finish()).toThrow();
+ });
+});

@@ -27,7 +27,9 @@ import type {PathDirection} from './CinematicPath.js';
 
 /** Original 14571, 145DC, 145F5. This is the title/bootstrap
  * sequence, NOT a direct jump to a later saved story position. */
-export const ORIGINAL_BOOT={entry:5,scripts:[4,2] as const};
+export const ORIGINAL_BOOT={entry:5,scripts:[4,2] as const,newGame:[1,500] as const};
+export interface OriginalTitleMenu{labels:string[];position:{x:number;y:number};}
+
 export class OriginalGameResources{
   readonly catalog:SceneCatalog;
   readonly animations:AnimationCatalog;
@@ -35,6 +37,7 @@ export class OriginalGameResources{
   readonly chapters=new Map<number,ChapterScripts>();
   readonly battleResources:SharedBattleResources;
   private readonly initial:Uint8Array;
+  private readonly media:{mode:number;currentCode:number;acceptedCode:number};
   private readonly mapArchive:LskArchive;
   private readonly wsk:LskArchive;
   private readonly imageCache=new Map<number,MapImageArchive>();
@@ -46,6 +49,10 @@ export class OriginalGameResources{
     this.files=new Map(files);
     const exe=this.require('TUNTOWN.EXE'),mapz=this.require('MAPZ.EXE'),orc=this.require('ORC.EXE');
     this.initial=readOriginalLeData(exe,SM_BASE,SM_LENGTH);
+    const word=(address:number)=>new DataView(readOriginalLeData(exe,address,4).buffer).getUint32(0,true);
+    // Original initialized media registers. No fabricated CD probe.
+    this.media={mode:readOriginalLeData(exe,0x56661,1)[0],currentCode:word(0x58268),acceptedCode:word(0x6df8d)};
+
     this.catalog=new SceneCatalog(this.require('MAPA.EXE'));
     this.animations=new AnimationCatalog(mapz);
     this.mapArchive=new LskArchive(this.require('SMMAP.LSK'));
@@ -64,6 +71,14 @@ export class OriginalGameResources{
     if(!this.chapters.has(1))throw new Error('Original CHNA1.EXE required');
   }
   private require(n:string){const b=this.files.get(n);if(!b)throw new Error('Missing original resource '+n);return b;}
+  newGameMedia(){
+    if(this.media.mode!==0)throw new Error('Original CD media mode requires an actual media service');
+    // 14760 writes 37h before calling ref1 and ref500.
+    return {...this.media,acceptedCode:0x37};
+  }
+  resetDisplayResources(){
+    this.mapCache.clear();this.spriteCache.clear();this.frameCache.clear();this.imageCache.clear();
+  }
   loadMovie(id:number){return this.require('V'+String(id).padStart(4,'0')+'.LSK');}
   loadMapImages(id:number){
     if(!this.imageCache.has(id))this.imageCache.set(id,new MapImageArchive(this.mapArchive.decode(id),this.mapArchive.decode(id+1)));
@@ -139,6 +154,8 @@ export class OriginalGameSession{
   private combat?:ChnaBattleSession;
   private cursor?:{entry:number;next:number;beforeSweep?:true};
   private bootIndex=0;
+  private title?:OriginalTitleMenu;
+  private startingNewGame=false;
   private phaseValue:OriginalGamePhase;
   private failure?:string;
   private recent:MapwWorldEvent[]=[];
@@ -164,10 +181,22 @@ export class OriginalGameSession{
   get displayScript(){return this.chna?.scriptDraft??this.committedScript;}
   get movieFrame(){return this.chna?.currentMovieFrame;}
   get trace(){return this.chna?.trace??[];}
+  get titleMenu(){return this.phaseValue==='menu'&&this.title?structuredClone(this.title):undefined;}
+  selectTitle(index:number){
+    if(this.phaseValue!=='menu'||!this.title)throw new Error('Original title menu is not active');
+    if(index!==0)throw new Error(index===1?'Original save selection not migrated':'Invalid original title choice');
+    this.resources.newGameMedia();
+    this.startingNewGame=true;this.startBoot();
+  }
   private stop(reason:unknown){this.failure=String(reason);this.phaseValue='stopped';}
   private startBoot(){
-    if(this.bootIndex>=ORIGINAL_BOOT.scripts.length){this.phaseValue='menu';return;}
-    this.state={...this.state,pendingScript:{scene:this.state.entryId,slot:0,reference:ORIGINAL_BOOT.scripts[this.bootIndex],cause:'system'}};
+    const scripts=[...ORIGINAL_BOOT.scripts,...ORIGINAL_BOOT.newGame];
+    if(this.bootIndex===ORIGINAL_BOOT.scripts.length&&!this.startingNewGame){
+      if(!this.title){this.stop('Original title text was not produced');return;}
+      this.phaseValue='menu';return;
+    }
+    if(this.bootIndex>=scripts.length){this.phaseValue='field';return;}
+    this.state={...this.state,pendingScript:{scene:this.state.entryId,slot:0,reference:scripts[this.bootIndex],cause:'system'}};
     this.openScript();
   }
   private openScript(){
@@ -175,13 +204,25 @@ export class OriginalGameSession{
     this.immediateDepth++;
     try{
       this.chna=new ChnaWorldSession(this.resources.runtime,this.state,this.resources.chapters,this.script,
-        {loadMovie:id=>this.resources.loadMovie(id),loadMapImages:id=>this.resources.loadMapImages(id)});
-      this.phaseValue=this.mode==='boot'?'boot':'script';
+        {loadMovie:id=>this.resources.loadMovie(id),loadMapImages:id=>this.resources.loadMapImages(id),
+         resetDisplayResources:()=>this.resources.resetDisplayResources(),
+         ...(this.mode==='boot'&&this.startingNewGame&&this.bootIndex<4?{mediaState:this.resources.newGameMedia(),instructionLimit:20000}:{})});
+      this.phaseValue=this.mode==='boot'&&this.bootIndex<4?'boot':'script';
       this.accept(this.chna.run());
     }catch(e){this.stop(e);}finally{this.immediateDepth--;}
   }
   private accept(event:VMEvent){
     if(event.kind==='stopped'){this.stop(event.reason);return;}
+    // 145F5 calls ref2; 14680..1477C owns the external menu.
+    // The unnumbered 35 text is rendered, not a CHNA 20 choice.
+    if(this.mode==='boot'&&this.bootIndex===1&&event.kind==='dialogue'&&event.instruction.opcode===0x35){
+      const position=event.instruction.screenPosition,labels=event.text.split('\n').map(s=>s.trim());
+      if(!position||labels.length!==2||labels.some(s=>!s)||this.displayWorld.chnaPresentation?.mapImageIndex===undefined){
+        this.stop('Unsupported original title menu layout');return;
+      }
+      this.title={labels,position};
+      this.accept(this.chna!.advance());return;
+    }
     if(event.kind!=='end')return;
     const req=this.state.pendingScript!;
     const result=this.chna!.finish();
@@ -199,7 +240,7 @@ export class OriginalGameSession{
         this.script=cloneScriptState({...this.script,audio:q.state.chnaAudio});
       if(q.kind==='script'){this.openScript();return;}
     }
-    if(this.mode==='boot'){this.bootIndex++;this.startBoot();return;}
+    if(this.mode==='boot'&&this.bootIndex<4){this.bootIndex++;this.startBoot();return;}
     this.phaseValue='field';
     if(this.cursor?.beforeSweep){
       // Region input was dispatched before ANY actor was swept.

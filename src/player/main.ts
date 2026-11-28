@@ -29,7 +29,14 @@ function render(){
   '已提交脚本 '+session.completedScripts.length+' · 普通帧 '+session.frameCount];
  if(frame.unprepared)message.push('未初始化可见演员 '+frame.unprepared+'（仅绘制已验证姿态）');
  if(session.phase==='stopped'){auto=false;message.push('安全停止：'+session.reason);}
- else if(session.phase==='menu'){auto=false;message.push('原标题脚本完成；菜单输入尚未迁移。');}
+ else if(session.phase==='menu'){
+  auto=false;const menu=session.titleMenu!;
+  overlay.style.left=(99/320*100)+'%';overlay.style.top=(77/200*100)+'%';
+  overlay.style.maxWidth='none';overlay.textContent=menu.labels.join('\n');overlay.hidden=false;
+  message.push('原标题菜单；新游戏可选，原存档选择尚未迁移。');
+  button(menu.labels[0],()=>session!.selectTitle(0));
+  const unavailable=document.createElement('button');unavailable.textContent=menu.labels[1];unavailable.disabled=true;actions.append(unavailable);
+ }
  else if(session.phase==='field'){
   button('更新一帧',()=>session!.tick());
   const hit=session.events.find(e=>e.kind==='region-contact');
@@ -45,11 +52,14 @@ function render(){
   button(auto?'暂停自动更新':'连续播放（预览）',()=>{auto=!auto;});
  }else if(e?.kind==='dialogue'){
   auto=false;message.push(e.text);
-  if(frame.mode==='map-image'&&e.instruction.screenPosition){
+  if((frame.mode==='map-image'||frame.mode==='movie')&&e.instruction.screenPosition){
    const {x,y}=e.instruction.screenPosition;
-   overlay.style.left=(x/320*100)+'%';overlay.style.top=(y/200*100)+'%';
+   const width=Math.min(320,e.instruction.width*16),height=Math.min(200,e.instruction.lines*16);
+   overlay.style.left=(Math.max(0,Math.min(320-width,x-width/2))/320*100)+'%';
+   overlay.style.top=(Math.max(0,Math.min(200-height,y))/200*100)+'%';
+   overlay.style.maxWidth=(width/320*100)+'%';
    overlay.textContent=e.text;overlay.hidden=false;
-   message.push('原屏幕文字预览；该显示模式的输入与实体重置尚未迁移。');
+   button('继续',()=>session!.advance());
   }else button('继续',()=>session!.advance());
  }
  else if(e?.kind==='wait'){
@@ -110,6 +120,12 @@ zip.onchange=()=>{
 };
 get('boot').onclick=()=>perform(()=>start('boot'));
 get('diagnostic').onclick=()=>perform(()=>start('diagnostic'));
+canvas.addEventListener('click',e=>{
+ if(session?.phase!=='menu')return;
+ const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*320/r.width,y=(e.clientY-r.top)*200/r.height;
+ // Original menu hit range at 14698..146DF, upper row only.
+ if(x>=99&&x<=212&&y>=77&&y<97)perform(()=>session!.selectTitle(0));
+});
 window.addEventListener('keydown',e=>{
  if(session?.phase!=='field'||e.target instanceof HTMLSelectElement||e.target instanceof HTMLInputElement)return;
  const d:Record<string,PathDirection>={ArrowUp:0,ArrowDown:2,ArrowLeft:4,ArrowRight:6};

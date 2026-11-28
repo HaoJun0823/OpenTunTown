@@ -67,6 +67,15 @@ export class MovieArchive{
  next(index:number):IndexedMovieFrame{
    if(!Number.isSafeInteger(index)||index<0||index>=this.count||
      (this.last<0?index!==0:index<=this.last))throw new Error('Movie frame order requires reset or forward range');
+   return this.applyRequested(index);
+ }
+ /** Native 213D4/213E0 loads the script-requested block directly.
+  * Replaying nonzero blocks overlays the current indexed framebuffer,
+  * not a reconstructed chronological frame. First frame needs reset. */
+ applyRequested(index:number):IndexedMovieFrame{
+   if(!Number.isSafeInteger(index)||index<0||index>=this.count||
+      (index===0?this.last!==-1:this.last===-1||!this.palette))
+      throw new Error('Original requested movie frame requires initialized palette or reset');
    const h=this.archive.header(index);
    if(h?.magic!=='YJ_2')throw new Error('Unverified original movie block encoding');
    const decoded=decodeMovieFrame(this.archive.decode(index,{maxRawSize:128*1024}),this.image,index===0);

@@ -56,6 +56,12 @@ export class SceneWorld{
     if(![400,424].includes(selector)||![4,40].includes(value))throw new Error('Unsupported hunt music header word');
     const header=this.catalog.headerForSelector(selector);
     if(header!==(selector===400?58358:67828))throw new Error('Original hunt header mismatch');
+    this.setFirstMusicWord(header,value);
+  }
+  /** Native 270F raw header word +16. Other raw offsets remain blocked. */
+  setFirstMusicWord(header:number,value:number){
+    if(!Number.isSafeInteger(value)||value<0||value>65535)throw new Error('Invalid original music word');
+    this.catalog.entryForHeader(header);
     this.musicFirst.set(header,value);
   }
   exportHuntMusic(){return [...this.musicFirst].map(([header,value])=>({header,value}));}

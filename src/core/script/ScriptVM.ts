@@ -65,6 +65,7 @@ export interface ChnaWorldService{
   command(opcode:number,args:number[],state:ScriptState,randomCursor?:number):string|undefined;
   beginMovie?(args:number[]):void;
   movieFrame?(archive:number,index:number):void;
+  movieDialogue?(instruction:DialogueInstruction):boolean;
   beginMapImages?(count:number):{archive:number;start:number};
   mapImageFrame?(archive:number,index:number):void;
   frame(update:boolean,state:ScriptState,randomCursor?:number):{flags:number[];variables:number[];randomCursor?:number};
@@ -358,7 +359,8 @@ export class ScriptVM {
           return this.pending={kind:'end',state:this.snapshot,...(this.preview?{previewOnly:true as const}:{})};
         }
         if(i.kind==='dialogue'){
-          if(opcode===0x4f)return this.stop('Original movie dialogue requires the movie presentation scope');
+          if(opcode===0x4f&&!this.options.worldService?.movieDialogue?.(i.value))
+            return this.stop('Original movie dialogue requires the movie presentation scope');
           if(opcode===0x6c&&!(this.options.equipmentTutorial&&chapter===5&&offset===0x7860)&&!(chapter===5&&((this.options.pdaTutorial===53&&offset===0x7cbe)||(this.options.pdaTutorial===54&&offset===0x7e0a))))
             return this.stop('Original menu panel is decoded but not migrated outside the equipment tutorial');
           this.lastDialogue=i.value;record('Dialogue');

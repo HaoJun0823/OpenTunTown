@@ -1,0 +1,215 @@
+import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';
+import {OriginalGameResources} from '../.lsk-check/src/core/scene/OriginalGame.js';
+import {selectOriginalInstall} from '../.lsk-check/src/core/resource/OriginalInstall.js';
+const dir=process.argv[2];if(!dir)throw Error('Original TunTown directory required');
+function walk(d){return fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);}
+const selected=selectOriginalInstall(walk(dir).map(p=>({path:path.relative(dir,p),value:p})),{allMovies:true});
+const files=new Map(selected.files.filter(f=>!f.name.endsWith('.SAV')).map(f=>[f.name,new Uint8Array(fs.readFileSync(f.value))]));
+const res=new OriginalGameResources(files),initial=res.initialRegisters();
+
+import {alive} from '../.lsk-check/src/core/battle/BattleRuntime.js';
+import {renderOriginalGameFrame} from '../.lsk-check/src/core/scene/OriginalGameFrame.js';
+import {createHash} from 'node:crypto';
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+assert.equal(initial.script.money,500);assert.equal(initial.party.count,0);
+assert.deepEqual(initial.script.flags,[]);assert.deepEqual(initial.script.inventory,[]);
+assert.equal(initial.randomCursor,0);assert.equal(initial.clock.hour,5);
+const b=res.boot(),frames=[],movieRanges=[];let advances=0;
+for(;b.phase==='boot'&&advances<1000;advances++){
+ const e=b.event;assert(e&&['movie','map-image','wait','dialogue','choice'].includes(e.kind));
+ if(e.kind==='movie'){
+   if(e.nextFrame===e.start)movieRanges.push({archive:e.archive,start:e.start,count:e.count});
+   const i=e.nextFrame;b.advance();const f=b.movieFrame;
+   assert.equal(f?.index,i);
+   frames.push({index:i,digest:hash(f.indices)});
+   if(i===0||i===94){const render=renderOriginalGameFrame(res,b.displayWorld,f);assert.equal(render.rgba.length,256000);}
+ }else if(e.kind==='map-image'){
+   assert.deepEqual(e,{kind:'map-image',archive:704,start:0,count:1,nextFrame:0,remaining:1});
+   b.advance();
+   assert.equal(b.displayWorld.chnaPresentation.mapImageNext,1);
+   assert.equal(b.displayWorld.chnaPresentation.mapImageIndex,0);
+   const image=renderOriginalGameFrame(res,b.displayWorld,b.movieFrame);
+   assert.equal(image.mode,'map-image');assert.equal(image.rgba.length,256000);
+   assert(image.rgba.every((v,i)=>i%4===3?v===255:v<=Math.round(2*255/63))); // draw then first fade step before next wait
+ }else b.advance(e.kind==='choice'?0:undefined);
+}
+assert.equal(b.phase,'menu',b.reason);
+assert.deepEqual(b.titleMenu,{labels:['冒險展開','繼續旅程'],position:{x:145,y:120}});
+assert.equal(b.displayWorld.chnaPalette.renderControl&3,3);
+assert.equal(b.displayWorld.chnaPresentation.mapImageReleased,true);
+assert.equal(b.displayScript.variables[0],32);
+assert.deepEqual(b.displayWorld.chnaPalette.current,Array.from(res.loadMapImages(704).palette6));
+const titleFrame=renderOriginalGameFrame(res,b.displayWorld,b.movieFrame);
+assert.equal(titleFrame.mode,'map-image');
+assert.equal(hash(titleFrame.rgba),'164b5c241d6e2358ff9ee04c072636f1994eb91e54ef525bbf93d1b85ec63362');
+const title={archive:704,index:0,digest:hash(titleFrame.rgba),menu:b.titleMenu};
+const banks=[696,700,704,708].map(id=>{
+ const a=res.loadMapImages(id);return {id,count:a.count,first:hash(a.frame(0)),last:hash(a.frame(a.count-1))};
+});
+assert.deepEqual(banks.map(x=>x.count),[127,91,1,51]);
+assert.throws(()=>res.loadMapImages(704).frame(1));
+assert.throws(()=>b.selectTitle(1));assert.equal(b.phase,'menu');
+assert.deepEqual(b.completedScripts.map(q=>q.reference),[4,2]);
+assert.deepEqual(movieRanges,[{archive:56,start:0,count:1},{archive:56,start:1,count:94}]);
+assert.deepEqual(frames.map(f=>f.index),Array.from({length:95},(_,i)=>i));
+const boot={phase:b.phase,reason:b.reason,completed:b.completedScripts,movieRanges,frames,advances,title,banks,trace:b.trace,events:b.events,
+ world:{scene:b.committedWorld.entryId,leader:b.committedWorld.leader,camera:b.committedWorld.chnaCamera},script:b.committedScript};
+b.selectTitle(0);assert.throws(()=>b.selectTitle(0));
+assert.deepEqual(b.completedScripts.map(q=>q.reference),[4,2,1]);
+const newMovies={},newImages={},newRanges=[],movieDigests=[],dialogues=[],kinds={};
+let newSteps=0,clockAtMovie;
+while(b.phase==='boot'&&newSteps<5000){
+ const e=b.event;assert(e);kinds[e.kind]=(kinds[e.kind]??0)+1;newSteps++;
+ if(e.kind==='movie'){
+   if(!clockAtMovie)clockAtMovie={...b.displayWorld.globals.worldTime};
+   if(e.nextFrame===e.start)newRanges.push([e.archive,e.start,e.count]);
+   newMovies[e.archive]=(newMovies[e.archive]??0)+1;
+   b.advance();
+   if(b.movieFrame?.index===e.nextFrame)movieDigests.push([e.archive,e.nextFrame,hash(b.movieFrame.indices)]);
+   continue;
+ }
+ if(e.kind==='map-image')newImages[e.archive]=(newImages[e.archive]??0)+1;
+ if(e.kind==='dialogue'){
+   dialogues.push({opcode:e.instruction.opcode,offset:e.instruction.offset});
+   if(e.instruction.opcode===0x4f)assert(b.movieFrame);
+ }
+ b.advance(e.kind==='choice'?0:undefined);
+}
+assert.equal(b.phase,'stopped');assert.match(b.reason,/Original menu panel/);
+assert.deepEqual(clockAtMovie,{hour:10,minute:31});
+assert.deepEqual(b.completedScripts.map(q=>q.reference),[4,2,1]);
+assert.deepEqual(Object.keys(newMovies).sort(),['15','5','6','7']);
+assert(newRanges.some(([id,start,count])=>id===7&&start===398&&count===1));
+assert.equal(newMovies[15],1125);
+assert(dialogues.some(d=>d.opcode===0x4f));
+assert.equal(b.trace.at(-1).offset,0x2b11);
+assert.equal(res.chapters.get(5).word(0x2b23),0x6c);
+assert.equal(newSteps,3157);assert.deepEqual(newMovies,{5:359,6:446,7:450,15:1125});
+assert.deepEqual(newImages,{864:2,868:1});
+assert.equal(dialogues.length,59);assert.equal(dialogues.filter(d=>d.opcode===0x4f).length,48);
+assert.equal(movieDigests.length,2380);
+assert.equal(b.displayWorld.entryId,8);assert.equal(b.committedWorld.entryId,5);
+assert.deepEqual(b.committedWorld.globals.worldTime,{hour:5,minute:0});
+const newGame={phase:b.phase,reason:b.reason,steps:newSteps,kinds,newMovies,newImages,dialogues:dialogues.length,
+ movieDialogues:dialogues.filter(d=>d.opcode===0x4f).length,newRanges,clockAtMovie,scene:b.displayWorld.entryId,
+ committedScene:b.committedWorld.entryId,committedClock:b.committedWorld.globals.worldTime,
+ completed:b.completedScripts,finalClock:b.displayWorld.globals.worldTime,movieDigests};
+console.log('natural new game:',JSON.stringify({...newGame,newRanges:newRanges.length,movieDigests:movieDigests.length}));
+const fields=[];
+for(const id of [5,200,506,531,552]){
+ const s=res.diagnosticRoom(id),first=s.committedWorld,steps=[];let clocks=0,packed=0;
+ for(let i=0;i<30;i++){
+   assert.equal(s.phase,'field');const before=s.committedWorld;
+   const dir=[6,6,2,2,4,4,0,0][i%8];s.tick(dir);
+   assert.equal(s.phase,'field',s.reason);const after=s.committedWorld;
+   clocks+=s.events.filter(e=>e.kind==='clock'&&e.source==='main-frame').length;
+   packed+=s.events.filter(e=>e.kind==='packed-sweep').length;
+   steps.push({dir,from:before.leader.offset,to:after.leader.offset,phase:after.chnaSweepPhase});
+ }
+ assert.equal(s.frameCount,30);assert.equal(clocks,30);assert(packed>0);
+ assert(steps.some(q=>q.from!==q.to));
+ const frame=renderOriginalGameFrame(res,s.displayWorld);assert.equal(frame.rgba.length,256000);
+ fields.push({scene:id,steps,clocks,packed,frameCount:s.frameCount,finalClock:s.committedWorld.globals.worldTime,
+  finalLeader:s.committedWorld.leader,drawn:frame.drawn,unprepared:frame.unprepared,renderDigest:hash(frame.rgba),sourceLeader:first.leader});
+}
+// Unmodified room spawn. No artificial pendingScript, flags, party
+// boosts, RNG changes or scripted outcomes are used.
+const s=res.diagnosticRoom(82),pre=s.committedWorld;
+assert.equal(pre.pendingScript,undefined);assert.equal(pre.randomCursor,0);
+s.tick();assert.equal(s.phase,'field');assert.equal(s.frameCount,1);
+s.tick();assert.equal(s.phase,'script');assert.equal(s.frameCount,1);
+const request=s.committedWorld.pendingScript;
+assert.deepEqual(request,{scene:82,slot:29,reference:130,cause:'proximity'});
+for(let i=0;i<200&&s.phase==='script'&&s.event?.kind!=='battle';i++)s.advance(s.event?.kind==='choice'?0:undefined);
+assert.equal(s.event?.kind,'battle');assert.equal(s.event.encounterId,20);
+const battleRequest=s.event,combat=s.beginBattle(),actions=[];
+assert.throws(()=>s.resumeBattle());
+for(let i=0;i<500&&!combat.snapshot.outcome&&!combat.snapshot.blocked;i++){
+ combat.advance(10000);const v=combat.snapshot;if(v.outcome)break;let a;
+ if(v.ready.party){const e=v.enemies.filter(alive).sort((a,b)=>a.hp-b.hp)[0];assert(e);a=combat.attack(e.key);}
+ else if(v.ready.enemy){const r=combat.enemy();assert.equal(r.kind,'action');a=r.action;}
+ else throw Error('No ready actor');
+ combat.complete();actions.push({source:a.source,target:a.target,kind:a.result.kind,amount:a.result.amount});
+}
+assert.equal(combat.snapshot.outcome,1);const settlement=combat.result();
+assert.deepEqual(actions,[{source:'E1',target:'P2',kind:'damage',amount:22}]);
+s.resumeBattle();for(let i=0;i<200&&s.phase==='script'&&s.event?.kind!=='battle';i++)s.advance(s.event?.kind==='choice'?0:undefined);
+assert.equal(s.phase,'field',s.reason);
+assert.deepEqual(s.completedScripts,[{scene:82,reference:130,cause:'proximity'}]);
+assert.equal(s.frameCount,1);assert.equal(s.committedScript.money,500);
+const restored={leader:s.committedWorld.leader,party:s.committedWorld.chnaParty,random:s.committedWorld.randomCursor,script:s.committedScript};
+s.tick(6); // A fresh direction supplied while resuming is not replayed.
+assert.equal(s.phase,'field');assert.equal(s.frameCount,2);
+assert.equal(s.committedWorld.leader.offset,restored.leader.offset);
+assert.equal(s.events.filter(e=>e.kind==='clock'&&e.source==='main-frame').length,1);
+const diagnosticBattle={scene:82,request,battleRequest,actions,settlement,restored,completed:s.completedScripts,frameCount:s.frameCount,
+ continuedClock:s.committedWorld.globals.worldTime,continuedEvents:s.events.map(e=>e.kind)};
+// Two real source-region rows on the same first footprint event cell:
+// CHNA264 completes at @@ before the native portal word 402.
+const ordered=res.diagnosticRoom(202),orderedBefore=ordered.committedWorld;
+assert.equal(orderedBefore.pendingScript,undefined);
+ordered.tick(6);
+assert.equal(ordered.phase,'field',ordered.reason);
+assert.equal(ordered.committedWorld.entryId,201);
+assert.deepEqual(ordered.completedScripts,[{scene:202,reference:264,cause:'region'}]);
+assert.equal(ordered.frameCount,0);
+assert.deepEqual(ordered.events.filter(e=>e.kind==='region-contact').map(e=>({cell:e.cell,index:e.region.index,action:e.region.action})),[
+ {cell:25288,index:0,action:{kind:'script',scriptId:264}},
+ {cell:25288,index:1,action:{kind:'portal',entryId:201}}]);
+assert.equal(ordered.events.filter(e=>e.kind==='player-move').length,1);
+assert.equal(ordered.events.filter(e=>e.kind==='clock'&&e.source==='main-frame').length,0);
+assert.equal(ordered.committedWorld.fieldRegion,undefined);
+assert.equal(ordered.committedWorld.pendingScript,undefined);
+assert.equal(ordered.committedWorld.leader.offset,res.catalog.entry(201).spawnOffset);
+assert.deepEqual(ordered.committedScript.audio.current,[...res.catalog.entry(201).musicIds,...res.catalog.entry(201).musicParameters]);
+const orderedEvents=ordered.events,arrival=ordered.committedWorld.leader;
+ordered.tick(4); // Must complete original pending frame, not repeat movement.
+assert.equal(ordered.phase,'field',ordered.reason);
+assert.equal(ordered.frameCount,1);
+assert.deepEqual(ordered.committedWorld.leader,arrival);
+assert.equal(ordered.events.filter(e=>e.kind==='player-move').length,0);
+assert.equal(ordered.events.filter(e=>e.kind==='clock'&&e.source==='main-frame').length,1);
+
+// Independent room spawn, ordinary reciprocal portals on two headers.
+const round=res.diagnosticRoom(1132),portals=[];
+for(const [d,target] of [[4,1133],[6,1132]]){
+ round.tick(d);assert.equal(round.phase,'field',round.reason);
+ assert.equal(round.committedWorld.entryId,target);
+ assert.equal(round.committedWorld.leader.offset,res.catalog.entry(target).spawnOffset);
+ assert.equal(round.events.filter(e=>e.kind==='clock'&&e.source==='main-frame').length,1);
+ assert.equal(round.completedScripts.length,0);
+ const loads=round.events.filter(e=>e.kind==='scene-load');assert.equal(loads.length,1);
+ portals.push({direction:d,target,load:loads[0],contact:round.events.find(e=>e.kind==='region-contact'),
+   digest:hash(renderOriginalGameFrame(res,round.displayWorld).rgba)});
+}
+assert.equal(round.frameCount,2);
+
+// Region reference triggered by the RIGHT edge of the original
+// 3x1 footprint, not the anchor; no synthetic script or flags.
+const region=res.diagnosticRoom(238);
+region.tick(6);assert.equal(region.phase,'field',region.reason);
+region.tick(6);assert.equal(region.phase,'field',region.reason);
+assert.equal(region.frameCount,1);
+assert.deepEqual(region.completedScripts,[{scene:238,reference:359,cause:'region'}]);
+const regionHit=region.events.find(e=>e.kind==='region-contact');
+assert.equal(regionHit.cell,19376);assert.equal(region.committedWorld.leader.offset,19368);
+region.tick(6);assert.equal(region.phase,'field',region.reason);
+assert.equal(region.frameCount,2);assert.equal(region.committedWorld.leader.offset,19368);
+assert.equal(region.events.filter(e=>e.kind==='clock'&&e.source==='main-frame').length,1);
+
+// Another real ordinary portal, even though the destination is hidden
+// lead mode (player movement there is still not migrated).
+const hidden=res.diagnosticRoom(7);hidden.tick(0);
+assert.equal(hidden.phase,'field',hidden.reason);assert.equal(hidden.committedWorld.entryId,6);
+assert.equal(hidden.committedWorld.chnaLeadHidden,true);
+const report={scope:'Pristine boot, explicit native title selection and bounded ref500 intro execution plus independent diagnostic rooms; no committed ref500 or full campaign completion.',
+ initial,boot,newGame,fields,diagnosticBattle,regionDispatch:{ordered:{from:202,to:201,events:orderedEvents,
+  completed:ordered.completedScripts,continuedFrame:ordered.frameCount,arrival,continuedEvents:ordered.events.map(e=>e.kind)},
+ portals,footprint:{scene:238,contact:regionHit,completed:region.completedScripts,frame:region.frameCount,leader:region.committedWorld.leader},
+ hiddenPortal:{from:7,to:6,hiddenLead:true}}};
+if(process.argv[3])fs.writeFileSync(process.argv[3],JSON.stringify(report,null,2)+'\n');
+console.log(JSON.stringify({boot:{phase:boot.phase,reason:boot.reason,frames:frames.length,advances,title,banks:banks.map(({id,count})=>({id,count}))},
+ fields:fields.map(f=>({scene:f.scene,frames:f.frameCount})),
+ battle:{encounter:battleRequest.encounterId,outcome:settlement.outcome,continuedFrames:s.frameCount},
+ regionDispatch:{ordered:{from:202,to:201,completed:ordered.completedScripts,frame:ordered.frameCount},
+  portals:portals.map(p=>({from:p.load.from,to:p.target})),footprint:{scene:238,reference:359},hidden:{from:7,to:6}}}));

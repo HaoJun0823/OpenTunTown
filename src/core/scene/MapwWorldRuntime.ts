@@ -86,7 +86,7 @@ export interface MapwWorldState {
   chnaPalette?:ChnaPaletteState;
   chnaParty?:ChnaPartyState;
   chnaAudio?:{current:number[];saved?:number[]};
-  chnaPresentation?:{defaultFrameDelay?:number;frameDelay?:number;timingWords?:number[];fadeStep?:number;hudSuppressed?:boolean;cursorGuard?:boolean;cursorEnabled?:boolean;paletteCurrent?:number[];paletteTransition?:number;musicReleaseRequested?:boolean;mapImageControl?:number;mapImageArchive?:number;mapImageNext?:number;mapImageIndex?:number};
+  chnaPresentation?:{defaultFrameDelay?:number;frameDelay?:number;timingWords?:number[];fadeStep?:number;hudSuppressed?:boolean;cursorGuard?:boolean;cursorEnabled?:boolean;paletteCurrent?:number[];paletteTransition?:number;musicReleaseRequested?:boolean;mapImageControl?:number;mapImageArchive?:number;mapImageNext?:number;mapImageIndex?:number;mapImageReleased?:boolean};
 }
 export type MapwWorldEvent=
   |{kind:'player-move';from:number;to:number;direction:number;collision?:number}
@@ -120,6 +120,7 @@ export type MapwWorldEvent=
   |{kind:'script';request:MapwScriptRequest}
   |{kind:'patch';patch:MapwOperandPatch}
   |{kind:'edit';header:number;slots:number[];field:number;value:number}
+  |{kind:'header-edit';header:number;offset:number;value:number}
   |{kind:'transfer';from:number;to:number;sourceSlot:number;destinationSlot:number};
 export interface MapwWorldResult{
   kind:'advanced'|'waiting'|'delay'|'stopped'|'inactive'|'prepared'|'blocked'|'script';
@@ -680,7 +681,7 @@ class Draft{
       }
       case 0x15:{
         const [selector,field]=args,header=this.header(selector);
-        if(header===this.entry.headerOffset&&field!==65535&&
+        if(header===this.entry.headerOffset&&field!==65535&&field!==9999&&
           ![6,8,10,11,12,14,16,18,20].includes(field&0x7fff))
           throw new Error('Unverified CHNA live field '+(field&0x7fff));
         this.edit(args);break;
@@ -724,7 +725,7 @@ class Draft{
         else p.creativePoints=(p.creativePoints+a)>>>0;
         this.events.push({kind:'party',opcode:op,words:args.slice()});break;
       }
-      case 7:case 8:case 0x45:case 0x49:case 0x4d:case 0x4e:case 0x26:case 0x2c:case 0x2d:case 0x2e:{
+      case 7:case 8:case 0x45:case 0x49:case 0x5f:case 0x4d:case 0x4e:case 0x26:case 0x2c:case 0x2d:case 0x2e:{
         const p=this.state.chnaPresentation;
         if(!p)throw new Error('Explicit native presentation register seed required');
         if(op===7)p.frameDelay=a;
@@ -749,6 +750,11 @@ class Draft{
           if(!info||args.length!==2||!a||!args.every(n=>uint(n,65535))||!info.dataBytes)
             throw new Error('Original automatic sample needs bounded WAV resource');
           this.events.push({kind:'presentation-request',opcode:op,words:args.slice(),service:'sample-play'});
+        }else if(op===0x5f){
+          const info=this.res.sampleInfo?.(a);
+          if(!info||args.length!==1||!a||!uint(a,65535)||!info.dataBytes)
+            throw new Error('Original sample-ID release needs bounded WAV resource');
+          this.events.push({kind:'presentation-request',opcode:op,words:args.slice(),service:'sample-release'});
         }else if(op===0x2d){
           // @201E4 reads buffer index, one-based WAV entry, channel,
           // play parameter. Retain the original register/request
@@ -832,10 +838,16 @@ class Draft{
   }
   /** @1F5E3: first or all matching records; remote writes are byte
    * addressed, current-map writes use the original live-field dispatch.
-   * 270F raw header words and auxiliary array selectors remain blocked. */
+   * 270F supports the verified first music word; other raw offsets and auxiliary array selectors remain blocked. */
   edit(args:number[]){
     const [selector,field,actor,value,high]=args,header=this.header(selector),live=header===this.entry.headerOffset;
-    if(field===9999)throw new Error('Generic raw MAPA header edit not yet integrated');
+    if(field===9999){
+      // 1F611 writes a word to header+third operand before live/packed
+      // record dispatch. Offset 16 is the first native music word.
+      if(selector===0x8000||args.length!==4||actor!==16)throw new Error('Unsupported original raw MAPA header edit');
+      this.state.world.setFirstMusicWord(header,value);
+      this.events.push({kind:'header-edit',header,offset:actor,value});return;
+    }
     const sec=this.section(header),slots:number[]=[];
     for(let i=0;i<sec.records.length;i++)if(sec.records[i].field00===(actor&0x7fff)){
       slots.push(i);if(!(actor&0x8000))break;

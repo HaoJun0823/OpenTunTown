@@ -1,6 +1,6 @@
 import {probeOriginalField,scanOriginalFieldContact,originalContactSlot} from './OriginalFieldContact.js';
 import {pickOriginalActor,originalTalkFacing,originalMouseDirections,type ActorPointerBox} from './OriginalActorPointer.js';
-import type {ScreenTextStyle} from '../graphics/ScreenText.js';
+import {projectActorCaption,type ActorCaption,type ScreenTextStyle} from '../graphics/ScreenText.js';
 import {markInitialOccupancy} from './SceneGraphics.js';
 import {firstRegionCell,readSceneTriggers,containsTile,type TriggerRegion} from './SceneTriggers.js';
 import {projectSharedRetreatPath,type RetreatPlan} from '../battle/EnemyWithdrawal.js';
@@ -70,6 +70,8 @@ export interface MapwWorldState {
   interactionFacing?:{scene:number;slot:number;id:number;direction:number};
   activeChapter?:number;
   chnaLead?:ChnaLeadPose;
+  /** Live EB19 pointers represented as immutable parsed inline text per map slot. */
+  chnaCaptions?:Record<number,ActorCaption>;
   /** Native 148CB type3 projection for the separately held lead. */
   chnaLeadHidden?:boolean;
   /** Number of loads since the suspended CHNA parent was dispatched.
@@ -105,6 +107,7 @@ export type MapwWorldEvent=
   |{kind:'camera';camera:CinematicCameraState}
   |{kind:'packed-sweep';headers:number;visited:number;executed:number;opcodes:Record<string,number>;nextPhase:number}
   |{kind:'caption-clear';selector:number;targets:number[]}
+  |{kind:'caption-set';selector:number;targets:number[];caption:ActorCaption}
   |{kind:'control';opcode:number;words:number[]}
   |{kind:'clock';source:'chna-60'|'main-frame';before:WorldRecoveryClock;after:WorldRecoveryClock;pulse?:RecoveryPulse}
   |{kind:'palette';opcode:number;words:number[]}
@@ -160,7 +163,7 @@ const packedFields:Partial<Record<number,keyof EntityRecord>>={
 };
 function copy(s:MapwWorldState):MapwWorldState{
   return {...s,world:s.world.fork(),globals:structuredClone(s.globals),actors:structuredClone(s.actors),...(s.patches?{patches:structuredClone(s.patches)}:{}),...(s.pendingScript?{pendingScript:{...s.pendingScript}}:{}),...(s.fieldRegion?{fieldRegion:{...s.fieldRegion}}:{}),...(s.interactionFacing?{interactionFacing:{...s.interactionFacing}}:{}),
-    ...(s.leader?{leader:{...s.leader}}:{}),...(s.chnaLead?{chnaLead:structuredClone(s.chnaLead)}:{}),...(s.chnaCamera?{chnaCamera:{...s.chnaCamera}}:{}),...(s.chnaTemporaryLead?{chnaTemporaryLead:structuredClone(s.chnaTemporaryLead)}:{}),...(s.chnaRestoredLead?{chnaRestoredLead:structuredClone(s.chnaRestoredLead)}:{}),...(s.chnaControls?{chnaControls:{...s.chnaControls}}:{}),...(s.chnaPalette?{chnaPalette:structuredClone(s.chnaPalette)}:{}),...(s.chnaParty?{chnaParty:structuredClone(s.chnaParty)}:{}),...(s.chnaAudio?{chnaAudio:structuredClone(s.chnaAudio)}:{}),...(s.chnaPresentation?{chnaPresentation:structuredClone(s.chnaPresentation)}:{})};
+    ...(s.leader?{leader:{...s.leader}}:{}),...(s.chnaLead?{chnaLead:structuredClone(s.chnaLead)}:{}),...(s.chnaCaptions?{chnaCaptions:structuredClone(s.chnaCaptions)}:{}),...(s.chnaCamera?{chnaCamera:{...s.chnaCamera}}:{}),...(s.chnaTemporaryLead?{chnaTemporaryLead:structuredClone(s.chnaTemporaryLead)}:{}),...(s.chnaRestoredLead?{chnaRestoredLead:structuredClone(s.chnaRestoredLead)}:{}),...(s.chnaControls?{chnaControls:{...s.chnaControls}}:{}),...(s.chnaPalette?{chnaPalette:structuredClone(s.chnaPalette)}:{}),...(s.chnaParty?{chnaParty:structuredClone(s.chnaParty)}:{}),...(s.chnaAudio?{chnaAudio:structuredClone(s.chnaAudio)}:{}),...(s.chnaPresentation?{chnaPresentation:structuredClone(s.chnaPresentation)}:{})};
 }
 function blankActor(r:EntityRecord):MapwLiveActor{return {prepared:false,remainingDelay:r.field11};}
 function direction(n:number):PathDirection{
@@ -438,6 +441,23 @@ class Draft{
     const slot=this.sec.records.findIndex(r=>r.field00===id&&id!==0);
     if(slot<0)return undefined;
     this.actor(slot);return slot;
+  }
+  captionTargets(selector:number,slot:number){
+    const targets:number[]=[];
+    if(selector&0x8000){
+      for(const [i,r] of this.sec.records.entries())if(r.field00===(selector&0x7fff))targets.push(i);
+    }else{
+      const target=this.scriptSelect(selector,slot);
+      if(target!==undefined)targets.push(target);
+    }
+    return targets;
+  }
+  setActorCaption(selector:number,slot:number,caption:ActorCaption,style:ScreenTextStyle){
+    const targets=this.captionTargets(selector,slot);
+    if(targets.some(n=>n<5))throw new Error('Original party/temporary actor caption display not migrated');
+    projectActorCaption(caption,0,0,style);
+    for(const target of targets)(this.state.chnaCaptions??={})[target]=structuredClone(caption);
+    this.events.push({kind:'caption-set',selector,targets,caption:structuredClone(caption)});
   }
   scriptLeadDraw(animation?:number,dir?:number,dormantDirection=false){
     const p=this.state.chnaLead,lead=this.state.leader;
@@ -764,19 +784,11 @@ class Draft{
         // independent until @20546 restores B609 into A801.
         this.scriptLeadDraw(undefined,a,true);break;
       case 0x24:{
-        // @1FEEC..1FF60 clears A B C1 (party) or EB19 (map)
-        // caption pointers. The shared runtime cannot yet install
-        // a persistent 23 caption: every accepted state therefore
-        // has empty caption registers. Clearing them is idempotent.
-        // High-bit selectors scan all matching packed map records,
-        // not the separately held party leader. Missing ID is a no-op.
-        const targets:number[]=[];
-        if(a&0x8000){
-          for(const [i,r] of this.sec.records.entries())if(r.field00===(a&0x7fff))targets.push(i);
-        }else{
-          const target=this.scriptSelect(a,slot);
-          if(target!==undefined)targets.push(target);
-        }
+        // @1FEEC..1FF60: the same selector clears EB19/ABC1.
+        // Only nonparty map captions can be installed in this subset.
+        const targets=this.captionTargets(a,slot);
+        for(const target of targets)if(this.state.chnaCaptions)delete this.state.chnaCaptions[target];
+        if(this.state.chnaCaptions&&!Object.keys(this.state.chnaCaptions).length)delete this.state.chnaCaptions;
         this.events.push({kind:'caption-clear',selector:a,targets});break;
       }
       case 0x55:{
@@ -1002,6 +1014,13 @@ class Draft{
 export class MapwWorldRuntime {
   constructor(readonly vm:MapwVM,private readonly res:MapwWorldResources){}
   /** A CHNA session owns the draft; these calls never mutate input. */
+  chnaSetActorCaption(state:MapwWorldState,slot:number,selector:number,caption:ActorCaption,style:ScreenTextStyle):MapwWorldResult{
+    try{
+      const d=new Draft(state,this.res);
+      d.setActorCaption(selector,slot,caption,style);
+      return {kind:'advanced',state:d.state,events:d.events,slot,opcode:0x23};
+    }catch(error){return {kind:'blocked',state,events:[],slot,opcode:0x23,reason:String(error)};}
+  }
   chnaCommand(state:MapwWorldState,slot:number,opcode:number,args:number[]):MapwWorldResult{
     try{
       const d=new Draft(state,this.res);d.scriptCommand(slot,opcode,args);writeEntitySection(d.sec);

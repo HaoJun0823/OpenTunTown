@@ -1,6 +1,6 @@
 import {describe,it,expect} from 'vitest';
 import {readDialogue} from '../src/core/script/ChapterScripts.js';
-import {projectScreenText,paintScreenText} from '../src/core/graphics/ScreenText.js';
+import {projectScreenText,paintScreenText,projectActorCaption,blitActorCaption} from '../src/core/graphics/ScreenText.js';
 import {ChainFont} from '../src/core/graphics/ChainFont.js';
 
 const style={ink:170,shadow:161,plain:true};
@@ -33,5 +33,23 @@ describe('Original raw screen glyph projection',()=>{
   const at=(x:number,y:number)=>Array.from(pixels.slice((y*320+x)*4,(y*320+x)*4+4));
   expect(at(7,9)).toEqual([255,0,0,255]);expect(at(22,9)).toEqual([255,0,0,255]);
   expect(at(8,9)).toEqual([11,11,11,11]);expect(at(6,9)).toEqual([11,11,11,11]);
+ });
+});
+
+describe('Native map actor caption projection',()=>{
+ it('uses signed sprite-relative offsets, original glyph positions and clipping',()=>{
+  const caption={dx:-12,dy:3,text:text(0xa4,0x40,32,0xa4,0x40)};
+  const glyphs=projectActorCaption(caption,5,9,style);
+  expect(glyphs.map(g=>[g.x,g.y,g.code])).toEqual([[-7,12,0xa440],[17,12,0xa440]]);
+  const fontData=new Uint8Array(34);fontData.set([1,0,0xa4,0x40,0x80,0x01]);
+  const font=new ChainFont(fontData),pixels=new Uint8Array(320*200).fill(1);
+  blitActorCaption(pixels,320,200,font,glyphs);
+  expect(pixels[12*320+8]).toBe(170);expect(pixels[12*320+17]).toBe(170);
+  expect(pixels[12*320+32]).toBe(170);expect(pixels[12*320]).toBe(1);
+ });
+ it('validates the bounded pointer scan and does not accept dialogue-only controls',()=>{
+  expect(()=>projectActorCaption({dx:0,dy:0,text:text(...Array(28).fill([0xa4,0x40]).flat())},0,0,style)).toThrow();
+  expect(()=>projectActorCaption({dx:0,dy:0,text:text(48,49)},0,0,style)).toThrow();
+  expect(()=>projectActorCaption({dx:0,dy:0,text:text()},0,0,style)).toThrow();
  });
 });

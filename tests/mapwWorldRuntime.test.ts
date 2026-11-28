@@ -1432,6 +1432,29 @@ describe('Shared field owner primitives',()=>{
   const unsupported=new ChnaWorldSession(rt,state,script78([0x23,7,0,0,0x2424,0x4040]),createScriptState());
   expect(unsupported.run().kind).toBe('stopped');expect(()=>unsupported.finish()).toThrow();
  });
+ it('commits map captions with original raw glyphs and clears only selected slots across CHNA transactions',()=>{
+  const {rt,state}=seeded([1]);const e=state.world.editHeader(132);
+  e.records[6].field00=7;state.activeChapter=0;
+  state.pendingScript={scene:4,slot:5,reference:0,cause:'instruction'};
+  const style={ink:170,shadow:161,plain:false};
+  const m=new ChnaWorldSession(rt,state,script78([0x23,0x8007,0xfff4,3,0x40a4,0x2424,0x4040]),createScriptState(),{screenTextStyle:style});
+  expect(m.run().kind).toBe('end');
+  expect(m.events.filter(e=>e.kind==='caption-set').map(e=>e.targets)).toEqual([[5,6]]);
+  const first=m.finish().world;expect(first.kind).toBe('advanced');
+  expect(first.state.chnaCaptions?.[5].dx).toBe(-12);
+  expect(first.state.chnaCaptions?.[6].text.tokens[0].raw).toEqual([0xa4,0x40]);
+  expect(state.chnaCaptions).toBe(undefined);
+  const pending={...first.state,pendingScript:state.pendingScript};
+  const clear=new ChnaWorldSession(rt,pending,script78([0x24,7,0x4040]),createScriptState(),{screenTextStyle:style});
+  expect(clear.run().kind).toBe('end');const after=clear.finish().world.state;
+  expect(after.chnaCaptions?.[5]).toBe(undefined);expect(!!after.chnaCaptions?.[6]).toBe(true);
+  expect(!!first.state.chnaCaptions?.[5]).toBe(true);
+  const change=new ChnaWorldSession(rt,{...after,pendingScript:{...state.pendingScript,reference:400}},
+    new Map([[4,chapter78([[0x4040]])]]),createScriptState(),{screenTextStyle:style});
+  expect(change.run().kind).toBe('end');expect(change.finish().world.state.chnaCaptions).toBe(undefined);
+  const bad=new ChnaWorldSession(rt,state,script78([0x23,1,0,0,0x40a4,0x2424,0x4040]),createScriptState(),{screenTextStyle:style});
+  expect(bad.run().kind).toBe('stopped');
+ });
  it('dispatches keyboard conversation via the actual front probe, without consuming a move',()=>{
   const {rt,state}=seeded([1]);const e=state.world.editHeader(132);
   e.prefixValues[5]=pos(5,2);e.records[5].field14=42;e.records[5].field18=0x8043;

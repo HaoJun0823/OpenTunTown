@@ -31,6 +31,13 @@ export function projectScreenText(request:ScreenTextRequest,initial:Readonly<Scr
     panel={x,y,width:width!,height:height!};
     left+=8;top+=8;right=x+width!-8;bottom=y+height!-8;
   }else if(width!==undefined||height!==undefined)throw new Error('Direct glyph text has no panel rectangle');
+  const projected=layoutGlyphs(dialogue,style,left,top,right,bottom);
+  glyphs.push(...projected);
+  return {layer:{opcode,text:dialogue.text,...(panel?{panel}:{}),glyphs} as ScreenTextLayer,style};
+}
+export interface ActorCaption{dx:number;dy:number;text:DialogueText}
+function layoutGlyphs(dialogue:DialogueText,style:ScreenTextStyle,left:number,top:number,right:number,bottom:number){
+  const glyphs:ScreenTextLayer['glyphs']=[];
   let px=left,py=top;
   for(const t of dialogue.tokens){
     if(t.kind==='format'&&t.raw?.length===2){
@@ -47,7 +54,34 @@ export function projectScreenText(request:ScreenTextRequest,initial:Readonly<Scr
     glyphs.push({x:px,y:py,code:(t.raw[0]<<8)|t.raw[1],...style});
     px+=16;
   }
-  return {layer:{opcode,text:dialogue.text,...(panel?{panel}:{}),glyphs} as ScreenTextLayer,style};
+  return glyphs;
+}
+/** @12BB3..12C17: the noncombat map caption pointer contains
+ * signed x/y deltas followed by a bounded raw $$ string. It is
+ * relative to the current sprite's top-left, not a dialogue box.
+ * Use the shared raw glyph format, with clipped screen placement. */
+export function projectActorCaption(caption:ActorCaption,x:number,y:number,initial:Readonly<ScreenTextStyle>){
+  const {dx,dy,text}=caption;
+  if(![dx,dy].every(n=>Number.isSafeInteger(n)&&n>=-32768&&n<=32767)||
+     ![x,y].every(Number.isSafeInteger)||!byte(initial.ink)||!byte(initial.shadow)||
+     typeof initial.plain!=='boolean'||text.autoClose||!text.tokens.length)
+    throw new Error('Unsupported original actor caption');
+  // Original scan window starts with four coordinate bytes.
+  const size=4+2+text.tokens.reduce((n,t)=>n+(t.kind==='text'&&t.value===' '&&!t.raw?1:2),0);
+  if(size>60)throw new Error('Original actor caption exceeds native scan window');
+  const style={...initial},left=x+dx,top=y+dy;
+  return layoutGlyphs(text,style,left,top,left+512,top+512);
+}
+/** Paint glyph masks directly into the indexed entity pass. Clip at
+ * framebuffer edges; no screen-space overlay that follows the camera. */
+export function blitActorCaption(pixels:Uint8Array,width:number,height:number,font:ChainFont,glyphs:ScreenTextLayer['glyphs']){
+  if(width*height!==pixels.length)throw new Error('Invalid indexed caption buffer');
+  const put=(x:number,y:number,c:number)=>{if(x>=0&&x<width&&y>=0&&y<height)pixels[y*width+x]=c;};
+  for(const g of glyphs){
+    const mask=font.glyph(g.code)!;
+    if(!g.plain)for(let y=0;y<15;y++)for(let x=0;x<16;x++)if(mask[y*16+x])put(g.x+x+1,g.y+y+1,g.shadow);
+    for(let y=0;y<15;y++)for(let x=0;x<16;x++)if(mask[y*16+x])put(g.x+x,g.y+y,g.ink);
+  }
 }
 /** Draw actual CHAIN.DSK mask pixels with the current VGA colors.
  * The panel fill and one-pixel shadow are an explicit Web preview,

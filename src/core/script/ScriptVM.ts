@@ -7,7 +7,7 @@ import {battleOneKey,verifyBattleOneScene} from '../battle/BattleOneScope.js';
 import {applyVerifiedVictory,cloneBattleProgress,type WebBattleProgress} from '../battle/WebBattleProgress.js';
 import type {BattleSettlement} from '../battle/BattleSettlement.js';
 import {SceneScriptDraft,type SceneScriptContext,type SceneScriptSnapshot} from '../scene/SceneWorld.js';
-import type {ScreenTextRequest} from '../graphics/ScreenText.js';
+import type {ActorCaption,ScreenTextRequest} from '../graphics/ScreenText.js';
 import {ChapterScripts,inspectScript,resolveScriptId,type DialogueInstruction} from './ChapterScripts.js';
 
 /** Experiment state, not the DOS save format. Original fields:
@@ -68,6 +68,8 @@ export interface ChnaWorldService{
   movieFrame?(archive:number,index:number):void;
   movieDialogue?(instruction:DialogueInstruction):boolean;
   drawScreenText?(request:ScreenTextRequest):void;
+  setActorCaption?(selector:number,caption:ActorCaption,state:ScriptState,randomCursor?:number):void;
+  chapterChanged?(chapter:number):void;
   beginMapImages?(count:number):{archive:number;start:number};
   mapImageFrame?(archive:number,index:number):void;
   frame(update:boolean,state:ScriptState,randomCursor?:number):{flags:number[];variables:number[];randomCursor?:number};
@@ -294,7 +296,7 @@ export class ScriptVM {
     if(!c)throw new Error(`Missing chapter ${a.chapter}`);
     const p=a.kind==='index'?c.entryOffset(a.value):a.value;
     c.word(p);
-    if(a.chapter!==this.chapter)this.sceneDraft?.clearCaptions();
+    if(a.chapter!==this.chapter){this.sceneDraft?.clearCaptions();this.options.worldService?.chapterChanged?.(a.chapter);}
     this.chapter=a.chapter;this.pc=p;
   }
   private varIndex(offset:number):number{
@@ -399,6 +401,11 @@ export class ScriptVM {
         }
         const [a,b,d]=i.operands;
         const state=this.draft;
+        if(opcode===0x23&&this.options.worldService?.setActorCaption){
+          if(!i.caption)throw new Error('Missing original actor caption');
+          this.options.worldService.setActorCaption(a,i.caption,this.snapshot,this.randomCursor);
+          record('Original map actor caption registers');continue;
+        }
         if(opcode===0x5e&&this.options.worldService?.drawScreenText){
           if(!i.caption)throw new Error('Missing original positioned glyphs');
           this.options.worldService.drawScreenText({opcode:0x5e,x:a,y:b,dialogue:i.caption.text});

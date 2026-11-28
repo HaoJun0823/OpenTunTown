@@ -43,6 +43,14 @@ export class ChnaWorldSession{
     };
     const current=()=>this.staged.world.entry(this.staged.entryId);
     const service:ChnaWorldService={
+      chapterChanged:()=>{this.staged={...this.staged,chnaCaptions:undefined};},
+      ...(seed.screenTextStyle?{
+        setActorCaption:(selector,caption,s,rng)=>{
+          requireRestored();
+          accept(runtime.chnaSetActorCaption(sync(s,rng),request.slot,selector,caption,
+            this.staged.chnaPresentation?.screenTextStyle??seed.screenTextStyle!));
+        }
+      }:{}),
       ...(seed.screenTextStyle?{
         drawScreenText:request=>{
           requireRestored();
@@ -280,6 +288,7 @@ export class ChnaWorldSession{
       cameraValue:axis=>{if(!this.staged.chnaCamera)throw new Error('CHNA camera seed required');return this.staged.chnaCamera[axis];}
     };
     const entry=source.world.entry(source.entryId),address=resolveScriptId(request.reference,entry.headerByte14,source.activeChapter);
+    if(address.chapter!==source.activeChapter)this.staged={...this.staged,chnaCaptions:undefined};
     this.machine=new ScriptVM(chapters,address,initial,{sceneChapter:entry.headerByte14,previewOnly:true,
       worldTime:{...source.globals.worldTime},instructionLimit:seed.instructionLimit,mediaState:seed.mediaState,random:runtime.scriptRandom(source),worldService:service});
   }

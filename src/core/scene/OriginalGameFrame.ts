@@ -2,7 +2,7 @@ import type {OriginalGameResources} from './OriginalGame.js';
 import type {MapwWorldState} from './MapwWorldRuntime.js';
 import type {AnimationFrame} from './Animation.js';
 import type {IndexedMovieFrame} from '../graphics/MovieArchive.js';
-import {paintScreenText,type ScreenTextLayer} from '../graphics/ScreenText.js';
+import {paintScreenText,projectActorCaption,blitActorCaption,type ScreenTextLayer} from '../graphics/ScreenText.js';
 import {movieRgba} from '../graphics/MovieArchive.js';
 import {blitIndexedFrame} from '../graphics/SpriteArchive.js';
 import {offsetToTile} from './SceneCatalog.js';
@@ -42,6 +42,13 @@ export function renderOriginalGameFrame(resources:OriginalGameResources,s:MapwWo
       blitIndexedFrame(pixels,v.width,v.height,resources.frame(f.spriteId,f.frameIndex),
         p.x*8+f.offsetX-v.x,p.y*8+f.offsetY-v.y,
         map.lookup.length>=256?map.lookup.subarray(0,256):undefined,f.flipX);
+      const caption=s.chnaCaptions?.[a.slot],r=entry.entities.records[a.slot];
+      if(caption&&r&&![7,12,17].includes(r.field08)){
+        if(!resources.chainFont)throw new Error('Original CHAIN.DSK required for actor caption');
+        const glyphs=projectActorCaption(caption,p.x*8+f.offsetX-v.x,p.y*8+f.offsetY-v.y,
+          s.chnaPresentation?.screenTextStyle??resources.initialScreenTextStyle);
+        blitActorCaption(pixels,v.width,v.height,resources.chainFont,glyphs);
+      }
     }
   });
   return {rgba:rgba(indexed),mode:'map' as const,drawn:actors.length,unprepared};

@@ -112,7 +112,7 @@ export class ChnaWorldSession{
           const p=this.staged.chnaPresentation;
           if(p?.mapImageArchive!==archive||p.mapImageNext!==index)throw new Error('Original map image ownership mismatch');
           seed.loadMapImages!(archive).range(index,1);
-          this.staged={...this.staged,chnaPresentation:{...p,mapImageIndex:index,mapImageNext:index+1}};
+          this.staged={...this.staged,chnaPresentation:{...p,mapImageIndex:index,mapImageNext:index+1,mapImageReleased:false}};
           this.movieImage=undefined;this.screenLayers=[];
         }
       }:{}),
@@ -120,9 +120,19 @@ export class ChnaWorldSession{
       get sceneChapter(){return current().headerByte14;},
       transition:(args,s,rng)=>{
         requireRestored();
-        if(seed.loadMapImages&&this.staged.chnaPresentation?.mapImageIndex!==undefined)
+        const image=this.staged.chnaPresentation;
+        if(seed.loadMapImages&&image?.mapImageIndex!==undefined&&!image.mapImageReleased)
           throw new Error('Original map image display release not migrated');
-        accept(runtime.chnaTransition(sync(s,rng),args));this.screenLayers=[];
+        accept(runtime.chnaTransition(sync(s,rng),args));
+        // @20C66 releases image resource ownership before @1FF86
+        // reloads a map through 1537A. The old full-screen image
+        // must not survive the destination palette and geometry load.
+        // TS controls music, not image ownership.
+        if(image?.mapImageIndex!==undefined){
+          this.staged={...this.staged,chnaPresentation:{...this.staged.chnaPresentation,
+            mapImageArchive:undefined,mapImageNext:undefined,mapImageIndex:undefined,mapImageReleased:undefined}};
+        }
+        this.movieImage=undefined;this.screenLayers=[];
         const entry=current();
         if(args[1]===0x5354)return {};
         const audio=[...entry.musicIds,...entry.musicParameters];

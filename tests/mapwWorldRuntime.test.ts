@@ -14,6 +14,7 @@ import {MapwWorldRuntime, type MapwWorldState} from '../src/core/scene/MapwWorld
 import {SceneCatalog} from '../src/core/scene/SceneCatalog.js';
 import {SceneWorld} from '../src/core/scene/SceneWorld.js';
 import {AnimationCatalog} from '../src/core/scene/Animation.js';
+import {MapImageArchive} from '../src/core/graphics/MapImageArchive.js';
 import type {TileGrid} from '../src/core/graphics/MapGraphics.js';
 const grid:TileGrid={width:10,height:10,dataOffset:20,cells:new Uint32Array(100)};
 const pos=(x:number,y:number)=>20+4*(y*10+x);
@@ -518,7 +519,7 @@ describe('Native CHNA 27 packed map lifecycle',()=>{
    const globals:MapwGlobals={flags:[],variables:Array(15).fill(0),worldTime:{hour:10,minute:3},elapsedTime:{hours:0,minutes:3},mapFlags:0,palette:{base:[128,128,128],target:[120,121,122],transition:0}};
    const cat=catalog({sceneTransition:true,destinationFlags:flags}),world=new SceneWorld(cat);
    const randomStream=new Uint8Array(8192);
-   const rt=new MapwWorldRuntime(new MapwVM(archive([1])),{loadGrid:()=>wide,animations:animation(),randomStream,validateFrame:f=>{if(f.spriteId!==11)throw new Error('bad synthetic WSK');}});
+   const rt=new MapwWorldRuntime(new MapwVM(archive([1])),{loadGrid:()=>wide,loadPalette:e=>Array(768).fill(e.id===6?18:30),animations:animation(),randomStream,validateFrame:f=>{if(f.spriteId!==11)throw new Error('bad synthetic WSK');}});
    const s=rt.create(world,4,globals,{offset:at(20,13),width:1,height:1},{viewportX:0,randomCursor:5052});
    s.pendingScript={scene:4,slot:5,reference:0,cause:'instruction'};
    const chapters=new Map([[1,chapter78(program)],[2,chapter78(second)]]);
@@ -573,6 +574,54 @@ describe('Native CHNA 27 packed map lifecycle',()=>{
    expect(q.state.world.entry(4).entities.records[5].field14).toBe(88);
    expect(q.state.world.entry(4).entities.prefixValues[5]).toBe(at(4,4));
    expectSceneLoad(q.events.find(e=>e.kind==='scene-load'),{mode:'BN',exitPresentation:false,music:'replace'});
+ });
+ function imageTransition(words:number[]){
+   const {rt,s,chapters,script}=fixture([words]);
+   const t=new Uint8Array(4+3*64+864),tv=new DataView(t.buffer);
+   tv.setUint32(0,3,true);t.fill(7,4+64,4+128);t.fill(8,4+128,4+192);
+   t.fill(31,4+192,4+192+768);
+   const stride=4008,terminal=12+2*stride,g=new Uint8Array(terminal+14),v=new DataView(g.buffer);
+   [12,12+stride,terminal].forEach((n,i)=>v.setUint32(i*4,n,true));
+   for(let i=0;i<2;i++){
+     const p=12+i*stride;v.setUint32(p,25,true);v.setUint32(p+4,40,true);
+     for(let j=0;j<1000;j++)v.setUint32(p+8+4*j,i+1,true);
+   }
+   v.setUint32(terminal,0xffffffff,true);
+   const images=new MapImageArchive(t,g);let resets=0;
+   const vm=new ChnaWorldSession(rt,s,chapters,script,{player,camera:{x:0,y:0},sweepPhase:3,
+     paletteEffects:true,presentation:{frameDelay:25},loadMapImages:id=>{if(id!==12)throw Error('Unknown test image');return images;},
+     resetDisplayResources:()=>{resets++;}});
+   return {s,vm,get resets(){return resets;}};
+ }
+ it('releases a fully displayed bank image through 51 before TS loads the destination and preserves audio',()=>{
+   const q=imageTransition([0x50,0x4a,12,0x4b,1,0x41,15,0x51,0x27,12,0x5354,0x4040]);
+   const vm=q.vm;
+   expect(vm.run().kind).toBe('map-image');
+   expect(vm.advanceMapImageFrame().kind).toBe('wait');
+   expect(vm.worldDraft.chnaPresentation?.mapImageIndex).toBe(0);
+   expect(vm.worldDraft.chnaPalette?.current[0]).toBe(31);
+   expect(vm.advance().kind).toBe('end');expect(q.resets).toBe(1);
+   expect(vm.worldDraft.entryId).toBe(6);
+   expect(vm.worldDraft.chnaPresentation?.mapImageIndex).toBe(undefined);
+   expect(vm.worldDraft.chnaPresentation?.mapImageArchive).toBe(undefined);
+   expect(vm.worldDraft.chnaPresentation?.mapImageNext).toBe(undefined);
+   expect(vm.worldDraft.chnaPresentation?.mapImageReleased).toBe(undefined);
+   expect(vm.worldDraft.chnaPalette?.current[0]).toBe(18);
+   expect(vm.finish().script?.audio).toEqual(audio);expect(q.s.entryId).toBe(4);
+ });
+ it('rejects an unreleased image transition, leaving the original scene intact',()=>{
+   const q=imageTransition([0x50,0x4a,12,0x4b,1,0x27,12,0x5354,0x4040]);
+   expect(q.vm.run().kind).toBe('map-image');
+   expect(q.vm.advanceMapImageFrame().kind).toBe('stopped');
+   expect(q.vm.worldDraft.entryId).toBe(4);expect(q.resets).toBe(0);
+   expect(q.vm.worldDraft.chnaPresentation?.mapImageIndex).toBe(0);expect(()=>q.vm.finish()).toThrow();
+ });
+ it('does not reuse release permission for a newly drawn image in the same bank',()=>{
+   const q=imageTransition([0x50,0x4a,12,0x4b,1,0x51,0x4b,1,0x27,12,0x5354,0x4040]);
+   expect(q.vm.run().kind).toBe('map-image');expect(q.vm.advanceMapImageFrame().kind).toBe('map-image');
+   expect(q.resets).toBe(1);expect(q.vm.advanceMapImageFrame().kind).toBe('stopped');
+   expect(q.vm.worldDraft.chnaPresentation?.mapImageIndex).toBe(1);
+   expect(q.vm.worldDraft.chnaPresentation?.mapImageReleased).toBe(false);expect(()=>q.vm.finish()).toThrow();
  });
  it('MT uses three temporary palette words while preserving native base register values',()=>{
    const {vm}=fixture([[0x27,12,0x544d,20,40,60,0x4040]]);

@@ -1,0 +1,4395 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "7e82a4738f3bf98dbde0e39e866ac6b462c0c65e",
+  "native": {
+    "md5": "6b3f44c0abdf064257c606786e427b8d",
+    "sha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+    "historical_ida_function_count": 1312,
+    "current_ida_function_count": null,
+    "ida_export_status": "unavailable",
+    "local_database_present": true,
+    "note": "Handler entries may be internal labels. No fabricated function IDs or complete graph."
+  },
+  "entries": [
+    {
+      "entry_address": "0x147ED",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "anchor": "transitionRoom(",
+          "mapping": "related projection; not certified 1:1"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-82.md"
+      ],
+      "meaning": "Pack source entities"
+    },
+    {
+      "entry_address": "0x148F0",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "anchor": "loadFollowers(",
+          "mapping": "related projection; not certified 1:1"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ],
+      "meaning": "Load resident followers"
+    },
+    {
+      "entry_address": "0x15CD0",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x6F"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ChapterScripts.ts",
+          "line": 319,
+          "anchor": "case 0x6f:"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 755,
+          "anchor": "default:record('Decoded, not executable')"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1CD03",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "anchor": "recruit(",
+          "mapping": "related projection; not certified 1:1"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-112.md"
+      ],
+      "meaning": "Occupancy removal"
+    },
+    {
+      "entry_address": "0x1CD4C",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "anchor": "setType(",
+          "mapping": "related projection; not certified 1:1"
+        }
+      ],
+      "evidence": [
+        "docs/formats/BATTLE_RESTORE_TRANSFER.md"
+      ],
+      "meaning": "Occupancy addition"
+    },
+    {
+      "entry_address": "0x1CFB5",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "anchor": "dispatch(",
+          "mapping": "related projection; not certified 1:1"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ],
+      "meaning": "Live MAPW dispatcher"
+    },
+    {
+      "entry_address": "0x1D039",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x00"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwVM.ts",
+          "line": 105,
+          "anchor": "case 0:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1D043",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x04"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwVM.ts",
+          "line": 109,
+          "anchor": "case 4:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1D044",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x01"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwVM.ts",
+          "line": 106,
+          "anchor": "case 1:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1D059",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x02"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 1933,
+          "anchor": "case 2:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1D072",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x05"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwVM.ts",
+          "line": 110,
+          "anchor": "case 5:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1D0C9",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x06"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwVM.ts",
+          "line": 114,
+          "anchor": "case 6:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1D10F",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x07"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 1935,
+          "anchor": "case 7:"
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "anchor": "advancePath(",
+          "mapping": "related projection; not certified 1:1"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md",
+        "docs/formats/CINEMATIC_PATH.md"
+      ],
+      "meaning": "Grouped path advance"
+    },
+    {
+      "entry_address": "0x1D330",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x08"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwVM.ts",
+          "line": 115,
+          "anchor": "case 8:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1D343",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x09"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwVM.ts",
+          "line": 116,
+          "anchor": "case 9:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1D37D",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x0A"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 1936,
+          "anchor": "case 10:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1D3B5",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x0B"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 1937,
+          "anchor": "case 11:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1D3C7",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x0D"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 1948,
+          "anchor": "case 13:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1D5D5",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x0E"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwVM.ts",
+          "line": 119,
+          "anchor": "case 14:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1D5E1",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x0F"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwVM.ts",
+          "line": 124,
+          "anchor": "case 15:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1D623",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x10"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 1949,
+          "anchor": "case 16:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1D697",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x11"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 1950,
+          "anchor": "case 17:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1D6B6",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x12"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 1951,
+          "anchor": "case 18:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1D6D0",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x13"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 1962,
+          "anchor": "case 19:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1D6E0",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x1A"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 1962,
+          "anchor": "case 26:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1D74E",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x14"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwVM.ts",
+          "line": 125,
+          "anchor": "case 20:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1D75B",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x15"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwVM.ts",
+          "line": 125,
+          "anchor": "case 21:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1D768",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x16"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwVM.ts",
+          "line": 125,
+          "anchor": "case 22:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1D775",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x17"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwVM.ts",
+          "line": 130,
+          "anchor": "case 23:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1D7A4",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x18"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwVM.ts",
+          "line": 133,
+          "anchor": "case 24:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1D7EA",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x19"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwVM.ts",
+          "line": 134,
+          "anchor": "case 25:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1D824",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x1B"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 1963,
+          "anchor": "case 27:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1D847",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x1C"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 1964,
+          "anchor": "case 28:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1D8DF",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x1D"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 1965,
+          "anchor": "case 29:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1D904",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x1E"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 1966,
+          "anchor": "case 30:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1D935",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x1F"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 1967,
+          "anchor": "case 31:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1D9BA",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x20"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 1938,
+          "anchor": "case 32:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1D9C6",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x0C"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 1938,
+          "anchor": "case 12:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1DCC7",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_LIVE:0x03"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 1934,
+          "anchor": "case 3:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1DCF6",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "anchor": "search(",
+          "mapping": "related projection; not certified 1:1"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CINEMATIC_PATH.md"
+      ],
+      "meaning": "Marked path allocation/search"
+    },
+    {
+      "entry_address": "0x1E80A",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "anchor": "stepPackedMapw(",
+          "mapping": "related projection; not certified 1:1"
+        }
+      ],
+      "evidence": [
+        "docs/formats/PACKED_MAPW_OPCODES.md"
+      ],
+      "meaning": "Packed MAPW traversal"
+    },
+    {
+      "entry_address": "0x1E900",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_PACKED:0x00"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 39,
+          "anchor": "case 0:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/PACKED_MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1E908",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_PACKED:0x04",
+        "MAPW_PACKED:0x07",
+        "MAPW_PACKED:0x10",
+        "MAPW_PACKED:0x1A",
+        "MAPW_PACKED:0x1C",
+        "MAPW_PACKED:0x1E",
+        "MAPW_PACKED:0x1F"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 43,
+          "anchor": "case 4:"
+        },
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 43,
+          "anchor": "case 7:"
+        },
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 43,
+          "anchor": "case 16:"
+        },
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 43,
+          "anchor": "case 26:"
+        },
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 43,
+          "anchor": "case 28:"
+        },
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 43,
+          "anchor": "case 30:"
+        },
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 43,
+          "anchor": "case 31:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/PACKED_MAPW_OPCODES.md",
+        "docs/formats/PACKED_MAPW_OPCODES.md",
+        "docs/formats/PACKED_MAPW_OPCODES.md",
+        "docs/formats/PACKED_MAPW_OPCODES.md",
+        "docs/formats/PACKED_MAPW_OPCODES.md",
+        "docs/formats/PACKED_MAPW_OPCODES.md",
+        "docs/formats/PACKED_MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1E909",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_PACKED:0x01"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 40,
+          "anchor": "case 1:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/PACKED_MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1E916",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_PACKED:0x02"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 41,
+          "anchor": "case 2:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/PACKED_MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1E933",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_PACKED:0x03",
+        "MAPW_PACKED:0x0C",
+        "MAPW_PACKED:0x20"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 42,
+          "anchor": "case 3:"
+        },
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 42,
+          "anchor": "case 12:"
+        },
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 42,
+          "anchor": "case 32:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/PACKED_MAPW_OPCODES.md",
+        "docs/formats/PACKED_MAPW_OPCODES.md",
+        "docs/formats/PACKED_MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1E945",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_PACKED:0x05"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 44,
+          "anchor": "case 5:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/PACKED_MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1E957",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_PACKED:0x06"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 46,
+          "anchor": "case 6:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/PACKED_MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1E9A0",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_PACKED:0x08"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 47,
+          "anchor": "case 8:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/PACKED_MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1E9B1",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_PACKED:0x09"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 48,
+          "anchor": "case 9:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/PACKED_MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1E9F5",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_PACKED:0x0A"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 49,
+          "anchor": "case 10:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/PACKED_MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1EA3A",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_PACKED:0x0B"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 51,
+          "anchor": "case 11:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/PACKED_MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1EA53",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_PACKED:0x0D"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 59,
+          "anchor": "case 13:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/PACKED_MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1EA64",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_PACKED:0x0E"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 61,
+          "anchor": "case 14:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/PACKED_MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1EA75",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_PACKED:0x0F"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 62,
+          "anchor": "case 15:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/PACKED_MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1EABA",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_PACKED:0x11",
+        "MAPW_PACKED:0x1D"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 63,
+          "anchor": "case 17:"
+        },
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 63,
+          "anchor": "case 29:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/PACKED_MAPW_OPCODES.md",
+        "docs/formats/PACKED_MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1EAC7",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_PACKED:0x12"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 64,
+          "anchor": "case 18:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/PACKED_MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1EAD4",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_PACKED:0x13"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 65,
+          "anchor": "case 19:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/PACKED_MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1EAEF",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_PACKED:0x14"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 66,
+          "anchor": "case 20:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/PACKED_MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1EB01",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_PACKED:0x15"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 66,
+          "anchor": "case 21:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/PACKED_MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1EB13",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_PACKED:0x16"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 66,
+          "anchor": "case 22:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/PACKED_MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1EB25",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_PACKED:0x17"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 67,
+          "anchor": "case 23:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/PACKED_MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1EB57",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_PACKED:0x18"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 68,
+          "anchor": "case 24:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/PACKED_MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1EBA0",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_PACKED:0x19"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 69,
+          "anchor": "case 25:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/PACKED_MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1EBE4",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "MAPW_PACKED:0x1B"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/PackedMapw.ts",
+          "line": 70,
+          "anchor": "case 27:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/PACKED_MAPW_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1EF67",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "anchor": "run(",
+          "mapping": "related projection; not certified 1:1"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ],
+      "meaning": "CHNA dispatcher"
+    },
+    {
+      "entry_address": "0x1F0A6",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x00"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 365,
+          "anchor": "if(i.kind==='dialogue')"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1F210",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x01"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 765,
+          "anchor": "case 1:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1F244",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x02"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 889,
+          "anchor": "case 2:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1F26E",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x03"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 889,
+          "anchor": "case 3:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1F29F",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x04"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 889,
+          "anchor": "case 4:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1F2D4",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x05"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 889,
+          "anchor": "case 5:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1F30F",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x06"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 889,
+          "anchor": "case 6:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1F317",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x07"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 831,
+          "anchor": "case 7:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1F322",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x08"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 831,
+          "anchor": "case 8:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1F343",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x09"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ChapterScripts.ts",
+          "line": 215,
+          "anchor": "case 9:"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 755,
+          "anchor": "default:record('Decoded, not executable')"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1F380",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x0A"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 765,
+          "anchor": "case 10:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1F3A8",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x0B"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 645,
+          "anchor": "case 0x0b:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1F3E8",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x0C"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 650,
+          "anchor": "case 0x0c:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1F406",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x0D"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 397,
+          "anchor": "if(i.kind==='random')"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1F414",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x10"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 394,
+          "anchor": "if(i.kind==='jump')"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1F41F",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x0E"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 927,
+          "anchor": "case 0x0e:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1F4E0",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x0F"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 1811,
+          "anchor": "chnaFrame(state:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1F4F7",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x11"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 661,
+          "anchor": "case 0x11:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1F573",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x12"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 924,
+          "anchor": "case 0x12:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1F5A6",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x13"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 924,
+          "anchor": "case 0x13:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1F5D9",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x14"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 602,
+          "anchor": "case 0x14:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1F5E3",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x15"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 772,
+          "anchor": "case 0x15:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1F833",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "anchor": "release(",
+          "mapping": "related projection; not certified 1:1"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CINEMATIC_PATH.md"
+      ],
+      "meaning": "Cancel behavior/path"
+    },
+    {
+      "entry_address": "0x1F8FC",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x16"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 655,
+          "anchor": "case 0x16:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1F937",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x17"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 779,
+          "anchor": "case 0x17:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1F940",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x18"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 673,
+          "anchor": "case 0x18:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1F94E",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x19"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 673,
+          "anchor": "case 0x19:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1F95C",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x1A"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 673,
+          "anchor": "case 0x1a:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1F96F",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x1B"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 365,
+          "anchor": "if(i.kind==='dialogue')"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1F9B1",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x1C"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 780,
+          "anchor": "case 0x1c:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1FA1B",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "anchor": "scriptSelect(",
+          "mapping": "Related bounded projection; original roster-first and slot190 fallback not equivalent yet"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ],
+      "meaning": "Party-first actor lookup"
+    },
+    {
+      "entry_address": "0x1FA68",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x1D"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 365,
+          "anchor": "if(i.kind==='dialogue')"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1FA94",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x1E"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 1811,
+          "anchor": "chnaFrame(state:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1FAC9",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x1F"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 446,
+          "anchor": "case 0x1f:"
+        },
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 298,
+          "anchor": "beginBattle(resources"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1FB52",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x20"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 385,
+          "anchor": "if(i.kind==='choice')"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1FDF5",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x21"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 620,
+          "anchor": "case 0x21:"
+        },
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 287,
+          "anchor": "pathReached:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1FE1A",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x22"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ChapterScripts.ts",
+          "line": 291,
+          "anchor": "case 0x22:"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 755,
+          "anchor": "default:record('Decoded, not executable')"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1FE46",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x23"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 404,
+          "anchor": "opcode===0x23&&"
+        },
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 48,
+          "anchor": "setActorCaption:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1FEC2",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "anchor": "scriptPathSlot(",
+          "mapping": "related projection; not certified 1:1"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CINEMATIC_PATH.md"
+      ],
+      "meaning": "Map-first actor lookup"
+    },
+    {
+      "entry_address": "0x1FEEC",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x24"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 797,
+          "anchor": "case 0x24:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1FF62",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x25"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 508,
+          "anchor": "case 0x25:"
+        },
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 247,
+          "anchor": "battleDefeat:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1FF7E",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x26"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 831,
+          "anchor": "case 0x26:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x1FF86",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x27"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 528,
+          "anchor": "case 0x27:"
+        },
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 129,
+          "anchor": "transition:(args"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20047",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x28"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 678,
+          "anchor": "case 0x28:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20154",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x29"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 791,
+          "anchor": "case 0x29:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20166",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x2A"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 563,
+          "anchor": "case 0x2a:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20179",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x64"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ChapterScripts.ts",
+          "line": 310,
+          "anchor": "case 0x64:"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 755,
+          "anchor": "default:record('Decoded, not executable')"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x201B4",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x2B"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 571,
+          "anchor": "case 0x2b:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x201D7",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x2C"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 831,
+          "anchor": "case 0x2c:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x201E4",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x2D"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 831,
+          "anchor": "case 0x2d:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x2025E",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x2E"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 831,
+          "anchor": "case 0x2e:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x2026B",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x2F"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 908,
+          "anchor": "case 0x2f:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x2028A",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x30"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 723,
+          "anchor": "case 0x30:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x202C5",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x31"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 731,
+          "anchor": "case 0x31:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x202E8",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x32"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 736,
+          "anchor": "case 0x32:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x2030E",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x33"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 678,
+          "anchor": "case 0x33:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20331",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x34"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 739,
+          "anchor": "case 0x34:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x203EF",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x35"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 365,
+          "anchor": "if(i.kind==='dialogue')"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20429",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x36"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 895,
+          "anchor": "case 0x36:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20448",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x37"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 895,
+          "anchor": "case 0x37:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20450",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x38"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 910,
+          "anchor": "case 0x38:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x204D2",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x39"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 911,
+          "anchor": "case 0x39:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20546",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x3A"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 912,
+          "anchor": "case 0x3a:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x205AD",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x3B"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 913,
+          "anchor": "case 0x3b:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20600",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x3C"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 895,
+          "anchor": "case 0x3c:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x2060B",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x3D"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 895,
+          "anchor": "case 0x3d:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x2061D",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x3E"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 895,
+          "anchor": "case 0x3e:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20635",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x3F"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 575,
+          "anchor": "case 0x3f:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x2067A",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x40"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 575,
+          "anchor": "case 0x40:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x206A7",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x41"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 641,
+          "anchor": "case 0x41:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x2074A",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x42"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 895,
+          "anchor": "case 0x42:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20772",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x43"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 823,
+          "anchor": "case 0x43:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x209AF",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x44"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 878,
+          "anchor": "case 0x44:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x209E1",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x45"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 831,
+          "anchor": "case 0x45:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20A01",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x46"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 460,
+          "anchor": "case 0x46:"
+        },
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 226,
+          "anchor": "battleReward:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20A09",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x47"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 497,
+          "anchor": "case 0x47:"
+        },
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 247,
+          "anchor": "battleDefeat:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20A11",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x48"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 472,
+          "anchor": "case 0x48:"
+        },
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 226,
+          "anchor": "battleReward:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20A19",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x49"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 183,
+          "anchor": "[0x49,0x5f].includes(op)"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20ACB",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x4A"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 152,
+          "anchor": "[0x50,0x51,0x4a,0x4c].includes(op)"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20B25",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x4B"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 419,
+          "anchor": "opcode===0x4b&&"
+        },
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 111,
+          "anchor": "beginMapImages:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20B8A",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x4C"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 152,
+          "anchor": "[0x50,0x51,0x4a,0x4c].includes(op)"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20B95",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x4D"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 831,
+          "anchor": "case 0x4d:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20BB1",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x4E"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 831,
+          "anchor": "case 0x4e:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20BCD",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x4F"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 365,
+          "anchor": "if(i.kind==='dialogue')"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20C5E",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x50"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 152,
+          "anchor": "[0x50,0x51,0x4a,0x4c].includes(op)"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20C66",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x51"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 152,
+          "anchor": "[0x50,0x51,0x4a,0x4c].includes(op)"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20C7F",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x52"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 918,
+          "anchor": "case 0x52:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20CF2",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x53"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 923,
+          "anchor": "case 0x53:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20D74",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x54"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 701,
+          "anchor": "case 0x54:"
+        },
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 279,
+          "anchor": "dismissFollower:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20E80",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x55"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 805,
+          "anchor": "case 0x55:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20F5B",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x56"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 780,
+          "anchor": "case 0x56:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20F8F",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x57"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 414,
+          "anchor": "opcode===0x57&&"
+        },
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 68,
+          "anchor": "beginMovie:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20FD5",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x58"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 889,
+          "anchor": "case 0x58:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x20FF3",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x59"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 889,
+          "anchor": "case 0x59:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x2100C",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x5E"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 409,
+          "anchor": "opcode===0x5e&&"
+        },
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 55,
+          "anchor": "drawScreenText:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x2103C",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x5F"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 183,
+          "anchor": "[0x49,0x5f].includes(op)"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x21068",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x60"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 822,
+          "anchor": "case 0x60:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x2106E",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x61"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 706,
+          "anchor": "case 0x61:"
+        },
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 283,
+          "anchor": "replaceEquipment:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x210E8",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x65"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ChapterScripts.ts",
+          "line": 311,
+          "anchor": "case 0x65:"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 755,
+          "anchor": "default:record('Decoded, not executable')"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x210F3",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x66"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 824,
+          "anchor": "case 0x66:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x210FF",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x67"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ChapterScripts.ts",
+          "line": 313,
+          "anchor": "case 0x67:"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 755,
+          "anchor": "default:record('Decoded, not executable')"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x21111",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x68"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ChapterScripts.ts",
+          "line": 314,
+          "anchor": "case 0x68:"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 755,
+          "anchor": "default:record('Decoded, not executable')"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x21126",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x69"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ChapterScripts.ts",
+          "line": 315,
+          "anchor": "case 0x69:"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 755,
+          "anchor": "default:record('Decoded, not executable')"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x2114C",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x6A"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 824,
+          "anchor": "case 0x6a:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x2117B",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x6B"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 8,
+          "anchor": "export const CHNA_SHARED_OPS="
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 824,
+          "anchor": "case 0x6b:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x211A0",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x6C"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 365,
+          "anchor": "if(i.kind==='dialogue')"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x2121C",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x6E"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ChapterScripts.ts",
+          "line": 318,
+          "anchor": "case 0x6e:"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 755,
+          "anchor": "default:record('Decoded, not executable')"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x21221",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x70"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ChapterScripts.ts",
+          "line": 326,
+          "anchor": "case 0x70:"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 755,
+          "anchor": "default:record('Decoded, not executable')"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x2123A",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x71"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ChapterScripts.ts",
+          "line": 320,
+          "anchor": "case 0x71:"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 755,
+          "anchor": "default:record('Decoded, not executable')"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x21256",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x72"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ChapterScripts.ts",
+          "line": 321,
+          "anchor": "case 0x72:"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 755,
+          "anchor": "default:record('Decoded, not executable')"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x212AD",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x73"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ChapterScripts.ts",
+          "line": 322,
+          "anchor": "case 0x73:"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 755,
+          "anchor": "default:record('Decoded, not executable')"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x212F5",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x74"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ChapterScripts.ts",
+          "line": 323,
+          "anchor": "case 0x74:"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 755,
+          "anchor": "default:record('Decoded, not executable')"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x21348",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x75"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 519,
+          "anchor": "case 0x75:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x21360",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x76"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 519,
+          "anchor": "case 0x76:"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x21647",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [],
+      "evidence": [
+        "docs/engine/ENTITY_LIFECYCLE.md"
+      ],
+      "meaning": "Selector-miss diagnostic helper; writes a selector then jumps into conditional display/wait path at 0x215F0; exact mode semantics pending"
+    },
+    {
+      "entry_address": "0x24CAB",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/item/ItemCatalog.ts",
+          "anchor": "calculateEquipment(",
+          "mapping": "related projection; not certified 1:1"
+        }
+      ],
+      "evidence": [
+        "docs/formats/RECRUITMENT_SOURCE.md"
+      ],
+      "meaning": "Recalculate equipment-derived stats"
+    },
+    {
+      "entry_address": "0x2FFC3",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "anchor": "beginTemporaryLead(",
+          "mapping": "related projection; not certified 1:1"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-81.md"
+      ],
+      "meaning": "Copy independent lead into temporary actor"
+    },
+    {
+      "entry_address": "0x300E8",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "anchor": "dismiss(",
+          "mapping": "related projection; not certified 1:1"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-85.md"
+      ],
+      "meaning": "Swap native parallel columns"
+    },
+    {
+      "entry_address": "0x348FC",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x5A"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ChapterScripts.ts",
+          "line": 302,
+          "anchor": "case 0x5a:"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 755,
+          "anchor": "default:record('Decoded, not executable')"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x34949",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x5B"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ChapterScripts.ts",
+          "line": 303,
+          "anchor": "case 0x5b:"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 755,
+          "anchor": "default:record('Decoded, not executable')"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x34998",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x5C"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ChapterScripts.ts",
+          "line": 304,
+          "anchor": "case 0x5c:"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 755,
+          "anchor": "default:record('Decoded, not executable')"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x349A5",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x5D"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ChapterScripts.ts",
+          "line": 305,
+          "anchor": "case 0x5d:"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 755,
+          "anchor": "default:record('Decoded, not executable')"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x349D3",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x62"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ChapterScripts.ts",
+          "line": 308,
+          "anchor": "case 0x62:"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 755,
+          "anchor": "default:record('Decoded, not executable')"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x34A30",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x63"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ChapterScripts.ts",
+          "line": 309,
+          "anchor": "case 0x63:"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 755,
+          "anchor": "default:record('Decoded, not executable')"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x34A88",
+      "entry_kind": "dispatch-label",
+      "ida_function_start": null,
+      "classification": "game-dispatch",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [
+        "CHNA:0x6D"
+      ],
+      "implementation_refs": [
+        {
+          "path": "src/core/script/ChapterScripts.ts",
+          "line": 317,
+          "anchor": "case 0x6d:"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 755,
+          "anchor": "default:record('Decoded, not executable')"
+        }
+      ],
+      "evidence": [
+        "docs/formats/CHNA_OPCODES.md"
+      ]
+    },
+    {
+      "entry_address": "0x35D3D",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "anchor": "recruit(",
+          "mapping": "related projection; not certified 1:1"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-112.md"
+      ],
+      "meaning": "Clear battle menu cache"
+    }
+  ],
+  "documented_dependencies": [
+    {
+      "from_entry": "0x20772",
+      "to_entry": "0x35D3D",
+      "evidence": "docs/MIGRATION-112.md",
+      "kind": "documented call/service relation, not complete call graph"
+    },
+    {
+      "from_entry": "0x20772",
+      "to_entry": "0x1FEC2",
+      "evidence": "docs/MIGRATION-112.md",
+      "kind": "documented call/service relation, not complete call graph"
+    },
+    {
+      "from_entry": "0x20772",
+      "to_entry": "0x1CD03",
+      "evidence": "docs/MIGRATION-112.md",
+      "kind": "documented call/service relation, not complete call graph"
+    },
+    {
+      "from_entry": "0x20D74",
+      "to_entry": "0x1CD03",
+      "evidence": "docs/MIGRATION-109.md",
+      "kind": "documented call/service relation, not complete call graph"
+    },
+    {
+      "from_entry": "0x20D74",
+      "to_entry": "0x300E8",
+      "evidence": "docs/MIGRATION-85.md",
+      "kind": "documented call/service relation, not complete call graph"
+    },
+    {
+      "from_entry": "0x20C7F",
+      "to_entry": "0x1FEC2",
+      "evidence": "docs/formats/CINEMATIC_PATH.md",
+      "kind": "documented call/service relation, not complete call graph"
+    },
+    {
+      "from_entry": "0x20C7F",
+      "to_entry": "0x1F833",
+      "evidence": "docs/formats/CINEMATIC_PATH.md",
+      "kind": "documented call/service relation, not complete call graph"
+    },
+    {
+      "from_entry": "0x20CF2",
+      "to_entry": "0x1D10F",
+      "evidence": "docs/formats/CINEMATIC_PATH.md",
+      "kind": "documented call/service relation, not complete call graph"
+    },
+    {
+      "from_entry": "0x20450",
+      "to_entry": "0x2FFC3",
+      "evidence": "docs/MIGRATION-81.md",
+      "kind": "documented call/service relation, not complete call graph"
+    },
+    {
+      "from_entry": "0x20E80",
+      "to_entry": "0x1FA1B",
+      "evidence": "docs/formats/CHNA_OPCODES.md",
+      "kind": "documented call/service relation, not complete call graph"
+    },
+    {
+      "from_entry": "0x1FEC2",
+      "to_entry": "0x21647",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x1FEE6",
+      "evidence": "docs/engine/ENTITY_LIFECYCLE.md"
+    },
+    {
+      "from_entry": "0x1FA1B",
+      "to_entry": "0x21647",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x1FA62",
+      "evidence": "docs/engine/ENTITY_LIFECYCLE.md"
+    }
+  ],
+  "full_registry": null
+}

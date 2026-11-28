@@ -1,0 +1,542 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "7e82a4738f3bf98dbde0e39e866ac6b462c0c65e",
+  "scope": "Batch113 current runtime unchanged from Batch112. Distinct historical and formal diagnostic policies; no aggregate game completion percentage.",
+  "chna_static": {
+    "scope": "Static branch graph, directory roots use their own scene chapter; explicit MAPA context for references. Dynamic first-choice isolated 10:00/RNG5052 probes without live scene. No full game coverage.",
+    "roots": 1469,
+    "complete": 1469,
+    "unique_instruction_addresses": 58006,
+    "observed_opcodes": 116,
+    "reference_contexts": {
+      "distinctContexts": 964,
+      "scannable": 963,
+      "complete": 963
+    },
+    "isolated_vm": {
+      "end": 355,
+      "stopped": 1029,
+      "battle": 85
+    }
+  },
+  "mapw_static": {
+    "scope": "Static decode of both original banks, both branches. No dynamic execution or timing proof; self-modifying opcode18 requires a runtime service.",
+    "banks": [
+      {
+        "bank": "MAPW",
+        "entries": 699,
+        "complete": 697
+      },
+      {
+        "bank": "MAPWA",
+        "entries": 27,
+        "complete": 27
+      }
+    ],
+    "map_headers": 621,
+    "referenced": {
+      "ids": 383,
+      "complete": 383,
+      "outsideBanks": []
+    }
+  },
+  "mapw_control": {
+    "scope": "Independent isolated original instruction probes, not integrated world runtime or DOS differential",
+    "control_probes": 7356,
+    "service_request_probes": 11535,
+    "executed_by_opcode": {
+      "0": 1324,
+      "1": 84,
+      "4": 1970,
+      "5": 8,
+      "6": 1010,
+      "8": 722,
+      "9": 1696,
+      "14": 366,
+      "15": 168,
+      "20": 2,
+      "22": 2,
+      "23": 2,
+      "24": 2
+    }
+  },
+  "packed": {
+    "scope": "Original table, fixed-seed packed sweeps, isolated real instruction probes with explicit palette and media register seeds; not native DOS differential or natural campaign activation",
+    "table": {
+      "entries": 650,
+      "unique": 622,
+      "unlinked": [
+        63006
+      ],
+      "handlers": 33
+    },
+    "audit": {
+      "callbacks": 114,
+      "instructions": 37085,
+      "opcodes": {
+        "0": 2648,
+        "1": 15,
+        "2": 530,
+        "3": 8606,
+        "4": 717,
+        "6": 1396,
+        "7": 8251,
+        "8": 952,
+        "9": 2684,
+        "10": 22,
+        "11": 370,
+        "12": 4509,
+        "13": 1582,
+        "14": 338,
+        "15": 807,
+        "16": 141,
+        "24": 51,
+        "32": 3466
+      }
+    }
+  },
+  "shared_world": {
+    "scope": "One representative per original header, visible nonempty actor references, original script and GF/WSK; 10:00 empty flags, 1000 money, first choice, explicit test lead ID1/GF23 at original spawn, camera, RNG5052, phase0; new shared session packed callback enabled, explicit control byte4 and absolute and elapsed subtick0, original map palette and validated WAV archive; explicit empty follower seed using original SM0 numeric slots, original hero skill seed, fade step4 test seed; no natural campaign activation, full DOS rendering, or battle resolution.",
+    "rows": 415,
+    "results": {
+      "stopped": 22,
+      "end": 344,
+      "battle": 48,
+      "event-limit": 1
+    },
+    "committed": 344,
+    "stop_reasons": {
+      "Original media state seed required for 0x76": 1,
+      "Error: Error: Original CHNA path actor lookup miss: 435": 6,
+      "Original base controls require explicit scope": 4,
+      "event-limit": 1,
+      "Error: Error: CHNA facing lookup fallback not migrated": 1,
+      "Error: Error: Original CHNA path actor lookup miss: 566": 4,
+      "Error: Error: Original CHNA path actor lookup miss: 26": 2,
+      "Opcode 0x57 decoded but execution is not implemented": 2,
+      "Error: Error: Original CHNA path actor lookup miss: 551": 1,
+      "Error: Error: Transfer of an allocated live path not yet migrated": 1
+    }
+  },
+  "battle": {
+    "scope": "Fixed 47 original CHNA requests with prior 415-reference test seeds; isolated direct original battle opcodes with original SM resident roster. Explicit serial numeric policy: lowest current enemy HP, original enemy AI, action completion callback. Not DOS differential or natural campaign.",
+    "fixed_requests": 47,
+    "fixed_committed": 47,
+    "fixed_outcomes": {
+      "1": 47
+    },
+    "direct_cases": 3,
+    "growth_probes": 2,
+    "mixed_probes": 2
+  },
+  "formal_world": {
+    "scope": "Formal OriginalGameSession diagnosticRoom; one original entry per unique MAPA header; idle then right, <=64 dialogue/wait acknowledgements per input; no save, task, position, battle outcome or RNG injection; choices and battles left paused. No natural reachability, all alias spawns, or DOS equivalence claim. Hidden-lead field-input preconditions filtered before input.",
+    "headers": 621,
+    "entry_aliases": 1495,
+    "counts": {
+      "field": 322,
+      "not-applicable": 295,
+      "stopped": 3,
+      "paused": 1
+    },
+    "policy": {
+      "input": [
+        "idle",
+        6
+      ],
+      "maxAcknowledgementsPerInput": 64,
+      "skip_nonfield_preconditions": true
+    },
+    "actual_inputs": 651,
+    "completed_frames": 630,
+    "script_commits": 17,
+    "nonfield_cases": [
+      {
+        "scene": 7,
+        "header": 55828,
+        "result": "stopped",
+        "reason": "RangeError: Frame index out of range",
+        "frameCount": 0
+      },
+      {
+        "scene": 672,
+        "header": 316674,
+        "result": "paused",
+        "reason": "battle",
+        "frameCount": 1,
+        "trace": {
+          "chapter": 16,
+          "offset": 3588,
+          "opcode": 31
+        },
+        "request": {
+          "scene": 672,
+          "slot": 7,
+          "reference": 1604,
+          "cause": "collision"
+        }
+      },
+      {
+        "scene": 702,
+        "header": 321078,
+        "result": "stopped",
+        "reason": "Error: Error: Original CHNA path actor lookup miss: 566",
+        "frameCount": 1,
+        "trace": {
+          "chapter": 12,
+          "offset": 45447,
+          "opcode": 82
+        },
+        "request": {
+          "scene": 702,
+          "slot": 11,
+          "reference": 1230,
+          "cause": "collision"
+        }
+      },
+      {
+        "scene": 738,
+        "header": 114792,
+        "result": "stopped",
+        "reason": "Error: Error: Original CHNA path actor lookup miss: 483",
+        "frameCount": 1,
+        "trace": {
+          "chapter": 12,
+          "offset": 48191,
+          "opcode": 82
+        },
+        "request": {
+          "scene": 738,
+          "slot": 0,
+          "reference": 1232,
+          "cause": "region"
+        }
+      }
+    ]
+  },
+  "natural_integration": {
+    "verifier": "tools/verify-original-game-112.mjs",
+    "completed": true,
+    "settlement_outcome": 2,
+    "final": {
+      "point": {
+        "scene": 202,
+        "p": {
+          "x": 184,
+          "y": 25
+        },
+        "offset": 24156,
+        "dir": 4,
+        "frame": 1532,
+        "phase": "field"
+      },
+      "party": 1,
+      "follower": {
+        "id": 435,
+        "type": 17,
+        "offset": 20400,
+        "behavior": 381
+      },
+      "enemies": [
+        {
+          "slot": 48,
+          "id": 465,
+          "type": 3
+        },
+        {
+          "slot": 49,
+          "id": 466,
+          "type": 3
+        }
+      ],
+      "money": 520,
+      "clock": {
+        "hour": 11,
+        "minute": 56
+      },
+      "completed": 187,
+      "random": 164
+    },
+    "scope": "Full maintained natural Batch112 script plus independent diagnostics; not a full-game playthrough."
+  },
+  "root_causes": {
+    "MEDIA_CONTEXT_SEED": {
+      "classification": "requires-seed-review",
+      "families": {
+        "shared-world": 1
+      },
+      "cases": [
+        {
+          "family": "shared-world",
+          "scene": 7,
+          "header": 55828,
+          "reference": 1,
+          "opcode": 118,
+          "reason": "Original media state seed required for 0x76"
+        }
+      ]
+    },
+    "ENTITY_LOOKUP_OR_SEED": {
+      "classification": "requires-native-context-review",
+      "families": {
+        "shared-world": 13,
+        "formal-world": 2
+      },
+      "cases": [
+        {
+          "family": "shared-world",
+          "scene": 122,
+          "header": 286482,
+          "reference": 124,
+          "opcode": 82,
+          "reason": "Error: Error: Original CHNA path actor lookup miss: 435"
+        },
+        {
+          "family": "shared-world",
+          "scene": 122,
+          "header": 286482,
+          "reference": 124,
+          "opcode": 82,
+          "reason": "Error: Error: Original CHNA path actor lookup miss: 435"
+        },
+        {
+          "family": "shared-world",
+          "scene": 122,
+          "header": 286482,
+          "reference": 127,
+          "opcode": 82,
+          "reason": "Error: Error: Original CHNA path actor lookup miss: 435"
+        },
+        {
+          "family": "shared-world",
+          "scene": 122,
+          "header": 286482,
+          "reference": 127,
+          "opcode": 82,
+          "reason": "Error: Error: Original CHNA path actor lookup miss: 435"
+        },
+        {
+          "family": "shared-world",
+          "scene": 523,
+          "header": 284412,
+          "reference": 430,
+          "opcode": 82,
+          "reason": "Error: Error: Original CHNA path actor lookup miss: 435"
+        },
+        {
+          "family": "shared-world",
+          "scene": 523,
+          "header": 284412,
+          "reference": 432,
+          "opcode": 82,
+          "reason": "Error: Error: Original CHNA path actor lookup miss: 435"
+        },
+        {
+          "family": "shared-world",
+          "scene": 702,
+          "header": 321078,
+          "reference": 1230,
+          "opcode": 82,
+          "reason": "Error: Error: Original CHNA path actor lookup miss: 566"
+        },
+        {
+          "family": "shared-world",
+          "scene": 702,
+          "header": 321078,
+          "reference": 1230,
+          "opcode": 82,
+          "reason": "Error: Error: Original CHNA path actor lookup miss: 566"
+        },
+        {
+          "family": "shared-world",
+          "scene": 704,
+          "header": 321442,
+          "reference": 1233,
+          "opcode": 82,
+          "reason": "Error: Error: Original CHNA path actor lookup miss: 26"
+        },
+        {
+          "family": "shared-world",
+          "scene": 734,
+          "header": 114144,
+          "reference": 1231,
+          "opcode": 82,
+          "reason": "Error: Error: Original CHNA path actor lookup miss: 566"
+        },
+        {
+          "family": "shared-world",
+          "scene": 734,
+          "header": 114144,
+          "reference": 1231,
+          "opcode": 82,
+          "reason": "Error: Error: Original CHNA path actor lookup miss: 566"
+        },
+        {
+          "family": "shared-world",
+          "scene": 988,
+          "header": 211824,
+          "reference": 1404,
+          "opcode": 82,
+          "reason": "Error: Error: Original CHNA path actor lookup miss: 551"
+        },
+        {
+          "family": "shared-world",
+          "scene": 1280,
+          "header": 217212,
+          "reference": 1407,
+          "opcode": 82,
+          "reason": "Error: Error: Original CHNA path actor lookup miss: 26"
+        },
+        {
+          "family": "formal-world",
+          "scene": 702,
+          "header": 321078,
+          "reference": 1230,
+          "opcode": 82,
+          "reason": "Error: Error: Original CHNA path actor lookup miss: 566"
+        },
+        {
+          "family": "formal-world",
+          "scene": 738,
+          "header": 114792,
+          "reference": 1232,
+          "opcode": 82,
+          "reason": "Error: Error: Original CHNA path actor lookup miss: 483"
+        }
+      ]
+    },
+    "CONTROL_SCOPE": {
+      "classification": "requires-runtime-or-seed-review",
+      "families": {
+        "shared-world": 4
+      },
+      "cases": [
+        {
+          "family": "shared-world",
+          "scene": 135,
+          "header": 296730,
+          "reference": 647,
+          "opcode": 16,
+          "reason": "Original base controls require explicit scope"
+        },
+        {
+          "family": "shared-world",
+          "scene": 1038,
+          "header": 180710,
+          "reference": 1504,
+          "opcode": 16,
+          "reason": "Original base controls require explicit scope"
+        },
+        {
+          "family": "shared-world",
+          "scene": 1038,
+          "header": 180710,
+          "reference": 1504,
+          "opcode": 16,
+          "reason": "Original base controls require explicit scope"
+        },
+        {
+          "family": "shared-world",
+          "scene": 1038,
+          "header": 180710,
+          "reference": 1504,
+          "opcode": 16,
+          "reason": "Original base controls require explicit scope"
+        }
+      ]
+    },
+    "PROBE_EVENT_BUDGET": {
+      "classification": "sample-limit",
+      "families": {
+        "shared-world": 1
+      },
+      "cases": [
+        {
+          "family": "shared-world",
+          "scene": 353,
+          "header": 129356,
+          "reference": 315,
+          "opcode": 0,
+          "reason": "event-limit"
+        }
+      ]
+    },
+    "ENTITY_LOOKUP_FALLBACK": {
+      "classification": "explicit-runtime-gap",
+      "families": {
+        "shared-world": 1
+      },
+      "cases": [
+        {
+          "family": "shared-world",
+          "scene": 680,
+          "header": 317282,
+          "reference": 1228,
+          "opcode": 85,
+          "reason": "Error: Error: CHNA facing lookup fallback not migrated"
+        }
+      ]
+    },
+    "MOVIE_SERVICE_BINDING": {
+      "classification": "requires-runtime-or-seed-review",
+      "families": {
+        "shared-world": 2
+      },
+      "cases": [
+        {
+          "family": "shared-world",
+          "scene": 988,
+          "header": 211824,
+          "reference": 1403,
+          "opcode": 87,
+          "reason": "Opcode 0x57 decoded but execution is not implemented"
+        },
+        {
+          "family": "shared-world",
+          "scene": 989,
+          "header": 212278,
+          "reference": 1403,
+          "opcode": 87,
+          "reason": "Opcode 0x57 decoded but execution is not implemented"
+        }
+      ]
+    },
+    "ENTITY_TRANSFER_PATH_OWNERSHIP": {
+      "classification": "explicit-runtime-gap",
+      "families": {
+        "shared-world": 1
+      },
+      "cases": [
+        {
+          "family": "shared-world",
+          "scene": 1040,
+          "header": 181138,
+          "reference": 1540,
+          "opcode": 23,
+          "reason": "Error: Error: Transfer of an allocated live path not yet migrated"
+        }
+      ]
+    },
+    "ANIMATION_FRAME_RANGE": {
+      "classification": "requires-native-context-review",
+      "families": {
+        "formal-world": 1
+      },
+      "cases": [
+        {
+          "family": "formal-world",
+          "scene": 7,
+          "header": 55828,
+          "reference": null,
+          "opcode": null,
+          "reason": "RangeError: Frame index out of range"
+        }
+      ]
+    }
+  },
+  "known_limitations": [
+    "Root-cause family grouping is a diagnostic triage, not proof of native causation or legal reachability.",
+    "295 hidden-lead header seeds are not applicable to field-input probes, not failures or successes.",
+    "Full IDA function inventory, DOS differential, complete semantic contracts and browser battle verification pending."
+  ]
+}

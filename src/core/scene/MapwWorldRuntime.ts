@@ -78,6 +78,9 @@ export interface MapwWorldState {
   /** Original slot4 is a temporary nonparty actor during CHNA choreography.
    * Preserve its packed backing record for the bounded restore projection. */
   chnaTemporaryLead?:{record:EntityRecord;position:number;actor:MapwLiveActor};
+  /** Hidden slot4 registers retained after 3A for an arrived,
+   * lease-free path in the same CHNA transaction. Not a second lead. */
+  chnaRestoredLead?:{record:EntityRecord;position:number;actor:MapwLiveActor};
   chnaCamera?:CinematicCameraState;
   /** Explicit native byte_52334, including force-next value 30. */
   chnaSweepPhase?:number;
@@ -157,7 +160,7 @@ const packedFields:Partial<Record<number,keyof EntityRecord>>={
 };
 function copy(s:MapwWorldState):MapwWorldState{
   return {...s,world:s.world.fork(),globals:structuredClone(s.globals),actors:structuredClone(s.actors),...(s.patches?{patches:structuredClone(s.patches)}:{}),...(s.pendingScript?{pendingScript:{...s.pendingScript}}:{}),...(s.fieldRegion?{fieldRegion:{...s.fieldRegion}}:{}),...(s.interactionFacing?{interactionFacing:{...s.interactionFacing}}:{}),
-    ...(s.leader?{leader:{...s.leader}}:{}),...(s.chnaLead?{chnaLead:structuredClone(s.chnaLead)}:{}),...(s.chnaCamera?{chnaCamera:{...s.chnaCamera}}:{}),...(s.chnaTemporaryLead?{chnaTemporaryLead:structuredClone(s.chnaTemporaryLead)}:{}),...(s.chnaControls?{chnaControls:{...s.chnaControls}}:{}),...(s.chnaPalette?{chnaPalette:structuredClone(s.chnaPalette)}:{}),...(s.chnaParty?{chnaParty:structuredClone(s.chnaParty)}:{}),...(s.chnaAudio?{chnaAudio:structuredClone(s.chnaAudio)}:{}),...(s.chnaPresentation?{chnaPresentation:structuredClone(s.chnaPresentation)}:{})};
+    ...(s.leader?{leader:{...s.leader}}:{}),...(s.chnaLead?{chnaLead:structuredClone(s.chnaLead)}:{}),...(s.chnaCamera?{chnaCamera:{...s.chnaCamera}}:{}),...(s.chnaTemporaryLead?{chnaTemporaryLead:structuredClone(s.chnaTemporaryLead)}:{}),...(s.chnaRestoredLead?{chnaRestoredLead:structuredClone(s.chnaRestoredLead)}:{}),...(s.chnaControls?{chnaControls:{...s.chnaControls}}:{}),...(s.chnaPalette?{chnaPalette:structuredClone(s.chnaPalette)}:{}),...(s.chnaParty?{chnaParty:structuredClone(s.chnaParty)}:{}),...(s.chnaAudio?{chnaAudio:structuredClone(s.chnaAudio)}:{}),...(s.chnaPresentation?{chnaPresentation:structuredClone(s.chnaPresentation)}:{})};
 }
 function blankActor(r:EntityRecord):MapwLiveActor{return {prepared:false,remainingDelay:r.field11};}
 function direction(n:number):PathDirection{
@@ -465,6 +468,9 @@ class Draft{
   }
   /** @1FEC2: map entity lookup, distinct from party-first 1FA1B. */
   scriptPathSlot(id:number){
+    if(!this.state.chnaTemporaryLead&&this.state.chnaRestoredLead?.record.field00===id&&
+       !this.sec.records.slice(0,this.state.chnaParty?.count??0).some(r=>r.field00===id))
+      throw new Error('Original restored scratch path mutation not migrated');
     const slot=this.sec.records.findIndex((r,i)=>r.field00===id&&id!==0&&
       (i>=5||i===4&&!!this.state.chnaTemporaryLead||i<(this.state.chnaParty?.count??0)));
     // No ID whitelist: the separately held lead needs 38's native
@@ -537,6 +543,7 @@ class Draft{
        this.sec.records.slice(0,4).some((r,i)=>i<(this.state.chnaParty?.count??0)?
          r.field00!==this.state.chnaParty!.slots[i].id:r.field00!==0))
       throw new Error('CHNA temporary lead requires explicit lead, bound followers and free original slot4');
+    delete this.state.chnaRestoredLead;
     this.state.chnaTemporaryLead={record:{...r},position:this.sec.prefixValues[4],actor:structuredClone(this.state.actors[4])};
     this.sec.prefixValues[4]=lead.offset;
     Object.assign(r,{field00:p.id,field02:p.frame.frameWord,signed04:p.frame.offsetY,signed05:p.frame.offsetX,
@@ -546,19 +553,49 @@ class Draft{
     this.events.push({kind:'temporary-lead',phase:'begin',position:lead.offset});
     if(lo!==65535||hi!==65535)this.scriptPathSearch(4,dword(lo,hi));
   }
-  restoreTemporaryLead(){
-    const saved=this.state.chnaTemporaryLead,p=this.state.chnaLead,lead=this.state.leader;
-    if(!saved||!p||!lead)throw new Error('CHNA temporary lead not active');
-    const {r,a}=this.actor(4);
-    const position=this.sec.prefixValues[4],dir=r.field10,pose=a.pose;
-    if(!pose)throw new Error('CHNA temporary lead pose missing');
-    // @20546 restores the actual current anchor, not a guessed target.
-    // Backing MAPA slot4 is not a persisted party member in this projection.
+  /** @20546 hides slot4 (type3), but does not erase AC99 ID,
+   * BC49 position or FAC9 target. The packed projection restores
+   * the backing slot; retain the hidden arrived registers separately.
+   * No active path lease or arbitrary early-restore reentry is inferred. */
+  private captureRestoredLead(){
+    const {r,a}=this.actor(4),position=this.sec.prefixValues[4];
+    delete this.state.chnaRestoredLead;
+    if(a.target!==undefined&&a.target===position&&!a.path&&a.pathSlot===undefined)
+      this.state.chnaRestoredLead={record:{...r,field08:3},position,actor:structuredClone(a)};
+  }
+  private unmountTemporaryLead(){
+    const saved=this.state.chnaTemporaryLead;
+    if(!saved)throw new Error('CHNA temporary lead not active');
     this.sec.records[4]={...saved.record};this.sec.prefixValues[4]=saved.position;
     this.state.actors[4]=structuredClone(saved.actor);delete this.state.chnaTemporaryLead;
-    lead.offset=position;p.direction=dir;p.frame={...pose};delete p.cursor;
-    this.scriptLeadDraw(23,dir);
-    this.events.push({kind:'temporary-lead',phase:'restore',position});
+  }
+  /** Reenter only the completed hidden scratch registers of this
+   * script. No visible actor, movement, new path or sweep is created. */
+  private withTemporaryLead(action:()=>void){
+    if(this.state.chnaTemporaryLead){action();return;}
+    const q=this.state.chnaRestoredLead,r=this.sec.records[4];
+    if(!q||!this.state.pendingScript||!r||r.field00||r.field08!==3||
+       q.record.field08!==3||q.record.field00!==this.state.chnaLead?.id||
+       q.actor.target!==q.position||q.actor.path||q.actor.pathSlot!==undefined)
+      throw new Error('CHNA temporary lead not active');
+    this.state.chnaTemporaryLead={record:{...r},position:this.sec.prefixValues[4],actor:structuredClone(this.state.actors[4])};
+    this.sec.records[4]={...q.record};this.sec.prefixValues[4]=q.position;
+    this.state.actors[4]=structuredClone(q.actor);
+    action();
+    // A repeated 3A restores and unmounts the scratch itself.
+    if(this.state.chnaTemporaryLead){this.captureRestoredLead();this.unmountTemporaryLead();}
+  }
+  restoreTemporaryLead(){
+    this.withTemporaryLead(()=>{
+      const p=this.state.chnaLead,lead=this.state.leader;
+      if(!p||!lead)throw new Error('CHNA temporary lead pose seed missing');
+      const {r,a}=this.actor(4),position=this.sec.prefixValues[4],dir=r.field10,pose=a.pose;
+      if(!pose)throw new Error('CHNA temporary lead pose missing');
+      this.captureRestoredLead();this.unmountTemporaryLead();
+      lead.offset=position;p.direction=dir;p.frame={...pose};delete p.cursor;
+      this.scriptLeadDraw(23,dir);
+      this.events.push({kind:'temporary-lead',phase:'restore',position});
+    });
   }
   /** Same native routines as MAPW, with CHNA-specific selector and
    * type semantics. Only representable live fields are accepted. */
@@ -578,6 +615,8 @@ class Draft{
     if(!dest||dest.field00!==0&&dest.field08!==3||this.state.chnaTemporaryLead)
       throw new Error('Original recruitment destination is not a free follower slot');
     if(hidden(r.field08)||a.path)throw new Error('Original recruitment source hidden or moving');
+    if(this.state.actors[slot].path||this.state.actors[slot].pathSlot!==undefined)
+      throw new Error('Original recruitment into dormant leased slot not migrated');
     if(p.count&&!p.followers)throw new Error('Original persistent follower words required');
     const profile=this.res.recruitment(id,p.recruitmentOverrides?.[id]);
     const next=makeRecruitedSlot(profile,p.slots[slot].equipment[4]);
@@ -617,7 +656,15 @@ class Draft{
     if(slot<0)return inventory.map(x=>({...x}));
     const {r,a}=this.actor(slot);
     if(r.field00!==id)throw new Error('Original dismissal slot identity mismatch');
-    if(a.path||a.pathSlot!==undefined)throw new Error('Original dismissal of a leased path not migrated');
+    // @20E17 calls 1CD03, which returns immediately for party
+    // slots. @300E8 swaps all live arrays, including the path
+    // descriptor, through slot3. An arrived path can still hold
+    // its FF terminator lease: preserve it in the dormant slot.
+    // In-flight dismissal and inconsistent descriptors stay blocked.
+    if((a.path||a.pathSlot!==undefined)&&(!a.path||a.pathSlot===undefined||
+       a.target===undefined||a.target!==this.sec.prefixValues[slot]||
+       a.path.target!==a.target||a.path.index!==a.path.steps.length))
+      throw new Error('Original dismissal of a leased path not migrated');
     if(!this.res.recruitment)throw new Error('Original mutable recruitment row binding required');
     const original=this.res.recruitment(id,p.recruitmentOverrides?.[id]);
     if(original.skills.length!==p.slots[slot].skills.length)throw new Error('Original recruitment skill storage size mismatch');
@@ -838,16 +885,13 @@ class Draft{
       case 0x2f:this.state.globals.elapsedTime={hours:0,minutes:0};this.state.elapsedSubtick=0;
         this.events.push({kind:'control',opcode:op,words:[]});break;
       case 0x38:this.beginTemporaryLead(a,b);break;
-      case 0x39:
-        if(!this.state.chnaTemporaryLead)throw new Error('CHNA temporary lead not active');
-        this.scriptPathStep(4,true);break;
+      case 0x39:this.withTemporaryLead(()=>this.scriptPathStep(4,true));break;
       case 0x3a:this.restoreTemporaryLead();break;
-      case 0x3b:{
-        if(!this.state.chnaTemporaryLead)throw new Error('CHNA temporary lead not active');
+      case 0x3b:this.withTemporaryLead(()=>{
         const {r,a}=this.actor(4);
         if(a.target===undefined)throw new Error('CHNA temporary target missing');
-        this.scriptPlace(4,a.target,'explicit-target',false);r.field16=23;delete a.cursor;delete a.variant;delete a.battleMapPhase2;break;
-      }
+        this.scriptPlace(4,a.target,'explicit-target',false);r.field16=23;delete a.cursor;delete a.variant;delete a.battleMapPhase2;
+      });break;
       case 0x52:{
         const target=this.scriptPathSlot(a);
         if(b===65535&&!this.state.leader)throw new Error('CHNA relative path needs original lead anchor');
@@ -1663,7 +1707,13 @@ export class MapwWorldRuntime {
     }catch(error){return {matched:false,result:{kind:'blocked',state,events:[],slot,opcode:0x61,reason:String(error)}};}
   }
   chnaPathReached(state:MapwWorldState,id:number){
-    const d=new Draft(state,this.res),slot=d.scriptPathSlot(id),{a}=d.actor(slot);
+    const d=new Draft(state,this.res),q=d.state.chnaRestoredLead;
+    // @1FDF5 uses map-first @1FEC2, including hidden slot4.
+    // Earlier resident follower slots retain their lookup priority.
+    if(!d.state.chnaTemporaryLead&&q?.record.field00===id&&
+       !d.sec.records.slice(0,d.state.chnaParty?.count??0).some(r=>r.field00===id))
+      return q.actor.target!==undefined&&q.actor.target===q.position;
+    const slot=d.scriptPathSlot(id),{a}=d.actor(slot);
     // @1FDF5 compares the two live dwords, not path length/cursor.
     return a.target!==undefined&&a.target===d.sec.prefixValues[slot];
   }
@@ -1761,6 +1811,7 @@ export class MapwWorldRuntime {
       if(!state.pendingScript||slot<5&&state.pendingScript.cause!=='system'&&state.pendingScript.cause!=='region')throw new Error('No suspended CHNA parent');
       if(state.chnaTemporaryLead)throw new Error('CHNA temporary lead must be restored before commit');
       const d=new Draft(state,this.res);d.state.activeChapter=activeChapter;
+      delete d.state.chnaRestoredLead;
       delete d.state.pendingScript;
       const again=d.state.resumeProximity;delete d.state.resumeProximity;
       const facing=d.state.interactionFacing;delete d.state.interactionFacing;

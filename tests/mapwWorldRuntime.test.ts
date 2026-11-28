@@ -5,6 +5,7 @@ import type {ItemCatalog} from '../src/core/item/ItemCatalog.js';
 import type {ChnaPartyState,RecruitmentResource} from '../src/core/scene/ChnaParty.js';
 import {describe,it,expect} from 'vitest';
 import {ChnaWorldSession} from '../src/core/scene/ChnaWorldSession.js';
+import {OriginalGameSession,type OriginalGameResources} from '../src/core/scene/OriginalGame.js';
 import {MapwScriptSession} from '../src/core/scene/MapwScriptSession.js';
 import {ChapterScripts} from '../src/core/script/ChapterScripts.js';
 import {createScriptState} from '../src/core/script/ScriptVM.js';
@@ -622,6 +623,39 @@ describe('Native CHNA 27 packed map lifecycle',()=>{
    expect(q.resets).toBe(1);expect(q.vm.advanceMapImageFrame().kind).toBe('stopped');
    expect(q.vm.worldDraft.chnaPresentation?.mapImageIndex).toBe(1);
    expect(q.vm.worldDraft.chnaPresentation?.mapImageReleased).toBe(false);expect(()=>q.vm.finish()).toThrow();
+ });
+ function sweepReload(raw:number,returnType=0){
+   const {rt,s}=setup([17,0,1],wide,{offset:at(20,13),width:1,height:1},{viewportX:0,randomCursor:5052},
+     undefined,catalog({sceneTransition:true}));
+   // Later slot proves that the old counter advances once, not
+   // a fresh sweep starting at zero or an extra input step.
+   s.world.editHeader(132).records[6].field08=2;
+   s.world.editHeader(132).records[6].field16=1;
+   const party:ChnaPartyState={count:0,creativePoints:0,followers:[],slots:Array.from({length:5},(_,i)=>({
+     id:i===4?1:0,hp:21,maxHp:21,mp:5,maxMp:5,equipment:[151,218,6,6,0],skills:[0,6,0],level:1,experience:0,
+     base:[8,6,25],calculated:[8,6,25],actionId:1,effectMask:0,field6D871:200,field6D8AD:1
+   }))};
+   const world=rt.seedChna(s,player,{x:0,y:0},3,{packedSweeps:true,controls:{control:4},worldSubtick:0,elapsedSubtick:0,party});
+   const chapters=new Map([[1,chapter78([[0x15,0x8000,0x8008,7,returnType,0x27,raw,0x4040]])]]);
+   const resources={runtime:rt,chapters,seedRoom:()=>({world,script:createScriptState()})} as unknown as OriginalGameResources;
+   return new OriginalGameSession(resources,'diagnostic',4);
+ }
+ it('resumes the original next slot after a same-header MAPW instruction reload, without replaying movement or time',()=>{
+   const s=sweepReload(10);
+   s.tick(6);if(s.phase!=='field')throw Error(s.reason);expect(s.committedWorld.entryId).toBe(5);
+   expect(s.completedScripts).toEqual([{scene:4,reference:0,cause:'instruction'}]);
+   expect(s.frameCount).toBe(0);expect(s.committedWorld.leader?.offset).toBe(at(30,14));
+   s.tick(6);if(s.phase!=='field')throw Error(s.reason);expect(s.frameCount).toBe(1);
+   expect(s.committedWorld.leader?.offset).toBe(at(30,14));
+   expect(s.completedScripts.length).toBe(1);
+   expect(s.events.filter(e=>e.kind==='clock'&&e.source==='main-frame').length).toBe(1);
+   expect(s.events.some(e=>e.kind==='frame'&&e.slot===6)).toBe(true);
+ });
+ it('keeps cross-header and post-dispatch type2/5 reloads explicit blockers',()=>{
+   for(const s of [sweepReload(12),sweepReload(10,2),sweepReload(10,5)]){
+     s.tick();expect(s.phase).toBe('stopped');expect(s.reason?.includes('sweep continuation across scene load')).toBe(true);
+     expect(s.frameCount).toBe(0);expect(s.completedScripts.length).toBe(1);
+   }
  });
  it('MT uses three temporary palette words while preserving native base register values',()=>{
    const {vm}=fixture([[0x27,12,0x544d,20,40,60,0x4040]]);
@@ -1298,6 +1332,22 @@ describe('Shared field owner primitives',()=>{
   expect(result.kind).toBe('advanced');expect(record(result.state).field14).toBe(77);
   expect(record(result.state).field10).toBe(6);expect(result.state.interactionFacing).toBe(undefined);
   expect(record(p).field14).toBe(0x8000);
+ });
+ for(const type of [5,24])it('keeps stationary interaction actor type '+type+' direction and GF cursor intact',()=>{
+  const {rt,state}=seeded([1]),e=state.world.editHeader(132);
+  e.prefixValues[5]=pos(5,2);e.records[5].field08=type;e.records[5].field14=0x8000;e.records[5].field10=6;
+  state.chnaLead!.direction=6;
+  const p=rt.prepare(state,5).state,prior=structuredClone(p.actors[5]),r=record(p);
+  const a=rt.playerTalk(p);expect(a.kind).toBe('script');
+  expect(a.state.pendingScript).toEqual({scene:4,slot:5,reference:0,cause:'interaction'});
+  expect(record(a.state)).toEqual(r);expect(a.state.actors[5]).toEqual(prior);
+  expect(a.events.some(e=>e.kind==='frame'&&e.slot===5)).toBe(false);
+  const click=rt.playerInteract(p,40,16);expect(click.kind).toBe('script');
+  expect(record(click.state)).toEqual(r);expect(click.state.actors[5]).toEqual(prior);
+  const m=new ChnaWorldSession(rt,a.state,script78([0x4040]),createScriptState());
+  expect(m.run().kind).toBe('end');const result=m.finish().world;
+  expect(result.kind).toBe('advanced');expect(result.state.actors[5]).toEqual(prior);
+  expect(result.state.interactionFacing).toBe(undefined);
  });
  it('dispatches keyboard conversation via the actual front probe, without consuming a move',()=>{
   const {rt,state}=seeded([1]);const e=state.world.editHeader(132);

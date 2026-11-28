@@ -1414,7 +1414,7 @@ export class MapwWorldRuntime {
       const dir=originalTalkFacing(
         {x:(l.x-c.x)*8,y:(l.y-c.y)*8,offsetX:p.frame.offsetX,offsetY:p.frame.offsetY},
         {x:(n.x-c.x)*8,y:(n.y-c.y)*8,offsetX:a.pose!.offsetX,offsetY:a.pose!.offsetY});
-      if(![0,2,16].includes(d.sec.records[slot].field08))throw new Error('Original pointer actor type not migrated: '+d.sec.records[slot].field08);
+      if(![0,2,5,16,24].includes(d.sec.records[slot].field08))throw new Error('Original pointer actor type not migrated: '+d.sec.records[slot].field08);
       const reference=d.sec.records[slot].field14&0x7fff;
       d.events.push({kind:'pointer-contact',scene:d.entry.id,slot,reference,x,y});
       return this.openFieldContact(d,slot,dir,reference,'interaction');
@@ -1423,7 +1423,7 @@ export class MapwWorldRuntime {
   private openFieldContact(d:Draft,slot:number,dir:PathDirection,reference:number,cause:'interaction'|'collision'):MapwWorldResult{
     const {r,a}=d.actor(slot),c=d.state.chnaCamera!,
       l=offsetToTile(d.grid,d.state.leader!.offset),n=offsetToTile(d.grid,d.sec.prefixValues[slot]);
-    if(![0,2,16,19,22].includes(r.field08))
+    if(![0,2,5,16,19,22,24].includes(r.field08))
       throw new Error('Original field-contact actor type not migrated: '+r.field08);
     // The native footprint dispatcher does not require a WSK image:
     // zero-GF hard contact records can own scripts. Their signed
@@ -1431,9 +1431,14 @@ export class MapwWorldRuntime {
     if(!a.pose&&(r.field16&0x7fff))throw new Error('Original contact pose not initialized');
     d.state.interactionFacing={scene:d.entry.id,slot,id:r.field00,direction:r.field10};
     d.scriptLeadDraw(23,dir);
-    const actorX=originalHorizontalFacingX(n.x,a.pose?.offsetX??r.signed05,c.x*8),
-      leadX=originalHorizontalFacingX(l.x,d.state.chnaLead!.frame.offsetX,c.x*8);
-    d.draw(slot,actorX>=leadX?4:6);
+    // @1EEC2..1EEDD and @1EE87: type5/24 record the old
+    // direction but bypass the automatic turn and GF restart.
+    // Their script (e.g. a mechanism) owns the animation.
+    if(r.field08!==5&&r.field08!==24){
+      const actorX=originalHorizontalFacingX(n.x,a.pose?.offsetX??r.signed05,c.x*8),
+        leadX=originalHorizontalFacingX(l.x,d.state.chnaLead!.frame.offsetX,c.x*8);
+      d.draw(slot,actorX>=leadX?4:6);
+    }
     d.request(slot,reference,cause);writeEntitySection(d.sec);
     return {kind:'script',state:d.state,events:d.events,slot};
   }

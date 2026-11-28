@@ -233,7 +233,7 @@ export class OriginalGameSession{
       this.accept(this.chna!.advance());return;
     }
     if(event.kind!=='end')return;
-    const req=this.state.pendingScript!;
+    const source=this.state,req=source.pendingScript!;
     const result=this.chna!.finish();
     if(result.world.kind==='blocked'||!result.script){this.stop(result.world.reason??'Original transaction did not commit');return;}
     this.recent=[...((req.cause==='region'||req.cause==='interaction'||this.cursor?.beforeSweep)?this.recent:[]),...this.chna!.events,...result.world.events];
@@ -256,7 +256,27 @@ export class OriginalGameSession{
       // A new map is safe to start at slot zero; the input is not repeated.
       this.cursor={entry:this.state.entryId,next:0,beforeSweep:true};
     }else if(this.cursor&&(this.cursor.entry!==this.state.entryId||this.recent.some(e=>e.kind==='scene-load'))){
-      this.cursor=undefined;this.stop('Original field sweep continuation across scene load not migrated');
+      // @1CEA2 saves ECX (original slot count) and EBX around
+      // each MAPW dispatch; @1CF52 reads the reloaded slot's
+      // type, then @1CF79 increments EBX and resumes the loop.
+      // For one same-header reload with unchanged roster/count
+      // and a caller needing no post-dispatch type2/5 GF draw,
+      // the next numeric slot remains valid. Cross-header
+      // loads/changed counts require separate native evidence.
+      const c=this.cursor,loads=this.recent.filter(e=>e.kind==='scene-load'),
+        old=source.world.entry(c.entry),next=this.state.world.entry(this.state.entryId),
+        prior=old.entities.records[req.slot],returned=next.entities.records[req.slot];
+      if(req.cause==='instruction'&&req.scene===c.entry&&source.entryId===c.entry&&
+         req.slot>=5&&c.next===req.slot+1&&loads.length===1&&
+         loads[0].from===c.entry&&loads[0].to===next.id&&
+         loads[0].sourceHeader===old.headerOffset&&loads[0].destinationHeader===old.headerOffset&&
+         next.headerOffset===old.headerOffset&&next.entities.records.length===old.entities.records.length&&
+         (source.chnaParty?.count??0)===(this.state.chnaParty?.count??0)&&
+         prior?.field00===returned?.field00&&prior?.field00!==undefined&&returned&&![2,5].includes(returned.field08)){
+        this.cursor={entry:next.id,next:c.next};
+      }else{
+        this.cursor=undefined;this.stop('Original field sweep continuation across scene load not migrated');
+      }
     }
   }
   pointerTarget(x:number,y:number){

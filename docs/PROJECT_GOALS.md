@@ -80,3 +80,6 @@ selector1/3/12与原ORC flag、RNG、20槽有界效果池，47原请求均获得
 
 ## Batch 98 原始启动与通用入口
 原EXE pristine数值（500金钱、5:00、0随行、RNG0）、scene5→CHNA1/4 真实95影片帧及@@→ref2 0x50明确停止。OriginalGameResources/OriginalGameSession 统一装配和field sweep/clock/CHNA owner，原82独立诊断无注入触发ref130→ORC20实际败北→@@→继续普通帧。5房间150帧及原RGBA，648核心测试、925依赖、97固定审计逐JSON一致。新独立浏览器host已构建，Chromium本地访问被策略拒绝，未完成E2E；不声称自然开场已玩到战斗。详见 MIGRATION-98.md。
+
+## Batch 100 原始标题图像
+原50/4A/4B/4C有界显示组，原704渐显及35屏幕文字预览；真实Chromium标题canvas哈希一致。663核心测试、930依赖零违规；标准Vite/Vitest仍受阻。0x51与菜单输入尚未迁移。见 MIGRATION-100.md。

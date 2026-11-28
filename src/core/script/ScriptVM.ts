@@ -57,6 +57,7 @@ export type VMEvent =
   | {kind:'choice';options:{label:string;target:number}[]}
   | {kind:'wait';ticks:number;frame?:'draw'|'update';requiresWorldUpdate?:true}
   | {kind:'movie';archive:number;start:number;count:number;nextFrame:number;remaining:number}
+  | {kind:'map-image';archive:number;start:number;count:number;nextFrame:number;remaining:number}
   | {kind:'battle';encounterId:number;returnScript:number;special:boolean;sceneId?:number}
   | {kind:'end';state:ScriptState;previewOnly?:true}
   | {kind:'stopped';reason:string};
@@ -64,6 +65,8 @@ export interface ChnaWorldService{
   command(opcode:number,args:number[],state:ScriptState,randomCursor?:number):string|undefined;
   beginMovie?(args:number[]):void;
   movieFrame?(archive:number,index:number):void;
+  beginMapImages?(count:number):{archive:number;start:number};
+  mapImageFrame?(archive:number,index:number):void;
   frame(update:boolean,state:ScriptState,randomCursor?:number):{flags:number[];variables:number[];randomCursor?:number};
   cameraValue(axis:'x'|'y'):number;
   pathReached?(id:number):boolean;
@@ -391,6 +394,11 @@ export class ScriptVM {
           this.options.worldService.beginMovie(i.operands);
           record('Original movie range '+a+'/'+b+'+'+d);
           return this.pending={kind:'movie',archive:a,start:b,count:d,nextFrame:b,remaining:d};
+        }
+        if(opcode===0x4b&&this.options.worldService?.beginMapImages){
+          const {archive,start}=this.options.worldService.beginMapImages(a);
+          record('Original map image range '+archive+'/'+start+'+'+a);
+          return this.pending={kind:'map-image',archive,start,count:a,nextFrame:start,remaining:a};
         }
         if(this.options.worldService){
           try{
@@ -788,6 +796,13 @@ export class ScriptVM {
     const e=this.pending,service=this.options.worldService;
     if(e?.kind!=='movie'||!service?.movieFrame)throw new Error('No owned original movie frame pending');
     service.movieFrame(e.archive,e.nextFrame);
+    if(e.remaining>1)return this.pending={...e,nextFrame:e.nextFrame+1,remaining:e.remaining-1};
+    this.pending=undefined;return this.run();
+  }
+  advanceMapImageFrame():VMEvent{
+    const e=this.pending,service=this.options.worldService;
+    if(e?.kind!=='map-image'||!service?.mapImageFrame)throw new Error('No owned original map image frame pending');
+    service.mapImageFrame(e.archive,e.nextFrame);
     if(e.remaining>1)return this.pending={...e,nextFrame:e.nextFrame+1,remaining:e.remaining-1};
     this.pending=undefined;return this.run();
   }

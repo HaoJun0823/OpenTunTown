@@ -287,3 +287,6 @@ cameraY/末尾门户。无匹配、actor交互、未知章节直接偏移、
 门户后续记录及普通sweep中换图仍显式阻塞。ZIP和目录统一入口；
 标准Vite/Vitest依赖缺失，Node核心与独立构建通过。
 原启动仍停于0x50；缺BIN/IDA/DOSBox原机对照。见 MIGRATION-99.md。
+
+## Batch 100 原始标题图像
+原50/4A/4B/4C有界显示组，原704渐显及35屏幕文字预览；真实Chromium标题canvas哈希一致。663核心测试、930依赖零违规；标准Vite/Vitest仍受阻。0x51与菜单输入尚未迁移。见 MIGRATION-100.md。

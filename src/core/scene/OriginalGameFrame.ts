@@ -13,6 +13,9 @@ export function renderOriginalGameFrame(resources:OriginalGameResources,s:MapwWo
   const entry=s.world.entry(s.entryId),map=resources.loadMap(entry);
   const palette=Uint8Array.from(s.chnaPalette?.current??map.tiles.palette6);
   if(movie)return {rgba:movieRgba(movie.indices,palette),mode:'movie' as const,drawn:0,unprepared:0};
+  const p=s.chnaPresentation;
+  if(p?.mapImageArchive!==undefined&&p.mapImageIndex!==undefined)
+    return {rgba:movieRgba(resources.loadMapImages(p.mapImageArchive).frame(p.mapImageIndex),palette),mode:'map-image' as const,drawn:0,unprepared:0};
   const v={x:(s.chnaCamera?.x??0)*8,y:(s.chnaCamera?.y??0)*8,width:320,height:200};
   const actors:{slot:number;offset:number;frame:AnimationFrame}[]=[];let unprepared=0;
   for(const [slot,r] of entry.entities.records.entries()){

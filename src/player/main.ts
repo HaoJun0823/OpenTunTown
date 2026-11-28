@@ -6,6 +6,7 @@ import {alive} from '../core/battle/BattleRuntime.js';
 import type {PathDirection} from '../core/scene/CinematicPath.js';
 const get=<T extends HTMLElement>(id:string)=>document.getElementById(id) as T;
 const canvas=get<HTMLCanvasElement>('screen'),ctx=canvas.getContext('2d')!;
+const overlay=get('screen-dialogue');
 const status=get('status'),actions=get('actions'),rooms=get<HTMLSelectElement>('rooms');
 let resources:OriginalGameResources|undefined,session:OriginalGameSession|undefined,busy=false,auto=false;
 function button(label:string,fn:()=>void){const b=document.createElement('button');b.textContent=label;
@@ -18,7 +19,7 @@ function start(mode:'boot'|'diagnostic'){
  session=mode==='boot'?resources.boot():resources.diagnosticRoom(Number(rooms.value));
 }
 function render(){
- actions.replaceChildren();if(!session||!resources)return;
+ actions.replaceChildren();overlay.hidden=true;if(!session||!resources)return;
  const s=session.displayWorld,e=session.event,frame=renderOriginalGameFrame(resources,s,session.movieFrame);
  ctx.putImageData(new ImageData(new Uint8ClampedArray(frame.rgba),320,200),0,0);
  const p=s.chnaParty!.slots[4],c=s.globals.worldTime;
@@ -34,11 +35,23 @@ function render(){
   const hit=session.events.find(e=>e.kind==='region-contact');
   if(hit?.kind==='region-contact')message.push('原区域 '+hit.scene+' / '+hit.region.index+' · '+hit.region.action.kind);
   for(const [label,dir] of [['↑',0],['←',4],['↓',2],['→',6]] as const)button(label,()=>session!.tick(dir));
+ }else if(e?.kind==='map-image'){
+  message.push('原图像组 '+e.archive+' · 下一帧 '+e.nextFrame+' · 剩余 '+e.remaining);
+  button('下一图像帧',()=>session!.advance());
+  button(auto?'暂停自动更新':'连续播放（预览）',()=>{auto=!auto;});
  }else if(e?.kind==='movie'){
   message.push('原影片 V'+String(e.archive).padStart(4,'0')+' · 下一帧 '+e.nextFrame+' · 剩余 '+e.remaining);
   button('下一影片帧',()=>session!.advance());
   button(auto?'暂停自动更新':'连续播放（预览）',()=>{auto=!auto;});
- }else if(e?.kind==='dialogue'){auto=false;message.push(e.text);button('继续',()=>session!.advance());}
+ }else if(e?.kind==='dialogue'){
+  auto=false;message.push(e.text);
+  if(frame.mode==='map-image'&&e.instruction.screenPosition){
+   const {x,y}=e.instruction.screenPosition;
+   overlay.style.left=(x/320*100)+'%';overlay.style.top=(y/200*100)+'%';
+   overlay.textContent=e.text;overlay.hidden=false;
+   message.push('原屏幕文字预览；该显示模式的输入与实体重置尚未迁移。');
+  }else button('继续',()=>session!.advance());
+ }
  else if(e?.kind==='wait'){
   message.push(e.requiresWorldUpdate?'原脚本地图更新':'原计时等待 '+e.ticks+'（手动或预览节拍）');
   button('继续',()=>session!.advance());
@@ -68,7 +81,7 @@ const options={allMovies:true,excludeSaves:true} as const;
 async function loadInstallation(read:()=>Promise<{name:string;blob:Blob}[]>){
  if(busy)return;busy=true;auto=false;session=undefined;resources=undefined;
  folder.disabled=zip.disabled=boot.disabled=diagnostic.disabled=true;
- actions.replaceChildren();rooms.replaceChildren();ctx.clearRect(0,0,canvas.width,canvas.height);
+ actions.replaceChildren();overlay.hidden=true;rooms.replaceChildren();ctx.clearRect(0,0,canvas.width,canvas.height);
  try{
   const source=await read(),data=new Map<string,Uint8Array>();let n=0;
   for(const f of source){status.textContent='读取原资源 '+(++n)+'/'+source.length+' · '+f.name;data.set(f.name,new Uint8Array(await f.blob.arrayBuffer()));}
@@ -105,6 +118,6 @@ window.addEventListener('keydown',e=>{
 window.setInterval(()=>{
  if(!auto||!session||busy)return;
  const e=session.event;
- if(session.phase!=='stopped'&&(e?.kind==='movie'||e?.kind==='wait'))perform(()=>session!.advance());
+ if(session.phase!=='stopped'&&(e?.kind==='movie'||e?.kind==='map-image'||e?.kind==='wait'))perform(()=>session!.advance());
  else auto=false;
 },60);

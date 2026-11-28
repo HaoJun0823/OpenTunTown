@@ -86,7 +86,7 @@ export interface MapwWorldState {
   chnaPalette?:ChnaPaletteState;
   chnaParty?:ChnaPartyState;
   chnaAudio?:{current:number[];saved?:number[]};
-  chnaPresentation?:{defaultFrameDelay?:number;frameDelay?:number;timingWords?:number[];fadeStep?:number;hudSuppressed?:boolean;cursorGuard?:boolean;cursorEnabled?:boolean;paletteCurrent?:number[];paletteTransition?:number;musicReleaseRequested?:boolean};
+  chnaPresentation?:{defaultFrameDelay?:number;frameDelay?:number;timingWords?:number[];fadeStep?:number;hudSuppressed?:boolean;cursorGuard?:boolean;cursorEnabled?:boolean;paletteCurrent?:number[];paletteTransition?:number;musicReleaseRequested?:boolean;mapImageControl?:number;mapImageArchive?:number;mapImageNext?:number;mapImageIndex?:number};
 }
 export type MapwWorldEvent=
   |{kind:'player-move';from:number;to:number;direction:number;collision?:number}

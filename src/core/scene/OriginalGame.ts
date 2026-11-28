@@ -16,6 +16,7 @@ import {ItemCatalog} from '../item/ItemCatalog.js';
 import {readOriginalLeData} from '../resource/OriginalLeData.js';
 import {readOriginalScriptRegisters,SM_BASE,SM_LENGTH} from '../save/DosSave.js';
 import {readWorldRecoveryClock} from '../time/WorldRecoveryClock.js';
+import {MapImageArchive} from '../graphics/MapImageArchive.js';
 import {LskArchive} from '../resource/LskArchive.js';
 import {WaveArchive} from '../resource/WaveArchive.js';
 import {SpriteArchive,type IndexedFrame} from '../graphics/SpriteArchive.js';
@@ -36,6 +37,7 @@ export class OriginalGameResources{
   private readonly initial:Uint8Array;
   private readonly mapArchive:LskArchive;
   private readonly wsk:LskArchive;
+  private readonly imageCache=new Map<number,MapImageArchive>();
   private readonly mapCache=new Map<number,SceneMap>();
   private readonly spriteCache=new Map<number,SpriteArchive>();
   private readonly frameCache=new Map<string,IndexedFrame>();
@@ -63,6 +65,10 @@ export class OriginalGameResources{
   }
   private require(n:string){const b=this.files.get(n);if(!b)throw new Error('Missing original resource '+n);return b;}
   loadMovie(id:number){return this.require('V'+String(id).padStart(4,'0')+'.LSK');}
+  loadMapImages(id:number){
+    if(!this.imageCache.has(id))this.imageCache.set(id,new MapImageArchive(this.mapArchive.decode(id),this.mapArchive.decode(id+1)));
+    return this.imageCache.get(id)!;
+  }
   loadMap(e:SceneEntry){
     const key=e.headerOffset;if(!this.mapCache.has(key))this.mapCache.set(key,loadSceneMap(this.mapArchive,e));
     return this.mapCache.get(key)!;
@@ -169,7 +175,7 @@ export class OriginalGameSession{
     this.immediateDepth++;
     try{
       this.chna=new ChnaWorldSession(this.resources.runtime,this.state,this.resources.chapters,this.script,
-        {loadMovie:id=>this.resources.loadMovie(id)});
+        {loadMovie:id=>this.resources.loadMovie(id),loadMapImages:id=>this.resources.loadMapImages(id)});
       this.phaseValue=this.mode==='boot'?'boot':'script';
       this.accept(this.chna.run());
     }catch(e){this.stop(e);}finally{this.immediateDepth--;}
@@ -237,6 +243,7 @@ export class OriginalGameSession{
     try{
       const e=this.chna.event;
       if(e?.kind==='movie')this.accept(this.chna.advanceMovieFrame());
+      else if(e?.kind==='map-image')this.accept(this.chna.advanceMapImageFrame());
       else if(e?.kind==='choice'){
         if(choice===undefined)throw new Error('Original choice required');
         this.accept(this.chna.choose(choice));

@@ -129,3 +129,6 @@ selector1/3/12与原ORC flag、RNG、20槽有界效果池，47原请求均获得
 不读存档。654核心测试、927 imports零违规。
 原0x50、未解region/actor接触、mid-sweep换图、完整音画及
 自然新游戏仍缺。详见 MIGRATION-99.md。
+
+## Batch 100 原始标题图像
+原50/4A/4B/4C有界显示组，原704渐显及35屏幕文字预览；真实Chromium标题canvas哈希一致。663核心测试、930依赖零违规；标准Vite/Vitest仍受阻。0x51与菜单输入尚未迁移。见 MIGRATION-100.md。

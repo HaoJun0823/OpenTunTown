@@ -1,3 +1,4 @@
+import type {MapImageArchive} from '../graphics/MapImageArchive.js';
 import {MovieArchive,type IndexedMovieFrame} from '../graphics/MovieArchive.js';
 import {ChnaBattleSession,type SharedBattleResources,type OrdinaryVictoryPlan,type OrdinaryDefeatPlan} from './ChnaBattleSession.js';
 import {ScriptVM,cloneScriptState,type ScriptState,type VMEvent,type ChnaWorldService} from '../script/ScriptVM.js';
@@ -20,7 +21,7 @@ export class ChnaWorldSession{
   private movieImage?:IndexedMovieFrame;
 
   constructor(private readonly runtime:MapwWorldRuntime,private readonly source:MapwWorldState,
-    chapters:ReadonlyMap<number,ChapterScripts>,script:ScriptState,seed:{player?:ChnaLeadPose;camera?:{x:number;y:number};sweepPhase?:number;packedSweeps?:true;controls?:MapwWorldState['chnaControls'];elapsedSubtick?:number;worldSubtick?:number;paletteEffects?:true;party?:MapwWorldState['chnaParty'];presentation?:MapwWorldState['chnaPresentation'];mediaState?:{mode:number;currentCode:number;acceptedCode:number};loadMovie?:(id:number)=>Uint8Array}={}){
+    chapters:ReadonlyMap<number,ChapterScripts>,script:ScriptState,seed:{player?:ChnaLeadPose;camera?:{x:number;y:number};sweepPhase?:number;packedSweeps?:true;controls?:MapwWorldState['chnaControls'];elapsedSubtick?:number;worldSubtick?:number;paletteEffects?:true;party?:MapwWorldState['chnaParty'];presentation?:MapwWorldState['chnaPresentation'];mediaState?:{mode:number;currentCode:number;acceptedCode:number};loadMovie?:(id:number)=>Uint8Array;loadMapImages?:(id:number)=>MapImageArchive}={}){
     const request=source.pendingScript;if(!request||request.scene!==source.entryId||request.slot<5&&request.cause!=='system'&&request.cause!=='region')
       throw new Error('Original CHNA request required');
     const initial=cloneScriptState(script);
@@ -43,6 +44,8 @@ export class ChnaWorldSession{
       ...(seed.loadMovie?{
         beginMovie:(args:number[])=>{
           requireRestored();
+          if(seed.loadMapImages&&this.staged.chnaPresentation?.mapImageIndex!==undefined)
+            throw new Error('Original map image to movie display release not migrated');
           const [id,start,count,mt]=args;
           if(![id,start,count].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=65535)||!count||
              args.length!==3&&!(args.length===4&&mt===0x544d&&start===0))
@@ -73,10 +76,29 @@ export class ChnaWorldSession{
           this.movieImage=frame;m.next++;
         }
       }:{}),
+      ...(seed.loadMapImages?{
+        beginMapImages:(count:number)=>{
+          requireRestored();
+          const p=this.staged.chnaPresentation;
+          if(p?.mapImageArchive===undefined||p.mapImageNext===undefined)throw new Error('Original 4A image bank required');
+          seed.loadMapImages!(p.mapImageArchive).range(p.mapImageNext,count);
+          return {archive:p.mapImageArchive,start:p.mapImageNext};
+        },
+        mapImageFrame:(archive:number,index:number)=>{
+          requireRestored();
+          const p=this.staged.chnaPresentation;
+          if(p?.mapImageArchive!==archive||p.mapImageNext!==index)throw new Error('Original map image ownership mismatch');
+          seed.loadMapImages!(archive).range(index,1);
+          this.staged={...this.staged,chnaPresentation:{...p,mapImageIndex:index,mapImageNext:index+1}};
+          this.movieImage=undefined;
+        }
+      }:{}),
       get sceneId(){return current().id;},
       get sceneChapter(){return current().headerByte14;},
       transition:(args,s,rng)=>{
         requireRestored();
+        if(seed.loadMapImages&&this.staged.chnaPresentation?.mapImageIndex!==undefined)
+          throw new Error('Original map image display release not migrated');
         accept(runtime.chnaTransition(sync(s,rng),args));
         const entry=current();
         if(args[1]===0x5354)return {};
@@ -86,6 +108,27 @@ export class ChnaWorldSession{
         return {audio};
       },
       command:(op,args,s,rng)=>{
+        if(seed.loadMapImages&&[0x50,0x4a,0x4c].includes(op)){
+          requireRestored();
+          const p=this.staged.chnaPresentation,palette=this.staged.chnaPalette;
+          if(!p||!palette)throw new Error('Original display register and VGA palette required');
+          if(op===0x50){
+            // 20C5E: OR byte [5234D], 1. Separate from party control.
+            this.staged={...this.staged,chnaPresentation:{...p,mapImageControl:(p.mapImageControl??0)|1}};
+          }else if(op===0x4a){
+            // 20ACB: load bank and reset native image cursor.
+            const a=seed.loadMapImages(args[0]),colors=Array.from(a.palette6);
+            this.staged={...this.staged,chnaPalette:{...palette,current:colors.slice(),reference:colors.slice(),fadeBase:colors.slice()},
+              chnaPresentation:{...p,mapImageArchive:args[0],mapImageNext:0,mapImageIndex:undefined}};
+            this.movieImage=undefined;
+          }else{
+            if(p.mapImageArchive===undefined)throw new Error('Original 4C image bank required');
+            seed.loadMapImages(p.mapImageArchive).range(args[0],1);
+            this.staged={...this.staged,chnaPresentation:{...p,mapImageNext:args[0]}};
+          }
+          this.history.push({kind:'control',opcode:op,words:args.slice()});
+          return 'Original map image control 0x'+op.toString(16);
+        }
         if(!CHNA_SHARED_OPS.includes(op)&&!(op===0x49&&seed.loadMovie))return undefined;
         if(this.combatPhase==='resolved'||this.combatPhase==='prepared'){
           if(op===0x1c||op===0x56){
@@ -210,6 +253,7 @@ export class ChnaWorldSession{
   choose(index:number){return this.machine.choose(index);}
   advanceWorldFrame(){return this.machine.advanceWorldFrame();}
   advanceMovieFrame(){return this.machine.advanceMovieFrame();}
+  advanceMapImageFrame(){return this.machine.advanceMapImageFrame();}
   get currentMovieFrame(){return this.movieImage?structuredClone(this.movieImage):undefined;}
   get event(){return this.machine.event;}
   get trace(){return this.machine.trace;}

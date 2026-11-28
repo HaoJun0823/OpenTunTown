@@ -266,3 +266,40 @@ describe('Original movie event ownership',()=>{
   expect(machine.event).toEqual(pending);expect(vm([words57]).run().kind).toBe('stopped');
  });
 });
+
+describe('Owned CHNA 4B map image frames',()=>{
+  function imageVM(count:number,fail=false){
+    const frames:number[]=[];
+    const m=new ScriptVM(new Map([[1,chapter([words(0x4b,count,0x32,1,END)])]]),
+      {chapter:1,kind:'index',value:0},createScriptState(10),
+      {sceneChapter:1,worldService:{sceneId:0,command:()=>undefined,cameraValue:()=>0,
+        frame:()=>({flags:[],variables:[]}),
+        beginMapImages:n=>{if(n!==2)throw new Error('range');return {archive:9,start:3};},
+        mapImageFrame:(id,index)=>{if(fail)throw new Error('draw');if(id!==9)throw new Error('ownership');frames.push(index);}
+      }});
+    return {m,frames};
+  }
+  it('suspends once per native frame before any subsequent script mutation',()=>{
+    const {m,frames}=imageVM(2),e=m.run();
+    expect(e).toEqual({kind:'map-image',archive:9,start:3,count:2,nextFrame:3,remaining:2});
+    expect(m.run()).toBe(e);expect(m.snapshot.money).toBe(10);
+    expect(m.advanceMapImageFrame()).toEqual({...e,nextFrame:4,remaining:1});
+    expect(frames).toEqual([3]);expect(m.snapshot.money).toBe(10);
+    expect(m.advanceMapImageFrame().kind).toBe('end');
+    expect(frames).toEqual([3,4]);expect(m.snapshot.money).toBe(11);
+    expect(()=>m.advanceMapImageFrame()).toThrow();
+  });
+  it('stops before executing later operations when the archive range is rejected',()=>{
+    const {m,frames}=imageVM(3);
+    expect(m.run().kind).toBe('stopped');expect(frames).toEqual([]);expect(m.snapshot.money).toBe(10);
+  });
+  it('does not advance an event whose owned frame failed',()=>{
+    const {m,frames}=imageVM(2,true),e=m.run();
+    expect(()=>m.advanceMapImageFrame()).toThrow('draw');expect(m.run()).toBe(e);
+    expect(frames).toEqual([]);expect(m.snapshot.money).toBe(10);
+  });
+  it('keeps 4B unsupported without the original presentation service',()=>{
+    const m=vm([words(0x4b,1,0x32,1,END)]);
+    expect(m.run().kind).toBe('stopped');expect(m.snapshot.money).toBe(1000);
+  });
+});

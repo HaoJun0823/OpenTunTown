@@ -100,7 +100,7 @@
 | `0x5B` | `0x34949` | 0 | Battle actor action loop | 布局已解码，执行待补 |
 | `0x5C` | `0x34998` | 0 | Battle frame update | 布局已解码，执行待补 |
 | `0x5D` | `0x349A5` | 0 | Battle actor movement loop | 布局已解码，执行待补 |
-| `0x5E` | `0x2100C` | XY + raw glyph text | Direct positioned text | 布局已解码，执行待补 |
+| `0x5E` | `0x2100C` | XY + raw glyph text | Direct positioned text | 有界原字形绘制（Batch 102） |
 | `0x5F` | `0x2103C` | 1 | Stop sample by original ID | 布局已解码，执行待补 |
 | `0x60` | `0x21068` | 0 | Frame delta | 布局已解码，执行待补 |
 | `0x61` | `0x2106E` | 4 | Replace matching equipped item or jump | 有界/上下文执行或暂停 |
@@ -114,7 +114,7 @@
 | `0x69` | `0x21126` | 1 | Jump on original runtime input state | 布局已解码，执行待补 |
 | `0x6A` | `0x2114C` | 2 | Insert skill into first empty actor slot | 有界/上下文执行或暂停 |
 | `0x6B` | `0x2117B` | 0 | Copy party combat registers | 布局已解码，执行待补 |
-| `0x6C` | `0x211A0` | XYWH + raw text | Menu panel text | 有界/上下文执行或暂停 |
+| `0x6C` | `0x211A0` | XYWH + raw text | Menu panel text | 有界面板/原字形绘制（Batch 102） |
 | `0x6D` | `0x34A88` | 0 | Set battle actor status bit | 布局已解码，执行待补 |
 | `0x6E` | `0x2121C` | 0 | Exit script stack to main loop | 布局已解码，执行待补 |
 | `0x6F` | `0x15CD0` | 0 | Display demo image sequence | 布局已解码，执行待补 |
@@ -133,7 +133,7 @@
 - 0x55 @20E80..20F5A：原1FA1B先查队伍，后查地图ID；原X锚点+像素偏移，unsigned>=8FFFFFFFh归零；大于目标面向4，否则6。通用预览显式提供player ID/GF/pose、原leader offset和viewportX；非队伍槽按原记录读取。方向变化使用原动画资源。完整多队伍、查找未命中临时槽、tile-shift/链接状态、party刷新副作用及正式提交仍待迁移。
 - 0x1E @1FA94：原调用全实体更新@1CEA2、game state machine、画面刷新；因此不能仅当成无副作用等待。本轮提供显式requiresWorldUpdate事件，普通advance不允许跳过；尚未实现完整恢复和实际世界渲染更新。
 - 0x70 @21221：先两个word写5901B/5901F，再转1FADD的战斗入口，依TS标记可变长度。仅布局和静态分支，额外战斗寄存器未执行。
-- 0x5E @2100C 调用2DF85直接字形输出，XY后按单字节空格/双字节字形读到$$；不消费**。只解码边界，原字形/画面效果待实现。
+- 0x5E @2100C 调用2DF85直接字形输出，XY后按单字节空格/双字节字形读到$$；不消费**。Batch 102 的共享呈现服务使用 CHAIN.DSK 原字形、原坐标与 C/M 颜色字节；边界严格验证，背景、阴影及计时仍为 Web 投影。
 - 0x36 @20429：两个word写5AC05/5AC0D并清6CA22 bit5；0x37置bit5；尚无完整相机含义证明。
 - 0x64 @20179：五个原音频ID先remap，再读五个参数；不保存旧配置。仅布局。0x6E @2121C重置原栈并跳回主循环。
 - 新增布局中其余固定宽度由各处理器LODSW序列、调用的参数推进及返回核对；原处理器内部效果不因长度解析成功而自动实现。

@@ -16,6 +16,8 @@ import {ItemCatalog} from '../item/ItemCatalog.js';
 import {readOriginalLeData} from '../resource/OriginalLeData.js';
 import {readOriginalScriptRegisters,SM_BASE,SM_LENGTH} from '../save/DosSave.js';
 import {readWorldRecoveryClock} from '../time/WorldRecoveryClock.js';
+import {ChainFont} from '../graphics/ChainFont.js';
+import type {ScreenTextStyle} from '../graphics/ScreenText.js';
 import {MapImageArchive} from '../graphics/MapImageArchive.js';
 import {LskArchive} from '../resource/LskArchive.js';
 import {WaveArchive} from '../resource/WaveArchive.js';
@@ -36,6 +38,8 @@ export class OriginalGameResources{
   readonly runtime:MapwWorldRuntime;
   readonly chapters=new Map<number,ChapterScripts>();
   readonly battleResources:SharedBattleResources;
+  readonly chainFont?:ChainFont;
+  readonly initialScreenTextStyle:ScreenTextStyle;
   private readonly initial:Uint8Array;
   private readonly media:{mode:number;currentCode:number;acceptedCode:number};
   private readonly mapArchive:LskArchive;
@@ -49,6 +53,9 @@ export class OriginalGameResources{
     this.files=new Map(files);
     const exe=this.require('TUNTOWN.EXE'),mapz=this.require('MAPZ.EXE'),orc=this.require('ORC.EXE');
     this.initial=readOriginalLeData(exe,SM_BASE,SM_LENGTH);
+    const textStyle=readOriginalLeData(exe,0x58120,3);
+    this.initialScreenTextStyle={ink:textStyle[0],shadow:textStyle[1],plain:!!(textStyle[2]&1)};
+    if(files.has('CHAIN.DSK'))this.chainFont=new ChainFont(this.require('CHAIN.DSK'));
     const word=(address:number)=>new DataView(readOriginalLeData(exe,address,4).buffer).getUint32(0,true);
     // Original initialized media registers. No fabricated CD probe.
     this.media={mode:readOriginalLeData(exe,0x56661,1)[0],currentCode:word(0x58268),acceptedCode:word(0x6df8d)};
@@ -179,6 +186,7 @@ export class OriginalGameSession{
   get committedScript(){return cloneScriptState(this.script);}
   get displayWorld(){return this.chna?.worldDraft??this.committedWorld;}
   get displayScript(){return this.chna?.scriptDraft??this.committedScript;}
+  get screenText(){return this.chna?.screenText??[];}
   get movieFrame(){return this.chna?.currentMovieFrame;}
   get trace(){return this.chna?.trace??[];}
   get titleMenu(){return this.phaseValue==='menu'&&this.title?structuredClone(this.title):undefined;}
@@ -206,6 +214,7 @@ export class OriginalGameSession{
       this.chna=new ChnaWorldSession(this.resources.runtime,this.state,this.resources.chapters,this.script,
         {loadMovie:id=>this.resources.loadMovie(id),loadMapImages:id=>this.resources.loadMapImages(id),
          resetDisplayResources:()=>this.resources.resetDisplayResources(),
+         ...(this.resources.chainFont?{screenTextStyle:this.resources.initialScreenTextStyle}:{}),
          ...(this.mode==='boot'&&this.startingNewGame&&this.bootIndex<4?{mediaState:this.resources.newGameMedia(),instructionLimit:20000}:{})});
       this.phaseValue=this.mode==='boot'&&this.bootIndex<4?'boot':'script';
       this.accept(this.chna.run());

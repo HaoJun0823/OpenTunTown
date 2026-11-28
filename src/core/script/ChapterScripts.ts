@@ -128,7 +128,11 @@ export function inspectScript(chapter:ChapterScripts,start:number,maxInstruction
       const x=chapter.word(p),y=chapter.word(p+2),w=chapter.word(p+4),h=chapter.word(p+6);
       p+=8;
       const start=p;let end=start;
-      while(end+1<chapter.data.length&&end-start<8192&&(chapter.data[end]!==36||chapter.data[end+1]!==36))end++;
+      while(end+1<chapter.data.length&&end-start<8192){
+        if(chapter.data[end]===32){end++;continue;}
+        if(chapter.data[end]===36&&chapter.data[end+1]===36)break;
+        end+=2;
+      }
       if(end+1>=chapter.data.length||end-start>=8192)throw new Error('Menu panel terminator missing');
       const dialogue=readDialogue(chapter.data.subarray(0,end+2),start);
       p=end+2;

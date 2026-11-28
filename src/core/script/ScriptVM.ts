@@ -7,6 +7,7 @@ import {battleOneKey,verifyBattleOneScene} from '../battle/BattleOneScope.js';
 import {applyVerifiedVictory,cloneBattleProgress,type WebBattleProgress} from '../battle/WebBattleProgress.js';
 import type {BattleSettlement} from '../battle/BattleSettlement.js';
 import {SceneScriptDraft,type SceneScriptContext,type SceneScriptSnapshot} from '../scene/SceneWorld.js';
+import type {ScreenTextRequest} from '../graphics/ScreenText.js';
 import {ChapterScripts,inspectScript,resolveScriptId,type DialogueInstruction} from './ChapterScripts.js';
 
 /** Experiment state, not the DOS save format. Original fields:
@@ -55,7 +56,7 @@ export interface ScriptTrace{
 export type VMEvent =
   | {kind:'dialogue';instruction:DialogueInstruction;text:string;presentation?:{timer?:number;skipPause?:boolean}}
   | {kind:'choice';options:{label:string;target:number}[]}
-  | {kind:'wait';ticks:number;frame?:'draw'|'update';requiresWorldUpdate?:true}
+  | {kind:'wait';ticks:number;frame?:'draw'|'update';requiresWorldUpdate?:true;inputInterruptible?:true}
   | {kind:'movie';archive:number;start:number;count:number;nextFrame:number;remaining:number}
   | {kind:'map-image';archive:number;start:number;count:number;nextFrame:number;remaining:number}
   | {kind:'battle';encounterId:number;returnScript:number;special:boolean;sceneId?:number}
@@ -66,6 +67,7 @@ export interface ChnaWorldService{
   beginMovie?(args:number[]):void;
   movieFrame?(archive:number,index:number):void;
   movieDialogue?(instruction:DialogueInstruction):boolean;
+  drawScreenText?(request:ScreenTextRequest):void;
   beginMapImages?(count:number):{archive:number;start:number};
   mapImageFrame?(archive:number,index:number):void;
   frame(update:boolean,state:ScriptState,randomCursor?:number):{flags:number[];variables:number[];randomCursor?:number};
@@ -361,6 +363,11 @@ export class ScriptVM {
         if(i.kind==='dialogue'){
           if(opcode===0x4f&&!this.options.worldService?.movieDialogue?.(i.value))
             return this.stop('Original movie dialogue requires the movie presentation scope');
+          if(opcode===0x6c&&this.options.worldService?.drawScreenText){
+            const p=i.value.screenPosition!,r=i.value.panelSize!;
+            this.options.worldService.drawScreenText({opcode:0x6c,...p,...r,dialogue:i.value.dialogue});
+            record('Original raw screen panel');continue;
+          }
           if(opcode===0x6c&&!(this.options.equipmentTutorial&&chapter===5&&offset===0x7860)&&!(chapter===5&&((this.options.pdaTutorial===53&&offset===0x7cbe)||(this.options.pdaTutorial===54&&offset===0x7e0a))))
             return this.stop('Original menu panel is decoded but not migrated outside the equipment tutorial');
           this.lastDialogue=i.value;record('Dialogue');
@@ -392,6 +399,11 @@ export class ScriptVM {
         }
         const [a,b,d]=i.operands;
         const state=this.draft;
+        if(opcode===0x5e&&this.options.worldService?.drawScreenText){
+          if(!i.caption)throw new Error('Missing original positioned glyphs');
+          this.options.worldService.drawScreenText({opcode:0x5e,x:a,y:b,dialogue:i.caption.text});
+          record('Original raw positioned glyphs');continue;
+        }
         if(opcode===0x57&&this.options.worldService?.beginMovie){
           this.options.worldService.beginMovie(i.operands);
           record('Original movie range '+a+'/'+b+'+'+d);
@@ -620,7 +632,8 @@ export class ScriptVM {
             break;
           }
           case 0x41:{
-            record(`Wait ${a} original timer ticks`);return this.pending={kind:'wait',ticks:a};
+            record(`Wait ${a} original timer ticks`);return this.pending={kind:'wait',ticks:a,
+              ...(this.options.worldService?.drawScreenText?{inputInterruptible:true as const}:{})};
           }
           case 0x0b:{ // @1F3A8
             integer(a,0,FLAG_COUNT-1,'flag');

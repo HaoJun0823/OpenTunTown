@@ -1,3 +1,4 @@
+import {projectScreenText,type ScreenTextLayer,type ScreenTextStyle} from '../graphics/ScreenText.js';
 import type {MapImageArchive} from '../graphics/MapImageArchive.js';
 import {MovieArchive,type IndexedMovieFrame} from '../graphics/MovieArchive.js';
 import {ChnaBattleSession,type SharedBattleResources,type OrdinaryVictoryPlan,type OrdinaryDefeatPlan} from './ChnaBattleSession.js';
@@ -19,9 +20,10 @@ export class ChnaWorldSession{
   private defeat?:OrdinaryDefeatPlan;
   private movie?:{id:number;decoder:MovieArchive;next:number;end:number;black:boolean};
   private movieImage?:IndexedMovieFrame;
+  private screenLayers:ScreenTextLayer[]=[];
 
   constructor(private readonly runtime:MapwWorldRuntime,private readonly source:MapwWorldState,
-    chapters:ReadonlyMap<number,ChapterScripts>,script:ScriptState,seed:{player?:ChnaLeadPose;camera?:{x:number;y:number};sweepPhase?:number;packedSweeps?:true;controls?:MapwWorldState['chnaControls'];elapsedSubtick?:number;worldSubtick?:number;paletteEffects?:true;party?:MapwWorldState['chnaParty'];presentation?:MapwWorldState['chnaPresentation'];mediaState?:{mode:number;currentCode:number;acceptedCode:number};loadMovie?:(id:number)=>Uint8Array;loadMapImages?:(id:number)=>MapImageArchive;resetDisplayResources?:()=>void;instructionLimit?:number}={}){
+    chapters:ReadonlyMap<number,ChapterScripts>,script:ScriptState,seed:{player?:ChnaLeadPose;camera?:{x:number;y:number};sweepPhase?:number;packedSweeps?:true;controls?:MapwWorldState['chnaControls'];elapsedSubtick?:number;worldSubtick?:number;paletteEffects?:true;party?:MapwWorldState['chnaParty'];presentation?:MapwWorldState['chnaPresentation'];mediaState?:{mode:number;currentCode:number;acceptedCode:number};loadMovie?:(id:number)=>Uint8Array;loadMapImages?:(id:number)=>MapImageArchive;resetDisplayResources?:()=>void;screenTextStyle?:ScreenTextStyle;instructionLimit?:number}={}){
     const request=source.pendingScript;if(!request||request.scene!==source.entryId||request.slot<5&&request.cause!=='system'&&request.cause!=='region')
       throw new Error('Original CHNA request required');
     const initial=cloneScriptState(script);
@@ -41,6 +43,17 @@ export class ChnaWorldSession{
     };
     const current=()=>this.staged.world.entry(this.staged.entryId);
     const service:ChnaWorldService={
+      ...(seed.screenTextStyle?{
+        drawScreenText:request=>{
+          requireRestored();
+          const p=this.staged.chnaPresentation;
+          if(!p)throw new Error('Original screen text presentation seed required');
+          if(this.screenLayers.length>=128)throw new Error('Original screen text layer budget exceeded');
+          const q=projectScreenText(request,p.screenTextStyle??seed.screenTextStyle!);
+          this.screenLayers.push(q.layer);
+          this.staged={...this.staged,chnaPresentation:{...p,screenTextStyle:q.style}};
+        }
+      }:{}),
       ...(seed.loadMovie?{
         movieDialogue:i=>!!this.movieImage&&!!i.screenPosition&&!i.portraitWords.length&&
           i.screenPosition.x<320&&i.screenPosition.y<200&&i.width>0&&i.width<=40&&i.lines>0&&i.lines<=12,
@@ -83,7 +96,7 @@ export class ChnaWorldSession{
             this.staged={...this.staged,chnaPalette:{...p,current:m.black?colors.map(()=>0):colors.slice(),
               reference:colors.slice(),fadeBase:colors.slice()}};
           }
-          this.movieImage=frame;m.next++;
+          this.movieImage=frame;this.screenLayers=[];m.next++;
         }
       }:{}),
       ...(seed.loadMapImages?{
@@ -100,7 +113,7 @@ export class ChnaWorldSession{
           if(p?.mapImageArchive!==archive||p.mapImageNext!==index)throw new Error('Original map image ownership mismatch');
           seed.loadMapImages!(archive).range(index,1);
           this.staged={...this.staged,chnaPresentation:{...p,mapImageIndex:index,mapImageNext:index+1}};
-          this.movieImage=undefined;
+          this.movieImage=undefined;this.screenLayers=[];
         }
       }:{}),
       get sceneId(){return current().id;},
@@ -109,7 +122,7 @@ export class ChnaWorldSession{
         requireRestored();
         if(seed.loadMapImages&&this.staged.chnaPresentation?.mapImageIndex!==undefined)
           throw new Error('Original map image display release not migrated');
-        accept(runtime.chnaTransition(sync(s,rng),args));
+        accept(runtime.chnaTransition(sync(s,rng),args));this.screenLayers=[];
         const entry=current();
         if(args[1]===0x5354)return {};
         const audio=[...entry.musicIds,...entry.musicParameters];
@@ -174,7 +187,7 @@ export class ChnaWorldSession{
           this.staged={...this.staged,chnaPresentation:{...this.staged.chnaPresentation,
             mapImageArchive:undefined,mapImageNext:undefined,mapImageIndex:undefined,mapImageReleased:undefined}};
         }
-        this.movieImage=undefined;
+        this.movieImage=undefined;this.screenLayers=[];
         return {flags:this.staged.globals.flags.slice(),variables:this.staged.globals.variables.slice(),randomCursor:this.staged.randomCursor};
       },
       completedBattle:req=>{
@@ -282,6 +295,7 @@ export class ChnaWorldSession{
   advanceWorldFrame(){return this.machine.advanceWorldFrame();}
   advanceMovieFrame(){return this.machine.advanceMovieFrame();}
   advanceMapImageFrame(){return this.machine.advanceMapImageFrame();}
+  get screenText(){return structuredClone(this.screenLayers);}
   get currentMovieFrame(){return this.movieImage?structuredClone(this.movieImage):undefined;}
   get event(){return this.machine.event;}
   get trace(){return this.machine.trace;}

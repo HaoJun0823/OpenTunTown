@@ -2,6 +2,7 @@ import type {OriginalGameResources} from './OriginalGame.js';
 import type {MapwWorldState} from './MapwWorldRuntime.js';
 import type {AnimationFrame} from './Animation.js';
 import type {IndexedMovieFrame} from '../graphics/MovieArchive.js';
+import {paintScreenText,type ScreenTextLayer} from '../graphics/ScreenText.js';
 import {movieRgba} from '../graphics/MovieArchive.js';
 import {blitIndexedFrame} from '../graphics/SpriteArchive.js';
 import {offsetToTile} from './SceneCatalog.js';
@@ -9,13 +10,21 @@ import {composeScene} from './SceneGraphics.js';
 
 /** Indexed preview from the live shared world, not a second world
  * simulation. Only validated, prepared GF poses are drawn. */
-export function renderOriginalGameFrame(resources:OriginalGameResources,s:MapwWorldState,movie?:IndexedMovieFrame){
+export function renderOriginalGameFrame(resources:OriginalGameResources,s:MapwWorldState,movie?:IndexedMovieFrame,layers:readonly ScreenTextLayer[]=[]){
   const entry=s.world.entry(s.entryId),map=resources.loadMap(entry);
   const palette=Uint8Array.from(s.chnaPalette?.current??map.tiles.palette6);
-  if(movie)return {rgba:movieRgba(movie.indices,palette),mode:'movie' as const,drawn:0,unprepared:0};
+  const rgba=(indices:Uint8Array)=>{
+    const pixels=movieRgba(indices,palette);
+    if(layers.length){
+      if(!resources.chainFont)throw new Error('Original CHAIN.DSK required for screen text');
+      paintScreenText(pixels,palette,resources.chainFont,layers);
+    }
+    return pixels;
+  };
+  if(movie)return {rgba:rgba(movie.indices),mode:'movie' as const,drawn:0,unprepared:0};
   const p=s.chnaPresentation;
   if(p?.mapImageArchive!==undefined&&p.mapImageIndex!==undefined)
-    return {rgba:movieRgba(resources.loadMapImages(p.mapImageArchive).frame(p.mapImageIndex),palette),mode:'map-image' as const,drawn:0,unprepared:0};
+    return {rgba:rgba(resources.loadMapImages(p.mapImageArchive).frame(p.mapImageIndex)),mode:'map-image' as const,drawn:0,unprepared:0};
   const v={x:(s.chnaCamera?.x??0)*8,y:(s.chnaCamera?.y??0)*8,width:320,height:200};
   const actors:{slot:number;offset:number;frame:AnimationFrame}[]=[];let unprepared=0;
   for(const [slot,r] of entry.entities.records.entries()){
@@ -35,5 +44,5 @@ export function renderOriginalGameFrame(resources:OriginalGameResources,s:MapwWo
         map.lookup.length>=256?map.lookup.subarray(0,256):undefined,f.flipX);
     }
   });
-  return {rgba:movieRgba(indexed,palette),mode:'map' as const,drawn:actors.length,unprepared};
+  return {rgba:rgba(indexed),mode:'map' as const,drawn:actors.length,unprepared};
 }

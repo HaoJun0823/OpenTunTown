@@ -1,0 +1,37 @@
+import {describe,it,expect} from 'vitest';
+import {readDialogue} from '../src/core/script/ChapterScripts.js';
+import {projectScreenText,paintScreenText} from '../src/core/graphics/ScreenText.js';
+import {ChainFont} from '../src/core/graphics/ChainFont.js';
+
+const style={ink:170,shadow:161,plain:true};
+const text=(...bytes:number[])=>readDialogue(Uint8Array.from([...bytes,36,36]),0);
+describe('Original raw screen glyph projection',()=>{
+ it('uses native 8px padding, 8px spaces, 16px glyphs/lines and nonadvancing C/M controls',()=>{
+  const q=projectScreenText({opcode:0x6c,x:16,y:10,width:96,height:48,
+   dialogue:text(67,15,77,79,0xa4,0x40,32,0xa4,0x40,35,35,0xa4,0x40,67,170,77,161)},style);
+  expect(q.layer.panel).toEqual({x:16,y:10,width:96,height:48});
+  expect(q.layer.glyphs.map(g=>[g.x,g.y,g.code,g.ink,g.shadow])).toEqual([[24,18,0xa440,15,79],[48,18,0xa440,15,79],[24,34,0xa440,15,79]]);
+  expect(q.style).toEqual(style);expect(style.ink).toBe(170);
+ });
+ it('retains the exact direct screen origin and changed color bytes',()=>{
+  const q=projectScreenText({opcode:0x5e,x:7,y:9,dialogue:text(67,23,0xa4,0x40)},style);
+  expect(q.layer.panel).toBe(undefined);
+  expect(q.layer.glyphs[0]).toEqual({x:7,y:9,code:0xa440,ink:23,shadow:161,plain:true});
+  expect(q.style.ink).toBe(23);
+ });
+ it('rejects out-of-bounds panels, overflowing glyphs and dialogue-only controls',()=>{
+  expect(()=>projectScreenText({opcode:0x6c,x:300,y:10,width:48,height:48,dialogue:text(0xa4,0x40)},style)).toThrow();
+  expect(()=>projectScreenText({opcode:0x5e,x:310,y:9,dialogue:text(0xa4,0x40)},style)).toThrow();
+  expect(()=>projectScreenText({opcode:0x5e,x:10,y:9,dialogue:text(48,49)},style)).toThrow();
+ });
+ it('paints actual bitmap bits with VGA color and leaves unrelated pixels untouched',()=>{
+  const data=new Uint8Array(34);data.set([1,0,0xa4,0x40,0x80,0x01]);
+  const font=new ChainFont(data),palette=new Uint8Array(768);palette[170*3]=63;
+  const pixels=new Uint8ClampedArray(320*200*4).fill(11);
+  const q=projectScreenText({opcode:0x5e,x:7,y:9,dialogue:text(0xa4,0x40)},style);
+  paintScreenText(pixels,palette,font,[q.layer]);
+  const at=(x:number,y:number)=>Array.from(pixels.slice((y*320+x)*4,(y*320+x)*4+4));
+  expect(at(7,9)).toEqual([255,0,0,255]);expect(at(22,9)).toEqual([255,0,0,255]);
+  expect(at(8,9)).toEqual([11,11,11,11]);expect(at(6,9)).toEqual([11,11,11,11]);
+ });
+});

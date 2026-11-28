@@ -1163,6 +1163,38 @@ describe('Shared field owner primitives',()=>{
   expect(frame.events.filter(e=>e.kind==='clock').length).toBe(1);
   expect(state.worldSubtick).toBe(0);
  });
+ it('preserves the native HUD toggle without blocking cardinal movement, but blocks a script-owned lead',()=>{
+  const {rt,state}=seeded([1]);state.chnaControls!.control|=0x10;
+  const q=rt.playerStep(state,6);
+  expect(q.kind).toBe('advanced');expect(q.state.leader?.offset).toBe(pos(3,2));
+  expect(q.state.chnaControls?.control).toBe(0x14);
+  state.pendingScript={scene:4,slot:0,reference:0,cause:'system'};
+  const busy=rt.playerStep(state,6);expect(busy.kind).toBe('blocked');expect(busy.state).toBe(state);
+ });
+ it('retains native screen text through both waits and commits its style only at script end',()=>{
+  const {rt,state}=seeded([1]);state.pendingScript={scene:4,slot:0,reference:0,cause:'system'};
+  const m=new ChnaWorldSession(rt,state,script78([0x6c,16,10,64,48,0x0f43,0x40a4,0x2424,0x14,600,0x41,55555,0x4040]),createScriptState(),
+    {presentation:{},screenTextStyle:{ink:170,shadow:161,plain:true}});
+  expect(m.run()).toEqual({kind:'wait',ticks:600});
+  expect(m.screenText[0].glyphs[0].ink).toBe(15);
+  const copy=m.screenText;copy[0].glyphs[0].ink=99;
+  expect(m.screenText[0].glyphs[0].ink).toBe(15);
+  expect(m.advance()).toEqual({kind:'wait',ticks:55555,inputInterruptible:true});
+  expect(m.screenText.length).toBe(1);expect(m.advance().kind).toBe('end');
+  const q=m.finish();expect(q.world.kind).toBe('advanced');
+  expect(q.world.state.chnaPresentation?.screenTextStyle?.ink).toBe(15);
+  expect(state.chnaPresentation?.screenTextStyle).toBe(undefined);
+ });
+ it('draws positioned text without an artificial dialogue wait and clears it at the next world redraw',()=>{
+  const {rt,state}=seeded([1]);state.pendingScript={scene:4,slot:0,reference:0,cause:'system'};
+  const m=new ChnaWorldSession(rt,state,script78([0x5e,7,9,0x1743,0x40a4,0x2424,0x14,1,0x0f,0x14,1,0x4040]),createScriptState(),
+    {presentation:{},screenTextStyle:{ink:170,shadow:161,plain:true}});
+  expect(m.run()).toEqual({kind:'wait',ticks:1});
+  expect(m.screenText[0].glyphs[0]).toEqual({x:7,y:9,code:0xa440,ink:23,shadow:161,plain:true});
+  expect(m.advance().kind).toBe('wait');expect(m.screenText.length).toBe(1);
+  expect(m.advanceWorldFrame()).toEqual({kind:'wait',ticks:1});expect(m.screenText.length).toBe(0);
+  expect(m.advance().kind).toBe('end');
+ });
  it('fails closed at an unknown original region and preserves the input state',()=>{
   const g={...grid,cells:grid.cells.slice()};g.cells[2*10+3]=0x10000000;
   const {rt,state}=seeded([1],g);const q=rt.playerStep(state,6);

@@ -20,13 +20,15 @@ function start(mode:'boot'|'diagnostic'){
 }
 function render(){
  actions.replaceChildren();overlay.hidden=true;if(!session||!resources)return;
- const s=session.displayWorld,e=session.event,frame=renderOriginalGameFrame(resources,s,session.movieFrame);
+ const s=session.displayWorld,e=session.event,layers=session.screenText,frame=renderOriginalGameFrame(resources,s,session.movieFrame,layers);
+ if(layers.some(l=>l.panel))auto=false;
  ctx.putImageData(new ImageData(new Uint8ClampedArray(frame.rgba),320,200),0,0);
  const p=s.chnaParty!.slots[4],c=s.globals.worldTime;
  const message=[session.mode==='boot'?'原启动':'独立地图诊断',
   '场景 '+s.entryId+' · '+s.world.entry(s.entryId).name,'时间 '+c.hour+':'+String(c.minute).padStart(2,'0'),
   'HP '+p.hp+'/'+p.maxHp+' · MP '+p.mp+'/'+p.maxMp+' · 金钱 '+session.displayScript.money,
   '已提交脚本 '+session.completedScripts.length+' · 普通帧 '+session.frameCount];
+ for(const layer of layers)message.push(layer.text);
  if(frame.unprepared)message.push('未初始化可见演员 '+frame.unprepared+'（仅绘制已验证姿态）');
  if(session.phase==='stopped'){auto=false;message.push('安全停止：'+session.reason);}
  else if(session.phase==='menu'){
@@ -64,8 +66,9 @@ function render(){
  }
  else if(e?.kind==='wait'){
   message.push(e.requiresWorldUpdate?'原脚本地图更新':'原计时等待 '+e.ticks+'（手动或预览节拍）');
-  button('继续',()=>session!.advance());
-  button(auto?'暂停自动更新':'连续更新（预览）',()=>{auto=!auto;});
+  if(layers.some(l=>l.panel)&&e.inputInterruptible)button('确认面板',()=>session!.advance());
+  else button('继续',()=>session!.advance());
+  if(!layers.some(l=>l.panel))button(auto?'暂停自动更新':'连续更新（预览）',()=>{auto=!auto;});
  }else if(e?.kind==='choice'){auto=false;e.options.forEach((o,i)=>button(o.label,()=>session!.advance(i)));}
  else if(e?.kind==='battle'){
   auto=false;message.push('原战斗 '+e.encounterId+' · 数值界面（未合并完整战斗动画）');
@@ -127,7 +130,10 @@ canvas.addEventListener('click',e=>{
  if(x>=99&&x<=212&&y>=77&&y<97)perform(()=>session!.selectTitle(0));
 });
 window.addEventListener('keydown',e=>{
- if(session?.phase!=='field'||e.target instanceof HTMLSelectElement||e.target instanceof HTMLInputElement)return;
+ if(e.target instanceof HTMLSelectElement||e.target instanceof HTMLInputElement||e.target instanceof HTMLButtonElement)return;
+ if(session?.event?.kind==='wait'&&session.event.inputInterruptible&&session.screenText.some(l=>l.panel)&&
+    (e.key==='Enter'||e.key===' ')){e.preventDefault();perform(()=>session!.advance());return;}
+ if(session?.phase!=='field')return;
  const d:Record<string,PathDirection>={ArrowUp:0,ArrowDown:2,ArrowLeft:4,ArrowRight:6};
  if(d[e.key]!==undefined){e.preventDefault();perform(()=>session!.tick(d[e.key]));}
 });

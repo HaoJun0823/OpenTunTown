@@ -1,3 +1,4 @@
+import type {ScreenTextStyle} from '../graphics/ScreenText.js';
 import {markInitialOccupancy} from './SceneGraphics.js';
 import {firstRegionCell,readSceneTriggers,containsTile,type TriggerRegion} from './SceneTriggers.js';
 import {projectSharedRetreatPath,type RetreatPlan} from '../battle/EnemyWithdrawal.js';
@@ -86,7 +87,7 @@ export interface MapwWorldState {
   chnaPalette?:ChnaPaletteState;
   chnaParty?:ChnaPartyState;
   chnaAudio?:{current:number[];saved?:number[]};
-  chnaPresentation?:{defaultFrameDelay?:number;frameDelay?:number;timingWords?:number[];fadeStep?:number;hudSuppressed?:boolean;cursorGuard?:boolean;cursorEnabled?:boolean;paletteCurrent?:number[];paletteTransition?:number;musicReleaseRequested?:boolean;mapImageControl?:number;mapImageArchive?:number;mapImageNext?:number;mapImageIndex?:number;mapImageReleased?:boolean};
+  chnaPresentation?:{defaultFrameDelay?:number;frameDelay?:number;timingWords?:number[];fadeStep?:number;hudSuppressed?:boolean;cursorGuard?:boolean;cursorEnabled?:boolean;paletteCurrent?:number[];paletteTransition?:number;musicReleaseRequested?:boolean;mapImageControl?:number;mapImageArchive?:number;mapImageNext?:number;mapImageIndex?:number;mapImageReleased?:boolean;screenTextStyle?:ScreenTextStyle};
 }
 export type MapwWorldEvent=
   |{kind:'player-move';from:number;to:number;direction:number;collision?:number}
@@ -1369,7 +1370,10 @@ export class MapwWorldRuntime {
         throw new Error('Original field input requires a visible independent lead and no pending script');
       direction(dir);
       if(state.chnaLead.animation>23)throw new Error('Original special lead pose input not migrated');
-      if(state.chnaControls.control&0x10)throw new Error('Original scripted party control active');
+      // 6CA22 bit 4 is a HUD/input-hotspot toggle (@226B0,
+      // @2D22B), not a global movement lock. The native cardinal
+      // path @21AD0..21DDB is independent of this bit. Script ownership
+      // and hidden/temporary lead checks above still guard movement.
       const d=new Draft(state,this.res),lead=d.state.leader!,from=lead.offset,p=offsetToTile(d.grid,from);
       const [dx,dy]=dir===0?[0,-1]:dir===2?[0,1]:dir===4?[-1,0]:[1,0],x=p.x+dx,y=p.y+dy;
       const g=markInitialOccupancy(d.grid,{...d.entry,entities:d.sec});

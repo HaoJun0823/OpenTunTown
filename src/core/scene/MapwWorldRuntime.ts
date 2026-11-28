@@ -635,7 +635,17 @@ class Draft{
     const {r,a}=this.actor(source),slot=p.count,dest=this.sec.records[slot];
     if(!dest||dest.field00!==0&&dest.field08!==3||this.state.chnaTemporaryLead)
       throw new Error('Original recruitment destination is not a free follower slot');
-    if(hidden(r.field08)||a.path)throw new Error('Original recruitment source hidden or moving');
+    // @2077F calls the source occupancy removal @1CD03, not
+    // path cancellation. @20831..2085A clears destination target,
+    // animation/behavior cursors and path descriptor, then hides
+    // the source. An arrived source may still own its FF lease.
+    // Keep it in the hidden original slot, never copy it to the
+    // new follower. Still-moving or inconsistent paths are unproved.
+    if(hidden(r.field08)||(a.path||a.pathSlot!==undefined)&&
+       (!a.path||a.pathSlot===undefined||a.target===undefined||
+        a.target!==this.sec.prefixValues[source]||
+        a.path.target!==a.target||a.path.index!==a.path.steps.length))
+      throw new Error('Original recruitment source hidden or moving');
     if(this.state.actors[slot].path||this.state.actors[slot].pathSlot!==undefined)
       throw new Error('Original recruitment into dormant leased slot not migrated');
     if(p.count&&!p.followers)throw new Error('Original persistent follower words required');

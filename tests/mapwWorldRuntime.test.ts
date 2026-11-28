@@ -831,6 +831,29 @@ describe('Native CHNA five-slot party and presentation services',()=>{
    expect(record(q.state,0).field08).toBe(17);expect(record(q.state,5).field08).toBe(3);
    expect(offset(q.state,0)).toBe(offset(s,5));expect(record(s,5).field08).toBe(0);expect(s.chnaParty).toBe(undefined);
  });
+ it('recruits an arrived map actor without copying or releasing its source terminator lease',()=>{
+   const {rt,s}=fixture([0x4040]),seed=rt.seedChna(s,player,undefined,0,{party:party()});
+   const search=rt.chnaCommand(seed,5,0x52,[7,pos(5,2),0]);
+   expect(search.kind).toBe('advanced');expect(search.state.actors[5].pathSlot).toBe(0);
+   const premature=rt.chnaCommand(search.state,5,0x43,[7,1]);
+   expect(premature.kind).toBe('blocked');expect(premature.state).toBe(search.state);
+   let q=search;
+   for(let i=0;i<10&&!rt.chnaPathReached(q.state,7);i++)q=rt.chnaCommand(q.state,5,0x53,[7]);
+   expect(q.kind).toBe('advanced');expect(rt.chnaPathReached(q.state,7)).toBe(true);
+   const lease=structuredClone(q.state.actors[5]);
+   expect(lease.pathSlot).toBe(0);expect(lease.path?.index).toBe(lease.path?.steps.length);
+   const recruited=rt.chnaCommand(q.state,5,0x43,[7,1]);
+   expect(recruited.kind).toBe('advanced');
+   const after=recruited.state;
+   expect(after.chnaParty?.count).toBe(1);expect(record(after,5).field08).toBe(3);
+   expect(after.actors[5]).toEqual(lease);expect(record(q.state,5).field08).toBe(0);
+   expect(after.actors[0].pathSlot).toBe(undefined);expect(after.actors[0].path).toBe(undefined);
+   expect(after.actors[0].target).toBe(undefined);expect(offset(after,0)).toBe(pos(5,2));
+   const next=rt.chnaCommand(after,5,0x52,[8,pos(5,2),0]);
+   expect(next.kind).toBe('advanced');expect(next.state.actors[6].pathSlot).toBe(1);
+   const sweep=rt.chnaFrame(after,true);expect(sweep.kind).toBe('advanced');
+   expect(sweep.state.actors[5]).toEqual(lease);
+ });
  it('recruits an original 0x0000 GF footprint without inventing collision geometry',()=>{
    const {rt,s}=setup([1],grid,{offset:pos(2,2),width:1,height:1},{viewportX:0,randomCursor:5052},profile,catalog(),animation(true));
    s.pendingScript={scene:4,slot:5,reference:0,cause:'instruction'};

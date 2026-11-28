@@ -236,7 +236,7 @@ export class OriginalGameSession{
     const req=this.state.pendingScript!;
     const result=this.chna!.finish();
     if(result.world.kind==='blocked'||!result.script){this.stop(result.world.reason??'Original transaction did not commit');return;}
-    this.recent=[...((req.cause==='region'||req.cause==='interaction')?this.recent:[]),...this.chna!.events,...result.world.events];
+    this.recent=[...((req.cause==='region'||req.cause==='interaction'||this.cursor?.beforeSweep)?this.recent:[]),...this.chna!.events,...result.world.events];
     this.done.push({scene:req.scene,reference:req.reference,cause:req.cause});
     this.state=result.world.state;this.script=result.script;
     this.chna=undefined;this.combat=undefined;
@@ -263,13 +263,19 @@ export class OriginalGameSession{
     if(this.phaseValue!=='field'||this.cursor)return undefined;
     return this.resources.runtime.pointerTarget(this.state,x,y);
   }
-  interact(x:number,y:number){
-    if(this.phaseValue!=='field'||this.cursor)throw new Error('Original interaction requires idle field input');
-    const q=this.resources.runtime.playerInteract(this.state,x,y);
+  private acceptFieldContact(q:ReturnType<MapwWorldRuntime['playerTalk']>){
     if(q.kind==='blocked'){this.stop(q.reason);return;}
     if(q.kind!=='script')return;
     this.state=q.state;this.recent=q.events;
     this.cursor={entry:this.state.entryId,next:0,beforeSweep:true};this.openScript();
+  }
+  interact(x:number,y:number){
+    if(this.phaseValue!=='field'||this.cursor)throw new Error('Original interaction requires idle field input');
+    this.acceptFieldContact(this.resources.runtime.playerInteract(this.state,x,y));
+  }
+  talk(){
+    if(this.phaseValue!=='field'||this.cursor)throw new Error('Original keyboard interaction requires idle field input');
+    this.acceptFieldContact(this.resources.runtime.playerTalk(this.state));
   }
   mouseMove(x:number,y:number){
     if(this.phaseValue!=='field'||this.cursor)throw new Error('Original mouse movement requires idle field input');

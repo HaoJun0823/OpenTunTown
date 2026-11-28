@@ -1214,6 +1214,45 @@ describe('Shared field owner primitives',()=>{
   expect(record(result.state).field10).toBe(6);expect(result.state.interactionFacing).toBe(undefined);
   expect(record(p).field14).toBe(0x8000);
  });
+ it('dispatches keyboard conversation via the actual front probe, without consuming a move',()=>{
+  const {rt,state}=seeded([1]);const e=state.world.editHeader(132);
+  e.prefixValues[5]=pos(5,2);e.records[5].field14=42;e.records[5].field18=0x8043;
+  state.chnaLead!.direction=6;
+  const p=rt.prepare(state,5).state,q=rt.playerTalk(p);
+  expect(q.kind).toBe('script');expect(q.state.pendingScript).toEqual({scene:4,slot:5,reference:42,cause:'interaction'});
+  expect(q.state.leader?.offset).toBe(pos(2,2));expect(p.pendingScript).toBe(undefined);
+  expect(q.events.find(e=>e.kind==='field-contact')).toEqual({kind:'field-contact',scene:4,slot:5,reference:42,cell:pos(5,2),flags:0x02000000,step:3,side:undefined,input:'keyboard'});
+ });
+ it('uses the live high-bit contact reference for automatic bumps and does not walk into the actor',()=>{
+  const {rt,state}=seeded([1]);const e=state.world.editHeader(132);
+  e.prefixValues[5]=pos(3,2);e.records[5].field08=16;e.records[5].field14=42;e.records[5].field18=0x8043;
+  const p=rt.prepare(state,5).state;p.actors[5].contactWord=0x18044;
+  const q=rt.playerStep(p,6);expect(q.kind).toBe('script');
+  expect(q.state.pendingScript).toEqual({scene:4,slot:5,reference:68,cause:'collision'});
+  expect(q.state.leader?.offset).toBe(pos(2,2));expect(p.pendingScript).toBe(undefined);
+  expect(rt.playerTalk(q.state).kind).toBe('blocked');
+ });
+ it('dispatches zero-GF hard contact records without inventing a sprite pose',()=>{
+  const {rt,state}=seeded([1]);const e=state.world.editHeader(132);
+  e.prefixValues[5]=pos(3,2);e.records[5].field08=16;e.records[5].field16=0;
+  e.records[5].field14=0;e.records[5].field18=0x8000;
+  const p=rt.prepare(state,5).state;expect(p.actors[5].pose).toBe(undefined);
+  const q=rt.playerStep(p,6);expect(q.kind).toBe('script');
+  expect(q.state.pendingScript).toEqual({scene:4,slot:5,reference:0,cause:'collision'});
+  expect(q.state.actors[5].pose).toBe(undefined);
+  const m=new ChnaWorldSession(rt,q.state,script78([0x4040]),createScriptState());
+  expect(m.run().kind).toBe('end');const result=m.finish().world;
+  expect(result.kind).toBe('advanced');expect(result.state.actors[5].pose).toBe(undefined);
+  expect(result.state.leader?.offset).toBe(pos(2,2));
+ });
+ it('does not stop the session for a blocked nonscript decoration or a missed keyboard scan',()=>{
+  const {rt,state}=seeded([1]);const e=state.world.editHeader(132);
+  e.prefixValues[5]=pos(3,2);e.records[5].field08=16;e.records[5].field14=0;e.records[5].field18=0;
+  const p=rt.prepare(state,5).state;
+  const q=rt.playerStep(p,6);expect(q.kind).toBe('advanced');expect(q.state.leader?.offset).toBe(pos(2,2));
+  expect(q.state.pendingScript).toBe(undefined);
+  const miss=rt.playerTalk(p);expect(miss.state).toBe(p);expect(miss.events).toEqual([]);
+ });
  it('returns to idle animation with the native HUD bit retained',()=>{
   const {rt,state}=seeded([1]);state.chnaControls!.control|=16;
   const q=rt.playerStep(state,6);expect(q.kind).toBe('advanced');

@@ -1,0 +1,244 @@
+{
+  "scope": "Natural boot, input and guide walk; ref504 stopped before commit; independent automatic contact cases",
+  "coreTests": 684,
+  "architectureImports": 946,
+  "architectureViolations": 0,
+  "keyboard": {
+    "kind": "field-contact",
+    "scene": 8,
+    "slot": 35,
+    "reference": 618,
+    "cell": 32764,
+    "flags": 33554432,
+    "step": 4,
+    "input": "keyboard"
+  },
+  "guide": {
+    "selected": true,
+    "request": {
+      "scene": 8,
+      "slot": 6,
+      "reference": 504,
+      "cause": "interaction"
+    },
+    "phase": "stopped",
+    "reason": "Error: Error: CHNA active party pose seed required",
+    "events": 1125,
+    "frames": 301,
+    "progress": [
+      {
+        "i": 0,
+        "p": {
+          "x": 217,
+          "y": 27
+        },
+        "guide": {
+          "x": 177,
+          "y": 28
+        },
+        "ref": 505
+      },
+      {
+        "i": 40,
+        "p": {
+          "x": 179,
+          "y": 29
+        },
+        "guide": {
+          "x": 157,
+          "y": 28
+        },
+        "ref": 505
+      },
+      {
+        "i": 80,
+        "p": {
+          "x": 139,
+          "y": 29
+        },
+        "guide": {
+          "x": 137,
+          "y": 28
+        },
+        "ref": 505
+      },
+      {
+        "i": 120,
+        "p": {
+          "x": 119,
+          "y": 29
+        },
+        "guide": {
+          "x": 117,
+          "y": 28
+        },
+        "ref": 505
+      },
+      {
+        "i": 160,
+        "p": {
+          "x": 99,
+          "y": 29
+        },
+        "guide": {
+          "x": 97,
+          "y": 28
+        },
+        "ref": 505
+      },
+      {
+        "i": 200,
+        "p": {
+          "x": 79,
+          "y": 29
+        },
+        "guide": {
+          "x": 77,
+          "y": 28
+        },
+        "ref": 505
+      },
+      {
+        "i": 240,
+        "p": {
+          "x": 59,
+          "y": 29
+        },
+        "guide": {
+          "x": 57,
+          "y": 28
+        },
+        "ref": 505
+      },
+      {
+        "i": 280,
+        "p": {
+          "x": 39,
+          "y": 29
+        },
+        "guide": {
+          "x": 37,
+          "y": 28
+        },
+        "ref": 505
+      },
+      {
+        "i": 301,
+        "p": {
+          "x": 30,
+          "y": 29
+        },
+        "guide": {
+          "x": 28,
+          "y": 28
+        },
+        "ref": 504
+      }
+    ],
+    "scene": 502,
+    "committedScene": 8,
+    "completed": [
+      {
+        "scene": 5,
+        "reference": 4,
+        "cause": "system"
+      },
+      {
+        "scene": 5,
+        "reference": 2,
+        "cause": "system"
+      },
+      {
+        "scene": 5,
+        "reference": 1,
+        "cause": "system"
+      },
+      {
+        "scene": 5,
+        "reference": 500,
+        "cause": "system"
+      },
+      {
+        "scene": 8,
+        "reference": 618,
+        "cause": "interaction"
+      },
+      {
+        "scene": 8,
+        "reference": 617,
+        "cause": "interaction"
+      },
+      {
+        "scene": 8,
+        "reference": 614,
+        "cause": "interaction"
+      },
+      {
+        "scene": 8,
+        "reference": 618,
+        "cause": "interaction"
+      }
+    ],
+    "trace": [
+      {
+        "chapter": 5,
+        "offset": 19005,
+        "opcode": 20,
+        "detail": "Original timer wait 300"
+      },
+      {
+        "chapter": 5,
+        "offset": 19009,
+        "opcode": 28,
+        "detail": "Original shared CHNA 0x1c"
+      },
+      {
+        "chapter": 5,
+        "offset": 19015,
+        "opcode": 41,
+        "detail": "Error: Error: CHNA active party pose seed required"
+      }
+    ],
+    "eventKind": "stopped"
+  },
+  "bumpCases": [
+    {
+      "scene": 152,
+      "ref": 756,
+      "slot": 13,
+      "cell": 2912,
+      "eventCount": 28,
+      "committedScene": 152,
+      "initial": 3072
+    },
+    {
+      "scene": 56,
+      "ref": 639,
+      "slot": 60,
+      "cell": 12540,
+      "eventCount": 1,
+      "committedScene": 56,
+      "initial": 13392
+    },
+    {
+      "scene": 663,
+      "ref": 653,
+      "slot": 10,
+      "cell": 2960,
+      "eventCount": 0,
+      "committedScene": 663,
+      "initial": 3120
+    }
+  ],
+  "browser": {
+    "introAndSpaceAssertions": true,
+    "initialCombinedRun": "diagnostic test budget 20 exhausted before 28 events; corrected to 100, combined rerun not performed",
+    "isolatedBumpComplete": true,
+    "isolatedPageErrors": 0,
+    "isolatedHttpRequests": 0
+  },
+  "limits": [
+    "No committed ref504 or natural first battle",
+    "Automatic sidestep and type6 pickup not migrated"
+  ]
+}

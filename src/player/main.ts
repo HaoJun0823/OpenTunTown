@@ -6,6 +6,7 @@ import {alive} from '../core/battle/BattleRuntime.js';
 import type {PathDirection} from '../core/scene/CinematicPath.js';
 const get=<T extends HTMLElement>(id:string)=>document.getElementById(id) as T;
 const canvas=get<HTMLCanvasElement>('screen'),ctx=canvas.getContext('2d')!;
+canvas.tabIndex=0;
 const overlay=get('screen-dialogue');
 const status=get('status'),actions=get('actions'),rooms=get<HTMLSelectElement>('rooms');
 let resources:OriginalGameResources|undefined,session:OriginalGameSession|undefined,busy=false,auto=false;
@@ -41,7 +42,8 @@ function render(){
  }
  else if(session.phase==='field'){
   button('更新一帧',()=>session!.tick());
-  message.push('左键点击可交谈人物，右键单轴移动；对话后先更新一帧。');
+  message.push('左键点击可交谈人物，空格面向交谈，右键单轴移动；对话后先更新一帧。');
+  button('面向交谈',()=>session!.talk());
   const hit=session.events.find(e=>e.kind==='region-contact');
   if(hit?.kind==='region-contact')message.push('原区域 '+hit.scene+' / '+hit.region.index+' · '+hit.region.action.kind);
   for(const [label,dir] of [['↑',0],['←',4],['↓',2],['→',6]] as const)button(label,()=>session!.tick(dir));
@@ -146,6 +148,7 @@ window.addEventListener('keydown',e=>{
  if(session?.event?.kind==='wait'&&session.event.inputInterruptible&&session.screenText.some(l=>l.panel)&&
     (e.key==='Enter'||e.key===' ')){e.preventDefault();perform(()=>session!.advance());return;}
  if(session?.phase!=='field')return;
+ if(e.key===' '){e.preventDefault();perform(()=>session!.talk());return;}
  const d:Record<string,PathDirection>={ArrowUp:0,ArrowDown:2,ArrowLeft:4,ArrowRight:6};
  if(d[e.key]!==undefined){e.preventDefault();perform(()=>session!.tick(d[e.key]));}
 });

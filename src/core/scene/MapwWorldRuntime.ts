@@ -1,3 +1,4 @@
+import {probeOriginalField,scanOriginalFieldContact,originalContactSlot} from './OriginalFieldContact.js';
 import {pickOriginalActor,originalTalkFacing,originalMouseDirections,type ActorPointerBox} from './OriginalActorPointer.js';
 import type {ScreenTextStyle} from '../graphics/ScreenText.js';
 import {markInitialOccupancy} from './SceneGraphics.js';
@@ -94,6 +95,7 @@ export interface MapwWorldState {
 }
 export type MapwWorldEvent=
   |{kind:'player-move';from:number;to:number;direction:number;collision?:number}
+  |{kind:'field-contact';scene:number;slot:number;reference:number;cell:number;input:'keyboard'|'bump';step:number;flags:number;side?:PathDirection}
   |{kind:'pointer-contact';scene:number;slot:number;reference:number;x:number;y:number}
   |{kind:'region-contact';scene:number;cell:number;region:TriggerRegion}
   |{kind:'frame';slot:number;frame:AnimationFrame}
@@ -1399,24 +1401,58 @@ export class MapwWorldRuntime {
         throw new Error('Original interaction requires idle independent lead');
       const d=new Draft(state,this.res),slot=pickOriginalActor(this.pointerBoxes(d),x,y);
       if(slot===undefined)return {kind:'advanced',state,events:[],slot:-1};
-      const {r,a}=d.actor(slot),p=d.state.chnaLead!,c=d.state.chnaCamera!,
+      const {a}=d.actor(slot),p=d.state.chnaLead!,c=d.state.chnaCamera!,
         l=offsetToTile(d.grid,d.state.leader!.offset),n=offsetToTile(d.grid,d.sec.prefixValues[slot]);
-      // Native pickup/animated cursor upper bits and special actor types
-      // need their own input branches; the ordinary conversation subset
-      // uses the same low15 resolver and facing/restore path.
-      if(![0,2,16].includes(r.field08))throw new Error('Original pointer actor type not migrated: '+r.field08);
-      const reference=r.field14&0x7fff,dir=originalTalkFacing(
+      const dir=originalTalkFacing(
         {x:(l.x-c.x)*8,y:(l.y-c.y)*8,offsetX:p.frame.offsetX,offsetY:p.frame.offsetY},
         {x:(n.x-c.x)*8,y:(n.y-c.y)*8,offsetX:a.pose!.offsetX,offsetY:a.pose!.offsetY});
-      d.state.interactionFacing={scene:d.entry.id,slot,id:r.field00,direction:r.field10};
-      d.scriptLeadDraw(23,dir);
-      // @1EEC2: actor draw X vs lead draw X; equality faces left.
-      const actorX=originalHorizontalFacingX(n.x,a.pose!.offsetX,c.x*8),
-        leadX=originalHorizontalFacingX(l.x,d.state.chnaLead!.frame.offsetX,c.x*8);
-      d.draw(slot,actorX>=leadX?4:6);
+      if(![0,2,16].includes(d.sec.records[slot].field08))throw new Error('Original pointer actor type not migrated: '+d.sec.records[slot].field08);
+      const reference=d.sec.records[slot].field14&0x7fff;
       d.events.push({kind:'pointer-contact',scene:d.entry.id,slot,reference,x,y});
-      d.request(slot,reference,'interaction');writeEntitySection(d.sec);
-      return {kind:'script',state:d.state,events:d.events,slot};
+      return this.openFieldContact(d,slot,dir,reference,'interaction');
+    }catch(error){return {kind:'blocked',state,events:[],slot:-1,reason:String(error)};}
+  }
+  private openFieldContact(d:Draft,slot:number,dir:PathDirection,reference:number,cause:'interaction'|'collision'):MapwWorldResult{
+    const {r,a}=d.actor(slot),c=d.state.chnaCamera!,
+      l=offsetToTile(d.grid,d.state.leader!.offset),n=offsetToTile(d.grid,d.sec.prefixValues[slot]);
+    if(![0,2,16,19,22].includes(r.field08))
+      throw new Error('Original field-contact actor type not migrated: '+r.field08);
+    // The native footprint dispatcher does not require a WSK image:
+    // zero-GF hard contact records can own scripts. Their signed
+    // packed draw offset is available even without an animation pose.
+    if(!a.pose&&(r.field16&0x7fff))throw new Error('Original contact pose not initialized');
+    d.state.interactionFacing={scene:d.entry.id,slot,id:r.field00,direction:r.field10};
+    d.scriptLeadDraw(23,dir);
+    const actorX=originalHorizontalFacingX(n.x,a.pose?.offsetX??r.signed05,c.x*8),
+      leadX=originalHorizontalFacingX(l.x,d.state.chnaLead!.frame.offsetX,c.x*8);
+    d.draw(slot,actorX>=leadX?4:6);
+    d.request(slot,reference,cause);writeEntitySection(d.sec);
+    return {kind:'script',state:d.state,events:d.events,slot};
+  }
+  private scanFieldContact(d:Draft,dir:PathDirection,input:'keyboard'|'bump',g:TileGrid):MapwWorldResult|undefined{
+    const hit=scanOriginalFieldContact(g,d.state.leader!,dir,!!(d.state.chnaControls!.control&8));
+    if(!hit)return;
+    const word=(slot:number)=>d.state.actors[slot]?.contactWord??d.sec.records[slot].field18;
+    const slot=originalContactSlot(g,d.sec,hit.cell,word);
+    if(slot===undefined)return; // native scan has no eligible script actor
+    const r=d.sec.records[slot],automatic=input==='bump'&&!!(word(slot)&0x8000);
+    // @1ED60 has a separate automatic type6 removal path; do not
+    // pretend it is a script or delete an item before its service exists.
+    if(r.field08===6)throw new Error('Original type6 pickup contact not migrated');
+    if(!automatic&&!r.field14)throw new Error('Original manual contact has no conversation word');
+    const reference=(automatic?word(slot):r.field14)&0x7fff;
+    d.events.push({kind:'field-contact',scene:d.entry.id,slot,reference,...hit,input});
+    return this.openFieldContact(d,slot,dir,reference,automatic?'collision':'interaction');
+  }
+  /** @225AB: explicit input scan, distinct from the automatic bump
+   * field18 branch. Miss consumes no movement or script ownership. */
+  playerTalk(state:MapwWorldState):MapwWorldResult{
+    try{
+      if(state.pendingScript||state.fieldRegion||state.interactionFacing||state.chnaTemporaryLead||state.chnaLeadHidden||
+        !state.leader||!state.chnaLead||!state.chnaCamera||!state.chnaControls||![1,22,23].includes(state.chnaLead.animation))
+        throw new Error('Original keyboard interaction requires idle independent lead');
+      const d=new Draft(state,this.res),g=markInitialOccupancy(d.grid,{...d.entry,entities:d.sec});
+      return this.scanFieldContact(d,direction(d.state.chnaLead!.direction),'keyboard',g)??{kind:'advanced',state,events:[],slot:-1};
     }catch(error){return {kind:'blocked',state,events:[],slot:-1,reason:String(error)};}
   }
   mouseDirection(state:MapwWorldState,x:number,y:number){
@@ -1444,15 +1480,15 @@ export class MapwWorldRuntime {
       const d=new Draft(state,this.res),lead=d.state.leader!,from=lead.offset,p=offsetToTile(d.grid,from);
       const [dx,dy]=dir===0?[0,-1]:dir===2?[0,1]:dir===4?[-1,0]:[1,0],x=p.x+dx,y=p.y+dy;
       const g=markInitialOccupancy(d.grid,{...d.entry,entities:d.sec});
-      let collision=0,legal=x>=0&&y>=0&&x+lead.width<=g.width&&y+lead.height<=g.height;
-      if(legal)outer:for(let yy=y;yy<y+lead.height;yy++)for(let xx=x;xx<x+lead.width;xx++){
-        const cell=g.cells[yy*g.width+xx];
-        if((cell&0x88000000)||((d.state.chnaControls!.control&8)&&(cell&0x02000000))){legal=false;collision=cell>>>0;break outer;}
-      }
-      if(!legal){
-        // Turning/standing is numeric only. A collision with an
-        // interactive entity is NOT silently interpreted as no-op.
-        if(collision&0x0a000000)throw new Error('Original player bump interaction/sidestep not migrated');
+      const probe=probeOriginalField(g,x,y,lead.width,lead.height,!!(d.state.chnaControls!.control&8));
+      const collision=probe.flags;
+      if(!probe.allowed){
+        if(collision&0x0a000000){
+          const contact=this.scanFieldContact(d,dir,'bump',g);
+          if(contact)return contact;
+        }
+        // No eligible original contact actor: retain the blocked lead
+        // position. Automatic native sidestep is still not migrated.
         d.scriptLeadDraw(23,dir);
         d.events.push({kind:'player-move',from,to:from,direction:dir,collision});
         return {kind:'advanced',state:d.state,events:d.events,slot:-1};

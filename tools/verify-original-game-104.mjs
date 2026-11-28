@@ -1,0 +1,364 @@
+import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';
+import {OriginalGameResources} from '../.lsk-check/src/core/scene/OriginalGame.js';
+import {selectOriginalInstall} from '../.lsk-check/src/core/resource/OriginalInstall.js';
+const dir=process.argv[2];if(!dir)throw Error('Original TunTown directory required');
+function walk(d){return fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);}
+const selected=selectOriginalInstall(walk(dir).map(p=>({path:path.relative(dir,p),value:p})),{allMovies:true});
+const files=new Map(selected.files.filter(f=>!f.name.endsWith('.SAV')).map(f=>[f.name,new Uint8Array(fs.readFileSync(f.value))]));
+const res=new OriginalGameResources(files),initial=res.initialRegisters();
+
+import {alive} from '../.lsk-check/src/core/battle/BattleRuntime.js';
+import {renderOriginalGameFrame} from '../.lsk-check/src/core/scene/OriginalGameFrame.js';
+import {createHash} from 'node:crypto';
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+assert.equal(initial.script.money,500);assert.equal(initial.party.count,0);
+assert.deepEqual(initial.script.flags,[]);assert.deepEqual(initial.script.inventory,[]);
+assert.equal(initial.randomCursor,0);assert.equal(initial.clock.hour,5);
+const b=res.boot(),frames=[],movieRanges=[];let advances=0;
+for(;b.phase==='boot'&&advances<1000;advances++){
+ const e=b.event;assert(e&&['movie','map-image','wait','dialogue','choice'].includes(e.kind));
+ if(e.kind==='movie'){
+   if(e.nextFrame===e.start)movieRanges.push({archive:e.archive,start:e.start,count:e.count});
+   const i=e.nextFrame;b.advance();const f=b.movieFrame;
+   assert.equal(f?.index,i);
+   frames.push({index:i,digest:hash(f.indices)});
+   if(i===0||i===94){const render=renderOriginalGameFrame(res,b.displayWorld,f);assert.equal(render.rgba.length,256000);}
+ }else if(e.kind==='map-image'){
+   assert.deepEqual(e,{kind:'map-image',archive:704,start:0,count:1,nextFrame:0,remaining:1});
+   b.advance();
+   assert.equal(b.displayWorld.chnaPresentation.mapImageNext,1);
+   assert.equal(b.displayWorld.chnaPresentation.mapImageIndex,0);
+   const image=renderOriginalGameFrame(res,b.displayWorld,b.movieFrame);
+   assert.equal(image.mode,'map-image');assert.equal(image.rgba.length,256000);
+   assert(image.rgba.every((v,i)=>i%4===3?v===255:v<=Math.round(2*255/63))); // draw then first fade step before next wait
+ }else b.advance(e.kind==='choice'?0:undefined);
+}
+assert.equal(b.phase,'menu',b.reason);
+assert.deepEqual(b.titleMenu,{labels:['冒險展開','繼續旅程'],position:{x:145,y:120}});
+assert.equal(b.displayWorld.chnaPalette.renderControl&3,3);
+assert.equal(b.displayWorld.chnaPresentation.mapImageReleased,true);
+assert.equal(b.displayScript.variables[0],32);
+assert.deepEqual(b.displayWorld.chnaPalette.current,Array.from(res.loadMapImages(704).palette6));
+const titleFrame=renderOriginalGameFrame(res,b.displayWorld,b.movieFrame);
+assert.equal(titleFrame.mode,'map-image');
+assert.equal(hash(titleFrame.rgba),'164b5c241d6e2358ff9ee04c072636f1994eb91e54ef525bbf93d1b85ec63362');
+const title={archive:704,index:0,digest:hash(titleFrame.rgba),menu:b.titleMenu};
+const banks=[696,700,704,708].map(id=>{
+ const a=res.loadMapImages(id);return {id,count:a.count,first:hash(a.frame(0)),last:hash(a.frame(a.count-1))};
+});
+assert.deepEqual(banks.map(x=>x.count),[127,91,1,51]);
+assert.throws(()=>res.loadMapImages(704).frame(1));
+assert.throws(()=>b.selectTitle(1));assert.equal(b.phase,'menu');
+assert.deepEqual(b.completedScripts.map(q=>q.reference),[4,2]);
+assert.deepEqual(movieRanges,[{archive:56,start:0,count:1},{archive:56,start:1,count:94}]);
+assert.deepEqual(frames.map(f=>f.index),Array.from({length:95},(_,i)=>i));
+const boot={phase:b.phase,reason:b.reason,completed:b.completedScripts,movieRanges,frames,advances,title,banks,trace:b.trace,events:b.events,
+ world:{scene:b.committedWorld.entryId,leader:b.committedWorld.leader,camera:b.committedWorld.chnaCamera},script:b.committedScript};
+b.selectTitle(0);assert.throws(()=>b.selectTitle(0));
+assert.deepEqual(b.completedScripts.map(q=>q.reference),[4,2,1]);
+const newMovies={},newImages={},newRanges=[],movieDigests=[],dialogues=[],kinds={};
+let newSteps=0,clockAtMovie,panel,confirmation;
+while(b.phase==='boot'&&newSteps<5000){
+ const e=b.event;assert(e);kinds[e.kind]=(kinds[e.kind]??0)+1;newSteps++;
+ if(e.kind==='movie'){
+   if(!clockAtMovie)clockAtMovie={...b.displayWorld.globals.worldTime};
+   if(e.nextFrame===e.start)newRanges.push([e.archive,e.start,e.count]);
+   newMovies[e.archive]=(newMovies[e.archive]??0)+1;
+   b.advance();
+   if(b.movieFrame?.index===e.nextFrame)movieDigests.push([e.archive,e.nextFrame,hash(b.movieFrame.indices)]);
+   continue;
+ }
+ if(e.kind==='map-image')newImages[e.archive]=(newImages[e.archive]??0)+1;
+ if(e.kind==='dialogue'){
+   dialogues.push({opcode:e.instruction.opcode,offset:e.instruction.offset});
+   if(e.instruction.opcode===0x4f)assert(b.movieFrame);
+ }
+ if(b.screenText.length){
+   assert.equal(b.screenText.length,1);const layer=b.screenText[0];
+   assert.equal(layer.opcode,0x6c);assert.deepEqual(layer.panel,{x:16,y:10,width:288,height:176});
+   assert.equal(layer.glyphs.length,117);
+   assert(layer.glyphs.every(g=>res.chainFont.glyph(g.code,false)));
+   const digest=hash(renderOriginalGameFrame(res,b.displayWorld,b.movieFrame,b.screenText).rgba);
+   assert.equal(b.committedWorld.entryId,5); // not yet committed
+   if(!panel){assert.deepEqual(e,{kind:'wait',ticks:600});panel={rectangle:layer.panel,glyphs:layer.glyphs.length,digest};}
+   else{assert.deepEqual(e,{kind:'wait',ticks:55555,inputInterruptible:true});assert.equal(digest,panel.digest);confirmation=e.ticks;}
+ }
+ b.advance(e.kind==='choice'?0:undefined);
+}
+assert.equal(b.phase,'field',b.reason);assert(panel&&confirmation===55555);assert.equal(b.screenText.length,0);
+assert.deepEqual(clockAtMovie,{hour:10,minute:31});
+assert.deepEqual(b.completedScripts.map(q=>q.reference),[4,2,1,500]);
+assert.deepEqual(Object.keys(newMovies).sort(),['15','5','6','7']);
+assert(newRanges.some(([id,start,count])=>id===7&&start===398&&count===1));
+assert.equal(newMovies[15],1125);
+assert(dialogues.some(d=>d.opcode===0x4f));
+assert.equal(b.event,undefined);
+assert.equal(res.chapters.get(5).word(0x2b23),0x6c);
+assert.equal(newSteps,3159);assert.deepEqual(newMovies,{5:359,6:446,7:450,15:1125});
+assert.deepEqual(newImages,{864:2,868:1});
+assert.equal(dialogues.length,59);assert.equal(dialogues.filter(d=>d.opcode===0x4f).length,48);
+assert.equal(movieDigests.length,2380);
+assert.equal(b.displayWorld.entryId,8);assert.equal(b.committedWorld.entryId,8);
+assert.deepEqual(b.committedWorld.globals.worldTime,{hour:10,minute:31});
+assert.equal(b.committedWorld.chnaControls.control,52);
+const newGame={phase:b.phase,reason:b.reason,steps:newSteps,kinds,newMovies,newImages,dialogues:dialogues.length,
+ movieDialogues:dialogues.filter(d=>d.opcode===0x4f).length,newRanges,clockAtMovie,scene:b.displayWorld.entryId,
+ committedScene:b.committedWorld.entryId,committedClock:b.committedWorld.globals.worldTime,
+ completed:b.completedScripts,finalClock:b.displayWorld.globals.worldTime,movieDigests,panel,confirmation};
+// Native pointer input directly after the original ref500 commit.
+const interactionTests=[];
+const beforeMiss=b.committedWorld.leader.offset,frameBeforeMiss=b.frameCount;
+assert.equal(b.pointerTarget(20,100),undefined);b.interact(20,100);
+assert.equal(b.phase,'field');assert.equal(b.frameCount,frameBeforeMiss);
+assert.equal(b.committedWorld.leader.offset,beforeMiss);
+assert.equal(b.completedScripts.length,4);
+b.tick(); // first ordinary update, prepares/advances the live actor poses
+for(const [x,y,slot,id,reference,lineCount] of [[200,80,35,69,618,1],[270,90,37,89,617,2],[310,60,32,168,614,2]]){
+ const old=b.committedWorld,oldFrame=b.frameCount,oldScript=b.committedScript;
+ const target=b.pointerTarget(x,y);assert.deepEqual(target,{slot,id,type:0,reference});
+ const direction=old.world.entry(8).entities.records[slot].field10;
+ b.interact(x,y);assert.equal(b.phase,'script',b.reason);
+ assert.deepEqual(b.committedWorld.pendingScript,{scene:8,slot,reference,cause:'interaction'});
+ assert.equal(b.committedWorld.leader.offset,old.leader.offset);
+ assert.throws(()=>b.interact(x,y));
+ assert.throws(()=>b.tick(6));
+ const dialogueOffsets=[];
+ for(let n=0;n<100&&b.phase==='script';n++){
+   const e=b.event;assert(e);
+   if(e.kind==='dialogue')dialogueOffsets.push(e.instruction.offset);
+   else assert.equal(e.kind,'wait');
+   b.advance();
+ }
+ assert.equal(b.phase,'field',b.reason);assert.equal(dialogueOffsets.length,lineCount);
+ assert.deepEqual(b.completedScripts.at(-1),{scene:8,reference,cause:'interaction'});
+ assert.equal(b.committedWorld.world.entry(8).entities.records[slot].field10,direction);
+ assert.equal(b.committedWorld.leader.offset,old.leader.offset);
+ assert.equal(b.committedWorld.interactionFacing,undefined);
+ assert.deepEqual(b.committedScript,oldScript);
+ assert.equal(b.frameCount,oldFrame);
+ assert(b.events.some(e=>e.kind==='pointer-contact'&&e.slot===slot));
+ assert.equal(b.pointerTarget(x,y),undefined); // pending remainder of the field sweep
+ b.tick(6);assert.equal(b.phase,'field',b.reason);assert.equal(b.frameCount,oldFrame+1);
+ assert.equal(b.committedWorld.leader.offset,old.leader.offset); // input not repeated
+ assert.equal(b.events.filter(e=>e.kind==='clock'&&e.source==='main-frame').length,1);
+ interactionTests.push({x,y,slot,id,reference,dialogueOffsets,restoredDirection:direction,frame:b.frameCount});
+}
+const mouseBefore=b.committedWorld.leader.offset,mouseFrames=b.frameCount;
+b.mouseMove(184,126);assert.equal(b.phase,'field',b.reason);
+assert.equal(b.committedWorld.leader.offset,mouseBefore+4);assert.equal(b.frameCount,mouseFrames+1);
+b.tick(4);assert.equal(b.phase,'field',b.reason);assert.equal(b.committedWorld.leader.offset,mouseBefore);
+let fieldBase=b.frameCount;
+console.log('natural NPC',JSON.stringify({interactionTests,mouseBefore,mouseAfter:mouseBefore+4,fieldBase}));
+// Native keyboard contact: actual actor has moved since its mouse conversation.
+for(const d of [6,6,6,6,0]){b.tick(d);assert.equal(b.phase,'field',b.reason);}
+const missed=b.frameCount; b.talk();assert.equal(b.phase,'field');assert.equal(b.frameCount,missed);
+b.tick();for(const d of [0,0]){b.tick(d);assert.equal(b.phase,'field',b.reason);}
+const beforeTalk=b.committedWorld,frameBeforeTalk=b.frameCount;
+b.talk();assert.equal(b.phase,'script',b.reason);
+assert.deepEqual(b.committedWorld.pendingScript,{scene:8,slot:35,reference:618,cause:'interaction'});
+assert.equal(b.event.kind,'dialogue');assert.throws(()=>b.talk());
+b.advance();assert.equal(b.phase,'field',b.reason);
+assert.equal(b.committedWorld.leader.offset,beforeTalk.leader.offset);
+assert.equal(b.frameCount,frameBeforeTalk);
+const keyboard=b.events.find(e=>e.kind==='field-contact');
+assert.deepEqual(keyboard,{kind:'field-contact',scene:8,slot:35,reference:618,cell:32764,flags:33554432,step:4,side:undefined,input:'keyboard'});
+b.tick();assert.equal(b.phase,'field',b.reason);assert.equal(b.frameCount,frameBeforeTalk+1);
+for(const d of [2,2,2,4,4,4,4]){b.tick(d);assert.equal(b.phase,'field',b.reason);}
+assert.equal(b.committedWorld.leader.offset,42880);fieldBase=b.frameCount;
+console.log('natural keyboard:',JSON.stringify(keyboard));
+const firstField={scene:b.committedWorld.entryId,spawn:b.committedWorld.leader.offset,control:b.committedWorld.chnaControls.control,
+ renderDigest:hash(renderOriginalGameFrame(res,b.displayWorld).rgba),frames:[]};
+assert.equal(firstField.spawn,42880);
+const dirs=[undefined,6,6,4,4,0,0,2,2,undefined,6,6,4,4,0,0],
+ expected=[42880,42884,42888,42884,42880,41432,39984,41432,42880,42880,42884,42888,42884,42880,41432,39984];
+for(const [i,d] of dirs.entries()){
+ b.tick(d);assert.equal(b.phase,'field',b.reason);assert.equal(b.frameCount,fieldBase+i+1);
+ assert.equal(b.committedWorld.leader.offset,expected[i]);
+ assert.equal(b.events.filter(e=>e.kind==='clock'&&e.source==='main-frame').length,1);
+ assert(b.committedWorld.chnaControls.control&0x10);
+ firstField.frames.push({direction:d,offset:b.committedWorld.leader.offset,frame:b.frameCount,
+   clock:b.committedWorld.globals.worldTime,renderDigest:hash(renderOriginalGameFrame(res,b.displayWorld).rgba)});
+}
+assert.equal(b.completedScripts.length,8);
+console.log('natural field:',JSON.stringify({scene:firstField.scene,spawn:firstField.spawn,frames:firstField.frames.length,final:firstField.frames.at(-1).offset,panel}));
+console.log('natural new game:',JSON.stringify({...newGame,newRanges:newRanges.length,movieDigests:movieDigests.length}));
+import {offsetToTile} from '../.lsk-check/src/core/scene/SceneCatalog.js';
+import {markInitialOccupancy} from '../.lsk-check/src/core/scene/SceneGraphics.js';
+import {scanOriginalFieldContact,originalContactSlot} from '../.lsk-check/src/core/scene/OriginalFieldContact.js';
+const guideStart=b.frameCount,guideProgress=[];
+let guideSelected=false,guideEventCount=0;
+for(let i=0;i<420&&b.phase==='field';i++){
+ const w=b.committedWorld,e=w.world.entry(w.entryId),grid=res.loadMap(e).grid;
+ assert.equal(w.entryId,8);
+ const p=offsetToTile(grid,w.leader.offset),guide=offsetToTile(grid,e.entities.prefixValues[6]),ref=e.entities.records[6].field14;
+ if(i%40===0||ref===504)guideProgress.push({i,p,guide,ref});
+ if(ref===504&&Math.abs(p.x-guide.x)<=5&&Math.abs(p.y-guide.y)<=4){
+  const g=markInitialOccupancy(grid,e),hit=scanOriginalFieldContact(g,w.leader,w.chnaLead.direction,!!(w.chnaControls.control&8));
+  const slot=hit?originalContactSlot(g,e.entities,hit.cell,j=>w.actors[j].contactWord??e.entities.records[j].field18):undefined;
+  if(slot===6){b.talk();guideSelected=true;break;}
+  const c=w.chnaCamera,f=w.actors[6].pose,size=res.frame(f.spriteId,f.frameIndex),
+    x=Math.max(0,Math.min(319,(guide.x-c.x)*8+f.offsetX+Math.floor(size.width/2))),
+    y=Math.max(0,Math.min(199,(guide.y-c.y)*8+f.offsetY+Math.floor(size.height/2)));
+  if(b.pointerTarget(x,y)?.slot===6){b.interact(x,y);guideSelected=true;break;}
+ }
+ const d=p.y<29?2:p.y>29?0:p.x>guide.x+2?4:p.x<guide.x-2?6:undefined;
+ b.tick(d);
+}
+const guideRequest=b.committedWorld.pendingScript;
+console.log('guide arrival:',JSON.stringify({guideSelected,guideRequest,phase:b.phase,reason:b.reason,frames:b.frameCount-guideStart,progress:guideProgress}));
+if(guideSelected){
+ assert.deepEqual(guideRequest,{scene:8,slot:6,reference:504,cause:'interaction'});
+ while(b.phase==='script'&&guideEventCount<1500){
+   const ev=b.event;if(ev.kind==='battle'||ev.kind==='choice')break;
+   guideEventCount++;b.advance();
+ }
+}
+const guideResult={selected:guideSelected,request:guideRequest,phase:b.phase,reason:b.reason,events:guideEventCount,
+ frames:b.frameCount-guideStart,progress:guideProgress,scene:b.displayWorld.entryId,committedScene:b.committedWorld.entryId,
+ completed:b.completedScripts,trace:b.trace.slice(-3),eventKind:b.event?.kind};
+assert.equal(guideSelected,true);assert.equal(guideResult.frames,301);
+assert.equal(guideEventCount,1125);assert.equal(guideResult.phase,'stopped');
+assert.equal(guideResult.scene,502);assert.equal(guideResult.committedScene,8);
+assert.match(guideResult.reason,/CHNA active party pose seed required/);
+assert.equal(guideResult.trace.at(-1).chapter,5);assert.equal(guideResult.trace.at(-1).offset,0x4a47);
+assert.equal(guideResult.trace.at(-1).opcode,0x29);
+assert.equal(guideResult.completed.length,8);
+console.log('guide result:',JSON.stringify(guideResult));
+// Independent native automatic contact fixtures from actual original entry spawns.
+const bumpCases=[];
+for(const [scene,slot,ref,cell] of [[152,13,756,2912],[56,60,639,12540],[663,10,653,2960]]){
+ const session=res.diagnosticRoom(scene),before=session.committedWorld,initial=before.leader.offset;
+ assert.equal(before.world.entry(scene).entities.records[slot].field18&0x7fff,ref);
+ assert.equal(before.world.entry(scene).entities.records[slot].field08,16);
+ session.tick(0);let eventCount=0;
+ while(session.phase==='script'&&eventCount<100){eventCount++;assert(['dialogue','wait'].includes(session.event.kind));session.advance();}
+ assert.equal(session.phase,'field',session.reason);
+ assert.deepEqual(session.completedScripts.at(-1),{scene,reference:ref,cause:'collision'});
+ const contact=session.events.find(e=>e.kind==='field-contact');
+ assert.equal(contact.slot,slot);assert.equal(contact.reference,ref);assert.equal(contact.cell,cell);
+ assert.equal(session.committedWorld.leader.offset,initial);assert.equal(session.frameCount,0);
+ const committedScene=session.committedWorld.entryId;
+ session.tick(6);assert.equal(session.phase,'field',session.reason);assert.equal(session.frameCount,1);
+ assert.equal(session.committedWorld.leader.offset,initial);
+ assert.equal(session.events.filter(e=>e.kind==='clock'&&e.source==='main-frame').length,1);
+ bumpCases.push({scene,ref,slot,cell,eventCount,committedScene,initial});
+}
+console.log('automatic bump cases:',JSON.stringify(bumpCases));
+const fields=[];
+for(const id of [5,200,506,531,552]){
+ const s=res.diagnosticRoom(id),first=s.committedWorld,steps=[];let clocks=0,packed=0;
+ for(let i=0;i<30;i++){
+   assert.equal(s.phase,'field');const before=s.committedWorld;
+   const dir=[6,6,2,2,4,4,0,0][i%8];s.tick(dir);
+   assert.equal(s.phase,'field',s.reason);const after=s.committedWorld;
+   clocks+=s.events.filter(e=>e.kind==='clock'&&e.source==='main-frame').length;
+   packed+=s.events.filter(e=>e.kind==='packed-sweep').length;
+   steps.push({dir,from:before.leader.offset,to:after.leader.offset,phase:after.chnaSweepPhase});
+ }
+ assert.equal(s.frameCount,30);assert.equal(clocks,30);assert(packed>0);
+ assert(steps.some(q=>q.from!==q.to));
+ const frame=renderOriginalGameFrame(res,s.displayWorld);assert.equal(frame.rgba.length,256000);
+ fields.push({scene:id,steps,clocks,packed,frameCount:s.frameCount,finalClock:s.committedWorld.globals.worldTime,
+  finalLeader:s.committedWorld.leader,drawn:frame.drawn,unprepared:frame.unprepared,renderDigest:hash(frame.rgba),sourceLeader:first.leader});
+}
+// Unmodified room spawn. No artificial pendingScript, flags, party
+// boosts, RNG changes or scripted outcomes are used.
+const s=res.diagnosticRoom(82),pre=s.committedWorld;
+assert.equal(pre.pendingScript,undefined);assert.equal(pre.randomCursor,0);
+s.tick();assert.equal(s.phase,'field');assert.equal(s.frameCount,1);
+s.tick();assert.equal(s.phase,'script');assert.equal(s.frameCount,1);
+const request=s.committedWorld.pendingScript;
+assert.deepEqual(request,{scene:82,slot:29,reference:130,cause:'proximity'});
+for(let i=0;i<200&&s.phase==='script'&&s.event?.kind!=='battle';i++)s.advance(s.event?.kind==='choice'?0:undefined);
+assert.equal(s.event?.kind,'battle');assert.equal(s.event.encounterId,20);
+const battleRequest=s.event,combat=s.beginBattle(),actions=[];
+assert.throws(()=>s.resumeBattle());
+for(let i=0;i<500&&!combat.snapshot.outcome&&!combat.snapshot.blocked;i++){
+ combat.advance(10000);const v=combat.snapshot;if(v.outcome)break;let a;
+ if(v.ready.party){const e=v.enemies.filter(alive).sort((a,b)=>a.hp-b.hp)[0];assert(e);a=combat.attack(e.key);}
+ else if(v.ready.enemy){const r=combat.enemy();assert.equal(r.kind,'action');a=r.action;}
+ else throw Error('No ready actor');
+ combat.complete();actions.push({source:a.source,target:a.target,kind:a.result.kind,amount:a.result.amount});
+}
+assert.equal(combat.snapshot.outcome,1);const settlement=combat.result();
+assert.deepEqual(actions,[{source:'E1',target:'P2',kind:'damage',amount:22}]);
+s.resumeBattle();for(let i=0;i<200&&s.phase==='script'&&s.event?.kind!=='battle';i++)s.advance(s.event?.kind==='choice'?0:undefined);
+assert.equal(s.phase,'field',s.reason);
+assert.deepEqual(s.completedScripts,[{scene:82,reference:130,cause:'proximity'}]);
+assert.equal(s.frameCount,1);assert.equal(s.committedScript.money,500);
+const restored={leader:s.committedWorld.leader,party:s.committedWorld.chnaParty,random:s.committedWorld.randomCursor,script:s.committedScript};
+s.tick(6); // A fresh direction supplied while resuming is not replayed.
+assert.equal(s.phase,'field');assert.equal(s.frameCount,2);
+assert.equal(s.committedWorld.leader.offset,restored.leader.offset);
+assert.equal(s.events.filter(e=>e.kind==='clock'&&e.source==='main-frame').length,1);
+const diagnosticBattle={scene:82,request,battleRequest,actions,settlement,restored,completed:s.completedScripts,frameCount:s.frameCount,
+ continuedClock:s.committedWorld.globals.worldTime,continuedEvents:s.events.map(e=>e.kind)};
+// Two real source-region rows on the same first footprint event cell:
+// CHNA264 completes at @@ before the native portal word 402.
+const ordered=res.diagnosticRoom(202),orderedBefore=ordered.committedWorld;
+assert.equal(orderedBefore.pendingScript,undefined);
+ordered.tick(6);
+assert.equal(ordered.phase,'field',ordered.reason);
+assert.equal(ordered.committedWorld.entryId,201);
+assert.deepEqual(ordered.completedScripts,[{scene:202,reference:264,cause:'region'}]);
+assert.equal(ordered.frameCount,0);
+assert.deepEqual(ordered.events.filter(e=>e.kind==='region-contact').map(e=>({cell:e.cell,index:e.region.index,action:e.region.action})),[
+ {cell:25288,index:0,action:{kind:'script',scriptId:264}},
+ {cell:25288,index:1,action:{kind:'portal',entryId:201}}]);
+assert.equal(ordered.events.filter(e=>e.kind==='player-move').length,1);
+assert.equal(ordered.events.filter(e=>e.kind==='clock'&&e.source==='main-frame').length,0);
+assert.equal(ordered.committedWorld.fieldRegion,undefined);
+assert.equal(ordered.committedWorld.pendingScript,undefined);
+assert.equal(ordered.committedWorld.leader.offset,res.catalog.entry(201).spawnOffset);
+assert.deepEqual(ordered.committedScript.audio.current,[...res.catalog.entry(201).musicIds,...res.catalog.entry(201).musicParameters]);
+const orderedEvents=ordered.events,arrival=ordered.committedWorld.leader;
+ordered.tick(4); // Must complete original pending frame, not repeat movement.
+assert.equal(ordered.phase,'field',ordered.reason);
+assert.equal(ordered.frameCount,1);
+assert.deepEqual(ordered.committedWorld.leader,arrival);
+assert.equal(ordered.events.filter(e=>e.kind==='player-move').length,0);
+assert.equal(ordered.events.filter(e=>e.kind==='clock'&&e.source==='main-frame').length,1);
+
+// Independent room spawn, ordinary reciprocal portals on two headers.
+const round=res.diagnosticRoom(1132),portals=[];
+for(const [d,target] of [[4,1133],[6,1132]]){
+ round.tick(d);assert.equal(round.phase,'field',round.reason);
+ assert.equal(round.committedWorld.entryId,target);
+ assert.equal(round.committedWorld.leader.offset,res.catalog.entry(target).spawnOffset);
+ assert.equal(round.events.filter(e=>e.kind==='clock'&&e.source==='main-frame').length,1);
+ assert.equal(round.completedScripts.length,0);
+ const loads=round.events.filter(e=>e.kind==='scene-load');assert.equal(loads.length,1);
+ portals.push({direction:d,target,load:loads[0],contact:round.events.find(e=>e.kind==='region-contact'),
+   digest:hash(renderOriginalGameFrame(res,round.displayWorld).rgba)});
+}
+assert.equal(round.frameCount,2);
+
+// Region reference triggered by the RIGHT edge of the original
+// 3x1 footprint, not the anchor; no synthetic script or flags.
+const region=res.diagnosticRoom(238);
+region.tick(6);assert.equal(region.phase,'field',region.reason);
+region.tick(6);assert.equal(region.phase,'field',region.reason);
+assert.equal(region.frameCount,1);
+assert.deepEqual(region.completedScripts,[{scene:238,reference:359,cause:'region'}]);
+const regionHit=region.events.find(e=>e.kind==='region-contact');
+assert.equal(regionHit.cell,19376);assert.equal(region.committedWorld.leader.offset,19368);
+region.tick(6);assert.equal(region.phase,'field',region.reason);
+assert.equal(region.frameCount,2);assert.equal(region.committedWorld.leader.offset,19368);
+assert.equal(region.events.filter(e=>e.kind==='clock'&&e.source==='main-frame').length,1);
+
+// Another real ordinary portal, even though the destination is hidden
+// lead mode (player movement there is still not migrated).
+const hidden=res.diagnosticRoom(7);hidden.tick(0);
+assert.equal(hidden.phase,'field',hidden.reason);assert.equal(hidden.committedWorld.entryId,6);
+assert.equal(hidden.committedWorld.chnaLeadHidden,true);
+const report={scope:'Pristine boot, committed native ref500 intro, natural scene8 pointer and keyboard contact, guide walk; independent diagnostic bump regressions; no full campaign completion.',
+ initial,boot,newGame,firstField,interactionTests,keyboard,guideResult,bumpCases,mouse:{before:mouseBefore,after:mouseBefore+4},fields,diagnosticBattle,regionDispatch:{ordered:{from:202,to:201,events:orderedEvents,
+  completed:ordered.completedScripts,continuedFrame:ordered.frameCount,arrival,continuedEvents:ordered.events.map(e=>e.kind)},
+ portals,footprint:{scene:238,contact:regionHit,completed:region.completedScripts,frame:region.frameCount,leader:region.committedWorld.leader},
+ hiddenPortal:{from:7,to:6,hiddenLead:true}}};
+if(process.argv[3])fs.writeFileSync(process.argv[3],JSON.stringify(report,null,2)+'\n');
+console.log(JSON.stringify({boot:{phase:boot.phase,reason:boot.reason,frames:frames.length,advances,title,banks:banks.map(({id,count})=>({id,count}))},
+ fields:fields.map(f=>({scene:f.scene,frames:f.frameCount})),
+ battle:{encounter:battleRequest.encounterId,outcome:settlement.outcome,continuedFrames:s.frameCount},
+ regionDispatch:{ordered:{from:202,to:201,completed:ordered.completedScripts,frame:ordered.frameCount},
+  portals:portals.map(p=>({from:p.load.from,to:p.target})),footprint:{scene:238,reference:359},hidden:{from:7,to:6}}}));

@@ -54,20 +54,25 @@ function catalog(options?:{sceneTransition?:true;destinationFlags?:number;region
  }
  return new SceneCatalog(b);
 }
-function animation(){
+function animation(emptyGf=false){
  const b=new Uint8Array(1800),v=new DataView(b.buffer);
  v.setUint32(0,8,true);b.set([68,79,77,79],4);
  for(let i=0;i<405;i++)v.setUint32(8+4*i,1640,true);
  for(let i=0;i<4;i++)v.setUint32(1640+4*i,1660,true);
  b.set([253,0,11,0,0,0,1,1,0,0,0,0,1,0,79,68,255,255],1660);
+ if(emptyGf){
+   v.setUint32(12,1680,true);
+   for(let i=0;i<4;i++)v.setUint32(1680+4*i,1700,true);
+   b.set([253,0,11,0,0,0,0,0,0,0,0,0,255,255],1700);
+ }
  return new AnimationCatalog(b);
 }
-function setup(words:number[],g:TileGrid=grid,leader?:MapwWorldState['leader'],runtime:{randomCursor?:number;viewportX?:number}={},recruitment?:(id:number)=>RecruitmentResource,sceneCatalog= catalog()){
+function setup(words:number[],g:TileGrid=grid,leader?:MapwWorldState['leader'],runtime:{randomCursor?:number;viewportX?:number}={},recruitment?:(id:number)=>RecruitmentResource,sceneCatalog= catalog(),animationCatalog=animation()){
  const globals:MapwGlobals={flags:[],variables:Array(15).fill(0),worldTime:{hour:10,minute:0},elapsedTime:{hours:0,minutes:0},
  mapFlags:0,palette:{base:[128,128,128],target:[128,128,128],transition:0}};
  const randomStream=new Uint8Array(8192),rv=new DataView(randomStream.buffer);
  rv.setUint32(5052,33,true);rv.setUint32(5056,45,true);
- const world=new SceneWorld(sceneCatalog),rt=new MapwWorldRuntime(new MapwVM(archive(words)),{loadGrid:()=>g,loadPalette:()=>Array(768).fill(30),animations:animation(),randomStream,recruitment,frameSize:()=>({width:24,height:32}),validateFrame:f=>{if(f.spriteId!==11)throw new Error('bad synthetic WSK');}});
+ const world=new SceneWorld(sceneCatalog),rt=new MapwWorldRuntime(new MapwVM(archive(words)),{loadGrid:()=>g,loadPalette:()=>Array(768).fill(30),animations:animationCatalog,randomStream,recruitment,frameSize:()=>({width:24,height:32}),validateFrame:f=>{if(f.spriteId!==11)throw new Error('bad synthetic WSK');}});
  return {rt,s:rt.create(world,4,globals,leader,runtime),world};
 }
 const record=(s:MapwWorldState,slot=5)=>s.world.entry(s.entryId).entities.records[slot];
@@ -461,6 +466,24 @@ describe('Native CHNA script paths shared with MAPW',()=>{
    expect(z.state.chnaLead?.animation).toBe(23);expect(z.state.chnaTemporaryLead).toBe(undefined);
    expect(record(z.state,4)).toEqual(before);expect(seeded.leader?.offset).toBe(pos(2,2));
  });
+ it('applies 29 to the dormant party registers without rotating the temporary slot4 actor',()=>{
+   const {rt,s}=fixture([0x4040]);
+   const seeded=rt.seedChna(s,player,undefined,0);
+   const p=rt.chnaCommand(seeded,5,0x38,[pos(6,2),0]);
+   const moving=rt.chnaCommand(p.state,5,0x39,[]);
+   expect(moving.kind).toBe('advanced');
+   const before=record(moving.state,4),pose=moving.state.actors[4];
+   const q=rt.chnaCommand(moving.state,5,0x29,[4]);
+   expect(q.kind).toBe('advanced');expect(q.state.chnaLead?.direction).toBe(4);
+   expect(record(q.state,4)).toEqual(before);expect(q.state.actors[4]).toEqual(pose);
+   expect(q.state.chnaTemporaryLead).toEqual(moving.state.chnaTemporaryLead);
+   expect(q.state.leader?.offset).toBe(pos(2,2));
+   expect(rt.playerStep(q.state,6).kind).toBe('blocked');
+   const end=rt.chnaCommand(q.state,5,0x3a,[]);
+   expect(end.kind).toBe('advanced');expect(end.state.chnaLead?.direction).toBe(before.field10);
+   expect(end.state.leader?.offset).toBe(pos(3,2));expect(end.state.chnaTemporaryLead).toBe(undefined);
+   expect(moving.state.chnaLead?.direction).toBe(seeded.chnaLead?.direction);
+ });
  it('handles 38 FFFFFFFF sentinel without a path and preserves explicit 3B placement distinct from movement',()=>{
    const {rt,s}=fixture([0x4040]),seeded=rt.seedChna(s,player,undefined);
    const noPath=rt.chnaCommand(seeded,5,0x38,[65535,65535]);expect(noPath.kind).toBe('advanced');
@@ -658,6 +681,19 @@ describe('Native CHNA five-slot party and presentation services',()=>{
    expect(q.state.chnaParty?.slots[4].hp).toBe(21);expect(q.state.chnaParty?.creativePoints).toBe(11);
    expect(record(q.state,0).field08).toBe(17);expect(record(q.state,5).field08).toBe(3);
    expect(offset(q.state,0)).toBe(offset(s,5));expect(record(s,5).field08).toBe(0);expect(s.chnaParty).toBe(undefined);
+ });
+ it('recruits an original 0x0000 GF footprint without inventing collision geometry',()=>{
+   const {rt,s}=setup([1],grid,{offset:pos(2,2),width:1,height:1},{viewportX:0,randomCursor:5052},profile,catalog(),animation(true));
+   s.pendingScript={scene:4,slot:5,reference:0,cause:'instruction'};
+   s.world.editHeader(132).records[5].field16=2;
+   const seed=rt.seedChna(s,player,undefined,0,{party:party()});
+   const q=rt.chnaCommand(seed,5,0x43,[7,1]);
+   expect(q.kind).toBe('advanced');expect(q.state.chnaParty?.count).toBe(1);
+   expect(record(q.state,0).field06).toBe(0);
+   expect(q.state.actors[0].pose?.footprintWidth).toBe(0);
+   expect(q.state.actors[0].pose?.footprintHeight).toBe(0);
+   expect(record(q.state,5).field08).toBe(3);expect(record(seed,5).field08).toBe(0);
+   const sweep=rt.chnaFrame(q.state,true);expect(sweep.kind).toBe('advanced');
  });
  it('does not duplicate an existing member, rejects unknown actor, and dispatches a bound follower',()=>{
    const {vm}=fixture([0x43,7,1,0x43,7,1,0x4040]);expect(vm.run().kind).toBe('end');expect(vm.worldDraft.chnaParty?.count).toBe(1);

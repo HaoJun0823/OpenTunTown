@@ -20,6 +20,10 @@ SceneWorld 使用 headerOffset 作为 sparse overlay 键，入口各自保留出
 否则首 word 本身为脚本 ID，目标为当前实体。更新 field14。
 @20154（29）读取一个方向 word 写入 dword_5A801，再调用 @27F48；
 预览仅接受 0/2/4/6 四方向。
+Batch105：38 建立临时slot4并清原队伍ID时，29仍更新独立的
+原队伍方向/GF寄存器，而非slot4朝向；3A从slot4恢复真实方向。
+43招募接受原GF合法0×0足迹，拒绝半零或越界几何；
+不为零足迹角色制造额外碰撞。
 
 ## 0x15：可跨场景的实体记录修改
 @1F5E3 读 sceneSelector、field、entitySelector、value。

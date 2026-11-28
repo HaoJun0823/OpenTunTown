@@ -435,9 +435,9 @@ class Draft{
     if(slot<0)return undefined;
     this.actor(slot);return slot;
   }
-  scriptLeadDraw(animation?:number,dir?:number){
+  scriptLeadDraw(animation?:number,dir?:number,dormantDirection=false){
     const p=this.state.chnaLead,lead=this.state.leader;
-    if(!p||!lead||this.state.chnaTemporaryLead)throw new Error('CHNA active party pose seed required');
+    if(!p||!lead||this.state.chnaTemporaryLead&&!dormantDirection)throw new Error('CHNA active party pose seed required');
     const id=animation??p.animation,d=direction(dir??p.direction);
     const cursor=animation===undefined&&p.cursor?.direction===d&&p.cursor.id===id?
       p.cursor:this.res.animations.startCursor(id,d,p.frame,true);
@@ -598,7 +598,10 @@ class Draft{
     this.state.actors[slot]={prepared:true,remainingDelay:a.remainingDelay,...(a.pose?{pose:{...a.pose}}:{})};
     this.draw(slot,dest.field10,true);
     const g=this.footprint(slot),pos=offsetToTile(this.grid,this.sec.prefixValues[slot]);
-    if(!g.width||!g.height||pos.x+g.width>this.grid.width||pos.y+g.height>this.grid.height)
+    // @207AE..2082B copies C2xx geometry unchanged; no nonzero
+    // footprint requirement. Some original follower GFs use 0×0,
+    // and the shared occupancy/path services already accept it.
+    if(pos.x+g.width>this.grid.width||pos.y+g.height>this.grid.height)
       throw new Error('Original recruited footprint outside map');
     r.field08=3;validateChnaParty(p);
     this.events.push({kind:'party',opcode:0x43,id,slot,words:[id,behavior]});
@@ -706,7 +709,12 @@ class Draft{
         live.prepared=true;
         break;
       }
-      case 0x29:this.scriptLeadDraw(undefined,a);break;
+      case 0x29:
+        // @20154 writes A801, then calls 27F48. @20450 clears
+        // A741 (party ID), not A801/AB81. @2FFC3 copied A801
+        // to slot4 B609 already: the direction registers are
+        // independent until @20546 restores B609 into A801.
+        this.scriptLeadDraw(undefined,a,true);break;
       case 0x55:{
         const from=this.scriptSelect(a,slot),to=this.scriptSelect(b,slot);
         if(from===undefined||to===undefined)throw new Error('CHNA facing lookup fallback not migrated');

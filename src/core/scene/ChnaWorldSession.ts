@@ -23,7 +23,7 @@ export class ChnaWorldSession{
   private screenLayers:ScreenTextLayer[]=[];
 
   constructor(private readonly runtime:MapwWorldRuntime,private readonly source:MapwWorldState,
-    chapters:ReadonlyMap<number,ChapterScripts>,script:ScriptState,seed:{player?:ChnaLeadPose;camera?:{x:number;y:number};sweepPhase?:number;packedSweeps?:true;controls?:MapwWorldState['chnaControls'];elapsedSubtick?:number;worldSubtick?:number;paletteEffects?:true;party?:MapwWorldState['chnaParty'];presentation?:MapwWorldState['chnaPresentation'];mediaState?:{mode:number;currentCode:number;acceptedCode:number};loadMovie?:(id:number)=>Uint8Array;loadMapImages?:(id:number)=>MapImageArchive;resetDisplayResources?:()=>void;screenTextStyle?:ScreenTextStyle;instructionLimit?:number}={}){
+    private readonly chapters:ReadonlyMap<number,ChapterScripts>,script:ScriptState,seed:{player?:ChnaLeadPose;camera?:{x:number;y:number};sweepPhase?:number;packedSweeps?:true;controls?:MapwWorldState['chnaControls'];elapsedSubtick?:number;worldSubtick?:number;paletteEffects?:true;party?:MapwWorldState['chnaParty'];presentation?:MapwWorldState['chnaPresentation'];mediaState?:{mode:number;currentCode:number;acceptedCode:number};loadMovie?:(id:number)=>Uint8Array;loadMapImages?:(id:number)=>MapImageArchive;resetDisplayResources?:()=>void;screenTextStyle?:ScreenTextStyle;instructionLimit?:number}={}){
     const request=source.pendingScript;if(!request||request.scene!==source.entryId||request.slot<5&&request.cause!=='system'&&request.cause!=='region')
       throw new Error('Original CHNA request required');
     const initial=cloneScriptState(script);
@@ -306,7 +306,7 @@ export class ChnaWorldSession{
       randomCursor:this.machine.randomCursor};
     const random=this.runtime.scriptRandom(state);
     if(!random)throw new Error('Original battle RNG required');
-    const b=new ChnaBattleSession(e,state,s,random.stream,resources,this.runtime);
+    const b=new ChnaBattleSession(e,state,s,random.stream,resources,this.runtime,this.chapters);
     this.staged=state;this.combat=b;this.combatPhase='running';
     const geometry=b.battleEntryGeometry;
     if(geometry?.evacuated.length)this.history.push({kind:'battle-entry-geometry',encounter:e.encounterId,geometry});

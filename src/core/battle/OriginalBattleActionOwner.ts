@@ -42,7 +42,8 @@ export function originalBattleHitTargets(s:BattleActionState):number[]{
  * (not a successful phase-zero return). The area release clears
  * bit26 only on active, non-80000h slots; a direct target decrements
  * its own seeded 10419 reference count, saturating at zero.
- * Target sentinel and bit28 skip paths leave locks untouched.
+ * Target sentinel and CLEAR bit28 paths leave locks untouched.
+ * A set bit28 is consumed before releasing the actual lock bank.
  */
 export function originalBattleReturnCleanup(source:BattleActionState,action:ActionDefinition):BattleActionState{
  const s=structuredClone(source),a=actor(s,s.currentSlot);
@@ -50,9 +51,9 @@ export function originalBattleReturnCleanup(source:BattleActionState,action:Acti
  a.phaseWord&=65535;
  a.flags=(a.flags&0xd168001f)>>>0;
  a.actionBits=(a.actionBits&0xfdffffff)>>>0;
- if(s.targetSlot===BATTLE_TARGET_NONE||s.targetSlot===65535||a.flags&0x10000000)return s;
- if(s.targetSlot===BATTLE_TARGET_PARTY||s.targetSlot===BATTLE_TARGET_ENEMIES){
-   if(!(action.flags&0x00080000))throw new Error('Original area lock cleanup requires scheduling flag');
+ if(s.targetSlot===BATTLE_TARGET_NONE||s.targetSlot===65535||!(a.flags&0x10000000))return s;
+ a.flags=(a.flags&0xefffffff)>>>0;
+ if(action.flags&0x00080000||s.targetSlot===BATTLE_TARGET_PARTY||s.targetSlot===BATTLE_TARGET_ENEMIES){
    for(const t of s.actors)if(t.flags&0x80000000&&!(t.flags&0x80000))t.flags=(t.flags&0xfbffffff)>>>0;
  }else{
    const t=actor(s,s.targetSlot);

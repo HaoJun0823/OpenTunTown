@@ -1,5 +1,6 @@
 import {supportsStatusClearHit,supportsPhysicalStatusHit} from './BattleStatus.js';
 import {resolveStockHitSequence} from './StockHitSequence.js';
+import {executePhase15Stock,type Phase15StockContext,type Phase15StockExecution} from './Phase15Stock.js';
 import {isReviewedFieldEncounter} from './FieldEncounterScope.js';
 import {projectWithdrawal,type RetreatPlan,type WithdrawalTransition} from './EnemyWithdrawal.js';
 import {exchangeInventory,validateInventory,type ItemStack} from '../item/InventoryExchange.js';
@@ -44,6 +45,7 @@ export interface BattleAction{
   sharedSkillUse?:{skillId:number;name:string;actionId:number;mpBefore:number;mpAfter:number};
   partySkillUse?:{skillId:8|9|10|11;name:string;actionId:number;mpBefore:number;mpAfter:number};
   partyItemUse?:{itemId:number;name:string;actionId:number;before:number;after:number};
+  phase15?:Phase15StockExecution;
   decision?:EnemyDecision;stockUse?:{itemId:number;name:string;actionId:number;before:number;after:number};
 }
 export interface BlockedEnemyTurn{actor:string;decision:EnemyDecision;reason:string}
@@ -330,7 +332,7 @@ export class BattleRuntime{
     if(!target||!alive(target))throw new Error('Invalid enemy target');
     return this.attack(source,target,this.rng.fork());
   }
-  useSharedStock(items:ItemCatalog,id:number,targetKey:string,skill:boolean):BattleAction{
+  private prepareSharedStock(items:ItemCatalog,id:number,targetKey:string,skill:boolean){
     if(!this.sharedOrdinary)throw new Error('Shared stock action needs shared battle mode');
     const r=this.readyActors(),source=this.party.find(a=>a.key===r.party);
     if(!source)throw new Error('No ready original party actor');
@@ -353,12 +355,44 @@ export class BattleRuntime{
       throw new Error('Original skill or carried item unavailable');
     const bag=skill?undefined:exchangeInventory(this.inventory!,id,0);
     if(!skill&&!bag)throw new Error('Original carried item missing');
-    const sequence=resolveStockHitSequence(source,area?this.enemies:[target!],normalized,this.rng,this.counters,
-      t=>!area||alive(t)&&!(t.flags&0x80000),
-      (caster,t,draft)=>area?{sourceProtected:!!caster.formationBack&&this.party.some(a=>alive(a)&&!a.formationBack),
-        targetProtected:!!t.formationBack&&draft.some(a=>alive(a)&&!a.formationBack)}:this.formation(caster,t));
-    const {random:rng,counters,source:caster}=sequence,
-      hits=sequence.hits.map(h=>({target:sequence.targets[h.index].key,result:h.result}));
+    return {source,item,action,area,normalized,revival,target,count,mp,cost,bag};
+  }
+  /** Discover only original stock selections that pass the same
+   * numerical/roster/MP checks as the executor. Geometry and GF
+   * dependencies can still stop the explicit experimental action. */
+  phase15StockChoices(items:ItemCatalog){
+    const source=this.party.find(a=>a.key===this.readyActors().party);
+    if(!source)return [];
+    const choices:{id:number;name:string;skill:boolean;target:string;actionId:number;mpCost:number}[]=[];
+    for(const [skill,ids] of [[true,source.skills??[]],[false,(this.inventory??[]).map(x=>x.id)]] as const){
+      for(const id of new Set(ids)){
+        if(!id||id===6)continue;
+        let item,action;
+        try{item=items.definition(id);action=this.catalog.action(item.fields[4]);}catch{continue;}
+        if(action.animation!==15||!action.basePower||action.flags&0x20000)continue;
+        const keys=action.flags&0x10000000?['FALL']:[...this.party,...this.enemies].filter(alive).map(a=>a.key);
+        for(const target of keys){
+          try{this.prepareSharedStock(items,id,target,skill);}
+          catch{continue;}
+          choices.push({id,name:item.name,skill,target,actionId:action.id,mpCost:skill?action.flags&65535:0});
+        }
+      }
+    }
+    return choices;
+  }
+  useSharedStock(items:ItemCatalog,id:number,targetKey:string,skill:boolean,phase15?:Phase15StockContext):BattleAction{
+    const {source,item,action,area,normalized,revival,target,count,mp,cost,bag}=this.prepareSharedStock(items,id,targetKey,skill);
+    // A selected original phase15 action executes INSTEAD OF the
+    // ordinary numerical shortcut. Only one source of HP/RNG writes.
+    const q=phase15?executePhase15Stock(phase15,action,source,target,[...this.party,...this.enemies],this.rng,this.counters,area):
+      (()=>{
+        const sequence=resolveStockHitSequence(source,area?this.enemies:[target!],normalized,this.rng,this.counters,
+          t=>!area||alive(t)&&!(t.flags&0x80000),
+          (caster,t,draft)=>area?{sourceProtected:!!caster.formationBack&&this.party.some(a=>alive(a)&&!a.formationBack),
+            targetProtected:!!t.formationBack&&draft.some(a=>alive(a)&&!a.formationBack)}:this.formation(caster,t));
+        return {...sequence,hits:sequence.hits.map(h=>({target:sequence.targets[h.index].key,result:h.result})),execution:undefined};
+      })();
+    const {random:rng,counters,source:caster,hits}=q;
     if(!hits.length)throw new Error('No eligible original stock targets');
     this.assertStatusCapacity(hits);
     Object.assign(source,caster);
@@ -372,6 +406,7 @@ export class BattleRuntime{
     if(skill)source.mp=mp!-cost;else this.inventory=bag!;
     this.rng=rng;this.counters=counters;
     this.pending={source:source.key,target:targetKey,result:hits[0].result,...(area?{areaHits:hits}:{}),
+      ...(q.execution?{phase15:q.execution}:{}),
       ...(skill?{sharedSkillUse:{skillId:id,name:item.name,actionId:action.id,mpBefore:mp!,mpAfter:mp!-cost}}:
       {partyItemUse:{itemId:id,name:item.name,actionId:action.id,before:count,after:count-1}})};
     this.count++;return structuredClone(this.pending);

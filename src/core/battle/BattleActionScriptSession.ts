@@ -16,6 +16,9 @@ export interface BattleActionOwners{
  cleanup?:(state:BattleActionState)=>BattleActionOwnerResult;
  /** Same actual one-based WAV resource contract as field CHNA49. */
  sampleInfo?:(id:number)=>{dataBytes:number};
+ /** The actual formal bank must not silently discard an unbound
+  * GF target as a harmless scratch-slot write. */
+ requireBoundAnimations?:boolean;
 }
 type Pending=Extract<BattleActionStep,{kind:BattleActionRequest}>;
 export class BattleActionScriptSession{
@@ -37,6 +40,8 @@ export class BattleActionScriptSession{
      command:(op,args)=>{
        if(op===0x1c||op===0x56){
          if(args.length!==(op===0x1c?2:1))throw new Error('Invalid original combat GF operands');
+         if(this.owners.requireBoundAnimations&&!this.state.actors.some(a=>op===0x1c&&args[0]===65535?a.slot===this.state.currentSlot:a.id===args[0]))
+           throw new Error('Original phase15 GF target not bound to formal live slot');
          this.accept(runtime.animation(this.state,args[0],op===0x1c?args[1]:undefined),args);
          return 'Original combat GF cursor';
        }

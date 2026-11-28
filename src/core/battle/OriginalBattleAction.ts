@@ -247,9 +247,7 @@ export class OriginalBattleActionRuntime{
           // 326E9 -> 33B3F: ordinary cleanup only. The native
           // special marker selects phase21 and other side effects.
           setVariant(a,2);
-          if(a.actionBits&0x08000000||a.flags&0x10000000||
-             s.targetSlot!==65535&&s.targetSlot!==BATTLE_TARGET_NONE&&
-             (s.targetSlot===BATTLE_TARGET_PARTY||s.targetSlot===BATTLE_TARGET_ENEMIES||s.actors.some(t=>t.slot===s.targetSlot&&t.targetLocks!==undefined)))
+          if(a.actionBits&0x08000000||a.flags&0x10000000)
             return request('cleanup-required','after-cleanup');
           // The no-target-lock/no-special branch exits 33B3F
           // after these three writes. Other target lock effects

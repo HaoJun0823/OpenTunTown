@@ -1,6 +1,8 @@
 import type {BattleEntryGeometry,BattleEvacuationReturn,EvacuatedActor} from '../battle/BattleEntryGeometry.js';
 import {BattleRuntime,alive,type BattlePartyInput} from '../battle/BattleRuntime.js';
 import type {BattleCatalog,EncounterDefinition} from '../battle/BattleCatalog.js';
+import type {ChapterScripts} from '../script/ChapterScripts.js';
+import type {Phase15StockContext} from '../battle/Phase15Stock.js';
 import type {BattleSettlement} from '../battle/BattleSettlement.js';
 import {calculateEquipment,type ItemCatalog,type StatTriplet} from '../item/ItemCatalog.js';
 import {insertSkillSlot} from '../battle/SkillSlots.js';
@@ -24,7 +26,8 @@ export function readOrdinaryBattleRegisters(sm:Uint8Array):OrdinaryBattleRegiste
   return {slots:Array.from({length:5},(_,i)=>({gaugeCap:w(0x63619+4*i),evadeWord:w(0x65879+4*i),
     runtimeFlags:w(0x5fdd9+4*i),persistentFlags:w(0x6d899+4*i),...(w(0x67499+4*i)?{statusGuard:w(0x67499+4*i)}:{})})),enemyGaugeCap:w(0x63619+5*4)};
 }
-export interface SharedBattleResources{catalog:BattleCatalog;items:ItemCatalog;registers:OrdinaryBattleRegisters}
+export interface SharedBattleResources{catalog:BattleCatalog;items:ItemCatalog;registers:OrdinaryBattleRegisters;
+  partyBattleAnimations?:ReadonlyMap<number,number>}
 export interface OrdinaryRestorePlan{
   sceneId:number;encounterId:number;party:ChnaPartyState;settlement:BattleSettlement;
   positions:number[];direction:number;capturedControl:number;
@@ -51,9 +54,13 @@ export class ChnaBattleSession{
   private readonly entryGeometry?:BattleEntryGeometry;
   private readonly mapSweeps:BattleMapSweepSummary[]=[];
   private readonly originalRequest:BattleRequest;
+  private readonly phase15Seed:{world:MapwWorldState;script:ScriptState;stream:Uint8Array;partyGF?:ReadonlyMap<number,number>};
+  private phase15Script:ScriptState;
+  private lastNativeAction?:{actionId:number;callbacks:number;frames:number;hits:number};
   get request(){return structuredClone(this.originalRequest);}
 
-  constructor(request:BattleRequest,state:MapwWorldState,script:ScriptState,stream:Uint8Array,resources:SharedBattleResources,private readonly worldRuntime?:MapwWorldRuntime){
+  constructor(request:BattleRequest,state:MapwWorldState,script:ScriptState,stream:Uint8Array,resources:SharedBattleResources,private readonly worldRuntime?:MapwWorldRuntime,
+    private readonly chapters?:ReadonlyMap<number,ChapterScripts>){
     const p=state.chnaParty,c=state.chnaControls;
     if(request.special||request.sceneId!==state.entryId||!state.pendingScript||!p||!c||
        !state.chnaLead||!state.leader||state.chnaTemporaryLead||state.chnaLeadHidden||
@@ -72,6 +79,8 @@ export class ChnaBattleSession{
       throw new Error('Original invalid entry roster');
     this.originalRequest=structuredClone(request);this.originalParty=structuredClone(p);this.capturedControl=c.control;
     this.items=resources.items;
+    this.phase15Seed={world:state,script:structuredClone(script),stream:stream.slice(),partyGF:resources.partyBattleAnimations};
+    this.phase15Script=structuredClone(script);
     const enc=resources.catalog.encounter(request.encounterId);this.encounter=enc;
     const input:BattlePartyInput={
       party:[{id:p.slots[4].id}],followers:p.slots.slice(0,p.count).map(s=>({entityId:s.id})),
@@ -123,6 +132,53 @@ export class ChnaBattleSession{
   enemy(){return this.engine.actEnemy(this.items);}
   item(id:number,target:string){return this.engine.useSharedStock(this.items,id,target,false);}
   skill(id:number,target:string){return this.engine.useSharedStock(this.items,id,target,true);}
+  /** Explicit formal phase15 route. The original action body, actual
+   * numeric owner and staged map callbacks run before the existing
+   * stock commit; never call item()/skill() again on success.
+   * Until full native timing is installed the ordinary methods
+   * remain a separately named compatibility path. No fallback. */
+  get lastPhase15Action(){return this.lastNativeAction?{...this.lastNativeAction}:undefined;}
+  phase15StockChoices(){
+    if(!this.worldRuntime||!this.chapters||!this.phase15Seed.partyGF||!this.mapDraft)return [];
+    const s=this.snapshot;
+    if(s.statusEffects?.length||s.party.some(a=>a.statusBits)||s.enemies.some(a=>a.statusBits))return [];
+    return this.engine.phase15StockChoices(this.items);
+  }
+  scriptedStock(id:number,target:string,skill:boolean){
+    const seed=this.phase15Seed;
+    if(!this.worldRuntime||!this.chapters||!seed.partyGF||!this.mapDraft)
+      throw new Error('Original phase15 formal resource owner unavailable');
+    const source=this.snapshot;
+    if(source.statusEffects?.length||source.party.some(a=>a.statusBits)||source.enemies.some(a=>a.statusBits))
+      throw new Error('Original phase15 active effect pool timing not migrated');
+    let draft=this.mapDraft;
+    const summaries:BattleMapSweepSummary[]=[];
+    const script={...structuredClone(this.phase15Script),inventory:source.inventory!.map(x=>({...x})),
+      flags:draft.state.globals.flags.slice(),variables:draft.state.globals.variables.slice()};
+    const geometry=this.worldRuntime.battleActionContext(draft.state,this.encounter,seed.partyGF,this.entryGeometry?.camera);
+    const entry=seed.world.world.entry(seed.world.entryId);
+    const context:Phase15StockContext={...geometry,chapters:this.chapters,sceneId:entry.id,sceneChapter:entry.headerByte14,
+      activeChapter:seed.world.activeChapter,script,randomStream:seed.stream,
+      partyDirection:this.encounter.partyDirection,enemyDirection:this.encounter.enemyDirection,
+      partyAnchor:this.encounter.rawHeader[4],enemyAnchor:this.encounter.rawHeader[5],
+      mapFrame:cursor=>{
+        if(this.mapSweeps.length+summaries.length>=100000)throw new Error('Original battle MAPW journal budget exceeded');
+        const before=draft.state.globals,q=this.worldRuntime!.battleMapSweep(draft,cursor);
+        if(JSON.stringify(q.draft.state.globals.flags)!==JSON.stringify(before.flags)||
+           JSON.stringify(q.draft.state.globals.variables)!==JSON.stringify(before.variables))
+          throw new Error('Original phase15 simultaneous MAPW/CHNA register writes not migrated');
+        draft=q.draft;summaries.push(q.summary);return draft.state.randomCursor!;
+      }};
+    const action=this.engine.useSharedStock(this.items,id,target,skill,context);
+    const result=action.phase15!;
+    this.phase15Script=structuredClone(result.script);
+    this.mapDraft={...draft,state:{...draft.state,randomCursor:this.snapshot.rngCursor,
+      globals:{...draft.state.globals,flags:result.script.flags.slice(),variables:result.script.variables.slice()},
+      ...(result.state.palette?{chnaPalette:structuredClone(result.state.palette)}:{})}};
+    this.mapSweeps.push(...summaries);
+    this.lastNativeAction={actionId:result.actionId,callbacks:result.callbacks,frames:result.frames.length,hits:result.state.numeric!.hits.length};
+    return action;
+  }
   complete(){return this.engine.complete();}
   result(){return this.engine.settlement();}
   /** @1F9B1 / @20F5A use original live lookup after inverse

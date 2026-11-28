@@ -74,17 +74,25 @@ function render(){
   if(!layers.some(l=>l.panel))button(auto?'暂停自动更新':'连续更新（预览）',()=>{auto=!auto;});
  }else if(e?.kind==='choice'){auto=false;e.options.forEach((o,i)=>button(o.label,()=>session!.advance(i)));}
  else if(e?.kind==='battle'){
-  auto=false;message.push('原战斗 '+e.encounterId+' · 数值界面（未合并完整战斗动画）');
+  auto=false;message.push('原战斗 '+e.encounterId+' · 数值界面 / 原动作脚本实验入口（尚非完整战斗动画）');
   const b=session.battle;
   if(!b)button('进入战斗',()=>{session!.beginBattle();});
   else{
    const v=b.snapshot;
    message.push([...v.party,...v.enemies].filter(a=>a.active).map(a=>a.key+' / '+a.entityId+' HP '+a.hp).join(' · '));
+   const native=b.lastPhase15Action;
+   if(native)message.push('最近原动作 '+native.actionId+' · '+native.callbacks+'次续接 / '+native.frames+'个GF帧 / '+native.hits+'次命中');
    if(v.blocked)message.push(v.blocked.reason);
    else if(v.outcome)button('执行原战果续演',()=>session!.resumeBattle());
    else if(v.ready.party){
     for(const a of v.enemies.filter(alive))button('攻击 '+a.entityId,()=>{b.attack(a.key);b.complete();});
-    // Item/skill menus await original PDA selection migration.
+    // Experimental, explicit original phase15 route. Labels use
+    // the actual item directory; no scene, skill or actor allowlist.
+    for(const c of b.phase15StockChoices()){
+      const label=c.target==='FALL'?'全体敌方':c.target;
+      button('原动作 '+c.name+' → '+label+(c.skill?'（MP '+c.mpCost+'）':''),()=>{b.scriptedStock(c.id,c.target,c.skill);b.complete();});
+    }
+    // The original PDA/menu and real frame pacing are still pending.
    }else if(v.ready.enemy)button('执行敌方行动',()=>{const q=b.enemy();if(q.kind!=='blocked')b.complete();});
    else button('推进计量槽',()=>{b.advance(10000);});
   }

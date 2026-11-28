@@ -10,6 +10,8 @@ import {BATTLE_TARGET_PARTY,BATTLE_TARGET_ENEMIES,BATTLE_TARGET_NONE} from '../s
 import {newHitActor,resolveStockHit} from '../src/core/battle/PhysicalHit.js';
 import {OriginalRandom} from '../src/core/battle/OriginalRandom.js';
 import {resolveStockHitSequence} from '../src/core/battle/StockHitSequence.js';
+import {executePhase15Stock,nativeCombatSlot,numericHitProfile,type Phase15StockContext} from '../src/core/battle/Phase15Stock.js';
+import type {RuntimeActor} from '../src/core/battle/BattleRuntime.js';
 const frame:AnimationFrame={spriteId:1,frameIndex:0,frameWord:0,flipX:false,offsetX:0,offsetY:0,tileOffsetX:0,tileOffsetY:0,footprintWidth:1,footprintHeight:1};
 const grid={width:24,height:12,dataOffset:20,cells:new Uint32Array(288)};
 const at=(x:number,y:number)=>20+4*(y*24+x);
@@ -186,10 +188,14 @@ describe('Native phase15 callback consumers',()=>{
  });
  it('cleanup decrements a direct lock, honors sentinels, and clears only eligible area lock bits',()=>{
    const s=numericSeed();s.actors[0].phaseWord=0x00030201;s.actors[1].targetLocks=2;
-   const q=originalBattleReturnCleanup(s,stockAction());
+   expect(originalBattleReturnCleanup(s,{...stockAction(),flags:0x80000000}).actors[1].targetLocks).toBe(2);
+   s.actors[0].flags=0x90000000;
+   const q=originalBattleReturnCleanup(s,{...stockAction(),flags:0x80000000});
    expect(q.actors[0].phaseWord).toBe(0x201);expect(q.actors[1].targetLocks).toBe(1);
+   expect(q.actors[0].flags&0x10000000).toBe(0);
+   expect(originalBattleReturnCleanup(q,{...stockAction(),flags:0x80000000}).actors[1].targetLocks).toBe(1);
    s.targetSlot=BATTLE_TARGET_NONE;expect(originalBattleReturnCleanup(s,stockAction()).actors[1].targetLocks).toBe(2);
-   s.targetSlot=BATTLE_TARGET_PARTY;s.actors[0].flags=0x84000000;s.actors[1].flags=0x84080000;
+   s.targetSlot=BATTLE_TARGET_PARTY;s.actors[0].flags=0x94000000;s.actors[1].flags=0x84080000;
    const area=originalBattleReturnCleanup(s,stockAction(true));
    expect(area.actors[0].flags&0x04000000).toBe(0);expect(area.actors[1].flags&0x04000000).toBe(0x04000000);
    s.actors[0].actionBits=0x08000000;expect(()=>originalBattleReturnCleanup(s,stockAction(true))).toThrow();
@@ -234,5 +240,42 @@ describe('Native combat presentation registers',()=>{
    expect(m.presentation.sounds).toEqual([{kind:'play',id:2,parameter:7},{kind:'stop',id:2}]);
    const missing=new BattleActionScriptSession(rt,stockAction(),chapters([0x49,2,7,end]),s,createScriptState(),4,2,10);
    expect(missing.run().kind).toBe('stopped');expect(missing.presentation.sounds.length).toBe(0);
+ });
+});
+
+function bridgeFixture(words:number[]){
+ const s=numericSeed(),r=stockAction();
+ const roster:RuntimeActor[]=s.actors.map((a,i)=>({...s.numeric!.profiles[i].actor,key:i?'E0':'P2',
+   side:i?'enemy':'party',slot:i?0:2,...(i?{sceneEntityIndex:6}:{sourceSlot:4}),entityId:a.id,
+   entityType:0,active:true,gaugeRate:8,gaugeCap:999,positionOffset:a.position}));
+ const context:Phase15StockContext={runtime:new OriginalBattleActionRuntime(catalog([0xfa,1,0x444f,0xffff]),grid,()=>{}),
+   chapters:chapters(words),sceneId:4,sceneChapter:2,activeChapter:10,script:createScriptState(),
+   seed:a=>({...s.actors.find(x=>x.slot===nativeCombatSlot(a))!,screenX:12,screenY:34}),
+   partyDirection:6,enemyDirection:4,partyAnchor:s.partyAnchor,enemyAnchor:s.enemyAnchor,screenOrigin:{x:0,y:0},randomStream:stream};
+ return {s,r,roster,context};
+}
+describe('Formal native phase15 stock bridge',()=>{
+ it('runs one FA hit and strips temporary live slot identity from numeric commit results',()=>{
+   const {s,r,roster,context}=bridgeFixture([0x5b,0x5c,end]),before=structuredClone(roster);
+   const q=executePhase15Stock(context,r,roster[0],roster[1],roster,new OriginalRandom(stream),s.numeric!.counters,false);
+   expect(q.hits.length).toBe(1);expect(q.hits[0].target).toBe('E0');
+   expect(q.hits[0].result.target).toEqual(numericHitProfile(q.hits[0].result.target));
+   expect((q.hits[0].result.target as Partial<RuntimeActor>).slot).toBe(undefined);
+   expect(q.random.cursor).toBe(4);expect(q.hits[0].result.target.shownHp).toBe(14);
+   expect(q.execution.state.actors[0].flags&0x10000000).toBe(0);
+   expect(q.execution.state.actors[1].flags&0x04000000).toBe(0);
+   expect(q.execution.state.actors[0].variant).toBe(2);expect(q.execution.state.actors[0].cursor).toBe(undefined);
+   expect(q.execution.state.actors[0].screenX).toBe(12);expect(roster).toEqual(before);
+ });
+ it('refuses missing explicit GF target and leaves numeric roster/RNG unchanged',()=>{
+   const {s,r,roster,context}=bridgeFixture([0x1c,12345,1,0x5b,end]),before=structuredClone(roster),random=new OriginalRandom(stream);
+   expect(()=>executePhase15Stock(context,r,roster[0],roster[1],roster,random,s.numeric!.counters,false)).toThrow();
+   expect(roster).toEqual(before);expect(random.cursor).toBe(0);
+ });
+ it('refuses mismatched slot geometry and unsupported phase without precomputing damage',()=>{
+   const {s,r,roster,context}=bridgeFixture([0x5b,end]),random=new OriginalRandom(stream);
+   expect(()=>executePhase15Stock({...context,seed:a=>({...context.seed(a),slot:99})},r,roster[0],roster[1],roster,random,s.numeric!.counters,false)).toThrow();
+   expect(()=>executePhase15Stock(context,{...r,animation:11},roster[0],roster[1],roster,random,s.numeric!.counters,false)).toThrow();
+   expect(random.cursor).toBe(0);
  });
 });

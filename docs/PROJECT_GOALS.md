@@ -194,3 +194,14 @@ StockHitSequence已被正式共享party stock数值服务复用，
 754核心测试、990依赖零违规、47固定战斗结算通过。
 8数值效果及1诊断actor绑定阻塞。无DOS差分，不宣称63场
 战斗胜利或正式播放器已经使用新动作时序。详见 MIGRATION-118.md。
+
+
+## Batch 119 正式 phase15 战斗动作接入
+
+原GF映射表/正式交换槽与数值bank、原FA真实命中、暂存MAPW/RNG、
+33B3F bit28锁语义修正、335B6有界screen restore/variant reset，
+显式scriptedStock与Web实验入口。11正式原技能动作、16命中独立
+复核、422回调803 GF帧、3真实CHNA战斗胜利并提交。757核心、
+1009依赖零违规、47固定普通战斗通过。仍为bounded positive-power
+stock，旧物理/敌方/普通stock保持原数值路径；无完整2FBC1/30D6F、
+状态池并发及浏览器逐帧战斗，6 D不变。详见 MIGRATION-119.md。

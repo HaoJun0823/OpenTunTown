@@ -6,6 +6,9 @@ import {firstRegionCell,readSceneTriggers,containsTile,type TriggerRegion} from 
 import {projectSharedRetreatPath,type RetreatPlan} from '../battle/EnemyWithdrawal.js';
 import {originalEvacuationCandidate,replayOriginalBattleEntry,replayOriginalEvacuationReturn,type BattleEntryGeometry,type BattleEvacuationReturn,type EntryGeometryActor,type FormationAnchor,type EvacuatedActor} from '../battle/BattleEntryGeometry.js';
 import type {EncounterDefinition} from '../battle/BattleCatalog.js';
+import {OriginalBattleActionRuntime,type BattleActionActor} from '../battle/OriginalBattleAction.js';
+import type {RuntimeActor} from '../battle/BattleRuntime.js';
+import {nativeCombatSlot} from '../battle/Phase15Stock.js';
 import type {WaveInfo} from '../resource/WaveArchive.js';
 import type {OrdinaryRestorePlan,OrdinaryDefeatPlan} from './ChnaBattleSession.js';
 import {restoreBattleClockControl} from '../time/WorldRecoveryClock.js';
@@ -1263,6 +1266,42 @@ export class MapwWorldRuntime {
   /** Isolated native 2FD50/2FF41 entry geometry. Use the actual
    * entry projection, ORC formation anchors, and camera registers.
    * No exploration record or combat profile is changed here. */
+  /** Actual formal encounter bank, after native five-slot swaps.
+   * @21A7D selects party GF from EXE data, @2F641 enemy GF from
+   * ORC. @2FEF7 sets variant2/direction. This is a bounded restart
+   * of the GF cursor for an explicit stock action, not the full
+   * continuous native combat scheduler. */
+  battleActionContext(state:MapwWorldState,encounter:EncounterDefinition,partyGF:ReadonlyMap<number,number>,camera?:{x:number;y:number}){
+    const e=state.world.entry(state.entryId),grid=this.res.loadGrid(e);
+    const screenOrigin=camera??{x:encounter.rawHeader[7],y:encounter.rawHeader[8]};
+    const runtime=new OriginalBattleActionRuntime(this.res.animations,grid,this.res.validateFrame);
+    const seed=(a:RuntimeActor):BattleActionActor=>{
+      const slot=nativeCombatSlot(a),sourceSlot=a.side==='party'?a.sourceSlot!:slot;
+      const record=e.entities.records[sourceSlot];
+      const id=a.entityId,animation=a.side==='party'?partyGF.get(id):encounter.bindings[a.slot]?.definition.animation;
+      if(!animation||!record||a.side==='enemy'&&record.field00!==id||
+         a.side==='party'&&sourceSlot!==4&&record.field00!==id)
+        throw new Error('Original phase15 GF/live binding missing');
+      const position=a.positionOffset,pos=offsetToTile(grid,position),direction=a.side==='party'?encounter.partyDirection:encounter.enemyDirection;
+      const old=a.side==='party'&&sourceSlot===4?state.chnaLead?.frame:state.actors[sourceSlot]?.pose;
+      const initial:AnimationFrame=old?{...old}:{spriteId:record.field00,frameWord:record.field02,frameIndex:record.field02&1023,
+        flipX:!!(record.field02&0x8000),offsetX:record.signed05,offsetY:record.signed04,
+        footprintWidth:record.field06>>>8,footprintHeight:record.field06&255,tileOffsetX:0,tileOffsetY:0};
+      const variant=a.hp<=(a.maxHp>>>2)?7:2;
+      const step=this.res.animations.battleStep(animation,variant,direction,initial,{phaseWord:0,movementWord:1});
+      this.res.validateFrame(step.cursor.frame);
+      if(step.cursor.frame.tileOffsetX||step.cursor.frame.tileOffsetY||step.sounds.length||
+         step.battleRegisters?.tint||step.battleRegisters?.linkedScreen?.length)
+        throw new Error('Original phase15 idle GF seed needs unprojected entry effects');
+      return {slot,id,type:a.entityType,position,target:position,home:position,direction,animation,variant,
+        phaseWord:step.battleRegisters!.phaseWord,movementWord:step.battleRegisters!.movementWord,
+        flags:(a.flags|step.cursor.flags)>>>0,hp:a.hp,maxHp:a.maxHp,frame:step.cursor.frame,cursor:step.cursor,
+        screenX:(pos.x-screenOrigin.x)*8,screenY:(pos.y-screenOrigin.y)*8,targetLocks:0,
+        actionKind:0,actionBits:0,actionWord:0};
+    };
+    return {runtime,seed,screenOrigin:{...screenOrigin},sampleInfo:this.res.sampleInfo,
+      palette:state.chnaPalette?structuredClone(state.chnaPalette):undefined};
+  }
   battleEntryGeometry(state:MapwWorldState,encounter:EncounterDefinition):BattleEntryGeometry|undefined{
     const e=state.world.entry(state.entryId),p=state.chnaParty,lead=state.chnaLead;
     if(!p||!lead||!state.leader)throw new Error('Original entry geometry requires party and lead');

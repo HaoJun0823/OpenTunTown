@@ -15,6 +15,7 @@ import {GrowthCatalog} from '../battle/GrowthCatalog.js';
 import {ItemCatalog} from '../item/ItemCatalog.js';
 import {readOriginalLeData} from '../resource/OriginalLeData.js';
 import {readOriginalLookupScratch} from './OriginalLookupScratch.js';
+import {readPartyBattleAnimations} from '../battle/PartyBattleAnimations.js';
 import {readOriginalInputRegisters,type OriginalInputRegisters} from './OriginalInputRegisters.js';
 import type {OriginalLookupScratch} from './OriginalEntityLookup.js';
 import {readOriginalScriptRegisters,SM_BASE,SM_LENGTH} from '../save/DosSave.js';
@@ -82,7 +83,7 @@ export class OriginalGameResources{
       validateFrame:f=>this.frame(f.spriteId,f.frameIndex),frameSize:f=>this.frame(f.spriteId,f.frameIndex),randomStream:readRandomStream(exe),
       sampleInfo:id=>{if(!waves)throw new Error('Original WAV.LSK required');return waves.sample(id).info;},
       recruitment:(id,override)=>recruitment.profile(id,override)});
-    this.battleResources={catalog:new BattleCatalog(orc),items,registers:readOrdinaryBattleRegisters(this.initial)};
+    this.battleResources={catalog:new BattleCatalog(orc),items,registers:readOrdinaryBattleRegisters(this.initial),partyBattleAnimations:readPartyBattleAnimations(exe)};
     for(let i=0;i<=16;i++){const n=chapterFilename(i);if(files.has(n))this.chapters.set(i,new ChapterScripts(this.require(n)));}
     if(!this.chapters.has(1))throw new Error('Original CHNA1.EXE required');
   }

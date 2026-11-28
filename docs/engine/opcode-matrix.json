@@ -6,7 +6,7 @@
     "native_md5_reported": "6b3f44c0abdf064257c606786e427b8d",
     "audited_at_batch": 113,
     "native_sha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
-    "latest_partial_review_batch": 118
+    "latest_partial_review_batch": 119
   },
   "purpose": "Batch 113 current formal execution-route audit against actual TunTown.EXE tables and Batch112 source. No complete native closure certified.",
   "counts": {
@@ -79,7 +79,8 @@
     "Batch115 shared byte buffer/cursor, hidden slot4 and bounded slot190 path migration. P retained, source anchors refreshed.",
     "Batch116 adds 8 formal CHNA execution routes (106 partial, 13 decoded-only), 23 observed opcode addresses/40 scenarios, 64 synthetic only. No full native closure certified.",
     "Batch117 adds seven scoped phase15 battle action execution routes; 106 existing formal routes unchanged. 113 P / 6 D includes 7 independent scoped owners, not ordinary player integration.",
-    "Batch118 executes 63/72 actual phase15 script bodies in a bounded action owner; 8 numeric-effect blockers and 1 diagnostic live-slot binding blocker. The 106 existing formal and 7 scoped routes remain P, 6 D; no whole native closure certified."
+    "Batch118 executes 63/72 actual phase15 script bodies in a bounded action owner; 8 numeric-effect blockers and 1 diagnostic live-slot binding blocker. The 106 existing formal and 7 scoped routes remain P, 6 D; no whole native closure certified.",
+    "Batch119 installs all seven scoped battle-action handlers in an explicit bounded formal phase15 stock route; 106 existing formal + 7 specialized routes remain partial, not 113 certified full native closures. 6 decoded-only unchanged."
   ],
   "entries": [
     {
@@ -151,7 +152,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 840,
+          "line": 843,
           "anchor": "case 1:"
         }
       ],
@@ -201,12 +202,12 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1001,
+          "line": 1004,
           "anchor": "case 2:"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 51,
+          "line": 56,
           "anchor": "if([2,3,4,5,6].includes(op))"
         }
       ],
@@ -255,12 +256,12 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1001,
+          "line": 1004,
           "anchor": "case 3:"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 51,
+          "line": 56,
           "anchor": "if([2,3,4,5,6].includes(op))"
         }
       ],
@@ -309,12 +310,12 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1001,
+          "line": 1004,
           "anchor": "case 4:"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 51,
+          "line": 56,
           "anchor": "if([2,3,4,5,6].includes(op))"
         }
       ],
@@ -363,12 +364,12 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1001,
+          "line": 1004,
           "anchor": "case 5:"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 51,
+          "line": 56,
           "anchor": "if([2,3,4,5,6].includes(op))"
         }
       ],
@@ -417,12 +418,12 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1001,
+          "line": 1004,
           "anchor": "case 6:"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 51,
+          "line": 56,
           "anchor": "if([2,3,4,5,6].includes(op))"
         }
       ],
@@ -471,7 +472,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 943,
+          "line": 946,
           "anchor": "case 7:"
         }
       ],
@@ -519,7 +520,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 943,
+          "line": 946,
           "anchor": "case 8:"
         }
       ],
@@ -614,7 +615,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 840,
+          "line": 843,
           "anchor": "case 10:"
         }
       ],
@@ -791,7 +792,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1045,
+          "line": 1048,
           "anchor": "case 0x0e:"
         }
       ],
@@ -839,7 +840,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1950,
+          "line": 1989,
           "anchor": "chnaFrame(state:"
         }
       ],
@@ -930,7 +931,7 @@
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 66,
+          "line": 71,
           "anchor": "if([0x0b,0x0c,0x0d,0x11,0x18,0x19,0x1a].includes(op))"
         }
       ],
@@ -981,7 +982,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1042,
+          "line": 1045,
           "anchor": "case 0x12:"
         }
       ],
@@ -1029,7 +1030,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1042,
+          "line": 1045,
           "anchor": "case 0x13:"
         }
       ],
@@ -1120,7 +1121,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 847,
+          "line": 850,
           "anchor": "case 0x15:"
         }
       ],
@@ -1220,7 +1221,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 854,
+          "line": 857,
           "anchor": "case 0x17:"
         }
       ],
@@ -1363,7 +1364,7 @@
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 66,
+          "line": 71,
           "anchor": "if([0x0b,0x0c,0x0d,0x11,0x18,0x19,0x1a].includes(op))"
         }
       ],
@@ -1455,7 +1456,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 855,
+          "line": 858,
           "anchor": "case 0x1c:"
         }
       ],
@@ -1548,7 +1549,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1950,
+          "line": 1989,
           "anchor": "chnaFrame(state:"
         }
       ],
@@ -1748,7 +1749,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 909,
+          "line": 912,
           "anchor": "case 0x22:"
         }
       ],
@@ -1855,7 +1856,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 872,
+          "line": 875,
           "anchor": "case 0x24:"
         }
       ],
@@ -1955,7 +1956,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 943,
+          "line": 946,
           "anchor": "case 0x26:"
         }
       ],
@@ -2096,7 +2097,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 866,
+          "line": 869,
           "anchor": "case 0x29:"
         }
       ],
@@ -2234,7 +2235,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 943,
+          "line": 946,
           "anchor": "case 0x2c:"
         }
       ],
@@ -2284,7 +2285,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 943,
+          "line": 946,
           "anchor": "case 0x2d:"
         }
       ],
@@ -2334,7 +2335,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 943,
+          "line": 946,
           "anchor": "case 0x2e:"
         }
       ],
@@ -2384,7 +2385,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1020,
+          "line": 1023,
           "anchor": "case 0x2f:"
         }
       ],
@@ -2690,7 +2691,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1007,
+          "line": 1010,
           "anchor": "case 0x36:"
         }
       ],
@@ -2738,7 +2739,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1007,
+          "line": 1010,
           "anchor": "case 0x37:"
         }
       ],
@@ -2786,7 +2787,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1022,
+          "line": 1025,
           "anchor": "case 0x38:"
         }
       ],
@@ -2843,7 +2844,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1023,
+          "line": 1026,
           "anchor": "case 0x39:"
         }
       ],
@@ -2900,7 +2901,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1024,
+          "line": 1027,
           "anchor": "case 0x3a:"
         }
       ],
@@ -2957,7 +2958,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1025,
+          "line": 1028,
           "anchor": "case 0x3b:"
         }
       ],
@@ -3014,7 +3015,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1007,
+          "line": 1010,
           "anchor": "case 0x3c:"
         }
       ],
@@ -3062,7 +3063,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1007,
+          "line": 1010,
           "anchor": "case 0x3d:"
         }
       ],
@@ -3110,7 +3111,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1007,
+          "line": 1010,
           "anchor": "case 0x3e:"
         }
       ],
@@ -3289,7 +3290,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1007,
+          "line": 1010,
           "anchor": "case 0x42:"
         }
       ],
@@ -3337,7 +3338,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 935,
+          "line": 938,
           "anchor": "case 0x43:"
         }
       ],
@@ -3399,7 +3400,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 990,
+          "line": 993,
           "anchor": "case 0x44:"
         }
       ],
@@ -3447,7 +3448,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 943,
+          "line": 946,
           "anchor": "case 0x45:"
         }
       ],
@@ -3645,7 +3646,7 @@
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 56,
+          "line": 61,
           "anchor": "if(op===0x49||op===0x5f)"
         }
       ],
@@ -3830,7 +3831,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 943,
+          "line": 946,
           "anchor": "case 0x4d:"
         }
       ],
@@ -3878,7 +3879,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 943,
+          "line": 946,
           "anchor": "case 0x4e:"
         }
       ],
@@ -4059,7 +4060,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1030,
+          "line": 1033,
           "anchor": "case 0x52:"
         }
       ],
@@ -4121,7 +4122,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1037,
+          "line": 1040,
           "anchor": "case 0x53:"
         }
       ],
@@ -4245,7 +4246,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 880,
+          "line": 883,
           "anchor": "case 0x55:"
         }
       ],
@@ -4302,7 +4303,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 855,
+          "line": 858,
           "anchor": "case 0x56:"
         }
       ],
@@ -4402,7 +4403,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1001,
+          "line": 1004,
           "anchor": "case 0x58:"
         }
       ],
@@ -4450,7 +4451,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1001,
+          "line": 1004,
           "anchor": "case 0x59:"
         }
       ],
@@ -4498,7 +4499,7 @@
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 71,
+          "line": 76,
           "anchor": "battleAction:(op,args)=>"
         },
         {
@@ -4510,6 +4511,16 @@
           "path": "src/core/battle/OriginalBattleAction.ts",
           "line": 165,
           "anchor": "sweepOtherActors(source:BattleActionState)"
+        },
+        {
+          "path": "src/core/battle/Phase15Stock.ts",
+          "line": 44,
+          "anchor": "export function executePhase15Stock"
+        },
+        {
+          "path": "src/core/scene/ChnaBattleSession.ts",
+          "line": 147,
+          "anchor": "scriptedStock(id:number,target:string,skill:boolean)"
         }
       ],
       "native_branches": [],
@@ -4526,7 +4537,7 @@
       ],
       "known_gaps": [
         "2FC56 bounded live-slot GF sweep executed; full 2FBC1 map/input/audio/render update and original outer caller timing pending",
-        "Phase15 action timing not yet installed in formal ChnaBattleSession; common numeric kernel is reused by existing formal shared party stock actions"
+        "Explicit positive-power supported stock phase15 path in formal ChnaBattleSession; ordinary physical/enemy action selection, continuous native GF and phase23 effect pool, full global 2FBC1/30D6F/renderer still pending"
       ],
       "verification": [
         {
@@ -4539,6 +4550,11 @@
           "batch": 118,
           "evidence": "docs/MIGRATION-118.md",
           "scope": "Actual phase15 action body execution, explicit diagnostic slot bank, real GF/stock-hit/cleanup callbacks. Not full outer phase15 closure or native DOS differential."
+        },
+        {
+          "batch": 119,
+          "evidence": "docs/MIGRATION-119.md",
+          "scope": "Actual formal swapped combat roster, original phase15 skill execution, shared RNG and staged MAPW sweeps; 11 actions, 16 hit re-evaluations, 3 original battle-result commits. No DOS differential or full concurrent timing."
         }
       ],
       "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
@@ -4547,8 +4563,8 @@
       "owner": "battle",
       "static_address_observations": 49,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "scoped-battle-action-session",
-      "last_review_batch": 118
+      "execution_route": "formal-bounded-phase15-stock",
+      "last_review_batch": 119
     },
     {
       "key": "CHNA:0x5B",
@@ -4576,7 +4592,7 @@
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 71,
+          "line": 76,
           "anchor": "battleAction:(op,args)=>"
         },
         {
@@ -4591,13 +4607,23 @@
         },
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 87,
+          "line": 88,
           "anchor": "hit(source:BattleActionState):BattleActionState{"
         },
         {
           "path": "src/core/battle/StockHitSequence.ts",
           "line": 9,
           "anchor": "export function resolveStockHitSequence"
+        },
+        {
+          "path": "src/core/battle/Phase15Stock.ts",
+          "line": 44,
+          "anchor": "export function executePhase15Stock"
+        },
+        {
+          "path": "src/core/scene/ChnaBattleSession.ts",
+          "line": 147,
+          "anchor": "scriptedStock(id:number,target:string,skill:boolean)"
         }
       ],
       "native_branches": [],
@@ -4616,7 +4642,7 @@
       ],
       "known_gaps": [
         "332B8 ordered single/area stock hits and RNG now execute; unsupported numerical flag/status effects and native phase23 pool pending",
-        "Phase15 action timing not yet installed in formal ChnaBattleSession; common numeric kernel is reused by existing formal shared party stock actions"
+        "Explicit positive-power supported stock phase15 path in formal ChnaBattleSession; ordinary physical/enemy action selection, continuous native GF and phase23 effect pool, full global 2FBC1/30D6F/renderer still pending"
       ],
       "verification": [
         {
@@ -4629,6 +4655,11 @@
           "batch": 118,
           "evidence": "docs/MIGRATION-118.md",
           "scope": "Actual phase15 action body execution, explicit diagnostic slot bank, real GF/stock-hit/cleanup callbacks. Not full outer phase15 closure or native DOS differential."
+        },
+        {
+          "batch": 119,
+          "evidence": "docs/MIGRATION-119.md",
+          "scope": "Actual formal swapped combat roster, original phase15 skill execution, shared RNG and staged MAPW sweeps; 11 actions, 16 hit re-evaluations, 3 original battle-result commits. No DOS differential or full concurrent timing."
         }
       ],
       "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
@@ -4637,8 +4668,8 @@
       "owner": "battle",
       "static_address_observations": 69,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "scoped-battle-action-session",
-      "last_review_batch": 118
+      "execution_route": "formal-bounded-phase15-stock",
+      "last_review_batch": 119
     },
     {
       "key": "CHNA:0x5C",
@@ -4666,7 +4697,7 @@
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 71,
+          "line": 76,
           "anchor": "battleAction:(op,args)=>"
         },
         {
@@ -4676,13 +4707,23 @@
         },
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 79,
+          "line": 80,
           "anchor": "frame(source:BattleActionState){"
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
           "line": 165,
           "anchor": "sweepOtherActors(source:BattleActionState)"
+        },
+        {
+          "path": "src/core/battle/Phase15Stock.ts",
+          "line": 44,
+          "anchor": "export function executePhase15Stock"
+        },
+        {
+          "path": "src/core/scene/ChnaBattleSession.ts",
+          "line": 147,
+          "anchor": "scriptedStock(id:number,target:string,skill:boolean)"
         }
       ],
       "native_branches": [],
@@ -4697,7 +4738,7 @@
       ],
       "known_gaps": [
         "2FC56 other-actor sweep and frame journal implemented; full 2FBC1 global effects still unimplemented in scoped owner",
-        "Phase15 action timing not yet installed in formal ChnaBattleSession; common numeric kernel is reused by existing formal shared party stock actions"
+        "Explicit positive-power supported stock phase15 path in formal ChnaBattleSession; ordinary physical/enemy action selection, continuous native GF and phase23 effect pool, full global 2FBC1/30D6F/renderer still pending"
       ],
       "verification": [
         {
@@ -4710,6 +4751,11 @@
           "batch": 118,
           "evidence": "docs/MIGRATION-118.md",
           "scope": "Actual phase15 action body execution, explicit diagnostic slot bank, real GF/stock-hit/cleanup callbacks. Not full outer phase15 closure or native DOS differential."
+        },
+        {
+          "batch": 119,
+          "evidence": "docs/MIGRATION-119.md",
+          "scope": "Actual formal swapped combat roster, original phase15 skill execution, shared RNG and staged MAPW sweeps; 11 actions, 16 hit re-evaluations, 3 original battle-result commits. No DOS differential or full concurrent timing."
         }
       ],
       "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
@@ -4718,8 +4764,8 @@
       "owner": "battle",
       "static_address_observations": 142,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "scoped-battle-action-session",
-      "last_review_batch": 118
+      "execution_route": "formal-bounded-phase15-stock",
+      "last_review_batch": 119
     },
     {
       "key": "CHNA:0x5D",
@@ -4747,7 +4793,7 @@
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 71,
+          "line": 76,
           "anchor": "battleAction:(op,args)=>"
         },
         {
@@ -4757,8 +4803,18 @@
         },
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 47,
+          "line": 48,
           "anchor": "export function originalBattleReturnCleanup"
+        },
+        {
+          "path": "src/core/battle/Phase15Stock.ts",
+          "line": 44,
+          "anchor": "export function executePhase15Stock"
+        },
+        {
+          "path": "src/core/scene/ChnaBattleSession.ts",
+          "line": 147,
+          "anchor": "scriptedStock(id:number,target:string,skill:boolean)"
         }
       ],
       "native_branches": [],
@@ -4774,7 +4830,7 @@
       ],
       "known_gaps": [
         "33B3F direct lock/area release/sentinel cleanup implemented; special phase21 and native outer phase15 return pending",
-        "Phase15 action timing not yet installed in formal ChnaBattleSession; common numeric kernel is reused by existing formal shared party stock actions"
+        "Explicit positive-power supported stock phase15 path in formal ChnaBattleSession; ordinary physical/enemy action selection, continuous native GF and phase23 effect pool, full global 2FBC1/30D6F/renderer still pending"
       ],
       "verification": [
         {
@@ -4787,6 +4843,11 @@
           "batch": 118,
           "evidence": "docs/MIGRATION-118.md",
           "scope": "Actual phase15 action body execution, explicit diagnostic slot bank, real GF/stock-hit/cleanup callbacks. Not full outer phase15 closure or native DOS differential."
+        },
+        {
+          "batch": 119,
+          "evidence": "docs/MIGRATION-119.md",
+          "scope": "Actual formal swapped combat roster, original phase15 skill execution, shared RNG and staged MAPW sweeps; 11 actions, 16 hit re-evaluations, 3 original battle-result commits. No DOS differential or full concurrent timing."
         }
       ],
       "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
@@ -4795,8 +4856,8 @@
       "owner": "battle",
       "static_address_observations": 49,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "scoped-battle-action-session",
-      "last_review_batch": 118
+      "execution_route": "formal-bounded-phase15-stock",
+      "last_review_batch": 119
     },
     {
       "key": "CHNA:0x5E",
@@ -4872,7 +4933,7 @@
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 56,
+          "line": 61,
           "anchor": "if(op===0x49||op===0x5f)"
         }
       ],
@@ -4923,7 +4984,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 934,
+          "line": 937,
           "anchor": "case 0x60:"
         }
       ],
@@ -5019,7 +5080,7 @@
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 71,
+          "line": 76,
           "anchor": "battleAction:(op,args)=>"
         },
         {
@@ -5029,8 +5090,18 @@
         },
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 79,
+          "line": 80,
           "anchor": "frame(source:BattleActionState){"
+        },
+        {
+          "path": "src/core/battle/Phase15Stock.ts",
+          "line": 44,
+          "anchor": "export function executePhase15Stock"
+        },
+        {
+          "path": "src/core/scene/ChnaBattleSession.ts",
+          "line": 147,
+          "anchor": "scriptedStock(id:number,target:string,skill:boolean)"
         }
       ],
       "native_branches": [],
@@ -5049,7 +5120,7 @@
       ],
       "known_gaps": [
         "Original relative movement and other-actor sweep; complete native screen/PC/occupancy and 2FBC1 pending",
-        "Phase15 action timing not yet installed in formal ChnaBattleSession; common numeric kernel is reused by existing formal shared party stock actions"
+        "Explicit positive-power supported stock phase15 path in formal ChnaBattleSession; ordinary physical/enemy action selection, continuous native GF and phase23 effect pool, full global 2FBC1/30D6F/renderer still pending"
       ],
       "verification": [
         {
@@ -5062,6 +5133,11 @@
           "batch": 118,
           "evidence": "docs/MIGRATION-118.md",
           "scope": "Actual phase15 action body execution, explicit diagnostic slot bank, real GF/stock-hit/cleanup callbacks. Not full outer phase15 closure or native DOS differential."
+        },
+        {
+          "batch": 119,
+          "evidence": "docs/MIGRATION-119.md",
+          "scope": "Actual formal swapped combat roster, original phase15 skill execution, shared RNG and staged MAPW sweeps; 11 actions, 16 hit re-evaluations, 3 original battle-result commits. No DOS differential or full concurrent timing."
         }
       ],
       "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
@@ -5070,8 +5146,8 @@
       "owner": "battle",
       "static_address_observations": 29,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "scoped-battle-action-session",
-      "last_review_batch": 118
+      "execution_route": "formal-bounded-phase15-stock",
+      "last_review_batch": 119
     },
     {
       "key": "CHNA:0x63",
@@ -5099,7 +5175,7 @@
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 71,
+          "line": 76,
           "anchor": "battleAction:(op,args)=>"
         },
         {
@@ -5111,6 +5187,16 @@
           "path": "src/core/battle/OriginalBattleAction.ts",
           "line": 203,
           "anchor": "a.screenX=((p.x-s.screenOrigin.x)*8)|0;"
+        },
+        {
+          "path": "src/core/battle/Phase15Stock.ts",
+          "line": 44,
+          "anchor": "export function executePhase15Stock"
+        },
+        {
+          "path": "src/core/scene/ChnaBattleSession.ts",
+          "line": 147,
+          "anchor": "scriptedStock(id:number,target:string,skill:boolean)"
         }
       ],
       "native_branches": [],
@@ -5125,7 +5211,7 @@
       ],
       "known_gaps": [
         "Selected target/formation placement plus seeded BF59/C279 screen origin; full raw memory and linked rendering pending",
-        "Phase15 action timing not yet installed in formal ChnaBattleSession; common numeric kernel is reused by existing formal shared party stock actions"
+        "Explicit positive-power supported stock phase15 path in formal ChnaBattleSession; ordinary physical/enemy action selection, continuous native GF and phase23 effect pool, full global 2FBC1/30D6F/renderer still pending"
       ],
       "verification": [
         {
@@ -5138,6 +5224,11 @@
           "batch": 118,
           "evidence": "docs/MIGRATION-118.md",
           "scope": "Actual phase15 action body execution, explicit diagnostic slot bank, real GF/stock-hit/cleanup callbacks. Not full outer phase15 closure or native DOS differential."
+        },
+        {
+          "batch": 119,
+          "evidence": "docs/MIGRATION-119.md",
+          "scope": "Actual formal swapped combat roster, original phase15 skill execution, shared RNG and staged MAPW sweeps; 11 actions, 16 hit re-evaluations, 3 original battle-result commits. No DOS differential or full concurrent timing."
         }
       ],
       "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
@@ -5146,8 +5237,8 @@
       "owner": "battle",
       "static_address_observations": 1,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "scoped-battle-action-session",
-      "last_review_batch": 118
+      "execution_route": "formal-bounded-phase15-stock",
+      "last_review_batch": 119
     },
     {
       "key": "CHNA:0x64",
@@ -5222,12 +5313,12 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 915,
+          "line": 918,
           "anchor": "case 0x65:"
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2003,
+          "line": 2042,
           "anchor": "const saved=d.state.savedInteractionDirection??facing.direction;"
         }
       ],
@@ -5284,7 +5375,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 936,
+          "line": 939,
           "anchor": "case 0x66:"
         }
       ],
@@ -5327,7 +5418,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 919,
+          "line": 922,
           "anchor": "case 0x67:case 0x68:"
         },
         {
@@ -5384,7 +5475,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 919,
+          "line": 922,
           "anchor": "case 0x67:case 0x68:"
         },
         {
@@ -5508,7 +5599,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 936,
+          "line": 939,
           "anchor": "case 0x6a:"
         }
       ],
@@ -5556,7 +5647,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 936,
+          "line": 939,
           "anchor": "case 0x6b:"
         }
       ],
@@ -5649,7 +5740,7 @@
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 71,
+          "line": 76,
           "anchor": "battleAction:(op,args)=>"
         },
         {
@@ -5659,8 +5750,18 @@
         },
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 91,
+          "line": 92,
           "anchor": "if(!(a.flags&HIT_MARKER))"
+        },
+        {
+          "path": "src/core/battle/Phase15Stock.ts",
+          "line": 44,
+          "anchor": "export function executePhase15Stock"
+        },
+        {
+          "path": "src/core/scene/ChnaBattleSession.ts",
+          "line": 147,
+          "anchor": "scriptedStock(id:number,target:string,skill:boolean)"
         }
       ],
       "native_branches": [],
@@ -5672,7 +5773,7 @@
       ],
       "known_gaps": [
         "FA marker can be consumed by bounded stock hit owner; full numerical effect/status dispatch still pending",
-        "Phase15 action timing not yet installed in formal ChnaBattleSession; common numeric kernel is reused by existing formal shared party stock actions"
+        "Explicit positive-power supported stock phase15 path in formal ChnaBattleSession; ordinary physical/enemy action selection, continuous native GF and phase23 effect pool, full global 2FBC1/30D6F/renderer still pending"
       ],
       "verification": [
         {
@@ -5685,6 +5786,11 @@
           "batch": 118,
           "evidence": "docs/MIGRATION-118.md",
           "scope": "Actual phase15 action body execution, explicit diagnostic slot bank, real GF/stock-hit/cleanup callbacks. Not full outer phase15 closure or native DOS differential."
+        },
+        {
+          "batch": 119,
+          "evidence": "docs/MIGRATION-119.md",
+          "scope": "Actual formal swapped combat roster, original phase15 skill execution, shared RNG and staged MAPW sweeps; 11 actions, 16 hit re-evaluations, 3 original battle-result commits. No DOS differential or full concurrent timing."
         }
       ],
       "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
@@ -5693,8 +5799,8 @@
       "owner": "battle",
       "static_address_observations": 1,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "scoped-battle-action-session",
-      "last_review_batch": 118
+      "execution_route": "formal-bounded-phase15-stock",
+      "last_review_batch": 119
     },
     {
       "key": "CHNA:0x6E",
@@ -5722,12 +5828,12 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1985,
+          "line": 2024,
           "anchor": "if(returnMode==='main-loop'){"
         },
         {
           "path": "src/core/scene/OriginalGame.ts",
-          "line": 260,
+          "line": 261,
           "anchor": "if(event.returnMode==='main-loop'){"
         }
       ],
@@ -5967,7 +6073,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 923,
+          "line": 926,
           "anchor": "case 0x73:"
         },
         {
@@ -6251,7 +6357,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2087,
+          "line": 2126,
           "anchor": "case 2:"
         }
       ],
@@ -6296,7 +6402,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2088,
+          "line": 2127,
           "anchor": "case 3:"
         }
       ],
@@ -6492,7 +6598,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2089,
+          "line": 2128,
           "anchor": "case 7:"
         }
       ],
@@ -6641,7 +6747,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2090,
+          "line": 2129,
           "anchor": "case 10:"
         }
       ],
@@ -6688,7 +6794,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2091,
+          "line": 2130,
           "anchor": "case 11:"
         }
       ],
@@ -6747,7 +6853,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2092,
+          "line": 2131,
           "anchor": "case 12:"
         }
       ],
@@ -6792,7 +6898,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2102,
+          "line": 2141,
           "anchor": "case 13:"
         }
       ],
@@ -6936,7 +7042,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2103,
+          "line": 2142,
           "anchor": "case 16:"
         }
       ],
@@ -6995,7 +7101,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2104,
+          "line": 2143,
           "anchor": "case 17:"
         }
       ],
@@ -7042,7 +7148,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2105,
+          "line": 2144,
           "anchor": "case 18:"
         }
       ],
@@ -7090,7 +7196,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2116,
+          "line": 2155,
           "anchor": "case 19:"
         }
       ],
@@ -7419,7 +7525,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2116,
+          "line": 2155,
           "anchor": "case 26:"
         }
       ],
@@ -7478,7 +7584,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2117,
+          "line": 2156,
           "anchor": "case 27:"
         }
       ],
@@ -7523,7 +7629,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2118,
+          "line": 2157,
           "anchor": "case 28:"
         }
       ],
@@ -7577,7 +7683,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2119,
+          "line": 2158,
           "anchor": "case 29:"
         }
       ],
@@ -7624,7 +7730,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2120,
+          "line": 2159,
           "anchor": "case 30:"
         }
       ],
@@ -7671,7 +7777,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2121,
+          "line": 2160,
           "anchor": "case 31:"
         }
       ],
@@ -7718,7 +7824,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2092,
+          "line": 2131,
           "anchor": "case 32:"
         }
       ],

@@ -290,7 +290,10 @@ export class ChnaWorldSession{
     const entry=source.world.entry(source.entryId),address=resolveScriptId(request.reference,entry.headerByte14,source.activeChapter);
     if(address.chapter!==source.activeChapter)this.staged={...this.staged,chnaCaptions:undefined};
     this.machine=new ScriptVM(chapters,address,initial,{sceneChapter:entry.headerByte14,previewOnly:true,
-      worldTime:{...source.globals.worldTime},instructionLimit:seed.instructionLimit,mediaState:seed.mediaState,random:runtime.scriptRandom(source),worldService:service});
+      // Long finite CHNA loops (including draw/update and palette work)
+      // can exceed the old 4096-instruction preview budget. The shared
+      // transaction owns a larger, still finite, script-independent cap.
+      worldTime:{...source.globals.worldTime},instructionLimit:seed.instructionLimit??8192,mediaState:seed.mediaState,random:runtime.scriptRandom(source),worldService:service});
   }
   beginBattle(resources:SharedBattleResources){
     const e=this.machine.event;

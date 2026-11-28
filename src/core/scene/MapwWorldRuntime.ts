@@ -70,7 +70,8 @@ export interface MapwWorldState {
   interactionFacing?:{scene:number;slot:number;id:number;direction:number};
   activeChapter?:number;
   chnaLead?:ChnaLeadPose;
-  /** Live EB19 pointers represented as immutable parsed inline text per map slot. */
+  /** Live EB19 map pointers and the separately held ABC1 leader
+   * pointer (-1), projected as immutable parsed inline text. */
   chnaCaptions?:Record<number,ActorCaption>;
   /** Native 148CB type3 projection for the separately held lead. */
   chnaLeadHidden?:boolean;
@@ -454,7 +455,7 @@ class Draft{
   }
   setActorCaption(selector:number,slot:number,caption:ActorCaption,style:ScreenTextStyle){
     const targets=this.captionTargets(selector,slot);
-    if(targets.some(n=>n<5))throw new Error('Original party/temporary actor caption display not migrated');
+    if(targets.some(n=>n>=0&&n<5))throw new Error('Original follower/temporary actor caption display not migrated');
     projectActorCaption(caption,0,0,style);
     for(const target of targets)(this.state.chnaCaptions??={})[target]=structuredClone(caption);
     this.events.push({kind:'caption-set',selector,targets,caption:structuredClone(caption)});
@@ -785,7 +786,7 @@ class Draft{
         this.scriptLeadDraw(undefined,a,true);break;
       case 0x24:{
         // @1FEEC..1FF60: the same selector clears EB19/ABC1.
-        // Only nonparty map captions can be installed in this subset.
+        // This subset installs map captions and the independent lead caption.
         const targets=this.captionTargets(a,slot);
         for(const target of targets)if(this.state.chnaCaptions)delete this.state.chnaCaptions[target];
         if(this.state.chnaCaptions&&!Object.keys(this.state.chnaCaptions).length)delete this.state.chnaCaptions;

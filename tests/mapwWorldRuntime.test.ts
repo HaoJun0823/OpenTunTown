@@ -252,6 +252,26 @@ describe('Original MAPW -> CHNA and runtime bytecode patches',()=>{
    expect(result.world.state.globals.flags).toEqual([42]);expect(result.world.state.pendingScript).toBe(undefined);
    expect(rt.tick(result.world.state,5).kind).toBe('stopped');expect(()=>session.finish()).toThrow();
  });
+ it('allows a finite shared CHNA transaction beyond the old preview budget, without bypassing the cap',()=>{
+   const {rt,s}=setup([17,0,1]),q=rt.tick(s,5);
+   expect(q.kind).toBe('script');
+   // 4200 original flag operations, not a scene-specific budget override.
+   const words=Array.from({length:4200},()=>[0x0b,42,1]).flat();
+   const session=new ChnaWorldSession(rt,q.state,script78([...words,0x4040]),createScriptState());
+   expect(session.run().kind).toBe('end');expect(session.trace.length).toBe(4201);
+   expect(session.finish().script?.flags).toEqual([42]);
+   expect(q.state.globals.flags).toEqual([]);
+   const limited=new ChnaWorldSession(rt,q.state,script78([...words,0x4040]),createScriptState(),{instructionLimit:4096});
+   expect(limited.run()).toEqual({kind:'stopped',reason:'Instruction budget exceeded'});
+   expect(()=>limited.finish()).toThrow();
+ });
+ it('retains a finite shared transaction watchdog for a nonyielding CHNA loop',()=>{
+   const {rt,s}=setup([17,0,1]),q=rt.tick(s,5);
+   const loop=new ChnaWorldSession(rt,q.state,script78([0x0b,42,1,0x10,0]),createScriptState());
+   expect(loop.run()).toEqual({kind:'stopped',reason:'Instruction budget exceeded'});
+   expect(loop.trace.length).toBe(8192);expect(()=>loop.finish()).toThrow();
+   expect(q.state.globals.flags).toEqual([]);
+ });
  it('rejects stale CHNA shared flags and keeps the suspended state on unsupported instructions',()=>{
    const {rt,s}=setup([17,0,1]);const q=rt.tick(s,5),seed=createScriptState();seed.flags=[99];
    expect(()=>new MapwScriptSession(rt,q.state,script78([0x4040]),seed)).toThrow();
@@ -1452,8 +1472,30 @@ describe('Shared field owner primitives',()=>{
   const change=new ChnaWorldSession(rt,{...after,pendingScript:{...state.pendingScript,reference:400}},
     new Map([[4,chapter78([[0x4040]])]]),createScriptState(),{screenTextStyle:style});
   expect(change.run().kind).toBe('end');expect(change.finish().world.state.chnaCaptions).toBe(undefined);
-  const bad=new ChnaWorldSession(rt,state,script78([0x23,1,0,0,0x40a4,0x2424,0x4040]),createScriptState(),{screenTextStyle:style});
+  const reserved=state.world.editHeader(132).records[4];reserved.field00=9;reserved.field08=0;
+  const bad=new ChnaWorldSession(rt,state,script78([0x23,9,0,0,0x40a4,0x2424,0x4040]),createScriptState(),{screenTextStyle:style});
   expect(bad.run().kind).toBe('stopped');
+ });
+ it('keeps the native lead caption independent of map slots and supports progressive replacement',()=>{
+  const {rt,state}=seeded([1]);state.activeChapter=0;
+  state.pendingScript={scene:4,slot:5,reference:0,cause:'instruction'};
+  const style={ink:170,shadow:161,plain:false};
+  const m=new ChnaWorldSession(rt,state,script78([
+    0x23,1,0xffe8,0xffdc,0x40a4,0x2424,0x0f,
+    0x23,1,0xffe8,0xffdc,0x40a4,0x41a4,0x2424,0x0f,
+    0x24,1,0x4040]),createScriptState(),{screenTextStyle:style});
+  expect(m.run().kind).toBe('wait');
+  expect(m.worldDraft.chnaCaptions?.[-1].dx).toBe(-24);
+  expect(m.worldDraft.chnaCaptions?.[-1].dy).toBe(-36);
+  expect(m.worldDraft.chnaCaptions?.[-1].text.tokens.length).toBe(1);
+  expect(state.chnaCaptions).toBe(undefined);
+  expect(m.advanceWorldFrame().kind).toBe('wait');
+  expect(m.worldDraft.chnaCaptions?.[-1].text.tokens.length).toBe(2);
+  expect(Object.keys(m.worldDraft.chnaCaptions??{})).toEqual(['-1']);
+  expect(m.advanceWorldFrame().kind).toBe('end');
+  expect(m.finish().world.state.chnaCaptions).toBe(undefined);
+  expect(m.events.filter(e=>e.kind==='caption-set').map(e=>e.targets)).toEqual([[-1],[-1]]);
+  expect(m.events.filter(e=>e.kind==='caption-clear')).toEqual([{kind:'caption-clear',selector:1,targets:[-1]}]);
  });
  it('dispatches keyboard conversation via the actual front probe, without consuming a move',()=>{
   const {rt,state}=seeded([1]);const e=state.world.editHeader(132);

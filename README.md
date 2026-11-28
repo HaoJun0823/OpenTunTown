@@ -2,7 +2,7 @@
 
 大宇资讯 1998 年 DOS 游戏《阿猫阿狗》（TunTown）的现代跨平台引擎语义重实现。**原始文件驱动游戏内容，不逐个重写剧情。**
 
-> Batch 85：原54离队、持久跟随者、队伍转场及原MAPW槽序；真实四队员552→531、四次离队及再招募验证。历史84冻结为legacy分支。保留 Batch 73 的连续游戏验证基线（4924 条 V4 操作）；尚不是完整可通关版本。
+> Batch 99：通用引擎接通原 MAPA bit28 足迹区域分派、原 CHNA 事务续演及普通门户；独立播放器支持本地 ZIP 和目录导入。历史84冻结为 legacy 分支；原始启动仍在标题 0x50 停止，尚不是完整可通关版本。
 
 项目目标与验收原则见 [docs/PROJECT_GOALS.md](docs/PROJECT_GOALS.md)，协作规范见 [AGENTS.md](AGENTS.md)。
 
@@ -10,7 +10,7 @@
 
 - `src/core/`：资源读取、渲染数据、脚本语义、场景/战斗/道具/时间/存档规则（仍有待通用化的旧逻辑）。
 - `src/compat/campaign/`：历史剧情、专用路径与行为执行器、V3/V4 连续战役兼容；新通用机制不得反向依赖该层。
-- `src/demo/`：当前可运行的开发验证界面；`src/viewer/`：资源查看器。
+- `src/player/`：通用引擎入口；`src/demo/`：历史兼容开发验证界面；`src/viewer/`：资源查看器。
 - `tests/`：单元及语义回归测试。
 - `tools/`：离线审计、构建、真实原资源与浏览器验证。
 - `docs/`：架构、原数据格式证据、历次迁移与验证报告。
@@ -25,10 +25,10 @@ npm run typecheck
 npm test
 npm run audit:architecture
 npm run build:core
-npm run build:standalone
+npm run build:player
 ```
 
-`npm run dev` 启动开发服务器，打开 `scene-demo.html` 进入游戏开发验证界面，`resource-viewer.html` 查看原资源。`npm run build:standalone` 生成独立 HTML，运行时选择自己提供的 CHS.zip，不内嵌原素材。`index.html` 为项目导航入口。
+`npm run dev` 启动开发服务器，打开 `engine-player.html` 进入通用引擎，选择自备 CHS.zip 或 TunTown 安装目录。`npm run build:player` 生成离线独立 HTML（默认输出见构建工具），不内嵌原素材。`scene-demo.html` / `npm run build:standalone` 是历史兼容入口，不代表通用引擎进度。`resource-viewer.html` 查看原资源；`index.html` 为项目导航入口。
 
 当前离线测试环境的 Rollup/Vitest 原生平台依赖仍不齐备；若标准测试工具链无法启动，可用 `npm run test:core` 执行本项目同步核心测试的严格 Node 断言适配器。该适配器并非完整 Vitest 实现。不要将此回退视为标准 Vite/Vitest 构建已经通过。
 
@@ -216,3 +216,17 @@ MIT 许可证仅适用于本项目自研代码和工具，不覆盖原游戏程�
 [迁移说明](docs/MIGRATION-98.md)：原95影片帧、5房间150帧、
 真实MAPW触发ORC20及败北后续帧。648核心测试。浏览器E2E
 因本地访问策略未通过导航，不能宣称已完成。
+
+### Batch 99：原区域事件与 ZIP 导入
+
+- `npm run build:core`
+- `node tools/verify-original-game-99.mjs /path/to/TunTown report.json`
+- `node tools/verify-engine-install-99.mjs /path/to/CHS.zip /path/to/TunTown install-report.json`
+- `npm run build:player -- OpenTunTown-engine-player.html`
+
+[迁移说明](docs/MIGRATION-99.md)：原202→CHNA264→201、
+1132↔1133、238足迹边界及7→6；654项核心测试。
+新版区域事件验收取代98的202停止断言。原始启动仍停0x50，
+独立诊断不代表从标题自然推进。
+
+可选浏览器验证：`python tools/verify-engine-browser-99.py OpenTunTown-engine-player.html /path/to/CHS.zip`（需 Playwright、Chromium）。本轮通过独立HTML实际执行，不代表所有浏览器或 file:// 导航验证。

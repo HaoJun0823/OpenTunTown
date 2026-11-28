@@ -280,3 +280,10 @@ Batch93修复零HP入战错误guard及原e2100000h复活形状。两组连续原
 
 ## Batch 98 原始启动与通用入口
 原EXE pristine数值（500金钱、5:00、0随行、RNG0）、scene5→CHNA1/4 真实95影片帧及@@→ref2 0x50明确停止。OriginalGameResources/OriginalGameSession 统一装配和field sweep/clock/CHNA owner，原82独立诊断无注入触发ref130→ORC20实际败北→@@→继续普通帧。5房间150帧及原RGBA，648核心测试、925依赖、97固定审计逐JSON一致。新独立浏览器host已构建，Chromium本地访问被策略拒绝，未完成E2E；不声称自然开场已玩到战斗。详见 MIGRATION-98.md。
+
+### Batch 99
+原bit28区域不再一概阻塞：按原MAPA表顺序分派，支持有界CHNA/
+cameraY/末尾门户。无匹配、actor交互、未知章节直接偏移、
+门户后续记录及普通sweep中换图仍显式阻塞。ZIP和目录统一入口；
+标准Vite/Vitest依赖缺失，Node核心与独立构建通过。
+原启动仍停于0x50；缺BIN/IDA/DOSBox原机对照。见 MIGRATION-99.md。

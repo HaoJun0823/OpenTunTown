@@ -120,3 +120,12 @@ selector1/3/12与原ORC flag、RNG、20槽有界效果池，47原请求均获得
 
 ## Batch 98 原始启动与通用入口
 原EXE pristine数值（500金钱、5:00、0随行、RNG0）、scene5→CHNA1/4 真实95影片帧及@@→ref2 0x50明确停止。OriginalGameResources/OriginalGameSession 统一装配和field sweep/clock/CHNA owner，原82独立诊断无注入触发ref130→ORC20实际败北→@@→继续普通帧。5房间150帧及原RGBA，648核心测试、925依赖、97固定审计逐JSON一致。新独立浏览器host已构建，Chromium本地访问被策略拒绝，未完成E2E；不声称自然开场已玩到战斗。详见 MIGRATION-98.md。
+
+## Batch 99 原足迹区域分派与安装入口
+`MapwWorldRuntime` 拥有原bit28/MAPA有界顺序分派及暂停索引，
+`OriginalGameSession` 拥有region-root CHNA和pre-sweep续帧；
+共享地图pack/load，无compat依赖。真实202→264→201、
+1132↔1133、238足迹边缘及7→6。目录/ZIP选中同一80文件，
+不读存档。654核心测试、927 imports零违规。
+原0x50、未解region/actor接触、mid-sweep换图、完整音画及
+自然新游戏仍缺。详见 MIGRATION-99.md。

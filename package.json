@@ -14,7 +14,8 @@
     "build:core": "tsc -p tools/tsconfig.lsk.json",
     "build:standalone": "node tools/build-scene-demo.mjs",
     "audit:architecture": "node tools/audit-architecture.mjs",
-    "audit:mapw": "node tools/audit-mapw.mjs"
+    "audit:mapw": "node tools/audit-mapw.mjs",
+    "build:player": "node tools/build-engine-player.mjs"
   },
   "dependencies": {
     "pixi.js": "^8.0.0"

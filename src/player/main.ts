@@ -1,5 +1,6 @@
 import {OriginalGameResources,type OriginalGameSession} from '../core/scene/OriginalGame.js';
 import {renderOriginalGameFrame} from '../core/scene/OriginalGameFrame.js';
+import {readInstallZip} from '../core/resource/InstallZip.js';
 import {selectOriginalInstall} from '../core/resource/OriginalInstall.js';
 import {alive} from '../core/battle/BattleRuntime.js';
 import type {PathDirection} from '../core/scene/CinematicPath.js';
@@ -30,6 +31,8 @@ function render(){
  else if(session.phase==='menu'){auto=false;message.push('原标题脚本完成；菜单输入尚未迁移。');}
  else if(session.phase==='field'){
   button('更新一帧',()=>session!.tick());
+  const hit=session.events.find(e=>e.kind==='region-contact');
+  if(hit?.kind==='region-contact')message.push('原区域 '+hit.scene+' / '+hit.region.index+' · '+hit.region.action.kind);
   for(const [label,dir] of [['↑',0],['←',4],['↓',2],['→',6]] as const)button(label,()=>session!.tick(dir));
  }else if(e?.kind==='movie'){
   message.push('原影片 V'+String(e.archive).padStart(4,'0')+' · 下一帧 '+e.nextFrame+' · 剩余 '+e.remaining);
@@ -59,21 +62,38 @@ function render(){
  }
  status.textContent=message.join('\n');
 }
-get<HTMLInputElement>('folder').onchange=async e=>{
- if(busy)return;busy=true;auto=false;session=undefined;resources=undefined;actions.replaceChildren();
+const folder=get<HTMLInputElement>('folder'),zip=get<HTMLInputElement>('zip');
+const boot=get<HTMLButtonElement>('boot'),diagnostic=get<HTMLButtonElement>('diagnostic');
+const options={allMovies:true,excludeSaves:true} as const;
+async function loadInstallation(read:()=>Promise<{name:string;blob:Blob}[]>){
+ if(busy)return;busy=true;auto=false;session=undefined;resources=undefined;
+ folder.disabled=zip.disabled=boot.disabled=diagnostic.disabled=true;
+ actions.replaceChildren();rooms.replaceChildren();ctx.clearRect(0,0,canvas.width,canvas.height);
  try{
-  const files=Array.from((e.target as HTMLInputElement).files??[]);
-  const selected=selectOriginalInstall(files.map(f=>({path:f.webkitRelativePath||f.name,value:f})),{allMovies:true});
-  const data=new Map<string,Uint8Array>();let n=0;
-  const source=selected.files.filter(f=>!f.name.endsWith('.SAV'));
-  for(const f of source){status.textContent='读取原资源 '+(++n)+'/'+source.length+' · '+f.name;data.set(f.name,new Uint8Array(await f.value.arrayBuffer()));}
-  resources=new OriginalGameResources(data);rooms.replaceChildren();
-  for(const id of resources.catalog.ids){
-   const en=resources.catalog.entry(id),o=document.createElement('option');o.value=String(id);o.textContent=id+' · '+en.name;rooms.append(o);
+  const source=await read(),data=new Map<string,Uint8Array>();let n=0;
+  for(const f of source){status.textContent='读取原资源 '+(++n)+'/'+source.length+' · '+f.name;data.set(f.name,new Uint8Array(await f.blob.arrayBuffer()));}
+  const loaded=new OriginalGameResources(data);
+  for(const id of loaded.catalog.ids){
+   const en=loaded.catalog.entry(id),o=document.createElement('option');o.value=String(id);o.textContent=id+' · '+en.name;rooms.append(o);
   }
-  rooms.value='200';get<HTMLButtonElement>('boot').disabled=false;get<HTMLButtonElement>('diagnostic').disabled=false;
+  resources=loaded;rooms.value='200';boot.disabled=diagnostic.disabled=false;
   status.textContent='已读取原资源；请选择原启动流程，或明确的独立地图诊断。';
- }catch(err){status.textContent=String(err);}finally{busy=false;}
+ }catch(err){status.textContent=String(err);}
+ finally{busy=false;folder.disabled=zip.disabled=false;folder.value=zip.value='';}
+}
+folder.onchange=()=>{
+ const files=Array.from(folder.files??[]);if(!files.length)return;
+ void loadInstallation(async()=>selectOriginalInstall(files.map(f=>({path:f.webkitRelativePath||f.name,value:f})),options)
+   .files.map(f=>({name:f.name,blob:f.value})));
+};
+zip.onchange=()=>{
+ const file=zip.files?.[0];if(!file)return;
+ void loadInstallation(async()=>{
+  status.textContent='检查 ZIP 目录…';
+  return (await readInstallZip(file,(done,total,name)=>{
+   status.textContent='校验 ZIP 原资源 '+done+'/'+total+' · '+name;
+  },options)).files;
+ });
 };
 get('boot').onclick=()=>perform(()=>start('boot'));
 get('diagnostic').onclick=()=>perform(()=>start('diagnostic'));

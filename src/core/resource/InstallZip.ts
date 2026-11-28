@@ -1,4 +1,4 @@
-import {normalizedInstallPath,selectOriginalInstall} from './OriginalInstall.js';
+import {normalizedInstallPath,selectOriginalInstall,type OriginalInstallOptions} from './OriginalInstall.js';
 const MiB=1024*1024;
 const MAX_ARCHIVE=512*MiB,MAX_ENTRY=128*MiB,MAX_TOTAL=192*MiB;
 interface ZipEntry{path:string;method:number;flags:number;crc:number;packed:number;size:number;local:number}
@@ -75,9 +75,9 @@ async function extract(blob:Blob,e:ZipEntry,limit:number):Promise<Blob>{
 }
 /** Only selected original installation files become Blobs. No network,
  * persistence or extraction of unrelated archive content. */
-export async function readInstallZip(blob:Blob,onProgress?:(done:number,total:number,name:string)=>void){
+export async function readInstallZip(blob:Blob,onProgress?:(done:number,total:number,name:string)=>void,options:OriginalInstallOptions={}){
   const {entries,offset}=await directory(blob);
-  const selected=selectOriginalInstall(entries.map(e=>({path:e.path,value:e})));
+  const selected=selectOriginalInstall(entries.map(e=>({path:e.path,value:e})),options);
   check(selected.files.reduce((n,f)=>n+f.value.size,0)<=MAX_TOTAL,'selected resources exceed memory budget');
   const files:{name:string;path:string;blob:Blob}[]=[];
   for(const f of selected.files){

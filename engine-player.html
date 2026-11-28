@@ -10,9 +10,10 @@ small{letter-spacing:.12em;color:#90b6a6}p{color:#aac0b5}a{color:#a3d3b9}
 canvas{display:block;width:100%;max-width:960px;aspect-ratio:8/5;height:auto;background:#000;image-rendering:pixelated;border-radius:6px}
 #status{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0;min-height:4em}footer{color:#91a69b;font-size:13px}
 </style></head><body><main>
-<small>ENGINE MAINLINE · BATCH 98</small><h1>OpenTunTown</h1>
+<small>ENGINE MAINLINE · BATCH 99</small><h1>OpenTunTown</h1>
 <p>原资源驱动的通用运行入口。原启动和独立地图诊断严格分开；不读取存档或注入剧情进度。</p>
-<div class="panel"><label>选择自行提供的原 TunTown 安装目录 <input type="file" id="folder" webkitdirectory multiple></label>
+<div class="panel"><label>选择自行提供的 CHS.zip / CHT.zip <input type="file" id="zip" accept=".zip,application/zip"></label><br>
+<label>或选择原 TunTown 安装目录 <input type="file" id="folder" webkitdirectory multiple></label>
 <div class="row" style="margin-top:12px"><button id="boot" disabled>原始启动</button><select id="rooms" aria-label="诊断场景"></select><button id="diagnostic" disabled>独立地图诊断</button></div></div>
 <canvas id="screen" width="320" height="200"></canvas>
 <div class="panel"><div id="status" role="status">尚未载入资源。</div><div class="row" id="actions"></div></div>

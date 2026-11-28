@@ -91,3 +91,13 @@ it('selects MAPWA and opts into the original full movie directory only for the n
  expect(selectOriginalInstall(files).files.map(f=>f.name).includes('V0056.LSK')).toBe(false);
  expect(selectOriginalInstall(files,{allMovies:true}).files.map(f=>f.name).includes('V0056.LSK')).toBe(true);
 });
+
+it('full engine ZIP selects all numbered movies but never inflates original saves',async()=>{
+ const data=archive([...zipEntries(),{path:'CHS/TunTown/MVE/V0056.LSK',data:[56]},
+   {path:'CHS/TunTown/SAVE/SM0.SAV',data:[99],method:99}]);
+ const options={allMovies:true,excludeSaves:true};
+ const loaded=await readInstallZip(blob(data),undefined,options);
+ expect(loaded.files.map(f=>f.name)).toEqual(['MAPA.EXE','MAPZ.EXE','SMMAP.LSK','V0056.LSK','WSK.LSK']);
+ expect(Array.from(new Uint8Array(await loaded.files[3].blob.arrayBuffer()))).toEqual([56]);
+ await rejects(()=>readInstallZip(blob(data))); // Legacy still selects saves.
+});

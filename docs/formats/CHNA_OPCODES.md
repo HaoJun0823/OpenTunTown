@@ -212,3 +212,15 @@ combat GF FC/FB/FA/relative cursor，5A/5B/5C/5D/62/63/6D
 正式route及7 scoped route，6 D，非正式数值战斗集成；
 2FC56/2FBC1、332B8、33B3F特殊分支及F6/1A仍待迁移。
 详见 MIGRATION-117.md，不虚报完整动作或战斗完成。
+
+
+## Batch 118 战斗动作真实回调
+
+2FC56其他live槽GF sweep、332B8有序stock命中与RNG、
+33B3F普通锁清理、F6/F5/F3/F2、palette/WAV，原72个
+phase15动作体63到@@，58数值命中，2711续接3610GF帧。
+StockHitSequence已被正式共享party stock数值服务复用，
+但动作时序owner仍隔离，2FBC1/335B6完整闭包未完成。
+754核心测试、990依赖零违规、47固定战斗结算通过。
+8数值效果及1诊断actor绑定阻塞。无DOS差分，不宣称63场
+战斗胜利或正式播放器已经使用新动作时序。详见 MIGRATION-118.md。

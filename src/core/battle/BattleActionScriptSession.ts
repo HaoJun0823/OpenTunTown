@@ -3,15 +3,19 @@ import type {ChapterScripts} from '../script/ChapterScripts.js';
 import type {ActionDefinition} from './BattleCatalog.js';
 import {OriginalBattleActionRuntime,originalActionScript,type BattleActionState,type BattleActionStep,type BattleActionOpcode} from './OriginalBattleAction.js';
 import type {AnimationFrame,AnimationSound} from '../scene/Animation.js';
+import {applyChnaPalette} from '../scene/ChnaPalette.js';
 
 /** Native dependencies have separate owners. No default frame or hit
  * acknowledgment: the current numeric battle already resolves HP at
  * action selection, so it must not apply the phase-15 hit a second time.
  * Callbacks must be pure transactions over the supplied state. */
+export type BattleActionOwnerResult=BattleActionState|{state:BattleActionState;frames:AnimationFrame[];sounds:AnimationSound[]};
 export interface BattleActionOwners{
- frame?:(state:BattleActionState)=>BattleActionState;
- hit?:(state:BattleActionState)=>BattleActionState;
- cleanup?:(state:BattleActionState)=>BattleActionState;
+ frame?:(state:BattleActionState)=>BattleActionOwnerResult;
+ hit?:(state:BattleActionState)=>BattleActionOwnerResult;
+ cleanup?:(state:BattleActionState)=>BattleActionOwnerResult;
+ /** Same actual one-based WAV resource contract as field CHNA49. */
+ sampleInfo?:(id:number)=>{dataBytes:number};
 }
 type Pending=Extract<BattleActionStep,{kind:BattleActionRequest}>;
 export class BattleActionScriptSession{
@@ -44,6 +48,22 @@ export class BattleActionScriptSession{
          for(const a of (args[2]&0x8000?matches:matches.slice(0,1)))a.type=args[3];
          return 'Original battle live type edit';
        }
+       if([2,3,4,5,6].includes(op)){
+         if(!this.state.palette)throw new Error('Original action VGA palette seed required');
+         this.state={...this.state,palette:applyChnaPalette(this.state.palette,op,args)};
+         return 'Original battle palette buffer';
+       }
+       if(op===0x49||op===0x5f){
+         if(args.length!==(op===0x49?2:1)||!args[0]||args.some(n=>!Number.isInteger(n)||n<0||n>65535)||
+            !this.owners.sampleInfo?.(args[0]).dataBytes)
+           throw new Error('Original battle sample request needs bounded WAV resource');
+         if(this.visual.sounds.length>=100000)throw new Error('Original battle presentation journal budget exceeded');
+         this.visual.sounds.push(op===0x49?{kind:'play',id:args[0],parameter:args[1]}:{kind:'stop',id:args[0]});
+         return 'Original battle automatic sample '+(op===0x49?'request':'release');
+       }
+       // These are already implemented pure ScriptVM register/branch
+       // services, not battle-world commands. Let the shared VM own them.
+       if([0x0b,0x0c,0x0d,0x11,0x18,0x19,0x1a].includes(op))return undefined;
        throw new Error('Original battle action world opcode not bound: 0x'+op.toString(16));
      },
      frame:()=>{throw new Error('Original battle action field frame not bound');},
@@ -69,11 +89,17 @@ export class BattleActionScriptSession{
    if(!owner)throw new Error('Original battle action owner required: '+req);
    // Do not mutate the committed cursor on callback failure.
    if(this.callbackCount>=10000)throw new Error('Original battle action callback budget exceeded');
-   const before=this.state,next=owner(structuredClone(before));
+   const before=this.state,owned=owner(structuredClone(before)),next='state' in owned?owned.state:owned;
    if(next.currentSlot!==before.currentSlot||next.targetSlot!==before.targetSlot||
       next.actors.length!==before.actors.length||next.actors.some((a,i)=>a.slot!==before.actors[i].slot||a.id!==before.actors[i].id))
      throw new Error('Original battle callback changed slot identity');
-   const result=this.accept(this.runtime.step(next,p.step.continuation.opcode,p.args,p.step.continuation),p.args);
+   const q=this.runtime.step(next,p.step.continuation.opcode,p.args,p.step.continuation);
+   // Other-actor frame presentation precedes the resumed current
+   // command. Commit both journals only when the continuation succeeds.
+   if(q.kind!=='blocked'&&'state' in owned){
+     q.frames.unshift(...owned.frames);q.sounds.unshift(...owned.sounds);
+   }
+   const result=this.accept(q,p.args);
    this.callbackCount++;return result;
  }
  run(){return this.machine.run();}
@@ -81,5 +107,6 @@ export class BattleActionScriptSession{
  get event(){return this.machine.event;}
  get snapshot(){return structuredClone(this.state);}
  get trace(){return this.machine.trace;}
+ get scriptSnapshot(){return this.machine.snapshot;}
  get presentation(){return structuredClone(this.visual);}
 }

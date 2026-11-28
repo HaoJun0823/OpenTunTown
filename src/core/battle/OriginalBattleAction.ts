@@ -1,7 +1,16 @@
-import {AnimationCatalog,battleAnimationGate,type AnimationCursor,type AnimationFrame,type AnimationSound} from '../scene/Animation.js';
+import {AnimationCatalog,battleAnimationGate,type AnimationCursor,type AnimationFrame,type AnimationSound,type BattleTintRegisters} from '../scene/Animation.js';
 import {offsetToTile} from '../scene/SceneCatalog.js';
 import type {TileGrid} from '../graphics/MapGraphics.js';
 import type {ActionDefinition} from './BattleCatalog.js';
+import type {HitActor,HitCounters,HitResult} from './PhysicalHit.js';
+import type {ChnaPaletteState} from '../scene/ChnaPalette.js';
+export const BATTLE_TARGET_PARTY=0x41424344,BATTLE_TARGET_ENEMIES=0x46414c4c;
+export const BATTLE_TARGET_NONE=0x4e4f4154;
+export interface BattleActionNumericState{
+ profiles:{slot:number;actor:HitActor;formationBack?:boolean}[];
+ rngCursor:number;counters:HitCounters;
+ hits:{source:number;target:number;result:HitResult}[];
+}
 import {resolveScriptId,type ScriptAddress} from '../script/ChapterScripts.js';
 
 /** Phase15 @335B6 invokes low word of ORC field06 via 1EF71.
@@ -15,10 +24,25 @@ export interface BattleActionActor{
  hp:number;maxHp:number;frame:AnimationFrame;cursor?:AnimationCursor;
  /** 14BF9 and 17179 influence the phase1 arrival GF selector. */
  actionKind:number;actionBits:number;actionWord:number;
+ /** Native target-lock reference count 10419. Absent means not seeded. */
+ targetLocks?:number;
+ renderFlags?:number;
+ /** BF59/C279 screen bases, not BC39 map anchor. */
+ screenX?:number;screenY?:number;targetActorSlot?:number;
 }
 export interface BattleActionState{
  actors:BattleActionActor[];currentSlot:number;targetSlot:number;
  partyDirection:number;enemyDirection:number;partyAnchor:number;enemyAnchor:number;
+ /** Actual ordered enemy slot list (8ABC). Required for FALL. */
+ enemySlots?:number[];
+ /** 8B2A is the outer executing actor, not a second target selector. */
+ dispatchSlot?:number;
+ tint?:BattleTintRegisters;
+ numeric?:BattleActionNumericState;
+ frameUpdates?:number;
+ /** AC79/AC7D camera tile origins for explicit screen-base placement. */
+ screenOrigin?:{x:number;y:number};
+ palette?:ChnaPaletteState;
 }
 export type BattleActionOpcode=0x5a|0x5b|0x5c|0x5d|0x62|0x63|0x6d;
 export type BattleActionContinuation={opcode:BattleActionOpcode;stage:'after-hit'|'after-frame'|'after-cleanup'};
@@ -57,18 +81,19 @@ export class OriginalBattleActionRuntime{
  }
  private formationDirection(s:BattleActionState,a:BattleActionActor){return dir(a.slot<5?s.partyDirection:s.enemyDirection);}
  private targetDirection(s:BattleActionState){
-  // ABCD/FALL and other original sentinels are not slot indices.
+  if(s.targetSlot===BATTLE_TARGET_PARTY)return dir(s.enemyDirection);
+  if(s.targetSlot===BATTLE_TARGET_ENEMIES)return dir(s.partyDirection);
   if(!Number.isInteger(s.targetSlot)||s.targetSlot<0||s.targetSlot>=200)
-    throw new Error('Original all-target combat direction not migrated');
+    throw new Error('Original combat target direction not migrated');
   this.actor(s,s.targetSlot);
   return dir(s.targetSlot<5?s.enemyDirection:s.partyDirection);
  }
- private draw(a:BattleActionActor,frames:AnimationFrame[],sounds:AnimationSound[]){
+ private draw(s:BattleActionState,a:BattleActionActor,frames:AnimationFrame[],sounds:AnimationSound[]){
   // 1CBD9 resolves variant2/7 using current HP, even when the
   // caller wrote variant2. Preserve this native highword update.
   if((a.variant===2||a.variant===7)&&this.animations.isBattleRemap(a.animation))a.variant=a.hp<=(a.maxHp>>>2)?7:2;
   const q=this.animations.battleStep(a.animation,a.variant,a.direction,a.frame,
-    {phaseWord:a.phaseWord,movementWord:a.movementWord},a.cursor);
+    {phaseWord:a.phaseWord,movementWord:a.movementWord,tint:s.tint},a.cursor);
   const f=q.cursor.frame;
   this.validateFrame(f);
   // 1CA79 replaces the old GF tile displacement, not accumulates
@@ -78,10 +103,25 @@ export class OriginalBattleActionRuntime{
   if(x<0||x>=this.grid.width||y<0||y>=this.grid.height)throw new Error('Native GF displacement outside decoded combat map');
   a.position=this.grid.dataOffset+4*(y*this.grid.width+x);
   a.frame={...f};a.cursor=q.cursor;a.phaseWord=q.battleRegisters!.phaseWord;a.movementWord=q.battleRegisters!.movementWord;
+  if(q.battleRegisters!.tint)s.tint=q.battleRegisters!.tint.slice() as BattleTintRegisters;
+  a.renderFlags=q.battleRegisters!.renderFlags??0;
+  for(const link of q.battleRegisters!.linkedScreen??[]){
+    const key=link.axis==='x'?'screenX':'screenY';
+    if(!link.copyTarget){a[key]=0;continue;}
+    const slot=a.slot===s.currentSlot?s.targetSlot:a.targetActorSlot;
+    if(slot===undefined)throw new Error('Original linked-screen target selector not seeded');
+    // Native EBP is a byte offset; >0x320 skips the copy.
+    // The projection uses slot indices and the original raw sentinels.
+    if(slot>200)continue;
+    const target=s.actors.find(t=>t.slot===slot),value=target?.[key];
+    if(value===undefined||!Number.isInteger(value)||value< -0x80000000||value>0xffffffff)
+      throw new Error('Original linked-screen target register not seeded');
+    a[key]=value;
+  }
   a.flags=((a.flags&0xbfffffff)|q.cursor.flags|(q.cursor.cycleEnd?0x40000000:0))>>>0;
   frames.push({...f});sounds.push(...q.sounds);
  }
- private movement(a:BattleActionActor,frames:AnimationFrame[],sounds:AnimationSound[]){
+ private movement(s:BattleActionState,a:BattleActionActor,frames:AnimationFrame[],sounds:AnimationSound[]){
   // 31F6C calls the alternate direct-movement entry 1D9C8
   // movementWord.low16 times, retaining the old relative GF PC.
   // Combat mode bypasses occupancy (1DBD1). No map pointer wrap.
@@ -90,16 +130,16 @@ export class OriginalBattleActionRuntime{
   const prior=a.cursor?structuredClone(a.cursor):undefined;
   for(let n=0;n<count;n++){
     const p=offsetToTile(this.grid,a.position),t=offsetToTile(this.grid,a.target);
-    if(p.y!==t.y){const dy=Math.sign(t.y-p.y);p.y+=dy;a.direction=dy<0?0:2;}
-    if(p.x!==t.x){const dx=Math.sign(t.x-p.x);p.x+=dx;a.direction=dx<0?4:6;}
+    if(p.y!==t.y){const dy=Math.sign(t.y-p.y);p.y+=dy;a.direction=dy<0?0:2;if(a.screenY!==undefined)a.screenY=(a.screenY+dy*8)|0;}
+    if(p.x!==t.x){const dx=Math.sign(t.x-p.x);p.x+=dx;a.direction=dx<0?4:6;if(a.screenX!==undefined)a.screenX=(a.screenX+dx*8)|0;}
     a.position=this.grid.dataOffset+4*(p.y*this.grid.width+p.x);
-    this.draw(a,frames,sounds);
+    this.draw(s,a,frames,sounds);
   }
   // Restore only the original relative cursor. The visible frame,
   // delay/movement/flags and direction side effects are retained.
   if(prior)a.cursor={...prior,direction:a.direction,frame:{...a.frame}};
   else delete a.cursor;
-  this.draw(a,frames,sounds);
+  this.draw(s,a,frames,sounds);
  }
  /** The two simple CHNA GF instructions used by action scripts.
   * Selector FFFF is current slot only for 1C; other selectors are
@@ -113,10 +153,32 @@ export class OriginalBattleActionRuntime{
         if(!u16(animation)||!(animation&0x7fff))throw new Error('Unsupported native battle animation word');
         a.animation=animation;a.variant=0;delete a.cursor;
       }
-      this.draw(a,frames,sounds);
+      this.draw(s,a,frames,sounds);
     }
     return {kind:'advanced',state:s,sounds,frames};
   }catch(error){return {kind:'blocked',state:source,reason:String(error),sounds:[],frames:[]};}
+ }
+ /** 2FC56: ordered live-slot sweep. It does NOT advance gauges
+  * or invoke the full 31C75 phase dispatcher, and must not step the
+  * currently executing actor recursively. Phase18 uses 33861.
+  * Global draw/update and MAPW are owned separately. */
+ sweepOtherActors(source:BattleActionState):BattleActionStep{
+  try{
+    const s=structuredClone(source),frames:AnimationFrame[]=[],sounds:AnimationSound[]=[];
+    const excluded=s.dispatchSlot??s.currentSlot;
+    if(!s.actors.some(a=>a.slot===excluded))throw new Error('Native 8B2A dispatch slot not bound');
+    const actors=s.actors.slice().sort((a,b)=>a.slot-b.slot);
+    if(new Set(actors.map(a=>a.slot)).size!==actors.length)throw new Error('Duplicate native battle slots');
+    for(const a of actors){
+      if(a.slot===excluded||!(a.flags&0x80000000)||a.type===3)continue;
+      this.actor(s,a.slot);
+      if(phase(a)===18)a.flags=(a.flags&0xbfffffff)>>>0;
+      const q=battleAnimationGate(a.phaseWord);a.phaseWord=q.word;
+      if(q.ready)this.draw(s,a,frames,sounds);
+      if(phase(a)===18&&a.flags&0x40000000){a.type=3;a.phaseWord=0;}
+    }
+    return {kind:'advanced',state:s,frames,sounds};
+  }catch(error){return {kind:'blocked',state:source,reason:String(error),frames:[],sounds:[]};}
  }
  /** Start a new opcode or resume after a completed real dependency.
   * Direct use is for deterministic core diagnostics; the owner
@@ -135,13 +197,18 @@ export class OriginalBattleActionRuntime{
     if(op===0x63){
       const target=this.actor(s,s.targetSlot),anchor=args[0]===1?s.enemyAnchor:args[0]===2?s.partyAnchor:target.position;
       a.target=relative(anchor,args[1],a.direction);offsetToTile(this.grid,a.target);
-      a.position=a.target;this.draw(a,frames,sounds);
+      a.position=a.target;
+      if(s.screenOrigin){
+        const p=offsetToTile(this.grid,a.position);
+        a.screenX=((p.x-s.screenOrigin.x)*8)|0;a.screenY=((p.y-s.screenOrigin.y)*8)|0;
+      }else if(a.screenX!==undefined||a.screenY!==undefined)throw new Error('Original placement screen origin not seeded');
+      this.draw(s,a,frames,sounds);
       a.target=target.position;return done();
     }
     if(op===0x5c)return continuation?done():request('frame-required','after-frame');
     if(continuation?.stage==='after-cleanup'){
       if(op!==0x5d||phase(a)!==0)throw new Error('Original cleanup must return phase zero');
-      a.direction=this.formationDirection(s,a);this.draw(a,frames,sounds);
+      a.direction=this.formationDirection(s,a);this.draw(s,a,frames,sounds);
       return request('frame-required','after-frame');
     }
     if(op===0x5a&&!continuation){a.target=relative(a.target,args[0],a.direction);offsetToTile(this.grid,a.target);}
@@ -152,7 +219,7 @@ export class OriginalBattleActionRuntime{
     if(op===0x5b){
       if(continuation?.stage!=='after-hit'){
         a.direction=this.targetDirection(s);a.flags=(a.flags&0xbfffffff)>>>0;
-        if(gate())this.draw(a,frames,sounds);
+        if(gate())this.draw(s,a,frames,sounds);
         // 332B8 propagates the FA hit marker into the original
         // hit callback; without an owner the request stays pending.
         if(a.flags&0x20000000)return request('hit-required','after-hit');
@@ -164,7 +231,7 @@ export class OriginalBattleActionRuntime{
     }
     if(op===0x62){
       if(a.position===a.target){a.direction=this.formationDirection(s,a);return done();}
-      this.movement(a,frames,sounds);return request('frame-required','after-frame');
+      this.movement(s,a,frames,sounds);return request('frame-required','after-frame');
     }
     // 5A/5D test completion *after* both global frame callbacks,
     // whereas 62 checks equality before the next movement.
@@ -175,19 +242,22 @@ export class OriginalBattleActionRuntime{
           a.direction=this.targetDirection(s);
           const alternate=!!(a.actionBits&0x10000000);
           const variant=a.actionKind===1?(alternate?(a.actionWord>>>8)&255:a.actionWord&255):alternate?9:3;
-          setVariant(a,variant);setPhase(a,2);a.type=20;this.draw(a,frames,sounds);
+          setVariant(a,variant);setPhase(a,2);a.type=20;this.draw(s,a,frames,sounds);
         }else{
           // 326E9 -> 33B3F: ordinary cleanup only. The native
           // special marker selects phase21 and other side effects.
           setVariant(a,2);
-          if(a.actionBits&0x08000000||a.flags&0x10000000)return request('cleanup-required','after-cleanup');
+          if(a.actionBits&0x08000000||a.flags&0x10000000||
+             s.targetSlot!==65535&&s.targetSlot!==BATTLE_TARGET_NONE&&
+             (s.targetSlot===BATTLE_TARGET_PARTY||s.targetSlot===BATTLE_TARGET_ENEMIES||s.actors.some(t=>t.slot===s.targetSlot&&t.targetLocks!==undefined)))
+            return request('cleanup-required','after-cleanup');
           // The no-target-lock/no-special branch exits 33B3F
           // after these three writes. Other target lock effects
           // require their actual owner before the draw can occur.
           setPhase(a,0);a.flags=(a.flags&0xd168001f)>>>0;a.actionBits=(a.actionBits&0xfdffffff)>>>0;
-          a.direction=this.formationDirection(s,a);this.draw(a,frames,sounds);
+          a.direction=this.formationDirection(s,a);this.draw(s,a,frames,sounds);
         }
-      }else this.movement(a,frames,sounds);
+      }else this.movement(s,a,frames,sounds);
     }
     return request('frame-required','after-frame');
   }catch(error){return {kind:'blocked',state:source,reason:String(error),sounds:[],frames:[]};}

@@ -6,7 +6,7 @@
     "native_md5_reported": "6b3f44c0abdf064257c606786e427b8d",
     "audited_at_batch": 113,
     "native_sha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
-    "latest_partial_review_batch": 117
+    "latest_partial_review_batch": 118
   },
   "purpose": "Batch 113 current formal execution-route audit against actual TunTown.EXE tables and Batch112 source. No complete native closure certified.",
   "counts": {
@@ -78,7 +78,8 @@
     "Batch114 updated lifecycle execution routes and limitations; baseline audited at 113, all affected entries remain P. Source anchors refreshed.",
     "Batch115 shared byte buffer/cursor, hidden slot4 and bounded slot190 path migration. P retained, source anchors refreshed.",
     "Batch116 adds 8 formal CHNA execution routes (106 partial, 13 decoded-only), 23 observed opcode addresses/40 scenarios, 64 synthetic only. No full native closure certified.",
-    "Batch117 adds seven scoped phase15 battle action execution routes; 106 existing formal routes unchanged. 113 P / 6 D includes 7 independent scoped owners, not ordinary player integration."
+    "Batch117 adds seven scoped phase15 battle action execution routes; 106 existing formal routes unchanged. 113 P / 6 D includes 7 independent scoped owners, not ordinary player integration.",
+    "Batch118 executes 63/72 actual phase15 script bodies in a bounded action owner; 8 numeric-effect blockers and 1 diagnostic live-slot binding blocker. The 106 existing formal and 7 scoped routes remain P, 6 D; no whole native closure certified."
   ],
   "entries": [
     {
@@ -202,6 +203,11 @@
           "path": "src/core/scene/MapwWorldRuntime.ts",
           "line": 1001,
           "anchor": "case 2:"
+        },
+        {
+          "path": "src/core/battle/BattleActionScriptSession.ts",
+          "line": 51,
+          "anchor": "if([2,3,4,5,6].includes(op))"
         }
       ],
       "native_branches": [],
@@ -220,7 +226,8 @@
       "owner": "display-media",
       "static_address_observations": 317,
       "shared_fixed_trace_observations": 128,
-      "execution_route": "shared-world-command"
+      "execution_route": "shared-world-command",
+      "last_review_batch": 118
     },
     {
       "key": "CHNA:0x03",
@@ -250,6 +257,11 @@
           "path": "src/core/scene/MapwWorldRuntime.ts",
           "line": 1001,
           "anchor": "case 3:"
+        },
+        {
+          "path": "src/core/battle/BattleActionScriptSession.ts",
+          "line": 51,
+          "anchor": "if([2,3,4,5,6].includes(op))"
         }
       ],
       "native_branches": [],
@@ -268,7 +280,8 @@
       "owner": "display-media",
       "static_address_observations": 76,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "shared-world-command"
+      "execution_route": "shared-world-command",
+      "last_review_batch": 118
     },
     {
       "key": "CHNA:0x04",
@@ -298,6 +311,11 @@
           "path": "src/core/scene/MapwWorldRuntime.ts",
           "line": 1001,
           "anchor": "case 4:"
+        },
+        {
+          "path": "src/core/battle/BattleActionScriptSession.ts",
+          "line": 51,
+          "anchor": "if([2,3,4,5,6].includes(op))"
         }
       ],
       "native_branches": [],
@@ -316,7 +334,8 @@
       "owner": "display-media",
       "static_address_observations": 114,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "shared-world-command"
+      "execution_route": "shared-world-command",
+      "last_review_batch": 118
     },
     {
       "key": "CHNA:0x05",
@@ -346,6 +365,11 @@
           "path": "src/core/scene/MapwWorldRuntime.ts",
           "line": 1001,
           "anchor": "case 5:"
+        },
+        {
+          "path": "src/core/battle/BattleActionScriptSession.ts",
+          "line": 51,
+          "anchor": "if([2,3,4,5,6].includes(op))"
         }
       ],
       "native_branches": [],
@@ -364,7 +388,8 @@
       "owner": "display-media",
       "static_address_observations": 19,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "shared-world-command"
+      "execution_route": "shared-world-command",
+      "last_review_batch": 118
     },
     {
       "key": "CHNA:0x06",
@@ -394,6 +419,11 @@
           "path": "src/core/scene/MapwWorldRuntime.ts",
           "line": 1001,
           "anchor": "case 6:"
+        },
+        {
+          "path": "src/core/battle/BattleActionScriptSession.ts",
+          "line": 51,
+          "anchor": "if([2,3,4,5,6].includes(op))"
         }
       ],
       "native_branches": [],
@@ -412,7 +442,8 @@
       "owner": "display-media",
       "static_address_observations": 2,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "shared-world-command"
+      "execution_route": "shared-world-command",
+      "last_review_batch": 118
     },
     {
       "key": "CHNA:0x07",
@@ -896,6 +927,11 @@
           "path": "src/core/script/ScriptVM.ts",
           "line": 694,
           "anchor": "case 0x11:"
+        },
+        {
+          "path": "src/core/battle/BattleActionScriptSession.ts",
+          "line": 66,
+          "anchor": "if([0x0b,0x0c,0x0d,0x11,0x18,0x19,0x1a].includes(op))"
         }
       ],
       "native_branches": [],
@@ -916,7 +952,8 @@
       "owner": "script-vm",
       "static_address_observations": 330,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "vm-state-or-control-event"
+      "execution_route": "vm-state-or-control-event",
+      "last_review_batch": 118
     },
     {
       "key": "CHNA:0x12",
@@ -1323,6 +1360,11 @@
           "path": "src/core/script/ScriptVM.ts",
           "line": 706,
           "anchor": "case 0x1a:"
+        },
+        {
+          "path": "src/core/battle/BattleActionScriptSession.ts",
+          "line": 66,
+          "anchor": "if([0x0b,0x0c,0x0d,0x11,0x18,0x19,0x1a].includes(op))"
         }
       ],
       "native_branches": [],
@@ -1341,7 +1383,8 @@
       "owner": "script-vm",
       "static_address_observations": 328,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "vm-state-or-control-event"
+      "execution_route": "vm-state-or-control-event",
+      "last_review_batch": 118
     },
     {
       "key": "CHNA:0x1B",
@@ -3599,6 +3642,11 @@
           "path": "src/core/scene/ChnaWorldSession.ts",
           "line": 183,
           "anchor": "[0x49,0x5f].includes(op)"
+        },
+        {
+          "path": "src/core/battle/BattleActionScriptSession.ts",
+          "line": 56,
+          "anchor": "if(op===0x49||op===0x5f)"
         }
       ],
       "native_branches": [],
@@ -3619,7 +3667,8 @@
       "owner": "audio",
       "static_address_observations": 307,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "shared-service-or-host-event"
+      "execution_route": "shared-service-or-host-event",
+      "last_review_batch": 118
     },
     {
       "key": "CHNA:0x4A",
@@ -4444,18 +4493,23 @@
       "current_ts_implementation": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 147,
+          "line": 214,
           "anchor": "if(op===0x5a&&!continuation){"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 51,
+          "line": 71,
           "anchor": "battleAction:(op,args)=>"
         },
         {
           "path": "src/core/script/ScriptVM.ts",
           "line": 433,
           "anchor": "const q=this.options.worldService.battleAction(opcode,i.operands);"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 165,
+          "anchor": "sweepOtherActors(source:BattleActionState)"
         }
       ],
       "native_branches": [],
@@ -4471,9 +4525,8 @@
         "Explicit phase15 BattleActionScriptSession with original actor registers; real dependency owners required to resume"
       ],
       "known_gaps": [
-        "Relative signed target from existing target, delay/movement/arrival phase2, bounded single-target",
-        "Real 2FC56/2FBC1 owner and native field-PC/GF side effects incomplete",
-        "Ordinary numeric BattleRuntime/ChnaBattleSession not yet replaced or wired to this scoped owner"
+        "2FC56 bounded live-slot GF sweep executed; full 2FBC1 map/input/audio/render update and original outer caller timing pending",
+        "Phase15 action timing not yet installed in formal ChnaBattleSession; common numeric kernel is reused by existing formal shared party stock actions"
       ],
       "verification": [
         {
@@ -4481,6 +4534,11 @@
           "evidence": "docs/MIGRATION-117.md",
           "witness_addresses": 49,
           "scope": "Original operand first dispatch; frame/hit/cleanup dependency may suspend; not complete native closure"
+        },
+        {
+          "batch": 118,
+          "evidence": "docs/MIGRATION-118.md",
+          "scope": "Actual phase15 action body execution, explicit diagnostic slot bank, real GF/stock-hit/cleanup callbacks. Not full outer phase15 closure or native DOS differential."
         }
       ],
       "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
@@ -4490,7 +4548,7 @@
       "static_address_observations": 49,
       "shared_fixed_trace_observations": 0,
       "execution_route": "scoped-battle-action-session",
-      "last_review_batch": 117
+      "last_review_batch": 118
     },
     {
       "key": "CHNA:0x5B",
@@ -4513,18 +4571,33 @@
       "current_ts_implementation": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 152,
+          "line": 219,
           "anchor": "if(op===0x5b){"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 51,
+          "line": 71,
           "anchor": "battleAction:(op,args)=>"
         },
         {
           "path": "src/core/script/ScriptVM.ts",
           "line": 433,
           "anchor": "const q=this.options.worldService.battleAction(opcode,i.operands);"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleActionOwner.ts",
+          "line": 32,
+          "anchor": "export function originalBattleHitTargets"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleActionOwner.ts",
+          "line": 87,
+          "anchor": "hit(source:BattleActionState):BattleActionState{"
+        },
+        {
+          "path": "src/core/battle/StockHitSequence.ts",
+          "line": 9,
+          "anchor": "export function resolveStockHitSequence"
         }
       ],
       "native_branches": [],
@@ -4542,9 +4615,8 @@
         "Explicit phase15 BattleActionScriptSession with original actor registers; real dependency owners required to resume"
       ],
       "known_gaps": [
-        "GF gate, FA hit-required, cycle-end phase3 and home target; no numeric hit is invented",
-        "Actual 332B8 fanout/hit, target eligibility, other actors and draw/update owners pending",
-        "Ordinary numeric BattleRuntime/ChnaBattleSession not yet replaced or wired to this scoped owner"
+        "332B8 ordered single/area stock hits and RNG now execute; unsupported numerical flag/status effects and native phase23 pool pending",
+        "Phase15 action timing not yet installed in formal ChnaBattleSession; common numeric kernel is reused by existing formal shared party stock actions"
       ],
       "verification": [
         {
@@ -4552,6 +4624,11 @@
           "evidence": "docs/MIGRATION-117.md",
           "witness_addresses": 69,
           "scope": "Original operand first dispatch; frame/hit/cleanup dependency may suspend; not complete native closure"
+        },
+        {
+          "batch": 118,
+          "evidence": "docs/MIGRATION-118.md",
+          "scope": "Actual phase15 action body execution, explicit diagnostic slot bank, real GF/stock-hit/cleanup callbacks. Not full outer phase15 closure or native DOS differential."
         }
       ],
       "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
@@ -4561,7 +4638,7 @@
       "static_address_observations": 69,
       "shared_fixed_trace_observations": 0,
       "execution_route": "scoped-battle-action-session",
-      "last_review_batch": 117
+      "last_review_batch": 118
     },
     {
       "key": "CHNA:0x5C",
@@ -4584,18 +4661,28 @@
       "current_ts_implementation": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 141,
+          "line": 208,
           "anchor": "if(op===0x5c)return continuation?"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 51,
+          "line": 71,
           "anchor": "battleAction:(op,args)=>"
         },
         {
           "path": "src/core/script/ScriptVM.ts",
           "line": 433,
           "anchor": "const q=this.options.worldService.battleAction(opcode,i.operands);"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleActionOwner.ts",
+          "line": 79,
+          "anchor": "frame(source:BattleActionState){"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 165,
+          "anchor": "sweepOtherActors(source:BattleActionState)"
         }
       ],
       "native_branches": [],
@@ -4609,9 +4696,8 @@
         "Explicit phase15 BattleActionScriptSession with original actor registers; real dependency owners required to resume"
       ],
       "known_gaps": [
-        "Explicit two-global-callback request; no frame completion without owner",
-        "Actual 2FC56/2FBC1 scheduler and native presentation pending",
-        "Ordinary numeric BattleRuntime/ChnaBattleSession not yet replaced or wired to this scoped owner"
+        "2FC56 other-actor sweep and frame journal implemented; full 2FBC1 global effects still unimplemented in scoped owner",
+        "Phase15 action timing not yet installed in formal ChnaBattleSession; common numeric kernel is reused by existing formal shared party stock actions"
       ],
       "verification": [
         {
@@ -4619,6 +4705,11 @@
           "evidence": "docs/MIGRATION-117.md",
           "witness_addresses": 142,
           "scope": "Original operand first dispatch; frame/hit/cleanup dependency may suspend; not complete native closure"
+        },
+        {
+          "batch": 118,
+          "evidence": "docs/MIGRATION-118.md",
+          "scope": "Actual phase15 action body execution, explicit diagnostic slot bank, real GF/stock-hit/cleanup callbacks. Not full outer phase15 closure or native DOS differential."
         }
       ],
       "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
@@ -4628,7 +4719,7 @@
       "static_address_observations": 142,
       "shared_fixed_trace_observations": 0,
       "execution_route": "scoped-battle-action-session",
-      "last_review_batch": 117
+      "last_review_batch": 118
     },
     {
       "key": "CHNA:0x5D",
@@ -4651,18 +4742,23 @@
       "current_ts_implementation": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 142,
+          "line": 209,
           "anchor": "if(continuation?.stage==='after-cleanup'){"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 51,
+          "line": 71,
           "anchor": "battleAction:(op,args)=>"
         },
         {
           "path": "src/core/script/ScriptVM.ts",
           "line": 433,
           "anchor": "const q=this.options.worldService.battleAction(opcode,i.operands);"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleActionOwner.ts",
+          "line": 47,
+          "anchor": "export function originalBattleReturnCleanup"
         }
       ],
       "native_branches": [],
@@ -4677,9 +4773,8 @@
         "Explicit phase15 BattleActionScriptSession with original actor registers; real dependency owners required to resume"
       ],
       "known_gaps": [
-        "Phase3 relative return and ordinary no-target-lock cleanup; special/lock cleanup required",
-        "Actual 33B3F target lock and other global frame callbacks pending",
-        "Ordinary numeric BattleRuntime/ChnaBattleSession not yet replaced or wired to this scoped owner"
+        "33B3F direct lock/area release/sentinel cleanup implemented; special phase21 and native outer phase15 return pending",
+        "Phase15 action timing not yet installed in formal ChnaBattleSession; common numeric kernel is reused by existing formal shared party stock actions"
       ],
       "verification": [
         {
@@ -4687,6 +4782,11 @@
           "evidence": "docs/MIGRATION-117.md",
           "witness_addresses": 49,
           "scope": "Original operand first dispatch; frame/hit/cleanup dependency may suspend; not complete native closure"
+        },
+        {
+          "batch": 118,
+          "evidence": "docs/MIGRATION-118.md",
+          "scope": "Actual phase15 action body execution, explicit diagnostic slot bank, real GF/stock-hit/cleanup callbacks. Not full outer phase15 closure or native DOS differential."
         }
       ],
       "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
@@ -4696,7 +4796,7 @@
       "static_address_observations": 49,
       "shared_fixed_trace_observations": 0,
       "execution_route": "scoped-battle-action-session",
-      "last_review_batch": 117
+      "last_review_batch": 118
     },
     {
       "key": "CHNA:0x5E",
@@ -4769,6 +4869,11 @@
           "path": "src/core/scene/ChnaWorldSession.ts",
           "line": 183,
           "anchor": "[0x49,0x5f].includes(op)"
+        },
+        {
+          "path": "src/core/battle/BattleActionScriptSession.ts",
+          "line": 56,
+          "anchor": "if(op===0x49||op===0x5f)"
         }
       ],
       "native_branches": [],
@@ -4789,7 +4894,8 @@
       "owner": "audio",
       "static_address_observations": 22,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "shared-service-or-host-event"
+      "execution_route": "shared-service-or-host-event",
+      "last_review_batch": 118
     },
     {
       "key": "CHNA:0x60",
@@ -4908,18 +5014,23 @@
       "current_ts_implementation": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 148,
+          "line": 215,
           "anchor": "if(op===0x62&&!continuation){"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 51,
+          "line": 71,
           "anchor": "battleAction:(op,args)=>"
         },
         {
           "path": "src/core/script/ScriptVM.ts",
           "line": 433,
           "anchor": "const q=this.options.worldService.battleAction(opcode,i.operands);"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleActionOwner.ts",
+          "line": 79,
+          "anchor": "frame(source:BattleActionState){"
         }
       ],
       "native_branches": [],
@@ -4937,9 +5048,8 @@
         "Explicit phase15 BattleActionScriptSession with original actor registers; real dependency owners required to resume"
       ],
       "known_gaps": [
-        "Formation direction, relative target, variant1 and shared movement",
-        "Native global frame and all raw position/PC/occupancy effects pending",
-        "Ordinary numeric BattleRuntime/ChnaBattleSession not yet replaced or wired to this scoped owner"
+        "Original relative movement and other-actor sweep; complete native screen/PC/occupancy and 2FBC1 pending",
+        "Phase15 action timing not yet installed in formal ChnaBattleSession; common numeric kernel is reused by existing formal shared party stock actions"
       ],
       "verification": [
         {
@@ -4947,6 +5057,11 @@
           "evidence": "docs/MIGRATION-117.md",
           "witness_addresses": 29,
           "scope": "Original operand first dispatch; frame/hit/cleanup dependency may suspend; not complete native closure"
+        },
+        {
+          "batch": 118,
+          "evidence": "docs/MIGRATION-118.md",
+          "scope": "Actual phase15 action body execution, explicit diagnostic slot bank, real GF/stock-hit/cleanup callbacks. Not full outer phase15 closure or native DOS differential."
         }
       ],
       "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
@@ -4956,7 +5071,7 @@
       "static_address_observations": 29,
       "shared_fixed_trace_observations": 0,
       "execution_route": "scoped-battle-action-session",
-      "last_review_batch": 117
+      "last_review_batch": 118
     },
     {
       "key": "CHNA:0x63",
@@ -4979,18 +5094,23 @@
       "current_ts_implementation": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 135,
+          "line": 197,
           "anchor": "if(op===0x63){"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 51,
+          "line": 71,
           "anchor": "battleAction:(op,args)=>"
         },
         {
           "path": "src/core/script/ScriptVM.ts",
           "line": 433,
           "anchor": "const q=this.options.worldService.battleAction(opcode,i.operands);"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 203,
+          "anchor": "a.screenX=((p.x-s.screenOrigin.x)*8)|0;"
         }
       ],
       "native_branches": [],
@@ -5004,9 +5124,8 @@
         "Explicit phase15 BattleActionScriptSession with original actor registers; real dependency owners required to resume"
       ],
       "known_gaps": [
-        "Relative selected target/formation anchor, actual GF redraw and target restore",
-        "All-target sentinels, screen register projection, raw memory and full GF effects pending",
-        "Ordinary numeric BattleRuntime/ChnaBattleSession not yet replaced or wired to this scoped owner"
+        "Selected target/formation placement plus seeded BF59/C279 screen origin; full raw memory and linked rendering pending",
+        "Phase15 action timing not yet installed in formal ChnaBattleSession; common numeric kernel is reused by existing formal shared party stock actions"
       ],
       "verification": [
         {
@@ -5014,6 +5133,11 @@
           "evidence": "docs/MIGRATION-117.md",
           "witness_addresses": 1,
           "scope": "Original operand first dispatch; frame/hit/cleanup dependency may suspend; not complete native closure"
+        },
+        {
+          "batch": 118,
+          "evidence": "docs/MIGRATION-118.md",
+          "scope": "Actual phase15 action body execution, explicit diagnostic slot bank, real GF/stock-hit/cleanup callbacks. Not full outer phase15 closure or native DOS differential."
         }
       ],
       "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
@@ -5023,7 +5147,7 @@
       "static_address_observations": 1,
       "shared_fixed_trace_observations": 0,
       "execution_route": "scoped-battle-action-session",
-      "last_review_batch": 117
+      "last_review_batch": 118
     },
     {
       "key": "CHNA:0x64",
@@ -5520,18 +5644,23 @@
       "current_ts_implementation": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 134,
+          "line": 196,
           "anchor": "if(op===0x6d){"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 51,
+          "line": 71,
           "anchor": "battleAction:(op,args)=>"
         },
         {
           "path": "src/core/script/ScriptVM.ts",
           "line": 433,
           "anchor": "const q=this.options.worldService.battleAction(opcode,i.operands);"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleActionOwner.ts",
+          "line": 91,
+          "anchor": "if(!(a.flags&HIT_MARKER))"
         }
       ],
       "native_branches": [],
@@ -5542,9 +5671,8 @@
         "Explicit phase15 BattleActionScriptSession with original actor registers; real dependency owners required to resume"
       ],
       "known_gaps": [
-        "Sets native actor flag29 on the represented current combat slot",
-        "Actual numeric consumer and full raw live slot bank pending",
-        "Ordinary numeric BattleRuntime/ChnaBattleSession not yet replaced or wired to this scoped owner"
+        "FA marker can be consumed by bounded stock hit owner; full numerical effect/status dispatch still pending",
+        "Phase15 action timing not yet installed in formal ChnaBattleSession; common numeric kernel is reused by existing formal shared party stock actions"
       ],
       "verification": [
         {
@@ -5552,6 +5680,11 @@
           "evidence": "docs/MIGRATION-117.md",
           "witness_addresses": 1,
           "scope": "Original operand first dispatch; frame/hit/cleanup dependency may suspend; not complete native closure"
+        },
+        {
+          "batch": 118,
+          "evidence": "docs/MIGRATION-118.md",
+          "scope": "Actual phase15 action body execution, explicit diagnostic slot bank, real GF/stock-hit/cleanup callbacks. Not full outer phase15 closure or native DOS differential."
         }
       ],
       "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
@@ -5561,7 +5694,7 @@
       "static_address_observations": 1,
       "shared_fixed_trace_observations": 0,
       "execution_route": "scoped-battle-action-session",
-      "last_review_batch": 117
+      "last_review_batch": 118
     },
     {
       "key": "CHNA:0x6E",

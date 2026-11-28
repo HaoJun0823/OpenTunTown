@@ -1,4 +1,5 @@
 import {supportsStatusClearHit,supportsPhysicalStatusHit} from './BattleStatus.js';
+import {resolveStockHitSequence} from './StockHitSequence.js';
 import {isReviewedFieldEncounter} from './FieldEncounterScope.js';
 import {projectWithdrawal,type RetreatPlan,type WithdrawalTransition} from './EnemyWithdrawal.js';
 import {exchangeInventory,validateInventory,type ItemStack} from '../item/InventoryExchange.js';
@@ -352,25 +353,12 @@ export class BattleRuntime{
       throw new Error('Original skill or carried item unavailable');
     const bag=skill?undefined:exchangeInventory(this.inventory!,id,0);
     if(!skill&&!bag)throw new Error('Original carried item missing');
-    const rng=this.rng.fork(),hits:{target:string;result:HitResult}[]=[];
-    let counters={...this.counters},caster={...source};
-    if(area){
-      const draft=this.enemies.map(a=>({...a}));
-      for(const t of draft){
-        if(!alive(t)||t.flags&0x80000)continue;
-        const formation={sourceProtected:!!caster.formationBack&&this.party.some(a=>alive(a)&&!a.formationBack),
-          targetProtected:!!t.formationBack&&draft.some(a=>alive(a)&&!a.formationBack)};
-        const result=resolveStockHit(caster,t,normalized,rng,counters,formation,true);
-        for(const d of result.random)this.rngAdvance(rng,d);
-        counters={...result.counters};Object.assign(caster,result.source);Object.assign(t,result.target);
-        hits.push({target:t.key,result});
-      }
-    }else{
-      const result=resolveStockHit(caster,target!,normalized,rng,counters,this.formation(caster,target!),true);
-      for(const d of result.random)this.rngAdvance(rng,d);
-      counters={...result.counters};Object.assign(caster,result.source);
-      hits.push({target:target!.key,result});
-    }
+    const sequence=resolveStockHitSequence(source,area?this.enemies:[target!],normalized,this.rng,this.counters,
+      t=>!area||alive(t)&&!(t.flags&0x80000),
+      (caster,t,draft)=>area?{sourceProtected:!!caster.formationBack&&this.party.some(a=>alive(a)&&!a.formationBack),
+        targetProtected:!!t.formationBack&&draft.some(a=>alive(a)&&!a.formationBack)}:this.formation(caster,t));
+    const {random:rng,counters,source:caster}=sequence,
+      hits=sequence.hits.map(h=>({target:sequence.targets[h.index].key,result:h.result}));
     if(!hits.length)throw new Error('No eligible original stock targets');
     this.assertStatusCapacity(hits);
     Object.assign(source,caster);

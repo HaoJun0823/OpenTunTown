@@ -5,6 +5,11 @@ import {BattleActionScriptSession} from '../src/core/battle/BattleActionScriptSe
 import {ChapterScripts} from '../src/core/script/ChapterScripts.js';
 import {createScriptState} from '../src/core/script/ScriptVM.js';
 import type {ActionDefinition} from '../src/core/battle/BattleCatalog.js';
+import {OriginalBattleActionOwner,originalBattleHitTargets,originalBattleReturnCleanup} from '../src/core/battle/OriginalBattleActionOwner.js';
+import {BATTLE_TARGET_PARTY,BATTLE_TARGET_ENEMIES,BATTLE_TARGET_NONE} from '../src/core/battle/OriginalBattleAction.js';
+import {newHitActor,resolveStockHit} from '../src/core/battle/PhysicalHit.js';
+import {OriginalRandom} from '../src/core/battle/OriginalRandom.js';
+import {resolveStockHitSequence} from '../src/core/battle/StockHitSequence.js';
 const frame:AnimationFrame={spriteId:1,frameIndex:0,frameWord:0,flipX:false,offsetX:0,offsetY:0,tileOffsetX:0,tileOffsetY:0,footprintWidth:1,footprintHeight:1};
 const grid={width:24,height:12,dataOffset:20,cells:new Uint32Array(288)};
 const at=(x:number,y:number)=>20+4*(y*24+x);
@@ -108,5 +113,126 @@ describe('Original native phase15 action/GF interpreter',()=>{
    const m=new BattleActionScriptSession(rt,action(),chapters([0x5c,end]),s,createScriptState(),4,2,10,
      {frame:x=>{x.actors[0].id=42;return x;}});
    const e=m.run(),before=m.snapshot;expect(()=>m.advance()).toThrow();expect(m.run()).toBe(e);expect(m.snapshot).toEqual(before);
+ });
+});
+
+const stream=new Uint8Array(8192);
+function stockAction(area=false):ActionDefinition{return {...action(),basePower:5,flags:(area?0x90080000:0x80080000)>>>0};}
+function numericSeed(){
+ const s=seed();s.enemySlots=[6];s.actors[1].phaseWord=0;s.actors[1].targetLocks=1;
+ s.numeric={rngCursor:0,counters:{evadeCounter:0,criticalCounter:0,suppressRandom:false},hits:[],
+   profiles:s.actors.map(a=>({slot:a.slot,actor:newHitActor({name:'slot '+a.slot,hp:a.hp,maxHp:a.maxHp,attack:8,defense:2,
+      actionId:4,actionParameter:2,effectMask:0,evadeWord:0,gauge:0})}))};
+ return s;
+}
+describe('Native phase15 callback consumers',()=>{
+ it('consumes real F6 tint bytes and F5 transient rendering bit only in combat GF',()=>{
+   const c=catalog([0xf6,0x0201,0x0403,0x0605,0xf5,1,0x444f,2,0x444f,0xffff]);
+   const a=c.battleStep(1,0,6,frame,{phaseWord:0,movementWord:1});
+   expect(a.battleRegisters).toEqual({phaseWord:0,movementWord:1,tint:[1,2,3,4,5,6],renderFlags:0x20000});
+   const b=c.battleStep(1,0,6,a.cursor.frame,a.battleRegisters!,a.cursor);
+   expect(b.battleRegisters?.tint).toEqual([1,2,3,4,5,6]);expect(b.battleRegisters?.renderFlags).toBe(undefined);
+   expect(()=>c.begin(1,0,frame)).toThrow();
+ });
+ it('sweeps only active nonhidden slots except the outer dispatch slot and hides phase18 on cycle end',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([1,0x444f,0xffff]),grid,()=>{});
+   const s=numericSeed();
+   s.actors[1].phaseWord=18<<16;
+   const inactive=actor(7,8,16);inactive.flags=0;
+   const hidden=actor(8,9,17);hidden.type=3;
+   const delayed=actor(9,10,18);delayed.phaseWord=0x201;
+   s.actors.push(inactive,hidden,delayed);
+   const q=new OriginalBattleActionOwner(rt,stockAction(),stream).frame(s);
+   expect(q.frames.length).toBe(1);expect(q.state.frameUpdates).toBe(1);
+   expect(q.state.actors[0]).toEqual(s.actors[0]);
+   expect(q.state.actors[1].type).toBe(3);expect(q.state.actors[1].phaseWord).toBe(0);
+   expect(q.state.actors[2]).toEqual(inactive);expect(q.state.actors[3]).toEqual(hidden);
+   expect(q.state.actors[4].phaseWord).toBe(0x101);expect(s.actors[1].type).toBe(0);
+ });
+ it('uses actual stock hit kernel only when FA is set, preserving uncommitted HP and exact RNG',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([0xfa,1,0x444f,0xffff]),grid,()=>{});
+   const s=numericSeed(),owner=new OriginalBattleActionOwner(rt,stockAction(),stream);
+   const m=new BattleActionScriptSession(rt,stockAction(),chapters([0x5b,0x5c,end]),s,createScriptState(),4,2,10,owner.owners());
+   expect(m.run()).toEqual({kind:'battle-action',opcode:0x5b,request:'hit-required'});
+   const expected=resolveStockHit(s.numeric!.profiles[0].actor,s.numeric!.profiles[1].actor,stockAction(),new OriginalRandom(stream),s.numeric!.counters,undefined,true);
+   expect(m.snapshot.numeric?.rngCursor).toBe(0);
+   expect(m.advance()).toEqual({kind:'battle-action',opcode:0x5c,request:'frame-required'});
+   const q=m.snapshot;
+   expect(q.numeric!.hits.length).toBe(1);
+   expect(q.numeric!.profiles[1].actor.shownHp).toBe(expected.target.shownHp);
+   expect(q.numeric!.profiles[1].actor.hp).toBe(expected.target.hp);
+   expect(q.numeric!.rngCursor).toBe(expected.nextCursor);
+   expect(()=>owner.hit(q)).toThrow();
+   expect(m.advance().kind).toBe('end');expect(m.snapshot.numeric!.hits.length).toBe(1);
+   expect(m.snapshot.frameUpdates).toBe(1);expect(s.numeric!.rngCursor).toBe(0);
+ });
+ it('uses ordered FALL slots, skips original bit2/3/type3/bit21 and applies sequential RNG',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([1,0x444f,0xffff]),grid,()=>{});
+   const s=numericSeed(),a=stockAction(true);s.targetSlot=BATTLE_TARGET_ENEMIES;
+   s.actors[0].flags=0xa0000000;
+   for(let slot=7;slot<=11;slot++){
+     const t=actor(slot,slot+1,slot+2);s.actors.push(t);
+     s.numeric!.profiles.push({slot,actor:{...s.numeric!.profiles[1].actor}});
+   }
+   s.enemySlots=[11,7,6,8,9,10];s.actors.find(a=>a.slot===7)!.flags=0x80000004;
+   s.actors.find(a=>a.slot===8)!.flags=0x80000008;
+   s.actors.find(a=>a.slot===9)!.type=3;s.actors.find(a=>a.slot===10)!.flags=0x80200000;
+   expect(originalBattleHitTargets(s)).toEqual([11,6]);
+   const q=new OriginalBattleActionOwner(rt,a,stream).hit(s);
+   expect(q.numeric!.hits.map(h=>h.target)).toEqual([11,6]);expect(q.numeric!.rngCursor).toBe(8);
+   expect(q.numeric!.profiles.find(p=>p.slot===11)!.actor.shownHp).toBe(14);
+   expect(q.numeric!.profiles.find(p=>p.slot===7)!.actor.shownHp).toBe(20);
+   expect(s.numeric!.hits.length).toBe(0);
+ });
+ it('cleanup decrements a direct lock, honors sentinels, and clears only eligible area lock bits',()=>{
+   const s=numericSeed();s.actors[0].phaseWord=0x00030201;s.actors[1].targetLocks=2;
+   const q=originalBattleReturnCleanup(s,stockAction());
+   expect(q.actors[0].phaseWord).toBe(0x201);expect(q.actors[1].targetLocks).toBe(1);
+   s.targetSlot=BATTLE_TARGET_NONE;expect(originalBattleReturnCleanup(s,stockAction()).actors[1].targetLocks).toBe(2);
+   s.targetSlot=BATTLE_TARGET_PARTY;s.actors[0].flags=0x84000000;s.actors[1].flags=0x84080000;
+   const area=originalBattleReturnCleanup(s,stockAction(true));
+   expect(area.actors[0].flags&0x04000000).toBe(0);expect(area.actors[1].flags&0x04000000).toBe(0x04000000);
+   s.actors[0].actionBits=0x08000000;expect(()=>originalBattleReturnCleanup(s,stockAction(true))).toThrow();
+ });
+ it('allows pure 1A and 11 in the action VM while still rejecting unowned world services',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([1,0x444f,0xffff]),grid,()=>{});
+   const s=numericSeed(),owner=new OriginalBattleActionOwner(rt,stockAction(),stream);
+   const m=new BattleActionScriptSession(rt,stockAction(),chapters([0x1a,0,7,0x5c,end]),s,createScriptState(),4,2,10,owner.owners());
+   expect(m.run().kind).toBe('battle-action');expect(m.advance().kind).toBe('end');
+   expect(m.scriptSnapshot.variables[0]).toBe(7);
+ });
+ it('zero-power native stock clears marker without draw or damage; unsupported status stays atomic',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([1,0x444f,0xffff]),grid,()=>{}),s=numericSeed();s.actors[0].flags=0xa0000000;
+   const a=stockAction(),q=new OriginalBattleActionOwner(rt,{...a,basePower:0},stream).hit(s);
+   expect(q.numeric!.hits.length).toBe(0);expect(q.numeric!.rngCursor).toBe(0);expect(q.actors[0].flags).toBe(0x80000000);
+   const before=structuredClone(s);
+   expect(()=>new OriginalBattleActionOwner(rt,{...a,flags:0xa0020000,field10:2},stream).hit(s)).toThrow();
+   expect(s).toEqual(before);
+ });
+});
+
+describe('Native combat presentation registers',()=>{
+ it('copies or clears linked screen bases without moving the map anchor',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([1,0x0101,0,0,0xf3,1,0xf2,0,0xffff]),grid,()=>{});
+   const s=seed();s.actors[0].screenX=17;s.actors[0].screenY=29;s.actors[1].screenX=99;s.actors[1].screenY=44;
+   const q=rt.animation(s,65535,1);
+   expect(q.kind).toBe('advanced');expect(q.state.actors[0].screenX).toBe(99);expect(q.state.actors[0].screenY).toBe(0);
+   expect(q.state.actors[0].position).toBe(s.actors[0].position);expect(s.actors[0].screenX).toBe(17);
+   const area=structuredClone(s);area.targetSlot=BATTLE_TARGET_ENEMIES;
+   const skipped=rt.animation(area,65535,1);
+   expect(skipped.kind).toBe('advanced');expect(skipped.state.actors[0].screenX).toBe(17);
+   const missing=structuredClone(s);delete missing.actors[1].screenX;
+   expect(rt.animation(missing,65535,1).kind).toBe('blocked');
+ });
+ it('uses shared palette arithmetic and validated WAV play/release requests',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([1,0x444f,0xffff]),grid,()=>{});
+   const s=numericSeed();s.palette={current:Array(768).fill(5),reference:Array(768).fill(5),fadeBase:Array(768).fill(5),renderControl:0};
+   const m=new BattleActionScriptSession(rt,stockAction(),chapters([3,0,3,10,0x49,2,7,0x5f,2,end]),s,createScriptState(),4,2,10,
+     {sampleInfo:id=>{expect(id).toBe(2);return {dataBytes:10};}});
+   expect(m.run().kind).toBe('end');
+   expect(m.snapshot.palette?.current.slice(0,4)).toEqual([15,15,15,5]);expect(s.palette.current[0]).toBe(5);
+   expect(m.presentation.sounds).toEqual([{kind:'play',id:2,parameter:7},{kind:'stop',id:2}]);
+   const missing=new BattleActionScriptSession(rt,stockAction(),chapters([0x49,2,7,end]),s,createScriptState(),4,2,10);
+   expect(missing.run().kind).toBe('stopped');expect(missing.presentation.sounds.length).toBe(0);
  });
 });

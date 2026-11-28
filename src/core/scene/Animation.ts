@@ -10,7 +10,9 @@ export interface AnimationCursor{
   id:number;direction:number;party:boolean;start:number;nextOffset:number;
   frame:AnimationFrame;steps:number;flags:number;cycleEnd:boolean;
 }
-export interface BattleAnimationRegisters{phaseWord:number;movementWord:number}
+export type BattleTintRegisters=[number,number,number,number,number,number];
+export interface BattleAnimationRegisters{phaseWord:number;movementWord:number;tint?:BattleTintRegisters;renderFlags?:number;
+  linkedScreen?:{axis:'x'|'y';copyTarget:boolean}[]}
 export interface AnimationStep{cursor:AnimationCursor;sounds:AnimationSound[];skippedBattleWords:number[];commands:number[];battleRegisters?:BattleAnimationRegisters}
 /** 31E42: AL reload, AH remaining, upper word battle phase. */
 export function battleAnimationGate(word:number):{word:number;ready:boolean}{
@@ -145,7 +147,8 @@ export class AnimationCatalog{
       if(p<0||p+2>v.byteLength)throw new Error('Original battle GF descriptor outside data');
       return p;
     };
-    const r={...registers};
+    const r={phaseWord:registers.phaseWord,movementWord:registers.movementWord,
+      ...(registers.tint?{tint:registers.tint.slice() as BattleTintRegisters}:{})};
     let p=address(id&0x7fff);
     if(v.getUint16(p,true)===0x4647){
       // Original GF remap has eleven variant words in this build.
@@ -229,6 +232,14 @@ export class AnimationCatalog{
       if(word===0xffff){p=previous.start;continue;}
       if(word===0xefff){p=v.getUint32(p+2,true);continue;}
       if(!previous.party&&word===0xfa){flags=(flags|0x20000000)>>>0;p+=2;continue;}
+      if(regs&&word===0xf6){
+        // @1C916 writes three byte limits and three zero-extended
+        // dword factors. These are global tint registers, not RGB
+        // pixel values; the renderer is a distinct consumer.
+        regs.tint=Array.from({length:6},(_,i)=>v.getUint8(p+2+i)) as BattleTintRegisters;
+        p+=8;continue;
+      }
+      if(regs&&word===0xf5){regs.renderFlags=0x20000;p+=2;continue;}
       if(!previous.party&&word===0xf9){
         sounds.push({kind:'play',id:v.getUint16(p+2,true),parameter:v.getUint16(p+4,true)});p+=6;continue;
       }
@@ -244,8 +255,19 @@ export class AnimationCatalog{
         p+=8;
         // F3/F2 trailing controls change linked positioning in DOS.
         // Do not silently ignore their effect.
-        const next=v.getUint16(p,true);
-        if(!previous.party&&(next===0xf3||next===0xf2))throw new Error('Linked animation position control not migrated');
+        for(let n=0;;n++){
+          const next=v.getUint16(p,true);
+          if(next!==0xf3&&next!==0xf2)break;
+          if(!regs){
+            if(!previous.party)throw new Error('Linked animation position control not migrated');
+            break;
+          }
+          if(n>=128)throw new Error('Original linked-screen control budget exceeded');
+          // @1CB29 / @1CB70: zero clears that screen register,
+          // any nonzero word copies it from the actor's target slot.
+          (regs.linkedScreen??=[]).push({axis:next===0xf3?'x':'y',copyTarget:v.getUint16(p+2,true)!==0});
+          commands.push(next);p+=4;
+        }
       }
       cycleEnd=v.getUint16(p,true)===0xffff;
       return finish();

@@ -1,0 +1,139 @@
+import {BATTLE_TARGET_PARTY,BATTLE_TARGET_ENEMIES,BATTLE_TARGET_NONE,OriginalBattleActionRuntime,type BattleActionActor,type BattleActionState} from './OriginalBattleAction.js';
+import type {BattleActionOwners} from './BattleActionScriptSession.js';
+import type {ActionDefinition} from './BattleCatalog.js';
+import {resolveStockHitSequence} from './StockHitSequence.js';
+import {supportsStockHit,type HitActor} from './PhysicalHit.js';
+import {OriginalRandom} from './OriginalRandom.js';
+
+const NUMERIC_FLAGS=0x8000001c;
+const HIT_MARKER=0x20000000;
+const profile=(s:BattleActionState,a:BattleActionActor)=>{
+ const p=s.numeric?.profiles.find(x=>x.slot===a.slot);
+ if(!p||p.actor.hp!==a.hp||p.actor.maxHp!==a.maxHp)
+   throw new Error('Original action numeric profile/actor mismatch');
+ return p;
+};
+function actor(s:BattleActionState,slot:number){
+ const a=s.actors.find(x=>x.slot===slot);
+ if(!a||!a.id)throw new Error('Original target slot not bound');
+ return a;
+}
+function enemySlots(s:BattleActionState){
+ if(!s.enemySlots||new Set(s.enemySlots).size!==s.enemySlots.length||
+    s.enemySlots.some(slot=>!Number.isInteger(slot)||slot<5||slot>=200||!s.actors.some(a=>a.slot===slot&&a.id)))
+   throw new Error('Original ordered enemy target bank not bound');
+ return s.enemySlots;
+}
+/** @332B8: ABCD scans slots 0..4; FALL scans the encounter's
+ * ordered 8ABC list, NOT all map residents or sorted enemy IDs.
+ * Area excludes bit2, bit3, type3 and bit21 independently.
+ * A direct target retains the original single-row callback.
+ */
+export function originalBattleHitTargets(s:BattleActionState):number[]{
+ const allParty=s.targetSlot===BATTLE_TARGET_PARTY,allEnemies=s.targetSlot===BATTLE_TARGET_ENEMIES;
+ if(!allParty&&!allEnemies)return [actor(s,s.targetSlot).slot];
+ const slots=allParty?s.actors.filter(a=>a.slot<5).map(a=>a.slot).sort((a,b)=>a-b):enemySlots(s);
+ return slots.filter(slot=>{
+   const a=actor(s,slot);
+   return a.type!==3&&!(a.flags&0x20000c);
+ });
+}
+/** @33B3F bounded cleanup. Special bit27 hands off to phase21
+ * (not a successful phase-zero return). The area release clears
+ * bit26 only on active, non-80000h slots; a direct target decrements
+ * its own seeded 10419 reference count, saturating at zero.
+ * Target sentinel and bit28 skip paths leave locks untouched.
+ */
+export function originalBattleReturnCleanup(source:BattleActionState,action:ActionDefinition):BattleActionState{
+ const s=structuredClone(source),a=actor(s,s.currentSlot);
+ if(a.actionBits&0x08000000)throw new Error('Original special phase21 cleanup not migrated');
+ a.phaseWord&=65535;
+ a.flags=(a.flags&0xd168001f)>>>0;
+ a.actionBits=(a.actionBits&0xfdffffff)>>>0;
+ if(s.targetSlot===BATTLE_TARGET_NONE||s.targetSlot===65535||a.flags&0x10000000)return s;
+ if(s.targetSlot===BATTLE_TARGET_PARTY||s.targetSlot===BATTLE_TARGET_ENEMIES){
+   if(!(action.flags&0x00080000))throw new Error('Original area lock cleanup requires scheduling flag');
+   for(const t of s.actors)if(t.flags&0x80000000&&!(t.flags&0x80000))t.flags=(t.flags&0xfbffffff)>>>0;
+ }else{
+   const t=actor(s,s.targetSlot);
+   if(t.targetLocks===undefined||!Number.isInteger(t.targetLocks)||t.targetLocks<0||t.targetLocks>0xffffffff)
+     throw new Error('Original target lock counter not seeded');
+   if(t.targetLocks)t.targetLocks--;
+ }
+ return s;
+}
+/** A real bounded consumer for phase15 script callbacks. Not the
+ * entire DOS battle scheduler: 2FBC1 global MAPW/render/input/audio
+ * effects are not present in this isolated combat-only projection.
+ * The frame hook executes the actual 2FC56 GF sweep, journals its
+ * frames/sounds, and increments a local update count. No fake HP
+ * settlement, gauge update, or second copy of an already resolved hit.
+ */
+export class OriginalBattleActionOwner{
+ private readonly stream:Uint8Array;
+ private readonly action:ActionDefinition;
+ constructor(private readonly runtime:OriginalBattleActionRuntime,action:ActionDefinition,stream:Uint8Array){
+   if(action.animation!==15)throw new Error('Native action callback owner requires phase15');
+   this.action={...action};this.stream=stream.slice();new OriginalRandom(this.stream);
+ }
+ frame(source:BattleActionState){
+   const q=this.runtime.sweepOtherActors(source);
+   if(q.kind!=='advanced')throw new Error(q.kind==='blocked'?q.reason:'Unexpected native actor sweep continuation');
+   const count=q.state.frameUpdates??0;
+   if(!Number.isSafeInteger(count)||count<0||count>=10000)throw new Error('Original action frame budget exceeded');
+   q.state.frameUpdates=count+1;
+   return {state:q.state,frames:q.frames,sounds:q.sounds};
+ }
+ hit(source:BattleActionState):BattleActionState{
+   const s=structuredClone(source),a=actor(s,s.currentSlot),n=s.numeric;
+   if(!n||new Set(n.profiles.map(p=>p.slot)).size!==n.profiles.length||
+     !Array.isArray(n.hits)||n.hits.length>=10000)throw new Error('Original action numeric bank required');
+   if(!(a.flags&HIT_MARKER))throw new Error('Original FA marker already consumed or absent');
+   if(a.actionBits&0x10000000)throw new Error('Original critical/special action power preparation not migrated');
+   profile(s,a);const targets=originalBattleHitTargets(s);
+   if(!targets.length)throw new Error('Original area hit has no eligible target callback');
+   // @3200D consumes the FA bit before the zero-power RET.
+   // The power here is the already selected stock ORC basePower,
+   // not a normal attack calculation or precomputed pending result.
+   a.flags=(a.flags&~HIT_MARKER)>>>0;
+   if(this.action.basePower===0)return s;
+   const area=s.targetSlot===BATTLE_TARGET_PARTY||s.targetSlot===BATTLE_TARGET_ENEMIES;
+   if(area!==!!(this.action.flags&0x10000000))throw new Error('Original stock target mode/flags mismatch');
+   const normalized=area?{...this.action,flags:(this.action.flags&0xefffffff)>>>0}:this.action;
+   if(!supportsStockHit(normalized,true)||normalized.flags&0x00020000)
+     throw new Error('Original action numeric effect/phase23 owner not migrated');
+   if(targets.some(t=>actor(s,t).type===3))throw new Error('Original direct target hidden');
+   const toNumeric=(slot:number)=>{
+     const a=actor(s,slot),p=profile(s,a);
+     return {...p.actor,slot,flags:(a.flags&NUMERIC_FLAGS)>>>0,formationBack:p.formationBack??false};
+   };
+   const rng=new OriginalRandom(this.stream,n.rngCursor);
+   const liveFront=(slot:number,updated:readonly (HitActor&{slot:number;formationBack:boolean})[])=>{
+     const bank=slot<5?s.actors.filter(a=>a.slot<5).map(a=>a.slot):enemySlots(s);
+     return bank.some(k=>{
+       const t=actor(s,k),p=profile(s,t),d=updated.find(x=>x.slot===k);
+       return t.type!==3&&!(t.flags&0x200000)&&!((d?.flags??t.flags)&4)&&!p.formationBack;
+     });
+   };
+   const q=resolveStockHitSequence(toNumeric(a.slot),targets.map(toNumeric),normalized,rng,n.counters,()=>true,
+     (caster,t,draft)=>({sourceProtected:caster.formationBack&&liveFront(caster.slot,draft),
+       targetProtected:t.formationBack&&liveFront(t.slot,draft)}));
+   const sync=(slot:number,value:HitActor)=>{
+     const t=actor(s,slot),p=profile(s,t);
+     // Preserve actual animation/phase/lock bits, update only the
+     // numeric HP and combat-status subset owned by PhysicalHit.
+     const {slot:ignoredSlot,formationBack:ignoredFormation,...numeric}=value as HitActor&{slot?:number;formationBack?:boolean};
+     p.actor={...p.actor,...numeric};t.hp=value.hp;t.flags=((t.flags&~NUMERIC_FLAGS)|(value.flags&NUMERIC_FLAGS))>>>0;
+   };
+   sync(a.slot,q.source);
+   for(const hit of q.hits){
+     if(hit.result.status)throw new Error('Original timed status owner not migrated for native action callback');
+     const target=targets[hit.index];sync(target,hit.result.target);
+     n.hits.push({source:a.slot,target,result:hit.result});
+   }
+   n.rngCursor=q.random.cursor;n.counters={...q.counters};
+   return s;
+ }
+ cleanup(source:BattleActionState){return originalBattleReturnCleanup(source,this.action);}
+ owners():BattleActionOwners{return {frame:s=>this.frame(s),hit:s=>this.hit(s),cleanup:s=>this.cleanup(s)};}
+}

@@ -108,15 +108,111 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/Animation.ts",
-          "line": 134,
+          "line": 136,
           "anchor": "battleStep(id:number"
+        },
+        {
+          "path": "src/core/scene/Animation.ts",
+          "line": 235,
+          "anchor": "if(regs&&word===0xf6)"
+        },
+        {
+          "path": "src/core/scene/Animation.ts",
+          "line": 242,
+          "anchor": "if(regs&&word===0xf5)"
+        },
+        {
+          "path": "src/core/scene/Animation.ts",
+          "line": 268,
+          "anchor": "(regs.linkedScreen??=[]).push"
         }
       ],
       "evidence": [
-        "docs/MIGRATION-117.md"
+        "docs/MIGRATION-117.md",
+        "docs/MIGRATION-118.md"
       ],
       "meaning": "GF cursor native draw",
-      "last_review_batch": 117
+      "last_review_batch": 118
+    },
+    {
+      "entry_address": "0x1C916",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/Animation.ts",
+          "line": 235,
+          "anchor": "if(regs&&word===0xf6)"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-118.md"
+      ],
+      "meaning": "F6 native tint register payload",
+      "last_review_batch": 118
+    },
+    {
+      "entry_address": "0x1C945",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/Animation.ts",
+          "line": 242,
+          "anchor": "if(regs&&word===0xf5)"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-118.md"
+      ],
+      "meaning": "F5 native transient drawing control bit",
+      "last_review_batch": 118
+    },
+    {
+      "entry_address": "0x1CB29",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/Animation.ts",
+          "line": 268,
+          "anchor": "(regs.linkedScreen??=[]).push"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-118.md"
+      ],
+      "meaning": "F3 trailing linked X register command",
+      "last_review_batch": 118
+    },
+    {
+      "entry_address": "0x1CB70",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/Animation.ts",
+          "line": 268,
+          "anchor": "(regs.linkedScreen??=[]).push"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-118.md"
+      ],
+      "meaning": "F2 trailing linked Y register command",
+      "last_review_batch": 118
     },
     {
       "entry_address": "0x1CBD9",
@@ -128,7 +224,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/Animation.ts",
-          "line": 134,
+          "line": 136,
           "anchor": "battleStep(id:number"
         }
       ],
@@ -869,7 +965,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 84,
+          "line": 124,
           "anchor": "private movement("
         }
       ],
@@ -1520,7 +1616,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 9,
+          "line": 18,
           "anchor": "export function originalActionScript"
         }
       ],
@@ -2055,8 +2151,8 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 138,
-          "anchor": "a.position=a.target;this.draw(a,frames,sounds);"
+          "line": 200,
+          "anchor": "a.position=a.target;"
         }
       ],
       "evidence": [
@@ -4447,15 +4543,16 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 141,
+          "line": 208,
           "anchor": "if(op===0x5c)return continuation?"
         }
       ],
       "evidence": [
-        "docs/MIGRATION-117.md"
+        "docs/MIGRATION-117.md",
+        "docs/MIGRATION-118.md"
       ],
-      "meaning": "Native battle update and draw callbacks",
-      "last_review_batch": 117
+      "meaning": "Global native frame update and draw. Scoped frame owner runs 2FC56 plus journal; the full 2FBC1 callbacks are not migrated.",
+      "last_review_batch": 118
     },
     {
       "entry_address": "0x2FC56",
@@ -4467,15 +4564,26 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 141,
+          "line": 208,
           "anchor": "if(op===0x5c)return continuation?"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 165,
+          "anchor": "sweepOtherActors(source:BattleActionState)"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleActionOwner.ts",
+          "line": 79,
+          "anchor": "frame(source:BattleActionState){"
         }
       ],
       "evidence": [
-        "docs/MIGRATION-117.md"
+        "docs/MIGRATION-117.md",
+        "docs/MIGRATION-118.md"
       ],
       "meaning": "Other eligible actor phase dispatch",
-      "last_review_batch": 117
+      "last_review_batch": 118
     },
     {
       "entry_address": "0x2FFC3",
@@ -4531,7 +4639,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/Animation.ts",
-          "line": 16,
+          "line": 18,
           "anchor": "export function battleAnimationGate"
         }
       ],
@@ -4551,8 +4659,8 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 155,
-          "anchor": "if(gate())this.draw(a,frames,sounds);"
+          "line": 222,
+          "anchor": "if(gate())this.draw(s,a,frames,sounds);"
         }
       ],
       "evidence": [
@@ -4571,7 +4679,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 35,
+          "line": 59,
           "anchor": "function setVariant"
         }
       ],
@@ -4591,7 +4699,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 178,
+          "line": 245,
           "anchor": "setVariant(a,variant);setPhase(a,2);"
         }
       ],
@@ -4611,7 +4719,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 84,
+          "line": 124,
           "anchor": "private movement("
         }
       ],
@@ -4631,7 +4739,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 59,
+          "line": 83,
           "anchor": "private targetDirection("
         }
       ],
@@ -4651,7 +4759,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 161,
+          "line": 228,
           "anchor": "setVariant(a,4);setPhase(a,3);"
         }
       ],
@@ -4660,6 +4768,51 @@
       ],
       "meaning": "Set return variant, phase and home target",
       "last_review_batch": 117
+    },
+    {
+      "entry_address": "0x3200D",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalBattleActionOwner.ts",
+          "line": 87,
+          "anchor": "hit(source:BattleActionState):BattleActionState{"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-118.md"
+      ],
+      "meaning": "Consume FA marker and dispatch numeric hit; bounded stock projection",
+      "last_review_batch": 118
+    },
+    {
+      "entry_address": "0x3238A",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/StockHitSequence.ts",
+          "line": 9,
+          "anchor": "export function resolveStockHitSequence"
+        },
+        {
+          "path": "src/core/battle/BattleRuntime.ts",
+          "line": 356,
+          "anchor": "const sequence=resolveStockHitSequence(source,area?this.enemies:[target!]"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-118.md"
+      ],
+      "meaning": "Native numerical hit kernel; existing physical/stock subset",
+      "last_review_batch": 118
     },
     {
       "entry_address": "0x326E9",
@@ -4671,7 +4824,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 142,
+          "line": 209,
           "anchor": "if(continuation?.stage==='after-cleanup'){"
         }
       ],
@@ -4691,7 +4844,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 58,
+          "line": 82,
           "anchor": "private formationDirection("
         }
       ],
@@ -4711,15 +4864,26 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 158,
+          "line": 225,
           "anchor": "return request('hit-required','after-hit');"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleActionOwner.ts",
+          "line": 32,
+          "anchor": "export function originalBattleHitTargets"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleActionOwner.ts",
+          "line": 87,
+          "anchor": "hit(source:BattleActionState):BattleActionState{"
         }
       ],
       "evidence": [
-        "docs/MIGRATION-117.md"
+        "docs/MIGRATION-117.md",
+        "docs/MIGRATION-118.md"
       ],
       "meaning": "Target fanout and hit callback; owner not migrated",
-      "last_review_batch": 117
+      "last_review_batch": 118
     },
     {
       "entry_address": "0x335B6",
@@ -4731,7 +4895,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 9,
+          "line": 18,
           "anchor": "export function originalActionScript"
         }
       ],
@@ -4740,6 +4904,26 @@
       ],
       "meaning": "Phase15 script bridge",
       "last_review_batch": 117
+    },
+    {
+      "entry_address": "0x33861",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 178,
+          "anchor": "if(phase(a)===18&&a.flags&0x40000000)"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-118.md"
+      ],
+      "meaning": "Phase18 animation termination and type3",
+      "last_review_batch": 118
     },
     {
       "entry_address": "0x338AB",
@@ -4751,7 +4935,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 38,
+          "line": 62,
           "anchor": "function relative("
         }
       ],
@@ -4771,7 +4955,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 38,
+          "line": 62,
           "anchor": "function relative("
         }
       ],
@@ -4791,15 +4975,21 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 183,
+          "line": 253,
           "anchor": "return request('cleanup-required','after-cleanup');"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleActionOwner.ts",
+          "line": 47,
+          "anchor": "export function originalBattleReturnCleanup"
         }
       ],
       "evidence": [
-        "docs/MIGRATION-117.md"
+        "docs/MIGRATION-117.md",
+        "docs/MIGRATION-118.md"
       ],
       "meaning": "Phase return cleanup and target locks",
-      "last_review_batch": 117
+      "last_review_batch": 118
     },
     {
       "entry_address": "0x348FC",
@@ -4823,12 +5013,12 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 147,
+          "line": 214,
           "anchor": "if(op===0x5a&&!continuation){"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 51,
+          "line": 71,
           "anchor": "battleAction:(op,args)=>"
         },
         {
@@ -4865,12 +5055,12 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 152,
+          "line": 219,
           "anchor": "if(op===0x5b){"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 51,
+          "line": 71,
           "anchor": "battleAction:(op,args)=>"
         },
         {
@@ -4907,12 +5097,12 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 141,
+          "line": 208,
           "anchor": "if(op===0x5c)return continuation?"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 51,
+          "line": 71,
           "anchor": "battleAction:(op,args)=>"
         },
         {
@@ -4949,12 +5139,12 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 142,
+          "line": 209,
           "anchor": "if(continuation?.stage==='after-cleanup'){"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 51,
+          "line": 71,
           "anchor": "battleAction:(op,args)=>"
         },
         {
@@ -4991,12 +5181,12 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 148,
+          "line": 215,
           "anchor": "if(op===0x62&&!continuation){"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 51,
+          "line": 71,
           "anchor": "battleAction:(op,args)=>"
         },
         {
@@ -5033,12 +5223,12 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 135,
+          "line": 197,
           "anchor": "if(op===0x63){"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 51,
+          "line": 71,
           "anchor": "battleAction:(op,args)=>"
         },
         {
@@ -5075,12 +5265,12 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 134,
+          "line": 196,
           "anchor": "if(op===0x6d){"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 51,
+          "line": 71,
           "anchor": "battleAction:(op,args)=>"
         },
         {
@@ -5343,8 +5533,43 @@
       "kind": "native direct call verified in local LE pages",
       "callsite": "0x31EE3",
       "evidence": "docs/MIGRATION-117.md"
+    },
+    {
+      "from_entry": "0x2FC56",
+      "to_entry": "0x33861",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x2FC9D",
+      "evidence": "docs/MIGRATION-118.md"
+    },
+    {
+      "from_entry": "0x2FC56",
+      "to_entry": "0x31E71",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x2FCA7",
+      "evidence": "docs/MIGRATION-118.md"
+    },
+    {
+      "from_entry": "0x332B8",
+      "to_entry": "0x3200D",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x3332B",
+      "evidence": "docs/MIGRATION-118.md"
+    },
+    {
+      "from_entry": "0x332B8",
+      "to_entry": "0x3200D",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x333B1",
+      "evidence": "docs/MIGRATION-118.md"
+    },
+    {
+      "from_entry": "0x332B8",
+      "to_entry": "0x3200D",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x333CE",
+      "evidence": "docs/MIGRATION-118.md"
     }
   ],
   "full_registry": null,
-  "last_partial_review_batch": 117
+  "last_partial_review_batch": 118
 }

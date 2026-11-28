@@ -177,3 +177,11 @@ MIT 许可证仅适用于本项目自研代码和工具，不覆盖原游戏程�
 - `node tools/verify-chna-battle-gf-94.mjs /path/to/TunTown report-gf.json`
 
 [迁移说明](docs/MIGRATION-94.md)：25原槽45显式GF操作，共享状态恢复；非自然剧情引用。629核心测试。
+
+### Batch 95：原状态选择器扩展与解除
+
+- `node tools/verify-chna-world-95.mjs /path/to/TunTown report-world.json`
+- `node tools/verify-chna-battle-95.mjs /path/to/TunTown report-battle.json`
+- `node tools/verify-chna-status-95.mjs /path/to/TunTown report-status.json`
+
+[迁移说明](docs/MIGRATION-95.md)：selector5/8/9/10及四种clear掩码，四原技能及两个原实际中毒解除试验，非自然战役进度。

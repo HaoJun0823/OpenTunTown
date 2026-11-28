@@ -323,3 +323,33 @@ describe('Shared original zero-HP eligibility',()=>{
     expect(alive(r.snapshot.party[0])).toBe(false);expect(r.snapshot.party[0].flags&4).toBe(4);
   });
 });
+
+describe('Original attack-reduction effect lifetime',()=>{
+  it('allocates phase25, halves current attack, and restores the backed-up attack at the next callback after countdown',()=>{
+    const f=fixture(1,37),v=new DataView(f.stream.buffer);
+    f.encounter.bindings[1].definition.hp=1000;f.encounter.bindings[1].definition.maxHp=1000;
+    // Ready P0 after 25 ticks, then consume mod2 bonus, mod3 and mod120.
+    v.setUint32(32,2,true);v.setUint32(36,0,true);
+    const catalog={action:(id:number)=>id===2?{...action,id:2,basePower:1,flags:0xa0020000,field10:5}:{...action}} as unknown as BattleCatalog;
+    const items={definition:()=>({kind:'definition',name:'Synthetic reduction',fields:[0,0,0,128,2]})} as unknown as ItemCatalog;
+    const save={...f.save,combatProfiles:f.save.combatProfiles.map(p=>({...p,mp:5,maxMp:5})),inventory:[{id:10,count:1}],skillSlots:[[],[],[],[],[]]};
+    // Slow gauges hold the actual phase25 countdown without combat
+    // interference. A second party member at cap must first act.
+    const b=new BattleRuntime(catalog,f.encounter,f.scene,save,f.stream,0,undefined,'shared-ordinary');
+    b.advance(1000);
+    const hit=b.useSharedStock(items,10,'E0',false);
+    expect(hit.result.status).toEqual({kind:'attack-reduce',selector:5,roll:2,applied:true,repeats:100});
+    expect(b.snapshot.enemies[0].attack).toBe(18);
+    expect(b.snapshot.enemies[0].hp).toBe(20);expect(b.snapshot.statusEffects?.[0].remaining).toBe(100);
+    b.complete();
+    // The other party member and subsequent ready actions select E1;
+    // do not alter the status target during the countdown.
+    for(let i=0;i<12&&b.snapshot.statusEffects?.length&&!b.snapshot.outcome;i++){
+      if(b.snapshot.ready.party){b.attackParty('E1');b.complete();}
+      else if(b.snapshot.ready.enemy){b.attackEnemy();b.complete();}
+      else b.advance(1000);
+    }
+    expect(b.snapshot.statusEffects?.length).toBe(0);
+    expect(b.snapshot.enemies[0].attack).toBe(37);expect(b.snapshot.enemies[0].statusBits).toBe(0);
+  });
+});

@@ -1,3 +1,4 @@
+import {supportsStatusClearHit} from './BattleStatus.js';
 import {isReviewedFieldEncounter} from './FieldEncounterScope.js';
 import {projectWithdrawal,type RetreatPlan,type WithdrawalTransition} from './EnemyWithdrawal.js';
 import {exchangeInventory,validateInventory,type ItemStack} from '../item/InventoryExchange.js';
@@ -24,7 +25,7 @@ export interface RuntimeActor extends HitActor{
  * The frame scheduler collapses action GF presentation to its
  * completion callback, just as ordinary hits already do. */
 export interface RuntimeStatusEffect{
-  poolSlot:number;target:string;kind:'periodic-hit'|'slow';
+  poolSlot:number;target:string;kind:'periodic-hit'|'slow'|'attack-reduce';
   remaining:number;interval:number;elapsed:number;power:number;actionParameter:number;
 }
 export type StatusEvent=
@@ -136,6 +137,7 @@ export class BattleRuntime{
   private elapsed=0;
   private count=0;
   private readonly baseRates=new Map<string,number>();
+  private readonly baseAttacks=new Map<string,number>();
   private statusEffects:RuntimeStatusEffect[]=[];
   private statusEvents:StatusEvent[]=[];
   private replayCommands:BattleReplayCommand[]=[];
@@ -179,7 +181,7 @@ export class BattleRuntime{
         gaugeRate:d.gaugeRate,gaugeCap:READY_GAUGE,positionOffset:binding.targetOffset,effectMarker:d.field36,stocks:unpackEnemyStocks(d.rawDwords),...(binding.flags===0x01000000?{formationBack:true as const}:{})};
     });
     for(const actor of [...this.party,...this.enemies].filter(a=>a.active)){
-      this.baseRates.set(actor.key,actor.gaugeRate);
+      this.baseRates.set(actor.key,actor.gaugeRate);this.baseAttacks.set(actor.key,actor.attack);
       if((!actor.hp&&(!this.sharedOrdinary||actor.side==='enemy'))||this.catalog.action(actor.actionId).flags!==0x84000000||actor.actionId===0)
         throw new Error('Nonordinary action or HP in roster');
     }
@@ -205,7 +207,7 @@ export class BattleRuntime{
   }
   private assertStatusCapacity(hits:readonly {target:string;result:HitResult}[]){
     const allocations=hits.filter(h=>{
-      const s=h.result.status;return s?.kind==='slow'||s?.kind==='periodic-hit'&&s.applied;
+      const s=h.result.status;return s?.kind==='slow'||(s?.kind==='periodic-hit'||s?.kind==='attack-reduce')&&s.applied;
     }).length;
     if(this.statusEffects.length+allocations>20)
       throw new Error('Original battle effect pool exhausted (overwrite not migrated)');
@@ -213,14 +215,16 @@ export class BattleRuntime{
   private installStatuses(hits:readonly {target:string;result:HitResult}[]){
     for(const h of hits){
       const s=h.result.status;
-      if(!s||s.kind!=='slow'&&!(s.kind==='periodic-hit'&&s.applied))continue;
+      if(!s||s.kind!=='slow'&&!((s.kind==='periodic-hit'||s.kind==='attack-reduce')&&s.applied))continue;
       const target=[...this.party,...this.enemies].find(a=>a.key===h.target)!;
       const poolSlot=Array.from({length:20},(_,i)=>i).find(i=>!this.statusEffects.some(e=>e.poolSlot===i));
       if(poolSlot===undefined)throw new Error('Original effect capacity precondition violated');
       const e:RuntimeStatusEffect={poolSlot,target:h.target,kind:s.kind,
-        remaining:s.kind==='slow'?s.repeats:s.repeats!,interval:s.kind==='slow'?0:s.interval!,elapsed:0,
-        power:s.kind==='slow'?0:s.power,actionParameter:s.kind==='slow'?0:s.actionParameter};
+        remaining:s.repeats!,interval:s.kind==='periodic-hit'?s.interval!:0,elapsed:0,
+        power:s.kind==='periodic-hit'?s.power:0,actionParameter:s.kind==='periodic-hit'?s.actionParameter:0};
       if(s.kind==='slow')target.gaugeRate=this.baseRates.get(target.key)!>>>1;
+      // 35B10 shifts the current attack, not the backed-up value.
+      if(s.kind==='attack-reduce')target.attack=target.attack>>>1;
       this.statusEffects.push(e);
       this.statusEvents.push({kind:'allocated',tick:this.elapsed,effect:{...e}});
     }
@@ -240,6 +244,7 @@ export class BattleRuntime{
       if(reason){
         target.statusBits=((target.statusBits??0)&0xffff0000)>>>0;
         target.gaugeRate=this.baseRates.get(target.key)!;
+        target.attack=this.baseAttacks.get(target.key)!;
         this.statusEffects=this.statusEffects.filter(x=>x.poolSlot!==e.poolSlot);
         this.statusEvents.push({kind:'expired',tick:this.elapsed,poolSlot:e.poolSlot,target:e.target,effectKind:e.kind,reason});
         continue;
@@ -320,7 +325,7 @@ export class BattleRuntime{
       area=!!(action.flags&0x10000000),normalized=area?{...action,flags:(action.flags&0xefffffff)>>>0}:action;
     if(item.kind!=='definition'||item.fields[3]!== (skill?64:128)||!supportsStockHit(normalized,true))
       throw new Error('Original numeric stock action shape not migrated');
-    const revival=supportsRevivalHit(normalized),healing=(normalized.flags&0xffff0000)>>>0===0xe2000000||revival;
+    const revival=supportsRevivalHit(normalized),healing=(normalized.flags&0xffff0000)>>>0===0xe2000000||revival||supportsStatusClearHit(normalized);
     if(area&&(healing||targetKey!=='FALL'))throw new Error('Original shared area action needs enemy binding list');
     const target=(healing?this.party:this.enemies).find(a=>a.key===targetKey);
     if(!area&&(!target||!(revival?target.active&&target.entityType!==3&&!(target.flags&0x280000):alive(target))))
@@ -540,6 +545,7 @@ export class BattleRuntime{
       return {kind:'action',action:structuredClone(this.pending)};
     }
     if(supportsRevivalHit(action))return block('Original enemy revival selection not migrated');
+    if(supportsStatusClearHit(action))return block('Original enemy status-clear selection not migrated');
     if(!supportsStockHit(action,this.sharedOrdinary))return block(`Selected item ${item.id} (${item.name}), action ${action.id}, flags 0x${action.flags.toString(16)} not migrated`);
     const healing=((action.flags&0xffff0000)>>>0)===0xe2000000;
     if(healing!==(decision.group==='recovery'))return block('Unsupported recovery/target group combination');

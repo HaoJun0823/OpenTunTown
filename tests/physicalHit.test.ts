@@ -203,3 +203,42 @@ describe('Original zero HP and revival registers',()=>{
     expect(reversed.target.flags&4).toBe(4);expect(reversed.lethal).toBe(true);
   });
 });
+
+describe('Original status selector extensions',()=>{
+  const stock=(flags:number,field10:number,power=1):ActionDefinition=>({...action,id:80,flags,field10,basePower:power});
+  it('35ABA halves attack only after a nonzero mod3 and requests the actual mod120+100 duration',()=>{
+    const a=stock(0xa0020000,5);
+    const hit=resolveStockHit(actor(),actor({statusBits:0x800}),a,rng(5,2,119),counters(),undefined,true);
+    expect(hit.status).toEqual({kind:'attack-reduce',selector:5,roll:2,applied:true,repeats:219});
+    expect(hit.random.map(x=>x.divisor)).toEqual([11,3,120]);
+    expect(hit.target.statusBits).toBe(0x810);expect(hit.target.hp).toBe(100);expect(hit.kind).toBe('noop');
+    const zero=resolveStockHit(actor(),actor(),a,rng(5,0),counters(),undefined,true);
+    expect(zero.status).toEqual({kind:'attack-reduce',selector:5,roll:0,applied:false});
+    expect(zero.random.length).toBe(2);expect(zero.kind).toBe('noop');
+    const inhibited=resolveStockHit(actor({statusBits:0x10}),actor(),a,rng(5),counters(),undefined,true);
+    expect(inhibited.status).toEqual({kind:'source-inhibited',selector:5});expect(inhibited.kind).toBe('damage');
+  });
+  it('35BED/35BFC/35C0B enter the shared periodic routine using separate target bits',()=>{
+    for(const [selector,flags,mask] of [[8,0xa1020000,0x80],[9,0xa0820000,0x100],[10,0xa0220000,0x200]]){
+      const a=stock(flags,selector,10);
+      const hit=resolveStockHit(actor(),actor({statusBits:1}),a,rng(5,1,20),counters(),undefined,true);
+      expect(hit.status).toEqual({kind:'periodic-hit',selector,roll:1,applied:true,power:10,actionParameter:18,repeats:2,interval:220});
+      expect(hit.target.statusBits).toBe(1|mask);expect(settleHit(hit.target).hp).toBe(84);
+      expect(hit.random.map(x=>x.divisor)).toEqual([11,3,100]);
+      expect(resolveStockHit(actor({statusBits:mask}),actor(),a,rng(5),counters(),undefined,true).status).toEqual({kind:'source-inhibited',selector});
+    }
+    expect(()=>resolveStockHit(actor(),actor(),stock(0xa0420000,8,10),rng(5),counters(),undefined,true)).toThrow();
+  });
+  it('35938 clears only the low selector mask, bypasses source inhibition, and still performs HP recovery',()=>{
+    for(const mask of [1,2,0x80,0x100]){
+      const a=stock(0xa2020000,0x8000|mask),bits=0x10000383;
+      const hit=resolveStockHit(actor({statusBits:mask}),actor({hp:80,statusBits:bits}),a,rng(5),counters(),undefined,true);
+      expect(hit.status).toEqual({kind:'clear-status',mask,before:bits,after:bits&~mask});
+      expect(hit.target.statusBits).toBe(bits&~mask);expect(hit.target.hp).toBe(87);expect(hit.kind).toBe('heal');
+      expect(hit.random.map(x=>x.divisor)).toEqual([11]);
+      const suppressed=resolveStockHit(actor(),actor({hp:80,statusBits:bits,effectMask:0x02000000}),a,rng(5),counters(),undefined,true);
+      expect(suppressed.status).toBe(undefined);expect(suppressed.target.statusBits).toBe(bits);expect(suppressed.random.length).toBe(0);
+    }
+    expect(()=>resolveStockHit(actor(),actor(),stock(0xa2020000,0x8200),rng(0),counters(),undefined,true)).toThrow();
+  });
+});

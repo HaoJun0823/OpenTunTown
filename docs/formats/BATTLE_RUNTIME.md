@@ -153,3 +153,6 @@ RetreatPathRuntime通用原语提升至core，原33C61 raw modulo与marked path/
 
 ## Batch 94 自主MAPW/显式GF统一
 原1C写全GF字清帧PC，56沿现有方向和游标；共享mapDraft不另建overlay，原行为PC/delay/path/target保持。原200/300共25槽、45显式操作、3路径恢复后继续，58006地址未见六ID直接引用，故为独立探针。629核心测试、883依赖，原415引用及历史战斗回归通过。详见 MIGRATION-94.md。
+
+## Batch 95 战斗状态扩展
+原selector5攻击减半、8/9/10共用周期回调及不同状态位、high-bit clear mask。原4技能实际生命周期、2原道具中毒解除、7原道具纯mask回调；88数值行动，9周期伤害，2清位后释放。633核心测试、884依赖，原固定47战斗及独立GF/复活等回归一致。详见 MIGRATION-95.md。

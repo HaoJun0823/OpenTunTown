@@ -43,3 +43,16 @@ export function containsTile(region:TriggerRegion,x:number,y:number):boolean{
 export function enteredTriggers(regions:readonly TriggerRegion[],from:{x:number;y:number},to:{x:number;y:number}):TriggerRegion[]{
   return regions.filter(r=>containsTile(r,to.x,to.y)&&!containsTile(r,from.x,from.y));
 }
+
+/** @21DDB..21E2B: scan the footprint row-major and pass the first
+ * bit28 cell, not the anchor, to @1525C. Call only after the complete
+ * candidate footprint has passed collision checks. */
+export function firstRegionCell(grid:TileGrid,x:number,y:number,width:number,height:number):{x:number;y:number;offset:number}|undefined{
+  if(![x,y,width,height].every(Number.isSafeInteger)||width<1||height<1||
+    x<0||y<0||x+width>grid.width||y+height>grid.height)
+    throw new Error('Invalid original region footprint');
+  for(let yy=y;yy<y+height;yy++)for(let xx=x;xx<x+width;xx++){
+    const i=yy*grid.width+xx;
+    if(grid.cells[i]&0x10000000)return {x:xx,y:yy,offset:grid.dataOffset+4*i};
+  }
+}

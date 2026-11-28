@@ -131,7 +131,7 @@ export class OriginalGameSession{
   private script:ScriptState;
   private chna?:ChnaWorldSession;
   private combat?:ChnaBattleSession;
-  private cursor?:{entry:number;next:number};
+  private cursor?:{entry:number;next:number;beforeSweep?:true};
   private bootIndex=0;
   private phaseValue:OriginalGamePhase;
   private failure?:string;
@@ -180,14 +180,26 @@ export class OriginalGameSession{
     const req=this.state.pendingScript!;
     const result=this.chna!.finish();
     if(result.world.kind==='blocked'||!result.script){this.stop(result.world.reason??'Original transaction did not commit');return;}
-    this.recent=[...this.chna!.events,...result.world.events];
+    this.recent=[...(req.cause==='region'?this.recent:[]),...this.chna!.events,...result.world.events];
     this.done.push({scene:req.scene,reference:req.reference,cause:req.cause});
     this.state=result.world.state;this.script=result.script;
     this.chna=undefined;this.combat=undefined;
     if(this.state.pendingScript){this.openScript();return;}
+    if(this.state.fieldRegion){
+      const q=this.resources.runtime.continueFieldRegion(this.state);
+      if(q.kind==='blocked'){this.stop(q.reason);return;}
+      this.state=q.state;this.recent.push(...q.events);
+      if(q.events.some(e=>e.kind==='scene-load')&&q.state.chnaAudio)
+        this.script=cloneScriptState({...this.script,audio:q.state.chnaAudio});
+      if(q.kind==='script'){this.openScript();return;}
+    }
     if(this.mode==='boot'){this.bootIndex++;this.startBoot();return;}
     this.phaseValue='field';
-    if(this.cursor&&(this.cursor.entry!==this.state.entryId||this.recent.some(e=>e.kind==='scene-load'))){
+    if(this.cursor?.beforeSweep){
+      // Region input was dispatched before ANY actor was swept.
+      // A new map is safe to start at slot zero; the input is not repeated.
+      this.cursor={entry:this.state.entryId,next:0,beforeSweep:true};
+    }else if(this.cursor&&(this.cursor.entry!==this.state.entryId||this.recent.some(e=>e.kind==='scene-load'))){
       this.cursor=undefined;this.stop('Original field sweep continuation across scene load not migrated');
     }
   }
@@ -202,10 +214,16 @@ export class OriginalGameSession{
         const q=direction===undefined?this.resources.runtime.playerIdle(state):this.resources.runtime.playerStep(state,direction);
         if(q.kind==='blocked'){this.stop(q.reason);return;}
         state=q.state;prior.push(...q.events);
+        if(q.kind==='script'){
+          this.state=state;this.recent=prior;
+          this.cursor={entry:state.entryId,next:0,beforeSweep:true};
+          this.openScript();return;
+        }
       }
       const q=this.resources.runtime.fieldFrame(state,this.cursor?.next??0);
       if(q.kind==='blocked'){this.stop(q.reason);return;}
-      this.state=q.state;this.script=cloneScriptState({...this.script,flags:q.state.globals.flags.slice(),variables:q.state.globals.variables.slice()});
+      this.state=q.state;this.script=cloneScriptState({...this.script,flags:q.state.globals.flags.slice(),variables:q.state.globals.variables.slice(),
+        ...(prior.some(e=>e.kind==='scene-load')&&q.state.chnaAudio?{audio:q.state.chnaAudio}:{})});
       this.recent=[...prior,...q.events];
       if(q.kind==='script'){
         this.cursor={entry:state.entryId,next:q.nextSlot!};

@@ -1,4 +1,5 @@
 import {markInitialOccupancy} from './SceneGraphics.js';
+import {firstRegionCell,readSceneTriggers,containsTile,type TriggerRegion} from './SceneTriggers.js';
 import {projectSharedRetreatPath,type RetreatPlan} from '../battle/EnemyWithdrawal.js';
 import {originalEvacuationCandidate,replayOriginalBattleEntry,replayOriginalEvacuationReturn,type BattleEntryGeometry,type BattleEvacuationReturn,type EntryGeometryActor,type FormationAnchor,type EvacuatedActor} from '../battle/BattleEntryGeometry.js';
 import type {EncounterDefinition} from '../battle/BattleCatalog.js';
@@ -59,6 +60,8 @@ export interface MapwWorldState {
   viewportX?:number;
   patches?:MapwOperandPatch[];
   pendingScript?:MapwScriptRequest;
+  /** Ordered MAPA contacts waiting behind a region-root CHNA transaction. */
+  fieldRegion?:{scene:number;cell:number;next:number};
   resumeProximity?:boolean;
   activeChapter?:number;
   chnaLead?:ChnaLeadPose;
@@ -87,6 +90,7 @@ export interface MapwWorldState {
 }
 export type MapwWorldEvent=
   |{kind:'player-move';from:number;to:number;direction:number;collision?:number}
+  |{kind:'region-contact';scene:number;cell:number;region:TriggerRegion}
   |{kind:'frame';slot:number;frame:AnimationFrame}
   |{kind:'camera';camera:CinematicCameraState}
   |{kind:'packed-sweep';headers:number;visited:number;executed:number;opcodes:Record<string,number>;nextPhase:number}
@@ -142,7 +146,7 @@ const packedFields:Partial<Record<number,keyof EntityRecord>>={
   10:'field10',11:'field11',12:'field12',14:'field14',16:'field16',18:'field18',20:'field20'
 };
 function copy(s:MapwWorldState):MapwWorldState{
-  return {...s,world:s.world.fork(),globals:structuredClone(s.globals),actors:structuredClone(s.actors),...(s.patches?{patches:structuredClone(s.patches)}:{}),...(s.pendingScript?{pendingScript:{...s.pendingScript}}:{}),
+  return {...s,world:s.world.fork(),globals:structuredClone(s.globals),actors:structuredClone(s.actors),...(s.patches?{patches:structuredClone(s.patches)}:{}),...(s.pendingScript?{pendingScript:{...s.pendingScript}}:{}),...(s.fieldRegion?{fieldRegion:{...s.fieldRegion}}:{}),
     ...(s.leader?{leader:{...s.leader}}:{}),...(s.chnaLead?{chnaLead:structuredClone(s.chnaLead)}:{}),...(s.chnaCamera?{chnaCamera:{...s.chnaCamera}}:{}),...(s.chnaTemporaryLead?{chnaTemporaryLead:structuredClone(s.chnaTemporaryLead)}:{}),...(s.chnaControls?{chnaControls:{...s.chnaControls}}:{}),...(s.chnaPalette?{chnaPalette:structuredClone(s.chnaPalette)}:{}),...(s.chnaParty?{chnaParty:structuredClone(s.chnaParty)}:{}),...(s.chnaAudio?{chnaAudio:structuredClone(s.chnaAudio)}:{}),...(s.chnaPresentation?{chnaPresentation:structuredClone(s.chnaPresentation)}:{})};
 }
 function blankActor(r:EntityRecord):MapwLiveActor{return {prepared:false,remainingDelay:r.field11};}
@@ -921,12 +925,18 @@ export class MapwWorldRuntime {
    * This single-lead projection exposes presentation requests without
    * pretending to run the native fade, follower gathering or audio. */
   chnaTransition(state:MapwWorldState,args:number[]):MapwWorldResult{
+    return this.transitionRoom(state,args,false);
+  }
+  /** Share the original ordinary map pack/load with field portals.
+   * A portal is not a fabricated CHNA request; no parent slot or @@. */
+  private transitionRoom(state:MapwWorldState,args:number[],fieldPortal:boolean):MapwWorldResult{
     const request=state.pendingScript,slot=request?.slot??-1;
     try{
-      if(!request||slot<5&&request.cause!=='system'&&request.cause!=='region'||!state.chnaLead||!state.leader)
-        throw new Error('Original CHNA transition needs a suspended request and explicit lead');
-      if(state.chnaTemporaryLead||state.resumeProximity)
-        throw new Error('CHNA transition with temporary lead or collision continuation not migrated');
+      if(!state.chnaLead||!state.leader||
+        (fieldPortal?!!request:!request||slot<5&&request.cause!=='system'&&request.cause!=='region'))
+        throw new Error('Original transition needs matching field/CHNA owner and explicit lead');
+      if(state.chnaTemporaryLead||state.resumeProximity||state.fieldRegion)
+        throw new Error('Original transition with temporary lead, collision or remaining source-region rows not migrated');
       const [raw,suffix]=args;
       if(!uint(raw,65535)||raw<8||raw%2)throw new Error('Invalid original raw scene word index');
       const mode=args.length===1?'ordinary':suffix===0x474f&&args.length===3?'GO':
@@ -966,7 +976,7 @@ export class MapwWorldRuntime {
       const loaded=this.create(source.state.world,destination.id,source.state.globals,
         {offset:destination.spawnOffset,width:state.leader.width,height:state.leader.height},
         {randomCursor:state.randomCursor,activeChapter:state.activeChapter,patches:state.patches,viewportX:0});
-      loaded.pendingScript={...request};loaded.chnaLoads=(state.chnaLoads??0)+1;
+      if(request){loaded.pendingScript={...request};loaded.chnaLoads=(state.chnaLoads??0)+1;}
       loaded.chnaLeadHidden=!!(destination.flags&0x8000);
       loaded.chnaLead=structuredClone(state.chnaLead);delete loaded.chnaLead.cursor;
       // The native phase counter belongs to the scheduler, not to a
@@ -977,7 +987,9 @@ export class MapwWorldRuntime {
       if(state.elapsedSubtick!==undefined)loaded.elapsedSubtick=state.elapsedSubtick;
       if(state.worldSubtick!==undefined)loaded.worldSubtick=state.worldSubtick;
       if(state.chnaParty)loaded.chnaParty=structuredClone(state.chnaParty);
-      if(state.chnaAudio)loaded.chnaAudio=structuredClone(state.chnaAudio);
+      if(fieldPortal)loaded.chnaAudio={current:[...destination.musicIds,...destination.musicParameters],
+        ...(state.chnaAudio?.saved?{saved:state.chnaAudio.saved.slice()}:{})};
+      else if(state.chnaAudio)loaded.chnaAudio=structuredClone(state.chnaAudio);
       if(state.chnaPresentation)loaded.chnaPresentation=structuredClone(state.chnaPresentation);
       if(state.chnaPalette){
         if(!this.res.loadPalette)throw new Error('Original destination VGA palette required');
@@ -1341,7 +1353,7 @@ export class MapwWorldRuntime {
    * a flag or actor to permit walking through an unknown event. */
   playerStep(state:MapwWorldState,dir:PathDirection):MapwWorldResult{
     try{
-      if(state.pendingScript||state.chnaTemporaryLead||state.chnaLeadHidden||!state.leader||!state.chnaLead||!state.chnaControls)
+      if(state.pendingScript||state.fieldRegion||state.chnaTemporaryLead||state.chnaLeadHidden||!state.leader||!state.chnaLead||!state.chnaControls)
         throw new Error('Original field input requires a visible independent lead and no pending script');
       direction(dir);
       if(state.chnaLead.animation>23)throw new Error('Original special lead pose input not migrated');
@@ -1350,11 +1362,9 @@ export class MapwWorldRuntime {
       const [dx,dy]=dir===0?[0,-1]:dir===2?[0,1]:dir===4?[-1,0]:[1,0],x=p.x+dx,y=p.y+dy;
       const g=markInitialOccupancy(d.grid,{...d.entry,entities:d.sec});
       let collision=0,legal=x>=0&&y>=0&&x+lead.width<=g.width&&y+lead.height<=g.height;
-      let regionCell:number|undefined;
       if(legal)outer:for(let yy=y;yy<y+lead.height;yy++)for(let xx=x;xx<x+lead.width;xx++){
         const cell=g.cells[yy*g.width+xx];
         if((cell&0x88000000)||((d.state.chnaControls!.control&8)&&(cell&0x02000000))){legal=false;collision=cell>>>0;break outer;}
-        if(cell&0x10000000)regionCell=g.dataOffset+4*(yy*g.width+xx);
       }
       if(!legal){
         // Turning/standing is numeric only. A collision with an
@@ -1364,7 +1374,15 @@ export class MapwWorldRuntime {
         d.events.push({kind:'player-move',from,to:from,direction:dir,collision});
         return {kind:'advanced',state:d.state,events:d.events,slot:-1};
       }
-      if(regionCell!==undefined)throw new Error('Original region contact dispatcher not migrated at '+regionCell);
+      const cell=firstRegionCell(g,x,y,lead.width,lead.height);
+      if(cell){
+        // Original types 10/11/13 also mark bit28 (@1CE19).
+        // The MAPA rectangle list, NOT the marking actor's id,
+        // determines the region action.
+        const hits=this.fieldRegionHits(d,cell.offset);
+        if(!hits.length)throw new Error('Original bit28 contact has no matched MAPA region at '+cell.offset);
+        d.state.fieldRegion={scene:state.entryId,cell:cell.offset,next:0};
+      }
       lead.offset=g.dataOffset+4*(y*g.width+x);
       const animation=(d.state.chnaControls!.control&2)?0x16:1;
       // Same movement GF does not restart on each key event.
@@ -1378,12 +1396,64 @@ export class MapwWorldRuntime {
         cam.target('y',Math.max(0,Math.min(g.height-25,c.y+dy)));
       cam.advance();d.saveCamera(cam);
       d.events.push({kind:'player-move',from,to:lead.offset,direction:dir});
+      if(cell){
+        const q=this.continueFieldRegion(d.state);
+        if(q.kind==='blocked')throw new Error(q.reason);
+        return {...q,events:[...d.events,...q.events]};
+      }
+      return {kind:'advanced',state:d.state,events:d.events,slot:-1};
+    }catch(error){return {kind:'blocked',state,events:[],slot:-1,reason:String(error)};}
+  }
+  private fieldRegionHits(d:Draft,cell:number){
+    const p=offsetToTile(d.grid,cell),hits=readSceneTriggers(d.state.world.catalog,d.entry,d.grid)
+      .filter(r=>containsTile(r,p.x,p.y));
+    // @1528C..15382 processes matching records in table order.
+    // Bounded continuation: camera/script records, with at most
+    // one ordinary terminal portal. Never apply source rows after
+    // a map load or invoke a not-yet-migrated actor action.
+    for(const [i,r] of hits.entries()){
+      if(r.action.kind==='actor')throw new Error('Original region actor action not migrated at '+cell);
+      if(r.action.kind==='script'&&r.action.scriptId>=0x898)
+        throw new Error('Original region direct-offset chapter context not migrated at '+cell);
+      if(r.action.kind==='portal'&&i!==hits.length-1)
+        throw new Error('Original region rows after portal not migrated at '+cell);
+    }
+    return hits;
+  }
+  /** Continue a suspended region list, without replaying movement
+   * or running an ordinary sweep before the list is exhausted. */
+  continueFieldRegion(state:MapwWorldState):MapwWorldResult{
+    try{
+      const q=state.fieldRegion;
+      if(!q||state.pendingScript||q.scene!==state.entryId)throw new Error('No resumable original field region list');
+      const d=new Draft(state,this.res),hits=this.fieldRegionHits(d,q.cell);
+      if(!uint(q.next,hits.length-1))throw new Error('Invalid original region continuation');
+      for(let i=q.next;i<hits.length;i++){
+        const region=hits[i],action=region.action;
+        if(i+1===hits.length)delete d.state.fieldRegion;
+        else d.state.fieldRegion={...q,next:i+1};
+        d.events.push({kind:'region-contact',scene:state.entryId,cell:q.cell,region});
+        if(action.kind==='script'){
+          const request:MapwScriptRequest={scene:state.entryId,slot:0,reference:action.scriptId,cause:'region'};
+          d.state.pendingScript=request;d.events.push({kind:'script',request});
+          return {kind:'script',state:d.state,events:d.events,slot:0};
+        }
+        if(action.kind==='portal'){
+          const loaded=this.transitionRoom(d.state,[action.entryId*2],true);
+          if(loaded.kind==='blocked')throw new Error(loaded.reason);
+          return {...loaded,events:[...d.events,...loaded.events]};
+        }
+        if(action.kind==='cameraY'){
+          // @152F3 -> 1F578, same target geometry as CHNA 12.
+          const c=d.camera();c.target('y',action.tileY);d.saveCamera(c);
+        }
+      }
       return {kind:'advanced',state:d.state,events:d.events,slot:-1};
     }catch(error){return {kind:'blocked',state,events:[],slot:-1,reason:String(error)};}
   }
   playerIdle(state:MapwWorldState):MapwWorldResult{
     try{
-      if(state.pendingScript)throw new Error('Original field input suspended');
+      if(state.pendingScript||state.fieldRegion)throw new Error('Original field input suspended');
       const p=state.chnaLead;
       if(!p||state.chnaLeadHidden||state.chnaTemporaryLead||state.chnaControls?.control===undefined||
         state.chnaControls.control&0x10||![1,0x16].includes(p.animation))
@@ -1399,7 +1469,7 @@ export class MapwWorldRuntime {
    * 11874 state-machine/UI and native input timing remain separate. */
   fieldFrame(state:MapwWorldState,startSlot=0):MapwWorldResult&{nextSlot?:number}{
     try{
-      if(state.pendingScript)throw new Error('Field frame suspended by CHNA');
+      if(state.pendingScript||state.fieldRegion)throw new Error('Field frame suspended by CHNA or region list');
       if(!uint(startSlot,state.actors.length))throw new Error('Invalid original sweep continuation');
       const count=state.chnaParty?.count??0,slots=state.actors.map((_,i)=>i)
         .filter(i=>i>=startSlot&&(i<count||i>=5||i===4&&!!state.chnaTemporaryLead));

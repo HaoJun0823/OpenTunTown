@@ -23,7 +23,7 @@ function archive(words:number[]){
  [end,8,end,65535,10,...words,65535].forEach((n,i)=>v.setUint16(512+i*2,n,true));
  return new MapwArchive(b);
 }
-function catalog(options?:{sceneTransition?:true;destinationFlags?:number}){
+function catalog(options?:{sceneTransition?:true;destinationFlags?:number;regions?:{start:number;end:number;word:number}[]}){
  const b=new Uint8Array(700),v=new DataView(b.buffer);
  v.setUint32(0,696,true);v.setUint32(696,65535,true);v.setUint32(8,112,true);b.set([68,79,77,79],12);
  [28,54,80].forEach((p,i)=>{v.setUint32(16+4*i,p,true);v.setUint32(p,pos(2,2),true);v.setUint32(p+22,i===2?360:132,true);});
@@ -47,6 +47,11 @@ function catalog(options?:{sceneTransition?:true;destinationFlags?:number}){
      v.setUint16(p+12,i===5?1:0,true);v.setUint16(p+14,42,true);v.setUint16(p+16,1,true);
    }
  }
+ if(options?.regions){
+   v.setUint32(4,600,true);v.setUint32(600,620,true);
+   options.regions.forEach((r,i)=>{const p=620+12*i;v.setUint32(p,r.start,true);v.setUint32(p+4,r.end,true);v.setUint32(p+8,r.word,true);});
+   v.setUint16(620+12*options.regions.length,0xf000,true);
+ }
  return new SceneCatalog(b);
 }
 function animation(){
@@ -57,12 +62,12 @@ function animation(){
  b.set([253,0,11,0,0,0,1,1,0,0,0,0,1,0,79,68,255,255],1660);
  return new AnimationCatalog(b);
 }
-function setup(words:number[],g:TileGrid=grid,leader?:MapwWorldState['leader'],runtime:{randomCursor?:number;viewportX?:number}={},recruitment?:(id:number)=>RecruitmentResource){
+function setup(words:number[],g:TileGrid=grid,leader?:MapwWorldState['leader'],runtime:{randomCursor?:number;viewportX?:number}={},recruitment?:(id:number)=>RecruitmentResource,sceneCatalog= catalog()){
  const globals:MapwGlobals={flags:[],variables:Array(15).fill(0),worldTime:{hour:10,minute:0},elapsedTime:{hours:0,minutes:0},
  mapFlags:0,palette:{base:[128,128,128],target:[128,128,128],transition:0}};
  const randomStream=new Uint8Array(8192),rv=new DataView(randomStream.buffer);
  rv.setUint32(5052,33,true);rv.setUint32(5056,45,true);
- const world=new SceneWorld(catalog()),rt=new MapwWorldRuntime(new MapwVM(archive(words)),{loadGrid:()=>g,loadPalette:()=>Array(768).fill(30),animations:animation(),randomStream,recruitment,validateFrame:f=>{if(f.spriteId!==11)throw new Error('bad synthetic WSK');}});
+ const world=new SceneWorld(sceneCatalog),rt=new MapwWorldRuntime(new MapwVM(archive(words)),{loadGrid:()=>g,loadPalette:()=>Array(768).fill(30),animations:animation(),randomStream,recruitment,validateFrame:f=>{if(f.spriteId!==11)throw new Error('bad synthetic WSK');}});
  return {rt,s:rt.create(world,4,globals,leader,runtime),world};
 }
 const record=(s:MapwWorldState,slot=5)=>s.world.entry(s.entryId).entities.records[slot];
@@ -1134,8 +1139,8 @@ describe('Shared field owner primitives',()=>{
    level:1,experience:0,base:[8,6,25],calculated:[8,6,25],actionId:1,effectMask:0,field6D871:200,field6D8AD:1}))};
  const player={id:1,animation:23,direction:2,frame:{spriteId:11,frameWord:0,frameIndex:0,flipX:false,
  offsetX:0,offsetY:0,tileOffsetX:0,tileOffsetY:0,footprintWidth:1,footprintHeight:1}};
- function seeded(words:number[],g:TileGrid=grid){
-  const {rt,s}=setup(words,g,{offset:pos(2,2),width:1,height:1},{viewportX:0,randomCursor:5052});
+ function seeded(words:number[],g:TileGrid=grid,sceneCatalog=catalog()){
+  const {rt,s}=setup(words,g,{offset:pos(2,2),width:1,height:1},{viewportX:0,randomCursor:5052},undefined,sceneCatalog);
   const state=rt.seedChna(s,player,{x:0,y:0},0,{party,packedSweeps:true,controls:{control:4},elapsedSubtick:0,worldSubtick:0});
   return {rt,state};
  }
@@ -1162,5 +1167,42 @@ describe('Shared field owner primitives',()=>{
   const g={...grid,cells:grid.cells.slice()};g.cells[2*10+3]=0x10000000;
   const {rt,state}=seeded([1],g);const q=rt.playerStep(state,6);
   expect(q.kind).toBe('blocked');expect(q.state).toBe(state);expect(q.events).toEqual([]);
+ });
+
+ it('dispatches the original region reference without assigning an actor parent, then commits only at @@',()=>{
+  const g={...grid,cells:grid.cells.slice()};g.cells[23]=0x10000000;
+  const {rt,state}=seeded([1],g,catalog({regions:[{start:pos(3,2),end:pos(3,2),word:0x08000000}]}));
+  const q=rt.playerStep(state,6);
+  expect(q.kind).toBe('script');expect(q.state.leader?.offset).toBe(pos(3,2));
+  expect(q.state.pendingScript).toEqual({scene:4,slot:0,reference:0,cause:'region'});
+  expect(q.events.filter(e=>e.kind==='region-contact').length).toBe(1);
+  expect(state.pendingScript).toBe(undefined);expect(state.leader?.offset).toBe(pos(2,2));
+  expect(rt.fieldFrame(q.state).kind).toBe('blocked');
+  const vm=new ChnaWorldSession(rt,q.state,script78([0x0b,42,1,0x4040]),createScriptState());
+  expect(vm.run().kind).toBe('end');const done=vm.finish();
+  expect(done.script?.flags).toEqual([42]);expect(done.world.state.pendingScript).toBe(undefined);
+  expect(done.world.state.worldSubtick).toBe(0);
+  const frame=rt.fieldFrame(done.world.state);expect(frame.kind).toBe('advanced');
+  expect(frame.state.worldSubtick).toBe(1);
+ });
+ it('rejects source rows after a portal without publishing a partial movement or script',()=>{
+  const g={...grid,cells:grid.cells.slice()};g.cells[23]=0x10000000;
+  const r={start:pos(3,2),end:pos(3,2),word:12};
+  const {rt,state}=seeded([1],g,catalog({regions:[r,{...r,word:0x08000001}]}));
+  const q=rt.playerStep(state,6);expect(q.kind).toBe('blocked');expect(q.state).toBe(state);expect(q.events).toEqual([]);
+ });
+ it('continues overlapping script rows in original order without reapplying movement or clocks',()=>{
+  const g={...grid,cells:grid.cells.slice()};g.cells[23]=0x10000000;
+  const r={start:pos(3,2),end:pos(3,2),word:0x08000000};
+  const {rt,state}=seeded([1],g,catalog({regions:[r,{...r,word:0x08000001}]}));
+  const first=rt.playerStep(state,6);expect(first.kind).toBe('script');
+  expect(first.state.fieldRegion?.next).toBe(1);
+  expect(rt.continueFieldRegion(first.state).kind).toBe('blocked');
+  const vm=new ChnaWorldSession(rt,first.state,script78([0x4040]),createScriptState());
+  expect(vm.run().kind).toBe('end');const done=vm.finish();
+  expect(rt.fieldFrame(done.world.state).kind).toBe('blocked');
+  const second=rt.continueFieldRegion(done.world.state);expect(second.kind).toBe('script');
+  expect(second.state.pendingScript?.reference).toBe(1);expect(second.state.fieldRegion).toBe(undefined);
+  expect(second.state.leader?.offset).toBe(pos(3,2));expect(second.state.worldSubtick).toBe(0);
  });
 });

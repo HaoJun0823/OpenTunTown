@@ -193,3 +193,11 @@ MIT 许可证仅适用于本项目自研代码和工具，不覆盖原游戏程�
 - `node tools/verify-chna-status-96.mjs /path/to/TunTown report-status.json`
 
 [迁移说明](docs/MIGRATION-96.md)：三个选择器实际数值生命周期，原免疫字段及恢复库存目标；6/7仍待迁移。
+
+### Batch 97：原撤退与装备物理效果
+
+- `node tools/verify-chna-world-97.mjs /path/to/TunTown report-world.json`
+- `node tools/verify-chna-battle-97.mjs /path/to/TunTown report-battle.json`
+- `node tools/verify-chna-withdrawal-97.mjs /path/to/TunTown report-withdrawal.json`
+
+[迁移说明](docs/MIGRATION-97.md)：selector6等级判定及原撤退结算；装备原selector7实际物理伤害/状态。五次原胜败提交、两装备隔离探针。642核心测试。

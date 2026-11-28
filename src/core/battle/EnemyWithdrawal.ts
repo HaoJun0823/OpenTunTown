@@ -44,6 +44,23 @@ export function projectRetreatPath(grid:TileGrid,source:number,anchor:number,wid
  return {sourceOffset:source,targetOffset:row.targetOffset,finalOffset:r.path?row.targetOffset:source,width,height,
    pathOffsets:offsets,pathFound:!!r.path,targetBlocked:blocked,disconnected,attempts:r.attempts,backtracks:r.backtracks};
 }
+ /** @354D0..35509 chooses raw byte row remainder, 1DBD3
+ * removes footprint collision during combat. Phase10 exits on
+ * no slot or arrival; unlike party retreat, it never writes an
+ * unreachable target as a final teleport. */
+export function projectSharedRetreatPath(grid:TileGrid,source:number,anchor:number):RetreatPlan{
+ offsetToTile(grid,source);offsetToTile(grid,anchor);
+ const stride=grid.width*4,targetOffset=source-source%stride+anchor%stride;
+ offsetToTile(grid,targetOffset);
+ const r=planOriginalMarkedPath(grid,source,targetOffset,0,0,true,{zeroFootprintPass:true});
+ const pathOffsets=r.path?.steps.map(s=>s.offset)??[];
+ if(r.path&&(r.path.target!==targetOffset||pathOffsets.at(-1)!==targetOffset&&source!==targetOffset))
+   throw new Error('Incomplete original shared withdrawal path');
+ // Failure means phase10 type3 at source, not evidence of
+ // disconnection. Neither targetBlocked nor disconnected is inferred.
+ return {sourceOffset:source,targetOffset,finalOffset:r.path?targetOffset:source,width:0,height:0,
+  pathOffsets,pathFound:!!r.path,targetBlocked:false,disconnected:false,attempts:r.attempts,backtracks:r.backtracks};
+}
 /** @35426..35509, @33091 and @3362A. No damage callback or
  * target-selection RNG is associated with either branch. */
 export function projectWithdrawal(decision:Extract<EnemyDecision,{kind:'delay'|'retreat'}>,gauge:number,experience:number,money:number,behaviorWord:number,

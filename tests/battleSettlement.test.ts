@@ -84,3 +84,22 @@ describe('Settlement numeric projection',()=>{
     s.party[2].sourceSlot=2;expect(()=>projectBattleSettlement(s,encounter)).toThrow();
   });
 });
+
+describe('Generic original withdrawal rewards',()=>{
+ it('uses the actual retreat-rate byte, not an encounter whitelist or the unmodified ORC rate',()=>{
+   const {s,encounter}=sample(),a=s.enemies[0],d=encounter.bindings[0].definition;
+   d.rawDwords=[0x01030000,0,0,0,0,0,0,0];d.field36=2;
+   Object.assign(a,{entityType:3,hp:7,flags:0,withdrawn:true,withdrawalRate:11,rewardMoney:10,effectMarker:2});
+   const high=projectBattleSettlement(s,encounter,undefined,'shared-ordinary');
+   expect(high.reward?.money).toBe(20);expect(high.reward?.totalExperience).toBe(4);
+   expect(high.enemyReset[0].withdrawn).toBe(true);expect(high.enemyReset[0].hpBefore).toBe(7);
+   expect(()=>projectBattleSettlement(s,encounter)).toThrow();
+   Object.assign(a,{withdrawalRate:3,rewardMoney:0,effectMarker:0});
+   const low=projectBattleSettlement(s,encounter,undefined,'shared-ordinary');
+   expect(low.reward?.money).toBe(10);expect(low.reward?.totalExperience).toBe(2);
+   Object.assign(a,{withdrawalRate:10,rewardMoney:10,effectMarker:2});
+   expect(()=>projectBattleSettlement(s,encounter,undefined,'shared-ordinary')).toThrow();
+   Object.assign(a,{withdrawalRate:3,rewardMoney:10,effectMarker:2});
+   expect(()=>projectBattleSettlement(s,encounter,undefined,'shared-ordinary')).toThrow();
+ });
+});

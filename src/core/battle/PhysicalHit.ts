@@ -1,4 +1,4 @@
-import {supportsStatusHit,dispatchStatusHit,type BattleStatusApplication} from './BattleStatus.js';
+import {supportsStatusHit,supportsPhysicalStatusHit,dispatchStatusHit,type BattleStatusApplication} from './BattleStatus.js';
 import type {ActionDefinition} from './BattleCatalog.js';
 import {normalAttackPower,physicalDefenseStage,resistanceStage} from './BattleMath.js';
 import {OriginalRandom,type RandomDraw} from './OriginalRandom.js';
@@ -59,7 +59,7 @@ export function settleHit(actor:HitActor):HitActor{
  */
 export function resolvePhysicalHit(source:HitActor,target:HitActor,action:ActionDefinition,
   rng:OriginalRandom,counters:HitCounters,mode:'direct'|'party'='direct',followers=0,formation?:HitFormation,sharedRules=false):HitResult{
-  if(action.id!==source.actionId||action.flags!==0x84000000||action.id===0)throw new Error('Only ordinary physical action flags 84000000 are supported');
+  if(action.id!==source.actionId||action.flags!==0x84000000&&!(sharedRules&&supportsPhysicalStatusHit(action))||action.id===0)throw new Error('Only ordinary physical action flags 84000000 are supported');
   return resolveHit(source,target,action,rng,counters,mode,followers,formation,sharedRules);
 }
 
@@ -78,7 +78,7 @@ export function supportsStockHit(action:ActionDefinition,sharedStatus=false):boo
   // @32E3A uses it to serialize actions; @3238A..325C4 does not use
   // it as a damage/status effect. Normalize only that bit for this subset.
   const flags=(action.flags&0xfff70000)>>>0;
-  return sharedStatus&&(supportsStatusHit(action)||supportsRevivalHit(action))||[0x80000000,0xa0000000,0xa1000000,0xa0800000,0xa0200000,0xe2000000].includes(flags)&&action.id!==0;
+  return sharedStatus&&(supportsStatusHit(action)&&!supportsPhysicalStatusHit(action)||supportsRevivalHit(action))||[0x80000000,0xa0000000,0xa1000000,0xa0800000,0xa0200000,0xe2000000].includes(flags)&&action.id!==0;
 }
 export function resolveStockHit(source:HitActor,target:HitActor,action:ActionDefinition,
   rng:OriginalRandom,counters:HitCounters,formation?:HitFormation,sharedStatus=false):HitResult{
@@ -155,6 +155,7 @@ function resolveHit(source:HitActor,target:HitActor,action:ActionDefinition,
           const q=dispatchStatusHit(action,s,t,draw);
           status=q.status;skipHp=q.skipHp;t.gauge=q.gauge;
           if(q.statusBits!==undefined)t.statusBits=q.statusBits;
+          if(q.evadeWord!==undefined)t.evadeWord=q.evadeWord;
           trace.push('35929 '+q.status.kind);
         }
       }else trace.push('3257B random bonus suppressed');

@@ -1,4 +1,4 @@
-import {supportsStatusClearHit} from './BattleStatus.js';
+import {supportsStatusClearHit,supportsPhysicalStatusHit} from './BattleStatus.js';
 import {isReviewedFieldEncounter} from './FieldEncounterScope.js';
 import {projectWithdrawal,type RetreatPlan,type WithdrawalTransition} from './EnemyWithdrawal.js';
 import {exchangeInventory,validateInventory,type ItemStack} from '../item/InventoryExchange.js';
@@ -18,7 +18,7 @@ export interface RuntimeActor extends HitActor{
   key:string;side:'party'|'enemy';slot:number;sourceSlot?:number;
   entityId:number;entityType:number;gaugeRate:number;gaugeCap:number;
   active:boolean;positionOffset:number;sceneEntityIndex?:number;stocks?:EnemyStock[];
-  mp?:number;maxMp?:number;skills?:number[];formationBack?:true;withdrawn?:true;rewardMoney?:number;delayUpdates?:number;
+  mp?:number;maxMp?:number;skills?:number[];formationBack?:true;withdrawn?:true;rewardMoney?:number;withdrawalRate?:number;delayUpdates?:number;
 }
 /** Numeric effect-pool projection of the original 20 type7 slots.
  * The count is stored in the EFFECT actor's 63619, not target cap.
@@ -183,7 +183,7 @@ export class BattleRuntime{
     });
     for(const actor of [...this.party,...this.enemies].filter(a=>a.active)){
       this.baseRates.set(actor.key,actor.gaugeRate);this.baseAttacks.set(actor.key,actor.attack);this.baseEvades.set(actor.key,actor.evadeWord);
-      if((!actor.hp&&(!this.sharedOrdinary||actor.side==='enemy'))||this.catalog.action(actor.actionId).flags!==0x84000000||actor.actionId===0)
+      if((!actor.hp&&(!this.sharedOrdinary||actor.side==='enemy'))||(this.catalog.action(actor.actionId).flags!==0x84000000&&!(this.sharedOrdinary&&supportsPhysicalStatusHit(this.catalog.action(actor.actionId))))||actor.actionId===0)
         throw new Error('Nonordinary action or HP in roster');
     }
   }
@@ -594,9 +594,12 @@ export class BattleRuntime{
   private attack(source:RuntimeActor,target:RuntimeActor,random:OriginalRandom,targetDraw?:RandomDraw):BattleAction{
     const result=resolvePhysicalHit(source,target,this.catalog.action(source.actionId),random,this.counters,
       source.side==='party'?'party':'direct',this.followers,this.formation(source,target),this.sharedOrdinary);
+    // Normal equipment attacks may also allocate a phase23 actor.
+    if(this.sharedOrdinary)this.assertStatusCapacity([{target:target.key,result}]);
     // Update the shared RNG only after the whole action succeeds.
     for(const d of result.random)this.rngAdvance(random,d);
     Object.assign(source,result.source,{gauge:0});Object.assign(target,result.target);
+    if(this.sharedOrdinary)this.installStatuses([{target:target.key,result}]);
     this.rng=random;this.counters={...result.counters};
     this.pending={source:source.key,target:target.key,targetDraw,result};
     this.count++;
@@ -628,6 +631,7 @@ export class BattleRuntime{
         a.positionOffset=withdrawal.plan.finalOffset;a.entityType=3;a.withdrawn=true;
         a.effectMarker=((a.effectMarker&0xffff0000)|withdrawal.experienceAfter)>>>0;
         a.rewardMoney=withdrawal.moneyAfter;a.gauge=0;
+        if(this.sharedOrdinary)a.withdrawalRate=(a.evadeWord>>>16)&255;
         delete a.delayUpdates;
       }
     }

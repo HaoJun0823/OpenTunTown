@@ -157,7 +157,7 @@ describe('Original ORC status dispatch subset',()=>{
     expect(duplicate.status?.kind).toBe('periodic-hit');expect(duplicate.random.length).toBe(3);
     const suppressed=resolveStockHit(actor(),actor(),a,rng(2,1,30),{...counters(),suppressRandom:true},undefined,true);
     expect(suppressed.status).toBe(undefined);expect(suppressed.random.length).toBe(0);expect(suppressed.amount).toBe(8);
-    expect(()=>resolveStockHit(actor(),actor(),stock(0xa0020000,6),rng(0),counters(),undefined,true)).toThrow();
+    expect(()=>resolveStockHit(actor(),actor(),stock(0xa0020000,13),rng(0),counters(),undefined,true)).toThrow();
   });
 });
 
@@ -270,5 +270,42 @@ describe('Original remaining timed selectors',()=>{
      const inhibited=resolveStockHit(actor({statusBits:mask}),actor(),a,rng(5),counters(),undefined,true);
      expect(inhibited.status).toEqual({kind:'source-inhibited',selector});expect(inhibited.kind).toBe('damage');
    }
+ });
+});
+
+describe('Original level-gated withdrawal and equipment physical status',()=>{
+ const induce:ActionDefinition={...action,id:39,basePower:1,flags:0xa0020000,field10:6};
+ const weapon:ActionDefinition={...action,id:40,flags:0x84020000,field10:7};
+ it('35B17 uses low-word level, checks immunity before RNG, and ORs the live retreat-rate byte only on success',()=>{
+   const target=actor({actionParameter:18,evadeWord:0x01030009,statusBits:0x80});
+   for(const [level,guard,roll,applied,drawCount] of [[17,0,0,false,1],[18,0,1,false,2],
+     [18,0,0,true,2],[28,0,0,true,2],[29,0,4,true,1],[29,0x8000,0,false,1]] as const){
+     const src=actor({actionParameter:0x10000|level});
+     const hit=resolveStockHit(src,{...target,statusGuard:guard},induce,rng(3,roll),counters(),undefined,true);
+     expect(hit.status?.kind).toBe('retreat-induce');
+     if(hit.status?.kind!=='retreat-induce')throw Error('Missing original status');
+     expect(hit.status.applied).toBe(applied);expect(hit.status.sourceLevel).toBe(level);expect(hit.status.targetLevel).toBe(18);
+     expect(hit.random.length).toBe(drawCount);expect(hit.kind).toBe('noop');expect(hit.amount).toBe(0);
+     expect(hit.target.gauge).toBe(applied?999:499);expect(hit.target.evadeWord).toBe(applied?0x010b0009:0x01030009);
+     expect(hit.target.statusBits).toBe(0x80);expect(hit.target.hp).toBe(100);
+   }
+   const inhibited=resolveStockHit(actor({statusBits:0x20}),target,induce,rng(0),counters(),undefined,true);
+   expect(inhibited.status).toEqual({kind:'source-inhibited',selector:6});expect(inhibited.kind).toBe('damage');
+ });
+ it('35B8A is physical damage plus a conditional phase23 allocation, not a no-HP stock effect',()=>{
+   const src=actor({actionId:40});
+   expect(supportsStockHit(weapon,true)).toBe(false);
+   expect(()=>resolvePhysicalHit(src,actor(),weapon,rng(9,3,0,99),counters())).toThrow();
+   const hit=resolvePhysicalHit(src,actor(),weapon,rng(9,3,0,99),counters(),'direct',0,undefined,true);
+   expect(hit.status).toEqual({kind:'gauge-lock',selector:7,immune:false,roll:0,applied:true,repeats:129});
+   expect(hit.kind).toBe('damage');expect(hit.power).toBe(40);expect(hit.amount).toBe(40);expect(hit.target.shownHp).toBe(60);
+   expect(hit.target.statusBits).toBe(64);expect(hit.random.map(x=>x.divisor)).toEqual([10,11,5,100]);
+   const immune=resolvePhysicalHit(src,actor({statusGuard:0x8000}),weapon,rng(9,3,0,99),counters(),'direct',0,undefined,true);
+   expect(immune.status).toEqual({kind:'gauge-lock',selector:7,immune:true,applied:false});expect(immune.amount).toBe(40);
+   expect(immune.random.map(x=>x.divisor)).toEqual([10,11]);
+   const miss=resolvePhysicalHit(src,actor({evadeWord:0x0a000000}),weapon,rng(9,3,0,99),counters(),'direct',0,undefined,true);
+   expect(miss.kind).toBe('miss');expect(miss.status).toBe(undefined);expect(miss.random.length).toBe(1);
+   const failed=resolvePhysicalHit(src,actor(),weapon,rng(9,3,1,99),counters(),'direct',0,undefined,true);
+   expect(failed.status).toEqual({kind:'gauge-lock',selector:7,immune:false,roll:1,applied:false});expect(failed.amount).toBe(40);
  });
 });

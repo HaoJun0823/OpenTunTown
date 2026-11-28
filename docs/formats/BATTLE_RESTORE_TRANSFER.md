@@ -62,3 +62,6 @@ Batch88接通有界共享restoreOrdinaryBattle，原败北lead取数值post47位
 
 ## Batch 93
 原战后HP0保留而临时败北位清除，两个原CHNA2连续事务继承完整世界和RNG；原1次HP0主角攻击、4次原@@。复活按实际库存及战果写回，不合成HP1。 详见 MIGRATION-93.md。
+
+## Batch 97 原撤退与装备物理效果
+原selector6等级/免疫及实时retreat byte OR10、原phase16/10及header[5]数值路径，通用胜败/奖励恢复；selector7由MAPZ装备268/270 fields[11]真实绑定ORC40，原物理HP伤害加phase23。原场景192共241行动、4胜1败5@@、两装备效果生命周期，13撤退36延迟。642核心测试、885依赖，旧回归不变。12选择器已有观察数值形状，仍非完整并发/持久状态。详见 MIGRATION-97.md。

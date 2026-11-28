@@ -1,0 +1,8300 @@
+{
+  "scope": "Actual original scene192/CHNA ref984/ORC108, original three selector6 skills and two MAPZ equipment bindings to ORC40. Explicit party seeds; numeric retreat and phase23 projection, not native animation timing or natural campaign.",
+  "weaponDefs": [
+    {
+      "id": 268,
+      "name": "胡椒傘",
+      "kind": 4097,
+      "action": {
+        "id": 40,
+        "offset": 38360,
+        "animation": 1,
+        "basePower": 0,
+        "field04": 0,
+        "field06": 134155,
+        "flags": 2214723584,
+        "field0e": 1363,
+        "field10": 7,
+        "field14": 4
+      }
+    },
+    {
+      "id": 270,
+      "name": "辣椒傘",
+      "kind": 4097,
+      "action": {
+        "id": 40,
+        "offset": 38360,
+        "animation": 1,
+        "basePower": 0,
+        "field04": 0,
+        "field06": 134155,
+        "flags": 2214723584,
+        "field0e": 1363,
+        "field10": 7,
+        "field14": 4
+      }
+    }
+  ],
+  "withdrawals": [
+    {
+      "skill": 251,
+      "scene": 192,
+      "encounter": 108,
+      "initial": [
+        {
+          "id": 6000,
+          "hp": 100,
+          "rate": 2,
+          "position": 85000
+        },
+        {
+          "id": 6001,
+          "hp": 82,
+          "rate": 3,
+          "position": 86920
+        },
+        {
+          "id": 6002,
+          "hp": 100,
+          "rate": 2,
+          "position": 85940
+        }
+      ],
+      "final": [
+        {
+          "id": 6000,
+          "hp": 100,
+          "rate": 10,
+          "position": 84940,
+          "withdrawn": true
+        },
+        {
+          "id": 6001,
+          "hp": 82,
+          "rate": 11,
+          "position": 86860,
+          "withdrawn": true
+        },
+        {
+          "id": 6002,
+          "hp": 100,
+          "rate": 10,
+          "position": 85900,
+          "withdrawn": true
+        }
+      ],
+      "actions": 18,
+      "ticks": 268,
+      "history": [
+        {
+          "tick": 18,
+          "source": "P2",
+          "target": "E0",
+          "status": {
+            "kind": "retreat-induce",
+            "selector": 6,
+            "immune": false,
+            "sourceLevel": 30,
+            "targetLevel": 15,
+            "applied": true
+          },
+          "random": [
+            {
+              "cursor": 5084,
+              "word": 95811971,
+              "divisor": 17,
+              "remainder": 5,
+              "nextCursor": 5088
+            }
+          ],
+          "amount": 0
+        },
+        {
+          "tick": 18,
+          "source": "E0",
+          "target": "E0",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5088,
+                "word": 0,
+                "divisor": 3,
+                "remainder": 0,
+                "nextCursor": 5092
+              }
+            ],
+            "nextCursor": 5092,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 0: delay"
+            ],
+            "kind": "delay",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "delay",
+            "gaugeBefore": 999,
+            "gaugeAfter": 999,
+            "remainingUpdates": 50,
+            "phase": 16,
+            "animationVariant": 4
+          },
+          "amount": 0
+        },
+        {
+          "tick": 50,
+          "source": "E1",
+          "target": "P2",
+          "random": [
+            {
+              "cursor": 5100,
+              "word": 113891645,
+              "divisor": 10,
+              "remainder": 5,
+              "nextCursor": 5104
+            },
+            {
+              "cursor": 5104,
+              "word": 2417128704,
+              "divisor": 8,
+              "remainder": 0,
+              "nextCursor": 5108
+            }
+          ],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5092,
+                "word": 3711798016,
+                "divisor": 10,
+                "remainder": 6,
+                "nextCursor": 5096
+              }
+            ],
+            "nextCursor": 5096,
+            "trace": [
+              "35524 stock check 6 <= 0",
+              "356AB normal action 1"
+            ],
+            "kind": "normal",
+            "actionId": 1
+          },
+          "amount": 1
+        },
+        {
+          "tick": 68,
+          "source": "P2",
+          "target": "E1",
+          "status": {
+            "kind": "retreat-induce",
+            "selector": 6,
+            "immune": false,
+            "sourceLevel": 30,
+            "targetLevel": 13,
+            "applied": true
+          },
+          "random": [
+            {
+              "cursor": 5108,
+              "word": 2156957840,
+              "divisor": 17,
+              "remainder": 16,
+              "nextCursor": 5112
+            }
+          ],
+          "amount": 0
+        },
+        {
+          "tick": 68,
+          "source": "E0",
+          "target": "E0",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5112,
+                "word": 2232353018,
+                "divisor": 3,
+                "remainder": 2,
+                "nextCursor": 5116
+              }
+            ],
+            "nextCursor": 5116,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 2: exit"
+            ],
+            "kind": "retreat",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "retreat",
+            "gaugeBefore": 999,
+            "gaugeAfter": 0,
+            "phase": 10,
+            "animationVariant": 4,
+            "plan": {
+              "sourceOffset": 85000,
+              "targetOffset": 84940,
+              "finalOffset": 84940,
+              "width": 0,
+              "height": 0,
+              "pathOffsets": [
+                84996,
+                84992,
+                84988,
+                84984,
+                84980,
+                84976,
+                84972,
+                84968,
+                84964,
+                84960,
+                84956,
+                84952,
+                84948,
+                84944,
+                84940
+              ],
+              "pathFound": true,
+              "targetBlocked": false,
+              "disconnected": false,
+              "attempts": 30,
+              "backtracks": 0
+            },
+            "experienceBefore": 10,
+            "experienceAfter": 10,
+            "moneyBefore": 10,
+            "moneyAfter": 10,
+            "rewardExcluded": false
+          },
+          "amount": 0
+        },
+        {
+          "tick": 68,
+          "source": "E1",
+          "target": "E1",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5116,
+                "word": 147,
+                "divisor": 3,
+                "remainder": 0,
+                "nextCursor": 5120
+              }
+            ],
+            "nextCursor": 5120,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 0: delay"
+            ],
+            "kind": "delay",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "delay",
+            "gaugeBefore": 999,
+            "gaugeAfter": 999,
+            "remainingUpdates": 50,
+            "phase": 16,
+            "animationVariant": 4
+          },
+          "amount": 0
+        },
+        {
+          "tick": 118,
+          "source": "P2",
+          "target": "E2",
+          "status": {
+            "kind": "retreat-induce",
+            "selector": 6,
+            "immune": false,
+            "sourceLevel": 30,
+            "targetLevel": 15,
+            "applied": true
+          },
+          "random": [
+            {
+              "cursor": 5120,
+              "word": 2425383659,
+              "divisor": 17,
+              "remainder": 0,
+              "nextCursor": 5124
+            }
+          ],
+          "amount": 0
+        },
+        {
+          "tick": 118,
+          "source": "E1",
+          "target": "E1",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5124,
+                "word": 2419554192,
+                "divisor": 3,
+                "remainder": 0,
+                "nextCursor": 5128
+              }
+            ],
+            "nextCursor": 5128,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 0: delay"
+            ],
+            "kind": "delay",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "delay",
+            "gaugeBefore": 999,
+            "gaugeAfter": 999,
+            "remainingUpdates": 50,
+            "phase": 16,
+            "animationVariant": 4
+          },
+          "amount": 0
+        },
+        {
+          "tick": 118,
+          "source": "E2",
+          "target": "E2",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5128,
+                "word": 2341507216,
+                "divisor": 3,
+                "remainder": 1,
+                "nextCursor": 5132
+              }
+            ],
+            "nextCursor": 5132,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 1: delay"
+            ],
+            "kind": "delay",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "delay",
+            "gaugeBefore": 999,
+            "gaugeAfter": 999,
+            "remainingUpdates": 50,
+            "phase": 16,
+            "animationVariant": 4
+          },
+          "amount": 0
+        },
+        {
+          "tick": 168,
+          "source": "P2",
+          "target": "E1",
+          "status": {
+            "kind": "retreat-induce",
+            "selector": 6,
+            "immune": false,
+            "sourceLevel": 30,
+            "targetLevel": 13,
+            "applied": true
+          },
+          "random": [
+            {
+              "cursor": 5132,
+              "word": 96221627,
+              "divisor": 17,
+              "remainder": 12,
+              "nextCursor": 5136
+            }
+          ],
+          "amount": 0
+        },
+        {
+          "tick": 168,
+          "source": "E1",
+          "target": "E1",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5136,
+                "word": 80184064,
+                "divisor": 3,
+                "remainder": 1,
+                "nextCursor": 5140
+              }
+            ],
+            "nextCursor": 5140,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 1: delay"
+            ],
+            "kind": "delay",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "delay",
+            "gaugeBefore": 999,
+            "gaugeAfter": 999,
+            "remainingUpdates": 50,
+            "phase": 16,
+            "animationVariant": 4
+          },
+          "amount": 0
+        },
+        {
+          "tick": 168,
+          "source": "E2",
+          "target": "E2",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5140,
+                "word": 68328,
+                "divisor": 3,
+                "remainder": 0,
+                "nextCursor": 5144
+              }
+            ],
+            "nextCursor": 5144,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 0: delay"
+            ],
+            "kind": "delay",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "delay",
+            "gaugeBefore": 999,
+            "gaugeAfter": 999,
+            "remainingUpdates": 50,
+            "phase": 16,
+            "animationVariant": 4
+          },
+          "amount": 0
+        },
+        {
+          "tick": 218,
+          "source": "P2",
+          "target": "E1",
+          "status": {
+            "kind": "retreat-induce",
+            "selector": 6,
+            "immune": false,
+            "sourceLevel": 30,
+            "targetLevel": 13,
+            "applied": true
+          },
+          "random": [
+            {
+              "cursor": 5144,
+              "word": 16416768,
+              "divisor": 17,
+              "remainder": 4,
+              "nextCursor": 5148
+            }
+          ],
+          "amount": 0
+        },
+        {
+          "tick": 218,
+          "source": "E1",
+          "target": "E1",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5148,
+                "word": 2425386357,
+                "divisor": 3,
+                "remainder": 0,
+                "nextCursor": 5152
+              }
+            ],
+            "nextCursor": 5152,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 0: delay"
+            ],
+            "kind": "delay",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "delay",
+            "gaugeBefore": 999,
+            "gaugeAfter": 999,
+            "remainingUpdates": 50,
+            "phase": 16,
+            "animationVariant": 4
+          },
+          "amount": 0
+        },
+        {
+          "tick": 218,
+          "source": "E2",
+          "target": "E2",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5152,
+                "word": 3146354832,
+                "divisor": 3,
+                "remainder": 0,
+                "nextCursor": 5156
+              }
+            ],
+            "nextCursor": 5156,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 0: delay"
+            ],
+            "kind": "delay",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "delay",
+            "gaugeBefore": 999,
+            "gaugeAfter": 999,
+            "remainingUpdates": 50,
+            "phase": 16,
+            "animationVariant": 4
+          },
+          "amount": 0
+        },
+        {
+          "tick": 268,
+          "source": "P2",
+          "target": "E1",
+          "status": {
+            "kind": "retreat-induce",
+            "selector": 6,
+            "immune": false,
+            "sourceLevel": 30,
+            "targetLevel": 13,
+            "applied": true
+          },
+          "random": [
+            {
+              "cursor": 5156,
+              "word": 375865,
+              "divisor": 17,
+              "remainder": 12,
+              "nextCursor": 5160
+            }
+          ],
+          "amount": 0
+        },
+        {
+          "tick": 268,
+          "source": "E1",
+          "target": "E1",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5160,
+                "word": 3210314627,
+                "divisor": 3,
+                "remainder": 2,
+                "nextCursor": 5164
+              }
+            ],
+            "nextCursor": 5164,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 2: exit"
+            ],
+            "kind": "retreat",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "retreat",
+            "gaugeBefore": 999,
+            "gaugeAfter": 0,
+            "phase": 10,
+            "animationVariant": 4,
+            "plan": {
+              "sourceOffset": 86920,
+              "targetOffset": 86860,
+              "finalOffset": 86860,
+              "width": 0,
+              "height": 0,
+              "pathOffsets": [
+                86916,
+                86912,
+                86908,
+                86904,
+                86900,
+                86896,
+                86892,
+                86888,
+                86884,
+                86880,
+                86876,
+                86872,
+                86868,
+                86864,
+                86860
+              ],
+              "pathFound": true,
+              "targetBlocked": false,
+              "disconnected": false,
+              "attempts": 30,
+              "backtracks": 0
+            },
+            "experienceBefore": 8,
+            "experienceAfter": 8,
+            "moneyBefore": 8,
+            "moneyAfter": 8,
+            "rewardExcluded": false
+          },
+          "amount": 0
+        },
+        {
+          "tick": 268,
+          "source": "E2",
+          "target": "E2",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5164,
+                "word": 3339190277,
+                "divisor": 3,
+                "remainder": 2,
+                "nextCursor": 5168
+              }
+            ],
+            "nextCursor": 5168,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 2: exit"
+            ],
+            "kind": "retreat",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "retreat",
+            "gaugeBefore": 999,
+            "gaugeAfter": 0,
+            "phase": 10,
+            "animationVariant": 4,
+            "plan": {
+              "sourceOffset": 85940,
+              "targetOffset": 85900,
+              "finalOffset": 85900,
+              "width": 0,
+              "height": 0,
+              "pathOffsets": [
+                85936,
+                85932,
+                85928,
+                85924,
+                85920,
+                85916,
+                85912,
+                85908,
+                85904,
+                85900
+              ],
+              "pathFound": true,
+              "targetBlocked": false,
+              "disconnected": false,
+              "attempts": 20,
+              "backtracks": 0
+            },
+            "experienceBefore": 12,
+            "experienceAfter": 12,
+            "moneyBefore": 10,
+            "moneyAfter": 10,
+            "rewardExcluded": false
+          },
+          "amount": 0
+        }
+      ],
+      "settlement": {
+        "sceneId": 192,
+        "encounterId": 108,
+        "initialCursor": 5052,
+        "outcome": 2,
+        "actions": 18,
+        "rngCursor": 5168,
+        "party": [
+          {
+            "sourceSlot": 0,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 19,
+            "maxHp": 19
+          },
+          {
+            "sourceSlot": 1,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 21,
+            "maxHp": 21
+          },
+          {
+            "sourceSlot": 2,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 21,
+            "maxHp": 21
+          },
+          {
+            "sourceSlot": 3,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 99,
+            "maxHp": 99
+          },
+          {
+            "sourceSlot": 4,
+            "entityId": 1,
+            "eligible": true,
+            "hp": 9999,
+            "maxHp": 10000,
+            "growth": {
+              "levelBefore": 30,
+              "levelAfter": 30,
+              "experienceBefore": 1500,
+              "experienceAfter": 1530,
+              "hpIncrease": 0,
+              "mpIncrease": 0,
+              "attackIncrease": 0,
+              "defenseIncrease": 0,
+              "rateIncrease": 0,
+              "learning": [],
+              "complete": true
+            }
+          }
+        ],
+        "enemyReset": [
+          {
+            "entityId": 6000,
+            "sceneEntityIndex": 8,
+            "hpBefore": 100,
+            "hpAfter": 100,
+            "type3OnVictory": true,
+            "withdrawn": true,
+            "rewardMoney": 10,
+            "rewardExperience": 10
+          },
+          {
+            "entityId": 6001,
+            "sceneEntityIndex": 9,
+            "hpBefore": 82,
+            "hpAfter": 82,
+            "type3OnVictory": true,
+            "withdrawn": true,
+            "rewardMoney": 8,
+            "rewardExperience": 8
+          },
+          {
+            "entityId": 6002,
+            "sceneEntityIndex": 10,
+            "hpBefore": 100,
+            "hpAfter": 100,
+            "type3OnVictory": true,
+            "withdrawn": true,
+            "rewardMoney": 10,
+            "rewardExperience": 12
+          }
+        ],
+        "reward": {
+          "money": 28,
+          "totalExperience": 30,
+          "experiencePerSurvivor": 30,
+          "creativePoints": 8,
+          "survivors": 1
+        },
+        "inventoryAfter": []
+      },
+      "commit": true
+    },
+    {
+      "skill": 279,
+      "scene": 192,
+      "encounter": 108,
+      "initial": [
+        {
+          "id": 6000,
+          "hp": 100,
+          "rate": 2,
+          "position": 85000
+        },
+        {
+          "id": 6001,
+          "hp": 82,
+          "rate": 3,
+          "position": 86920
+        },
+        {
+          "id": 6002,
+          "hp": 100,
+          "rate": 2,
+          "position": 85940
+        }
+      ],
+      "final": [
+        {
+          "id": 6000,
+          "hp": 100,
+          "rate": 10,
+          "position": 84940,
+          "withdrawn": true
+        },
+        {
+          "id": 6001,
+          "hp": 82,
+          "rate": 11,
+          "position": 86860,
+          "withdrawn": true
+        },
+        {
+          "id": 6002,
+          "hp": 100,
+          "rate": 10,
+          "position": 85900,
+          "withdrawn": true
+        }
+      ],
+      "actions": 18,
+      "ticks": 268,
+      "history": [
+        {
+          "tick": 18,
+          "source": "P2",
+          "target": "E0",
+          "status": {
+            "kind": "retreat-induce",
+            "selector": 6,
+            "immune": false,
+            "sourceLevel": 30,
+            "targetLevel": 15,
+            "applied": true
+          },
+          "random": [
+            {
+              "cursor": 5084,
+              "word": 95811971,
+              "divisor": 17,
+              "remainder": 5,
+              "nextCursor": 5088
+            }
+          ],
+          "amount": 0
+        },
+        {
+          "tick": 18,
+          "source": "E0",
+          "target": "E0",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5088,
+                "word": 0,
+                "divisor": 3,
+                "remainder": 0,
+                "nextCursor": 5092
+              }
+            ],
+            "nextCursor": 5092,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 0: delay"
+            ],
+            "kind": "delay",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "delay",
+            "gaugeBefore": 999,
+            "gaugeAfter": 999,
+            "remainingUpdates": 50,
+            "phase": 16,
+            "animationVariant": 4
+          },
+          "amount": 0
+        },
+        {
+          "tick": 50,
+          "source": "E1",
+          "target": "P2",
+          "random": [
+            {
+              "cursor": 5100,
+              "word": 113891645,
+              "divisor": 10,
+              "remainder": 5,
+              "nextCursor": 5104
+            },
+            {
+              "cursor": 5104,
+              "word": 2417128704,
+              "divisor": 8,
+              "remainder": 0,
+              "nextCursor": 5108
+            }
+          ],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5092,
+                "word": 3711798016,
+                "divisor": 10,
+                "remainder": 6,
+                "nextCursor": 5096
+              }
+            ],
+            "nextCursor": 5096,
+            "trace": [
+              "35524 stock check 6 <= 0",
+              "356AB normal action 1"
+            ],
+            "kind": "normal",
+            "actionId": 1
+          },
+          "amount": 1
+        },
+        {
+          "tick": 68,
+          "source": "P2",
+          "target": "E1",
+          "status": {
+            "kind": "retreat-induce",
+            "selector": 6,
+            "immune": false,
+            "sourceLevel": 30,
+            "targetLevel": 13,
+            "applied": true
+          },
+          "random": [
+            {
+              "cursor": 5108,
+              "word": 2156957840,
+              "divisor": 17,
+              "remainder": 16,
+              "nextCursor": 5112
+            }
+          ],
+          "amount": 0
+        },
+        {
+          "tick": 68,
+          "source": "E0",
+          "target": "E0",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5112,
+                "word": 2232353018,
+                "divisor": 3,
+                "remainder": 2,
+                "nextCursor": 5116
+              }
+            ],
+            "nextCursor": 5116,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 2: exit"
+            ],
+            "kind": "retreat",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "retreat",
+            "gaugeBefore": 999,
+            "gaugeAfter": 0,
+            "phase": 10,
+            "animationVariant": 4,
+            "plan": {
+              "sourceOffset": 85000,
+              "targetOffset": 84940,
+              "finalOffset": 84940,
+              "width": 0,
+              "height": 0,
+              "pathOffsets": [
+                84996,
+                84992,
+                84988,
+                84984,
+                84980,
+                84976,
+                84972,
+                84968,
+                84964,
+                84960,
+                84956,
+                84952,
+                84948,
+                84944,
+                84940
+              ],
+              "pathFound": true,
+              "targetBlocked": false,
+              "disconnected": false,
+              "attempts": 30,
+              "backtracks": 0
+            },
+            "experienceBefore": 10,
+            "experienceAfter": 10,
+            "moneyBefore": 10,
+            "moneyAfter": 10,
+            "rewardExcluded": false
+          },
+          "amount": 0
+        },
+        {
+          "tick": 68,
+          "source": "E1",
+          "target": "E1",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5116,
+                "word": 147,
+                "divisor": 3,
+                "remainder": 0,
+                "nextCursor": 5120
+              }
+            ],
+            "nextCursor": 5120,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 0: delay"
+            ],
+            "kind": "delay",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "delay",
+            "gaugeBefore": 999,
+            "gaugeAfter": 999,
+            "remainingUpdates": 50,
+            "phase": 16,
+            "animationVariant": 4
+          },
+          "amount": 0
+        },
+        {
+          "tick": 118,
+          "source": "P2",
+          "target": "E2",
+          "status": {
+            "kind": "retreat-induce",
+            "selector": 6,
+            "immune": false,
+            "sourceLevel": 30,
+            "targetLevel": 15,
+            "applied": true
+          },
+          "random": [
+            {
+              "cursor": 5120,
+              "word": 2425383659,
+              "divisor": 17,
+              "remainder": 0,
+              "nextCursor": 5124
+            }
+          ],
+          "amount": 0
+        },
+        {
+          "tick": 118,
+          "source": "E1",
+          "target": "E1",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5124,
+                "word": 2419554192,
+                "divisor": 3,
+                "remainder": 0,
+                "nextCursor": 5128
+              }
+            ],
+            "nextCursor": 5128,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 0: delay"
+            ],
+            "kind": "delay",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "delay",
+            "gaugeBefore": 999,
+            "gaugeAfter": 999,
+            "remainingUpdates": 50,
+            "phase": 16,
+            "animationVariant": 4
+          },
+          "amount": 0
+        },
+        {
+          "tick": 118,
+          "source": "E2",
+          "target": "E2",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5128,
+                "word": 2341507216,
+                "divisor": 3,
+                "remainder": 1,
+                "nextCursor": 5132
+              }
+            ],
+            "nextCursor": 5132,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 1: delay"
+            ],
+            "kind": "delay",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "delay",
+            "gaugeBefore": 999,
+            "gaugeAfter": 999,
+            "remainingUpdates": 50,
+            "phase": 16,
+            "animationVariant": 4
+          },
+          "amount": 0
+        },
+        {
+          "tick": 168,
+          "source": "P2",
+          "target": "E1",
+          "status": {
+            "kind": "retreat-induce",
+            "selector": 6,
+            "immune": false,
+            "sourceLevel": 30,
+            "targetLevel": 13,
+            "applied": true
+          },
+          "random": [
+            {
+              "cursor": 5132,
+              "word": 96221627,
+              "divisor": 17,
+              "remainder": 12,
+              "nextCursor": 5136
+            }
+          ],
+          "amount": 0
+        },
+        {
+          "tick": 168,
+          "source": "E1",
+          "target": "E1",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5136,
+                "word": 80184064,
+                "divisor": 3,
+                "remainder": 1,
+                "nextCursor": 5140
+              }
+            ],
+            "nextCursor": 5140,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 1: delay"
+            ],
+            "kind": "delay",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "delay",
+            "gaugeBefore": 999,
+            "gaugeAfter": 999,
+            "remainingUpdates": 50,
+            "phase": 16,
+            "animationVariant": 4
+          },
+          "amount": 0
+        },
+        {
+          "tick": 168,
+          "source": "E2",
+          "target": "E2",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5140,
+                "word": 68328,
+                "divisor": 3,
+                "remainder": 0,
+                "nextCursor": 5144
+              }
+            ],
+            "nextCursor": 5144,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 0: delay"
+            ],
+            "kind": "delay",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "delay",
+            "gaugeBefore": 999,
+            "gaugeAfter": 999,
+            "remainingUpdates": 50,
+            "phase": 16,
+            "animationVariant": 4
+          },
+          "amount": 0
+        },
+        {
+          "tick": 218,
+          "source": "P2",
+          "target": "E1",
+          "status": {
+            "kind": "retreat-induce",
+            "selector": 6,
+            "immune": false,
+            "sourceLevel": 30,
+            "targetLevel": 13,
+            "applied": true
+          },
+          "random": [
+            {
+              "cursor": 5144,
+              "word": 16416768,
+              "divisor": 17,
+              "remainder": 4,
+              "nextCursor": 5148
+            }
+          ],
+          "amount": 0
+        },
+        {
+          "tick": 218,
+          "source": "E1",
+          "target": "E1",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5148,
+                "word": 2425386357,
+                "divisor": 3,
+                "remainder": 0,
+                "nextCursor": 5152
+              }
+            ],
+            "nextCursor": 5152,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 0: delay"
+            ],
+            "kind": "delay",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "delay",
+            "gaugeBefore": 999,
+            "gaugeAfter": 999,
+            "remainingUpdates": 50,
+            "phase": 16,
+            "animationVariant": 4
+          },
+          "amount": 0
+        },
+        {
+          "tick": 218,
+          "source": "E2",
+          "target": "E2",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5152,
+                "word": 3146354832,
+                "divisor": 3,
+                "remainder": 0,
+                "nextCursor": 5156
+              }
+            ],
+            "nextCursor": 5156,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 0: delay"
+            ],
+            "kind": "delay",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "delay",
+            "gaugeBefore": 999,
+            "gaugeAfter": 999,
+            "remainingUpdates": 50,
+            "phase": 16,
+            "animationVariant": 4
+          },
+          "amount": 0
+        },
+        {
+          "tick": 268,
+          "source": "P2",
+          "target": "E1",
+          "status": {
+            "kind": "retreat-induce",
+            "selector": 6,
+            "immune": false,
+            "sourceLevel": 30,
+            "targetLevel": 13,
+            "applied": true
+          },
+          "random": [
+            {
+              "cursor": 5156,
+              "word": 375865,
+              "divisor": 17,
+              "remainder": 12,
+              "nextCursor": 5160
+            }
+          ],
+          "amount": 0
+        },
+        {
+          "tick": 268,
+          "source": "E1",
+          "target": "E1",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5160,
+                "word": 3210314627,
+                "divisor": 3,
+                "remainder": 2,
+                "nextCursor": 5164
+              }
+            ],
+            "nextCursor": 5164,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 2: exit"
+            ],
+            "kind": "retreat",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "retreat",
+            "gaugeBefore": 999,
+            "gaugeAfter": 0,
+            "phase": 10,
+            "animationVariant": 4,
+            "plan": {
+              "sourceOffset": 86920,
+              "targetOffset": 86860,
+              "finalOffset": 86860,
+              "width": 0,
+              "height": 0,
+              "pathOffsets": [
+                86916,
+                86912,
+                86908,
+                86904,
+                86900,
+                86896,
+                86892,
+                86888,
+                86884,
+                86880,
+                86876,
+                86872,
+                86868,
+                86864,
+                86860
+              ],
+              "pathFound": true,
+              "targetBlocked": false,
+              "disconnected": false,
+              "attempts": 30,
+              "backtracks": 0
+            },
+            "experienceBefore": 8,
+            "experienceAfter": 8,
+            "moneyBefore": 8,
+            "moneyAfter": 8,
+            "rewardExcluded": false
+          },
+          "amount": 0
+        },
+        {
+          "tick": 268,
+          "source": "E2",
+          "target": "E2",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5164,
+                "word": 3339190277,
+                "divisor": 3,
+                "remainder": 2,
+                "nextCursor": 5168
+              }
+            ],
+            "nextCursor": 5168,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 2: exit"
+            ],
+            "kind": "retreat",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "retreat",
+            "gaugeBefore": 999,
+            "gaugeAfter": 0,
+            "phase": 10,
+            "animationVariant": 4,
+            "plan": {
+              "sourceOffset": 85940,
+              "targetOffset": 85900,
+              "finalOffset": 85900,
+              "width": 0,
+              "height": 0,
+              "pathOffsets": [
+                85936,
+                85932,
+                85928,
+                85924,
+                85920,
+                85916,
+                85912,
+                85908,
+                85904,
+                85900
+              ],
+              "pathFound": true,
+              "targetBlocked": false,
+              "disconnected": false,
+              "attempts": 20,
+              "backtracks": 0
+            },
+            "experienceBefore": 12,
+            "experienceAfter": 12,
+            "moneyBefore": 10,
+            "moneyAfter": 10,
+            "rewardExcluded": false
+          },
+          "amount": 0
+        }
+      ],
+      "settlement": {
+        "sceneId": 192,
+        "encounterId": 108,
+        "initialCursor": 5052,
+        "outcome": 2,
+        "actions": 18,
+        "rngCursor": 5168,
+        "party": [
+          {
+            "sourceSlot": 0,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 19,
+            "maxHp": 19
+          },
+          {
+            "sourceSlot": 1,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 21,
+            "maxHp": 21
+          },
+          {
+            "sourceSlot": 2,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 21,
+            "maxHp": 21
+          },
+          {
+            "sourceSlot": 3,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 99,
+            "maxHp": 99
+          },
+          {
+            "sourceSlot": 4,
+            "entityId": 1,
+            "eligible": true,
+            "hp": 9999,
+            "maxHp": 10000,
+            "growth": {
+              "levelBefore": 30,
+              "levelAfter": 30,
+              "experienceBefore": 1500,
+              "experienceAfter": 1530,
+              "hpIncrease": 0,
+              "mpIncrease": 0,
+              "attackIncrease": 0,
+              "defenseIncrease": 0,
+              "rateIncrease": 0,
+              "learning": [],
+              "complete": true
+            }
+          }
+        ],
+        "enemyReset": [
+          {
+            "entityId": 6000,
+            "sceneEntityIndex": 8,
+            "hpBefore": 100,
+            "hpAfter": 100,
+            "type3OnVictory": true,
+            "withdrawn": true,
+            "rewardMoney": 10,
+            "rewardExperience": 10
+          },
+          {
+            "entityId": 6001,
+            "sceneEntityIndex": 9,
+            "hpBefore": 82,
+            "hpAfter": 82,
+            "type3OnVictory": true,
+            "withdrawn": true,
+            "rewardMoney": 8,
+            "rewardExperience": 8
+          },
+          {
+            "entityId": 6002,
+            "sceneEntityIndex": 10,
+            "hpBefore": 100,
+            "hpAfter": 100,
+            "type3OnVictory": true,
+            "withdrawn": true,
+            "rewardMoney": 10,
+            "rewardExperience": 12
+          }
+        ],
+        "reward": {
+          "money": 28,
+          "totalExperience": 30,
+          "experiencePerSurvivor": 30,
+          "creativePoints": 8,
+          "survivors": 1
+        },
+        "inventoryAfter": []
+      },
+      "commit": true
+    },
+    {
+      "skill": 290,
+      "scene": 192,
+      "encounter": 108,
+      "initial": [
+        {
+          "id": 6000,
+          "hp": 100,
+          "rate": 2,
+          "position": 85000
+        },
+        {
+          "id": 6001,
+          "hp": 82,
+          "rate": 3,
+          "position": 86920
+        },
+        {
+          "id": 6002,
+          "hp": 100,
+          "rate": 2,
+          "position": 85940
+        }
+      ],
+      "final": [
+        {
+          "id": 6000,
+          "hp": 100,
+          "rate": 10,
+          "position": 84940,
+          "withdrawn": true
+        },
+        {
+          "id": 6001,
+          "hp": 82,
+          "rate": 11,
+          "position": 86860,
+          "withdrawn": true
+        },
+        {
+          "id": 6002,
+          "hp": 100,
+          "rate": 10,
+          "position": 85900,
+          "withdrawn": true
+        }
+      ],
+      "actions": 18,
+      "ticks": 268,
+      "history": [
+        {
+          "tick": 18,
+          "source": "P2",
+          "target": "E0",
+          "status": {
+            "kind": "retreat-induce",
+            "selector": 6,
+            "immune": false,
+            "sourceLevel": 30,
+            "targetLevel": 15,
+            "applied": true
+          },
+          "random": [
+            {
+              "cursor": 5084,
+              "word": 95811971,
+              "divisor": 17,
+              "remainder": 5,
+              "nextCursor": 5088
+            }
+          ],
+          "amount": 0
+        },
+        {
+          "tick": 18,
+          "source": "E0",
+          "target": "E0",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5088,
+                "word": 0,
+                "divisor": 3,
+                "remainder": 0,
+                "nextCursor": 5092
+              }
+            ],
+            "nextCursor": 5092,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 0: delay"
+            ],
+            "kind": "delay",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "delay",
+            "gaugeBefore": 999,
+            "gaugeAfter": 999,
+            "remainingUpdates": 50,
+            "phase": 16,
+            "animationVariant": 4
+          },
+          "amount": 0
+        },
+        {
+          "tick": 50,
+          "source": "E1",
+          "target": "P2",
+          "random": [
+            {
+              "cursor": 5100,
+              "word": 113891645,
+              "divisor": 10,
+              "remainder": 5,
+              "nextCursor": 5104
+            },
+            {
+              "cursor": 5104,
+              "word": 2417128704,
+              "divisor": 8,
+              "remainder": 0,
+              "nextCursor": 5108
+            }
+          ],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5092,
+                "word": 3711798016,
+                "divisor": 10,
+                "remainder": 6,
+                "nextCursor": 5096
+              }
+            ],
+            "nextCursor": 5096,
+            "trace": [
+              "35524 stock check 6 <= 0",
+              "356AB normal action 1"
+            ],
+            "kind": "normal",
+            "actionId": 1
+          },
+          "amount": 1
+        },
+        {
+          "tick": 68,
+          "source": "P2",
+          "target": "E1",
+          "status": {
+            "kind": "retreat-induce",
+            "selector": 6,
+            "immune": false,
+            "sourceLevel": 30,
+            "targetLevel": 13,
+            "applied": true
+          },
+          "random": [
+            {
+              "cursor": 5108,
+              "word": 2156957840,
+              "divisor": 17,
+              "remainder": 16,
+              "nextCursor": 5112
+            }
+          ],
+          "amount": 0
+        },
+        {
+          "tick": 68,
+          "source": "E0",
+          "target": "E0",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5112,
+                "word": 2232353018,
+                "divisor": 3,
+                "remainder": 2,
+                "nextCursor": 5116
+              }
+            ],
+            "nextCursor": 5116,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 2: exit"
+            ],
+            "kind": "retreat",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "retreat",
+            "gaugeBefore": 999,
+            "gaugeAfter": 0,
+            "phase": 10,
+            "animationVariant": 4,
+            "plan": {
+              "sourceOffset": 85000,
+              "targetOffset": 84940,
+              "finalOffset": 84940,
+              "width": 0,
+              "height": 0,
+              "pathOffsets": [
+                84996,
+                84992,
+                84988,
+                84984,
+                84980,
+                84976,
+                84972,
+                84968,
+                84964,
+                84960,
+                84956,
+                84952,
+                84948,
+                84944,
+                84940
+              ],
+              "pathFound": true,
+              "targetBlocked": false,
+              "disconnected": false,
+              "attempts": 30,
+              "backtracks": 0
+            },
+            "experienceBefore": 10,
+            "experienceAfter": 10,
+            "moneyBefore": 10,
+            "moneyAfter": 10,
+            "rewardExcluded": false
+          },
+          "amount": 0
+        },
+        {
+          "tick": 68,
+          "source": "E1",
+          "target": "E1",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5116,
+                "word": 147,
+                "divisor": 3,
+                "remainder": 0,
+                "nextCursor": 5120
+              }
+            ],
+            "nextCursor": 5120,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 0: delay"
+            ],
+            "kind": "delay",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "delay",
+            "gaugeBefore": 999,
+            "gaugeAfter": 999,
+            "remainingUpdates": 50,
+            "phase": 16,
+            "animationVariant": 4
+          },
+          "amount": 0
+        },
+        {
+          "tick": 118,
+          "source": "P2",
+          "target": "E2",
+          "status": {
+            "kind": "retreat-induce",
+            "selector": 6,
+            "immune": false,
+            "sourceLevel": 30,
+            "targetLevel": 15,
+            "applied": true
+          },
+          "random": [
+            {
+              "cursor": 5120,
+              "word": 2425383659,
+              "divisor": 17,
+              "remainder": 0,
+              "nextCursor": 5124
+            }
+          ],
+          "amount": 0
+        },
+        {
+          "tick": 118,
+          "source": "E1",
+          "target": "E1",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5124,
+                "word": 2419554192,
+                "divisor": 3,
+                "remainder": 0,
+                "nextCursor": 5128
+              }
+            ],
+            "nextCursor": 5128,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 0: delay"
+            ],
+            "kind": "delay",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "delay",
+            "gaugeBefore": 999,
+            "gaugeAfter": 999,
+            "remainingUpdates": 50,
+            "phase": 16,
+            "animationVariant": 4
+          },
+          "amount": 0
+        },
+        {
+          "tick": 118,
+          "source": "E2",
+          "target": "E2",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5128,
+                "word": 2341507216,
+                "divisor": 3,
+                "remainder": 1,
+                "nextCursor": 5132
+              }
+            ],
+            "nextCursor": 5132,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 1: delay"
+            ],
+            "kind": "delay",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "delay",
+            "gaugeBefore": 999,
+            "gaugeAfter": 999,
+            "remainingUpdates": 50,
+            "phase": 16,
+            "animationVariant": 4
+          },
+          "amount": 0
+        },
+        {
+          "tick": 168,
+          "source": "P2",
+          "target": "E1",
+          "status": {
+            "kind": "retreat-induce",
+            "selector": 6,
+            "immune": false,
+            "sourceLevel": 30,
+            "targetLevel": 13,
+            "applied": true
+          },
+          "random": [
+            {
+              "cursor": 5132,
+              "word": 96221627,
+              "divisor": 17,
+              "remainder": 12,
+              "nextCursor": 5136
+            }
+          ],
+          "amount": 0
+        },
+        {
+          "tick": 168,
+          "source": "E1",
+          "target": "E1",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5136,
+                "word": 80184064,
+                "divisor": 3,
+                "remainder": 1,
+                "nextCursor": 5140
+              }
+            ],
+            "nextCursor": 5140,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 1: delay"
+            ],
+            "kind": "delay",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "delay",
+            "gaugeBefore": 999,
+            "gaugeAfter": 999,
+            "remainingUpdates": 50,
+            "phase": 16,
+            "animationVariant": 4
+          },
+          "amount": 0
+        },
+        {
+          "tick": 168,
+          "source": "E2",
+          "target": "E2",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5140,
+                "word": 68328,
+                "divisor": 3,
+                "remainder": 0,
+                "nextCursor": 5144
+              }
+            ],
+            "nextCursor": 5144,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 0: delay"
+            ],
+            "kind": "delay",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "delay",
+            "gaugeBefore": 999,
+            "gaugeAfter": 999,
+            "remainingUpdates": 50,
+            "phase": 16,
+            "animationVariant": 4
+          },
+          "amount": 0
+        },
+        {
+          "tick": 218,
+          "source": "P2",
+          "target": "E1",
+          "status": {
+            "kind": "retreat-induce",
+            "selector": 6,
+            "immune": false,
+            "sourceLevel": 30,
+            "targetLevel": 13,
+            "applied": true
+          },
+          "random": [
+            {
+              "cursor": 5144,
+              "word": 16416768,
+              "divisor": 17,
+              "remainder": 4,
+              "nextCursor": 5148
+            }
+          ],
+          "amount": 0
+        },
+        {
+          "tick": 218,
+          "source": "E1",
+          "target": "E1",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5148,
+                "word": 2425386357,
+                "divisor": 3,
+                "remainder": 0,
+                "nextCursor": 5152
+              }
+            ],
+            "nextCursor": 5152,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 0: delay"
+            ],
+            "kind": "delay",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "delay",
+            "gaugeBefore": 999,
+            "gaugeAfter": 999,
+            "remainingUpdates": 50,
+            "phase": 16,
+            "animationVariant": 4
+          },
+          "amount": 0
+        },
+        {
+          "tick": 218,
+          "source": "E2",
+          "target": "E2",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5152,
+                "word": 3146354832,
+                "divisor": 3,
+                "remainder": 0,
+                "nextCursor": 5156
+              }
+            ],
+            "nextCursor": 5156,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 0: delay"
+            ],
+            "kind": "delay",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "delay",
+            "gaugeBefore": 999,
+            "gaugeAfter": 999,
+            "remainingUpdates": 50,
+            "phase": 16,
+            "animationVariant": 4
+          },
+          "amount": 0
+        },
+        {
+          "tick": 268,
+          "source": "P2",
+          "target": "E1",
+          "status": {
+            "kind": "retreat-induce",
+            "selector": 6,
+            "immune": false,
+            "sourceLevel": 30,
+            "targetLevel": 13,
+            "applied": true
+          },
+          "random": [
+            {
+              "cursor": 5156,
+              "word": 375865,
+              "divisor": 17,
+              "remainder": 12,
+              "nextCursor": 5160
+            }
+          ],
+          "amount": 0
+        },
+        {
+          "tick": 268,
+          "source": "E1",
+          "target": "E1",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5160,
+                "word": 3210314627,
+                "divisor": 3,
+                "remainder": 2,
+                "nextCursor": 5164
+              }
+            ],
+            "nextCursor": 5164,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 2: exit"
+            ],
+            "kind": "retreat",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "retreat",
+            "gaugeBefore": 999,
+            "gaugeAfter": 0,
+            "phase": 10,
+            "animationVariant": 4,
+            "plan": {
+              "sourceOffset": 86920,
+              "targetOffset": 86860,
+              "finalOffset": 86860,
+              "width": 0,
+              "height": 0,
+              "pathOffsets": [
+                86916,
+                86912,
+                86908,
+                86904,
+                86900,
+                86896,
+                86892,
+                86888,
+                86884,
+                86880,
+                86876,
+                86872,
+                86868,
+                86864,
+                86860
+              ],
+              "pathFound": true,
+              "targetBlocked": false,
+              "disconnected": false,
+              "attempts": 30,
+              "backtracks": 0
+            },
+            "experienceBefore": 8,
+            "experienceAfter": 8,
+            "moneyBefore": 8,
+            "moneyAfter": 8,
+            "rewardExcluded": false
+          },
+          "amount": 0
+        },
+        {
+          "tick": 268,
+          "source": "E2",
+          "target": "E2",
+          "random": [],
+          "decision": {
+            "draws": [
+              {
+                "cursor": 5164,
+                "word": 3339190277,
+                "divisor": 3,
+                "remainder": 2,
+                "nextCursor": 5168
+              }
+            ],
+            "nextCursor": 5168,
+            "trace": [
+              "35387: retreat branch, byte >=10",
+              "35440 retreat outcome roll 2: exit"
+            ],
+            "kind": "retreat",
+            "halveGauge": false
+          },
+          "withdrawal": {
+            "kind": "retreat",
+            "gaugeBefore": 999,
+            "gaugeAfter": 0,
+            "phase": 10,
+            "animationVariant": 4,
+            "plan": {
+              "sourceOffset": 85940,
+              "targetOffset": 85900,
+              "finalOffset": 85900,
+              "width": 0,
+              "height": 0,
+              "pathOffsets": [
+                85936,
+                85932,
+                85928,
+                85924,
+                85920,
+                85916,
+                85912,
+                85908,
+                85904,
+                85900
+              ],
+              "pathFound": true,
+              "targetBlocked": false,
+              "disconnected": false,
+              "attempts": 20,
+              "backtracks": 0
+            },
+            "experienceBefore": 12,
+            "experienceAfter": 12,
+            "moneyBefore": 10,
+            "moneyAfter": 10,
+            "rewardExcluded": false
+          },
+          "amount": 0
+        }
+      ],
+      "settlement": {
+        "sceneId": 192,
+        "encounterId": 108,
+        "initialCursor": 5052,
+        "outcome": 2,
+        "actions": 18,
+        "rngCursor": 5168,
+        "party": [
+          {
+            "sourceSlot": 0,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 19,
+            "maxHp": 19
+          },
+          {
+            "sourceSlot": 1,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 21,
+            "maxHp": 21
+          },
+          {
+            "sourceSlot": 2,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 21,
+            "maxHp": 21
+          },
+          {
+            "sourceSlot": 3,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 99,
+            "maxHp": 99
+          },
+          {
+            "sourceSlot": 4,
+            "entityId": 1,
+            "eligible": true,
+            "hp": 9999,
+            "maxHp": 10000,
+            "growth": {
+              "levelBefore": 30,
+              "levelAfter": 30,
+              "experienceBefore": 1500,
+              "experienceAfter": 1530,
+              "hpIncrease": 0,
+              "mpIncrease": 0,
+              "attackIncrease": 0,
+              "defenseIncrease": 0,
+              "rateIncrease": 0,
+              "learning": [],
+              "complete": true
+            }
+          }
+        ],
+        "enemyReset": [
+          {
+            "entityId": 6000,
+            "sceneEntityIndex": 8,
+            "hpBefore": 100,
+            "hpAfter": 100,
+            "type3OnVictory": true,
+            "withdrawn": true,
+            "rewardMoney": 10,
+            "rewardExperience": 10
+          },
+          {
+            "entityId": 6001,
+            "sceneEntityIndex": 9,
+            "hpBefore": 82,
+            "hpAfter": 82,
+            "type3OnVictory": true,
+            "withdrawn": true,
+            "rewardMoney": 8,
+            "rewardExperience": 8
+          },
+          {
+            "entityId": 6002,
+            "sceneEntityIndex": 10,
+            "hpBefore": 100,
+            "hpAfter": 100,
+            "type3OnVictory": true,
+            "withdrawn": true,
+            "rewardMoney": 10,
+            "rewardExperience": 12
+          }
+        ],
+        "reward": {
+          "money": 28,
+          "totalExperience": 30,
+          "experiencePerSurvivor": 30,
+          "creativePoints": 8,
+          "survivors": 1
+        },
+        "inventoryAfter": []
+      },
+      "commit": true
+    }
+  ],
+  "natural": {
+    "scene": 192,
+    "encounter": 108,
+    "actions": 141,
+    "ticks": 5293,
+    "history": [
+      {
+        "tick": 18,
+        "source": "P2",
+        "target": "E0",
+        "hpBefore": [
+          100,
+          82,
+          100
+        ],
+        "hpAfter": [
+          100,
+          82,
+          100
+        ],
+        "status": {
+          "kind": "retreat-induce",
+          "selector": 6,
+          "immune": false,
+          "sourceLevel": 30,
+          "targetLevel": 15,
+          "applied": true
+        },
+        "amount": 0,
+        "random": [
+          {
+            "cursor": 5084,
+            "word": 95811971,
+            "divisor": 17,
+            "remainder": 5,
+            "nextCursor": 5088
+          }
+        ]
+      },
+      {
+        "tick": 18,
+        "source": "E0",
+        "target": "E0",
+        "hpBefore": [
+          100,
+          82,
+          100
+        ],
+        "hpAfter": [
+          100,
+          82,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5088,
+              "word": 0,
+              "divisor": 3,
+              "remainder": 0,
+              "nextCursor": 5092
+            }
+          ],
+          "nextCursor": 5092,
+          "trace": [
+            "35387: retreat branch, byte >=10",
+            "35440 retreat outcome roll 0: delay"
+          ],
+          "kind": "delay",
+          "halveGauge": false
+        },
+        "withdrawal": {
+          "kind": "delay",
+          "gaugeBefore": 999,
+          "gaugeAfter": 999,
+          "remainingUpdates": 50,
+          "phase": 16,
+          "animationVariant": 4
+        },
+        "amount": 0,
+        "random": []
+      },
+      {
+        "tick": 50,
+        "source": "E1",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          82,
+          100
+        ],
+        "hpAfter": [
+          100,
+          82,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5092,
+              "word": 3711798016,
+              "divisor": 10,
+              "remainder": 6,
+              "nextCursor": 5096
+            }
+          ],
+          "nextCursor": 5096,
+          "trace": [
+            "35524 stock check 6 <= 0",
+            "356AB normal action 1"
+          ],
+          "kind": "normal",
+          "actionId": 1
+        },
+        "amount": 1,
+        "random": [
+          {
+            "cursor": 5100,
+            "word": 113891645,
+            "divisor": 10,
+            "remainder": 5,
+            "nextCursor": 5104
+          },
+          {
+            "cursor": 5104,
+            "word": 2417128704,
+            "divisor": 8,
+            "remainder": 0,
+            "nextCursor": 5108
+          }
+        ]
+      },
+      {
+        "tick": 68,
+        "source": "P2",
+        "target": "E2",
+        "hpBefore": [
+          100,
+          82,
+          100
+        ],
+        "hpAfter": [
+          100,
+          82,
+          100
+        ],
+        "status": {
+          "kind": "retreat-induce",
+          "selector": 6,
+          "immune": false,
+          "sourceLevel": 30,
+          "targetLevel": 15,
+          "applied": true
+        },
+        "amount": 0,
+        "random": [
+          {
+            "cursor": 5108,
+            "word": 2156957840,
+            "divisor": 17,
+            "remainder": 16,
+            "nextCursor": 5112
+          }
+        ]
+      },
+      {
+        "tick": 68,
+        "source": "E0",
+        "target": "E0",
+        "hpBefore": [
+          100,
+          82,
+          100
+        ],
+        "hpAfter": [
+          100,
+          82,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5112,
+              "word": 2232353018,
+              "divisor": 3,
+              "remainder": 2,
+              "nextCursor": 5116
+            }
+          ],
+          "nextCursor": 5116,
+          "trace": [
+            "35387: retreat branch, byte >=10",
+            "35440 retreat outcome roll 2: exit"
+          ],
+          "kind": "retreat",
+          "halveGauge": false
+        },
+        "withdrawal": {
+          "kind": "retreat",
+          "gaugeBefore": 999,
+          "gaugeAfter": 0,
+          "phase": 10,
+          "animationVariant": 4,
+          "plan": {
+            "sourceOffset": 85000,
+            "targetOffset": 84940,
+            "finalOffset": 84940,
+            "width": 0,
+            "height": 0,
+            "pathOffsets": [
+              84996,
+              84992,
+              84988,
+              84984,
+              84980,
+              84976,
+              84972,
+              84968,
+              84964,
+              84960,
+              84956,
+              84952,
+              84948,
+              84944,
+              84940
+            ],
+            "pathFound": true,
+            "targetBlocked": false,
+            "disconnected": false,
+            "attempts": 30,
+            "backtracks": 0
+          },
+          "experienceBefore": 10,
+          "experienceAfter": 10,
+          "moneyBefore": 10,
+          "moneyAfter": 10,
+          "rewardExcluded": false
+        },
+        "amount": 0,
+        "random": []
+      },
+      {
+        "tick": 68,
+        "source": "E2",
+        "target": "E2",
+        "hpBefore": [
+          100,
+          82,
+          100
+        ],
+        "hpAfter": [
+          100,
+          82,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5116,
+              "word": 147,
+              "divisor": 3,
+              "remainder": 0,
+              "nextCursor": 5120
+            }
+          ],
+          "nextCursor": 5120,
+          "trace": [
+            "35387: retreat branch, byte >=10",
+            "35440 retreat outcome roll 0: delay"
+          ],
+          "kind": "delay",
+          "halveGauge": false
+        },
+        "withdrawal": {
+          "kind": "delay",
+          "gaugeBefore": 999,
+          "gaugeAfter": 999,
+          "remainingUpdates": 50,
+          "phase": 16,
+          "animationVariant": 4
+        },
+        "amount": 0,
+        "random": []
+      },
+      {
+        "tick": 118,
+        "source": "P2",
+        "target": "E1",
+        "hpBefore": [
+          100,
+          82,
+          100
+        ],
+        "hpAfter": [
+          100,
+          82,
+          100
+        ],
+        "amount": 0,
+        "random": [
+          {
+            "cursor": 5120,
+            "word": 2425383659,
+            "divisor": 10,
+            "remainder": 9,
+            "nextCursor": 5124
+          },
+          {
+            "cursor": 5124,
+            "word": 2419554192,
+            "divisor": 10,
+            "remainder": 2,
+            "nextCursor": 5128
+          }
+        ]
+      },
+      {
+        "tick": 118,
+        "source": "E2",
+        "target": "E2",
+        "hpBefore": [
+          100,
+          82,
+          100
+        ],
+        "hpAfter": [
+          100,
+          82,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5128,
+              "word": 2341507216,
+              "divisor": 3,
+              "remainder": 1,
+              "nextCursor": 5132
+            }
+          ],
+          "nextCursor": 5132,
+          "trace": [
+            "35387: retreat branch, byte >=10",
+            "35440 retreat outcome roll 1: delay"
+          ],
+          "kind": "delay",
+          "halveGauge": false
+        },
+        "withdrawal": {
+          "kind": "delay",
+          "gaugeBefore": 999,
+          "gaugeAfter": 999,
+          "remainingUpdates": 50,
+          "phase": 16,
+          "animationVariant": 4
+        },
+        "amount": 0,
+        "random": []
+      },
+      {
+        "tick": 168,
+        "source": "P2",
+        "target": "E1",
+        "hpBefore": [
+          100,
+          82,
+          100
+        ],
+        "hpAfter": [
+          100,
+          75,
+          100
+        ],
+        "amount": 7,
+        "random": [
+          {
+            "cursor": 5132,
+            "word": 96221627,
+            "divisor": 10,
+            "remainder": 7,
+            "nextCursor": 5136
+          },
+          {
+            "cursor": 5136,
+            "word": 80184064,
+            "divisor": 10,
+            "remainder": 4,
+            "nextCursor": 5140
+          },
+          {
+            "cursor": 5140,
+            "word": 68328,
+            "divisor": 17,
+            "remainder": 5,
+            "nextCursor": 5144
+          }
+        ]
+      },
+      {
+        "tick": 168,
+        "source": "E2",
+        "target": "E2",
+        "hpBefore": [
+          100,
+          75,
+          100
+        ],
+        "hpAfter": [
+          100,
+          75,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5144,
+              "word": 16416768,
+              "divisor": 3,
+              "remainder": 0,
+              "nextCursor": 5148
+            }
+          ],
+          "nextCursor": 5148,
+          "trace": [
+            "35387: retreat branch, byte >=10",
+            "35440 retreat outcome roll 0: delay"
+          ],
+          "kind": "delay",
+          "halveGauge": false
+        },
+        "withdrawal": {
+          "kind": "delay",
+          "gaugeBefore": 999,
+          "gaugeAfter": 999,
+          "remainingUpdates": 50,
+          "phase": 16,
+          "animationVariant": 4
+        },
+        "amount": 0,
+        "random": []
+      },
+      {
+        "tick": 218,
+        "source": "P2",
+        "target": "E1",
+        "hpBefore": [
+          100,
+          75,
+          100
+        ],
+        "hpAfter": [
+          100,
+          61,
+          100
+        ],
+        "amount": 14,
+        "random": [
+          {
+            "cursor": 5148,
+            "word": 2425386357,
+            "divisor": 10,
+            "remainder": 7,
+            "nextCursor": 5152
+          },
+          {
+            "cursor": 5152,
+            "word": 3146354832,
+            "divisor": 10,
+            "remainder": 2,
+            "nextCursor": 5156
+          },
+          {
+            "cursor": 5156,
+            "word": 375865,
+            "divisor": 17,
+            "remainder": 12,
+            "nextCursor": 5160
+          }
+        ]
+      },
+      {
+        "tick": 218,
+        "source": "E2",
+        "target": "E2",
+        "hpBefore": [
+          100,
+          61,
+          100
+        ],
+        "hpAfter": [
+          100,
+          61,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5160,
+              "word": 3210314627,
+              "divisor": 3,
+              "remainder": 2,
+              "nextCursor": 5164
+            }
+          ],
+          "nextCursor": 5164,
+          "trace": [
+            "35387: retreat branch, byte >=10",
+            "35440 retreat outcome roll 2: exit"
+          ],
+          "kind": "retreat",
+          "halveGauge": false
+        },
+        "withdrawal": {
+          "kind": "retreat",
+          "gaugeBefore": 999,
+          "gaugeAfter": 0,
+          "phase": 10,
+          "animationVariant": 4,
+          "plan": {
+            "sourceOffset": 85940,
+            "targetOffset": 85900,
+            "finalOffset": 85900,
+            "width": 0,
+            "height": 0,
+            "pathOffsets": [
+              85936,
+              85932,
+              85928,
+              85924,
+              85920,
+              85916,
+              85912,
+              85908,
+              85904,
+              85900
+            ],
+            "pathFound": true,
+            "targetBlocked": false,
+            "disconnected": false,
+            "attempts": 20,
+            "backtracks": 0
+          },
+          "experienceBefore": 12,
+          "experienceAfter": 12,
+          "moneyBefore": 10,
+          "moneyAfter": 10,
+          "rewardExcluded": false
+        },
+        "amount": 0,
+        "random": []
+      },
+      {
+        "tick": 250,
+        "source": "E1",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          61,
+          100
+        ],
+        "hpAfter": [
+          100,
+          61,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5164,
+              "word": 3339190277,
+              "divisor": 10,
+              "remainder": 7,
+              "nextCursor": 5168
+            }
+          ],
+          "nextCursor": 5168,
+          "trace": [
+            "35524 stock check 7 <= 0",
+            "356AB normal action 1"
+          ],
+          "kind": "normal",
+          "actionId": 1
+        },
+        "amount": 1,
+        "random": [
+          {
+            "cursor": 5172,
+            "word": 1536,
+            "divisor": 10,
+            "remainder": 6,
+            "nextCursor": 5176
+          },
+          {
+            "cursor": 5176,
+            "word": 2419190528,
+            "divisor": 8,
+            "remainder": 0,
+            "nextCursor": 5180
+          }
+        ]
+      },
+      {
+        "tick": 268,
+        "source": "P2",
+        "target": "E1",
+        "hpBefore": [
+          100,
+          61,
+          100
+        ],
+        "hpAfter": [
+          100,
+          48,
+          100
+        ],
+        "amount": 13,
+        "random": [
+          {
+            "cursor": 5180,
+            "word": 3146485904,
+            "divisor": 10,
+            "remainder": 4,
+            "nextCursor": 5184
+          },
+          {
+            "cursor": 5184,
+            "word": 375865,
+            "divisor": 10,
+            "remainder": 5,
+            "nextCursor": 5188
+          },
+          {
+            "cursor": 5188,
+            "word": 3892637571,
+            "divisor": 17,
+            "remainder": 11,
+            "nextCursor": 5192
+          }
+        ]
+      },
+      {
+        "tick": 318,
+        "source": "P2",
+        "target": "E1",
+        "hpBefore": [
+          100,
+          48,
+          100
+        ],
+        "hpAfter": [
+          100,
+          48,
+          100
+        ],
+        "amount": 0,
+        "random": [
+          {
+            "cursor": 5192,
+            "word": 215,
+            "divisor": 10,
+            "remainder": 5,
+            "nextCursor": 5196
+          },
+          {
+            "cursor": 5196,
+            "word": 1962998400,
+            "divisor": 10,
+            "remainder": 0,
+            "nextCursor": 5200
+          }
+        ]
+      },
+      {
+        "tick": 368,
+        "source": "P2",
+        "target": "E1",
+        "hpBefore": [
+          100,
+          48,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 22,
+        "random": [
+          {
+            "cursor": 5200,
+            "word": 2425393218,
+            "divisor": 10,
+            "remainder": 8,
+            "nextCursor": 5204
+          },
+          {
+            "cursor": 5204,
+            "word": 968591760,
+            "divisor": 10,
+            "remainder": 0,
+            "nextCursor": 5208
+          },
+          {
+            "cursor": 5208,
+            "word": 2197816764,
+            "divisor": 17,
+            "remainder": 1,
+            "nextCursor": 5212
+          }
+        ]
+      },
+      {
+        "tick": 418,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 45,
+        "random": [
+          {
+            "cursor": 5212,
+            "word": 96426411,
+            "divisor": 17,
+            "remainder": 14,
+            "nextCursor": 5216
+          }
+        ]
+      },
+      {
+        "tick": 450,
+        "source": "E1",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5216,
+              "word": 2210859008,
+              "divisor": 10,
+              "remainder": 8,
+              "nextCursor": 5220
+            },
+            {
+              "cursor": 5220,
+              "word": 374265,
+              "divisor": 10,
+              "remainder": 5,
+              "nextCursor": 5224
+            }
+          ],
+          "nextCursor": 5224,
+          "trace": [
+            "353A5: HP <= floor(maxHP/3)",
+            "35607 recovery: no available stock",
+            "353F1 retreat roll 8 < 3: false",
+            "35524 stock check 5 <= 0",
+            "356AB normal action 1"
+          ],
+          "kind": "normal",
+          "actionId": 1
+        },
+        "amount": 8,
+        "random": [
+          {
+            "cursor": 5228,
+            "word": 4293670376,
+            "divisor": 10,
+            "remainder": 6,
+            "nextCursor": 5232
+          },
+          {
+            "cursor": 5232,
+            "word": 968592383,
+            "divisor": 8,
+            "remainder": 7,
+            "nextCursor": 5236
+          }
+        ]
+      },
+      {
+        "tick": 468,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 45,
+        "random": [
+          {
+            "cursor": 5236,
+            "word": 989857212,
+            "divisor": 17,
+            "remainder": 14,
+            "nextCursor": 5240
+          }
+        ]
+      },
+      {
+        "tick": 518,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 41,
+        "random": [
+          {
+            "cursor": 5240,
+            "word": 108717373,
+            "divisor": 17,
+            "remainder": 10,
+            "nextCursor": 5244
+          }
+        ]
+      },
+      {
+        "tick": 568,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 31,
+        "random": [
+          {
+            "cursor": 5244,
+            "word": 2416735232,
+            "divisor": 17,
+            "remainder": 0,
+            "nextCursor": 5248
+          }
+        ]
+      },
+      {
+        "tick": 618,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 33,
+        "random": [
+          {
+            "cursor": 5248,
+            "word": 2207289488,
+            "divisor": 17,
+            "remainder": 2,
+            "nextCursor": 5252
+          }
+        ]
+      },
+      {
+        "tick": 650,
+        "source": "E1",
+        "target": "E1",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5252,
+              "word": 98884011,
+              "divisor": 10,
+              "remainder": 1,
+              "nextCursor": 5256
+            },
+            {
+              "cursor": 5256,
+              "word": 2210595328,
+              "divisor": 3,
+              "remainder": 1,
+              "nextCursor": 5260
+            }
+          ],
+          "nextCursor": 5260,
+          "trace": [
+            "353A5: HP <= floor(maxHP/3)",
+            "35607 recovery: no available stock",
+            "353F1 retreat roll 1 < 3: true",
+            "35440 retreat outcome roll 1: delay"
+          ],
+          "kind": "delay",
+          "halveGauge": true
+        },
+        "withdrawal": {
+          "kind": "delay",
+          "gaugeBefore": 999,
+          "gaugeAfter": 499,
+          "remainingUpdates": 50,
+          "phase": 16,
+          "animationVariant": 4
+        },
+        "amount": 0,
+        "random": []
+      },
+      {
+        "tick": 668,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 34,
+        "random": [
+          {
+            "cursor": 5260,
+            "word": 98883971,
+            "divisor": 17,
+            "remainder": 3,
+            "nextCursor": 5264
+          }
+        ]
+      },
+      {
+        "tick": 718,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 42,
+        "random": [
+          {
+            "cursor": 5264,
+            "word": 2848130048,
+            "divisor": 17,
+            "remainder": 11,
+            "nextCursor": 5268
+          }
+        ]
+      },
+      {
+        "tick": 768,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 46,
+        "random": [
+          {
+            "cursor": 5268,
+            "word": 536870912,
+            "divisor": 17,
+            "remainder": 15,
+            "nextCursor": 5272
+          }
+        ]
+      },
+      {
+        "tick": 799,
+        "source": "E1",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5272,
+              "word": 8225807,
+              "divisor": 10,
+              "remainder": 7,
+              "nextCursor": 5276
+            },
+            {
+              "cursor": 5276,
+              "word": 937951232,
+              "divisor": 10,
+              "remainder": 2,
+              "nextCursor": 5280
+            }
+          ],
+          "nextCursor": 5280,
+          "trace": [
+            "353A5: HP <= floor(maxHP/3)",
+            "35607 recovery: no available stock",
+            "353F1 retreat roll 7 < 3: false",
+            "35524 stock check 2 <= 0",
+            "356AB normal action 1"
+          ],
+          "kind": "normal",
+          "actionId": 1
+        },
+        "amount": 1,
+        "random": [
+          {
+            "cursor": 5284,
+            "word": 100112771,
+            "divisor": 10,
+            "remainder": 1,
+            "nextCursor": 5288
+          },
+          {
+            "cursor": 5288,
+            "word": 4189815552,
+            "divisor": 8,
+            "remainder": 0,
+            "nextCursor": 5292
+          }
+        ]
+      },
+      {
+        "tick": 818,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 43,
+        "random": [
+          {
+            "cursor": 5292,
+            "word": 369100238,
+            "divisor": 17,
+            "remainder": 12,
+            "nextCursor": 5296
+          }
+        ]
+      },
+      {
+        "tick": 868,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 42,
+        "random": [
+          {
+            "cursor": 5296,
+            "word": 2425359989,
+            "divisor": 17,
+            "remainder": 11,
+            "nextCursor": 5300
+          }
+        ]
+      },
+      {
+        "tick": 918,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 33,
+        "random": [
+          {
+            "cursor": 5300,
+            "word": 4280651920,
+            "divisor": 17,
+            "remainder": 2,
+            "nextCursor": 5304
+          }
+        ]
+      },
+      {
+        "tick": 968,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 36,
+        "random": [
+          {
+            "cursor": 5304,
+            "word": 3942645887,
+            "divisor": 17,
+            "remainder": 5,
+            "nextCursor": 5308
+          }
+        ]
+      },
+      {
+        "tick": 999,
+        "source": "E1",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5308,
+              "word": 2425393213,
+              "divisor": 10,
+              "remainder": 3,
+              "nextCursor": 5312
+            },
+            {
+              "cursor": 5312,
+              "word": 8388777,
+              "divisor": 10,
+              "remainder": 7,
+              "nextCursor": 5316
+            }
+          ],
+          "nextCursor": 5316,
+          "trace": [
+            "353A5: HP <= floor(maxHP/3)",
+            "35607 recovery: no available stock",
+            "353F1 retreat roll 3 < 3: false",
+            "35524 stock check 7 <= 0",
+            "356AB normal action 1"
+          ],
+          "kind": "normal",
+          "actionId": 1
+        },
+        "amount": 4,
+        "random": [
+          {
+            "cursor": 5320,
+            "word": 2173735056,
+            "divisor": 10,
+            "remainder": 6,
+            "nextCursor": 5324
+          },
+          {
+            "cursor": 5324,
+            "word": 100112771,
+            "divisor": 8,
+            "remainder": 3,
+            "nextCursor": 5328
+          }
+        ]
+      },
+      {
+        "tick": 1018,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 32,
+        "random": [
+          {
+            "cursor": 5328,
+            "word": 16777216,
+            "divisor": 17,
+            "remainder": 1,
+            "nextCursor": 5332
+          }
+        ]
+      },
+      {
+        "tick": 1068,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 47,
+        "random": [
+          {
+            "cursor": 5332,
+            "word": 43264,
+            "divisor": 17,
+            "remainder": 16,
+            "nextCursor": 5336
+          }
+        ]
+      },
+      {
+        "tick": 1118,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 31,
+        "random": [
+          {
+            "cursor": 5336,
+            "word": 1064566792,
+            "divisor": 17,
+            "remainder": 0,
+            "nextCursor": 5340
+          }
+        ]
+      },
+      {
+        "tick": 1168,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 46,
+        "random": [
+          {
+            "cursor": 5340,
+            "word": 2425393296,
+            "divisor": 17,
+            "remainder": 15,
+            "nextCursor": 5344
+          }
+        ]
+      },
+      {
+        "tick": 1199,
+        "source": "E1",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5344,
+              "word": 5,
+              "divisor": 10,
+              "remainder": 5,
+              "nextCursor": 5348
+            },
+            {
+              "cursor": 5348,
+              "word": 4294911248,
+              "divisor": 10,
+              "remainder": 8,
+              "nextCursor": 5352
+            }
+          ],
+          "nextCursor": 5352,
+          "trace": [
+            "353A5: HP <= floor(maxHP/3)",
+            "35607 recovery: no available stock",
+            "353F1 retreat roll 5 < 3: false",
+            "35524 stock check 8 <= 0",
+            "356AB normal action 1"
+          ],
+          "kind": "normal",
+          "actionId": 1
+        },
+        "amount": 7,
+        "random": [
+          {
+            "cursor": 5356,
+            "word": 391065,
+            "divisor": 10,
+            "remainder": 5,
+            "nextCursor": 5360
+          },
+          {
+            "cursor": 5360,
+            "word": 15718,
+            "divisor": 8,
+            "remainder": 6,
+            "nextCursor": 5364
+          }
+        ]
+      },
+      {
+        "tick": 1218,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 47,
+        "random": [
+          {
+            "cursor": 5364,
+            "word": 2425365876,
+            "divisor": 17,
+            "remainder": 16,
+            "nextCursor": 5368
+          }
+        ]
+      },
+      {
+        "tick": 1268,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 43,
+        "random": [
+          {
+            "cursor": 5368,
+            "word": 495554704,
+            "divisor": 17,
+            "remainder": 12,
+            "nextCursor": 5372
+          }
+        ]
+      },
+      {
+        "tick": 1318,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 43,
+        "random": [
+          {
+            "cursor": 5372,
+            "word": 336663,
+            "divisor": 17,
+            "remainder": 12,
+            "nextCursor": 5376
+          }
+        ]
+      },
+      {
+        "tick": 1368,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 46,
+        "random": [
+          {
+            "cursor": 5376,
+            "word": 3908613903,
+            "divisor": 17,
+            "remainder": 15,
+            "nextCursor": 5380
+          }
+        ]
+      },
+      {
+        "tick": 1399,
+        "source": "E1",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5380,
+              "word": 5039,
+              "divisor": 10,
+              "remainder": 9,
+              "nextCursor": 5384
+            },
+            {
+              "cursor": 5384,
+              "word": 588717451,
+              "divisor": 10,
+              "remainder": 1,
+              "nextCursor": 5388
+            }
+          ],
+          "nextCursor": 5388,
+          "trace": [
+            "353A5: HP <= floor(maxHP/3)",
+            "35607 recovery: no available stock",
+            "353F1 retreat roll 9 < 3: false",
+            "35524 stock check 1 <= 0",
+            "356AB normal action 1"
+          ],
+          "kind": "normal",
+          "actionId": 1
+        },
+        "amount": 4,
+        "random": [
+          {
+            "cursor": 5392,
+            "word": 380665,
+            "divisor": 10,
+            "remainder": 5,
+            "nextCursor": 5396
+          },
+          {
+            "cursor": 5396,
+            "word": 2416669699,
+            "divisor": 8,
+            "remainder": 3,
+            "nextCursor": 5400
+          }
+        ]
+      },
+      {
+        "tick": 1418,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 33,
+        "random": [
+          {
+            "cursor": 5400,
+            "word": 2207289488,
+            "divisor": 17,
+            "remainder": 2,
+            "nextCursor": 5404
+          }
+        ]
+      },
+      {
+        "tick": 1468,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 40,
+        "random": [
+          {
+            "cursor": 5404,
+            "word": 98884011,
+            "divisor": 17,
+            "remainder": 9,
+            "nextCursor": 5408
+          }
+        ]
+      },
+      {
+        "tick": 1518,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 44,
+        "random": [
+          {
+            "cursor": 5408,
+            "word": 2344813056,
+            "divisor": 17,
+            "remainder": 13,
+            "nextCursor": 5412
+          }
+        ]
+      },
+      {
+        "tick": 1568,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 42,
+        "random": [
+          {
+            "cursor": 5412,
+            "word": 97245587,
+            "divisor": 17,
+            "remainder": 11,
+            "nextCursor": 5416
+          }
+        ]
+      },
+      {
+        "tick": 1599,
+        "source": "E1",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5416,
+              "word": 2315646464,
+              "divisor": 10,
+              "remainder": 4,
+              "nextCursor": 5420
+            },
+            {
+              "cursor": 5420,
+              "word": 16778633,
+              "divisor": 10,
+              "remainder": 3,
+              "nextCursor": 5424
+            }
+          ],
+          "nextCursor": 5424,
+          "trace": [
+            "353A5: HP <= floor(maxHP/3)",
+            "35607 recovery: no available stock",
+            "353F1 retreat roll 4 < 3: false",
+            "35524 stock check 3 <= 0",
+            "356AB normal action 1"
+          ],
+          "kind": "normal",
+          "actionId": 1
+        },
+        "amount": 1,
+        "random": [
+          {
+            "cursor": 5428,
+            "word": 2425393161,
+            "divisor": 10,
+            "remainder": 1,
+            "nextCursor": 5432
+          },
+          {
+            "cursor": 5432,
+            "word": 47760,
+            "divisor": 8,
+            "remainder": 0,
+            "nextCursor": 5436
+          }
+        ]
+      },
+      {
+        "tick": 1618,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 46,
+        "random": [
+          {
+            "cursor": 5436,
+            "word": 2206924800,
+            "divisor": 17,
+            "remainder": 15,
+            "nextCursor": 5440
+          }
+        ]
+      },
+      {
+        "tick": 1668,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 32,
+        "random": [
+          {
+            "cursor": 5440,
+            "word": 380665,
+            "divisor": 17,
+            "remainder": 1,
+            "nextCursor": 5444
+          }
+        ]
+      },
+      {
+        "tick": 1718,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 32,
+        "random": [
+          {
+            "cursor": 5444,
+            "word": 86193571,
+            "divisor": 17,
+            "remainder": 1,
+            "nextCursor": 5448
+          }
+        ]
+      },
+      {
+        "tick": 1768,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 46,
+        "random": [
+          {
+            "cursor": 5448,
+            "word": 2575534848,
+            "divisor": 17,
+            "remainder": 15,
+            "nextCursor": 5452
+          }
+        ]
+      },
+      {
+        "tick": 1799,
+        "source": "E1",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5452,
+              "word": 2734687735,
+              "divisor": 10,
+              "remainder": 5,
+              "nextCursor": 5456
+            },
+            {
+              "cursor": 5456,
+              "word": 336697,
+              "divisor": 10,
+              "remainder": 7,
+              "nextCursor": 5460
+            }
+          ],
+          "nextCursor": 5460,
+          "trace": [
+            "353A5: HP <= floor(maxHP/3)",
+            "35607 recovery: no available stock",
+            "353F1 retreat roll 5 < 3: false",
+            "35524 stock check 7 <= 0",
+            "356AB normal action 1"
+          ],
+          "kind": "normal",
+          "actionId": 1
+        },
+        "amount": 1,
+        "random": [
+          {
+            "cursor": 5464,
+            "word": 2432565253,
+            "divisor": 10,
+            "remainder": 3,
+            "nextCursor": 5468
+          },
+          {
+            "cursor": 5468,
+            "word": 1398247568,
+            "divisor": 8,
+            "remainder": 0,
+            "nextCursor": 5472
+          }
+        ]
+      },
+      {
+        "tick": 1818,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 34,
+        "random": [
+          {
+            "cursor": 5472,
+            "word": 486793099,
+            "divisor": 17,
+            "remainder": 3,
+            "nextCursor": 5476
+          }
+        ]
+      },
+      {
+        "tick": 1868,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 40,
+        "random": [
+          {
+            "cursor": 5476,
+            "word": 335589,
+            "divisor": 17,
+            "remainder": 9,
+            "nextCursor": 5480
+          }
+        ]
+      },
+      {
+        "tick": 1918,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 36,
+        "random": [
+          {
+            "cursor": 5480,
+            "word": 251722371,
+            "divisor": 17,
+            "remainder": 5,
+            "nextCursor": 5484
+          }
+        ]
+      },
+      {
+        "tick": 1968,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 32,
+        "random": [
+          {
+            "cursor": 5484,
+            "word": 36228,
+            "divisor": 17,
+            "remainder": 1,
+            "nextCursor": 5488
+          }
+        ]
+      },
+      {
+        "tick": 1999,
+        "source": "E1",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5488,
+              "word": 47104,
+              "divisor": 10,
+              "remainder": 4,
+              "nextCursor": 5492
+            },
+            {
+              "cursor": 5492,
+              "word": 12419072,
+              "divisor": 10,
+              "remainder": 2,
+              "nextCursor": 5496
+            }
+          ],
+          "nextCursor": 5496,
+          "trace": [
+            "353A5: HP <= floor(maxHP/3)",
+            "35607 recovery: no available stock",
+            "353F1 retreat roll 4 < 3: false",
+            "35524 stock check 2 <= 0",
+            "356AB normal action 1"
+          ],
+          "kind": "normal",
+          "actionId": 1
+        },
+        "amount": 6,
+        "random": [
+          {
+            "cursor": 5500,
+            "word": 4220243638,
+            "divisor": 10,
+            "remainder": 8,
+            "nextCursor": 5504
+          },
+          {
+            "cursor": 5504,
+            "word": 2054489989,
+            "divisor": 8,
+            "remainder": 5,
+            "nextCursor": 5508
+          }
+        ]
+      },
+      {
+        "tick": 2018,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 46,
+        "random": [
+          {
+            "cursor": 5508,
+            "word": 2425393296,
+            "divisor": 17,
+            "remainder": 15,
+            "nextCursor": 5512
+          }
+        ]
+      },
+      {
+        "tick": 2068,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 34,
+        "random": [
+          {
+            "cursor": 5512,
+            "word": 590560640,
+            "divisor": 17,
+            "remainder": 3,
+            "nextCursor": 5516
+          }
+        ]
+      },
+      {
+        "tick": 2118,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 34,
+        "random": [
+          {
+            "cursor": 5516,
+            "word": 1946222597,
+            "divisor": 17,
+            "remainder": 3,
+            "nextCursor": 5520
+          }
+        ]
+      },
+      {
+        "tick": 2168,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 38,
+        "random": [
+          {
+            "cursor": 5520,
+            "word": 2425393220,
+            "divisor": 17,
+            "remainder": 7,
+            "nextCursor": 5524
+          }
+        ]
+      },
+      {
+        "tick": 2199,
+        "source": "E1",
+        "target": "E1",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5524,
+              "word": 1949271440,
+              "divisor": 10,
+              "remainder": 0,
+              "nextCursor": 5528
+            },
+            {
+              "cursor": 5528,
+              "word": 2425393212,
+              "divisor": 3,
+              "remainder": 0,
+              "nextCursor": 5532
+            }
+          ],
+          "nextCursor": 5532,
+          "trace": [
+            "353A5: HP <= floor(maxHP/3)",
+            "35607 recovery: no available stock",
+            "353F1 retreat roll 0 < 3: true",
+            "35440 retreat outcome roll 0: delay"
+          ],
+          "kind": "delay",
+          "halveGauge": true
+        },
+        "withdrawal": {
+          "kind": "delay",
+          "gaugeBefore": 999,
+          "gaugeAfter": 499,
+          "remainingUpdates": 50,
+          "phase": 16,
+          "animationVariant": 4
+        },
+        "amount": 0,
+        "random": []
+      },
+      {
+        "tick": 2218,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 37,
+        "random": [
+          {
+            "cursor": 5532,
+            "word": 1024295056,
+            "divisor": 17,
+            "remainder": 6,
+            "nextCursor": 5536
+          }
+        ]
+      },
+      {
+        "tick": 2268,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 38,
+        "random": [
+          {
+            "cursor": 5536,
+            "word": 16778531,
+            "divisor": 17,
+            "remainder": 7,
+            "nextCursor": 5540
+          }
+        ]
+      },
+      {
+        "tick": 2318,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 39,
+        "random": [
+          {
+            "cursor": 5540,
+            "word": 590691715,
+            "divisor": 17,
+            "remainder": 8,
+            "nextCursor": 5544
+          }
+        ]
+      },
+      {
+        "tick": 2348,
+        "source": "E1",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5544,
+              "word": 1947205637,
+              "divisor": 10,
+              "remainder": 7,
+              "nextCursor": 5548
+            },
+            {
+              "cursor": 5548,
+              "word": 2425393192,
+              "divisor": 10,
+              "remainder": 2,
+              "nextCursor": 5552
+            }
+          ],
+          "nextCursor": 5552,
+          "trace": [
+            "353A5: HP <= floor(maxHP/3)",
+            "35607 recovery: no available stock",
+            "353F1 retreat roll 7 < 3: false",
+            "35524 stock check 2 <= 0",
+            "356AB normal action 1"
+          ],
+          "kind": "normal",
+          "actionId": 1
+        },
+        "amount": 5,
+        "random": [
+          {
+            "cursor": 5556,
+            "word": 285213987,
+            "divisor": 10,
+            "remainder": 7,
+            "nextCursor": 5560
+          },
+          {
+            "cursor": 5560,
+            "word": 2425363316,
+            "divisor": 8,
+            "remainder": 4,
+            "nextCursor": 5564
+          }
+        ]
+      },
+      {
+        "tick": 2368,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 44,
+        "random": [
+          {
+            "cursor": 5564,
+            "word": 100110480,
+            "divisor": 17,
+            "remainder": 13,
+            "nextCursor": 5568
+          }
+        ]
+      },
+      {
+        "tick": 2418,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 43,
+        "random": [
+          {
+            "cursor": 5568,
+            "word": 336697,
+            "divisor": 17,
+            "remainder": 12,
+            "nextCursor": 5572
+          }
+        ]
+      },
+      {
+        "tick": 2468,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 46,
+        "random": [
+          {
+            "cursor": 5572,
+            "word": 536870912,
+            "divisor": 17,
+            "remainder": 15,
+            "nextCursor": 5576
+          }
+        ]
+      },
+      {
+        "tick": 2518,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 39,
+        "random": [
+          {
+            "cursor": 5576,
+            "word": 2425359221,
+            "divisor": 17,
+            "remainder": 8,
+            "nextCursor": 5580
+          }
+        ]
+      },
+      {
+        "tick": 2548,
+        "source": "E1",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5580,
+              "word": 126587024,
+              "divisor": 10,
+              "remainder": 4,
+              "nextCursor": 5584
+            },
+            {
+              "cursor": 5584,
+              "word": 2425367787,
+              "divisor": 10,
+              "remainder": 7,
+              "nextCursor": 5588
+            }
+          ],
+          "nextCursor": 5588,
+          "trace": [
+            "353A5: HP <= floor(maxHP/3)",
+            "35607 recovery: no available stock",
+            "353F1 retreat roll 4 < 3: false",
+            "35524 stock check 7 <= 0",
+            "356AB normal action 1"
+          ],
+          "kind": "normal",
+          "actionId": 1
+        },
+        "amount": 2,
+        "random": [
+          {
+            "cursor": 5592,
+            "word": 486778594,
+            "divisor": 10,
+            "remainder": 4,
+            "nextCursor": 5596
+          },
+          {
+            "cursor": 5596,
+            "word": 371825,
+            "divisor": 8,
+            "remainder": 1,
+            "nextCursor": 5600
+          }
+        ]
+      },
+      {
+        "tick": 2568,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 41,
+        "random": [
+          {
+            "cursor": 5600,
+            "word": 2541079294,
+            "divisor": 17,
+            "remainder": 10,
+            "nextCursor": 5604
+          }
+        ]
+      },
+      {
+        "tick": 2618,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 38,
+        "random": [
+          {
+            "cursor": 5604,
+            "word": 591201782,
+            "divisor": 17,
+            "remainder": 7,
+            "nextCursor": 5608
+          }
+        ]
+      },
+      {
+        "tick": 2668,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 45,
+        "random": [
+          {
+            "cursor": 5608,
+            "word": 2415984645,
+            "divisor": 17,
+            "remainder": 14,
+            "nextCursor": 5612
+          }
+        ]
+      },
+      {
+        "tick": 2718,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 42,
+        "random": [
+          {
+            "cursor": 5612,
+            "word": 242585744,
+            "divisor": 17,
+            "remainder": 11,
+            "nextCursor": 5616
+          }
+        ]
+      },
+      {
+        "tick": 2748,
+        "source": "E1",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5616,
+              "word": 2425393296,
+              "divisor": 10,
+              "remainder": 6,
+              "nextCursor": 5620
+            },
+            {
+              "cursor": 5620,
+              "word": 590947713,
+              "divisor": 10,
+              "remainder": 3,
+              "nextCursor": 5624
+            }
+          ],
+          "nextCursor": 5624,
+          "trace": [
+            "353A5: HP <= floor(maxHP/3)",
+            "35607 recovery: no available stock",
+            "353F1 retreat roll 6 < 3: false",
+            "35524 stock check 3 <= 0",
+            "356AB normal action 1"
+          ],
+          "kind": "normal",
+          "actionId": 1
+        },
+        "amount": 8,
+        "random": [
+          {
+            "cursor": 5628,
+            "word": 1599803391,
+            "divisor": 10,
+            "remainder": 1,
+            "nextCursor": 5632
+          },
+          {
+            "cursor": 5632,
+            "word": 590677447,
+            "divisor": 8,
+            "remainder": 7,
+            "nextCursor": 5636
+          }
+        ]
+      },
+      {
+        "tick": 2768,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 36,
+        "random": [
+          {
+            "cursor": 5636,
+            "word": 5,
+            "divisor": 17,
+            "remainder": 5,
+            "nextCursor": 5640
+          }
+        ]
+      },
+      {
+        "tick": 2818,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 47,
+        "random": [
+          {
+            "cursor": 5640,
+            "word": 227213312,
+            "divisor": 17,
+            "remainder": 16,
+            "nextCursor": 5644
+          }
+        ]
+      },
+      {
+        "tick": 2868,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 43,
+        "random": [
+          {
+            "cursor": 5644,
+            "word": 336697,
+            "divisor": 17,
+            "remainder": 12,
+            "nextCursor": 5648
+          }
+        ]
+      },
+      {
+        "tick": 2918,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 44,
+        "random": [
+          {
+            "cursor": 5648,
+            "word": 4154035081,
+            "divisor": 17,
+            "remainder": 13,
+            "nextCursor": 5652
+          }
+        ]
+      },
+      {
+        "tick": 2948,
+        "source": "E1",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5652,
+              "word": 3905093637,
+              "divisor": 10,
+              "remainder": 7,
+              "nextCursor": 5656
+            },
+            {
+              "cursor": 5656,
+              "word": 40,
+              "divisor": 10,
+              "remainder": 0,
+              "nextCursor": 5660
+            },
+            {
+              "cursor": 5660,
+              "word": 95188385,
+              "divisor": 10,
+              "remainder": 5,
+              "nextCursor": 5664
+            }
+          ],
+          "nextCursor": 5664,
+          "trace": [
+            "353A5: HP <= floor(maxHP/3)",
+            "35607 recovery: no available stock",
+            "353F1 retreat roll 7 < 3: false",
+            "35524 stock check 0 <= 0",
+            "3553F second group preference 5 < 0",
+            "35607 first: no available stock",
+            "35607 second: no available stock",
+            "356AB normal action 1"
+          ],
+          "kind": "normal",
+          "actionId": 1
+        },
+        "amount": 8,
+        "random": [
+          {
+            "cursor": 5668,
+            "word": 371821,
+            "divisor": 10,
+            "remainder": 1,
+            "nextCursor": 5672
+          },
+          {
+            "cursor": 5672,
+            "word": 3364610551,
+            "divisor": 8,
+            "remainder": 7,
+            "nextCursor": 5676
+          }
+        ]
+      },
+      {
+        "tick": 2968,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 36,
+        "random": [
+          {
+            "cursor": 5676,
+            "word": 2889497995,
+            "divisor": 17,
+            "remainder": 5,
+            "nextCursor": 5680
+          }
+        ]
+      },
+      {
+        "tick": 3018,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 32,
+        "random": [
+          {
+            "cursor": 5680,
+            "word": 1023606789,
+            "divisor": 17,
+            "remainder": 1,
+            "nextCursor": 5684
+          }
+        ]
+      },
+      {
+        "tick": 3068,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 40,
+        "random": [
+          {
+            "cursor": 5684,
+            "word": 335589,
+            "divisor": 17,
+            "remainder": 9,
+            "nextCursor": 5688
+          }
+        ]
+      },
+      {
+        "tick": 3118,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 32,
+        "random": [
+          {
+            "cursor": 5688,
+            "word": 632158091,
+            "divisor": 17,
+            "remainder": 1,
+            "nextCursor": 5692
+          }
+        ]
+      },
+      {
+        "tick": 3148,
+        "source": "E1",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5692,
+              "word": 4292935679,
+              "divisor": 10,
+              "remainder": 9,
+              "nextCursor": 5696
+            },
+            {
+              "cursor": 5696,
+              "word": 3287802539,
+              "divisor": 10,
+              "remainder": 9,
+              "nextCursor": 5700
+            }
+          ],
+          "nextCursor": 5700,
+          "trace": [
+            "353A5: HP <= floor(maxHP/3)",
+            "35607 recovery: no available stock",
+            "353F1 retreat roll 9 < 3: false",
+            "35524 stock check 9 <= 0",
+            "356AB normal action 1"
+          ],
+          "kind": "normal",
+          "actionId": 1
+        },
+        "amount": 0,
+        "random": [
+          {
+            "cursor": 5704,
+            "word": 2298480250,
+            "divisor": 10,
+            "remainder": 0,
+            "nextCursor": 5708
+          }
+        ]
+      },
+      {
+        "tick": 3168,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 41,
+        "random": [
+          {
+            "cursor": 5708,
+            "word": 100317571,
+            "divisor": 17,
+            "remainder": 10,
+            "nextCursor": 5712
+          }
+        ]
+      },
+      {
+        "tick": 3218,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 34,
+        "random": [
+          {
+            "cursor": 5712,
+            "word": 3649274624,
+            "divisor": 17,
+            "remainder": 3,
+            "nextCursor": 5716
+          }
+        ]
+      },
+      {
+        "tick": 3268,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 47,
+        "random": [
+          {
+            "cursor": 5716,
+            "word": 67110372,
+            "divisor": 17,
+            "remainder": 16,
+            "nextCursor": 5720
+          }
+        ]
+      },
+      {
+        "tick": 3318,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 38,
+        "random": [
+          {
+            "cursor": 5720,
+            "word": 594281927,
+            "divisor": 17,
+            "remainder": 7,
+            "nextCursor": 5724
+          }
+        ]
+      },
+      {
+        "tick": 3348,
+        "source": "E1",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5724,
+              "word": 4294901765,
+              "divisor": 10,
+              "remainder": 5,
+              "nextCursor": 5728
+            },
+            {
+              "cursor": 5728,
+              "word": 96993279,
+              "divisor": 10,
+              "remainder": 9,
+              "nextCursor": 5732
+            }
+          ],
+          "nextCursor": 5732,
+          "trace": [
+            "353A5: HP <= floor(maxHP/3)",
+            "35607 recovery: no available stock",
+            "353F1 retreat roll 5 < 3: false",
+            "35524 stock check 9 <= 0",
+            "356AB normal action 1"
+          ],
+          "kind": "normal",
+          "actionId": 1
+        },
+        "amount": 4,
+        "random": [
+          {
+            "cursor": 5736,
+            "word": 0,
+            "divisor": 10,
+            "remainder": 0,
+            "nextCursor": 5740
+          },
+          {
+            "cursor": 5740,
+            "word": 2889483563,
+            "divisor": 8,
+            "remainder": 3,
+            "nextCursor": 5744
+          }
+        ]
+      },
+      {
+        "tick": 3368,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 35,
+        "random": [
+          {
+            "cursor": 5744,
+            "word": 227213317,
+            "divisor": 17,
+            "remainder": 4,
+            "nextCursor": 5748
+          }
+        ]
+      },
+      {
+        "tick": 3418,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 32,
+        "random": [
+          {
+            "cursor": 5748,
+            "word": 371825,
+            "divisor": 17,
+            "remainder": 1,
+            "nextCursor": 5752
+          }
+        ]
+      },
+      {
+        "tick": 3468,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 47,
+        "random": [
+          {
+            "cursor": 5752,
+            "word": 186,
+            "divisor": 17,
+            "remainder": 16,
+            "nextCursor": 5756
+          }
+        ]
+      },
+      {
+        "tick": 3518,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 32,
+        "random": [
+          {
+            "cursor": 5756,
+            "word": 3253860096,
+            "divisor": 17,
+            "remainder": 1,
+            "nextCursor": 5760
+          }
+        ]
+      },
+      {
+        "tick": 3548,
+        "source": "E1",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5760,
+              "word": 361300714,
+              "divisor": 10,
+              "remainder": 4,
+              "nextCursor": 5764
+            },
+            {
+              "cursor": 5764,
+              "word": 424669,
+              "divisor": 10,
+              "remainder": 9,
+              "nextCursor": 5768
+            }
+          ],
+          "nextCursor": 5768,
+          "trace": [
+            "353A5: HP <= floor(maxHP/3)",
+            "35607 recovery: no available stock",
+            "353F1 retreat roll 4 < 3: false",
+            "35524 stock check 9 <= 0",
+            "356AB normal action 1"
+          ],
+          "kind": "normal",
+          "actionId": 1
+        },
+        "amount": 5,
+        "random": [
+          {
+            "cursor": 5772,
+            "word": 964922112,
+            "divisor": 10,
+            "remainder": 2,
+            "nextCursor": 5776
+          },
+          {
+            "cursor": 5776,
+            "word": 2734687676,
+            "divisor": 8,
+            "remainder": 4,
+            "nextCursor": 5780
+          }
+        ]
+      },
+      {
+        "tick": 3568,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 38,
+        "random": [
+          {
+            "cursor": 5780,
+            "word": 444897,
+            "divisor": 17,
+            "remainder": 7,
+            "nextCursor": 5784
+          }
+        ]
+      },
+      {
+        "tick": 3618,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 38,
+        "random": [
+          {
+            "cursor": 5784,
+            "word": 113904291,
+            "divisor": 17,
+            "remainder": 7,
+            "nextCursor": 5788
+          }
+        ]
+      },
+      {
+        "tick": 3668,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 35,
+        "random": [
+          {
+            "cursor": 5788,
+            "word": 973417216,
+            "divisor": 17,
+            "remainder": 4,
+            "nextCursor": 5792
+          }
+        ]
+      },
+      {
+        "tick": 3718,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 37,
+        "random": [
+          {
+            "cursor": 5792,
+            "word": 3120563628,
+            "divisor": 17,
+            "remainder": 6,
+            "nextCursor": 5796
+          }
+        ]
+      },
+      {
+        "tick": 3748,
+        "source": "E1",
+        "target": "E1",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5796,
+              "word": 0,
+              "divisor": 10,
+              "remainder": 0,
+              "nextCursor": 5800
+            },
+            {
+              "cursor": 5800,
+              "word": 3938578935,
+              "divisor": 3,
+              "remainder": 0,
+              "nextCursor": 5804
+            }
+          ],
+          "nextCursor": 5804,
+          "trace": [
+            "353A5: HP <= floor(maxHP/3)",
+            "35607 recovery: no available stock",
+            "353F1 retreat roll 0 < 3: true",
+            "35440 retreat outcome roll 0: delay"
+          ],
+          "kind": "delay",
+          "halveGauge": true
+        },
+        "withdrawal": {
+          "kind": "delay",
+          "gaugeBefore": 999,
+          "gaugeAfter": 499,
+          "remainingUpdates": 50,
+          "phase": 16,
+          "animationVariant": 4
+        },
+        "amount": 0,
+        "random": []
+      },
+      {
+        "tick": 3768,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 34,
+        "random": [
+          {
+            "cursor": 5804,
+            "word": 3642067202,
+            "divisor": 17,
+            "remainder": 3,
+            "nextCursor": 5808
+          }
+        ]
+      },
+      {
+        "tick": 3818,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 44,
+        "random": [
+          {
+            "cursor": 5808,
+            "word": 2734687945,
+            "divisor": 17,
+            "remainder": 13,
+            "nextCursor": 5812
+          }
+        ]
+      },
+      {
+        "tick": 3868,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 34,
+        "random": [
+          {
+            "cursor": 5812,
+            "word": 444893,
+            "divisor": 17,
+            "remainder": 3,
+            "nextCursor": 5816
+          }
+        ]
+      },
+      {
+        "tick": 3897,
+        "source": "E1",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5816,
+              "word": 95186337,
+              "divisor": 10,
+              "remainder": 7,
+              "nextCursor": 5820
+            },
+            {
+              "cursor": 5820,
+              "word": 312690688,
+              "divisor": 10,
+              "remainder": 8,
+              "nextCursor": 5824
+            }
+          ],
+          "nextCursor": 5824,
+          "trace": [
+            "353A5: HP <= floor(maxHP/3)",
+            "35607 recovery: no available stock",
+            "353F1 retreat roll 7 < 3: false",
+            "35524 stock check 8 <= 0",
+            "356AB normal action 1"
+          ],
+          "kind": "normal",
+          "actionId": 1
+        },
+        "amount": 1,
+        "random": [
+          {
+            "cursor": 5828,
+            "word": 371829,
+            "divisor": 10,
+            "remainder": 9,
+            "nextCursor": 5832
+          },
+          {
+            "cursor": 5832,
+            "word": 3390481224,
+            "divisor": 8,
+            "remainder": 0,
+            "nextCursor": 5836
+          }
+        ]
+      },
+      {
+        "tick": 3918,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 41,
+        "random": [
+          {
+            "cursor": 5836,
+            "word": 683212806,
+            "divisor": 17,
+            "remainder": 10,
+            "nextCursor": 5840
+          }
+        ]
+      },
+      {
+        "tick": 3968,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 34,
+        "random": [
+          {
+            "cursor": 5840,
+            "word": 3187671040,
+            "divisor": 17,
+            "remainder": 3,
+            "nextCursor": 5844
+          }
+        ]
+      },
+      {
+        "tick": 4018,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 31,
+        "random": [
+          {
+            "cursor": 5844,
+            "word": 0,
+            "divisor": 17,
+            "remainder": 0,
+            "nextCursor": 5848
+          }
+        ]
+      },
+      {
+        "tick": 4068,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 32,
+        "random": [
+          {
+            "cursor": 5848,
+            "word": 3372859008,
+            "divisor": 17,
+            "remainder": 1,
+            "nextCursor": 5852
+          }
+        ]
+      },
+      {
+        "tick": 4097,
+        "source": "E1",
+        "target": "E1",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5852,
+              "word": 1946157062,
+              "divisor": 10,
+              "remainder": 2,
+              "nextCursor": 5856
+            },
+            {
+              "cursor": 5856,
+              "word": 2425393177,
+              "divisor": 3,
+              "remainder": 1,
+              "nextCursor": 5860
+            }
+          ],
+          "nextCursor": 5860,
+          "trace": [
+            "353A5: HP <= floor(maxHP/3)",
+            "35607 recovery: no available stock",
+            "353F1 retreat roll 2 < 3: true",
+            "35440 retreat outcome roll 1: delay"
+          ],
+          "kind": "delay",
+          "halveGauge": true
+        },
+        "withdrawal": {
+          "kind": "delay",
+          "gaugeBefore": 999,
+          "gaugeAfter": 499,
+          "remainingUpdates": 50,
+          "phase": 16,
+          "animationVariant": 4
+        },
+        "amount": 0,
+        "random": []
+      },
+      {
+        "tick": 4118,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 31,
+        "random": [
+          {
+            "cursor": 5860,
+            "word": 4041361040,
+            "divisor": 17,
+            "remainder": 0,
+            "nextCursor": 5864
+          }
+        ]
+      },
+      {
+        "tick": 4168,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 46,
+        "random": [
+          {
+            "cursor": 5864,
+            "word": 4101604295,
+            "divisor": 17,
+            "remainder": 15,
+            "nextCursor": 5868
+          }
+        ]
+      },
+      {
+        "tick": 4218,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 36,
+        "random": [
+          {
+            "cursor": 5868,
+            "word": 5,
+            "divisor": 17,
+            "remainder": 5,
+            "nextCursor": 5872
+          }
+        ]
+      },
+      {
+        "tick": 4246,
+        "source": "E1",
+        "target": "E1",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5872,
+              "word": 2877489152,
+              "divisor": 10,
+              "remainder": 2,
+              "nextCursor": 5876
+            },
+            {
+              "cursor": 5876,
+              "word": 386265,
+              "divisor": 3,
+              "remainder": 0,
+              "nextCursor": 5880
+            }
+          ],
+          "nextCursor": 5880,
+          "trace": [
+            "353A5: HP <= floor(maxHP/3)",
+            "35607 recovery: no available stock",
+            "353F1 retreat roll 2 < 3: true",
+            "35440 retreat outcome roll 0: delay"
+          ],
+          "kind": "delay",
+          "halveGauge": true
+        },
+        "withdrawal": {
+          "kind": "delay",
+          "gaugeBefore": 999,
+          "gaugeAfter": 499,
+          "remainingUpdates": 50,
+          "phase": 16,
+          "animationVariant": 4
+        },
+        "amount": 0,
+        "random": []
+      },
+      {
+        "tick": 4268,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 37,
+        "random": [
+          {
+            "cursor": 5880,
+            "word": 2261172998,
+            "divisor": 17,
+            "remainder": 6,
+            "nextCursor": 5884
+          }
+        ]
+      },
+      {
+        "tick": 4318,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 43,
+        "random": [
+          {
+            "cursor": 5884,
+            "word": 444681,
+            "divisor": 17,
+            "remainder": 12,
+            "nextCursor": 5888
+          }
+        ]
+      },
+      {
+        "tick": 4368,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 39,
+        "random": [
+          {
+            "cursor": 5888,
+            "word": 2425393153,
+            "divisor": 17,
+            "remainder": 8,
+            "nextCursor": 5892
+          }
+        ]
+      },
+      {
+        "tick": 4395,
+        "source": "E1",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5892,
+              "word": 128184,
+              "divisor": 10,
+              "remainder": 4,
+              "nextCursor": 5896
+            },
+            {
+              "cursor": 5896,
+              "word": 4157508352,
+              "divisor": 10,
+              "remainder": 2,
+              "nextCursor": 5900
+            }
+          ],
+          "nextCursor": 5900,
+          "trace": [
+            "353A5: HP <= floor(maxHP/3)",
+            "35607 recovery: no available stock",
+            "353F1 retreat roll 4 < 3: false",
+            "35524 stock check 2 <= 0",
+            "356AB normal action 1"
+          ],
+          "kind": "normal",
+          "actionId": 1
+        },
+        "amount": 2,
+        "random": [
+          {
+            "cursor": 5904,
+            "word": 832765958,
+            "divisor": 10,
+            "remainder": 8,
+            "nextCursor": 5908
+          },
+          {
+            "cursor": 5908,
+            "word": 2332034761,
+            "divisor": 8,
+            "remainder": 1,
+            "nextCursor": 5912
+          }
+        ]
+      },
+      {
+        "tick": 4418,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 46,
+        "random": [
+          {
+            "cursor": 5912,
+            "word": 4277308118,
+            "divisor": 17,
+            "remainder": 15,
+            "nextCursor": 5916
+          }
+        ]
+      },
+      {
+        "tick": 4468,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 34,
+        "random": [
+          {
+            "cursor": 5916,
+            "word": 2298524358,
+            "divisor": 17,
+            "remainder": 3,
+            "nextCursor": 5920
+          }
+        ]
+      },
+      {
+        "tick": 4518,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 38,
+        "random": [
+          {
+            "cursor": 5920,
+            "word": 99907987,
+            "divisor": 17,
+            "remainder": 7,
+            "nextCursor": 5924
+          }
+        ]
+      },
+      {
+        "tick": 4568,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 31,
+        "random": [
+          {
+            "cursor": 5924,
+            "word": 48677120,
+            "divisor": 17,
+            "remainder": 0,
+            "nextCursor": 5928
+          }
+        ]
+      },
+      {
+        "tick": 4595,
+        "source": "E1",
+        "target": "E1",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5928,
+              "word": 108718381,
+              "divisor": 10,
+              "remainder": 1,
+              "nextCursor": 5932
+            },
+            {
+              "cursor": 5932,
+              "word": 965118208,
+              "divisor": 3,
+              "remainder": 1,
+              "nextCursor": 5936
+            }
+          ],
+          "nextCursor": 5936,
+          "trace": [
+            "353A5: HP <= floor(maxHP/3)",
+            "35607 recovery: no available stock",
+            "353F1 retreat roll 1 < 3: true",
+            "35440 retreat outcome roll 1: delay"
+          ],
+          "kind": "delay",
+          "halveGauge": true
+        },
+        "withdrawal": {
+          "kind": "delay",
+          "gaugeBefore": 999,
+          "gaugeAfter": 499,
+          "remainingUpdates": 50,
+          "phase": 16,
+          "animationVariant": 4
+        },
+        "amount": 0,
+        "random": []
+      },
+      {
+        "tick": 4618,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 39,
+        "random": [
+          {
+            "cursor": 5936,
+            "word": 83887817,
+            "divisor": 17,
+            "remainder": 8,
+            "nextCursor": 5940
+          }
+        ]
+      },
+      {
+        "tick": 4668,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 35,
+        "random": [
+          {
+            "cursor": 5940,
+            "word": 424681,
+            "divisor": 17,
+            "remainder": 4,
+            "nextCursor": 5944
+          }
+        ]
+      },
+      {
+        "tick": 4718,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 42,
+        "random": [
+          {
+            "cursor": 5944,
+            "word": 127749,
+            "divisor": 17,
+            "remainder": 11,
+            "nextCursor": 5948
+          }
+        ]
+      },
+      {
+        "tick": 4744,
+        "source": "E1",
+        "target": "E1",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5948,
+              "word": 3375735552,
+              "divisor": 10,
+              "remainder": 2,
+              "nextCursor": 5952
+            },
+            {
+              "cursor": 5952,
+              "word": 898301958,
+              "divisor": 3,
+              "remainder": 0,
+              "nextCursor": 5956
+            }
+          ],
+          "nextCursor": 5956,
+          "trace": [
+            "353A5: HP <= floor(maxHP/3)",
+            "35607 recovery: no available stock",
+            "353F1 retreat roll 2 < 3: true",
+            "35440 retreat outcome roll 0: delay"
+          ],
+          "kind": "delay",
+          "halveGauge": true
+        },
+        "withdrawal": {
+          "kind": "delay",
+          "gaugeBefore": 999,
+          "gaugeAfter": 499,
+          "remainingUpdates": 50,
+          "phase": 16,
+          "animationVariant": 4
+        },
+        "amount": 0,
+        "random": []
+      },
+      {
+        "tick": 4768,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 32,
+        "random": [
+          {
+            "cursor": 5956,
+            "word": 444721,
+            "divisor": 17,
+            "remainder": 1,
+            "nextCursor": 5960
+          }
+        ]
+      },
+      {
+        "tick": 4818,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 42,
+        "random": [
+          {
+            "cursor": 5960,
+            "word": 357096,
+            "divisor": 17,
+            "remainder": 11,
+            "nextCursor": 5964
+          }
+        ]
+      },
+      {
+        "tick": 4868,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 38,
+        "random": [
+          {
+            "cursor": 5964,
+            "word": 3842360832,
+            "divisor": 17,
+            "remainder": 7,
+            "nextCursor": 5968
+          }
+        ]
+      },
+      {
+        "tick": 4893,
+        "source": "E1",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 5968,
+              "word": 16778953,
+              "divisor": 10,
+              "remainder": 3,
+              "nextCursor": 5972
+            },
+            {
+              "cursor": 5972,
+              "word": 2341507216,
+              "divisor": 10,
+              "remainder": 6,
+              "nextCursor": 5976
+            }
+          ],
+          "nextCursor": 5976,
+          "trace": [
+            "353A5: HP <= floor(maxHP/3)",
+            "35607 recovery: no available stock",
+            "353F1 retreat roll 3 < 3: false",
+            "35524 stock check 6 <= 0",
+            "356AB normal action 1"
+          ],
+          "kind": "normal",
+          "actionId": 1
+        },
+        "amount": 4,
+        "random": [
+          {
+            "cursor": 5980,
+            "word": 11534336,
+            "divisor": 10,
+            "remainder": 6,
+            "nextCursor": 5984
+          },
+          {
+            "cursor": 5984,
+            "word": 1032563443,
+            "divisor": 8,
+            "remainder": 3,
+            "nextCursor": 5988
+          }
+        ]
+      },
+      {
+        "tick": 4918,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 38,
+        "random": [
+          {
+            "cursor": 5988,
+            "word": 444897,
+            "divisor": 17,
+            "remainder": 7,
+            "nextCursor": 5992
+          }
+        ]
+      },
+      {
+        "tick": 4968,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 43,
+        "random": [
+          {
+            "cursor": 5992,
+            "word": 2061843771,
+            "divisor": 17,
+            "remainder": 12,
+            "nextCursor": 5996
+          }
+        ]
+      },
+      {
+        "tick": 5018,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 33,
+        "random": [
+          {
+            "cursor": 5996,
+            "word": 544538630,
+            "divisor": 17,
+            "remainder": 2,
+            "nextCursor": 6000
+          }
+        ]
+      },
+      {
+        "tick": 5068,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 46,
+        "random": [
+          {
+            "cursor": 6000,
+            "word": 2425393296,
+            "divisor": 17,
+            "remainder": 15,
+            "nextCursor": 6004
+          }
+        ]
+      },
+      {
+        "tick": 5093,
+        "source": "E1",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 6004,
+              "word": 109641648,
+              "divisor": 10,
+              "remainder": 8,
+              "nextCursor": 6008
+            },
+            {
+              "cursor": 6008,
+              "word": 460008,
+              "divisor": 10,
+              "remainder": 8,
+              "nextCursor": 6012
+            }
+          ],
+          "nextCursor": 6012,
+          "trace": [
+            "353A5: HP <= floor(maxHP/3)",
+            "35607 recovery: no available stock",
+            "353F1 retreat roll 8 < 3: false",
+            "35524 stock check 8 <= 0",
+            "356AB normal action 1"
+          ],
+          "kind": "normal",
+          "actionId": 1
+        },
+        "amount": 2,
+        "random": [
+          {
+            "cursor": 6016,
+            "word": 2206793734,
+            "divisor": 10,
+            "remainder": 4,
+            "nextCursor": 6020
+          },
+          {
+            "cursor": 6020,
+            "word": 375865,
+            "divisor": 8,
+            "remainder": 1,
+            "nextCursor": 6024
+          }
+        ]
+      },
+      {
+        "tick": 5118,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 44,
+        "random": [
+          {
+            "cursor": 6024,
+            "word": 131786835,
+            "divisor": 17,
+            "remainder": 13,
+            "nextCursor": 6028
+          }
+        ]
+      },
+      {
+        "tick": 5168,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 45,
+        "random": [
+          {
+            "cursor": 6028,
+            "word": 3277520896,
+            "divisor": 17,
+            "remainder": 14,
+            "nextCursor": 6032
+          }
+        ]
+      },
+      {
+        "tick": 5218,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 40,
+        "random": [
+          {
+            "cursor": 6032,
+            "word": 3375707451,
+            "divisor": 17,
+            "remainder": 9,
+            "nextCursor": 6036
+          }
+        ]
+      },
+      {
+        "tick": 5268,
+        "source": "P2",
+        "target": "P2",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "amount": 47,
+        "random": [
+          {
+            "cursor": 6036,
+            "word": 2198798342,
+            "divisor": 17,
+            "remainder": 16,
+            "nextCursor": 6040
+          }
+        ]
+      },
+      {
+        "tick": 5293,
+        "source": "E1",
+        "target": "E1",
+        "hpBefore": [
+          100,
+          26,
+          100
+        ],
+        "hpAfter": [
+          100,
+          26,
+          100
+        ],
+        "decision": {
+          "draws": [
+            {
+              "cursor": 6040,
+              "word": 1510,
+              "divisor": 10,
+              "remainder": 0,
+              "nextCursor": 6044
+            },
+            {
+              "cursor": 6044,
+              "word": 3387241856,
+              "divisor": 3,
+              "remainder": 2,
+              "nextCursor": 6048
+            }
+          ],
+          "nextCursor": 6048,
+          "trace": [
+            "353A5: HP <= floor(maxHP/3)",
+            "35607 recovery: no available stock",
+            "353F1 retreat roll 0 < 3: true",
+            "35440 retreat outcome roll 2: exit"
+          ],
+          "kind": "retreat",
+          "halveGauge": true
+        },
+        "withdrawal": {
+          "kind": "retreat",
+          "gaugeBefore": 999,
+          "gaugeAfter": 0,
+          "phase": 10,
+          "animationVariant": 4,
+          "plan": {
+            "sourceOffset": 86920,
+            "targetOffset": 86860,
+            "finalOffset": 86860,
+            "width": 0,
+            "height": 0,
+            "pathOffsets": [
+              86916,
+              86912,
+              86908,
+              86904,
+              86900,
+              86896,
+              86892,
+              86888,
+              86884,
+              86880,
+              86876,
+              86872,
+              86868,
+              86864,
+              86860
+            ],
+            "pathFound": true,
+            "targetBlocked": false,
+            "disconnected": false,
+            "attempts": 30,
+            "backtracks": 0
+          },
+          "experienceBefore": 8,
+          "experienceAfter": 0,
+          "moneyBefore": 8,
+          "moneyAfter": 0,
+          "rewardExcluded": true
+        },
+        "amount": 0,
+        "random": []
+      }
+    ],
+    "settlement": {
+      "sceneId": 192,
+      "encounterId": 108,
+      "initialCursor": 5052,
+      "outcome": 2,
+      "actions": 141,
+      "rngCursor": 6048,
+      "party": [
+        {
+          "sourceSlot": 0,
+          "entityId": 0,
+          "eligible": false,
+          "hp": 19,
+          "maxHp": 19
+        },
+        {
+          "sourceSlot": 1,
+          "entityId": 0,
+          "eligible": false,
+          "hp": 21,
+          "maxHp": 21
+        },
+        {
+          "sourceSlot": 2,
+          "entityId": 0,
+          "eligible": false,
+          "hp": 21,
+          "maxHp": 21
+        },
+        {
+          "sourceSlot": 3,
+          "entityId": 0,
+          "eligible": false,
+          "hp": 99,
+          "maxHp": 99
+        },
+        {
+          "sourceSlot": 4,
+          "entityId": 1,
+          "eligible": true,
+          "hp": 10000,
+          "maxHp": 10000,
+          "growth": {
+            "levelBefore": 30,
+            "levelAfter": 30,
+            "experienceBefore": 1500,
+            "experienceAfter": 1522,
+            "hpIncrease": 0,
+            "mpIncrease": 0,
+            "attackIncrease": 0,
+            "defenseIncrease": 0,
+            "rateIncrease": 0,
+            "learning": [],
+            "complete": true
+          }
+        }
+      ],
+      "enemyReset": [
+        {
+          "entityId": 6000,
+          "sceneEntityIndex": 8,
+          "hpBefore": 100,
+          "hpAfter": 100,
+          "type3OnVictory": true,
+          "withdrawn": true,
+          "rewardMoney": 10,
+          "rewardExperience": 10
+        },
+        {
+          "entityId": 6001,
+          "sceneEntityIndex": 9,
+          "hpBefore": 26,
+          "hpAfter": 82,
+          "type3OnVictory": true,
+          "withdrawn": true,
+          "rewardMoney": 0,
+          "rewardExperience": 0
+        },
+        {
+          "entityId": 6002,
+          "sceneEntityIndex": 10,
+          "hpBefore": 100,
+          "hpAfter": 100,
+          "type3OnVictory": true,
+          "withdrawn": true,
+          "rewardMoney": 10,
+          "rewardExperience": 12
+        }
+      ],
+      "reward": {
+        "money": 20,
+        "totalExperience": 22,
+        "experiencePerSurvivor": 22,
+        "creativePoints": 8,
+        "survivors": 1
+      },
+      "inventoryAfter": [
+        {
+          "id": 331,
+          "count": 1
+        }
+      ]
+    },
+    "low": {
+      "id": 6001,
+      "hp": 26,
+      "rate": 3
+    },
+    "commit": true
+  },
+  "defeat": {
+    "scene": 192,
+    "encounter": 108,
+    "actions": 32,
+    "ticks": 1050,
+    "history": [
+      {
+        "tick": 18,
+        "source": "P2",
+        "target": "E0",
+        "amount": 0,
+        "hp": 180
+      },
+      {
+        "tick": 18,
+        "source": "E0",
+        "target": "E0",
+        "withdrawal": {
+          "kind": "delay",
+          "gaugeBefore": 999,
+          "gaugeAfter": 999,
+          "remainingUpdates": 50,
+          "phase": 16,
+          "animationVariant": 4
+        },
+        "amount": 0,
+        "hp": 180
+      },
+      {
+        "tick": 50,
+        "source": "E1",
+        "target": "P2",
+        "amount": 24,
+        "hp": 156
+      },
+      {
+        "tick": 68,
+        "source": "P2",
+        "target": "E0",
+        "amount": 12,
+        "hp": 156
+      },
+      {
+        "tick": 68,
+        "source": "E0",
+        "target": "E0",
+        "withdrawal": {
+          "kind": "retreat",
+          "gaugeBefore": 999,
+          "gaugeAfter": 0,
+          "phase": 10,
+          "animationVariant": 4,
+          "plan": {
+            "sourceOffset": 85000,
+            "targetOffset": 84940,
+            "finalOffset": 84940,
+            "width": 0,
+            "height": 0,
+            "pathOffsets": [
+              84996,
+              84992,
+              84988,
+              84984,
+              84980,
+              84976,
+              84972,
+              84968,
+              84964,
+              84960,
+              84956,
+              84952,
+              84948,
+              84944,
+              84940
+            ],
+            "pathFound": true,
+            "targetBlocked": false,
+            "disconnected": false,
+            "attempts": 30,
+            "backtracks": 0
+          },
+          "experienceBefore": 10,
+          "experienceAfter": 10,
+          "moneyBefore": 10,
+          "moneyAfter": 10,
+          "rewardExcluded": false
+        },
+        "amount": 0,
+        "hp": 156
+      },
+      {
+        "tick": 118,
+        "source": "P2",
+        "target": "E2",
+        "amount": 13,
+        "hp": 156
+      },
+      {
+        "tick": 153,
+        "source": "E2",
+        "target": "P2",
+        "amount": 12,
+        "hp": 144
+      },
+      {
+        "tick": 168,
+        "source": "P2",
+        "target": "E2",
+        "amount": 16,
+        "hp": 144
+      },
+      {
+        "tick": 218,
+        "source": "P2",
+        "target": "E1",
+        "amount": 0,
+        "hp": 144
+      },
+      {
+        "tick": 250,
+        "source": "E1",
+        "target": "P2",
+        "amount": 25,
+        "hp": 119
+      },
+      {
+        "tick": 268,
+        "source": "P2",
+        "target": "E1",
+        "amount": 3,
+        "hp": 119
+      },
+      {
+        "tick": 318,
+        "source": "P2",
+        "target": "E1",
+        "amount": 2,
+        "hp": 119
+      },
+      {
+        "tick": 368,
+        "source": "P2",
+        "target": "E1",
+        "amount": 11,
+        "hp": 119
+      },
+      {
+        "tick": 418,
+        "source": "P2",
+        "target": "E2",
+        "amount": 10,
+        "hp": 119
+      },
+      {
+        "tick": 450,
+        "source": "E1",
+        "target": "P2",
+        "amount": 24,
+        "hp": 95
+      },
+      {
+        "tick": 468,
+        "source": "P2",
+        "target": "E1",
+        "amount": 4,
+        "hp": 95
+      },
+      {
+        "tick": 486,
+        "source": "E2",
+        "target": "P2",
+        "amount": 17,
+        "hp": 78
+      },
+      {
+        "tick": 518,
+        "source": "P2",
+        "target": "E1",
+        "amount": 0,
+        "hp": 78
+      },
+      {
+        "tick": 568,
+        "source": "P2",
+        "target": "E1",
+        "amount": 12,
+        "hp": 78
+      },
+      {
+        "tick": 618,
+        "source": "P2",
+        "target": "E2",
+        "amount": 1,
+        "hp": 78
+      },
+      {
+        "tick": 650,
+        "source": "E1",
+        "target": "P2",
+        "amount": 27,
+        "hp": 51
+      },
+      {
+        "tick": 668,
+        "source": "P2",
+        "target": "E2",
+        "amount": 1,
+        "hp": 51
+      },
+      {
+        "tick": 718,
+        "source": "P2",
+        "target": "E2",
+        "amount": 3,
+        "hp": 51
+      },
+      {
+        "tick": 768,
+        "source": "P2",
+        "target": "E2",
+        "amount": 11,
+        "hp": 51
+      },
+      {
+        "tick": 818,
+        "source": "P2",
+        "target": "E1",
+        "amount": 13,
+        "hp": 51
+      },
+      {
+        "tick": 819,
+        "source": "E2",
+        "target": "P2",
+        "amount": 14,
+        "hp": 37
+      },
+      {
+        "tick": 850,
+        "source": "E1",
+        "target": "P2",
+        "amount": 27,
+        "hp": 10
+      },
+      {
+        "tick": 868,
+        "source": "P2",
+        "target": "E2",
+        "amount": 16,
+        "hp": 10
+      },
+      {
+        "tick": 918,
+        "source": "P2",
+        "target": "E1",
+        "amount": 17,
+        "hp": 10
+      },
+      {
+        "tick": 968,
+        "source": "P2",
+        "target": "E2",
+        "amount": 2,
+        "hp": 10
+      },
+      {
+        "tick": 1018,
+        "source": "P2",
+        "target": "E2",
+        "amount": 8,
+        "hp": 10
+      },
+      {
+        "tick": 1050,
+        "source": "E1",
+        "target": "P2",
+        "amount": 27,
+        "hp": 0
+      }
+    ],
+    "settlement": {
+      "sceneId": 192,
+      "encounterId": 108,
+      "initialCursor": 5052,
+      "outcome": 1,
+      "actions": 32,
+      "rngCursor": 5476,
+      "party": [
+        {
+          "sourceSlot": 0,
+          "entityId": 0,
+          "eligible": false,
+          "hp": 19,
+          "maxHp": 19
+        },
+        {
+          "sourceSlot": 1,
+          "entityId": 0,
+          "eligible": false,
+          "hp": 21,
+          "maxHp": 21
+        },
+        {
+          "sourceSlot": 2,
+          "entityId": 0,
+          "eligible": false,
+          "hp": 21,
+          "maxHp": 21
+        },
+        {
+          "sourceSlot": 3,
+          "entityId": 0,
+          "eligible": false,
+          "hp": 99,
+          "maxHp": 99
+        },
+        {
+          "sourceSlot": 4,
+          "entityId": 1,
+          "eligible": false,
+          "hp": 0,
+          "maxHp": 180
+        }
+      ],
+      "enemyReset": [
+        {
+          "entityId": 6000,
+          "sceneEntityIndex": 8,
+          "hpBefore": 88,
+          "hpAfter": 100,
+          "type3OnVictory": false,
+          "withdrawn": true,
+          "rewardMoney": 10,
+          "rewardExperience": 10
+        },
+        {
+          "entityId": 6001,
+          "sceneEntityIndex": 9,
+          "hpBefore": 20,
+          "hpAfter": 82,
+          "type3OnVictory": false
+        },
+        {
+          "entityId": 6002,
+          "sceneEntityIndex": 10,
+          "hpBefore": 19,
+          "hpAfter": 100,
+          "type3OnVictory": false
+        }
+      ],
+      "defeatGeometry": [
+        {
+          "sourceSlot": 0,
+          "entityId": 0,
+          "entityType": 3,
+          "flags": 0,
+          "positionOffset": 85088
+        },
+        {
+          "sourceSlot": 1,
+          "entityId": 0,
+          "entityType": 3,
+          "flags": 0,
+          "positionOffset": 85724
+        },
+        {
+          "sourceSlot": 2,
+          "entityId": 0,
+          "entityType": 3,
+          "flags": 0,
+          "positionOffset": 86996
+        },
+        {
+          "sourceSlot": 3,
+          "entityId": 0,
+          "entityType": 3,
+          "flags": 0,
+          "positionOffset": 87632
+        },
+        {
+          "sourceSlot": 4,
+          "entityId": 1,
+          "entityType": 0,
+          "flags": 2147483652,
+          "positionOffset": 86360
+        }
+      ],
+      "inventoryAfter": []
+    },
+    "commit": true
+  },
+  "equipment": [
+    {
+      "weapon": 268,
+      "actionId": 40,
+      "actions": 7,
+      "ticks": 199,
+      "applied": {
+        "tick": 168,
+        "source": "P2",
+        "target": "E0",
+        "kind": "damage",
+        "amount": 2,
+        "status": {
+          "kind": "gauge-lock",
+          "selector": 7,
+          "immune": false,
+          "roll": 0,
+          "applied": true,
+          "repeats": 30
+        },
+        "random": [
+          {
+            "cursor": 5180,
+            "word": 3146485904,
+            "divisor": 10,
+            "remainder": 4,
+            "nextCursor": 5184
+          },
+          {
+            "cursor": 5184,
+            "word": 375865,
+            "divisor": 10,
+            "remainder": 5,
+            "nextCursor": 5188
+          },
+          {
+            "cursor": 5188,
+            "word": 3892637571,
+            "divisor": 2,
+            "remainder": 1,
+            "nextCursor": 5192
+          },
+          {
+            "cursor": 5192,
+            "word": 215,
+            "divisor": 5,
+            "remainder": 0,
+            "nextCursor": 5196
+          },
+          {
+            "cursor": 5196,
+            "word": 1962998400,
+            "divisor": 100,
+            "remainder": 0,
+            "nextCursor": 5200
+          }
+        ]
+      },
+      "allocation": {
+        "kind": "allocated",
+        "tick": 168,
+        "effect": {
+          "poolSlot": 0,
+          "target": "E0",
+          "kind": "gauge-lock",
+          "remaining": 30,
+          "interval": 0,
+          "elapsed": 0,
+          "power": 0,
+          "actionParameter": 0
+        }
+      },
+      "expired": {
+        "kind": "expired",
+        "tick": 199,
+        "poolSlot": 0,
+        "target": "E0",
+        "effectKind": "gauge-lock",
+        "reason": "finished"
+      },
+      "history": [
+        {
+          "tick": 18,
+          "source": "P2",
+          "target": "E0",
+          "kind": "miss",
+          "amount": 0,
+          "random": [
+            {
+              "cursor": 5084,
+              "word": 95811971,
+              "divisor": 10,
+              "remainder": 1,
+              "nextCursor": 5088
+            },
+            {
+              "cursor": 5088,
+              "word": 0,
+              "divisor": 10,
+              "remainder": 0,
+              "nextCursor": 5092
+            }
+          ]
+        },
+        {
+          "tick": 50,
+          "source": "E1",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 1,
+          "random": [
+            {
+              "cursor": 5100,
+              "word": 113891645,
+              "divisor": 10,
+              "remainder": 5,
+              "nextCursor": 5104
+            },
+            {
+              "cursor": 5104,
+              "word": 2417128704,
+              "divisor": 8,
+              "remainder": 0,
+              "nextCursor": 5108
+            }
+          ]
+        },
+        {
+          "tick": 68,
+          "source": "P2",
+          "target": "E0",
+          "kind": "damage",
+          "amount": 2,
+          "status": {
+            "kind": "gauge-lock",
+            "selector": 7,
+            "immune": false,
+            "roll": 4,
+            "applied": false
+          },
+          "random": [
+            {
+              "cursor": 5108,
+              "word": 2156957840,
+              "divisor": 10,
+              "remainder": 0,
+              "nextCursor": 5112
+            },
+            {
+              "cursor": 5112,
+              "word": 2232353018,
+              "divisor": 10,
+              "remainder": 8,
+              "nextCursor": 5116
+            },
+            {
+              "cursor": 5116,
+              "word": 147,
+              "divisor": 2,
+              "remainder": 1,
+              "nextCursor": 5120
+            },
+            {
+              "cursor": 5120,
+              "word": 2425383659,
+              "divisor": 5,
+              "remainder": 4,
+              "nextCursor": 5124
+            }
+          ]
+        },
+        {
+          "tick": 96,
+          "source": "E0",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 11,
+          "status": {
+            "kind": "periodic-hit",
+            "selector": 9,
+            "roll": 0,
+            "applied": false,
+            "power": 10,
+            "actionParameter": 15
+          },
+          "random": [
+            {
+              "cursor": 5140,
+              "word": 68328,
+              "divisor": 9,
+              "remainder": 0,
+              "nextCursor": 5144
+            },
+            {
+              "cursor": 5144,
+              "word": 16416768,
+              "divisor": 3,
+              "remainder": 0,
+              "nextCursor": 5148
+            }
+          ]
+        },
+        {
+          "tick": 118,
+          "source": "P2",
+          "target": "E2",
+          "kind": "damage",
+          "amount": 2,
+          "status": {
+            "kind": "gauge-lock",
+            "selector": 7,
+            "immune": false,
+            "roll": 2,
+            "applied": false
+          },
+          "random": [
+            {
+              "cursor": 5148,
+              "word": 2425386357,
+              "divisor": 10,
+              "remainder": 7,
+              "nextCursor": 5152
+            },
+            {
+              "cursor": 5152,
+              "word": 3146354832,
+              "divisor": 10,
+              "remainder": 2,
+              "nextCursor": 5156
+            },
+            {
+              "cursor": 5156,
+              "word": 375865,
+              "divisor": 2,
+              "remainder": 1,
+              "nextCursor": 5160
+            },
+            {
+              "cursor": 5160,
+              "word": 3210314627,
+              "divisor": 5,
+              "remainder": 2,
+              "nextCursor": 5164
+            }
+          ]
+        },
+        {
+          "tick": 153,
+          "source": "E2",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 6,
+          "random": [
+            {
+              "cursor": 5172,
+              "word": 1536,
+              "divisor": 10,
+              "remainder": 6,
+              "nextCursor": 5176
+            },
+            {
+              "cursor": 5176,
+              "word": 2419190528,
+              "divisor": 9,
+              "remainder": 5,
+              "nextCursor": 5180
+            }
+          ]
+        },
+        {
+          "tick": 168,
+          "source": "P2",
+          "target": "E0",
+          "kind": "damage",
+          "amount": 2,
+          "status": {
+            "kind": "gauge-lock",
+            "selector": 7,
+            "immune": false,
+            "roll": 0,
+            "applied": true,
+            "repeats": 30
+          },
+          "random": [
+            {
+              "cursor": 5180,
+              "word": 3146485904,
+              "divisor": 10,
+              "remainder": 4,
+              "nextCursor": 5184
+            },
+            {
+              "cursor": 5184,
+              "word": 375865,
+              "divisor": 10,
+              "remainder": 5,
+              "nextCursor": 5188
+            },
+            {
+              "cursor": 5188,
+              "word": 3892637571,
+              "divisor": 2,
+              "remainder": 1,
+              "nextCursor": 5192
+            },
+            {
+              "cursor": 5192,
+              "word": 215,
+              "divisor": 5,
+              "remainder": 0,
+              "nextCursor": 5196
+            },
+            {
+              "cursor": 5196,
+              "word": 1962998400,
+              "divisor": 100,
+              "remainder": 0,
+              "nextCursor": 5200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weapon": 270,
+      "actionId": 40,
+      "actions": 7,
+      "ticks": 199,
+      "applied": {
+        "tick": 168,
+        "source": "P2",
+        "target": "E0",
+        "kind": "damage",
+        "amount": 2,
+        "status": {
+          "kind": "gauge-lock",
+          "selector": 7,
+          "immune": false,
+          "roll": 0,
+          "applied": true,
+          "repeats": 30
+        },
+        "random": [
+          {
+            "cursor": 5180,
+            "word": 3146485904,
+            "divisor": 10,
+            "remainder": 4,
+            "nextCursor": 5184
+          },
+          {
+            "cursor": 5184,
+            "word": 375865,
+            "divisor": 10,
+            "remainder": 5,
+            "nextCursor": 5188
+          },
+          {
+            "cursor": 5188,
+            "word": 3892637571,
+            "divisor": 2,
+            "remainder": 1,
+            "nextCursor": 5192
+          },
+          {
+            "cursor": 5192,
+            "word": 215,
+            "divisor": 5,
+            "remainder": 0,
+            "nextCursor": 5196
+          },
+          {
+            "cursor": 5196,
+            "word": 1962998400,
+            "divisor": 100,
+            "remainder": 0,
+            "nextCursor": 5200
+          }
+        ]
+      },
+      "allocation": {
+        "kind": "allocated",
+        "tick": 168,
+        "effect": {
+          "poolSlot": 0,
+          "target": "E0",
+          "kind": "gauge-lock",
+          "remaining": 30,
+          "interval": 0,
+          "elapsed": 0,
+          "power": 0,
+          "actionParameter": 0
+        }
+      },
+      "expired": {
+        "kind": "expired",
+        "tick": 199,
+        "poolSlot": 0,
+        "target": "E0",
+        "effectKind": "gauge-lock",
+        "reason": "finished"
+      },
+      "history": [
+        {
+          "tick": 18,
+          "source": "P2",
+          "target": "E0",
+          "kind": "miss",
+          "amount": 0,
+          "random": [
+            {
+              "cursor": 5084,
+              "word": 95811971,
+              "divisor": 10,
+              "remainder": 1,
+              "nextCursor": 5088
+            },
+            {
+              "cursor": 5088,
+              "word": 0,
+              "divisor": 10,
+              "remainder": 0,
+              "nextCursor": 5092
+            }
+          ]
+        },
+        {
+          "tick": 50,
+          "source": "E1",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 1,
+          "random": [
+            {
+              "cursor": 5100,
+              "word": 113891645,
+              "divisor": 10,
+              "remainder": 5,
+              "nextCursor": 5104
+            },
+            {
+              "cursor": 5104,
+              "word": 2417128704,
+              "divisor": 8,
+              "remainder": 0,
+              "nextCursor": 5108
+            }
+          ]
+        },
+        {
+          "tick": 68,
+          "source": "P2",
+          "target": "E0",
+          "kind": "damage",
+          "amount": 2,
+          "status": {
+            "kind": "gauge-lock",
+            "selector": 7,
+            "immune": false,
+            "roll": 4,
+            "applied": false
+          },
+          "random": [
+            {
+              "cursor": 5108,
+              "word": 2156957840,
+              "divisor": 10,
+              "remainder": 0,
+              "nextCursor": 5112
+            },
+            {
+              "cursor": 5112,
+              "word": 2232353018,
+              "divisor": 10,
+              "remainder": 8,
+              "nextCursor": 5116
+            },
+            {
+              "cursor": 5116,
+              "word": 147,
+              "divisor": 2,
+              "remainder": 1,
+              "nextCursor": 5120
+            },
+            {
+              "cursor": 5120,
+              "word": 2425383659,
+              "divisor": 5,
+              "remainder": 4,
+              "nextCursor": 5124
+            }
+          ]
+        },
+        {
+          "tick": 96,
+          "source": "E0",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 11,
+          "status": {
+            "kind": "periodic-hit",
+            "selector": 9,
+            "roll": 0,
+            "applied": false,
+            "power": 10,
+            "actionParameter": 15
+          },
+          "random": [
+            {
+              "cursor": 5140,
+              "word": 68328,
+              "divisor": 9,
+              "remainder": 0,
+              "nextCursor": 5144
+            },
+            {
+              "cursor": 5144,
+              "word": 16416768,
+              "divisor": 3,
+              "remainder": 0,
+              "nextCursor": 5148
+            }
+          ]
+        },
+        {
+          "tick": 118,
+          "source": "P2",
+          "target": "E2",
+          "kind": "damage",
+          "amount": 2,
+          "status": {
+            "kind": "gauge-lock",
+            "selector": 7,
+            "immune": false,
+            "roll": 2,
+            "applied": false
+          },
+          "random": [
+            {
+              "cursor": 5148,
+              "word": 2425386357,
+              "divisor": 10,
+              "remainder": 7,
+              "nextCursor": 5152
+            },
+            {
+              "cursor": 5152,
+              "word": 3146354832,
+              "divisor": 10,
+              "remainder": 2,
+              "nextCursor": 5156
+            },
+            {
+              "cursor": 5156,
+              "word": 375865,
+              "divisor": 2,
+              "remainder": 1,
+              "nextCursor": 5160
+            },
+            {
+              "cursor": 5160,
+              "word": 3210314627,
+              "divisor": 5,
+              "remainder": 2,
+              "nextCursor": 5164
+            }
+          ]
+        },
+        {
+          "tick": 153,
+          "source": "E2",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 6,
+          "random": [
+            {
+              "cursor": 5172,
+              "word": 1536,
+              "divisor": 10,
+              "remainder": 6,
+              "nextCursor": 5176
+            },
+            {
+              "cursor": 5176,
+              "word": 2419190528,
+              "divisor": 9,
+              "remainder": 5,
+              "nextCursor": 5180
+            }
+          ]
+        },
+        {
+          "tick": 168,
+          "source": "P2",
+          "target": "E0",
+          "kind": "damage",
+          "amount": 2,
+          "status": {
+            "kind": "gauge-lock",
+            "selector": 7,
+            "immune": false,
+            "roll": 0,
+            "applied": true,
+            "repeats": 30
+          },
+          "random": [
+            {
+              "cursor": 5180,
+              "word": 3146485904,
+              "divisor": 10,
+              "remainder": 4,
+              "nextCursor": 5184
+            },
+            {
+              "cursor": 5184,
+              "word": 375865,
+              "divisor": 10,
+              "remainder": 5,
+              "nextCursor": 5188
+            },
+            {
+              "cursor": 5188,
+              "word": 3892637571,
+              "divisor": 2,
+              "remainder": 1,
+              "nextCursor": 5192
+            },
+            {
+              "cursor": 5192,
+              "word": 215,
+              "divisor": 5,
+              "remainder": 0,
+              "nextCursor": 5196
+            },
+            {
+              "cursor": 5196,
+              "word": 1962998400,
+              "divisor": 100,
+              "remainder": 0,
+              "nextCursor": 5200
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

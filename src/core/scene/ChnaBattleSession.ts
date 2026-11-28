@@ -94,7 +94,7 @@ export class ChnaBattleSession{
     }
     else if(e.entities.records.some((r,i)=>i>=5&&(r.field09&2)&&r.field12))
       throw new Error('Original autonomous battle MAPW requires owned world runtime');
-    this.engine=new BattleRuntime(resources.catalog,enc,e,input,stream,state.randomCursor,undefined,'shared-ordinary',this.mapDraft?cursor=>{
+    this.engine=new BattleRuntime(resources.catalog,enc,e,input,stream,state.randomCursor,worldRuntime?actor=>worldRuntime.battleEnemyWithdrawal(state,actor.positionOffset,enc.rawHeader[5]):undefined,'shared-ordinary',this.mapDraft?cursor=>{
       // Bound the diagnostic journal just as other shared paths
       // bound original dispatch loops. Do not skip callbacks at cap.
       if(this.mapSweeps.length>=100000)throw new Error('Original battle MAPW journal budget exceeded');
@@ -206,7 +206,7 @@ export class ChnaBattleSession{
   victoryPlan():OrdinaryVictoryPlan{
     const settlement=this.result();
     if(settlement.outcome!==2||!settlement.reward||
-       settlement.enemyReset.some(e=>!e.type3OnVictory||e.withdrawn))
+       settlement.enemyReset.some(e=>!e.type3OnVictory))
       throw new Error('Original ordinary victory result required');
     const p=this.postParty(settlement),f=this.encounter.partyPositions;
     return {sceneId:settlement.sceneId,encounterId:settlement.encounterId,party:p,settlement,
@@ -220,7 +220,7 @@ export class ChnaBattleSession{
    * instead uses its post-path slot4 position and direction. */
   defeatPlan(grid:TileGrid):OrdinaryDefeatPlan{
     const settlement=this.result();
-    if(settlement.outcome!==1||settlement.reward||settlement.enemyReset.some(e=>e.type3OnVictory||e.withdrawn))
+    if(settlement.outcome!==1||settlement.reward||settlement.enemyReset.some(e=>e.type3OnVictory))
       throw new Error('Original ordinary defeat result required');
     const p=this.postParty(settlement),anchor=this.encounter.rawHeader[4],
       geometry=this.snapshot.party.slice().sort((a,b)=>a.sourceSlot!-b.sourceSlot!).map(a=>({

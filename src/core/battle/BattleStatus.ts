@@ -6,10 +6,11 @@ export type BattleStatusApplication=
  |{kind:'slow';selector:12;discardedRoll:number;repeats:200}
  |{kind:'attack-reduce';selector:5;roll:number;applied:boolean;repeats?:number}
  |{kind:'clear-status';mask:number;before:number;after:number}
- |{kind:'gauge-lock';selector:2;immune:boolean;roll?:number;applied:boolean;repeats?:number}
+ |{kind:'gauge-lock';selector:2|7;immune:boolean;roll?:number;applied:boolean;repeats?:number}
  |{kind:'evade-boost';selector:4;repeats:250}
  |{kind:'haste';selector:11;repeats:300}
- |{kind:'source-inhibited';selector:1|2|3|4|5|8|9|10|11|12};
+ |{kind:'retreat-induce';selector:6;immune:boolean;sourceLevel:number;targetLevel:number;roll?:number;applied:boolean}
+ |{kind:'source-inhibited';selector:1|2|3|4|5|6|7|8|9|10|11|12};
 
 const flag=(action:ActionDefinition)=>(action.flags&0xfff70000)>>>0;
 /** 35938 clears only the selected target bits before the normal
@@ -22,9 +23,12 @@ export function supportsStatusClearHit(action:ActionDefinition):boolean{
 /** @35929..3597E dispatch uses ORC field10 (596CA), not item ID.
  * Keep only selectors whose complete numeric handlers are known.
  * Caller normalizes the area bit before the hit callback. */
+export function supportsPhysicalStatusHit(action:ActionDefinition):boolean{
+ return action.id!==0&&action.flags===0x84020000&&action.field10===7&&action.basePower===0;
+}
 export function supportsStatusHit(action:ActionDefinition):boolean{
- return action.id!==0&&action.basePower>0&&(
-   flag(action)===0xa0020000&&([2,3,4,5,11,12].includes(action.field10))||
+ return supportsPhysicalStatusHit(action)||action.id!==0&&action.basePower>0&&(
+   flag(action)===0xa0020000&&([2,3,4,5,6,11,12].includes(action.field10))||
    flag(action)===0x80020000&&action.field10===2||
    flag(action)===0xa0420000&&action.field10===1||
    flag(action)===0xa1020000&&action.field10===8||
@@ -38,14 +42,14 @@ export function supportsStatusHit(action:ActionDefinition):boolean{
  * 3597F leaves the regular initial hit active and, on mod3!=0,
  * allocates a separate repeating effect with a copied power/level. */
 export function dispatchStatusHit(action:ActionDefinition,source:{statusBits?:number;actionParameter:number},
- target:{statusBits?:number;gauge:number;statusGuard?:number},draw:(divisor:number)=>number):
- {status:BattleStatusApplication;skipHp:boolean;gauge:number;statusBits?:number}{
+ target:{statusBits?:number;gauge:number;statusGuard?:number;actionParameter:number;evadeWord:number},draw:(divisor:number)=>number):
+ {status:BattleStatusApplication;skipHp:boolean;gauge:number;statusBits?:number;evadeWord?:number}{
  if(!supportsStatusHit(action))throw new Error('Unmigrated original status selector');
  if(supportsStatusClearHit(action)){
    const mask=action.field10&0xfff,before=target.statusBits??0,after=(before&~mask)>>>0;
    return {status:{kind:'clear-status',mask,before,after},skipHp:false,gauge:target.gauge,statusBits:after};
  }
- const selector=action.field10 as 1|2|3|4|5|8|9|10|11|12,mask=1<<(selector-1);
+ const selector=action.field10 as 1|2|3|4|5|6|7|8|9|10|11|12,mask=1<<(selector-1);
  if((source.statusBits??0)&mask)return {status:{kind:'source-inhibited',selector},skipHp:false,gauge:target.gauge,statusBits:target.statusBits};
  if(selector===2){
    // 359D7 sets the no-HP latch even for a protected target.
@@ -55,6 +59,23 @@ export function dispatchStatusHit(action:ActionDefinition,source:{statusBits?:nu
    const roll=draw(3);
    return {status:{kind:'gauge-lock',selector,immune:false,roll,applied:roll!==0,...(roll?{repeats:draw(120)+100}:{})},
      skipHp:true,gauge:target.gauge,statusBits:roll?((target.statusBits??0)|mask)>>>0:target.statusBits};
+ }
+ if(selector===6){
+   const immune=!!((target.statusGuard??0)&0x8000),sourceLevel=source.actionParameter&65535,targetLevel=target.actionParameter&65535;
+   const roll=!immune&&sourceLevel>=targetLevel&&sourceLevel<targetLevel+11?draw(5):undefined;
+   const applied=!immune&&sourceLevel>=targetLevel&&(sourceLevel>=targetLevel+11||roll===0);
+   return {status:{kind:'retreat-induce',selector,immune,sourceLevel,targetLevel,...(roll===undefined?{}:{roll}),applied},
+     skipHp:true,gauge:applied?999:target.gauge,statusBits:target.statusBits,
+     ...(applied?{evadeWord:(target.evadeWord|0x000a0000)>>>0}:{})};
+ }
+ if(selector===7){
+   // 35B8A does not set 59A1A. This is the equipment normal
+   // physical attack callback, retaining its actual HP hit.
+   if((target.statusGuard??0)&0x8000)
+     return {status:{kind:'gauge-lock',selector,immune:true,applied:false},skipHp:false,gauge:target.gauge,statusBits:target.statusBits};
+   const roll=draw(5);
+   return {status:{kind:'gauge-lock',selector,immune:false,roll,applied:roll===0,...(roll===0?{repeats:draw(100)+30}:{})},
+     skipHp:false,gauge:target.gauge,statusBits:roll===0?((target.statusBits??0)|mask)>>>0:target.statusBits};
  }
  if(selector===4)
    return {status:{kind:'evade-boost',selector,repeats:250},skipHp:true,gauge:target.gauge,statusBits:((target.statusBits??0)|mask)>>>0};

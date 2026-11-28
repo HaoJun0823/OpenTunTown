@@ -1,3 +1,4 @@
+import {projectSharedRetreatPath,type RetreatPlan} from '../battle/EnemyWithdrawal.js';
 import {originalEvacuationCandidate,replayOriginalBattleEntry,replayOriginalEvacuationReturn,type BattleEntryGeometry,type BattleEvacuationReturn,type EntryGeometryActor,type FormationAnchor,type EvacuatedActor} from '../battle/BattleEntryGeometry.js';
 import type {EncounterDefinition} from '../battle/BattleCatalog.js';
 import type {WaveInfo} from '../resource/WaveArchive.js';
@@ -1033,6 +1034,9 @@ export class MapwWorldRuntime {
     }
     return replayOriginalBattleEntry(grid,actors,formation,camera,{x:encounter.rawHeader[7],y:encounter.rawHeader[8]},
       encounter.rawHeader[2],encounter.rawHeader[3]);
+  }
+  battleEnemyWithdrawal(state:MapwWorldState,source:number,anchor:number):RetreatPlan{
+    return projectSharedRetreatPath(this.res.loadGrid(state.world.entry(state.entryId)),source,anchor);
   }
   battleMapReturn(state:MapwWorldState,geometry:BattleEntryGeometry):BattleEvacuationReturn{
     return replayOriginalEvacuationReturn(this.res.loadGrid(state.world.entry(state.entryId)),geometry);

@@ -46,9 +46,12 @@ export function projectBattleSettlement(s:SettlementInput,encounter:EncounterDef
     const money=encounter.bindings.reduce((n,b,i)=>{
       const a=s.enemies[i],raw=b.definition.field38&4095;
       if(a.withdrawn){
-        if(!isReviewedFieldEncounter(s.sceneId,encounter)||a.entityType!==3||a.hp<1||a.rewardMoney!==
-          (((b.definition.rawDwords[0]>>>16)&255)<10?0:raw)||(a.effectMarker&65535)!==
-          (((b.definition.rawDwords[0]>>>16)&255)<10?0:b.definition.field36))throw new Error('Invalid original withdrawal reward');
+        const baseRate=(b.definition.rawDwords[0]>>>16)&255,rate=mode==='shared-ordinary'?a.withdrawalRate:baseRate;
+        if(mode==='legacy'&&!isReviewedFieldEncounter(s.sceneId,encounter)||
+          mode==='shared-ordinary'&&(rate===undefined||![baseRate,baseRate|10].includes(rate))||
+          a.entityType!==3||a.hp<1||a.rewardMoney!==(rate!<10?0:raw)||
+          (a.effectMarker&65535)!==(rate!<10?0:b.definition.field36))
+          throw new Error('Invalid original withdrawal reward');
         return (n+a.rewardMoney)>>>0;
       }
       if(a.rewardMoney!==undefined)throw new Error('Unexpected enemy reward override');

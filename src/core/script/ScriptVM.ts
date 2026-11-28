@@ -53,17 +53,23 @@ export function cloneScriptState(s:ScriptState):ScriptState{
 export interface ScriptTrace{
   chapter:number;offset:number;opcode:number;detail:string;
 }
+export type BattleActionRequest='frame-required'|'hit-required'|'cleanup-required';
 export type VMEvent =
   | {kind:'dialogue';instruction:DialogueInstruction;text:string;presentation?:{timer?:number;skipPause?:boolean}}
   | {kind:'choice';options:{label:string;target:number}[]}
   | {kind:'wait';ticks:number;frame?:'draw'|'update';requiresWorldUpdate?:true;inputInterruptible?:true}
   | {kind:'movie';archive:number;start:number;count:number;nextFrame:number;remaining:number}
   | {kind:'map-image';archive:number;start:number;count:number;nextFrame:number;remaining:number}
+  | {kind:'battle-action';opcode:number;request:BattleActionRequest}
   | {kind:'battle';encounterId:number;returnScript:number;special:boolean;sceneId?:number}
   | {kind:'end';state:ScriptState;previewOnly?:true;returnMode?:'main-loop'}
   | {kind:'stopped';reason:string};
 export interface ChnaWorldService{
   command(opcode:number,args:number[],state:ScriptState,randomCursor?:number):string|undefined;
+  /** Optional distinct phase-15 battle action owner. No field
+   * session may acknowledge these native loops as ordinary waits. */
+  battleAction?(opcode:number,args:number[]):BattleActionRequest|'advanced';
+  resumeBattleAction?(request:BattleActionRequest):BattleActionRequest|'advanced';
   beginMovie?(args:number[]):void;
   movieFrame?(archive:number,index:number):void;
   movieDialogue?(instruction:DialogueInstruction):boolean;
@@ -422,6 +428,12 @@ export class ScriptVM {
           const {archive,start}=this.options.worldService.beginMapImages(a);
           record('Original map image range '+archive+'/'+start+'+'+a);
           return this.pending={kind:'map-image',archive,start,count:a,nextFrame:start,remaining:a};
+        }
+        if([0x5a,0x5b,0x5c,0x5d,0x62,0x63,0x6d].includes(opcode)&&this.options.worldService?.battleAction){
+          const q=this.options.worldService.battleAction(opcode,i.operands);
+          record('Original battle action 0x'+opcode.toString(16)+': '+q);
+          if(q!=='advanced')return this.pending={kind:'battle-action',opcode,request:q};
+          continue;
         }
         if(this.options.worldService){
           try{
@@ -835,6 +847,13 @@ export class ScriptVM {
   }
   /** Only the installed shared service can acknowledge a frame. A
    * blocked frame leaves the pending event and interpreter state intact. */
+  advanceBattleAction():VMEvent{
+    const e=this.pending,service=this.options.worldService;
+    if(e?.kind!=='battle-action'||!service?.resumeBattleAction)throw new Error('No owned original battle action continuation');
+    const q=service.resumeBattleAction(e.request);
+    if(q!=='advanced')return this.pending={...e,request:q};
+    this.pending=undefined;return this.run();
+  }
   advanceMovieFrame():VMEvent{
     const e=this.pending,service=this.options.worldService;
     if(e?.kind!=='movie'||!service?.movieFrame)throw new Error('No owned original movie frame pending');

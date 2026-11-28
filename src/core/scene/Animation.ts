@@ -10,7 +10,15 @@ export interface AnimationCursor{
   id:number;direction:number;party:boolean;start:number;nextOffset:number;
   frame:AnimationFrame;steps:number;flags:number;cycleEnd:boolean;
 }
-export interface AnimationStep{cursor:AnimationCursor;sounds:AnimationSound[];skippedBattleWords:number[];commands:number[]}
+export interface BattleAnimationRegisters{phaseWord:number;movementWord:number}
+export interface AnimationStep{cursor:AnimationCursor;sounds:AnimationSound[];skippedBattleWords:number[];commands:number[];battleRegisters?:BattleAnimationRegisters}
+/** 31E42: AL reload, AH remaining, upper word battle phase. */
+export function battleAnimationGate(word:number):{word:number;ready:boolean}{
+  if(!Number.isInteger(word)||word<0||word>0xffffffff)throw new Error('Invalid native battle phase word');
+  const remaining=(word>>>8)&255;
+  return {word:remaining?(word-0x100)>>>0:((word&0xffff00ff)|((word&255)<<8))>>>0,ready:remaining===0};
+}
+
 
 /**
  * Graphics subset shared by @27F48 and @1C756. FD selects WSK,
@@ -114,6 +122,53 @@ export class AnimationCatalog{
       return {...this.startContactCursor(n,direction,initial,2),id};
     return this.startCursor(id,direction,initial);
   }
+  isBattleRemap(id:number){
+    const p=this.v.getUint32(this.v.getUint32(0,true)+4*((id&0x7fff)-1),true);
+    return this.v.getUint16(p,true)===0x4647;
+  }
+  /** 1CBD9 + 1C756 in combat mode. The variant is the live GF
+   * highword, NOT the highword phase of D539. Descriptor FC writes
+   * AL without clearing AH; sequence FC clears AH only on change.
+   * The caller supplies the already-resolved health variant 2/7.
+   * No guessed pending GF switch, linked screen writes or sound mixing. */
+  battleStep(id:number,variant:number,direction:number,initial:AnimationFrame,registers:BattleAnimationRegisters,
+    previous?:AnimationCursor):AnimationStep{
+    if(!Number.isInteger(id)||id<1||id>65535||!(id&0x7fff)||!Number.isInteger(variant)||variant<0||variant>10||![0,2,4,6].includes(direction))
+      throw new Error('Invalid native battle GF selector');
+    battleAnimationGate(registers.phaseWord);
+    if(!Number.isInteger(registers.movementWord)||registers.movementWord<0||registers.movementWord>0xffffffff)
+      throw new Error('Invalid native movement word');
+    const v=this.v,table=v.getUint32(0,true);
+    const address=(n:number)=>{
+      if(n<1||n>0x7fff||table+4*n>v.byteLength)throw new Error('Original battle GF index outside data');
+      const p=v.getUint32(table+4*(n-1),true);
+      if(p<0||p+2>v.byteLength)throw new Error('Original battle GF descriptor outside data');
+      return p;
+    };
+    const r={...registers};
+    let p=address(id&0x7fff);
+    if(v.getUint16(p,true)===0x4647){
+      // Original GF remap has eleven variant words in this build.
+      // Verify the requested descriptor fits the decoded resource.
+      if(p+24>v.byteLength)throw new Error('Truncated original GF remap');
+      let resolved=v.getUint16(p+2+variant*2,true);p=address(resolved);
+      for(let n=0;n<32;n++){
+        const w=v.getUint16(p,true);
+        if(w===0xfc){r.phaseWord=((r.phaseWord&0xffffff00)|(v.getUint16(p+2,true)&255))>>>0;p+=4;continue;}
+        if(w===0xfb){r.movementWord=((r.movementWord&0xffff0000)|v.getUint16(p+2,true))>>>0;p+=4;continue;}
+        if(w===0xefff){resolved=v.getUint16(p+2,true);p=address(resolved);}
+        break;
+      }
+    }
+    if([0x4647,0xfc,0xfb,0xefff].includes(v.getUint16(p,true)))
+      throw new Error('Unreviewed original battle GF descriptor prefix');
+    const start=v.getUint32(p+2*direction,true);
+    if(start+2>v.byteLength)throw new Error('Original battle GF frame pointer outside data');
+    const relative=previous&&previous.id===id&&previous.direction===direction?((previous.nextOffset-previous.start)<<16)>>16:0;
+    const cursor:AnimationCursor={id,direction,party:false,start,nextOffset:start+relative,
+      frame:{...initial},steps:previous?.steps??0,flags:0,cycleEnd:false};
+    return this.step(cursor,r);
+  }
   begin(id:number,direction:number,initial:AnimationFrame,party=false):AnimationStep{
     return this.step(this.startCursor(id,direction,initial,party));
   }
@@ -148,19 +203,29 @@ export class AnimationCatalog{
     }
     throw new Error('Saved animation cursor is not a supported image boundary');
   }
-  step(previous:AnimationCursor):AnimationStep{
+  step(previous:AnimationCursor,battle?:BattleAnimationRegisters):AnimationStep{
     const v=this.v,frame={...previous.frame};
     const sounds:AnimationSound[]=[],skippedBattleWords:number[]=[],commands:number[]=[];
-    let p=previous.nextOffset,flags=previous.flags,cycleEnd=false;
+    let p=previous.nextOffset,flags=previous.flags,cycleEnd=false;const regs=battle?{...battle}:undefined;
     const finish=():AnimationStep=>{
       if(!frame.spriteId)throw new Error('Explicit animation has no WSK resource');
-      return {cursor:{...previous,nextOffset:p,frame,steps:previous.steps+1,flags,cycleEnd},sounds,skippedBattleWords,commands};
+      return {cursor:{...previous,nextOffset:p,frame,steps:previous.steps+1,flags,cycleEnd},sounds,skippedBattleWords,commands,
+        ...(regs?{battleRegisters:regs}:{})};
     };
     for(let i=0;i<128;i++){
       const word=v.getUint16(p,true);commands.push(word);
       if((word&255)===0xfe){p+=4;continue;}
       if(word===0xfd){frame.spriteId=v.getUint16(p+2,true);p+=4;continue;}
-      if(word===0xfc||word===0xfb){skippedBattleWords.push(word,v.getUint16(p+2,true));p+=4;continue;}
+      if(word===0xfc||word===0xfb){
+        const value=v.getUint16(p+2,true);
+        if(regs){
+          if(word===0xfc){
+            const low=value&255;
+            if(low!==(regs.phaseWord&255))regs.phaseWord=((regs.phaseWord&0xffff0000)|low)>>>0;
+          }else regs.movementWord=((regs.movementWord&0xffff0000)|value)>>>0;
+        }else skippedBattleWords.push(word,value);
+        p+=4;continue;
+      }
       if(word===0xffff){p=previous.start;continue;}
       if(word===0xefff){p=v.getUint32(p+2,true);continue;}
       if(!previous.party&&word===0xfa){flags=(flags|0x20000000)>>>0;p+=2;continue;}

@@ -6,7 +6,7 @@
     "native_md5_reported": "6b3f44c0abdf064257c606786e427b8d",
     "audited_at_batch": 113,
     "native_sha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
-    "latest_partial_review_batch": 116
+    "latest_partial_review_batch": 117
   },
   "purpose": "Batch 113 current formal execution-route audit against actual TunTown.EXE tables and Batch112 source. No complete native closure certified.",
   "counts": {
@@ -18,8 +18,8 @@
     "full_ida_function_registry": "not_available",
     "audit_status": {
       "CHNA": {
-        "partial": 106,
-        "decoded": 13
+        "partial": 113,
+        "decoded": 6
       },
       "MAPW_LIVE": {
         "partial": 33
@@ -29,7 +29,9 @@
       }
     },
     "battle_mapw_bounded_entries": 22,
-    "battle_mapw_rejected_entries": 11
+    "battle_mapw_rejected_entries": 11,
+    "chna_scoped_battle_action_routes": 7,
+    "chna_existing_formal_routes": 106
   },
   "status_definitions": {
     "unreviewed": "No current semantic audit; not equivalent to unimplemented",
@@ -75,7 +77,8 @@
     "Audited actual formal dispatch paths and current source anchors; native complete branch closure remains pending. No I/V certified, which does not imply all existing functions are incomplete.",
     "Batch114 updated lifecycle execution routes and limitations; baseline audited at 113, all affected entries remain P. Source anchors refreshed.",
     "Batch115 shared byte buffer/cursor, hidden slot4 and bounded slot190 path migration. P retained, source anchors refreshed.",
-    "Batch116 adds 8 formal CHNA execution routes (106 partial, 13 decoded-only), 23 observed opcode addresses/40 scenarios, 64 synthetic only. No full native closure certified."
+    "Batch116 adds 8 formal CHNA execution routes (106 partial, 13 decoded-only), 23 observed opcode addresses/40 scenarios, 64 synthetic only. No full native closure certified.",
+    "Batch117 adds seven scoped phase15 battle action execution routes; 106 existing formal routes unchanged. 113 P / 6 D includes 7 independent scoped owners, not ordinary player integration."
   ],
   "entries": [
     {
@@ -99,7 +102,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 367,
+          "line": 373,
           "anchor": "if(i.kind==='dialogue')"
         }
       ],
@@ -533,7 +536,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
+          "line": 788,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -623,7 +626,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 666,
+          "line": 678,
           "anchor": "case 0x0b:"
         }
       ],
@@ -666,7 +669,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 671,
+          "line": 683,
           "anchor": "case 0x0c:"
         }
       ],
@@ -709,7 +712,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 399,
+          "line": 405,
           "anchor": "if(i.kind==='random')"
         }
       ],
@@ -848,7 +851,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 396,
+          "line": 402,
           "anchor": "if(i.kind==='jump')"
         }
       ],
@@ -891,7 +894,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 682,
+          "line": 694,
           "anchor": "case 0x11:"
         }
       ],
@@ -1032,7 +1035,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 623,
+          "line": 635,
           "anchor": "case 0x14:"
         }
       ],
@@ -1132,7 +1135,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 676,
+          "line": 688,
           "anchor": "case 0x16:"
         }
       ],
@@ -1232,7 +1235,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 694,
+          "line": 706,
           "anchor": "case 0x18:"
         }
       ],
@@ -1275,7 +1278,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 694,
+          "line": 706,
           "anchor": "case 0x19:"
         }
       ],
@@ -1318,7 +1321,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 694,
+          "line": 706,
           "anchor": "case 0x1a:"
         }
       ],
@@ -1361,7 +1364,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 367,
+          "line": 373,
           "anchor": "if(i.kind==='dialogue')"
         }
       ],
@@ -1454,7 +1457,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 367,
+          "line": 373,
           "anchor": "if(i.kind==='dialogue')"
         }
       ],
@@ -1547,7 +1550,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 448,
+          "line": 460,
           "anchor": "case 0x1f:"
         },
         {
@@ -1597,7 +1600,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 387,
+          "line": 393,
           "anchor": "if(i.kind==='choice')"
         }
       ],
@@ -1640,7 +1643,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 641,
+          "line": 653,
           "anchor": "case 0x21:"
         },
         {
@@ -1754,7 +1757,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 406,
+          "line": 412,
           "anchor": "opcode===0x23&&"
         },
         {
@@ -1854,7 +1857,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 510,
+          "line": 522,
           "anchor": "case 0x25:"
         },
         {
@@ -1952,7 +1955,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 530,
+          "line": 542,
           "anchor": "case 0x27:"
         },
         {
@@ -2002,7 +2005,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 699,
+          "line": 711,
           "anchor": "case 0x28:"
         }
       ],
@@ -2093,7 +2096,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 565,
+          "line": 577,
           "anchor": "case 0x2a:"
         }
       ],
@@ -2138,7 +2141,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 592,
+          "line": 604,
           "anchor": "case 0x2b:"
         }
       ],
@@ -2381,7 +2384,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 744,
+          "line": 756,
           "anchor": "case 0x30:"
         }
       ],
@@ -2424,7 +2427,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 752,
+          "line": 764,
           "anchor": "case 0x31:"
         }
       ],
@@ -2467,7 +2470,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 757,
+          "line": 769,
           "anchor": "case 0x32:"
         }
       ],
@@ -2510,7 +2513,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 699,
+          "line": 711,
           "anchor": "case 0x33:"
         }
       ],
@@ -2553,7 +2556,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 760,
+          "line": 772,
           "anchor": "case 0x34:"
         }
       ],
@@ -2596,7 +2599,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 367,
+          "line": 373,
           "anchor": "if(i.kind==='dialogue')"
         }
       ],
@@ -3107,7 +3110,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 596,
+          "line": 608,
           "anchor": "case 0x3f:"
         }
       ],
@@ -3150,7 +3153,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 596,
+          "line": 608,
           "anchor": "case 0x40:"
         }
       ],
@@ -3193,7 +3196,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 662,
+          "line": 674,
           "anchor": "case 0x41:"
         }
       ],
@@ -3444,7 +3447,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 462,
+          "line": 474,
           "anchor": "case 0x46:"
         },
         {
@@ -3494,7 +3497,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 499,
+          "line": 511,
           "anchor": "case 0x47:"
         },
         {
@@ -3544,7 +3547,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 474,
+          "line": 486,
           "anchor": "case 0x48:"
         },
         {
@@ -3682,7 +3685,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 421,
+          "line": 427,
           "anchor": "opcode===0x4b&&"
         },
         {
@@ -3869,7 +3872,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 367,
+          "line": 373,
           "anchor": "if(i.kind==='dialogue')"
         }
       ],
@@ -4126,7 +4129,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 722,
+          "line": 734,
           "anchor": "case 0x54:"
         },
         {
@@ -4295,7 +4298,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 416,
+          "line": 422,
           "anchor": "opcode===0x57&&"
         },
         {
@@ -4437,35 +4440,57 @@
       },
       "function_start": null,
       "function_id": null,
-      "audit_status": "decoded",
+      "audit_status": "partial",
       "current_ts_implementation": [
         {
-          "path": "src/core/script/ChapterScripts.ts",
-          "line": 302,
-          "anchor": "case 0x5a:"
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 147,
+          "anchor": "if(op===0x5a&&!continuation){"
+        },
+        {
+          "path": "src/core/battle/BattleActionScriptSession.ts",
+          "line": 51,
+          "anchor": "battleAction:(op,args)=>"
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
-          "anchor": "default:record('Decoded, not executable')"
+          "line": 433,
+          "anchor": "const q=this.options.worldService.battleAction(opcode,i.operands);"
         }
       ],
       "native_branches": [],
-      "native_callees": [],
+      "native_callees": [
+        "0x338B1",
+        "0x31EC3",
+        "0x2FC56",
+        "0x2FBC1"
+      ],
       "state_reads": [],
       "state_writes": [],
-      "legal_contexts": [],
-      "known_gaps": [
-        "No formal ScriptVM/ChnaWorldSession execution route found: battle actor relative move"
+      "legal_contexts": [
+        "Explicit phase15 BattleActionScriptSession with original actor registers; real dependency owners required to resume"
       ],
-      "verification": [],
-      "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
+      "known_gaps": [
+        "Relative signed target from existing target, delay/movement/arrival phase2, bounded single-target",
+        "Real 2FC56/2FBC1 owner and native field-PC/GF side effects incomplete",
+        "Ordinary numeric BattleRuntime/ChnaBattleSession not yet replaced or wired to this scoped owner"
+      ],
+      "verification": [
+        {
+          "batch": 117,
+          "evidence": "docs/MIGRATION-117.md",
+          "witness_addresses": 49,
+          "scope": "Original operand first dispatch; frame/hit/cleanup dependency may suspend; not complete native closure"
+        }
+      ],
+      "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
       "owner": "battle",
       "static_address_observations": 49,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "no-formal-route-found"
+      "execution_route": "scoped-battle-action-session",
+      "last_review_batch": 117
     },
     {
       "key": "CHNA:0x5B",
@@ -4484,35 +4509,59 @@
       },
       "function_start": null,
       "function_id": null,
-      "audit_status": "decoded",
+      "audit_status": "partial",
       "current_ts_implementation": [
         {
-          "path": "src/core/script/ChapterScripts.ts",
-          "line": 303,
-          "anchor": "case 0x5b:"
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 152,
+          "anchor": "if(op===0x5b){"
+        },
+        {
+          "path": "src/core/battle/BattleActionScriptSession.ts",
+          "line": 51,
+          "anchor": "battleAction:(op,args)=>"
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
-          "anchor": "default:record('Decoded, not executable')"
+          "line": 433,
+          "anchor": "const q=this.options.worldService.battleAction(opcode,i.operands);"
         }
       ],
       "native_branches": [],
-      "native_callees": [],
+      "native_callees": [
+        "0x31F8F",
+        "0x31E71",
+        "0x332B8",
+        "0x2FC56",
+        "0x2FBC1",
+        "0x31FE2"
+      ],
       "state_reads": [],
       "state_writes": [],
-      "legal_contexts": [],
-      "known_gaps": [
-        "No formal ScriptVM/ChnaWorldSession execution route found: battle action loop"
+      "legal_contexts": [
+        "Explicit phase15 BattleActionScriptSession with original actor registers; real dependency owners required to resume"
       ],
-      "verification": [],
-      "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
+      "known_gaps": [
+        "GF gate, FA hit-required, cycle-end phase3 and home target; no numeric hit is invented",
+        "Actual 332B8 fanout/hit, target eligibility, other actors and draw/update owners pending",
+        "Ordinary numeric BattleRuntime/ChnaBattleSession not yet replaced or wired to this scoped owner"
+      ],
+      "verification": [
+        {
+          "batch": 117,
+          "evidence": "docs/MIGRATION-117.md",
+          "witness_addresses": 69,
+          "scope": "Original operand first dispatch; frame/hit/cleanup dependency may suspend; not complete native closure"
+        }
+      ],
+      "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
       "owner": "battle",
       "static_address_observations": 69,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "no-formal-route-found"
+      "execution_route": "scoped-battle-action-session",
+      "last_review_batch": 117
     },
     {
       "key": "CHNA:0x5C",
@@ -4531,35 +4580,55 @@
       },
       "function_start": null,
       "function_id": null,
-      "audit_status": "decoded",
+      "audit_status": "partial",
       "current_ts_implementation": [
         {
-          "path": "src/core/script/ChapterScripts.ts",
-          "line": 304,
-          "anchor": "case 0x5c:"
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 141,
+          "anchor": "if(op===0x5c)return continuation?"
+        },
+        {
+          "path": "src/core/battle/BattleActionScriptSession.ts",
+          "line": 51,
+          "anchor": "battleAction:(op,args)=>"
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
-          "anchor": "default:record('Decoded, not executable')"
+          "line": 433,
+          "anchor": "const q=this.options.worldService.battleAction(opcode,i.operands);"
         }
       ],
       "native_branches": [],
-      "native_callees": [],
+      "native_callees": [
+        "0x2FC56",
+        "0x2FBC1"
+      ],
       "state_reads": [],
       "state_writes": [],
-      "legal_contexts": [],
-      "known_gaps": [
-        "No formal ScriptVM/ChnaWorldSession execution route found: battle frame update"
+      "legal_contexts": [
+        "Explicit phase15 BattleActionScriptSession with original actor registers; real dependency owners required to resume"
       ],
-      "verification": [],
-      "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
+      "known_gaps": [
+        "Explicit two-global-callback request; no frame completion without owner",
+        "Actual 2FC56/2FBC1 scheduler and native presentation pending",
+        "Ordinary numeric BattleRuntime/ChnaBattleSession not yet replaced or wired to this scoped owner"
+      ],
+      "verification": [
+        {
+          "batch": 117,
+          "evidence": "docs/MIGRATION-117.md",
+          "witness_addresses": 142,
+          "scope": "Original operand first dispatch; frame/hit/cleanup dependency may suspend; not complete native closure"
+        }
+      ],
+      "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
       "owner": "battle",
       "static_address_observations": 142,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "no-formal-route-found"
+      "execution_route": "scoped-battle-action-session",
+      "last_review_batch": 117
     },
     {
       "key": "CHNA:0x5D",
@@ -4578,35 +4647,56 @@
       },
       "function_start": null,
       "function_id": null,
-      "audit_status": "decoded",
+      "audit_status": "partial",
       "current_ts_implementation": [
         {
-          "path": "src/core/script/ChapterScripts.ts",
-          "line": 305,
-          "anchor": "case 0x5d:"
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 142,
+          "anchor": "if(continuation?.stage==='after-cleanup'){"
+        },
+        {
+          "path": "src/core/battle/BattleActionScriptSession.ts",
+          "line": 51,
+          "anchor": "battleAction:(op,args)=>"
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
-          "anchor": "default:record('Decoded, not executable')"
+          "line": 433,
+          "anchor": "const q=this.options.worldService.battleAction(opcode,i.operands);"
         }
       ],
       "native_branches": [],
-      "native_callees": [],
+      "native_callees": [
+        "0x326E9",
+        "0x2FC56",
+        "0x2FBC1"
+      ],
       "state_reads": [],
       "state_writes": [],
-      "legal_contexts": [],
-      "known_gaps": [
-        "No formal ScriptVM/ChnaWorldSession execution route found: battle movement loop"
+      "legal_contexts": [
+        "Explicit phase15 BattleActionScriptSession with original actor registers; real dependency owners required to resume"
       ],
-      "verification": [],
-      "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
+      "known_gaps": [
+        "Phase3 relative return and ordinary no-target-lock cleanup; special/lock cleanup required",
+        "Actual 33B3F target lock and other global frame callbacks pending",
+        "Ordinary numeric BattleRuntime/ChnaBattleSession not yet replaced or wired to this scoped owner"
+      ],
+      "verification": [
+        {
+          "batch": 117,
+          "evidence": "docs/MIGRATION-117.md",
+          "witness_addresses": 49,
+          "scope": "Original operand first dispatch; frame/hit/cleanup dependency may suspend; not complete native closure"
+        }
+      ],
+      "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
       "owner": "battle",
       "static_address_observations": 49,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "no-formal-route-found"
+      "execution_route": "scoped-battle-action-session",
+      "last_review_batch": 117
     },
     {
       "key": "CHNA:0x5E",
@@ -4629,7 +4719,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 411,
+          "line": 417,
           "anchor": "opcode===0x5e&&"
         },
         {
@@ -4770,7 +4860,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 727,
+          "line": 739,
           "anchor": "case 0x61:"
         },
         {
@@ -4814,35 +4904,59 @@
       },
       "function_start": null,
       "function_id": null,
-      "audit_status": "decoded",
+      "audit_status": "partial",
       "current_ts_implementation": [
         {
-          "path": "src/core/script/ChapterScripts.ts",
-          "line": 308,
-          "anchor": "case 0x62:"
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 148,
+          "anchor": "if(op===0x62&&!continuation){"
+        },
+        {
+          "path": "src/core/battle/BattleActionScriptSession.ts",
+          "line": 51,
+          "anchor": "battleAction:(op,args)=>"
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
-          "anchor": "default:record('Decoded, not executable')"
+          "line": 433,
+          "anchor": "const q=this.options.worldService.battleAction(opcode,i.operands);"
         }
       ],
       "native_branches": [],
-      "native_callees": [],
+      "native_callees": [
+        "0x32729",
+        "0x338AB",
+        "0x31E85",
+        "0x31F61",
+        "0x2FC56",
+        "0x2FBC1"
+      ],
       "state_reads": [],
       "state_writes": [],
-      "legal_contexts": [],
-      "known_gaps": [
-        "No formal ScriptVM/ChnaWorldSession execution route found: battle target approach"
+      "legal_contexts": [
+        "Explicit phase15 BattleActionScriptSession with original actor registers; real dependency owners required to resume"
       ],
-      "verification": [],
-      "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
+      "known_gaps": [
+        "Formation direction, relative target, variant1 and shared movement",
+        "Native global frame and all raw position/PC/occupancy effects pending",
+        "Ordinary numeric BattleRuntime/ChnaBattleSession not yet replaced or wired to this scoped owner"
+      ],
+      "verification": [
+        {
+          "batch": 117,
+          "evidence": "docs/MIGRATION-117.md",
+          "witness_addresses": 29,
+          "scope": "Original operand first dispatch; frame/hit/cleanup dependency may suspend; not complete native closure"
+        }
+      ],
+      "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
       "owner": "battle",
       "static_address_observations": 29,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "no-formal-route-found"
+      "execution_route": "scoped-battle-action-session",
+      "last_review_batch": 117
     },
     {
       "key": "CHNA:0x63",
@@ -4861,35 +4975,55 @@
       },
       "function_start": null,
       "function_id": null,
-      "audit_status": "decoded",
+      "audit_status": "partial",
       "current_ts_implementation": [
         {
-          "path": "src/core/script/ChapterScripts.ts",
-          "line": 309,
-          "anchor": "case 0x63:"
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 135,
+          "anchor": "if(op===0x63){"
+        },
+        {
+          "path": "src/core/battle/BattleActionScriptSession.ts",
+          "line": 51,
+          "anchor": "battleAction:(op,args)=>"
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
-          "anchor": "default:record('Decoded, not executable')"
+          "line": 433,
+          "anchor": "const q=this.options.worldService.battleAction(opcode,i.operands);"
         }
       ],
       "native_branches": [],
-      "native_callees": [],
+      "native_callees": [
+        "0x338B1",
+        "0x1F774"
+      ],
       "state_reads": [],
       "state_writes": [],
-      "legal_contexts": [],
-      "known_gaps": [
-        "No formal ScriptVM/ChnaWorldSession execution route found: battle actor relative target position"
+      "legal_contexts": [
+        "Explicit phase15 BattleActionScriptSession with original actor registers; real dependency owners required to resume"
       ],
-      "verification": [],
-      "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
+      "known_gaps": [
+        "Relative selected target/formation anchor, actual GF redraw and target restore",
+        "All-target sentinels, screen register projection, raw memory and full GF effects pending",
+        "Ordinary numeric BattleRuntime/ChnaBattleSession not yet replaced or wired to this scoped owner"
+      ],
+      "verification": [
+        {
+          "batch": 117,
+          "evidence": "docs/MIGRATION-117.md",
+          "witness_addresses": 1,
+          "scope": "Original operand first dispatch; frame/hit/cleanup dependency may suspend; not complete native closure"
+        }
+      ],
+      "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
       "owner": "battle",
       "static_address_observations": 1,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "no-formal-route-found"
+      "execution_route": "scoped-battle-action-session",
+      "last_review_batch": 117
     },
     {
       "key": "CHNA:0x64",
@@ -4912,7 +5046,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 573,
+          "line": 585,
           "anchor": "case 0x64:"
         }
       ],
@@ -5183,7 +5317,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 580,
+          "line": 592,
           "anchor": "case 0x69:"
         },
         {
@@ -5341,7 +5475,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 367,
+          "line": 373,
           "anchor": "if(i.kind==='dialogue')"
         }
       ],
@@ -5382,35 +5516,52 @@
       },
       "function_start": null,
       "function_id": null,
-      "audit_status": "decoded",
+      "audit_status": "partial",
       "current_ts_implementation": [
         {
-          "path": "src/core/script/ChapterScripts.ts",
-          "line": 317,
-          "anchor": "case 0x6d:"
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 134,
+          "anchor": "if(op===0x6d){"
+        },
+        {
+          "path": "src/core/battle/BattleActionScriptSession.ts",
+          "line": 51,
+          "anchor": "battleAction:(op,args)=>"
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
-          "anchor": "default:record('Decoded, not executable')"
+          "line": 433,
+          "anchor": "const q=this.options.worldService.battleAction(opcode,i.operands);"
         }
       ],
       "native_branches": [],
       "native_callees": [],
       "state_reads": [],
       "state_writes": [],
-      "legal_contexts": [],
-      "known_gaps": [
-        "No formal ScriptVM/ChnaWorldSession execution route found: battle actor status bit"
+      "legal_contexts": [
+        "Explicit phase15 BattleActionScriptSession with original actor registers; real dependency owners required to resume"
       ],
-      "verification": [],
-      "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
+      "known_gaps": [
+        "Sets native actor flag29 on the represented current combat slot",
+        "Actual numeric consumer and full raw live slot bank pending",
+        "Ordinary numeric BattleRuntime/ChnaBattleSession not yet replaced or wired to this scoped owner"
+      ],
+      "verification": [
+        {
+          "batch": 117,
+          "evidence": "docs/MIGRATION-117.md",
+          "witness_addresses": 1,
+          "scope": "Original operand first dispatch; frame/hit/cleanup dependency may suspend; not complete native closure"
+        }
+      ],
+      "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
       "owner": "battle",
       "static_address_observations": 1,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "no-formal-route-found"
+      "execution_route": "scoped-battle-action-session",
+      "last_review_batch": 117
     },
     {
       "key": "CHNA:0x6E",
@@ -5433,7 +5584,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 586,
+          "line": 598,
           "anchor": "case 0x6e:"
         },
         {
@@ -5500,7 +5651,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
+          "line": 788,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -5547,7 +5698,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
+          "line": 788,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -5594,7 +5745,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
+          "line": 788,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -5641,7 +5792,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
+          "line": 788,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -5745,7 +5896,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
+          "line": 788,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -5787,7 +5938,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 521,
+          "line": 533,
           "anchor": "case 0x75:"
         }
       ],
@@ -5832,7 +5983,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 521,
+          "line": 533,
           "anchor": "case 0x76:"
         }
       ],

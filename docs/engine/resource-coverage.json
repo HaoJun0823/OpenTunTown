@@ -539,7 +539,7 @@
     "295 hidden-lead header seeds are not applicable to field-input probes, not failures or successes.",
     "Full IDA function inventory, DOS differential, complete semantic contracts and browser battle verification pending."
   ],
-  "latest_partial_review_batch": 116,
+  "latest_partial_review_batch": 117,
   "batch114": {
     "scope": "Batch114 entity lifecycle cluster. Fixed original-resource diagnostics and synthetic boundary cases; no native DOS differential or new campaign progress.",
     "baseline_commit": "aa44faf016afd242189fb89a60e55ff1a9b306ea",
@@ -949,6 +949,170 @@
         "115": 1
       },
       "scope": "Distinct opcode addresses discovered by all CHNA directory graphs; original operands with explicit diagnostic world/branch/skill seeds. No natural reachability, DOS differential or complete script claim. 09/64 no observed witness; 64 synthetic tests only."
+    }
+  },
+  "batch117": {
+    "schema_version": 1,
+    "baseline_commit": "bea89636d48d684b094df1a63ec8b5a9b54767e6",
+    "native_sha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+    "scope": "Batch117 scoped phase15 action interpreter and battle GF registers. No ordinary battle integration, complete native frame/hit owner or DOS differential.",
+    "opcode_routes": {
+      "CHNA": {
+        "partial": 113,
+        "decoded": 6
+      },
+      "MAPW_LIVE": {
+        "partial": 33
+      },
+      "MAPW_PACKED": {
+        "partial": 33
+      }
+    },
+    "existing_formal_chna_routes": 106,
+    "scoped_battle_action_routes": 7,
+    "shared_fixed": {
+      "rows": 415,
+      "shared": {
+        "stopped": 21,
+        "end": 344,
+        "battle": 48,
+        "event-limit": 2
+      },
+      "committed": 344,
+      "stopReasons": {
+        "Original media state seed required for 0x76": 1,
+        "Error: Error: Original CHNA path actor lookup miss: 435 (slot190 registers not seeded)": 6,
+        "Original base controls require explicit scope": 4,
+        "event-limit": 2,
+        "Error: Error: CHNA facing lookup fallback not migrated: slot190 registers not seeded": 1,
+        "Error: Error: Original CHNA path actor lookup miss: 566 (slot190 registers not seeded)": 4,
+        "Error: Error: Original CHNA path actor lookup miss: 26 (slot190 registers not seeded)": 2,
+        "Opcode 0x57 decoded but execution is not implemented": 2,
+        "Error: Error: Original CHNA path actor lookup miss: 551 (slot190 registers not seeded)": 1
+      }
+    },
+    "shared_fixed_pristine_scratch_input": {
+      "rows": 415,
+      "shared": {
+        "stopped": 21,
+        "end": 344,
+        "battle": 48,
+        "event-limit": 2
+      },
+      "committed": 344,
+      "stopReasons": {
+        "Original media state seed required for 0x76": 1,
+        "Error: Error: Original slot190 raw search origin outside decoded map": 14,
+        "Original base controls require explicit scope": 4,
+        "event-limit": 2,
+        "Opcode 0x57 decoded but execution is not implemented": 2
+      }
+    },
+    "formal_world": {
+      "headers": 621,
+      "entries": 1495,
+      "counts": {
+        "field": 322,
+        "not-applicable": 295,
+        "stopped": 3,
+        "paused": 1
+      },
+      "scope": "Formal OriginalGameSession diagnosticRoom; one original entry per unique MAPA header; skip non-field preconditions; idle then right, <=64 dialogue/wait acknowledgements per input; no save, task, position, battle outcome or RNG injection; choices and battles left paused. No natural reachability, all alias spawns, or DOS equivalence claim."
+    },
+    "ordinary_numeric_battle_regression": {
+      "fixed": 47,
+      "committed": 47,
+      "direct": 3,
+      "growth": 2,
+      "mixed": 2
+    },
+    "packed": {
+      "callbacks": 114,
+      "instructions": 37085,
+      "opcodes": {
+        "0": 2648,
+        "1": 15,
+        "2": 530,
+        "3": 8606,
+        "4": 717,
+        "6": 1396,
+        "7": 8251,
+        "8": 952,
+        "9": 2684,
+        "10": 22,
+        "11": 370,
+        "12": 4509,
+        "13": 1582,
+        "14": 338,
+        "15": 807,
+        "16": 141,
+        "24": 51,
+        "32": 3466
+      }
+    },
+    "core_tests": 745,
+    "architecture": {
+      "imports": 977,
+      "violations": 0
+    },
+    "remaining": [
+      "Native 2FC56 other-actor phase dispatch and 2FBC1 full update/draw callbacks not implemented as action owners.",
+      "Native 332B8 hit fanout and 33B3F special/target-lock cleanup require actual owners; ordinary numeric battle already calculates HP and must not double-apply damage.",
+      "4 actual phase15 diagnostic starts stopped: one 1A world opcode and three F6 GF effects. 68 paused at frame-required, none claimed fully executed.",
+      "The six decoded-only opcodes 09/6F/70/71/72/74 and the known fixed-group boundaries remain.",
+      "Standard Vite/Vitest environment blocked; IDA/DOSBox unavailable; no full natural campaign replay."
+    ],
+    "action_probes_summary": {
+      "scope": "Actual ORC phase15 references, original CHNA words and GF/WSK frames. Explicit diagnostic actor bank and anchors in one original decoded grid. No full battle, no native global frame/hit owner, no DOS differential.",
+      "map": 5,
+      "dimensions": [
+        160,
+        38
+      ],
+      "witnessCount": 341,
+      "operandProbeCount": 340,
+      "operandGroups": {
+        "90": {
+          "frame-required": 49
+        },
+        "91": {
+          "frame-required": 69
+        },
+        "92": {
+          "frame-required": 142
+        },
+        "93": {
+          "frame-required": 49
+        },
+        "98": {
+          "frame-required": 29
+        },
+        "99": {
+          "advanced": 1
+        },
+        "109": {
+          "advanced": 1
+        }
+      },
+      "phase15Count": 72,
+      "phase15Results": {
+        "frame-required": 68,
+        "stopped": 4
+      },
+      "hitMarkerProbe": {
+        "gf": 1235,
+        "result": "hit-required",
+        "frameRequests": 33,
+        "frames": 18
+      }
+    },
+    "browser": {
+      "exit": 0,
+      "pageerrors": [],
+      "network": [],
+      "verifier": "tools/verify-engine-browser-110.py",
+      "panel_sha256": "084916bd2831a5962c595ac0abfbce96314544648db961d1011bacf323cf13d4",
+      "scope": "Existing ordinary player boot, map transitions, field input and contacts; not the new scoped action owner"
     }
   }
 }

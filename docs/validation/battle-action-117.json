@@ -1,0 +1,3272 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "bea89636d48d684b094df1a63ec8b5a9b54767e6",
+  "native_sha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+  "scope": "Batch117 scoped phase15 action interpreter and battle GF registers. No ordinary battle integration, complete native frame/hit owner or DOS differential.",
+  "opcode_routes": {
+    "CHNA": {
+      "partial": 113,
+      "decoded": 6
+    },
+    "MAPW_LIVE": {
+      "partial": 33
+    },
+    "MAPW_PACKED": {
+      "partial": 33
+    }
+  },
+  "existing_formal_chna_routes": 106,
+  "scoped_battle_action_routes": 7,
+  "action_probes": {
+    "scope": "Actual ORC phase15 references, original CHNA words and GF/WSK frames. Explicit diagnostic actor bank and anchors in one original decoded grid. No full battle, no native global frame/hit owner, no DOS differential.",
+    "map": 5,
+    "dimensions": [
+      160,
+      38
+    ],
+    "witnessCount": 341,
+    "operandProbeCount": 340,
+    "operandGroups": {
+      "90": {
+        "frame-required": 49
+      },
+      "91": {
+        "frame-required": 69
+      },
+      "92": {
+        "frame-required": 142
+      },
+      "93": {
+        "frame-required": 49
+      },
+      "98": {
+        "frame-required": 29
+      },
+      "99": {
+        "advanced": 1
+      },
+      "109": {
+        "advanced": 1
+      }
+    },
+    "phase15Count": 72,
+    "phase15Results": {
+      "frame-required": 68,
+      "stopped": 4
+    },
+    "hitMarkerProbe": {
+      "gf": 1235,
+      "result": "hit-required",
+      "frameRequests": 33,
+      "frames": 18
+    },
+    "phase15": [
+      {
+        "action": 5,
+        "chapter": 10,
+        "offset": 3402,
+        "selector": 435,
+        "initialGF": 242,
+        "result": "frame-required",
+        "executed": 3,
+        "frames": 1
+      },
+      {
+        "action": 8,
+        "chapter": 10,
+        "offset": 3524,
+        "selector": 1,
+        "initialGF": 22,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 9,
+        "chapter": 10,
+        "offset": 3556,
+        "selector": 435,
+        "initialGF": 242,
+        "result": "frame-required",
+        "executed": 2,
+        "frames": 1
+      },
+      {
+        "action": 10,
+        "chapter": 10,
+        "offset": 3614,
+        "selector": 1,
+        "initialGF": 22,
+        "result": "frame-required",
+        "executed": 2,
+        "frames": 1
+      },
+      {
+        "action": 11,
+        "chapter": 10,
+        "offset": 3672,
+        "selector": 435,
+        "initialGF": 242,
+        "result": "frame-required",
+        "executed": 2,
+        "frames": 1
+      },
+      {
+        "action": 12,
+        "chapter": 10,
+        "offset": 3764,
+        "selector": 1,
+        "initialGF": 22,
+        "result": "frame-required",
+        "executed": 2,
+        "frames": 2
+      },
+      {
+        "action": 14,
+        "chapter": 10,
+        "offset": 3800,
+        "selector": 1,
+        "initialGF": 22,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 15,
+        "chapter": 10,
+        "offset": 3824,
+        "selector": 1,
+        "initialGF": 22,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 17,
+        "chapter": 10,
+        "offset": 3876,
+        "selector": 1,
+        "initialGF": 22,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 1
+      },
+      {
+        "action": 18,
+        "chapter": 10,
+        "offset": 3918,
+        "selector": 435,
+        "initialGF": 242,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 30,
+        "chapter": 10,
+        "offset": 3970,
+        "selector": 558,
+        "initialGF": 832,
+        "result": "frame-required",
+        "executed": 3,
+        "frames": 1
+      },
+      {
+        "action": 31,
+        "chapter": 10,
+        "offset": 4050,
+        "selector": 558,
+        "initialGF": 832,
+        "result": "frame-required",
+        "executed": 3,
+        "frames": 1
+      },
+      {
+        "action": 35,
+        "chapter": 10,
+        "offset": 4088,
+        "selector": 1,
+        "initialGF": 22,
+        "result": "stopped",
+        "executed": 1,
+        "frames": 0,
+        "reason": "Error: Original battle action world opcode not bound: 0x1a"
+      },
+      {
+        "action": 49,
+        "chapter": 10,
+        "offset": 4470,
+        "selector": 560,
+        "initialGF": 857,
+        "result": "frame-required",
+        "executed": 2,
+        "frames": 2
+      },
+      {
+        "action": 50,
+        "chapter": 10,
+        "offset": 4522,
+        "selector": 549,
+        "initialGF": 723,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 51,
+        "chapter": 10,
+        "offset": 4558,
+        "selector": 544,
+        "initialGF": 354,
+        "result": "frame-required",
+        "executed": 2,
+        "frames": 2
+      },
+      {
+        "action": 52,
+        "chapter": 10,
+        "offset": 4608,
+        "selector": 560,
+        "initialGF": 857,
+        "result": "frame-required",
+        "executed": 2,
+        "frames": 2
+      },
+      {
+        "action": 53,
+        "chapter": 10,
+        "offset": 4658,
+        "selector": 563,
+        "initialGF": 1020,
+        "result": "frame-required",
+        "executed": 2,
+        "frames": 2
+      },
+      {
+        "action": 54,
+        "chapter": 10,
+        "offset": 4708,
+        "selector": 563,
+        "initialGF": 1020,
+        "result": "frame-required",
+        "executed": 2,
+        "frames": 2
+      },
+      {
+        "action": 55,
+        "chapter": 10,
+        "offset": 4758,
+        "selector": 563,
+        "initialGF": 1020,
+        "result": "frame-required",
+        "executed": 2,
+        "frames": 2
+      },
+      {
+        "action": 56,
+        "chapter": 10,
+        "offset": 4808,
+        "selector": 563,
+        "initialGF": 1020,
+        "result": "frame-required",
+        "executed": 2,
+        "frames": 2
+      },
+      {
+        "action": 61,
+        "chapter": 10,
+        "offset": 4860,
+        "selector": 6000,
+        "initialGF": 1668,
+        "result": "frame-required",
+        "executed": 2,
+        "frames": 2
+      },
+      {
+        "action": 62,
+        "chapter": 10,
+        "offset": 4912,
+        "selector": 6000,
+        "initialGF": 1668,
+        "result": "frame-required",
+        "executed": 2,
+        "frames": 1
+      },
+      {
+        "action": 63,
+        "chapter": 10,
+        "offset": 4930,
+        "selector": 6000,
+        "initialGF": 1668,
+        "result": "stopped",
+        "executed": 1,
+        "frames": 0,
+        "reason": "Error: Error: Unsupported explicit animation opcode 0xf6"
+      },
+      {
+        "action": 64,
+        "chapter": 10,
+        "offset": 4948,
+        "selector": 6000,
+        "initialGF": 1668,
+        "result": "stopped",
+        "executed": 1,
+        "frames": 0,
+        "reason": "Error: Error: Unsupported explicit animation opcode 0xf6"
+      },
+      {
+        "action": 66,
+        "chapter": 10,
+        "offset": 4966,
+        "selector": 6000,
+        "initialGF": 1668,
+        "result": "frame-required",
+        "executed": 2,
+        "frames": 1
+      },
+      {
+        "action": 67,
+        "chapter": 10,
+        "offset": 4984,
+        "selector": 1,
+        "initialGF": 22,
+        "result": "frame-required",
+        "executed": 2,
+        "frames": 3
+      },
+      {
+        "action": 69,
+        "chapter": 10,
+        "offset": 5868,
+        "selector": 1,
+        "initialGF": 22,
+        "result": "frame-required",
+        "executed": 2,
+        "frames": 2
+      },
+      {
+        "action": 70,
+        "chapter": 10,
+        "offset": 5022,
+        "selector": 480,
+        "initialGF": 22,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 71,
+        "chapter": 10,
+        "offset": 5054,
+        "selector": 542,
+        "initialGF": 333,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 72,
+        "chapter": 10,
+        "offset": 5080,
+        "selector": 652,
+        "initialGF": 1291,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 73,
+        "chapter": 10,
+        "offset": 5106,
+        "selector": 652,
+        "initialGF": 1291,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 74,
+        "chapter": 10,
+        "offset": 5132,
+        "selector": 652,
+        "initialGF": 1291,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 75,
+        "chapter": 10,
+        "offset": 5158,
+        "selector": 546,
+        "initialGF": 34,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 76,
+        "chapter": 10,
+        "offset": 5184,
+        "selector": 562,
+        "initialGF": 1009,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 78,
+        "chapter": 10,
+        "offset": 5210,
+        "selector": 551,
+        "initialGF": 741,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 79,
+        "chapter": 10,
+        "offset": 5236,
+        "selector": 467,
+        "initialGF": 22,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 80,
+        "chapter": 10,
+        "offset": 5262,
+        "selector": 467,
+        "initialGF": 22,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 81,
+        "chapter": 10,
+        "offset": 5288,
+        "selector": 553,
+        "initialGF": 22,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 82,
+        "chapter": 10,
+        "offset": 4470,
+        "selector": 560,
+        "initialGF": 857,
+        "result": "frame-required",
+        "executed": 2,
+        "frames": 2
+      },
+      {
+        "action": 83,
+        "chapter": 10,
+        "offset": 5314,
+        "selector": 714,
+        "initialGF": 22,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 84,
+        "chapter": 10,
+        "offset": 5340,
+        "selector": 714,
+        "initialGF": 22,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 94,
+        "chapter": 10,
+        "offset": 5372,
+        "selector": 551,
+        "initialGF": 741,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 100,
+        "chapter": 10,
+        "offset": 5404,
+        "selector": 26,
+        "initialGF": 1165,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 1
+      },
+      {
+        "action": 101,
+        "chapter": 10,
+        "offset": 5430,
+        "selector": 26,
+        "initialGF": 1165,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 103,
+        "chapter": 10,
+        "offset": 5456,
+        "selector": 26,
+        "initialGF": 1165,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 104,
+        "chapter": 10,
+        "offset": 5482,
+        "selector": 1593,
+        "initialGF": 1688,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 105,
+        "chapter": 10,
+        "offset": 5508,
+        "selector": 11,
+        "initialGF": 10,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 106,
+        "chapter": 10,
+        "offset": 5536,
+        "selector": 397,
+        "initialGF": 607,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 107,
+        "chapter": 10,
+        "offset": 5564,
+        "selector": 358,
+        "initialGF": 531,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 108,
+        "chapter": 10,
+        "offset": 5592,
+        "selector": 358,
+        "initialGF": 531,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 109,
+        "chapter": 10,
+        "offset": 5620,
+        "selector": 358,
+        "initialGF": 531,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 115,
+        "chapter": 10,
+        "offset": 5648,
+        "selector": 482,
+        "initialGF": 22,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 116,
+        "chapter": 10,
+        "offset": 5676,
+        "selector": 482,
+        "initialGF": 22,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 117,
+        "chapter": 10,
+        "offset": 5704,
+        "selector": 1,
+        "initialGF": 22,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 118,
+        "chapter": 10,
+        "offset": 5736,
+        "selector": 394,
+        "initialGF": 598,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 119,
+        "chapter": 10,
+        "offset": 5764,
+        "selector": 394,
+        "initialGF": 598,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 120,
+        "chapter": 10,
+        "offset": 5812,
+        "selector": 566,
+        "initialGF": 22,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 122,
+        "chapter": 10,
+        "offset": 5840,
+        "selector": 481,
+        "initialGF": 951,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 123,
+        "chapter": 10,
+        "offset": 5314,
+        "selector": 714,
+        "initialGF": 22,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 124,
+        "chapter": 10,
+        "offset": 5340,
+        "selector": 714,
+        "initialGF": 22,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 125,
+        "chapter": 10,
+        "offset": 5904,
+        "selector": 1,
+        "initialGF": 22,
+        "result": "frame-required",
+        "executed": 2,
+        "frames": 5
+      },
+      {
+        "action": 126,
+        "chapter": 10,
+        "offset": 5940,
+        "selector": 1,
+        "initialGF": 22,
+        "result": "frame-required",
+        "executed": 2,
+        "frames": 2
+      },
+      {
+        "action": 127,
+        "chapter": 10,
+        "offset": 5976,
+        "selector": 543,
+        "initialGF": 22,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 1
+      },
+      {
+        "action": 128,
+        "chapter": 10,
+        "offset": 6004,
+        "selector": 543,
+        "initialGF": 22,
+        "result": "stopped",
+        "executed": 1,
+        "frames": 0,
+        "reason": "Error: Error: Unsupported explicit animation opcode 0xf6"
+      },
+      {
+        "action": 143,
+        "chapter": 10,
+        "offset": 6026,
+        "selector": 1,
+        "initialGF": 22,
+        "result": "frame-required",
+        "executed": 2,
+        "frames": 5
+      },
+      {
+        "action": 144,
+        "chapter": 10,
+        "offset": 6062,
+        "selector": 551,
+        "initialGF": 741,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 145,
+        "chapter": 10,
+        "offset": 6088,
+        "selector": 551,
+        "initialGF": 741,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 146,
+        "chapter": 10,
+        "offset": 6114,
+        "selector": 7104,
+        "initialGF": 22,
+        "result": "frame-required",
+        "executed": 2,
+        "frames": 1
+      },
+      {
+        "action": 147,
+        "chapter": 10,
+        "offset": 6134,
+        "selector": 389,
+        "initialGF": 2052,
+        "result": "frame-required",
+        "executed": 2,
+        "frames": 1
+      },
+      {
+        "action": 148,
+        "chapter": 10,
+        "offset": 6154,
+        "selector": 600,
+        "initialGF": 22,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      },
+      {
+        "action": 149,
+        "chapter": 10,
+        "offset": 6180,
+        "selector": 600,
+        "initialGF": 22,
+        "result": "frame-required",
+        "executed": 1,
+        "frames": 2
+      }
+    ],
+    "operandProbes": [
+      {
+        "chapter": 10,
+        "offset": 3468,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 3574,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 3632,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 3724,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 3770,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 3876,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 4480,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 4568,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 4618,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 4668,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 4718,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 4768,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 4870,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 4990,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5054,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5080,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5106,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5132,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5158,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5184,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5210,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5236,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5262,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5288,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5314,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5404,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5430,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5456,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5482,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5508,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5536,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5564,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5592,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5620,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5648,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5676,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5736,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5764,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5812,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5840,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5874,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5910,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5946,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5976,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 6032,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 6062,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 6088,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 6154,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 6180,
+        "opcode": 90,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 3490,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 3536,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 3584,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 3642,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 3734,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 3780,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 3810,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 3846,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 3898,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 3940,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 4030,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 4068,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 4128,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 4492,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 4532,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 4578,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 4628,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 4678,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 4728,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 4778,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 4828,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 4882,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 4920,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 4938,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 4956,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 4974,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5002,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5034,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5066,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5092,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5118,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5144,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5170,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5196,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5222,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5248,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5274,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5300,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5326,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5352,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5384,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5416,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5442,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5468,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5494,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5520,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5548,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5576,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5604,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5632,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5660,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5688,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5716,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5748,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5786,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5824,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5852,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5884,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5920,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5956,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5988,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 6012,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 6042,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 6074,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 6100,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 6122,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 6142,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 6166,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 6192,
+        "opcode": 91,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 3418,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 3444,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 3460,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 3478,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 3498,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 3534,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 3538,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 3562,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 3592,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 3620,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 3650,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 3678,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 3698,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 3742,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 3788,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 3844,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 3848,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 3886,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 3888,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 3890,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 3906,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 3938,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 3942,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 3986,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 3992,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 4014,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 4066,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 4114,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 4150,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 4190,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 4204,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 4428,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 4490,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 4500,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 4540,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 4586,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 4636,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 4686,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 4736,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 4786,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 4836,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 4880,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 4890,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 4918,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 4936,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 4954,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 4972,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5000,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5010,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5032,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5036,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5064,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5068,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5090,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5094,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5116,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5120,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5142,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5146,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5168,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5172,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5194,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5198,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5220,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5224,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5246,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5250,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5272,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5276,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5298,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5302,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5324,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5328,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5350,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5354,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5382,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5386,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5414,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5418,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5440,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5444,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5466,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5470,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5492,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5496,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5518,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5522,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5530,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5546,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5550,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5558,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5574,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5578,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5586,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5602,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5606,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5614,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5630,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5634,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5642,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5658,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5662,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5670,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5686,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5690,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5698,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5714,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5718,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5746,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5750,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5758,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5784,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5788,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5806,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5822,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5826,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5834,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5850,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5854,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5862,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5892,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5928,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5964,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5986,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5990,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 5998,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 6010,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 6014,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 6022,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 6050,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 6072,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 6076,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 6098,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 6102,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 6120,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 6124,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 6140,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 6144,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 6164,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 6168,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 6190,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 6194,
+        "opcode": 92,
+        "result": "frame-required",
+        "frames": 0
+      },
+      {
+        "chapter": 10,
+        "offset": 3504,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 3594,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 3652,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 3744,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 3790,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 3908,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 4502,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 4588,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 4638,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 4688,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 4738,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 4788,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 4892,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5012,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5076,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5102,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5128,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5154,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5180,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5206,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5232,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5258,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5284,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5310,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5336,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5426,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5452,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5478,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5504,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5532,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5560,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5588,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5616,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5644,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5672,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5700,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5760,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5808,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5836,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5864,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5894,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5930,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 5966,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 6000,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 6052,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 6084,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 6110,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 6176,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 6202,
+        "opcode": 93,
+        "result": "frame-required",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 3524,
+        "opcode": 98,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 3546,
+        "opcode": 98,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 3550,
+        "opcode": 98,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 3680,
+        "opcode": 98,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 3800,
+        "opcode": 98,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 3818,
+        "opcode": 98,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 3824,
+        "opcode": 98,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 3866,
+        "opcode": 98,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 3870,
+        "opcode": 98,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 3918,
+        "opcode": 98,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 3960,
+        "opcode": 98,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 3964,
+        "opcode": 98,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 4522,
+        "opcode": 98,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 4542,
+        "opcode": 98,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 4546,
+        "opcode": 98,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 4818,
+        "opcode": 98,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 4838,
+        "opcode": 98,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5022,
+        "opcode": 98,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5044,
+        "opcode": 98,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5048,
+        "opcode": 98,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5340,
+        "opcode": 98,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5362,
+        "opcode": 98,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5366,
+        "opcode": 98,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5372,
+        "opcode": 98,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5394,
+        "opcode": 98,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5398,
+        "opcode": 98,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5704,
+        "opcode": 98,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5726,
+        "opcode": 98,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 5730,
+        "opcode": 98,
+        "result": "frame-required",
+        "frames": 2
+      },
+      {
+        "chapter": 10,
+        "offset": 3718,
+        "opcode": 99,
+        "result": "advanced",
+        "frames": 1
+      },
+      {
+        "chapter": 10,
+        "offset": 4126,
+        "opcode": 109,
+        "result": "advanced",
+        "frames": 0
+      }
+    ]
+  },
+  "shared_fixed": {
+    "rows": 415,
+    "shared": {
+      "stopped": 21,
+      "end": 344,
+      "battle": 48,
+      "event-limit": 2
+    },
+    "committed": 344,
+    "stopReasons": {
+      "Original media state seed required for 0x76": 1,
+      "Error: Error: Original CHNA path actor lookup miss: 435 (slot190 registers not seeded)": 6,
+      "Original base controls require explicit scope": 4,
+      "event-limit": 2,
+      "Error: Error: CHNA facing lookup fallback not migrated: slot190 registers not seeded": 1,
+      "Error: Error: Original CHNA path actor lookup miss: 566 (slot190 registers not seeded)": 4,
+      "Error: Error: Original CHNA path actor lookup miss: 26 (slot190 registers not seeded)": 2,
+      "Opcode 0x57 decoded but execution is not implemented": 2,
+      "Error: Error: Original CHNA path actor lookup miss: 551 (slot190 registers not seeded)": 1
+    }
+  },
+  "shared_fixed_pristine_scratch_input": {
+    "rows": 415,
+    "shared": {
+      "stopped": 21,
+      "end": 344,
+      "battle": 48,
+      "event-limit": 2
+    },
+    "committed": 344,
+    "stopReasons": {
+      "Original media state seed required for 0x76": 1,
+      "Error: Error: Original slot190 raw search origin outside decoded map": 14,
+      "Original base controls require explicit scope": 4,
+      "event-limit": 2,
+      "Opcode 0x57 decoded but execution is not implemented": 2
+    }
+  },
+  "formal_world": {
+    "headers": 621,
+    "entries": 1495,
+    "counts": {
+      "field": 322,
+      "not-applicable": 295,
+      "stopped": 3,
+      "paused": 1
+    },
+    "scope": "Formal OriginalGameSession diagnosticRoom; one original entry per unique MAPA header; skip non-field preconditions; idle then right, <=64 dialogue/wait acknowledgements per input; no save, task, position, battle outcome or RNG injection; choices and battles left paused. No natural reachability, all alias spawns, or DOS equivalence claim."
+  },
+  "ordinary_numeric_battle_regression": {
+    "fixed": 47,
+    "committed": 47,
+    "direct": 3,
+    "growth": 2,
+    "mixed": 2
+  },
+  "packed": {
+    "callbacks": 114,
+    "instructions": 37085,
+    "opcodes": {
+      "0": 2648,
+      "1": 15,
+      "2": 530,
+      "3": 8606,
+      "4": 717,
+      "6": 1396,
+      "7": 8251,
+      "8": 952,
+      "9": 2684,
+      "10": 22,
+      "11": 370,
+      "12": 4509,
+      "13": 1582,
+      "14": 338,
+      "15": 807,
+      "16": 141,
+      "24": 51,
+      "32": 3466
+    }
+  },
+  "core_tests": 745,
+  "architecture": {
+    "imports": 977,
+    "violations": 0
+  },
+  "remaining": [
+    "Native 2FC56 other-actor phase dispatch and 2FBC1 full update/draw callbacks not implemented as action owners.",
+    "Native 332B8 hit fanout and 33B3F special/target-lock cleanup require actual owners; ordinary numeric battle already calculates HP and must not double-apply damage.",
+    "4 actual phase15 diagnostic starts stopped: one 1A world opcode and three F6 GF effects. 68 paused at frame-required, none claimed fully executed.",
+    "The six decoded-only opcodes 09/6F/70/71/72/74 and the known fixed-group boundaries remain.",
+    "Standard Vite/Vitest environment blocked; IDA/DOSBox unavailable; no full natural campaign replay."
+  ],
+  "browser": {
+    "exit": 0,
+    "pageerrors": [],
+    "network": [],
+    "verifier": "tools/verify-engine-browser-110.py",
+    "panel_sha256": "084916bd2831a5962c595ac0abfbce96314544648db961d1011bacf323cf13d4",
+    "scope": "Existing ordinary player boot, map transitions, field input and contacts; not the new scoped action owner"
+  }
+}

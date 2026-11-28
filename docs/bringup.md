@@ -377,3 +377,15 @@ slot190原16列初始化、满池直接写位置及合法起点路径接入同�
 47固定战斗结算通过，最新Chromium组合通过。无剧情进度、无DOS差分，
 原输入菜单/时序、音频/技能指针/特殊栈上下文仍部分支持。
 详见 MIGRATION-116.md 与三本台账。
+
+
+## Batch 117 原战斗 phase15 动作 owner
+
+新增 `OriginalBattleActionRuntime`、`BattleActionScriptSession` 和
+combat GF FC/FB/FA/relative cursor，5A/5B/5C/5D/62/63/6D
+进入独立可续接动作上下文。原ORC 72 phase15记录均定位并启动，
+68 frame-required /4 stopped；340原操作数首步338合法暂停/2前进，
+真实GF到FA暂停。745核心测试、977依赖零违规。113 P包括106既有
+正式route及7 scoped route，6 D，非正式数值战斗集成；
+2FC56/2FBC1、332B8、33B3F特殊分支及F6/1A仍待迁移。
+详见 MIGRATION-117.md，不虚报完整动作或战斗完成。

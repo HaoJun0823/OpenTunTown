@@ -90,13 +90,53 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
+          "line": 788,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
       "evidence": [
         "docs/formats/CHNA_OPCODES.md"
       ]
+    },
+    {
+      "entry_address": "0x1C756",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/Animation.ts",
+          "line": 134,
+          "anchor": "battleStep(id:number"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-117.md"
+      ],
+      "meaning": "GF cursor native draw",
+      "last_review_batch": 117
+    },
+    {
+      "entry_address": "0x1CBD9",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/Animation.ts",
+          "line": 134,
+          "anchor": "battleStep(id:number"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-117.md"
+      ],
+      "meaning": "GF variant remap, descriptor prefixes",
+      "last_review_batch": 117
     },
     {
       "entry_address": "0x1CD03",
@@ -820,6 +860,26 @@
       ]
     },
     {
+      "entry_address": "0x1D9C8",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 84,
+          "anchor": "private movement("
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-117.md"
+      ],
+      "meaning": "Direct movement alternate entry",
+      "last_review_batch": 117
+    },
+    {
       "entry_address": "0x1DCC7",
       "entry_kind": "dispatch-label",
       "ida_function_start": null,
@@ -1451,6 +1511,26 @@
       "meaning": "CHNA dispatcher"
     },
     {
+      "entry_address": "0x1EF71",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 9,
+          "anchor": "export function originalActionScript"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-117.md"
+      ],
+      "meaning": "Original CHNA entry with EDI script reference",
+      "last_review_batch": 117
+    },
+    {
       "entry_address": "0x1F0A6",
       "entry_kind": "dispatch-label",
       "ida_function_start": null,
@@ -1462,7 +1542,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 367,
+          "line": 373,
           "anchor": "if(i.kind==='dialogue')"
         }
       ],
@@ -1687,7 +1767,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
+          "line": 788,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -1732,7 +1812,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 666,
+          "line": 678,
           "anchor": "case 0x0b:"
         }
       ],
@@ -1752,7 +1832,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 671,
+          "line": 683,
           "anchor": "case 0x0c:"
         }
       ],
@@ -1772,7 +1852,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 399,
+          "line": 405,
           "anchor": "if(i.kind==='random')"
         }
       ],
@@ -1792,7 +1872,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 396,
+          "line": 402,
           "anchor": "if(i.kind==='jump')"
         }
       ],
@@ -1862,7 +1942,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 682,
+          "line": 694,
           "anchor": "case 0x11:"
         }
       ],
@@ -1932,7 +2012,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 623,
+          "line": 635,
           "anchor": "case 0x14:"
         }
       ],
@@ -1964,6 +2044,26 @@
       "evidence": [
         "docs/formats/CHNA_OPCODES.md"
       ]
+    },
+    {
+      "entry_address": "0x1F774",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 138,
+          "anchor": "a.position=a.target;this.draw(a,frames,sounds);"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-117.md"
+      ],
+      "meaning": "Native placement plus GF redraw",
+      "last_review_batch": 117
     },
     {
       "entry_address": "0x1F833",
@@ -2007,7 +2107,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 676,
+          "line": 688,
           "anchor": "case 0x16:"
         }
       ],
@@ -2058,7 +2158,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 694,
+          "line": 706,
           "anchor": "case 0x18:"
         }
       ],
@@ -2078,7 +2178,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 694,
+          "line": 706,
           "anchor": "case 0x19:"
         }
       ],
@@ -2098,7 +2198,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 694,
+          "line": 706,
           "anchor": "case 0x1a:"
         }
       ],
@@ -2118,7 +2218,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 367,
+          "line": 373,
           "anchor": "if(i.kind==='dialogue')"
         }
       ],
@@ -2189,7 +2289,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 367,
+          "line": 373,
           "anchor": "if(i.kind==='dialogue')"
         }
       ],
@@ -2234,7 +2334,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 448,
+          "line": 460,
           "anchor": "case 0x1f:"
         },
         {
@@ -2259,7 +2359,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 387,
+          "line": 393,
           "anchor": "if(i.kind==='choice')"
         }
       ],
@@ -2279,7 +2379,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 641,
+          "line": 653,
           "anchor": "case 0x21:"
         },
         {
@@ -2311,7 +2411,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
+          "line": 788,
           "anchor": "default:record('Decoded, not executable')"
         },
         {
@@ -2338,7 +2438,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 406,
+          "line": 412,
           "anchor": "opcode===0x23&&"
         },
         {
@@ -2418,7 +2518,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 510,
+          "line": 522,
           "anchor": "case 0x25:"
         },
         {
@@ -2468,7 +2568,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 530,
+          "line": 542,
           "anchor": "case 0x27:"
         },
         {
@@ -2493,7 +2593,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 699,
+          "line": 711,
           "anchor": "case 0x28:"
         }
       ],
@@ -2538,7 +2638,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 565,
+          "line": 577,
           "anchor": "case 0x2a:"
         }
       ],
@@ -2563,12 +2663,12 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
+          "line": 788,
           "anchor": "default:record('Decoded, not executable')"
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 573,
+          "line": 585,
           "anchor": "case 0x64:"
         }
       ],
@@ -2590,7 +2690,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 592,
+          "line": 604,
           "anchor": "case 0x2b:"
         }
       ],
@@ -2710,7 +2810,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 744,
+          "line": 756,
           "anchor": "case 0x30:"
         }
       ],
@@ -2730,7 +2830,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 752,
+          "line": 764,
           "anchor": "case 0x31:"
         }
       ],
@@ -2750,7 +2850,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 757,
+          "line": 769,
           "anchor": "case 0x32:"
         }
       ],
@@ -2770,7 +2870,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 699,
+          "line": 711,
           "anchor": "case 0x33:"
         }
       ],
@@ -2790,7 +2890,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 760,
+          "line": 772,
           "anchor": "case 0x34:"
         }
       ],
@@ -2810,7 +2910,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 367,
+          "line": 373,
           "anchor": "if(i.kind==='dialogue')"
         }
       ],
@@ -3079,7 +3179,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 596,
+          "line": 608,
           "anchor": "case 0x3f:"
         }
       ],
@@ -3099,7 +3199,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 596,
+          "line": 608,
           "anchor": "case 0x40:"
         }
       ],
@@ -3119,7 +3219,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 662,
+          "line": 674,
           "anchor": "case 0x41:"
         }
       ],
@@ -3250,7 +3350,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 462,
+          "line": 474,
           "anchor": "case 0x46:"
         },
         {
@@ -3275,7 +3375,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 499,
+          "line": 511,
           "anchor": "case 0x47:"
         },
         {
@@ -3300,7 +3400,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 474,
+          "line": 486,
           "anchor": "case 0x48:"
         },
         {
@@ -3365,7 +3465,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 421,
+          "line": 427,
           "anchor": "opcode===0x4b&&"
         },
         {
@@ -3460,7 +3560,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 367,
+          "line": 373,
           "anchor": "if(i.kind==='dialogue')"
         }
       ],
@@ -3592,7 +3692,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 722,
+          "line": 734,
           "anchor": "case 0x54:"
         },
         {
@@ -3680,7 +3780,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 416,
+          "line": 422,
           "anchor": "opcode===0x57&&"
         },
         {
@@ -3755,7 +3855,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 411,
+          "line": 417,
           "anchor": "opcode===0x5e&&"
         },
         {
@@ -3825,7 +3925,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 727,
+          "line": 739,
           "anchor": "case 0x61:"
         },
         {
@@ -3855,7 +3955,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
+          "line": 788,
           "anchor": "default:record('Decoded, not executable')"
         },
         {
@@ -3917,7 +4017,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
+          "line": 788,
           "anchor": "default:record('Decoded, not executable')"
         },
         {
@@ -3954,7 +4054,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
+          "line": 788,
           "anchor": "default:record('Decoded, not executable')"
         },
         {
@@ -3991,12 +4091,12 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
+          "line": 788,
           "anchor": "default:record('Decoded, not executable')"
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 580,
+          "line": 592,
           "anchor": "case 0x69:"
         },
         {
@@ -4078,7 +4178,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 367,
+          "line": 373,
           "anchor": "if(i.kind==='dialogue')"
         }
       ],
@@ -4103,12 +4203,12 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
+          "line": 788,
           "anchor": "default:record('Decoded, not executable')"
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 586,
+          "line": 598,
           "anchor": "case 0x6e:"
         },
         {
@@ -4145,7 +4245,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
+          "line": 788,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -4170,7 +4270,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
+          "line": 788,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -4195,7 +4295,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
+          "line": 788,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -4220,7 +4320,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
+          "line": 788,
           "anchor": "default:record('Decoded, not executable')"
         },
         {
@@ -4257,7 +4357,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
+          "line": 788,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -4277,7 +4377,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 521,
+          "line": 533,
           "anchor": "case 0x75:"
         }
       ],
@@ -4297,7 +4397,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 521,
+          "line": 533,
           "anchor": "case 0x76:"
         }
       ],
@@ -4336,6 +4436,46 @@
         "docs/formats/RECRUITMENT_SOURCE.md"
       ],
       "meaning": "Recalculate equipment-derived stats"
+    },
+    {
+      "entry_address": "0x2FBC1",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 141,
+          "anchor": "if(op===0x5c)return continuation?"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-117.md"
+      ],
+      "meaning": "Native battle update and draw callbacks",
+      "last_review_batch": 117
+    },
+    {
+      "entry_address": "0x2FC56",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 141,
+          "anchor": "if(op===0x5c)return continuation?"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-117.md"
+      ],
+      "meaning": "Other eligible actor phase dispatch",
+      "last_review_batch": 117
     },
     {
       "entry_address": "0x2FFC3",
@@ -4382,6 +4522,286 @@
       "meaning": "Swap native parallel columns"
     },
     {
+      "entry_address": "0x31E42",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/Animation.ts",
+          "line": 16,
+          "anchor": "export function battleAnimationGate"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-117.md"
+      ],
+      "meaning": "Phase delay AH decrement or AL reload",
+      "last_review_batch": 117
+    },
+    {
+      "entry_address": "0x31E71",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 155,
+          "anchor": "if(gate())this.draw(a,frames,sounds);"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-117.md"
+      ],
+      "meaning": "Delay gate then GF advance",
+      "last_review_batch": 117
+    },
+    {
+      "entry_address": "0x31E85",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 35,
+          "anchor": "function setVariant"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-117.md"
+      ],
+      "meaning": "Write GF variant and reset cursor / delay counter",
+      "last_review_batch": 117
+    },
+    {
+      "entry_address": "0x31EC3",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 178,
+          "anchor": "setVariant(a,variant);setPhase(a,2);"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-117.md"
+      ],
+      "meaning": "Phase1 approach and phase2 arrival",
+      "last_review_batch": 117
+    },
+    {
+      "entry_address": "0x31F61",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 84,
+          "anchor": "private movement("
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-117.md"
+      ],
+      "meaning": "Repeated direct movement and retained relative GF PC",
+      "last_review_batch": 117
+    },
+    {
+      "entry_address": "0x31F8F",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 59,
+          "anchor": "private targetDirection("
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-117.md"
+      ],
+      "meaning": "Set facing from selected target group",
+      "last_review_batch": 117
+    },
+    {
+      "entry_address": "0x31FE2",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 161,
+          "anchor": "setVariant(a,4);setPhase(a,3);"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-117.md"
+      ],
+      "meaning": "Set return variant, phase and home target",
+      "last_review_batch": 117
+    },
+    {
+      "entry_address": "0x326E9",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 142,
+          "anchor": "if(continuation?.stage==='after-cleanup'){"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-117.md"
+      ],
+      "meaning": "Phase3 return step and cleanup",
+      "last_review_batch": 117
+    },
+    {
+      "entry_address": "0x32729",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 58,
+          "anchor": "private formationDirection("
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-117.md"
+      ],
+      "meaning": "Restore side formation direction",
+      "last_review_batch": 117
+    },
+    {
+      "entry_address": "0x332B8",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 158,
+          "anchor": "return request('hit-required','after-hit');"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-117.md"
+      ],
+      "meaning": "Target fanout and hit callback; owner not migrated",
+      "last_review_batch": 117
+    },
+    {
+      "entry_address": "0x335B6",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 9,
+          "anchor": "export function originalActionScript"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-117.md"
+      ],
+      "meaning": "Phase15 script bridge",
+      "last_review_batch": 117
+    },
+    {
+      "entry_address": "0x338AB",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 38,
+          "anchor": "function relative("
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-117.md"
+      ],
+      "meaning": "Relative target from current position",
+      "last_review_batch": 117
+    },
+    {
+      "entry_address": "0x338B1",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 38,
+          "anchor": "function relative("
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-117.md"
+      ],
+      "meaning": "Relative target from EAX anchor and facing",
+      "last_review_batch": 117
+    },
+    {
+      "entry_address": "0x33B3F",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 183,
+          "anchor": "return request('cleanup-required','after-cleanup');"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-117.md"
+      ],
+      "meaning": "Phase return cleanup and target locks",
+      "last_review_batch": 117
+    },
+    {
       "entry_address": "0x348FC",
       "entry_kind": "dispatch-label",
       "ida_function_start": null,
@@ -4398,13 +4818,30 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
+          "line": 788,
           "anchor": "default:record('Decoded, not executable')"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 147,
+          "anchor": "if(op===0x5a&&!continuation){"
+        },
+        {
+          "path": "src/core/battle/BattleActionScriptSession.ts",
+          "line": 51,
+          "anchor": "battleAction:(op,args)=>"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 433,
+          "anchor": "const q=this.options.worldService.battleAction(opcode,i.operands);"
         }
       ],
       "evidence": [
-        "docs/formats/CHNA_OPCODES.md"
-      ]
+        "docs/formats/CHNA_OPCODES.md",
+        "docs/MIGRATION-117.md"
+      ],
+      "last_review_batch": 117
     },
     {
       "entry_address": "0x34949",
@@ -4423,13 +4860,30 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
+          "line": 788,
           "anchor": "default:record('Decoded, not executable')"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 152,
+          "anchor": "if(op===0x5b){"
+        },
+        {
+          "path": "src/core/battle/BattleActionScriptSession.ts",
+          "line": 51,
+          "anchor": "battleAction:(op,args)=>"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 433,
+          "anchor": "const q=this.options.worldService.battleAction(opcode,i.operands);"
         }
       ],
       "evidence": [
-        "docs/formats/CHNA_OPCODES.md"
-      ]
+        "docs/formats/CHNA_OPCODES.md",
+        "docs/MIGRATION-117.md"
+      ],
+      "last_review_batch": 117
     },
     {
       "entry_address": "0x34998",
@@ -4448,13 +4902,30 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
+          "line": 788,
           "anchor": "default:record('Decoded, not executable')"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 141,
+          "anchor": "if(op===0x5c)return continuation?"
+        },
+        {
+          "path": "src/core/battle/BattleActionScriptSession.ts",
+          "line": 51,
+          "anchor": "battleAction:(op,args)=>"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 433,
+          "anchor": "const q=this.options.worldService.battleAction(opcode,i.operands);"
         }
       ],
       "evidence": [
-        "docs/formats/CHNA_OPCODES.md"
-      ]
+        "docs/formats/CHNA_OPCODES.md",
+        "docs/MIGRATION-117.md"
+      ],
+      "last_review_batch": 117
     },
     {
       "entry_address": "0x349A5",
@@ -4473,13 +4944,30 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
+          "line": 788,
           "anchor": "default:record('Decoded, not executable')"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 142,
+          "anchor": "if(continuation?.stage==='after-cleanup'){"
+        },
+        {
+          "path": "src/core/battle/BattleActionScriptSession.ts",
+          "line": 51,
+          "anchor": "battleAction:(op,args)=>"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 433,
+          "anchor": "const q=this.options.worldService.battleAction(opcode,i.operands);"
         }
       ],
       "evidence": [
-        "docs/formats/CHNA_OPCODES.md"
-      ]
+        "docs/formats/CHNA_OPCODES.md",
+        "docs/MIGRATION-117.md"
+      ],
+      "last_review_batch": 117
     },
     {
       "entry_address": "0x349D3",
@@ -4498,13 +4986,30 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
+          "line": 788,
           "anchor": "default:record('Decoded, not executable')"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 148,
+          "anchor": "if(op===0x62&&!continuation){"
+        },
+        {
+          "path": "src/core/battle/BattleActionScriptSession.ts",
+          "line": 51,
+          "anchor": "battleAction:(op,args)=>"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 433,
+          "anchor": "const q=this.options.worldService.battleAction(opcode,i.operands);"
         }
       ],
       "evidence": [
-        "docs/formats/CHNA_OPCODES.md"
-      ]
+        "docs/formats/CHNA_OPCODES.md",
+        "docs/MIGRATION-117.md"
+      ],
+      "last_review_batch": 117
     },
     {
       "entry_address": "0x34A30",
@@ -4523,13 +5028,30 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
+          "line": 788,
           "anchor": "default:record('Decoded, not executable')"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 135,
+          "anchor": "if(op===0x63){"
+        },
+        {
+          "path": "src/core/battle/BattleActionScriptSession.ts",
+          "line": 51,
+          "anchor": "battleAction:(op,args)=>"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 433,
+          "anchor": "const q=this.options.worldService.battleAction(opcode,i.operands);"
         }
       ],
       "evidence": [
-        "docs/formats/CHNA_OPCODES.md"
-      ]
+        "docs/formats/CHNA_OPCODES.md",
+        "docs/MIGRATION-117.md"
+      ],
+      "last_review_batch": 117
     },
     {
       "entry_address": "0x34A88",
@@ -4548,13 +5070,30 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 776,
+          "line": 788,
           "anchor": "default:record('Decoded, not executable')"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 134,
+          "anchor": "if(op===0x6d){"
+        },
+        {
+          "path": "src/core/battle/BattleActionScriptSession.ts",
+          "line": 51,
+          "anchor": "battleAction:(op,args)=>"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 433,
+          "anchor": "const q=this.options.worldService.battleAction(opcode,i.operands);"
         }
       ],
       "evidence": [
-        "docs/formats/CHNA_OPCODES.md"
-      ]
+        "docs/formats/CHNA_OPCODES.md",
+        "docs/MIGRATION-117.md"
+      ],
+      "last_review_batch": 117
     },
     {
       "entry_address": "0x35D3D",
@@ -4664,8 +5203,148 @@
       "kind": "native direct call verified in local LE pages",
       "callsite": "0x212B0",
       "evidence": "docs/MIGRATION-116.md"
+    },
+    {
+      "from_entry": "0x335B6",
+      "to_entry": "0x1EF71",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x335E6",
+      "evidence": "docs/MIGRATION-117.md"
+    },
+    {
+      "from_entry": "0x348FC",
+      "to_entry": "0x338B1",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x34915",
+      "evidence": "docs/MIGRATION-117.md"
+    },
+    {
+      "from_entry": "0x348FC",
+      "to_entry": "0x31EC3",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x34920",
+      "evidence": "docs/MIGRATION-117.md"
+    },
+    {
+      "from_entry": "0x348FC",
+      "to_entry": "0x2FC56",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x34925",
+      "evidence": "docs/MIGRATION-117.md"
+    },
+    {
+      "from_entry": "0x348FC",
+      "to_entry": "0x2FBC1",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x3492A",
+      "evidence": "docs/MIGRATION-117.md"
+    },
+    {
+      "from_entry": "0x34949",
+      "to_entry": "0x31F8F",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x34950",
+      "evidence": "docs/MIGRATION-117.md"
+    },
+    {
+      "from_entry": "0x34949",
+      "to_entry": "0x31E71",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x3495F",
+      "evidence": "docs/MIGRATION-117.md"
+    },
+    {
+      "from_entry": "0x34949",
+      "to_entry": "0x332B8",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x34964",
+      "evidence": "docs/MIGRATION-117.md"
+    },
+    {
+      "from_entry": "0x34949",
+      "to_entry": "0x31FE2",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x34992",
+      "evidence": "docs/MIGRATION-117.md"
+    },
+    {
+      "from_entry": "0x34998",
+      "to_entry": "0x2FC56",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x34999",
+      "evidence": "docs/MIGRATION-117.md"
+    },
+    {
+      "from_entry": "0x34998",
+      "to_entry": "0x2FBC1",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x3499E",
+      "evidence": "docs/MIGRATION-117.md"
+    },
+    {
+      "from_entry": "0x349A5",
+      "to_entry": "0x326E9",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x349AC",
+      "evidence": "docs/MIGRATION-117.md"
+    },
+    {
+      "from_entry": "0x349D3",
+      "to_entry": "0x32729",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x349D9",
+      "evidence": "docs/MIGRATION-117.md"
+    },
+    {
+      "from_entry": "0x349D3",
+      "to_entry": "0x338AB",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x349F1",
+      "evidence": "docs/MIGRATION-117.md"
+    },
+    {
+      "from_entry": "0x349D3",
+      "to_entry": "0x31F61",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x34A18",
+      "evidence": "docs/MIGRATION-117.md"
+    },
+    {
+      "from_entry": "0x34A30",
+      "to_entry": "0x338B1",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x34A6B",
+      "evidence": "docs/MIGRATION-117.md"
+    },
+    {
+      "from_entry": "0x34A30",
+      "to_entry": "0x1F774",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x34A70",
+      "evidence": "docs/MIGRATION-117.md"
+    },
+    {
+      "from_entry": "0x31F61",
+      "to_entry": "0x1D9C8",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x31F7E",
+      "evidence": "docs/MIGRATION-117.md"
+    },
+    {
+      "from_entry": "0x31EC3",
+      "to_entry": "0x31E42",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x31EC3",
+      "evidence": "docs/MIGRATION-117.md"
+    },
+    {
+      "from_entry": "0x31EC3",
+      "to_entry": "0x31F8F",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x31EE3",
+      "evidence": "docs/MIGRATION-117.md"
     }
   ],
   "full_registry": null,
-  "last_partial_review_batch": 116
+  "last_partial_review_batch": 117
 }

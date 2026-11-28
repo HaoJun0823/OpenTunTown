@@ -787,7 +787,7 @@ describe('Native CHNA 27 packed map lifecycle',()=>{
    expect(q.vm.worldDraft.chnaPresentation?.mapImageIndex).toBe(1);
    expect(q.vm.worldDraft.chnaPresentation?.mapImageReleased).toBe(false);expect(()=>q.vm.finish()).toThrow();
  });
- function sweepReload(raw:number,returnType=0){
+ function sweepReload(raw:number,returnType=0,scriptWords?:number[]){
    const {rt,s}=setup([17,0,1],wide,{offset:at(20,13),width:1,height:1},{viewportX:0,randomCursor:5052},
      undefined,catalog({sceneTransition:true}));
    // Later slot proves that the old counter advances once, not
@@ -799,7 +799,7 @@ describe('Native CHNA 27 packed map lifecycle',()=>{
      base:[8,6,25],calculated:[8,6,25],actionId:1,effectMask:0,field6D871:200,field6D8AD:1
    }))};
    const world=rt.seedChna(s,player,{x:0,y:0},3,{packedSweeps:true,controls:{control:4},worldSubtick:0,elapsedSubtick:0,party});
-   const chapters=new Map([[1,chapter78([[0x15,0x8000,0x8008,7,returnType,0x27,raw,0x4040]])]]);
+   const chapters=new Map([[1,chapter78([scriptWords??[0x15,0x8000,0x8008,7,returnType,0x27,raw,0x4040]])]]);
    const resources={runtime:rt,chapters,seedRoom:()=>({world,script:createScriptState()})} as unknown as OriginalGameResources;
    return new OriginalGameSession(resources,'diagnostic',4);
  }
@@ -813,6 +813,18 @@ describe('Native CHNA 27 packed map lifecycle',()=>{
    expect(s.completedScripts.length).toBe(1);
    expect(s.events.filter(e=>e.kind==='clock'&&e.source==='main-frame').length).toBe(1);
    expect(s.events.some(e=>e.kind==='frame'&&e.slot===6)).toBe(true);
+ });
+ it('abandons the previous field sweep on 6E instead of resuming its next slot',()=>{
+   const s=sweepReload(10,0,[0x0b,42,1,0x6e,0x0b,43,1,0x4040]);
+   s.tick(6);if(s.phase!=='field')throw Error(s.reason);
+   expect(s.committedWorld.entryId).toBe(4);expect(s.frameCount).toBe(0);
+   expect(s.committedWorld.leader?.offset).toBe(at(21,13));
+   expect(s.committedScript.flags).toEqual([42]);expect(s.completedScripts.length).toBe(1);
+   // The next tick is fresh input, not continuation of the suspended
+   // actor sweep. The first input is never replayed.
+   s.tick(6);if(s.phase!=='field')throw Error(s.reason);
+   expect(s.committedWorld.leader?.offset).toBe(at(22,13));
+   expect(s.frameCount).toBe(1);expect(s.completedScripts.length).toBe(1);
  });
  it('keeps cross-header and post-dispatch type2/5 reloads explicit blockers',()=>{
    for(const s of [sweepReload(12),sweepReload(10,2),sweepReload(10,5)]){
@@ -906,6 +918,54 @@ describe('Native 25-sweep packed map callback and CHNA controls',()=>{
 });
 
 describe('Native CHNA five-slot party and presentation services',()=>{
+ it('restores palette target registers without changing base/current DAC buffers',()=>{
+   const {rt,s}=setup([1]);
+   s.globals.palette={base:[17,201,65535],target:[9,8,7],transition:1};
+   const seed=rt.seedChna(s,undefined,undefined,undefined,{paletteEffects:true});
+   const q=rt.chnaCommand(seed,5,0x22,[0x010f]);expect(q.kind).toBe('advanced');
+   expect(q.state.globals.palette).toEqual({base:[17,201,65535],target:[17,201,65535],transition:15});
+   expect(q.state.chnaPalette).toEqual(seed.chnaPalette);
+   expect(seed.globals.palette.target).toEqual([9,8,7]);
+ });
+ it('uses actual sampled register branches and preserves input-mode state through a VM wait',()=>{
+   for(const mode of ['none','mouse','menu']){
+     const {rt,s}=setup([1]);s.pendingScript={scene:4,slot:5,reference:0,cause:'instruction'};
+     s.chnaInput={menuLatch:mode==='menu'?1:0,mouseButtons:0,modeBits:0x80,cursorMode:0};
+     const chapters=new Map([[0,chapter78([[0x67,0x41,1,0x69,1,0x0b,1,1,0x68,0x4040],[0x0b,2,1,0x68,0x4040]])]]);
+     const vm=new ChnaWorldSession(rt,s,chapters,createScriptState());
+     expect(vm.run().kind).toBe('wait');expect(vm.worldDraft.chnaInput?.modeBits).toBe(0x82);
+     if(mode==='mouse')vm.sampleMouseButtons(2);
+     expect(vm.advance().kind).toBe('end');expect(vm.scriptDraft.flags).toEqual([mode==='none'?1:2]);
+     const q=vm.finish();expect(q.world.kind).toBe('advanced');
+     expect(q.world.state.chnaInput?.modeBits).toBe(0x80);
+     expect(q.world.state.chnaInput?.cursorMode).toBe(0);
+     expect(s.chnaInput).toEqual({menuLatch:mode==='menu'?1:0,mouseButtons:0,modeBits:0x80,cursorMode:0});
+   }
+ });
+ it('writes saved direction separately from actor state and consumes it on contact return',()=>{
+   const {rt,s}=setup([1]);s.pendingScript={scene:4,slot:5,reference:0,cause:'interaction'};
+   s.interactionFacing={scene:4,slot:5,id:7,direction:2};
+   const q=rt.chnaCommand(s,5,0x65,[6]);expect(q.kind).toBe('advanced');
+   expect(record(q.state).field10).toBe(record(s).field10);
+   expect(q.state.savedInteractionDirection).toBe(6);
+   const done=rt.completeChna(q.state,0);expect(done.kind).toBe('advanced');
+   expect(record(done.state).field10).toBe(6);expect(done.state.interactionFacing).toBe(undefined);
+   expect(s.savedInteractionDirection).toBe(undefined);
+ });
+ it('commits a main-loop escape without executing subsequent code or returning to the abandoned parent',()=>{
+   const {rt,s}=setup([1]);s.pendingScript={scene:4,slot:5,reference:0,cause:'interaction'};
+   s.interactionFacing={scene:4,slot:5,id:7,direction:6};s.resumeProximity=true;s.fieldRegion={scene:4,cell:pos(2,2),next:1};
+   s.chnaControls={control:0x14,dialogueTimer:7};s.chnaPresentation={frameDelay:12,defaultFrameDelay:25};
+   const vm=new ChnaWorldSession(rt,s,script78([0x0b,42,1,0x6e,0x0b,43,1,0x4040]),createScriptState());
+   const e=vm.run();expect(e.kind).toBe('end');if(e.kind!=='end')throw Error();
+   expect(e.returnMode).toBe('main-loop');expect(vm.trace.map(t=>t.opcode)).toEqual([0x0b,0x6e]);
+   const q=vm.finish();expect(q.world.kind).toBe('advanced');expect(q.script?.flags).toEqual([42]);
+   expect(q.world.state.pendingScript).toBe(undefined);expect(q.world.state.fieldRegion).toBe(undefined);
+   expect(q.world.state.resumeProximity).toBe(undefined);expect(q.world.state.interactionFacing).toBe(undefined);
+   expect(q.world.state.chnaControls?.dialogueTimer).toBe(7);expect(q.world.state.chnaPresentation?.frameDelay).toBe(12);
+   expect(record(q.world.state).field10).toBe(record(s).field10);expect(s.pendingScript).not.toBe(undefined);
+ });
+
  const party=():ChnaPartyState=>({count:0,creativePoints:7,slots:Array.from({length:5},(_,i)=>({
    id:i===4?1:0,hp:1,maxHp:21,mp:2,maxMp:5,equipment:[151,218,6,6,0],skills:[0,6,0],level:1,experience:0,base:[8,6,25],calculated:[8,6,25],actionId:1,effectMask:0,field6D871:200,field6D8AD:1
  }))});
@@ -919,6 +979,25 @@ describe('Native CHNA five-slot party and presentation services',()=>{
    return {rt,s,vm:new ChnaWorldSession(rt,s,script78(words),createScriptState(),{player,party:party(),
      presentation:{fadeStep:4,frameDelay:25},paletteEffects:true})};
  }
+ it('removes skills through the first native map slot, including the retained hidden slot4',()=>{
+   const {rt,s}=fixture([0x4040]);const p=party();p.slots[4].skills=[16,17,0,6];
+   let seed=rt.seedChna(s,player,undefined,0,{party:p});
+   const missing=rt.chnaCommand(seed,5,0x73,[1,16]);expect(missing.kind).toBe('blocked');expect(missing.state).toBe(seed);
+   seed.world.editHeader(seed.world.entry(seed.entryId).headerOffset).records[4].field08=3;
+   const mounted=rt.chnaCommand(seed,5,0x38,[65535,65535]);
+   if(mounted.kind==='blocked')throw Error(mounted.reason);
+   seed=mounted.state;
+   const a=rt.chnaCommand(seed,5,0x73,[1,16]);expect(a.kind).toBe('advanced');
+   expect(a.state.chnaParty?.slots[4].skills).toEqual([17,0,0,6]);
+   const restored=rt.chnaCommand(a.state,5,0x3a,[]);expect(restored.kind).toBe('advanced');
+   const b=rt.chnaCommand(restored.state,5,0x73,[1,17]);expect(b.kind).toBe('advanced');
+   expect(b.state.chnaParty?.slots[4].skills).toEqual([0,0,0,6]);
+   const failed=rt.chnaCommand(b.state,5,0x73,[1,16]);expect(failed.kind).toBe('blocked');expect(failed.state).toBe(b.state);
+   expect(seed.chnaParty?.slots[4].skills).toEqual([16,17,0,6]);
+   const recruited=rt.chnaCommand(restored.state,5,0x43,[7,1]);expect(recruited.kind).toBe('advanced');
+   const removed=rt.chnaCommand(recruited.state,5,0x73,[7,11]);expect(removed.kind).toBe('advanced');
+   expect(removed.state.chnaParty?.slots[0].skills).toEqual([0,0,6]);
+ });
  it('allocates original follower slot, copies source anchor and GF, installs original profile and skills, hides source',()=>{
    const {s,vm}=fixture([0x43,7,1,0x6a,7,12,0x6b,0x66,4,0x4040]);
    expect(vm.run().kind).toBe('end');const q=vm.finish().world;expect(q.kind).toBe('advanced');

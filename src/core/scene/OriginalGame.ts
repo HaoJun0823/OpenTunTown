@@ -15,6 +15,7 @@ import {GrowthCatalog} from '../battle/GrowthCatalog.js';
 import {ItemCatalog} from '../item/ItemCatalog.js';
 import {readOriginalLeData} from '../resource/OriginalLeData.js';
 import {readOriginalLookupScratch} from './OriginalLookupScratch.js';
+import {readOriginalInputRegisters,type OriginalInputRegisters} from './OriginalInputRegisters.js';
 import type {OriginalLookupScratch} from './OriginalEntityLookup.js';
 import {readOriginalScriptRegisters,SM_BASE,SM_LENGTH} from '../save/DosSave.js';
 import {readWorldRecoveryClock} from '../time/WorldRecoveryClock.js';
@@ -44,6 +45,8 @@ export class OriginalGameResources{
   readonly initialScreenTextStyle:ScreenTextStyle;
   private readonly initial:Uint8Array;
   private readonly initialLookupScratch:OriginalLookupScratch;
+  private readonly initialInput:OriginalInputRegisters;
+  private readonly initialSavedDirection:number;
   private readonly media:{mode:number;currentCode:number;acceptedCode:number};
   private readonly mapArchive:LskArchive;
   private readonly wsk:LskArchive;
@@ -57,6 +60,8 @@ export class OriginalGameResources{
     const exe=this.require('TUNTOWN.EXE'),mapz=this.require('MAPZ.EXE'),orc=this.require('ORC.EXE');
     this.initial=readOriginalLeData(exe,SM_BASE,SM_LENGTH);
     this.initialLookupScratch=readOriginalLookupScratch(exe);
+    this.initialInput=readOriginalInputRegisters(exe);
+    this.initialSavedDirection=new DataView(readOriginalLeData(exe,0x52303,4).buffer).getUint32(0,true);
     const textStyle=readOriginalLeData(exe,0x58120,3);
     this.initialScreenTextStyle={ink:textStyle[0],shadow:textStyle[1],plain:!!(textStyle[2]&1)};
     if(files.has('CHAIN.DSK'))this.chainFont=new ChainFont(this.require('CHAIN.DSK'));
@@ -128,6 +133,7 @@ export class OriginalGameResources{
       // Native selectors return EBX=0x2F8 on miss. Read the
       // actual pristine scratch columns, never add a fake map record.
       lookupScratch:{...this.initialLookupScratch},
+      chnaInput:{...this.initialInput},savedInteractionDirection:this.initialSavedDirection,
       tone:[0x6ca3f,0x6ca47,0x6ca4f].map(a=>v.getUint16(a-SM_BASE,true)) as [number,number,number]};
   }
   /** Bounded room-load projection. Diagnostic entries start with
@@ -146,7 +152,8 @@ export class OriginalGameResources{
       worldTime:{hour:i.clock.hour,minute:i.clock.minute},elapsedTime:{hours:i.clock.elapsedHours,minutes:i.clock.elapsedMinutes},
       mapFlags:entry.flags,palette:{base:i.tone,target:i.tone,transition:0}},
       {offset:entry.spawnOffset,width:f.footprintWidth,height:f.footprintHeight},
-      {randomCursor:i.randomCursor,viewportX:camera.x*8,activeChapter:entry.headerByte14,lookupScratch:i.lookupScratch});
+      {randomCursor:i.randomCursor,viewportX:camera.x*8,activeChapter:entry.headerByte14,lookupScratch:i.lookupScratch,
+        chnaInput:i.chnaInput,savedInteractionDirection:i.savedInteractionDirection});
     const q=this.runtime.activateParty(s,i.party,player);if(q.kind==='blocked')throw new Error(q.reason);
     const world=this.runtime.seedChna(q.state,player,camera,0,{packedSweeps:true,paletteEffects:true,
       controls:{control:i.clock.control},elapsedSubtick:i.clock.elapsedSubtick,worldSubtick:i.clock.subtick,
@@ -240,6 +247,9 @@ export class OriginalGameSession{
       this.accept(this.chna!.advance());return;
     }
     if(event.kind!=='end')return;
+    if(event.returnMode==='main-loop'&&this.mode==='boot'&&this.bootIndex<4){
+      this.stop('Original boot main-loop escape not migrated');return;
+    }
     const source=this.state,req=source.pendingScript!;
     const result=this.chna!.finish();
     if(result.world.kind==='blocked'||!result.script){this.stop(result.world.reason??'Original transaction did not commit');return;}
@@ -247,6 +257,9 @@ export class OriginalGameSession{
     this.done.push({scene:req.scene,reference:req.reference,cause:req.cause});
     this.state=result.world.state;this.script=result.script;
     this.chna=undefined;this.combat=undefined;
+    if(event.returnMode==='main-loop'){
+      this.cursor=undefined;this.phaseValue='field';return;
+    }
     if(this.state.pendingScript){this.openScript();return;}
     if(this.state.fieldRegion){
       const q=this.resources.runtime.continueFieldRegion(this.state);
@@ -337,6 +350,12 @@ export class OriginalGameSession{
       }
       this.cursor=undefined;this.frames++;
     }catch(e){this.stop(e);}
+  }
+  sampleMouseButtons(buttons:number){
+    if(!Number.isInteger(buttons)||buttons<0||buttons>65535||!this.state.chnaInput)
+      throw new Error('Invalid original mouse-button sample');
+    this.state={...this.state,chnaInput:{...this.state.chnaInput,mouseButtons:buttons}};
+    if(this.chna)this.chna.sampleMouseButtons(buttons);
   }
   advance(choice?:number){
     if(!this.chna||this.phaseValue==='stopped')throw new Error('No active original script');

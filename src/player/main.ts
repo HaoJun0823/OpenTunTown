@@ -130,6 +130,25 @@ function nativePointer(e:MouseEvent){
  const r=canvas.getBoundingClientRect();
  return {x:Math.floor((e.clientX-r.left)*320/r.width),y:Math.floor((e.clientY-r.top)*200/r.height)};
 }
+let canvasPointerHeld=false;
+canvas.addEventListener('pointerdown',e=>{
+ if(!session||session.phase==='stopped')return;
+ canvasPointerHeld=true;session.sampleMouseButtons(e.buttons&7);
+});
+window.addEventListener('pointermove',e=>{
+ if(canvasPointerHeld&&session&&session.phase!=='stopped')session.sampleMouseButtons(e.buttons&7);
+});
+window.addEventListener('pointerup',e=>{
+ if(!canvasPointerHeld)return;
+ if(session&&session.phase!=='stopped')session.sampleMouseButtons(e.buttons&7);
+ canvasPointerHeld=!!(e.buttons&7);
+});
+function releaseCanvasPointer(){
+ if(canvasPointerHeld&&session&&session.phase!=='stopped')session.sampleMouseButtons(0);
+ canvasPointerHeld=false;
+}
+window.addEventListener('pointercancel',releaseCanvasPointer);
+window.addEventListener('blur',releaseCanvasPointer);
 canvas.addEventListener('click',e=>{
  if(!session)return;
  const {x,y}=nativePointer(e);

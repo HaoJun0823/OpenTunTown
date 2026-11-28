@@ -16,6 +16,8 @@ import {applyChnaPalette,createChnaPalette,type ChnaPaletteState} from './ChnaPa
 import {stepPackedMapw} from './PackedMapw.js';
 import {originalHorizontalFacingX,originalHorizontalFacing} from './OriginalHorizontalFacing.js';
 import {lookupOriginalMap,lookupOriginalPartyFirst,ORIGINAL_LOOKUP_SCRATCH_SLOT,type OriginalLookupScratch} from './OriginalEntityLookup.js';
+import {setOriginalInputMode,validateOriginalInput,originalInputBranch,type OriginalInputRegisters} from './OriginalInputRegisters.js';
+import {removeSkillSlot} from '../battle/SkillSlots.js';
 import {searchOriginalScratchPath,stepOriginalScratchPath} from './OriginalScratchPath.js';
 import {clearOriginalPath,validateOriginalPathCarrier} from './OriginalPathLeases.js';
 import {originalPoolBusy,originalPoolFree,writeOriginalPathBuffer,freeOriginalPathBuffer,resetOriginalPathPool,readOriginalPathStep,commitOriginalPathStep,type OriginalPathPool} from './OriginalPathPool.js';
@@ -79,6 +81,10 @@ export interface MapwWorldState {
   resumeProximity?:boolean;
   /** @1EEC2/@1EF34: direction of the selected actor before a manual conversation. */
   interactionFacing?:{scene:number;slot:number;id:number;direction:number};
+  /** Native 52303, written by manual contact and CHNA65. */
+  savedInteractionDirection?:number;
+  /** Native input sample and mode registers, not party controls. */
+  chnaInput?:OriginalInputRegisters;
   activeChapter?:number;
   chnaLead?:ChnaLeadPose;
   /** Live EB19 map pointers and the separately held ABC1 leader
@@ -178,6 +184,7 @@ function copy(s:MapwWorldState):MapwWorldState{
     ...(s.detachedPathSlots?{detachedPathSlots:s.detachedPathSlots.slice()}:{}),
     ...(s.pathPool?{pathPool:structuredClone(s.pathPool)}:{}),
     ...(s.lookupScratch?{lookupScratch:{...s.lookupScratch}}:{}),...(s.patches?{patches:structuredClone(s.patches)}:{}),...(s.pendingScript?{pendingScript:{...s.pendingScript}}:{}),...(s.fieldRegion?{fieldRegion:{...s.fieldRegion}}:{}),...(s.interactionFacing?{interactionFacing:{...s.interactionFacing}}:{}),
+    ...(s.chnaInput?{chnaInput:{...s.chnaInput}}:{}),
     ...(s.leader?{leader:{...s.leader}}:{}),...(s.chnaLead?{chnaLead:structuredClone(s.chnaLead)}:{}),...(s.chnaCaptions?{chnaCaptions:structuredClone(s.chnaCaptions)}:{}),...(s.chnaCamera?{chnaCamera:{...s.chnaCamera}}:{}),...(s.chnaTemporaryLead?{chnaTemporaryLead:structuredClone(s.chnaTemporaryLead)}:{}),...(s.chnaRestoredLead?{chnaRestoredLead:structuredClone(s.chnaRestoredLead)}:{}),...(s.chnaControls?{chnaControls:{...s.chnaControls}}:{}),...(s.chnaPalette?{chnaPalette:structuredClone(s.chnaPalette)}:{}),...(s.chnaParty?{chnaParty:structuredClone(s.chnaParty)}:{}),...(s.chnaAudio?{chnaAudio:structuredClone(s.chnaAudio)}:{}),...(s.chnaPresentation?{chnaPresentation:structuredClone(s.chnaPresentation)}:{})};
 }
 function blankActor(r:EntityRecord):MapwLiveActor{return {prepared:false,remainingDelay:r.field11};}
@@ -899,6 +906,31 @@ class Draft{
         else {const {r,a:live}=this.actor(from.slot);if(r.field10!==d){this.draw(from.slot,d);live.prepared=true;}}
         break;
       }
+      case 0x22:
+        // 1FE1A: three target words from base, then low transition byte.
+        if(args.length!==1||!uint(a,65535))throw new Error('Invalid original palette restore word');
+        this.state.globals.palette.target=this.state.globals.palette.base.slice() as [number,number,number];
+        this.state.globals.palette.transition=a&255;
+        this.events.push({kind:'palette',opcode:op,words:args.slice()});break;
+      case 0x65:
+        if(args.length!==1||!uint(a,65535))throw new Error('Invalid native saved direction word');
+        this.state.savedInteractionDirection=a;
+        this.events.push({kind:'control',opcode:op,words:args.slice()});break;
+      case 0x67:case 0x68:
+        if(args.length||!this.state.chnaInput)throw new Error('Explicit original input register seed required');
+        this.state.chnaInput=setOriginalInputMode(this.state.chnaInput,op===0x67);
+        this.events.push({kind:'control',opcode:op,words:[]});break;
+      case 0x73:{
+        if(args.length!==2||!uint(a,65535)||!uint(b,65535))throw new Error('Invalid original skill removal words');
+        const p=this.state.chnaParty,q=this.mapSelection(a);
+        // @212B0 -> 1FEC2 (map-only); 1D9B1[EBX] selects a
+        // skill-list pointer. Never substitute independent leader ID
+        // on lookup miss. Require the represented numeric row.
+        if(!p||q.miss||q.slot!==4&&q.slot>=p.count||p.slots[q.slot].id!==a)
+          throw new Error('Original skill removal needs bound native map-slot skill row');
+        p.slots[q.slot].skills=removeSkillSlot(p.slots[q.slot].skills,b);
+        this.events.push({kind:'party',opcode:op,id:a,slot:q.slot,words:args.slice()});break;
+      }
       case 0x60:this.clockTick('chna-60');break;
       case 0x43:this.recruit(a,b);break;
       case 0x6b:case 0x6a:case 0x66:{
@@ -1186,6 +1218,8 @@ export class MapwWorldRuntime {
         {randomCursor:state.randomCursor,activeChapter:state.activeChapter,patches:state.patches,viewportX:0});
       loaded.pathPool=resetOriginalPathPool(source.pool());
       if(state.lookupScratch)loaded.lookupScratch={...state.lookupScratch};
+      if(state.chnaInput)loaded.chnaInput={...state.chnaInput};
+      if(state.savedInteractionDirection!==undefined)loaded.savedInteractionDirection=state.savedInteractionDirection;
       if(request){loaded.pendingScript={...request};loaded.chnaLoads=(state.chnaLoads??0)+1;}
       loaded.chnaLeadHidden=!!(destination.flags&0x8000);
       loaded.chnaLead=structuredClone(state.chnaLead);delete loaded.chnaLead.cursor;
@@ -1617,6 +1651,7 @@ export class MapwWorldRuntime {
     // packed draw offset is available even without an animation pose.
     if(!a.pose&&(r.field16&0x7fff))throw new Error('Original contact pose not initialized');
     d.state.interactionFacing={scene:d.entry.id,slot,id:r.field00,direction:r.field10};
+    d.state.savedInteractionDirection=r.field10;
     d.scriptLeadDraw(23,dir);
     // @1EEC2..1EEDD and @1EE87: type5/24 record the old
     // direction but bypass the automatic turn and GF restart.
@@ -1832,6 +1867,10 @@ export class MapwWorldRuntime {
       return {matched,result:{kind:'advanced',state:d.state,events:[{kind:'party',opcode:0x61,id,words:args.slice()}],slot,opcode:0x61}};
     }catch(error){return {matched:false,result:{kind:'blocked',state,events:[],slot,opcode:0x61,reason:String(error)}};}
   }
+  chnaInputBranch(state:MapwWorldState){
+    if(!state.chnaInput)throw new Error('Original input branch needs explicit sampled registers');
+    return originalInputBranch(state.chnaInput);
+  }
   chnaPathReached(state:MapwWorldState,id:number){
     const d=new Draft(state,this.res),q=d.mapSelection(id);
     // @1FDF5 compares raw dwords even on selector miss. The scratch
@@ -1935,7 +1974,7 @@ export class MapwWorldRuntime {
   }
   /** The shared session has already applied live writes, so do not
    * diff/replay them through the legacy packed-only commit bridge. */
-  completeChna(state:MapwWorldState,activeChapter:number):MapwWorldResult{
+  completeChna(state:MapwWorldState,activeChapter:number,returnMode:'normal'|'main-loop'='normal'):MapwWorldResult{
     const slot=state.pendingScript?.slot??-1;
     try{
       if(!state.pendingScript||slot<5&&state.pendingScript.cause!=='system'&&state.pendingScript.cause!=='region')throw new Error('No suspended CHNA parent');
@@ -1943,6 +1982,16 @@ export class MapwWorldRuntime {
       const d=new Draft(state,this.res);d.state.activeChapter=activeChapter;
       // @@ does not clear native slot4. A new map load replaces it.
       delete d.state.pendingScript;
+      if(returnMode==='main-loop'){
+        // 2121C -> 127EC restores SS:ESP and jumps to the outer
+        // main loop. Do not execute the abandoned caller's facing,
+        // proximity, region-list, animation or normal-return cleanup.
+        delete d.state.resumeProximity;delete d.state.interactionFacing;
+        delete d.state.fieldRegion;delete d.state.chnaLoads;
+        d.events.push({kind:'control',opcode:0x6e,words:[]});
+        writeEntitySection(d.sec);
+        return {kind:'advanced',state:d.state,events:d.events,slot};
+      }
       const again=d.state.resumeProximity;delete d.state.resumeProximity;
       const facing=d.state.interactionFacing;delete d.state.interactionFacing;
       if(!d.state.chnaLoads&&slot>=5){
@@ -1951,7 +2000,8 @@ export class MapwWorldRuntime {
           const {r}=d.actor(slot);
           if(facing.scene!==d.entry.id||facing.slot!==slot||facing.id!==r.field00)
             throw new Error('Original interaction actor identity changed before return');
-          if(r.field08!==3&&r.field10!==facing.direction)d.draw(slot,facing.direction);
+          const saved=d.state.savedInteractionDirection??facing.direction;
+          if(r.field08!==3&&r.field10!==saved)d.draw(slot,saved);
         }else if(!d.state.pendingScript){const {r}=d.actor(slot);if(r.field08===2||r.field08===5)d.draw(slot,r.field10);}
       }
       delete d.state.chnaLoads;
@@ -1972,7 +2022,7 @@ export class MapwWorldRuntime {
     return state.randomCursor!==undefined&&this.res.randomStream?{stream:this.res.randomStream.slice(),cursor:state.randomCursor}:undefined;
   }
   create(world:SceneWorld,entryId:number,globals:MapwGlobals,leader?:MapwWorldState['leader'],
-    runtime:{randomCursor?:number;viewportX?:number;activeChapter?:number;patches?:MapwOperandPatch[];lookupScratch?:OriginalLookupScratch}={}):MapwWorldState{
+    runtime:{randomCursor?:number;viewportX?:number;activeChapter?:number;patches?:MapwOperandPatch[];lookupScratch?:OriginalLookupScratch;chnaInput?:OriginalInputRegisters;savedInteractionDirection?:number}={}):MapwWorldState{
     const e=world.entry(entryId),grid=this.res.loadGrid(e);
     if(leader){offsetToTile(grid,leader.offset);if(!uint(leader.width,255)||!uint(leader.height,255)||!leader.width||!leader.height)
       throw new Error('Invalid leader footprint');}
@@ -1981,6 +2031,8 @@ export class MapwWorldRuntime {
       new OriginalRandom(this.res.randomStream,runtime.randomCursor);
     }
     if(runtime.viewportX!==undefined&&!Number.isSafeInteger(runtime.viewportX))throw new Error('Invalid viewport X');
+    if(runtime.chnaInput)validateOriginalInput(runtime.chnaInput);
+    if(runtime.savedInteractionDirection!==undefined&&!uint(runtime.savedInteractionDirection,0xffffffff))throw new Error('Invalid native saved direction register');
     if(runtime.lookupScratch&&Object.values(runtime.lookupScratch).some(n=>!uint(n,0xffffffff)))
       throw new Error('Invalid original lookup scratch registers');
     return {...structuredClone(runtime),world:world.fork(),entryId,globals:{...structuredClone(globals),mapFlags:e.flags},

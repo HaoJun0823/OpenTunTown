@@ -6,7 +6,7 @@
     "native_md5_reported": "6b3f44c0abdf064257c606786e427b8d",
     "audited_at_batch": 113,
     "native_sha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
-    "latest_partial_review_batch": 115
+    "latest_partial_review_batch": 116
   },
   "purpose": "Batch 113 current formal execution-route audit against actual TunTown.EXE tables and Batch112 source. No complete native closure certified.",
   "counts": {
@@ -18,8 +18,8 @@
     "full_ida_function_registry": "not_available",
     "audit_status": {
       "CHNA": {
-        "partial": 98,
-        "decoded": 21
+        "partial": 106,
+        "decoded": 13
       },
       "MAPW_LIVE": {
         "partial": 33
@@ -74,7 +74,8 @@
     "No proprietary game bytecode, assets, complete disassembly or IDA database included.",
     "Audited actual formal dispatch paths and current source anchors; native complete branch closure remains pending. No I/V certified, which does not imply all existing functions are incomplete.",
     "Batch114 updated lifecycle execution routes and limitations; baseline audited at 113, all affected entries remain P. Source anchors refreshed.",
-    "Batch115 shared byte buffer/cursor, hidden slot4 and bounded slot190 path migration. P retained, source anchors refreshed."
+    "Batch115 shared byte buffer/cursor, hidden slot4 and bounded slot190 path migration. P retained, source anchors refreshed.",
+    "Batch116 adds 8 formal CHNA execution routes (106 partial, 13 decoded-only), 23 observed opcode addresses/40 scenarios, 64 synthetic only. No full native closure certified."
   ],
   "entries": [
     {
@@ -98,7 +99,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 365,
+          "line": 367,
           "anchor": "if(i.kind==='dialogue')"
         }
       ],
@@ -146,7 +147,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 833,
+          "line": 840,
           "anchor": "case 1:"
         }
       ],
@@ -196,7 +197,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 969,
+          "line": 1001,
           "anchor": "case 2:"
         }
       ],
@@ -244,7 +245,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 969,
+          "line": 1001,
           "anchor": "case 3:"
         }
       ],
@@ -292,7 +293,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 969,
+          "line": 1001,
           "anchor": "case 4:"
         }
       ],
@@ -340,7 +341,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 969,
+          "line": 1001,
           "anchor": "case 5:"
         }
       ],
@@ -388,7 +389,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 969,
+          "line": 1001,
           "anchor": "case 6:"
         }
       ],
@@ -436,7 +437,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 911,
+          "line": 943,
           "anchor": "case 7:"
         }
       ],
@@ -484,7 +485,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 911,
+          "line": 943,
           "anchor": "case 8:"
         }
       ],
@@ -532,7 +533,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -579,7 +580,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 833,
+          "line": 840,
           "anchor": "case 10:"
         }
       ],
@@ -622,7 +623,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 645,
+          "line": 666,
           "anchor": "case 0x0b:"
         }
       ],
@@ -665,7 +666,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 650,
+          "line": 671,
           "anchor": "case 0x0c:"
         }
       ],
@@ -708,7 +709,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 397,
+          "line": 399,
           "anchor": "if(i.kind==='random')"
         }
       ],
@@ -756,7 +757,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1013,
+          "line": 1045,
           "anchor": "case 0x0e:"
         }
       ],
@@ -804,7 +805,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1911,
+          "line": 1950,
           "anchor": "chnaFrame(state:"
         }
       ],
@@ -847,7 +848,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 394,
+          "line": 396,
           "anchor": "if(i.kind==='jump')"
         }
       ],
@@ -890,7 +891,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 661,
+          "line": 682,
           "anchor": "case 0x11:"
         }
       ],
@@ -940,7 +941,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1010,
+          "line": 1042,
           "anchor": "case 0x12:"
         }
       ],
@@ -988,7 +989,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1010,
+          "line": 1042,
           "anchor": "case 0x13:"
         }
       ],
@@ -1031,7 +1032,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 602,
+          "line": 623,
           "anchor": "case 0x14:"
         }
       ],
@@ -1079,7 +1080,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 840,
+          "line": 847,
           "anchor": "case 0x15:"
         }
       ],
@@ -1131,7 +1132,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 655,
+          "line": 676,
           "anchor": "case 0x16:"
         }
       ],
@@ -1179,7 +1180,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 847,
+          "line": 854,
           "anchor": "case 0x17:"
         }
       ],
@@ -1231,7 +1232,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 673,
+          "line": 694,
           "anchor": "case 0x18:"
         }
       ],
@@ -1274,7 +1275,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 673,
+          "line": 694,
           "anchor": "case 0x19:"
         }
       ],
@@ -1317,7 +1318,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 673,
+          "line": 694,
           "anchor": "case 0x1a:"
         }
       ],
@@ -1360,7 +1361,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 365,
+          "line": 367,
           "anchor": "if(i.kind==='dialogue')"
         }
       ],
@@ -1408,7 +1409,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 848,
+          "line": 855,
           "anchor": "case 0x1c:"
         }
       ],
@@ -1453,7 +1454,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 365,
+          "line": 367,
           "anchor": "if(i.kind==='dialogue')"
         }
       ],
@@ -1501,7 +1502,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1911,
+          "line": 1950,
           "anchor": "chnaFrame(state:"
         }
       ],
@@ -1546,12 +1547,12 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 446,
+          "line": 448,
           "anchor": "case 0x1f:"
         },
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 298,
+          "line": 300,
           "anchor": "beginBattle(resources"
         }
       ],
@@ -1596,7 +1597,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 385,
+          "line": 387,
           "anchor": "if(i.kind==='choice')"
         }
       ],
@@ -1639,7 +1640,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 620,
+          "line": 641,
           "anchor": "case 0x21:"
         },
         {
@@ -1697,35 +1698,40 @@
       },
       "function_start": null,
       "function_id": null,
-      "audit_status": "decoded",
+      "audit_status": "partial",
       "current_ts_implementation": [
         {
-          "path": "src/core/script/ChapterScripts.ts",
-          "line": 291,
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 909,
           "anchor": "case 0x22:"
-        },
-        {
-          "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
-          "anchor": "default:record('Decoded, not executable')"
         }
       ],
       "native_branches": [],
       "native_callees": [],
       "state_reads": [],
       "state_writes": [],
-      "legal_contexts": [],
-      "known_gaps": [
-        "No formal ScriptVM/ChnaWorldSession execution route found: palette target restore"
+      "legal_contexts": [
+        "formal shared world or VM with explicit required registers/host"
       ],
-      "verification": [],
-      "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
+      "known_gaps": [
+        "Original palette register target/transition restored; actual DAC and timing differential pending"
+      ],
+      "verification": [
+        {
+          "batch": 116,
+          "evidence": "docs/MIGRATION-116.md",
+          "witness_addresses": 1,
+          "scope": "Bounded native register/owner semantics and actual original operand diagnostics; no full native closure or DOS differential"
+        }
+      ],
+      "note": "P means formal execution route implemented with bounded native semantics; original full closure not certified.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
       "owner": "display-media",
       "static_address_observations": 1,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "no-formal-route-found"
+      "execution_route": "shared-world-command",
+      "last_review_batch": 116
     },
     {
       "key": "CHNA:0x23",
@@ -1748,7 +1754,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 404,
+          "line": 406,
           "anchor": "opcode===0x23&&"
         },
         {
@@ -1803,7 +1809,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 865,
+          "line": 872,
           "anchor": "case 0x24:"
         }
       ],
@@ -1848,7 +1854,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 508,
+          "line": 510,
           "anchor": "case 0x25:"
         },
         {
@@ -1903,7 +1909,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 911,
+          "line": 943,
           "anchor": "case 0x26:"
         }
       ],
@@ -1946,7 +1952,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 528,
+          "line": 530,
           "anchor": "case 0x27:"
         },
         {
@@ -1996,7 +2002,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 678,
+          "line": 699,
           "anchor": "case 0x28:"
         }
       ],
@@ -2044,7 +2050,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 859,
+          "line": 866,
           "anchor": "case 0x29:"
         }
       ],
@@ -2087,7 +2093,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 563,
+          "line": 565,
           "anchor": "case 0x2a:"
         }
       ],
@@ -2132,7 +2138,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 571,
+          "line": 592,
           "anchor": "case 0x2b:"
         }
       ],
@@ -2182,7 +2188,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 911,
+          "line": 943,
           "anchor": "case 0x2c:"
         }
       ],
@@ -2232,7 +2238,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 911,
+          "line": 943,
           "anchor": "case 0x2d:"
         }
       ],
@@ -2282,7 +2288,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 911,
+          "line": 943,
           "anchor": "case 0x2e:"
         }
       ],
@@ -2332,7 +2338,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 988,
+          "line": 1020,
           "anchor": "case 0x2f:"
         }
       ],
@@ -2375,7 +2381,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 723,
+          "line": 744,
           "anchor": "case 0x30:"
         }
       ],
@@ -2418,7 +2424,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 731,
+          "line": 752,
           "anchor": "case 0x31:"
         }
       ],
@@ -2461,7 +2467,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 736,
+          "line": 757,
           "anchor": "case 0x32:"
         }
       ],
@@ -2504,7 +2510,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 678,
+          "line": 699,
           "anchor": "case 0x33:"
         }
       ],
@@ -2547,7 +2553,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 739,
+          "line": 760,
           "anchor": "case 0x34:"
         }
       ],
@@ -2590,7 +2596,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 365,
+          "line": 367,
           "anchor": "if(i.kind==='dialogue')"
         }
       ],
@@ -2638,7 +2644,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 975,
+          "line": 1007,
           "anchor": "case 0x36:"
         }
       ],
@@ -2686,7 +2692,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 975,
+          "line": 1007,
           "anchor": "case 0x37:"
         }
       ],
@@ -2734,7 +2740,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 990,
+          "line": 1022,
           "anchor": "case 0x38:"
         }
       ],
@@ -2791,7 +2797,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 991,
+          "line": 1023,
           "anchor": "case 0x39:"
         }
       ],
@@ -2848,7 +2854,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 992,
+          "line": 1024,
           "anchor": "case 0x3a:"
         }
       ],
@@ -2905,7 +2911,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 993,
+          "line": 1025,
           "anchor": "case 0x3b:"
         }
       ],
@@ -2962,7 +2968,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 975,
+          "line": 1007,
           "anchor": "case 0x3c:"
         }
       ],
@@ -3010,7 +3016,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 975,
+          "line": 1007,
           "anchor": "case 0x3d:"
         }
       ],
@@ -3058,7 +3064,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 975,
+          "line": 1007,
           "anchor": "case 0x3e:"
         }
       ],
@@ -3101,7 +3107,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 575,
+          "line": 596,
           "anchor": "case 0x3f:"
         }
       ],
@@ -3144,7 +3150,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 575,
+          "line": 596,
           "anchor": "case 0x40:"
         }
       ],
@@ -3187,7 +3193,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 641,
+          "line": 662,
           "anchor": "case 0x41:"
         }
       ],
@@ -3237,7 +3243,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 975,
+          "line": 1007,
           "anchor": "case 0x42:"
         }
       ],
@@ -3285,7 +3291,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 903,
+          "line": 935,
           "anchor": "case 0x43:"
         }
       ],
@@ -3347,7 +3353,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 958,
+          "line": 990,
           "anchor": "case 0x44:"
         }
       ],
@@ -3395,7 +3401,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 911,
+          "line": 943,
           "anchor": "case 0x45:"
         }
       ],
@@ -3438,7 +3444,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 460,
+          "line": 462,
           "anchor": "case 0x46:"
         },
         {
@@ -3488,7 +3494,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 497,
+          "line": 499,
           "anchor": "case 0x47:"
         },
         {
@@ -3538,7 +3544,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 472,
+          "line": 474,
           "anchor": "case 0x48:"
         },
         {
@@ -3676,7 +3682,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 419,
+          "line": 421,
           "anchor": "opcode===0x4b&&"
         },
         {
@@ -3772,7 +3778,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 911,
+          "line": 943,
           "anchor": "case 0x4d:"
         }
       ],
@@ -3820,7 +3826,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 911,
+          "line": 943,
           "anchor": "case 0x4e:"
         }
       ],
@@ -3863,7 +3869,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 365,
+          "line": 367,
           "anchor": "if(i.kind==='dialogue')"
         }
       ],
@@ -4001,7 +4007,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 998,
+          "line": 1030,
           "anchor": "case 0x52:"
         }
       ],
@@ -4063,7 +4069,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1005,
+          "line": 1037,
           "anchor": "case 0x53:"
         }
       ],
@@ -4120,7 +4126,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 701,
+          "line": 722,
           "anchor": "case 0x54:"
         },
         {
@@ -4187,7 +4193,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 873,
+          "line": 880,
           "anchor": "case 0x55:"
         }
       ],
@@ -4244,7 +4250,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 848,
+          "line": 855,
           "anchor": "case 0x56:"
         }
       ],
@@ -4289,7 +4295,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 414,
+          "line": 416,
           "anchor": "opcode===0x57&&"
         },
         {
@@ -4344,7 +4350,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 969,
+          "line": 1001,
           "anchor": "case 0x58:"
         }
       ],
@@ -4392,7 +4398,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 969,
+          "line": 1001,
           "anchor": "case 0x59:"
         }
       ],
@@ -4440,7 +4446,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -4487,7 +4493,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -4534,7 +4540,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -4581,7 +4587,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -4623,7 +4629,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 409,
+          "line": 411,
           "anchor": "opcode===0x5e&&"
         },
         {
@@ -4721,7 +4727,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 902,
+          "line": 934,
           "anchor": "case 0x60:"
         }
       ],
@@ -4764,7 +4770,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 706,
+          "line": 727,
           "anchor": "case 0x61:"
         },
         {
@@ -4817,7 +4823,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -4864,7 +4870,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -4902,35 +4908,40 @@
       },
       "function_start": null,
       "function_id": null,
-      "audit_status": "decoded",
+      "audit_status": "partial",
       "current_ts_implementation": [
         {
-          "path": "src/core/script/ChapterScripts.ts",
-          "line": 310,
-          "anchor": "case 0x64:"
-        },
-        {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
-          "anchor": "default:record('Decoded, not executable')"
+          "line": 573,
+          "anchor": "case 0x64:"
         }
       ],
       "native_branches": [],
       "native_callees": [],
       "state_reads": [],
       "state_writes": [],
-      "legal_contexts": [],
-      "known_gaps": [
-        "No formal ScriptVM/ChnaWorldSession execution route found: audio replacement without save"
+      "legal_contexts": [
+        "formal shared world or VM with explicit required registers/host"
       ],
-      "verification": [],
-      "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
+      "known_gaps": [
+        "Ten-word replacement preserves saved array; native audio mode/driver and signed ID lookup not fully projected; no observed real witness"
+      ],
+      "verification": [
+        {
+          "batch": 116,
+          "evidence": "docs/MIGRATION-116.md",
+          "witness_addresses": 0,
+          "scope": "Bounded native register/owner semantics and actual original operand diagnostics; no full native closure or DOS differential"
+        }
+      ],
+      "note": "P means formal execution route implemented with bounded native semantics; original full closure not certified.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
       "owner": "audio",
       "static_address_observations": 0,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "no-formal-route-found"
+      "execution_route": "vm-state-or-control-event",
+      "last_review_batch": 116
     },
     {
       "key": "CHNA:0x65",
@@ -4949,35 +4960,45 @@
       },
       "function_start": null,
       "function_id": null,
-      "audit_status": "decoded",
+      "audit_status": "partial",
       "current_ts_implementation": [
         {
-          "path": "src/core/script/ChapterScripts.ts",
-          "line": 311,
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 915,
           "anchor": "case 0x65:"
         },
         {
-          "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
-          "anchor": "default:record('Decoded, not executable')"
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 2003,
+          "anchor": "const saved=d.state.savedInteractionDirection??facing.direction;"
         }
       ],
       "native_branches": [],
       "native_callees": [],
       "state_reads": [],
       "state_writes": [],
-      "legal_contexts": [],
-      "known_gaps": [
-        "No formal ScriptVM/ChnaWorldSession execution route found: saved direction register"
+      "legal_contexts": [
+        "formal shared world or VM with explicit required registers/host"
       ],
-      "verification": [],
-      "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
+      "known_gaps": [
+        "Native saved direction applied on represented manual-contact return; full global caller/hidden actor semantics pending"
+      ],
+      "verification": [
+        {
+          "batch": 116,
+          "evidence": "docs/MIGRATION-116.md",
+          "witness_addresses": 2,
+          "scope": "Bounded native register/owner semantics and actual original operand diagnostics; no full native closure or DOS differential"
+        }
+      ],
+      "note": "P means formal execution route implemented with bounded native semantics; original full closure not certified.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
       "owner": "entity-lifecycle",
       "static_address_observations": 2,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "no-formal-route-found"
+      "execution_route": "shared-world-command",
+      "last_review_batch": 116
     },
     {
       "key": "CHNA:0x66",
@@ -5005,7 +5026,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 904,
+          "line": 936,
           "anchor": "case 0x66:"
         }
       ],
@@ -5044,35 +5065,45 @@
       },
       "function_start": null,
       "function_id": null,
-      "audit_status": "decoded",
+      "audit_status": "partial",
       "current_ts_implementation": [
         {
-          "path": "src/core/script/ChapterScripts.ts",
-          "line": 313,
-          "anchor": "case 0x67:"
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 919,
+          "anchor": "case 0x67:case 0x68:"
         },
         {
-          "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
-          "anchor": "default:record('Decoded, not executable')"
+          "path": "src/core/scene/OriginalInputRegisters.ts",
+          "line": 23,
+          "anchor": "export function setOriginalInputMode"
         }
       ],
       "native_branches": [],
       "native_callees": [],
       "state_reads": [],
       "state_writes": [],
-      "legal_contexts": [],
-      "known_gaps": [
-        "No formal ScriptVM/ChnaWorldSession execution route found: input mode set"
+      "legal_contexts": [
+        "formal shared world or VM with explicit required registers/host"
       ],
-      "verification": [],
-      "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
+      "known_gaps": [
+        "Native bit1 and cursor-mode register; complete native menu/cursor input loop not migrated"
+      ],
+      "verification": [
+        {
+          "batch": 116,
+          "evidence": "docs/MIGRATION-116.md",
+          "witness_addresses": 5,
+          "scope": "Bounded native register/owner semantics and actual original operand diagnostics; no full native closure or DOS differential"
+        }
+      ],
+      "note": "P means formal execution route implemented with bounded native semantics; original full closure not certified.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
       "owner": "world-scheduler",
       "static_address_observations": 5,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "no-formal-route-found"
+      "execution_route": "shared-world-command",
+      "last_review_batch": 116
     },
     {
       "key": "CHNA:0x68",
@@ -5091,35 +5122,45 @@
       },
       "function_start": null,
       "function_id": null,
-      "audit_status": "decoded",
+      "audit_status": "partial",
       "current_ts_implementation": [
         {
-          "path": "src/core/script/ChapterScripts.ts",
-          "line": 314,
-          "anchor": "case 0x68:"
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 919,
+          "anchor": "case 0x67:case 0x68:"
         },
         {
-          "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
-          "anchor": "default:record('Decoded, not executable')"
+          "path": "src/core/scene/OriginalInputRegisters.ts",
+          "line": 23,
+          "anchor": "export function setOriginalInputMode"
         }
       ],
       "native_branches": [],
       "native_callees": [],
       "state_reads": [],
       "state_writes": [],
-      "legal_contexts": [],
-      "known_gaps": [
-        "No formal ScriptVM/ChnaWorldSession execution route found: input mode clear"
+      "legal_contexts": [
+        "formal shared world or VM with explicit required registers/host"
       ],
-      "verification": [],
-      "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
+      "known_gaps": [
+        "Native bit1 and cursor-mode register; complete native menu/cursor input loop not migrated"
+      ],
+      "verification": [
+        {
+          "batch": 116,
+          "evidence": "docs/MIGRATION-116.md",
+          "witness_addresses": 4,
+          "scope": "Bounded native register/owner semantics and actual original operand diagnostics; no full native closure or DOS differential"
+        }
+      ],
+      "note": "P means formal execution route implemented with bounded native semantics; original full closure not certified.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
       "owner": "world-scheduler",
       "static_address_observations": 4,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "no-formal-route-found"
+      "execution_route": "shared-world-command",
+      "last_review_batch": 116
     },
     {
       "key": "CHNA:0x69",
@@ -5138,35 +5179,50 @@
       },
       "function_start": null,
       "function_id": null,
-      "audit_status": "decoded",
+      "audit_status": "partial",
       "current_ts_implementation": [
         {
-          "path": "src/core/script/ChapterScripts.ts",
-          "line": 315,
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 580,
           "anchor": "case 0x69:"
         },
         {
-          "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
-          "anchor": "default:record('Decoded, not executable')"
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 288,
+          "anchor": "inputBranch:()=>"
+        },
+        {
+          "path": "src/core/scene/OriginalInputRegisters.ts",
+          "line": 20,
+          "anchor": "export function originalInputBranch"
         }
       ],
       "native_branches": [],
       "native_callees": [],
       "state_reads": [],
       "state_writes": [],
-      "legal_contexts": [],
-      "known_gaps": [
-        "No formal ScriptVM/ChnaWorldSession execution route found: input-state conditional branch"
+      "legal_contexts": [
+        "formal shared world or VM with explicit required registers/host"
       ],
-      "verification": [],
-      "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
+      "known_gaps": [
+        "Exact branch on explicit 575FD/57699; formal host samples canvas buttons; original menu latch owner, BIOS polling/hold timing incomplete"
+      ],
+      "verification": [
+        {
+          "batch": 116,
+          "evidence": "docs/MIGRATION-116.md",
+          "witness_addresses": 8,
+          "scope": "Bounded native register/owner semantics and actual original operand diagnostics; no full native closure or DOS differential"
+        }
+      ],
+      "note": "P means formal execution route implemented with bounded native semantics; original full closure not certified.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
       "owner": "world-scheduler",
       "static_address_observations": 8,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "no-formal-route-found"
+      "execution_route": "vm-state-or-control-event",
+      "last_review_batch": 116
     },
     {
       "key": "CHNA:0x6A",
@@ -5194,7 +5250,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 904,
+          "line": 936,
           "anchor": "case 0x6a:"
         }
       ],
@@ -5242,7 +5298,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 904,
+          "line": 936,
           "anchor": "case 0x6b:"
         }
       ],
@@ -5285,7 +5341,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 365,
+          "line": 367,
           "anchor": "if(i.kind==='dialogue')"
         }
       ],
@@ -5335,7 +5391,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -5373,35 +5429,50 @@
       },
       "function_start": null,
       "function_id": null,
-      "audit_status": "decoded",
+      "audit_status": "partial",
       "current_ts_implementation": [
         {
-          "path": "src/core/script/ChapterScripts.ts",
-          "line": 318,
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 586,
           "anchor": "case 0x6e:"
         },
         {
-          "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
-          "anchor": "default:record('Decoded, not executable')"
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 1985,
+          "anchor": "if(returnMode==='main-loop'){"
+        },
+        {
+          "path": "src/core/scene/OriginalGame.ts",
+          "line": 260,
+          "anchor": "if(event.returnMode==='main-loop'){"
         }
       ],
       "native_branches": [],
       "native_callees": [],
       "state_reads": [],
       "state_writes": [],
-      "legal_contexts": [],
-      "known_gaps": [
-        "No formal ScriptVM/ChnaWorldSession execution route found: script-stack exit to main loop"
+      "legal_contexts": [
+        "formal shared world or VM with explicit required registers/host"
       ],
-      "verification": [],
-      "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
+      "known_gaps": [
+        "Nonreturning main-loop escape in field owner; boot, active combat, mounted temporary lead and full native main-loop registers/timing pending"
+      ],
+      "verification": [
+        {
+          "batch": 116,
+          "evidence": "docs/MIGRATION-116.md",
+          "witness_addresses": 2,
+          "scope": "Bounded native register/owner semantics and actual original operand diagnostics; no full native closure or DOS differential"
+        }
+      ],
+      "note": "P means formal execution route implemented with bounded native semantics; original full closure not certified.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
       "owner": "script-vm",
       "static_address_observations": 2,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "no-formal-route-found"
+      "execution_route": "vm-state-or-control-event",
+      "last_review_batch": 116
     },
     {
       "key": "CHNA:0x6F",
@@ -5429,7 +5500,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -5476,7 +5547,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -5523,7 +5594,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -5570,7 +5641,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -5608,35 +5679,45 @@
       },
       "function_start": null,
       "function_id": null,
-      "audit_status": "decoded",
+      "audit_status": "partial",
       "current_ts_implementation": [
         {
-          "path": "src/core/script/ChapterScripts.ts",
-          "line": 322,
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 923,
           "anchor": "case 0x73:"
         },
         {
-          "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
-          "anchor": "default:record('Decoded, not executable')"
+          "path": "src/core/battle/SkillSlots.ts",
+          "line": 15,
+          "anchor": "export function removeSkillSlot"
         }
       ],
       "native_branches": [],
       "native_callees": [],
       "state_reads": [],
       "state_writes": [],
-      "legal_contexts": [],
-      "known_gaps": [
-        "No formal ScriptVM/ChnaWorldSession execution route found: skill removal"
+      "legal_contexts": [
+        "formal shared world or VM with explicit required registers/host"
       ],
-      "verification": [],
-      "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
+      "known_gaps": [
+        "Map-first bound numeric rows, first matching ID and shifts until 0/6; raw aliased pointers, absent ID, nonparty row and out-of-row memory pending"
+      ],
+      "verification": [
+        {
+          "batch": 116,
+          "evidence": "docs/MIGRATION-116.md",
+          "witness_addresses": 1,
+          "scope": "Bounded native register/owner semantics and actual original operand diagnostics; no full native closure or DOS differential"
+        }
+      ],
+      "note": "P means formal execution route implemented with bounded native semantics; original full closure not certified.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
       "owner": "economy-party",
       "static_address_observations": 1,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "no-formal-route-found"
+      "execution_route": "shared-world-command",
+      "last_review_batch": 116
     },
     {
       "key": "CHNA:0x74",
@@ -5664,7 +5745,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -5706,7 +5787,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 519,
+          "line": 521,
           "anchor": "case 0x75:"
         }
       ],
@@ -5751,7 +5832,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 519,
+          "line": 521,
           "anchor": "case 0x76:"
         }
       ],
@@ -5886,7 +5967,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2035,
+          "line": 2087,
           "anchor": "case 2:"
         }
       ],
@@ -5931,7 +6012,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2036,
+          "line": 2088,
           "anchor": "case 3:"
         }
       ],
@@ -6127,7 +6208,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2037,
+          "line": 2089,
           "anchor": "case 7:"
         }
       ],
@@ -6276,7 +6357,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2038,
+          "line": 2090,
           "anchor": "case 10:"
         }
       ],
@@ -6323,7 +6404,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2039,
+          "line": 2091,
           "anchor": "case 11:"
         }
       ],
@@ -6382,7 +6463,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2040,
+          "line": 2092,
           "anchor": "case 12:"
         }
       ],
@@ -6427,7 +6508,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2050,
+          "line": 2102,
           "anchor": "case 13:"
         }
       ],
@@ -6571,7 +6652,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2051,
+          "line": 2103,
           "anchor": "case 16:"
         }
       ],
@@ -6630,7 +6711,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2052,
+          "line": 2104,
           "anchor": "case 17:"
         }
       ],
@@ -6677,7 +6758,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2053,
+          "line": 2105,
           "anchor": "case 18:"
         }
       ],
@@ -6725,7 +6806,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2064,
+          "line": 2116,
           "anchor": "case 19:"
         }
       ],
@@ -7054,7 +7135,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2064,
+          "line": 2116,
           "anchor": "case 26:"
         }
       ],
@@ -7113,7 +7194,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2065,
+          "line": 2117,
           "anchor": "case 27:"
         }
       ],
@@ -7158,7 +7239,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2066,
+          "line": 2118,
           "anchor": "case 28:"
         }
       ],
@@ -7212,7 +7293,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2067,
+          "line": 2119,
           "anchor": "case 29:"
         }
       ],
@@ -7259,7 +7340,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2068,
+          "line": 2120,
           "anchor": "case 30:"
         }
       ],
@@ -7306,7 +7387,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2069,
+          "line": 2121,
           "anchor": "case 31:"
         }
       ],
@@ -7353,7 +7434,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2040,
+          "line": 2092,
           "anchor": "case 32:"
         }
       ],

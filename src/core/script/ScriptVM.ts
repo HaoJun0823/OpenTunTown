@@ -60,7 +60,7 @@ export type VMEvent =
   | {kind:'movie';archive:number;start:number;count:number;nextFrame:number;remaining:number}
   | {kind:'map-image';archive:number;start:number;count:number;nextFrame:number;remaining:number}
   | {kind:'battle';encounterId:number;returnScript:number;special:boolean;sceneId?:number}
-  | {kind:'end';state:ScriptState;previewOnly?:true}
+  | {kind:'end';state:ScriptState;previewOnly?:true;returnMode?:'main-loop'}
   | {kind:'stopped';reason:string};
 export interface ChnaWorldService{
   command(opcode:number,args:number[],state:ScriptState,randomCursor?:number):string|undefined;
@@ -75,6 +75,8 @@ export interface ChnaWorldService{
   frame(update:boolean,state:ScriptState,randomCursor?:number):{flags:number[];variables:number[];randomCursor?:number};
   cameraValue(axis:'x'|'y'):number;
   pathReached?(id:number):boolean;
+  inputBranch?():boolean;
+  exitMainLoop?():void;
   replaceEquipment?(args:number[],state:ScriptState,randomCursor?:number):boolean;
   dismissFollower?(id:number,state:ScriptState,randomCursor?:number):ScriptState['inventory'];
   audioChanged?(opcode:number,state:ScriptState):void;
@@ -567,6 +569,25 @@ export class ScriptVM {
             state.audio={current:i.operands.slice(),saved:old?.slice()};
             this.options.worldService?.audioChanged?.(opcode,this.snapshot);
             record('Audio configuration stored (playback not migrated)');break;
+          }
+          case 0x64:{
+            // @20179 enters the same configuration writer as 2A,
+            // skipping the ten-dword save at @20164.
+            state.audio={current:i.operands.slice(),saved:state.audio?.saved?.slice()};
+            this.options.worldService?.audioChanged?.(opcode,this.snapshot);
+            record('Replace audio configuration without saving (no playback)');break;
+          }
+          case 0x69:{
+            const service=this.options.worldService;
+            if(!service?.inputBranch)return this.stop('Original input branch requires explicit sampled registers');
+            const yes=service.inputBranch();
+            record('Original input branch: '+yes);if(yes)this.jump(a);break;
+          }
+          case 0x6e:{
+            if(!this.options.worldService?.exitMainLoop)return this.stop('Original main-loop escape needs owning host');
+            this.options.worldService.exitMainLoop();
+            record('Original nonreturning main-loop escape');
+            return this.pending={kind:'end',state:this.snapshot,returnMode:'main-loop',...(this.preview?{previewOnly:true}:{})};
           }
           case 0x2b:{
             if(!state.audio?.saved){record('Missing prior audio configuration');return this.stop('Audio restore requires prior configuration');}

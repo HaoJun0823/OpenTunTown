@@ -21,6 +21,20 @@ function vm(blocks:Uint8Array[],state=createScriptState(1000),instructionLimit=1
 }
 const END=0x4040;
 describe('Original CHNA VM subset',()=>{
+  it('64 replaces the ten audio words without modifying the saved 2A state',()=>{
+    const a=[1,2,3,4,5,6,7,8,9,10],b=[11,12,13,14,15,16,17,18,19,20],c=[21,22,23,24,25,26,27,28,29,30];
+    const state={...createScriptState(),audio:{current:a,saved:c}};
+    const m=vm([words(0x64,...b,0x4040)],state);
+    expect(m.run().kind).toBe('end');expect(m.snapshot.audio).toEqual({current:b,saved:c});
+    expect(state.audio).toEqual({current:a,saved:c});
+    const restored=vm([words(0x64,...b,0x2b,0x4040)],state);
+    expect(restored.run().kind).toBe('end');expect(restored.snapshot.audio).toEqual({current:c,saved:c});
+    expect(vm([words(0x64,...b,0x4040)]).run().kind).toBe('end');
+  });
+  it('does not infer an input sample or owner for main-loop exit in a standalone VM',()=>{
+    expect(vm([words(0x69,0,END)]).run().kind).toBe('stopped');
+    expect(vm([words(0x6e,END)]).run().kind).toBe('stopped');
+  });
   it('spends money once and commits only after script end',()=>{
     const initial=createScriptState(450),machine=vm([words(0x31,450,1,END),words(END)],initial);
     const event=machine.run();

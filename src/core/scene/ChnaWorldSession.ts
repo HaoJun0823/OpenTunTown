@@ -5,7 +5,7 @@ import {ChnaBattleSession,type SharedBattleResources,type OrdinaryVictoryPlan,ty
 import {ScriptVM,cloneScriptState,type ScriptState,type VMEvent,type ChnaWorldService} from '../script/ScriptVM.js';
 import {resolveScriptId,type ChapterScripts} from '../script/ChapterScripts.js';
 import {MapwWorldRuntime,type MapwWorldState,type MapwWorldEvent,type MapwWorldResult,type ChnaLeadPose} from './MapwWorldRuntime.js';
-export const CHNA_SHARED_OPS=Object.freeze([1,10,0x15,0x17,0x1c,0x56,0x24,0x29,0x55,0x12,0x13,0x0e,0x0f,0x1e,0x38,0x39,0x3a,0x3b,0x52,0x53,0x36,0x37,0x3c,0x3d,0x3e,0x42,0x2f,2,3,4,5,6,0x58,0x59,0x43,0x6b,0x6a,0x66,7,8,0x44,0x45,0x4d,0x4e,0x26,0x2c,0x2d,0x2e,0x60]);
+export const CHNA_SHARED_OPS=Object.freeze([1,10,0x15,0x17,0x1c,0x56,0x24,0x29,0x55,0x12,0x13,0x0e,0x0f,0x1e,0x38,0x39,0x3a,0x3b,0x52,0x53,0x36,0x37,0x3c,0x3d,0x3e,0x42,0x2f,2,3,4,5,6,0x58,0x59,0x43,0x6b,0x6a,0x66,7,8,0x44,0x45,0x4d,0x4e,0x26,0x2c,0x2d,0x2e,0x60,0x22,0x65,0x67,0x68,0x73]);
 /** One isolated world draft through all supported CHNA operations.
  * No legacy SceneScriptDraft fallback. The complete original script
  * must terminate before the host obtains a committed world. */
@@ -285,6 +285,8 @@ export class ChnaWorldSession{
         const q=runtime.chnaReplaceEquipment(sync(s,rng),args);accept(q.result);return q.matched;
       },
       pathReached:id=>runtime.chnaPathReached(this.staged,id),
+      inputBranch:()=>{requireRestored();return runtime.chnaInputBranch(this.staged);},
+      exitMainLoop:()=>{requireRestored();if(this.staged.chnaTemporaryLead)throw new Error('Original main-loop escape with mounted temporary lead not migrated');},
       cameraValue:axis=>{if(!this.staged.chnaCamera)throw new Error('CHNA camera seed required');return this.staged.chnaCamera[axis];}
     };
     const entry=source.world.entry(source.entryId),address=resolveScriptId(request.reference,entry.headerByte14,source.activeChapter);
@@ -311,6 +313,14 @@ export class ChnaWorldSession{
     return b;
   }
   resumeBattle(){return this.machine.resumeSharedBattle();}
+  /** Explicit host sample: BIOS mouse-button word, not a dialogue
+   * acknowledgment or a synthetic result. Menu latch remains the
+   * initialized/explicit native register until its UI owner migrates. */
+  sampleMouseButtons(buttons:number){
+    if(this.committed||!Number.isInteger(buttons)||buttons<0||buttons>65535||!this.staged.chnaInput)
+      throw new Error('Invalid original script mouse-button sample');
+    this.staged={...this.staged,chnaInput:{...this.staged.chnaInput,mouseButtons:buttons}};
+  }
   run(){return this.machine.run();}
   advance(){return this.machine.advance();}
   choose(index:number){return this.machine.choose(index);}
@@ -330,7 +340,7 @@ export class ChnaWorldSession{
     // do not assert audio driver playback or renderer completion.
     const s=this.machine.snapshot;
     const q=this.runtime.completeChna({...this.staged,globals:{...this.staged.globals,flags:s.flags.slice(),variables:s.variables.slice()},
-      ...(this.machine.randomCursor===undefined?{}:{randomCursor:this.machine.randomCursor})},this.machine.activeChapter);
+      ...(this.machine.randomCursor===undefined?{}:{randomCursor:this.machine.randomCursor})},this.machine.activeChapter,this.machine.event.returnMode??'normal');
     if(q.kind==='blocked')return {world:{...q,state:this.source}};
     this.committed=true;return {world:q,script:s};
   }

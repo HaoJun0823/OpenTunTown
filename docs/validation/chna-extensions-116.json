@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "92ca09f6f79a56ac5549bda561fa76d69ff98181",
+  "native_sha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+  "scope": "Batch116 CHNA register/control-flow/skill extensions. Original operand diagnostics, not DOS differential or natural campaign.",
+  "opcode_routes": {
+    "CHNA": {
+      "partial": 106,
+      "decoded": 13
+    },
+    "MAPW_LIVE": {
+      "partial": 33
+    },
+    "MAPW_PACKED": {
+      "partial": 33
+    }
+  },
+  "extension_witnesses": {
+    "scope": "Distinct opcode addresses discovered by all CHNA directory graphs; original operands with explicit diagnostic world/branch/skill seeds. No natural reachability, DOS differential or complete script claim. 09/64 no observed witness; 64 synthetic tests only.",
+    "witnesses": 23,
+    "scenarios": 40,
+    "byOpcode": {
+      "34": 1,
+      "101": 2,
+      "103": 5,
+      "104": 4,
+      "105": 8,
+      "110": 2,
+      "115": 1
+    },
+    "results": [
+      {
+        "chapter": 2,
+        "offset": 3794,
+        "opcode": 34,
+        "scenarios": [
+          "palette words"
+        ]
+      },
+      {
+        "chapter": 2,
+        "offset": 49529,
+        "opcode": 101,
+        "scenarios": [
+          "saved direction"
+        ]
+      },
+      {
+        "chapter": 2,
+        "offset": 53025,
+        "opcode": 101,
+        "scenarios": [
+          "saved direction"
+        ]
+      },
+      {
+        "chapter": 9,
+        "offset": 4588,
+        "opcode": 103,
+        "scenarios": [
+          "mode set/clear"
+        ]
+      },
+      {
+        "chapter": 9,
+        "offset": 4746,
+        "opcode": 103,
+        "scenarios": [
+          "mode set/clear"
+        ]
+      },
+      {
+        "chapter": 12,
+        "offset": 3676,
+        "opcode": 103,
+        "scenarios": [
+          "mode set/clear"
+        ]
+      },
+      {
+        "chapter": 14,
+        "offset": 20338,
+        "opcode": 103,
+        "scenarios": [
+          "mode set/clear"
+        ]
+      },
+      {
+        "chapter": 15,
+        "offset": 51001,
+        "opcode": 103,
+        "scenarios": [
+          "mode set/clear"
+        ]
+      },
+      {
+        "chapter": 9,
+        "offset": 4690,
+        "opcode": 104,
+        "scenarios": [
+          "mode set/clear"
+        ]
+      },
+      {
+        "chapter": 9,
+        "offset": 4902,
+        "opcode": 104,
+        "scenarios": [
+          "mode set/clear"
+        ]
+      },
+      {
+        "chapter": 12,
+        "offset": 5536,
+        "opcode": 104,
+        "scenarios": [
+          "mode set/clear"
+        ]
+      },
+      {
+        "chapter": 14,
+        "offset": 26350,
+        "opcode": 104,
+        "scenarios": [
+          "mode set/clear"
+        ]
+      },
+      {
+        "chapter": 9,
+        "offset": 4718,
+        "opcode": 105,
+        "scenarios": [
+          "branch 0/0",
+          "branch 1/0",
+          "branch 0/1"
+        ]
+      },
+      {
+        "chapter": 9,
+        "offset": 4730,
+        "opcode": 105,
+        "scenarios": [
+          "branch 0/0",
+          "branch 1/0",
+          "branch 0/1"
+        ]
+      },
+      {
+        "chapter": 9,
+        "offset": 5162,
+        "opcode": 105,
+        "scenarios": [
+          "branch 0/0",
+          "branch 1/0",
+          "branch 0/1"
+        ]
+      },
+      {
+        "chapter": 9,
+        "offset": 5190,
+        "opcode": 105,
+        "scenarios": [
+          "branch 0/0",
+          "branch 1/0",
+          "branch 0/1"
+        ]
+      },
+      {
+        "chapter": 9,
+        "offset": 5218,
+        "opcode": 105,
+        "scenarios": [
+          "branch 0/0",
+          "branch 1/0",
+          "branch 0/1"
+        ]
+      },
+      {
+        "chapter": 9,
+        "offset": 5246,
+        "opcode": 105,
+        "scenarios": [
+          "branch 0/0",
+          "branch 1/0",
+          "branch 0/1"
+        ]
+      },
+      {
+        "chapter": 9,
+        "offset": 5274,
+        "opcode": 105,
+        "scenarios": [
+          "branch 0/0",
+          "branch 1/0",
+          "branch 0/1"
+        ]
+      },
+      {
+        "chapter": 9,
+        "offset": 5302,
+        "opcode": 105,
+        "scenarios": [
+          "branch 0/0",
+          "branch 1/0",
+          "branch 0/1"
+        ]
+      },
+      {
+        "chapter": 1,
+        "offset": 9439,
+        "opcode": 110,
+        "scenarios": [
+          "main-loop escape"
+        ]
+      },
+      {
+        "chapter": 15,
+        "offset": 55176,
+        "opcode": 110,
+        "scenarios": [
+          "main-loop escape"
+        ]
+      },
+      {
+        "chapter": 14,
+        "offset": 21060,
+        "opcode": 115,
+        "scenarios": [
+          "mounted skill row",
+          "hidden skill row"
+        ]
+      }
+    ]
+  },
+  "static": {
+    "roots": 1469,
+    "complete": 1469,
+    "unique_instruction_addresses": 58006,
+    "observed_opcodes": 116
+  },
+  "shared_fixed": {
+    "rows": 415,
+    "shared": {
+      "stopped": 21,
+      "end": 344,
+      "battle": 48,
+      "event-limit": 2
+    },
+    "committed": 344,
+    "stopReasons": {
+      "Original media state seed required for 0x76": 1,
+      "Error: Error: Original CHNA path actor lookup miss: 435 (slot190 registers not seeded)": 6,
+      "Original base controls require explicit scope": 4,
+      "event-limit": 2,
+      "Error: Error: CHNA facing lookup fallback not migrated: slot190 registers not seeded": 1,
+      "Error: Error: Original CHNA path actor lookup miss: 566 (slot190 registers not seeded)": 4,
+      "Error: Error: Original CHNA path actor lookup miss: 26 (slot190 registers not seeded)": 2,
+      "Opcode 0x57 decoded but execution is not implemented": 2,
+      "Error: Error: Original CHNA path actor lookup miss: 551 (slot190 registers not seeded)": 1
+    }
+  },
+  "shared_fixed_pristine_scratch_input": {
+    "rows": 415,
+    "shared": {
+      "stopped": 21,
+      "end": 344,
+      "battle": 48,
+      "event-limit": 2
+    },
+    "committed": 344,
+    "stopReasons": {
+      "Original media state seed required for 0x76": 1,
+      "Error: Error: Original slot190 raw search origin outside decoded map": 14,
+      "Original base controls require explicit scope": 4,
+      "event-limit": 2,
+      "Opcode 0x57 decoded but execution is not implemented": 2
+    }
+  },
+  "formal_world": {
+    "headers": 621,
+    "entries": 1495,
+    "counts": {
+      "field": 322,
+      "not-applicable": 295,
+      "stopped": 3,
+      "paused": 1
+    },
+    "scope": "Formal OriginalGameSession diagnosticRoom; one original entry per unique MAPA header; skip non-field preconditions; idle then right, <=64 dialogue/wait acknowledgements per input; no save, task, position, battle outcome or RNG injection; choices and battles left paused. No natural reachability, all alias spawns, or DOS equivalence claim."
+  },
+  "battle": {
+    "fixed": 47,
+    "committed": 47,
+    "direct": 3,
+    "growth": 2,
+    "mixed": 2
+  },
+  "packed": {
+    "callbacks": 114,
+    "instructions": 37085,
+    "opcodes": {
+      "0": 2648,
+      "1": 15,
+      "2": 530,
+      "3": 8606,
+      "4": 717,
+      "6": 1396,
+      "7": 8251,
+      "8": 952,
+      "9": 2684,
+      "10": 22,
+      "11": 370,
+      "12": 4509,
+      "13": 1582,
+      "14": 338,
+      "15": 807,
+      "16": 141,
+      "24": 51,
+      "32": 3466
+    }
+  },
+  "core_tests": 736,
+  "architecture": {
+    "imports": 967,
+    "violations": 0
+  },
+  "remaining": [
+    "13 CHNA decoded-only entries. 164 -> 172 total partial execution entries across all three dispatch tables; no complete native closure certified.",
+    "Input menu latch owner and native polling/timing not complete; 6E boot/combat/mounted temporary contexts bounded; 73 raw pointer aliases/row memory pending.",
+    "14 slot190 origin cases, 4 base-control scopes, 2 movie owner, 1 media state seed and 2 event-budget cases remain in fixed cohort.",
+    "Standard Vite/Vitest blocked. Full IDA export and DOS differential unavailable. No full natural campaign rerun."
+  ],
+  "browser": {
+    "exit": 0,
+    "pageerrors": [],
+    "network": [],
+    "verifier": "tools/verify-engine-browser-110.py",
+    "panel_sha256": "084916bd2831a5962c595ac0abfbce96314544648db961d1011bacf323cf13d4"
+  }
+}

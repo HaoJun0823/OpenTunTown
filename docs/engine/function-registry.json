@@ -12,6 +12,30 @@
   },
   "entries": [
     {
+      "entry_address": "0x127EC",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 1985,
+          "anchor": "if(returnMode==='main-loop'){"
+        },
+        {
+          "path": "src/core/scene/OriginalGame.ts",
+          "line": 260,
+          "anchor": "if(event.returnMode==='main-loop'){"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-116.md"
+      ],
+      "meaning": "Restore saved SS:ESP and jump to outer main loop; nonreturning CHNA escape"
+    },
+    {
       "entry_address": "0x147ED",
       "entry_kind": "documented-native-entry",
       "ida_function_start": null,
@@ -66,7 +90,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -203,7 +227,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2035,
+          "line": 2087,
           "anchor": "case 2:"
         }
       ],
@@ -263,7 +287,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2037,
+          "line": 2089,
           "anchor": "case 7:"
         },
         {
@@ -341,7 +365,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2038,
+          "line": 2090,
           "anchor": "case 10:"
         }
       ],
@@ -361,7 +385,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2039,
+          "line": 2091,
           "anchor": "case 11:"
         }
       ],
@@ -381,7 +405,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2050,
+          "line": 2102,
           "anchor": "case 13:"
         },
         {
@@ -447,7 +471,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2051,
+          "line": 2103,
           "anchor": "case 16:"
         }
       ],
@@ -467,7 +491,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2052,
+          "line": 2104,
           "anchor": "case 17:"
         }
       ],
@@ -487,7 +511,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2053,
+          "line": 2105,
           "anchor": "case 18:"
         }
       ],
@@ -507,7 +531,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2064,
+          "line": 2116,
           "anchor": "case 19:"
         }
       ],
@@ -527,7 +551,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2064,
+          "line": 2116,
           "anchor": "case 26:"
         }
       ],
@@ -667,7 +691,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2065,
+          "line": 2117,
           "anchor": "case 27:"
         }
       ],
@@ -687,7 +711,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2066,
+          "line": 2118,
           "anchor": "case 28:"
         }
       ],
@@ -707,7 +731,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2067,
+          "line": 2119,
           "anchor": "case 29:"
         }
       ],
@@ -727,7 +751,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2068,
+          "line": 2120,
           "anchor": "case 30:"
         }
       ],
@@ -747,7 +771,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2069,
+          "line": 2121,
           "anchor": "case 31:"
         }
       ],
@@ -767,7 +791,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2040,
+          "line": 2092,
           "anchor": "case 32:"
         }
       ],
@@ -787,7 +811,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2040,
+          "line": 2092,
           "anchor": "case 12:"
         }
       ],
@@ -807,7 +831,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2036,
+          "line": 2088,
           "anchor": "case 3:"
         }
       ],
@@ -1438,7 +1462,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 365,
+          "line": 367,
           "anchor": "if(i.kind==='dialogue')"
         }
       ],
@@ -1463,7 +1487,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 833,
+          "line": 840,
           "anchor": "case 1:"
         }
       ],
@@ -1488,7 +1512,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 969,
+          "line": 1001,
           "anchor": "case 2:"
         }
       ],
@@ -1513,7 +1537,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 969,
+          "line": 1001,
           "anchor": "case 3:"
         }
       ],
@@ -1538,7 +1562,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 969,
+          "line": 1001,
           "anchor": "case 4:"
         }
       ],
@@ -1563,7 +1587,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 969,
+          "line": 1001,
           "anchor": "case 5:"
         }
       ],
@@ -1588,7 +1612,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 969,
+          "line": 1001,
           "anchor": "case 6:"
         }
       ],
@@ -1613,7 +1637,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 911,
+          "line": 943,
           "anchor": "case 7:"
         }
       ],
@@ -1638,7 +1662,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 911,
+          "line": 943,
           "anchor": "case 8:"
         }
       ],
@@ -1663,7 +1687,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -1688,7 +1712,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 833,
+          "line": 840,
           "anchor": "case 10:"
         }
       ],
@@ -1708,7 +1732,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 645,
+          "line": 666,
           "anchor": "case 0x0b:"
         }
       ],
@@ -1728,7 +1752,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 650,
+          "line": 671,
           "anchor": "case 0x0c:"
         }
       ],
@@ -1748,7 +1772,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 397,
+          "line": 399,
           "anchor": "if(i.kind==='random')"
         }
       ],
@@ -1768,7 +1792,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 394,
+          "line": 396,
           "anchor": "if(i.kind==='jump')"
         }
       ],
@@ -1793,7 +1817,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1013,
+          "line": 1045,
           "anchor": "case 0x0e:"
         }
       ],
@@ -1818,7 +1842,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1911,
+          "line": 1950,
           "anchor": "chnaFrame(state:"
         }
       ],
@@ -1838,7 +1862,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 661,
+          "line": 682,
           "anchor": "case 0x11:"
         }
       ],
@@ -1863,7 +1887,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1010,
+          "line": 1042,
           "anchor": "case 0x12:"
         }
       ],
@@ -1888,7 +1912,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1010,
+          "line": 1042,
           "anchor": "case 0x13:"
         }
       ],
@@ -1908,7 +1932,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 602,
+          "line": 623,
           "anchor": "case 0x14:"
         }
       ],
@@ -1933,7 +1957,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 840,
+          "line": 847,
           "anchor": "case 0x15:"
         }
       ],
@@ -1983,7 +2007,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 655,
+          "line": 676,
           "anchor": "case 0x16:"
         }
       ],
@@ -2008,7 +2032,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 847,
+          "line": 854,
           "anchor": "case 0x17:"
         },
         {
@@ -2034,7 +2058,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 673,
+          "line": 694,
           "anchor": "case 0x18:"
         }
       ],
@@ -2054,7 +2078,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 673,
+          "line": 694,
           "anchor": "case 0x19:"
         }
       ],
@@ -2074,7 +2098,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 673,
+          "line": 694,
           "anchor": "case 0x1a:"
         }
       ],
@@ -2094,7 +2118,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 365,
+          "line": 367,
           "anchor": "if(i.kind==='dialogue')"
         }
       ],
@@ -2119,7 +2143,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 848,
+          "line": 855,
           "anchor": "case 0x1c:"
         }
       ],
@@ -2165,7 +2189,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 365,
+          "line": 367,
           "anchor": "if(i.kind==='dialogue')"
         }
       ],
@@ -2190,7 +2214,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1911,
+          "line": 1950,
           "anchor": "chnaFrame(state:"
         }
       ],
@@ -2210,12 +2234,12 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 446,
+          "line": 448,
           "anchor": "case 0x1f:"
         },
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 298,
+          "line": 300,
           "anchor": "beginBattle(resources"
         }
       ],
@@ -2235,7 +2259,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 385,
+          "line": 387,
           "anchor": "if(i.kind==='choice')"
         }
       ],
@@ -2255,7 +2279,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 620,
+          "line": 641,
           "anchor": "case 0x21:"
         },
         {
@@ -2287,13 +2311,20 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 909,
+          "anchor": "case 0x22:"
         }
       ],
       "evidence": [
-        "docs/formats/CHNA_OPCODES.md"
-      ]
+        "docs/formats/CHNA_OPCODES.md",
+        "docs/MIGRATION-116.md"
+      ],
+      "last_review_batch": 116
     },
     {
       "entry_address": "0x1FE46",
@@ -2307,7 +2338,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 404,
+          "line": 406,
           "anchor": "opcode===0x23&&"
         },
         {
@@ -2367,7 +2398,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 865,
+          "line": 872,
           "anchor": "case 0x24:"
         }
       ],
@@ -2387,7 +2418,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 508,
+          "line": 510,
           "anchor": "case 0x25:"
         },
         {
@@ -2417,7 +2448,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 911,
+          "line": 943,
           "anchor": "case 0x26:"
         }
       ],
@@ -2437,7 +2468,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 528,
+          "line": 530,
           "anchor": "case 0x27:"
         },
         {
@@ -2462,7 +2493,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 678,
+          "line": 699,
           "anchor": "case 0x28:"
         }
       ],
@@ -2487,7 +2518,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 859,
+          "line": 866,
           "anchor": "case 0x29:"
         }
       ],
@@ -2507,7 +2538,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 563,
+          "line": 565,
           "anchor": "case 0x2a:"
         }
       ],
@@ -2532,13 +2563,20 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 573,
+          "anchor": "case 0x64:"
         }
       ],
       "evidence": [
-        "docs/formats/CHNA_OPCODES.md"
-      ]
+        "docs/formats/CHNA_OPCODES.md",
+        "docs/MIGRATION-116.md"
+      ],
+      "last_review_batch": 116
     },
     {
       "entry_address": "0x201B4",
@@ -2552,7 +2590,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 571,
+          "line": 592,
           "anchor": "case 0x2b:"
         }
       ],
@@ -2577,7 +2615,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 911,
+          "line": 943,
           "anchor": "case 0x2c:"
         }
       ],
@@ -2602,7 +2640,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 911,
+          "line": 943,
           "anchor": "case 0x2d:"
         }
       ],
@@ -2627,7 +2665,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 911,
+          "line": 943,
           "anchor": "case 0x2e:"
         }
       ],
@@ -2652,7 +2690,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 988,
+          "line": 1020,
           "anchor": "case 0x2f:"
         }
       ],
@@ -2672,7 +2710,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 723,
+          "line": 744,
           "anchor": "case 0x30:"
         }
       ],
@@ -2692,7 +2730,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 731,
+          "line": 752,
           "anchor": "case 0x31:"
         }
       ],
@@ -2712,7 +2750,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 736,
+          "line": 757,
           "anchor": "case 0x32:"
         }
       ],
@@ -2732,7 +2770,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 678,
+          "line": 699,
           "anchor": "case 0x33:"
         }
       ],
@@ -2752,7 +2790,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 739,
+          "line": 760,
           "anchor": "case 0x34:"
         }
       ],
@@ -2772,7 +2810,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 365,
+          "line": 367,
           "anchor": "if(i.kind==='dialogue')"
         }
       ],
@@ -2797,7 +2835,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 975,
+          "line": 1007,
           "anchor": "case 0x36:"
         }
       ],
@@ -2822,7 +2860,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 975,
+          "line": 1007,
           "anchor": "case 0x37:"
         }
       ],
@@ -2847,7 +2885,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 990,
+          "line": 1022,
           "anchor": "case 0x38:"
         },
         {
@@ -2878,7 +2916,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 991,
+          "line": 1023,
           "anchor": "case 0x39:"
         },
         {
@@ -2909,7 +2947,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 992,
+          "line": 1024,
           "anchor": "case 0x3a:"
         },
         {
@@ -2940,7 +2978,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 993,
+          "line": 1025,
           "anchor": "case 0x3b:"
         },
         {
@@ -2971,7 +3009,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 975,
+          "line": 1007,
           "anchor": "case 0x3c:"
         }
       ],
@@ -2996,7 +3034,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 975,
+          "line": 1007,
           "anchor": "case 0x3d:"
         }
       ],
@@ -3021,7 +3059,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 975,
+          "line": 1007,
           "anchor": "case 0x3e:"
         }
       ],
@@ -3041,7 +3079,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 575,
+          "line": 596,
           "anchor": "case 0x3f:"
         }
       ],
@@ -3061,7 +3099,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 575,
+          "line": 596,
           "anchor": "case 0x40:"
         }
       ],
@@ -3081,7 +3119,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 641,
+          "line": 662,
           "anchor": "case 0x41:"
         }
       ],
@@ -3106,7 +3144,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 975,
+          "line": 1007,
           "anchor": "case 0x42:"
         }
       ],
@@ -3131,7 +3169,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 903,
+          "line": 935,
           "anchor": "case 0x43:"
         },
         {
@@ -3167,7 +3205,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 958,
+          "line": 990,
           "anchor": "case 0x44:"
         }
       ],
@@ -3192,7 +3230,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 911,
+          "line": 943,
           "anchor": "case 0x45:"
         }
       ],
@@ -3212,7 +3250,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 460,
+          "line": 462,
           "anchor": "case 0x46:"
         },
         {
@@ -3237,7 +3275,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 497,
+          "line": 499,
           "anchor": "case 0x47:"
         },
         {
@@ -3262,7 +3300,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 472,
+          "line": 474,
           "anchor": "case 0x48:"
         },
         {
@@ -3327,7 +3365,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 419,
+          "line": 421,
           "anchor": "opcode===0x4b&&"
         },
         {
@@ -3377,7 +3415,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 911,
+          "line": 943,
           "anchor": "case 0x4d:"
         }
       ],
@@ -3402,7 +3440,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 911,
+          "line": 943,
           "anchor": "case 0x4e:"
         }
       ],
@@ -3422,7 +3460,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 365,
+          "line": 367,
           "anchor": "if(i.kind==='dialogue')"
         }
       ],
@@ -3487,7 +3525,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 998,
+          "line": 1030,
           "anchor": "case 0x52:"
         },
         {
@@ -3523,7 +3561,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1005,
+          "line": 1037,
           "anchor": "case 0x53:"
         },
         {
@@ -3554,7 +3592,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 701,
+          "line": 722,
           "anchor": "case 0x54:"
         },
         {
@@ -3595,7 +3633,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 873,
+          "line": 880,
           "anchor": "case 0x55:"
         }
       ],
@@ -3622,7 +3660,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 848,
+          "line": 855,
           "anchor": "case 0x56:"
         }
       ],
@@ -3642,7 +3680,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 414,
+          "line": 416,
           "anchor": "opcode===0x57&&"
         },
         {
@@ -3672,7 +3710,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 969,
+          "line": 1001,
           "anchor": "case 0x58:"
         }
       ],
@@ -3697,7 +3735,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 969,
+          "line": 1001,
           "anchor": "case 0x59:"
         }
       ],
@@ -3717,7 +3755,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 409,
+          "line": 411,
           "anchor": "opcode===0x5e&&"
         },
         {
@@ -3767,7 +3805,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 902,
+          "line": 934,
           "anchor": "case 0x60:"
         }
       ],
@@ -3787,7 +3825,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 706,
+          "line": 727,
           "anchor": "case 0x61:"
         },
         {
@@ -3817,13 +3855,25 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 915,
+          "anchor": "case 0x65:"
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 2003,
+          "anchor": "const saved=d.state.savedInteractionDirection??facing.direction;"
         }
       ],
       "evidence": [
-        "docs/formats/CHNA_OPCODES.md"
-      ]
+        "docs/formats/CHNA_OPCODES.md",
+        "docs/MIGRATION-116.md"
+      ],
+      "last_review_batch": 116
     },
     {
       "entry_address": "0x210F3",
@@ -3842,7 +3892,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 904,
+          "line": 936,
           "anchor": "case 0x66:"
         }
       ],
@@ -3867,13 +3917,25 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 919,
+          "anchor": "case 0x67:case 0x68:"
+        },
+        {
+          "path": "src/core/scene/OriginalInputRegisters.ts",
+          "line": 23,
+          "anchor": "export function setOriginalInputMode"
         }
       ],
       "evidence": [
-        "docs/formats/CHNA_OPCODES.md"
-      ]
+        "docs/formats/CHNA_OPCODES.md",
+        "docs/MIGRATION-116.md"
+      ],
+      "last_review_batch": 116
     },
     {
       "entry_address": "0x21111",
@@ -3892,13 +3954,25 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 919,
+          "anchor": "case 0x67:case 0x68:"
+        },
+        {
+          "path": "src/core/scene/OriginalInputRegisters.ts",
+          "line": 23,
+          "anchor": "export function setOriginalInputMode"
         }
       ],
       "evidence": [
-        "docs/formats/CHNA_OPCODES.md"
-      ]
+        "docs/formats/CHNA_OPCODES.md",
+        "docs/MIGRATION-116.md"
+      ],
+      "last_review_batch": 116
     },
     {
       "entry_address": "0x21126",
@@ -3917,13 +3991,30 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 580,
+          "anchor": "case 0x69:"
+        },
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 288,
+          "anchor": "inputBranch:()=>"
+        },
+        {
+          "path": "src/core/scene/OriginalInputRegisters.ts",
+          "line": 20,
+          "anchor": "export function originalInputBranch"
         }
       ],
       "evidence": [
-        "docs/formats/CHNA_OPCODES.md"
-      ]
+        "docs/formats/CHNA_OPCODES.md",
+        "docs/MIGRATION-116.md"
+      ],
+      "last_review_batch": 116
     },
     {
       "entry_address": "0x2114C",
@@ -3942,7 +4033,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 904,
+          "line": 936,
           "anchor": "case 0x6a:"
         }
       ],
@@ -3967,7 +4058,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 904,
+          "line": 936,
           "anchor": "case 0x6b:"
         }
       ],
@@ -3987,7 +4078,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 365,
+          "line": 367,
           "anchor": "if(i.kind==='dialogue')"
         }
       ],
@@ -4012,13 +4103,30 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
+        },
+        {
+          "path": "src/core/script/ScriptVM.ts",
+          "line": 586,
+          "anchor": "case 0x6e:"
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 1985,
+          "anchor": "if(returnMode==='main-loop'){"
+        },
+        {
+          "path": "src/core/scene/OriginalGame.ts",
+          "line": 260,
+          "anchor": "if(event.returnMode==='main-loop'){"
         }
       ],
       "evidence": [
-        "docs/formats/CHNA_OPCODES.md"
-      ]
+        "docs/formats/CHNA_OPCODES.md",
+        "docs/MIGRATION-116.md"
+      ],
+      "last_review_batch": 116
     },
     {
       "entry_address": "0x21221",
@@ -4037,7 +4145,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -4062,7 +4170,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -4087,7 +4195,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -4112,13 +4220,25 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 923,
+          "anchor": "case 0x73:"
+        },
+        {
+          "path": "src/core/battle/SkillSlots.ts",
+          "line": 15,
+          "anchor": "export function removeSkillSlot"
         }
       ],
       "evidence": [
-        "docs/formats/CHNA_OPCODES.md"
-      ]
+        "docs/formats/CHNA_OPCODES.md",
+        "docs/MIGRATION-116.md"
+      ],
+      "last_review_batch": 116
     },
     {
       "entry_address": "0x212F5",
@@ -4137,7 +4257,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -4157,7 +4277,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 519,
+          "line": 521,
           "anchor": "case 0x75:"
         }
       ],
@@ -4177,7 +4297,7 @@
       "implementation_refs": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 519,
+          "line": 521,
           "anchor": "case 0x76:"
         }
       ],
@@ -4278,7 +4398,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -4303,7 +4423,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -4328,7 +4448,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -4353,7 +4473,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -4378,7 +4498,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -4403,7 +4523,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -4428,7 +4548,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 755,
+          "line": 776,
           "anchor": "default:record('Decoded, not executable')"
         }
       ],
@@ -4530,8 +4650,22 @@
       "kind": "native direct call verified in local LE pages",
       "callsite": "0x1FA62",
       "evidence": "docs/engine/ENTITY_LIFECYCLE.md"
+    },
+    {
+      "from_entry": "0x2121C",
+      "to_entry": "0x127EC",
+      "kind": "native direct jump verified in local LE pages",
+      "callsite": "0x2121C",
+      "evidence": "docs/MIGRATION-116.md"
+    },
+    {
+      "from_entry": "0x212AD",
+      "to_entry": "0x1FEC2",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x212B0",
+      "evidence": "docs/MIGRATION-116.md"
     }
   ],
   "full_registry": null,
-  "last_partial_review_batch": 115
+  "last_partial_review_batch": 116
 }

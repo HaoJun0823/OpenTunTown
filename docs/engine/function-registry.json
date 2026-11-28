@@ -203,7 +203,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1982,
+          "line": 2035,
           "anchor": "case 2:"
         }
       ],
@@ -263,7 +263,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1984,
+          "line": 2037,
           "anchor": "case 7:"
         },
         {
@@ -274,15 +274,20 @@
         {
           "path": "src/core/scene/OriginalPathLeases.ts",
           "mapping": "Partial native busy/descriptor ownership, not raw 500-byte buffer semantics"
+        },
+        {
+          "path": "src/core/scene/OriginalPathPool.ts",
+          "mapping": "Shared raw bytes and per-buffer cursor; partial native contract"
         }
       ],
       "evidence": [
         "docs/formats/MAPW_OPCODES.md",
         "docs/formats/CINEMATIC_PATH.md",
-        "docs/MIGRATION-114.md"
+        "docs/MIGRATION-114.md",
+        "docs/MIGRATION-115.md"
       ],
       "meaning": "Grouped path advance",
-      "last_review_batch": 114
+      "last_review_batch": 115
     },
     {
       "entry_address": "0x1D330",
@@ -336,7 +341,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1985,
+          "line": 2038,
           "anchor": "case 10:"
         }
       ],
@@ -356,7 +361,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1986,
+          "line": 2039,
           "anchor": "case 11:"
         }
       ],
@@ -376,7 +381,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1997,
+          "line": 2050,
           "anchor": "case 13:"
         },
         {
@@ -442,7 +447,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1998,
+          "line": 2051,
           "anchor": "case 16:"
         }
       ],
@@ -462,7 +467,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1999,
+          "line": 2052,
           "anchor": "case 17:"
         }
       ],
@@ -482,7 +487,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2000,
+          "line": 2053,
           "anchor": "case 18:"
         }
       ],
@@ -502,7 +507,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2011,
+          "line": 2064,
           "anchor": "case 19:"
         }
       ],
@@ -522,7 +527,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2011,
+          "line": 2064,
           "anchor": "case 26:"
         }
       ],
@@ -662,7 +667,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2012,
+          "line": 2065,
           "anchor": "case 27:"
         }
       ],
@@ -682,7 +687,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2013,
+          "line": 2066,
           "anchor": "case 28:"
         }
       ],
@@ -702,7 +707,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2014,
+          "line": 2067,
           "anchor": "case 29:"
         }
       ],
@@ -722,7 +727,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2015,
+          "line": 2068,
           "anchor": "case 30:"
         }
       ],
@@ -742,7 +747,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2016,
+          "line": 2069,
           "anchor": "case 31:"
         }
       ],
@@ -762,7 +767,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1987,
+          "line": 2040,
           "anchor": "case 32:"
         }
       ],
@@ -782,7 +787,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1987,
+          "line": 2040,
           "anchor": "case 12:"
         }
       ],
@@ -802,7 +807,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1983,
+          "line": 2036,
           "anchor": "case 3:"
         }
       ],
@@ -826,14 +831,19 @@
         {
           "path": "src/core/scene/OriginalPathLeases.ts",
           "mapping": "Partial native busy/descriptor ownership, not raw 500-byte buffer semantics"
+        },
+        {
+          "path": "src/core/scene/OriginalPathPool.ts",
+          "mapping": "Shared raw bytes and per-buffer cursor; partial native contract"
         }
       ],
       "evidence": [
         "docs/formats/CINEMATIC_PATH.md",
-        "docs/MIGRATION-114.md"
+        "docs/MIGRATION-114.md",
+        "docs/MIGRATION-115.md"
       ],
       "meaning": "Marked path allocation/search",
-      "last_review_batch": 114
+      "last_review_batch": 115
     },
     {
       "entry_address": "0x1E80A",
@@ -1453,7 +1463,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 789,
+          "line": 833,
           "anchor": "case 1:"
         }
       ],
@@ -1478,7 +1488,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 924,
+          "line": 969,
           "anchor": "case 2:"
         }
       ],
@@ -1503,7 +1513,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 924,
+          "line": 969,
           "anchor": "case 3:"
         }
       ],
@@ -1528,7 +1538,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 924,
+          "line": 969,
           "anchor": "case 4:"
         }
       ],
@@ -1553,7 +1563,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 924,
+          "line": 969,
           "anchor": "case 5:"
         }
       ],
@@ -1578,7 +1588,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 924,
+          "line": 969,
           "anchor": "case 6:"
         }
       ],
@@ -1603,7 +1613,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 866,
+          "line": 911,
           "anchor": "case 7:"
         }
       ],
@@ -1628,7 +1638,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 866,
+          "line": 911,
           "anchor": "case 8:"
         }
       ],
@@ -1678,7 +1688,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 789,
+          "line": 833,
           "anchor": "case 10:"
         }
       ],
@@ -1783,7 +1793,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 962,
+          "line": 1013,
           "anchor": "case 0x0e:"
         }
       ],
@@ -1808,7 +1818,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1858,
+          "line": 1911,
           "anchor": "chnaFrame(state:"
         }
       ],
@@ -1853,7 +1863,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 959,
+          "line": 1010,
           "anchor": "case 0x12:"
         }
       ],
@@ -1878,7 +1888,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 959,
+          "line": 1010,
           "anchor": "case 0x13:"
         }
       ],
@@ -1923,7 +1933,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 796,
+          "line": 840,
           "anchor": "case 0x15:"
         }
       ],
@@ -1947,14 +1957,19 @@
         {
           "path": "src/core/scene/OriginalPathLeases.ts",
           "mapping": "Partial native busy/descriptor ownership, not raw 500-byte buffer semantics"
+        },
+        {
+          "path": "src/core/scene/OriginalPathPool.ts",
+          "mapping": "Shared raw bytes and per-buffer cursor; partial native contract"
         }
       ],
       "evidence": [
         "docs/formats/CINEMATIC_PATH.md",
-        "docs/MIGRATION-114.md"
+        "docs/MIGRATION-114.md",
+        "docs/MIGRATION-115.md"
       ],
       "meaning": "Cancel behavior/path",
-      "last_review_batch": 114
+      "last_review_batch": 115
     },
     {
       "entry_address": "0x1F8FC",
@@ -1993,7 +2008,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 803,
+          "line": 847,
           "anchor": "case 0x17:"
         },
         {
@@ -2104,7 +2119,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 804,
+          "line": 848,
           "anchor": "case 0x1c:"
         }
       ],
@@ -2175,7 +2190,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1858,
+          "line": 1911,
           "anchor": "chnaFrame(state:"
         }
       ],
@@ -2322,6 +2337,10 @@
           "path": "src/core/scene/OriginalEntityLookup.ts",
           "anchor": "lookupOriginalMap",
           "mapping": "Exact ordered lookup for supported bank projection; native scratch diagnostic and mutations not complete"
+        },
+        {
+          "path": "src/core/scene/OriginalScratchPath.ts",
+          "mapping": "Bounded slot190 GF/type/footprint-zero raw path projection"
         }
       ],
       "evidence": [
@@ -2348,7 +2367,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 821,
+          "line": 865,
           "anchor": "case 0x24:"
         }
       ],
@@ -2398,7 +2417,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 866,
+          "line": 911,
           "anchor": "case 0x26:"
         }
       ],
@@ -2468,7 +2487,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 815,
+          "line": 859,
           "anchor": "case 0x29:"
         }
       ],
@@ -2558,7 +2577,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 866,
+          "line": 911,
           "anchor": "case 0x2c:"
         }
       ],
@@ -2583,7 +2602,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 866,
+          "line": 911,
           "anchor": "case 0x2d:"
         }
       ],
@@ -2608,7 +2627,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 866,
+          "line": 911,
           "anchor": "case 0x2e:"
         }
       ],
@@ -2633,7 +2652,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 943,
+          "line": 988,
           "anchor": "case 0x2f:"
         }
       ],
@@ -2778,7 +2797,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 930,
+          "line": 975,
           "anchor": "case 0x36:"
         }
       ],
@@ -2803,7 +2822,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 930,
+          "line": 975,
           "anchor": "case 0x37:"
         }
       ],
@@ -2828,13 +2847,19 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 945,
+          "line": 990,
           "anchor": "case 0x38:"
+        },
+        {
+          "path": "src/core/scene/OriginalPathPool.ts",
+          "mapping": "Shared raw bytes and per-buffer cursor; partial native contract"
         }
       ],
       "evidence": [
-        "docs/formats/CHNA_OPCODES.md"
-      ]
+        "docs/formats/CHNA_OPCODES.md",
+        "docs/MIGRATION-115.md"
+      ],
+      "last_review_batch": 115
     },
     {
       "entry_address": "0x204D2",
@@ -2853,13 +2878,19 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 946,
+          "line": 991,
           "anchor": "case 0x39:"
+        },
+        {
+          "path": "src/core/scene/OriginalPathPool.ts",
+          "mapping": "Shared raw bytes and per-buffer cursor; partial native contract"
         }
       ],
       "evidence": [
-        "docs/formats/CHNA_OPCODES.md"
-      ]
+        "docs/formats/CHNA_OPCODES.md",
+        "docs/MIGRATION-115.md"
+      ],
+      "last_review_batch": 115
     },
     {
       "entry_address": "0x20546",
@@ -2878,13 +2909,19 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 947,
+          "line": 992,
           "anchor": "case 0x3a:"
+        },
+        {
+          "path": "src/core/scene/OriginalPathPool.ts",
+          "mapping": "Shared raw bytes and per-buffer cursor; partial native contract"
         }
       ],
       "evidence": [
-        "docs/formats/CHNA_OPCODES.md"
-      ]
+        "docs/formats/CHNA_OPCODES.md",
+        "docs/MIGRATION-115.md"
+      ],
+      "last_review_batch": 115
     },
     {
       "entry_address": "0x205AD",
@@ -2903,13 +2940,19 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 948,
+          "line": 993,
           "anchor": "case 0x3b:"
+        },
+        {
+          "path": "src/core/scene/OriginalPathPool.ts",
+          "mapping": "Shared raw bytes and per-buffer cursor; partial native contract"
         }
       ],
       "evidence": [
-        "docs/formats/CHNA_OPCODES.md"
-      ]
+        "docs/formats/CHNA_OPCODES.md",
+        "docs/MIGRATION-115.md"
+      ],
+      "last_review_batch": 115
     },
     {
       "entry_address": "0x20600",
@@ -2928,7 +2971,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 930,
+          "line": 975,
           "anchor": "case 0x3c:"
         }
       ],
@@ -2953,7 +2996,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 930,
+          "line": 975,
           "anchor": "case 0x3d:"
         }
       ],
@@ -2978,7 +3021,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 930,
+          "line": 975,
           "anchor": "case 0x3e:"
         }
       ],
@@ -3063,7 +3106,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 930,
+          "line": 975,
           "anchor": "case 0x42:"
         }
       ],
@@ -3088,19 +3131,24 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 858,
+          "line": 903,
           "anchor": "case 0x43:"
         },
         {
           "path": "src/core/scene/OriginalPathLeases.ts",
           "mapping": "Partial native busy/descriptor ownership, not raw 500-byte buffer semantics"
+        },
+        {
+          "path": "src/core/scene/OriginalPathPool.ts",
+          "mapping": "Shared raw bytes and per-buffer cursor; partial native contract"
         }
       ],
       "evidence": [
         "docs/formats/CHNA_OPCODES.md",
-        "docs/MIGRATION-114.md"
+        "docs/MIGRATION-114.md",
+        "docs/MIGRATION-115.md"
       ],
-      "last_review_batch": 114
+      "last_review_batch": 115
     },
     {
       "entry_address": "0x209AF",
@@ -3119,7 +3167,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 913,
+          "line": 958,
           "anchor": "case 0x44:"
         }
       ],
@@ -3144,7 +3192,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 866,
+          "line": 911,
           "anchor": "case 0x45:"
         }
       ],
@@ -3329,7 +3377,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 866,
+          "line": 911,
           "anchor": "case 0x4d:"
         }
       ],
@@ -3354,7 +3402,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 866,
+          "line": 911,
           "anchor": "case 0x4e:"
         }
       ],
@@ -3439,15 +3487,24 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 953,
+          "line": 998,
           "anchor": "case 0x52:"
+        },
+        {
+          "path": "src/core/scene/OriginalPathPool.ts",
+          "mapping": "Shared raw bytes and per-buffer cursor; partial native contract"
+        },
+        {
+          "path": "src/core/scene/OriginalScratchPath.ts",
+          "mapping": "Bounded slot190 GF/type/footprint-zero raw path projection"
         }
       ],
       "evidence": [
         "docs/formats/CHNA_OPCODES.md",
-        "docs/MIGRATION-114.md"
+        "docs/MIGRATION-114.md",
+        "docs/MIGRATION-115.md"
       ],
-      "last_review_batch": 114
+      "last_review_batch": 115
     },
     {
       "entry_address": "0x20CF2",
@@ -3466,15 +3523,24 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 958,
+          "line": 1005,
           "anchor": "case 0x53:"
+        },
+        {
+          "path": "src/core/scene/OriginalPathPool.ts",
+          "mapping": "Shared raw bytes and per-buffer cursor; partial native contract"
+        },
+        {
+          "path": "src/core/scene/OriginalScratchPath.ts",
+          "mapping": "Bounded slot190 GF/type/footprint-zero raw path projection"
         }
       ],
       "evidence": [
         "docs/formats/CHNA_OPCODES.md",
-        "docs/MIGRATION-114.md"
+        "docs/MIGRATION-114.md",
+        "docs/MIGRATION-115.md"
       ],
-      "last_review_batch": 114
+      "last_review_batch": 115
     },
     {
       "entry_address": "0x20D74",
@@ -3499,13 +3565,18 @@
         {
           "path": "src/core/scene/OriginalPathLeases.ts",
           "mapping": "Partial native busy/descriptor ownership, not raw 500-byte buffer semantics"
+        },
+        {
+          "path": "src/core/scene/OriginalPathPool.ts",
+          "mapping": "Shared raw bytes and per-buffer cursor; partial native contract"
         }
       ],
       "evidence": [
         "docs/formats/CHNA_OPCODES.md",
-        "docs/MIGRATION-114.md"
+        "docs/MIGRATION-114.md",
+        "docs/MIGRATION-115.md"
       ],
-      "last_review_batch": 114
+      "last_review_batch": 115
     },
     {
       "entry_address": "0x20E80",
@@ -3524,7 +3595,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 829,
+          "line": 873,
           "anchor": "case 0x55:"
         }
       ],
@@ -3551,7 +3622,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 804,
+          "line": 848,
           "anchor": "case 0x56:"
         }
       ],
@@ -3601,7 +3672,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 924,
+          "line": 969,
           "anchor": "case 0x58:"
         }
       ],
@@ -3626,7 +3697,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 924,
+          "line": 969,
           "anchor": "case 0x59:"
         }
       ],
@@ -3696,7 +3767,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 857,
+          "line": 902,
           "anchor": "case 0x60:"
         }
       ],
@@ -3771,7 +3842,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 859,
+          "line": 904,
           "anchor": "case 0x66:"
         }
       ],
@@ -3871,7 +3942,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 859,
+          "line": 904,
           "anchor": "case 0x6a:"
         }
       ],
@@ -3896,7 +3967,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 859,
+          "line": 904,
           "anchor": "case 0x6b:"
         }
       ],
@@ -4158,12 +4229,18 @@
           "path": "src/core/scene/MapwWorldRuntime.ts",
           "anchor": "beginTemporaryLead(",
           "mapping": "related projection; not certified 1:1"
+        },
+        {
+          "path": "src/core/scene/OriginalPathPool.ts",
+          "mapping": "Shared raw bytes and per-buffer cursor; partial native contract"
         }
       ],
       "evidence": [
-        "docs/MIGRATION-81.md"
+        "docs/MIGRATION-81.md",
+        "docs/MIGRATION-115.md"
       ],
-      "meaning": "Copy independent lead into temporary actor"
+      "meaning": "Copy independent lead into temporary actor",
+      "last_review_batch": 115
     },
     {
       "entry_address": "0x300E8",
@@ -4456,5 +4533,5 @@
     }
   ],
   "full_registry": null,
-  "last_partial_review_batch": 114
+  "last_partial_review_batch": 115
 }

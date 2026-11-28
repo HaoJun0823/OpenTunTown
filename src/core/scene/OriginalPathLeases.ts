@@ -1,12 +1,9 @@
 /**
- * Native forty-entry busy pool. Keep occupied buffers whose descriptor
- * was cleared without freeing the buffer (e.g. @20851) separate from
- * descriptors carried by live/dormant actors.
- *
- * Existing grouped LeadPath data stays on its owning actor; detached
- * buffers have no observable consumer in the currently supported
- * projection. Canceled-but-not-cleared descriptors are explicitly
- * retained as staleSlot, never counted as a busy lease.
+ * Compatibility/diagnostic projection of native path descriptors.
+ * The authoritative busy bytes, direction buffers and shared cursors
+ * are in OriginalPathPool. Runtime never allocates from this view:
+ * stale descriptors can alias a reallocated buffer. These helpers
+ * remain useful for legacy isolated projection tests.
  */
 import type {LeadPath} from './ErrandLeadPath.js';
 export const ORIGINAL_PATH_POOL_SIZE=40;

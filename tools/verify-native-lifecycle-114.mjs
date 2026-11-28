@@ -16,15 +16,15 @@ const files=new Map(selected.files.filter(f=>!f.name.endsWith('.SAV')).map(f=>[f
 
 import {inspectScript} from '../.lsk-check/src/core/script/ChapterScripts.js';
 import {offsetToTile} from '../.lsk-check/src/core/scene/SceneCatalog.js';
-import {originalBusyPathSlots} from '../.lsk-check/src/core/scene/OriginalPathLeases.js';
+import {originalPoolBusy} from '../.lsk-check/src/core/scene/OriginalPathPool.js';
 const res=new OriginalGameResources(files),rt=res.runtime;
 const op=(chapter,offset,opcode)=>{
  const i=inspectScript(res.chapters.get(chapter),offset,1)[0];assert.equal(i.opcode,opcode);return i.operands;
 };
 const advanced=q=>{assert.equal(q.kind,'advanced',q.reason);return q.state;};
 const entry=s=>s.world.entry(s.entryId);
-const busy=s=>[...originalBusyPathSlots(s.actors,s.detachedPathSlots)].sort((a,b)=>a-b);
-const snapshot=s=>JSON.stringify({actors:s.actors,detached:s.detachedPathSlots,party:s.chnaParty,scratch:s.lookupScratch,edits:s.world.exportEdits()});
+const busy=s=>originalPoolBusy(s.pathPool??{});
+const snapshot=s=>JSON.stringify({actors:s.actors,pathPool:s.pathPool,detached:s.detachedPathSlots,party:s.chnaParty,scratch:s.lookupScratch,edits:s.world.exportEdits()});
 function prepareMoving(s,id){
  const e=entry(s),g=res.loadMap(e).grid,slot=e.entities.records.findIndex(r=>r.field00===id);
  assert(slot>=0);
@@ -68,7 +68,7 @@ assert.equal(cases.length,5);
 const scratch=[];
 for(const scene of [200,552,680]){
  const s=res.seedRoom(scene).world;
- assert.deepEqual(Object.values(s.lookupScratch),Array(7).fill(0));
+ assert(Object.values(s.lookupScratch).every(v=>v===0));
  const ids=new Set(entry(s).entities.records.map(r=>r.field00));let missing=65534;while(ids.has(missing))missing--;
  assert.equal(rt.chnaPathReached(s,missing),true);
  const q=advanced(rt.chnaCommand(s,5,0x55,[missing,1]));

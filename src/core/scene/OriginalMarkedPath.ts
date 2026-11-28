@@ -8,7 +8,7 @@ const moves={0:{dx:0,dy:-1,bit:8,reverse:4},2:{dx:0,dy:1,bit:4,reverse:8},
  4:{dx:-1,dy:0,bit:2,reverse:1},6:{dx:1,dy:0,bit:1,reverse:2}} as const;
 const cardinal=[0,2,6,4] as const;
 const vertical=(d:PathDirection)=>d<4;
-export interface MarkedPathResult{path?:LeadPath;attempts:number;backtracks:number;shortcuts:number;rawLength:number}
+export interface MarkedPathResult{path?:LeadPath;rawBytes?:number[];attempts:number;backtracks:number;shortcuts:number;rawLength:number}
 /** @1DCF6..1E45B, hard-footprint subset. Low five scratch bits model
  * original bits16..20 (tried R/L/D/U and active stack). Original
  * priority table is fixed from initial relative X/Y; the preferred
@@ -117,5 +117,9 @@ export function planOriginalMarkedPath(grid:TileGrid,start:number,target:number,
    steps.push({offset:offset(at),direction,cells});
  }
  if(at!==goal)throw new Error('Marked path missed target');
- return {path:{start,target,steps,index:0},attempts,backtracks,shortcuts,rawLength};
+ // Native direction codes: 8 up, 2 down, 4 left, 6 right,
+ // zeroed shortcut bytes and FF terminator. The actual pool clears
+ // all 500 bytes before search.
+ const rawBytes:number[]=bytes.map(d=>d===null?0:d===0?8:d);rawBytes.push(255);
+ return {path:{start,target,steps,index:0},rawBytes,attempts,backtracks,shortcuts,rawLength};
 }

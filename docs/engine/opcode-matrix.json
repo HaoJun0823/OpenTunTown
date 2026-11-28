@@ -6,7 +6,7 @@
     "native_md5_reported": "6b3f44c0abdf064257c606786e427b8d",
     "audited_at_batch": 113,
     "native_sha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
-    "latest_partial_review_batch": 114
+    "latest_partial_review_batch": 115
   },
   "purpose": "Batch 113 current formal execution-route audit against actual TunTown.EXE tables and Batch112 source. No complete native closure certified.",
   "counts": {
@@ -73,7 +73,8 @@
     "Battle MAPW is a separate context of the live dispatcher; fill context cells after native review.",
     "No proprietary game bytecode, assets, complete disassembly or IDA database included.",
     "Audited actual formal dispatch paths and current source anchors; native complete branch closure remains pending. No I/V certified, which does not imply all existing functions are incomplete.",
-    "Batch114 updated lifecycle execution routes and limitations; baseline audited at 113, all affected entries remain P. Source anchors refreshed."
+    "Batch114 updated lifecycle execution routes and limitations; baseline audited at 113, all affected entries remain P. Source anchors refreshed.",
+    "Batch115 shared byte buffer/cursor, hidden slot4 and bounded slot190 path migration. P retained, source anchors refreshed."
   ],
   "entries": [
     {
@@ -145,7 +146,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 789,
+          "line": 833,
           "anchor": "case 1:"
         }
       ],
@@ -195,7 +196,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 924,
+          "line": 969,
           "anchor": "case 2:"
         }
       ],
@@ -243,7 +244,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 924,
+          "line": 969,
           "anchor": "case 3:"
         }
       ],
@@ -291,7 +292,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 924,
+          "line": 969,
           "anchor": "case 4:"
         }
       ],
@@ -339,7 +340,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 924,
+          "line": 969,
           "anchor": "case 5:"
         }
       ],
@@ -387,7 +388,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 924,
+          "line": 969,
           "anchor": "case 6:"
         }
       ],
@@ -435,7 +436,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 866,
+          "line": 911,
           "anchor": "case 7:"
         }
       ],
@@ -483,7 +484,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 866,
+          "line": 911,
           "anchor": "case 8:"
         }
       ],
@@ -578,7 +579,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 789,
+          "line": 833,
           "anchor": "case 10:"
         }
       ],
@@ -755,7 +756,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 962,
+          "line": 1013,
           "anchor": "case 0x0e:"
         }
       ],
@@ -803,7 +804,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1858,
+          "line": 1911,
           "anchor": "chnaFrame(state:"
         }
       ],
@@ -939,7 +940,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 959,
+          "line": 1010,
           "anchor": "case 0x12:"
         }
       ],
@@ -987,7 +988,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 959,
+          "line": 1010,
           "anchor": "case 0x13:"
         }
       ],
@@ -1078,7 +1079,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 796,
+          "line": 840,
           "anchor": "case 0x15:"
         }
       ],
@@ -1091,16 +1092,23 @@
         "full native selector/branch contract not certified"
       ],
       "known_gaps": [
-        "raw MAPA header edit restricted; allocated live path mutation restricted"
+        "Field12 cancellation and descriptor alias supported by raw pool; raw MAPA edit and allocated-path position edit remain bounded"
       ],
-      "verification": [],
+      "verification": [
+        {
+          "batch": 115,
+          "evidence": "docs/MIGRATION-115.md",
+          "scope": "Raw path-pool and bounded scratch/hidden slot projection; not full native closure"
+        }
+      ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
       "owner": "entity-lifecycle",
       "static_address_observations": 4093,
       "shared_fixed_trace_observations": 112,
-      "execution_route": "shared-world-command"
+      "execution_route": "shared-world-command",
+      "last_review_batch": 115
     },
     {
       "key": "CHNA:0x16",
@@ -1171,7 +1179,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 803,
+          "line": 847,
           "anchor": "case 0x17:"
         }
       ],
@@ -1400,7 +1408,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 804,
+          "line": 848,
           "anchor": "case 0x1c:"
         }
       ],
@@ -1493,7 +1501,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1858,
+          "line": 1911,
           "anchor": "chnaFrame(state:"
         }
       ],
@@ -1649,13 +1657,18 @@
         "full native selector/branch contract not certified"
       ],
       "known_gaps": [
-        "Map-first lookup and initialized scratch dword comparison migrated; scratch diagnostic presentation and mutating caller paths pending"
+        "Raw comparison for map/initialized scratch and hidden slot4; native diagnostic side effects and unprojected registers pending"
       ],
       "verification": [
         {
           "batch": 114,
           "evidence": "docs/MIGRATION-114.md",
           "scope": "Shared native selector/lease projection and isolated boundary tests; no complete native closure certification"
+        },
+        {
+          "batch": 115,
+          "evidence": "docs/MIGRATION-115.md",
+          "scope": "Raw path-pool and bounded scratch/hidden slot projection; not full native closure"
         }
       ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
@@ -1665,7 +1678,7 @@
       "static_address_observations": 722,
       "shared_fixed_trace_observations": 375,
       "execution_route": "shared-service-or-host-event",
-      "last_review_batch": 114
+      "last_review_batch": 115
     },
     {
       "key": "CHNA:0x22",
@@ -1790,7 +1803,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 821,
+          "line": 865,
           "anchor": "case 0x24:"
         }
       ],
@@ -1890,7 +1903,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 866,
+          "line": 911,
           "anchor": "case 0x26:"
         }
       ],
@@ -2031,7 +2044,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 815,
+          "line": 859,
           "anchor": "case 0x29:"
         }
       ],
@@ -2169,7 +2182,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 866,
+          "line": 911,
           "anchor": "case 0x2c:"
         }
       ],
@@ -2219,7 +2232,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 866,
+          "line": 911,
           "anchor": "case 0x2d:"
         }
       ],
@@ -2269,7 +2282,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 866,
+          "line": 911,
           "anchor": "case 0x2e:"
         }
       ],
@@ -2319,7 +2332,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 943,
+          "line": 988,
           "anchor": "case 0x2f:"
         }
       ],
@@ -2625,7 +2638,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 930,
+          "line": 975,
           "anchor": "case 0x36:"
         }
       ],
@@ -2673,7 +2686,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 930,
+          "line": 975,
           "anchor": "case 0x37:"
         }
       ],
@@ -2721,7 +2734,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 945,
+          "line": 990,
           "anchor": "case 0x38:"
         }
       ],
@@ -2734,16 +2747,23 @@
         "full native selector/branch contract not certified"
       ],
       "known_gaps": [
-        "temporary actor requires explicit lead and bounded roster/slot4 state"
+        "Native slot4 overwrite/descriptor detachment and pool allocation migrated; independent lead columns and complete temporary actor GF/occupancy pending"
       ],
-      "verification": [],
+      "verification": [
+        {
+          "batch": 115,
+          "evidence": "docs/MIGRATION-115.md",
+          "scope": "Raw path-pool and bounded scratch/hidden slot projection; not full native closure"
+        }
+      ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
       "owner": "entity-lifecycle",
       "static_address_observations": 139,
       "shared_fixed_trace_observations": 15,
-      "execution_route": "shared-world-command"
+      "execution_route": "shared-world-command",
+      "last_review_batch": 115
     },
     {
       "key": "CHNA:0x39",
@@ -2771,7 +2791,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 946,
+          "line": 991,
           "anchor": "case 0x39:"
         }
       ],
@@ -2784,16 +2804,23 @@
         "full native selector/branch contract not certified"
       ],
       "known_gaps": [
-        "restored temporary scratch only supported for arrived lease-free state"
+        "Shared byte cursor and retained hidden slot4 supported; exact native GF/independent screen-coordinate refresh not certified"
       ],
-      "verification": [],
+      "verification": [
+        {
+          "batch": 115,
+          "evidence": "docs/MIGRATION-115.md",
+          "scope": "Raw path-pool and bounded scratch/hidden slot projection; not full native closure"
+        }
+      ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
       "owner": "entity-lifecycle",
       "static_address_observations": 188,
       "shared_fixed_trace_observations": 232,
-      "execution_route": "shared-world-command"
+      "execution_route": "shared-world-command",
+      "last_review_batch": 115
     },
     {
       "key": "CHNA:0x3A",
@@ -2821,7 +2848,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 947,
+          "line": 992,
           "anchor": "case 0x3a:"
         }
       ],
@@ -2834,16 +2861,23 @@
         "full native selector/branch contract not certified"
       ],
       "known_gaps": [
-        "restored temporary scratch only supported for arrived lease-free state"
+        "Hidden live slot4 retains path and target across restore and @@; complete independent party and occupancy columns pending"
       ],
-      "verification": [],
+      "verification": [
+        {
+          "batch": 115,
+          "evidence": "docs/MIGRATION-115.md",
+          "scope": "Raw path-pool and bounded scratch/hidden slot projection; not full native closure"
+        }
+      ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
       "owner": "entity-lifecycle",
       "static_address_observations": 139,
       "shared_fixed_trace_observations": 13,
-      "execution_route": "shared-world-command"
+      "execution_route": "shared-world-command",
+      "last_review_batch": 115
     },
     {
       "key": "CHNA:0x3B",
@@ -2871,7 +2905,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 948,
+          "line": 993,
           "anchor": "case 0x3b:"
         }
       ],
@@ -2884,16 +2918,23 @@
         "full native selector/branch contract not certified"
       ],
       "known_gaps": [
-        "restored temporary scratch only supported for arrived lease-free state"
+        "Direct placement retains descriptor; full native independent screen-coordinate copy pending"
       ],
-      "verification": [],
+      "verification": [
+        {
+          "batch": 115,
+          "evidence": "docs/MIGRATION-115.md",
+          "scope": "Raw path-pool and bounded scratch/hidden slot projection; not full native closure"
+        }
+      ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
       "owner": "entity-lifecycle",
       "static_address_observations": 129,
       "shared_fixed_trace_observations": 12,
-      "execution_route": "shared-world-command"
+      "execution_route": "shared-world-command",
+      "last_review_batch": 115
     },
     {
       "key": "CHNA:0x3C",
@@ -2921,7 +2962,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 930,
+          "line": 975,
           "anchor": "case 0x3c:"
         }
       ],
@@ -2969,7 +3010,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 930,
+          "line": 975,
           "anchor": "case 0x3d:"
         }
       ],
@@ -3017,7 +3058,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 930,
+          "line": 975,
           "anchor": "case 0x3e:"
         }
       ],
@@ -3196,7 +3237,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 930,
+          "line": 975,
           "anchor": "case 0x42:"
         }
       ],
@@ -3244,7 +3285,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 858,
+          "line": 903,
           "anchor": "case 0x43:"
         }
       ],
@@ -3257,13 +3298,18 @@
         "full native selector/branch contract not certified"
       ],
       "known_gaps": [
-        "Moving/terminal/hidden source leases and detached destination reservations migrated; full native 66-column copy, recruitment-row miss and raw scratch recruitment pending"
+        "Moving and hidden source descriptor retention and dormant overwrite supported with shared raw pool; full 66-column copy, recruitment-row miss and scratch recruit pending"
       ],
       "verification": [
         {
           "batch": 114,
           "evidence": "docs/MIGRATION-114.md",
           "scope": "Shared native selector/lease projection and isolated boundary tests; no complete native closure certification"
+        },
+        {
+          "batch": 115,
+          "evidence": "docs/MIGRATION-115.md",
+          "scope": "Raw path-pool and bounded scratch/hidden slot projection; not full native closure"
         }
       ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
@@ -3273,7 +3319,7 @@
       "static_address_observations": 82,
       "shared_fixed_trace_observations": 3,
       "execution_route": "shared-world-command",
-      "last_review_batch": 114
+      "last_review_batch": 115
     },
     {
       "key": "CHNA:0x44",
@@ -3301,7 +3347,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 913,
+          "line": 958,
           "anchor": "case 0x44:"
         }
       ],
@@ -3349,7 +3395,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 866,
+          "line": 911,
           "anchor": "case 0x45:"
         }
       ],
@@ -3726,7 +3772,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 866,
+          "line": 911,
           "anchor": "case 0x4d:"
         }
       ],
@@ -3774,7 +3820,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 866,
+          "line": 911,
           "anchor": "case 0x4e:"
         }
       ],
@@ -3955,7 +4001,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 953,
+          "line": 998,
           "anchor": "case 0x52:"
         }
       ],
@@ -3968,13 +4014,18 @@
         "full native selector/branch contract not certified"
       ],
       "known_gaps": [
-        "Map-first selector and cancel/allocate ownership migrated; slot190 path mutation and raw canceled-buffer alias semantics pending"
+        "Shared buffer cancel/reallocate and bounded scratch valid-origin search/placement migrated; scratch raw origin outside decoded map, diagnostic helper, failed-search residual bytes and full marked-search contract pending"
       ],
       "verification": [
         {
           "batch": 114,
           "evidence": "docs/MIGRATION-114.md",
           "scope": "Shared native selector/lease projection and isolated boundary tests; no complete native closure certification"
+        },
+        {
+          "batch": 115,
+          "evidence": "docs/MIGRATION-115.md",
+          "scope": "Raw path-pool and bounded scratch/hidden slot projection; not full native closure"
         }
       ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
@@ -3984,7 +4035,7 @@
       "static_address_observations": 644,
       "shared_fixed_trace_observations": 31,
       "execution_route": "shared-world-command",
-      "last_review_batch": 114
+      "last_review_batch": 115
     },
     {
       "key": "CHNA:0x53",
@@ -4012,7 +4063,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 958,
+          "line": 1005,
           "anchor": "case 0x53:"
         }
       ],
@@ -4025,13 +4076,18 @@
         "full native selector/branch contract not certified"
       ],
       "known_gaps": [
-        "Raw relative path buffers, exact arrival descriptor retention, slot190 mutation and viewport/occupancy closure pending"
+        "Relative byte stepping, zero skip, orthogonal pairing, shared cursor, FF and arrival retention migrated; raw unsafe origin/target, exact GF and occupancy closure pending"
       ],
       "verification": [
         {
           "batch": 114,
           "evidence": "docs/MIGRATION-114.md",
           "scope": "Shared native selector/lease projection and isolated boundary tests; no complete native closure certification"
+        },
+        {
+          "batch": 115,
+          "evidence": "docs/MIGRATION-115.md",
+          "scope": "Raw path-pool and bounded scratch/hidden slot projection; not full native closure"
         }
       ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
@@ -4041,7 +4097,7 @@
       "static_address_observations": 1057,
       "shared_fixed_trace_observations": 461,
       "execution_route": "shared-world-command",
-      "last_review_batch": 114
+      "last_review_batch": 115
     },
     {
       "key": "CHNA:0x54",
@@ -4082,13 +4138,18 @@
         "full native selector/branch contract not certified"
       ],
       "known_gaps": [
-        "Moving and terminal follower lease retention and slot compaction migrated; full native 66-column swap and 25-column numeric arrays pending"
+        "Moving and terminal follower descriptors retained across swap; full 66-column/25-column native state pending"
       ],
       "verification": [
         {
           "batch": 114,
           "evidence": "docs/MIGRATION-114.md",
           "scope": "Shared native selector/lease projection and isolated boundary tests; no complete native closure certification"
+        },
+        {
+          "batch": 115,
+          "evidence": "docs/MIGRATION-115.md",
+          "scope": "Raw path-pool and bounded scratch/hidden slot projection; not full native closure"
         }
       ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
@@ -4098,7 +4159,7 @@
       "static_address_observations": 76,
       "shared_fixed_trace_observations": 0,
       "execution_route": "shared-service-or-host-event",
-      "last_review_batch": 114
+      "last_review_batch": 115
     },
     {
       "key": "CHNA:0x55",
@@ -4126,7 +4187,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 829,
+          "line": 873,
           "anchor": "case 0x55:"
         }
       ],
@@ -4183,7 +4244,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 804,
+          "line": 848,
           "anchor": "case 0x56:"
         }
       ],
@@ -4283,7 +4344,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 924,
+          "line": 969,
           "anchor": "case 0x58:"
         }
       ],
@@ -4331,7 +4392,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 924,
+          "line": 969,
           "anchor": "case 0x59:"
         }
       ],
@@ -4660,7 +4721,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 857,
+          "line": 902,
           "anchor": "case 0x60:"
         }
       ],
@@ -4944,7 +5005,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 859,
+          "line": 904,
           "anchor": "case 0x66:"
         }
       ],
@@ -5133,7 +5194,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 859,
+          "line": 904,
           "anchor": "case 0x6a:"
         }
       ],
@@ -5181,7 +5242,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 859,
+          "line": 904,
           "anchor": "case 0x6b:"
         }
       ],
@@ -5825,7 +5886,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1982,
+          "line": 2035,
           "anchor": "case 2:"
         }
       ],
@@ -5870,7 +5931,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1983,
+          "line": 2036,
           "anchor": "case 3:"
         }
       ],
@@ -5883,13 +5944,18 @@
         "battle-accepted-bounded"
       ],
       "known_gaps": [
-        "Busy slot scan and descriptor overwrite retain detached allocations; raw 500-byte path alias/relative cursor semantics pending"
+        "Raw byte buffer allocation and shared cursor migrated; full native marked-search equivalence and residual bytes after failure pending"
       ],
       "verification": [
         {
           "batch": 114,
           "evidence": "docs/MIGRATION-114.md",
           "scope": "Shared native selector/lease projection and isolated boundary tests; no complete native closure certification"
+        },
+        {
+          "batch": 115,
+          "evidence": "docs/MIGRATION-115.md",
+          "scope": "Raw path-pool and bounded scratch/hidden slot projection; not full native closure"
         }
       ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
@@ -5901,7 +5967,7 @@
       "static_address_observations": 2817,
       "isolated_control_probes": 0,
       "isolated_service_request_probes": 2817,
-      "last_review_batch": 114
+      "last_review_batch": 115
     },
     {
       "key": "MAPW_LIVE:0x04",
@@ -6061,7 +6127,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1984,
+          "line": 2037,
           "anchor": "case 7:"
         }
       ],
@@ -6074,13 +6140,18 @@
         "battle-accepted-bounded"
       ],
       "known_gaps": [
-        "Raw stale descriptor continuation and exact relative pointer semantics pending"
+        "Raw relative direction stepping, shared cursor and FF migrated; exact occupancy/animation and invalid raw memory behavior pending"
       ],
       "verification": [
         {
           "batch": 114,
           "evidence": "docs/MIGRATION-114.md",
           "scope": "Shared native selector/lease projection and isolated boundary tests; no complete native closure certification"
+        },
+        {
+          "batch": 115,
+          "evidence": "docs/MIGRATION-115.md",
+          "scope": "Raw path-pool and bounded scratch/hidden slot projection; not full native closure"
         }
       ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
@@ -6092,7 +6163,7 @@
       "static_address_observations": 2821,
       "isolated_control_probes": 0,
       "isolated_service_request_probes": 2821,
-      "last_review_batch": 114
+      "last_review_batch": 115
     },
     {
       "key": "MAPW_LIVE:0x08",
@@ -6205,7 +6276,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1985,
+          "line": 2038,
           "anchor": "case 10:"
         }
       ],
@@ -6252,7 +6323,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1986,
+          "line": 2039,
           "anchor": "case 11:"
         }
       ],
@@ -6265,13 +6336,18 @@
         "battle-accepted-bounded"
       ],
       "known_gaps": [
-        "Native field12 cancellation separates busy byte from stale descriptor; stale reallocated alias explicitly blocked; battle field selectors incomplete"
+        "Field12 cancellation frees shared busy byte without erasing descriptor; remaining raw field selectors and battle applicability pending"
       ],
       "verification": [
         {
           "batch": 114,
           "evidence": "docs/MIGRATION-114.md",
           "scope": "Shared native selector/lease projection and isolated boundary tests; no complete native closure certification"
+        },
+        {
+          "batch": 115,
+          "evidence": "docs/MIGRATION-115.md",
+          "scope": "Raw path-pool and bounded scratch/hidden slot projection; not full native closure"
         }
       ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
@@ -6283,7 +6359,7 @@
       "static_address_observations": 1293,
       "isolated_control_probes": 0,
       "isolated_service_request_probes": 1293,
-      "last_review_batch": 114
+      "last_review_batch": 115
     },
     {
       "key": "MAPW_LIVE:0x0C",
@@ -6306,7 +6382,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1987,
+          "line": 2040,
           "anchor": "case 12:"
         }
       ],
@@ -6351,7 +6427,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1997,
+          "line": 2050,
           "anchor": "case 13:"
         }
       ],
@@ -6495,7 +6571,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1998,
+          "line": 2051,
           "anchor": "case 16:"
         }
       ],
@@ -6508,13 +6584,18 @@
         "battle-accepted-bounded"
       ],
       "known_gaps": [
-        "New path allocation retains detached previous lease; raw buffers and original path search closure pending"
+        "Shared raw buffer allocation, markRestricted and RNG projection; complete native search and battle applicability pending"
       ],
       "verification": [
         {
           "batch": 114,
           "evidence": "docs/MIGRATION-114.md",
           "scope": "Shared native selector/lease projection and isolated boundary tests; no complete native closure certification"
+        },
+        {
+          "batch": 115,
+          "evidence": "docs/MIGRATION-115.md",
+          "scope": "Raw path-pool and bounded scratch/hidden slot projection; not full native closure"
         }
       ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
@@ -6526,7 +6607,7 @@
       "static_address_observations": 5,
       "isolated_control_probes": 0,
       "isolated_service_request_probes": 5,
-      "last_review_batch": 114
+      "last_review_batch": 115
     },
     {
       "key": "MAPW_LIVE:0x11",
@@ -6549,7 +6630,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1999,
+          "line": 2052,
           "anchor": "case 17:"
         }
       ],
@@ -6596,7 +6677,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2000,
+          "line": 2053,
           "anchor": "case 18:"
         }
       ],
@@ -6644,7 +6725,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2011,
+          "line": 2064,
           "anchor": "case 19:"
         }
       ],
@@ -6657,13 +6738,18 @@
         "battle-explicitly-rejected"
       ],
       "known_gaps": [
-        "Same shared path allocation; raw buffer alias semantics pending"
+        "Shared raw path allocation with relative leader target; full native search/dispatcher context pending"
       ],
       "verification": [
         {
           "batch": 114,
           "evidence": "docs/MIGRATION-114.md",
           "scope": "Shared native selector/lease projection and isolated boundary tests; no complete native closure certification"
+        },
+        {
+          "batch": 115,
+          "evidence": "docs/MIGRATION-115.md",
+          "scope": "Raw path-pool and bounded scratch/hidden slot projection; not full native closure"
         }
       ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
@@ -6675,7 +6761,7 @@
       "static_address_observations": 105,
       "isolated_control_probes": 0,
       "isolated_service_request_probes": 105,
-      "last_review_batch": 114
+      "last_review_batch": 115
     },
     {
       "key": "MAPW_LIVE:0x14",
@@ -6968,7 +7054,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2011,
+          "line": 2064,
           "anchor": "case 26:"
         }
       ],
@@ -6981,13 +7067,18 @@
         "battle-explicitly-rejected"
       ],
       "known_gaps": [
-        "Same shared path allocation; raw buffer alias semantics pending"
+        "Shared raw path allocation; complete native search/dispatcher context pending"
       ],
       "verification": [
         {
           "batch": 114,
           "evidence": "docs/MIGRATION-114.md",
           "scope": "Shared native selector/lease projection and isolated boundary tests; no complete native closure certification"
+        },
+        {
+          "batch": 115,
+          "evidence": "docs/MIGRATION-115.md",
+          "scope": "Raw path-pool and bounded scratch/hidden slot projection; not full native closure"
         }
       ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
@@ -6999,7 +7090,7 @@
       "static_address_observations": 0,
       "isolated_control_probes": 0,
       "isolated_service_request_probes": 0,
-      "last_review_batch": 114
+      "last_review_batch": 115
     },
     {
       "key": "MAPW_LIVE:0x1B",
@@ -7022,7 +7113,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2012,
+          "line": 2065,
           "anchor": "case 27:"
         }
       ],
@@ -7067,7 +7158,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2013,
+          "line": 2066,
           "anchor": "case 28:"
         }
       ],
@@ -7080,9 +7171,15 @@
         "battle-explicitly-rejected"
       ],
       "known_gaps": [
-        "Current battle MAPW dispatcher explicitly rejects this opcode; native legal applicability must be reviewed"
+        "Shared cursor accelerated advance and capped release; full native viewport/collision details pending"
       ],
-      "verification": [],
+      "verification": [
+        {
+          "batch": 115,
+          "evidence": "docs/MIGRATION-115.md",
+          "scope": "Raw path-pool and bounded scratch/hidden slot projection; not full native closure"
+        }
+      ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
@@ -7091,7 +7188,8 @@
       "battle_context": "not-migrated",
       "static_address_observations": 104,
       "isolated_control_probes": 0,
-      "isolated_service_request_probes": 104
+      "isolated_service_request_probes": 104,
+      "last_review_batch": 115
     },
     {
       "key": "MAPW_LIVE:0x1D",
@@ -7114,7 +7212,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2014,
+          "line": 2067,
           "anchor": "case 29:"
         }
       ],
@@ -7161,7 +7259,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2015,
+          "line": 2068,
           "anchor": "case 30:"
         }
       ],
@@ -7208,7 +7306,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2016,
+          "line": 2069,
           "anchor": "case 31:"
         }
       ],
@@ -7255,7 +7353,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1987,
+          "line": 2040,
           "anchor": "case 32:"
         }
       ],

@@ -34,4 +34,8 @@ export function lookupOriginalPartyFirst(independentIds:readonly number[],record
 export interface OriginalLookupScratch{
   position:number;target:number;screenX:number;offsetX:number;
   direction:number;previousDirection:number;animation:number;
+  /** Additional raw columns required for bounded scratch mutation.
+   * Older read-only seeds may omit these fields. */
+  screenY?:number;footprint?:number;type?:number;occupancy?:number;
+  behavior?:number;behaviorPc?:number;pathDescriptor?:number;animationCursor?:number;flags?:number;
 }

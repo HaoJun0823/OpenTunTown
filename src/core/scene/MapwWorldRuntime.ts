@@ -15,8 +15,10 @@ import {validateChnaParty,partyIndex,restoreParty,replacePartyEquipment,insertPa
 import {applyChnaPalette,createChnaPalette,type ChnaPaletteState} from './ChnaPalette.js';
 import {stepPackedMapw} from './PackedMapw.js';
 import {originalHorizontalFacingX,originalHorizontalFacing} from './OriginalHorizontalFacing.js';
-import {lookupOriginalMap,lookupOriginalPartyFirst,type OriginalLookupScratch} from './OriginalEntityLookup.js';
-import {originalBusyPathSlots,originalFreePathSlot,clearOriginalPath,cancelOriginalPath,detachOriginalPath,validateOriginalPathCarrier} from './OriginalPathLeases.js';
+import {lookupOriginalMap,lookupOriginalPartyFirst,ORIGINAL_LOOKUP_SCRATCH_SLOT,type OriginalLookupScratch} from './OriginalEntityLookup.js';
+import {searchOriginalScratchPath,stepOriginalScratchPath} from './OriginalScratchPath.js';
+import {clearOriginalPath,validateOriginalPathCarrier} from './OriginalPathLeases.js';
+import {originalPoolBusy,originalPoolFree,writeOriginalPathBuffer,freeOriginalPathBuffer,resetOriginalPathPool,readOriginalPathStep,commitOriginalPathStep,type OriginalPathPool} from './OriginalPathPool.js';
 import {CinematicCamera,type CinematicCameraState} from './CinematicCamera.js';
 import {MapwVM,type MapwGlobals,type MapwStep,type MapwOperandPatch} from './MapwVM.js';
 import {SceneWorld} from './SceneWorld.js';
@@ -27,7 +29,7 @@ import type {TileGrid} from '../graphics/MapGraphics.js';
 import type {AnimationCatalog,AnimationCursor,AnimationFrame,AnimationSound} from './Animation.js';
 import {OriginalRandom,type RandomDraw} from '../battle/OriginalRandom.js';
 import {planOriginalMarkedPath} from './OriginalMarkedPath.js';
-import {nextLeadStep,type LeadPath} from './ErrandLeadPath.js';
+import {type LeadPath} from './ErrandLeadPath.js';
 import {decodeScriptPathTarget,scriptFootprintAllowed,type PathDirection} from './CinematicPath.js';
 
 export interface MapwLiveActor {
@@ -60,6 +62,9 @@ export interface MapwWorldState {
   world:SceneWorld;entryId:number;globals:MapwGlobals;actors:MapwLiveActor[];
   /** Original busy bytes with no remaining live descriptor. Cleared on map load. */
   detachedPathSlots?:number[];
+  /** Authoritative native path bytes and per-buffer cursor; actor
+   * path/pathSlot/stalePathSlot remain diagnostic descriptor views. */
+  pathPool?:OriginalPathPool;
   /** Original selector-miss scratch columns, only when explicitly seeded. */
   lookupScratch?:OriginalLookupScratch;
   leader?:{offset:number;width:number;height:number};
@@ -87,8 +92,8 @@ export interface MapwWorldState {
   /** Original slot4 is a temporary nonparty actor during CHNA choreography.
    * Preserve its packed backing record for the bounded restore projection. */
   chnaTemporaryLead?:{record:EntityRecord;position:number;actor:MapwLiveActor};
-  /** Hidden slot4 registers retained after 3A for an arrived,
-   * lease-free path in the same CHNA transaction. Not a second lead. */
+  /** Hidden live slot4 registers retained after 3A until native
+   * overwrite/reload. The descriptor still addresses the shared pool. */
   chnaRestoredLead?:{record:EntityRecord;position:number;actor:MapwLiveActor};
   chnaCamera?:CinematicCameraState;
   /** Explicit native byte_52334, including force-next value 30. */
@@ -171,6 +176,7 @@ const packedFields:Partial<Record<number,keyof EntityRecord>>={
 function copy(s:MapwWorldState):MapwWorldState{
   return {...s,world:s.world.fork(),globals:structuredClone(s.globals),actors:structuredClone(s.actors),
     ...(s.detachedPathSlots?{detachedPathSlots:s.detachedPathSlots.slice()}:{}),
+    ...(s.pathPool?{pathPool:structuredClone(s.pathPool)}:{}),
     ...(s.lookupScratch?{lookupScratch:{...s.lookupScratch}}:{}),...(s.patches?{patches:structuredClone(s.patches)}:{}),...(s.pendingScript?{pendingScript:{...s.pendingScript}}:{}),...(s.fieldRegion?{fieldRegion:{...s.fieldRegion}}:{}),...(s.interactionFacing?{interactionFacing:{...s.interactionFacing}}:{}),
     ...(s.leader?{leader:{...s.leader}}:{}),...(s.chnaLead?{chnaLead:structuredClone(s.chnaLead)}:{}),...(s.chnaCaptions?{chnaCaptions:structuredClone(s.chnaCaptions)}:{}),...(s.chnaCamera?{chnaCamera:{...s.chnaCamera}}:{}),...(s.chnaTemporaryLead?{chnaTemporaryLead:structuredClone(s.chnaTemporaryLead)}:{}),...(s.chnaRestoredLead?{chnaRestoredLead:structuredClone(s.chnaRestoredLead)}:{}),...(s.chnaControls?{chnaControls:{...s.chnaControls}}:{}),...(s.chnaPalette?{chnaPalette:structuredClone(s.chnaPalette)}:{}),...(s.chnaParty?{chnaParty:structuredClone(s.chnaParty)}:{}),...(s.chnaAudio?{chnaAudio:structuredClone(s.chnaAudio)}:{}),...(s.chnaPresentation?{chnaPresentation:structuredClone(s.chnaPresentation)}:{})};
 }
@@ -316,42 +322,64 @@ class Draft{
     if(animate)this.draw(slot,dir);
     if(from!==target)this.events.push({kind:'move',slot,from,to:target,direction:dir});
   }
-  release(a:MapwLiveActor){clearOriginalPath(a);}
-  /** @1F833: behavior PC, target, busy byte; descriptor not zeroed. */
+  pool(){return this.state.pathPool??={};}
+  descriptor(a:MapwLiveActor){return a.pathSlot??a.stalePathSlot;}
+  private carriers(){
+    return [...this.state.actors,
+      ...(this.state.chnaRestoredLead?[this.state.chnaRestoredLead.actor]:[]),
+      ...(this.state.chnaTemporaryLead?[this.state.chnaTemporaryLead.actor]:[])];
+  }
+  syncPoolViews(){
+    const busy=new Set(originalPoolBusy(this.pool())),owners=new Set<number>();
+    for(const a of this.carriers()){
+      if(a.pathSlot===undefined)continue;
+      if(!busy.has(a.pathSlot)){
+        a.stalePathSlot=a.pathSlot;delete a.pathSlot;delete a.path;
+      }else owners.add(a.pathSlot);
+    }
+    const detached=[...busy].filter(n=>!owners.has(n));
+    if(detached.length)this.state.detachedPathSlots=detached;
+    else delete this.state.detachedPathSlots;
+  }
+  release(a:MapwLiveActor){
+    const slot=this.descriptor(a);
+    // A battle overlay may be an external carrier, not a descriptor
+    // in the live world's pool. Never free its same-numbered slot here.
+    if(slot!==undefined&&this.carriers().includes(a))freeOriginalPathBuffer(this.pool(),slot);
+    clearOriginalPath(a);this.syncPoolViews();
+  }
+  /** @1F833 releases busy byte even if the old descriptor now aliases
+   * another allocated buffer. Retain the descriptor itself. */
   cancelPath(slot:number){
-    const {r,a}=this.actor(slot);
-    const busy=originalBusyPathSlots(this.state.actors,this.state.detachedPathSlots);
-    if(a.stalePathSlot!==undefined&&busy.has(a.stalePathSlot))
-      throw new Error('Original stale descriptor cancellation aliases a reallocated path buffer');
-    r.field20=0;delete a.target;cancelOriginalPath(a);
+    const {r,a}=this.actor(slot),index=this.descriptor(a);
+    r.field20=0;delete a.target;
+    if(index!==undefined){
+      freeOriginalPathBuffer(this.pool(),index);
+      clearOriginalPath(a);a.stalePathSlot=index;
+    }
+    this.syncPoolViews();
   }
   detachPath(a:MapwLiveActor){
-    originalBusyPathSlots(this.state.actors,this.state.detachedPathSlots);
-    const detached=detachOriginalPath(a,this.state.detachedPathSlots);
-    if(detached.length)this.state.detachedPathSlots=detached;
+    clearOriginalPath(a);this.syncPoolViews();
   }
-  /** @1DD7E: 40 original path slots. Pool exhaustion repeats op3.
-   * Search failure with a released slot advances to the next opcode. */
+  /** @1DD7E scans busy bytes before overwriting the descriptor. */
   search(slot:number,target:number,markRestricted=false){
     const {a}=this.actor(slot),g=this.hardGrid(slot,markRestricted),pos=this.sec.prefixValues[slot],{width,height}=this.footprint(slot);
-    // 1DCF6 scans busy bytes BEFORE overwriting F479. The old
-    // allocation is not released by a new search; it becomes
-    // detached if the caller did not first invoke 1F833.
-    const index=originalFreePathSlot(this.state.actors,this.state.detachedPathSlots);
-    this.detachPath(a);
-    a.target=target;
+    const index=originalPoolFree(this.pool());
+    this.detachPath(a);a.target=target;
     if(index===undefined)return false;
     const q=planOriginalMarkedPath(g,pos,target,this.battleMap?0:width,this.battleMap?0:height,true,{zeroFootprintPass:true,markRestricted});
-    if(q.path){a.path=q.path;a.pathSlot=index;}else this.release(a);
+    writeOriginalPathBuffer(this.pool(),index,q.rawBytes);
+    if(q.path){a.path=q.path;a.pathSlot=index;}
+    this.syncPoolViews();
     this.events.push({kind:'path-search',slot,target,found:!!q.path,attempts:q.attempts});
     return true;
   }
   advancePath(slot:number,scriptMode=false){
-    const {r,a}=this.actor(slot),pos=this.sec.prefixValues[slot];
-    if(a.stalePathSlot!==undefined)throw new Error('Original canceled path descriptor requires shared raw buffer continuation');
-    const step=a.path?nextLeadStep(a.path,pos):undefined;
-    // FF terminator is consumed in a separate invocation of original7.
-    if(!step){this.release(a);return true;}
+    const {r,a}=this.actor(slot),pos=this.sec.prefixValues[slot],index=this.descriptor(a);
+    if(index===undefined)return true;
+    const step=readOriginalPathStep(this.pool(),index,this.grid,pos);
+    if(step.kind==='end'){this.release(a);return true;}
     const g=this.hardGrid(slot);r.field10=step.direction;
     const collision=this.collision(slot,step.offset,g,scriptMode);
     if(collision!=='clear'){
@@ -359,7 +387,11 @@ class Draft{
       if(collision==='leader')this.onCollision(slot);
       return false;
     }
-    this.move(slot,step.offset,step.direction);a.path!.index++;
+    this.move(slot,step.offset,step.direction);
+    commitOriginalPathStep(this.pool(),index,step);
+    // The planned absolute route is observational only; its progress
+    // follows the buffer even when another descriptor consumed it.
+    for(const q of this.carriers())if(q.pathSlot===index&&q.path&&q.path.index<q.path.steps.length)q.path.index++;
     return false;
   }
   /** @1D9C6..1DB42: vertical first; the horizontal attempt may
@@ -422,7 +454,7 @@ class Draft{
    * path only when the actor has made no net displacement. */
   accelerated(slot:number){
     const {a}=this.actor(slot),start=this.sec.prefixValues[slot];
-    if(a.path&&this.state.viewportX===undefined)throw new Error('Original viewport X required');
+    if(this.descriptor(a)!==undefined&&this.state.viewportX===undefined)throw new Error('Original viewport X required');
     for(let i=1;i<=20;i++){
       if(this.advancePath(slot))return true;
       if(this.state.pendingScript)return false;
@@ -433,7 +465,7 @@ class Draft{
       const x=this.screenX(this.sec.prefixValues[slot]);
       if(x>0xffffffb0||x<=400)break;
     }
-    return !a.path;
+    return this.descriptor(a)===undefined;
   }
   /** @31E85: update the high-word GF variant, reset animation and
    * delay cursor, but do not force a frame advance. Ordinary GF
@@ -523,10 +555,11 @@ class Draft{
   }
   scriptPathSlot(id:number){
     const q=this.mapSelection(id);
-    if(q.miss)throw new Error('Original CHNA path actor lookup miss: '+id+' (native scratch slot190 path mutation not migrated)');
-    if(q.slot===4&&!this.state.chnaTemporaryLead&&this.state.chnaRestoredLead)
-      throw new Error('Original restored scratch path mutation not migrated');
-    this.actor(q.slot);
+    if(q.miss){
+      if(!this.state.lookupScratch)throw new Error('Original CHNA path actor lookup miss: '+id+' (slot190 registers not seeded)');
+      return ORIGINAL_LOOKUP_SCRATCH_SLOT;
+    }
+    if(q.slot!==4||this.state.chnaTemporaryLead||!this.state.chnaRestoredLead)this.actor(q.slot);
     return q.slot;
   }
   /** Native 1F774 places an actor without a collision search. Keep
@@ -537,9 +570,8 @@ class Draft{
     const {width,height}=this.footprint(slot);
     if(p.x+width>this.grid.width||p.y+height>this.grid.height)throw new Error('CHNA placement footprint outside decoded map');
     this.sec.prefixValues[slot]=target;
-    // This bounded projection releases the completed/abandoned lease.
-    // The native scratch descriptor/pool lifecycle is not byte-exact.
-    this.release(a);
+    // 1F774/205B3 update position without canceling F479.
+    // The shared buffer, including an unconsumed FF, stays intact.
     if(redraw)this.draw(slot,r.field10);
     this.events.push({kind:'place',slot,from,to:target,reason});
   }
@@ -549,11 +581,22 @@ class Draft{
    * or produce a path. Never invent a target or report a walked route. */
   scriptPathSearch(slot:number,target:number){
     offsetToTile(this.grid,target);
+    if(slot===ORIGINAL_LOOKUP_SCRATCH_SLOT){
+      const s=this.state.lookupScratch!;
+      const from=s.position;
+      const q=searchOriginalScratchPath(s,this.pool(),this.hardGrid(slot),target,this.state.viewportX??0,(this.state.chnaCamera?.y??0)*8);
+      this.syncPoolViews();
+      if(q.allocated)this.events.push({kind:'path-search',slot,target,found:q.found,attempts:q.attempts});
+      if(!q.found)this.events.push({kind:'place',slot,from,to:s.position,reason:q.allocated?'search-failed':'pool-exhausted'});
+      return;
+    }
     const {r,a}=this.actor(slot);
     r.field12=0;this.cancelPath(slot);
-    const allocated=this.search(slot,target);
-    r.field20=allocated?4:65534;
-    if(!a.path)this.scriptPlace(slot,target,allocated?'search-failed':'pool-exhausted');
+    // 20CBB/2049B prescan: no call to 1DCF6 if all busy.
+    // Thus the canceled target/PC and old descriptor remain.
+    if(originalPoolFree(this.pool())===undefined){this.scriptPlace(slot,target,'pool-exhausted');return;}
+    this.search(slot,target);r.field20=4;
+    if(this.descriptor(a)===undefined)this.scriptPlace(slot,target,'search-failed');
   }
   scriptArrive(slot:number,temporary:boolean){
     const {r,a}=this.actor(slot);
@@ -567,19 +610,21 @@ class Draft{
    * The original explicit script mode suppresses leader-contact tests,
    * not hard terrain. A stuck offscreen loop is diagnosed, not spun. */
   scriptPathStep(slot:number,temporary:boolean){
+    if(slot===ORIGINAL_LOOKUP_SCRATCH_SLOT){
+      stepOriginalScratchPath(this.state.lookupScratch!,this.pool(),this.grid,this.state.viewportX??0,(this.state.chnaCamera?.y??0)*8);
+      this.syncPoolViews();return;
+    }
     const {r,a}=this.actor(slot);
-    if(a.target===undefined)throw new Error('CHNA path target register missing');
-    if(this.sec.prefixValues[slot]!==a.target&&a.stalePathSlot!==undefined)
-      throw new Error('Original canceled path descriptor requires shared raw buffer continuation');
-    if(this.sec.prefixValues[slot]===a.target||!a.path){
+    if(this.sec.prefixValues[slot]===(a.target??0)||this.descriptor(a)===undefined){
       this.scriptArrive(slot,temporary);return;
     }
     if(!temporary&&this.state.viewportX===undefined)throw new Error('CHNA script path viewport required');
     for(let i=0;i<500;i++){
       const from=this.sec.prefixValues[slot];
       const ended=this.advancePath(slot,true);
-      if(this.sec.prefixValues[slot]!==from)r.field20=(r.field20-2)&65535;
       if(ended){this.scriptArrive(slot,temporary);return;}
+      // @1D25F subtracts the behavior PC before collision testing.
+      r.field20=(r.field20-2)&65535;
       if(temporary)return;
       const x=this.screenX(this.sec.prefixValues[slot]);
       if(x>0xffffffb0||x<=400)return;
@@ -596,7 +641,10 @@ class Draft{
        this.sec.records.slice(0,4).some((r,i)=>i<(this.state.chnaParty?.count??0)?
          r.field00!==this.state.chnaParty!.slots[i].id:r.field00!==0))
       throw new Error('CHNA temporary lead requires explicit lead, bound followers and free original slot4');
+    // 2FFC3 overwrites slot4's descriptor without freeing its
+    // buffer. The hidden old slot must not become a second owner.
     delete this.state.chnaRestoredLead;
+    this.detachPath(this.state.actors[4]);
     this.state.chnaTemporaryLead={record:{...r},position:this.sec.prefixValues[4],actor:structuredClone(this.state.actors[4])};
     this.sec.prefixValues[4]=lead.offset;
     Object.assign(r,{field00:p.id,field02:p.frame.frameWord,signed04:p.frame.offsetY,signed05:p.frame.offsetX,
@@ -606,34 +654,32 @@ class Draft{
     this.events.push({kind:'temporary-lead',phase:'begin',position:lead.offset});
     if(lo!==65535||hi!==65535)this.scriptPathSearch(4,dword(lo,hi));
   }
-  /** @20546 hides slot4 (type3), but does not erase AC99 ID,
-   * BC49 position or FAC9 target. The packed projection restores
-   * the backing slot; retain the hidden arrived registers separately.
-   * No active path lease or arbitrary early-restore reentry is inferred. */
+  /** @20546 hides slot4 without clearing ID, position, target or
+   * F479. Keep the full supported live shadow until map reload or
+   * 2FFC3 overwrites it; it is not an extra visible actor. */
   private captureRestoredLead(){
     const {r,a}=this.actor(4),position=this.sec.prefixValues[4];
-    delete this.state.chnaRestoredLead;
-    if(a.target!==undefined&&a.target===position&&!a.path&&a.pathSlot===undefined)
-      this.state.chnaRestoredLead={record:{...r,field08:3},position,actor:structuredClone(a)};
+    this.state.chnaRestoredLead={record:{...r,field08:3},position,actor:structuredClone(a)};
   }
   private unmountTemporaryLead(){
     const saved=this.state.chnaTemporaryLead;
     if(!saved)throw new Error('CHNA temporary lead not active');
     this.sec.records[4]={...saved.record};this.sec.prefixValues[4]=saved.position;
     this.state.actors[4]=structuredClone(saved.actor);delete this.state.chnaTemporaryLead;
+    this.syncPoolViews();
   }
-  /** Reenter only the completed hidden scratch registers of this
-   * script. No visible actor, movement, new path or sweep is created. */
+  /** Temporarily address the hidden native slot4 without making
+   * it visible to a field sweep or moving the independent lead. */
   private withTemporaryLead(action:()=>void){
     if(this.state.chnaTemporaryLead){action();return;}
     const q=this.state.chnaRestoredLead,r=this.sec.records[4];
     if(!q||!this.state.pendingScript||!r||r.field00||r.field08!==3||
-       q.record.field08!==3||q.record.field00!==this.state.chnaLead?.id||
-       q.actor.target!==q.position||q.actor.path||q.actor.pathSlot!==undefined)
+       q.record.field08!==3||q.record.field00!==this.state.chnaLead?.id)
       throw new Error('CHNA temporary lead not active');
     this.state.chnaTemporaryLead={record:{...r},position:this.sec.prefixValues[4],actor:structuredClone(this.state.actors[4])};
     this.sec.records[4]={...q.record};this.sec.prefixValues[4]=q.position;
     this.state.actors[4]=structuredClone(q.actor);
+    delete this.state.chnaRestoredLead;
     action();
     // A repeated 3A restores and unmounts the scratch itself.
     if(this.state.chnaTemporaryLead){this.captureRestoredLead();this.unmountTemporaryLead();}
@@ -672,7 +718,6 @@ class Draft{
     // @2077F -> 1CD03 removes source occupancy, NOT its path.
     // @20851 clears only destination F479; source may be moving,
     // arrived or hidden. Retain its descriptor and busy byte.
-    originalBusyPathSlots(this.state.actors,this.state.detachedPathSlots);
     this.detachPath(this.state.actors[slot]);
     if(p.count&&!p.followers)throw new Error('Original persistent follower words required');
     const profile=this.res.recruitment(id,p.recruitmentOverrides?.[id]);
@@ -719,7 +764,6 @@ class Draft{
     // @20E17 calls occupancy removal, which immediately returns
     // for party slots. @300E8 swaps all live columns; neither a
     // moving nor a terminal path is freed by dismissal.
-    originalBusyPathSlots(this.state.actors,this.state.detachedPathSlots);
     if(!this.res.recruitment)throw new Error('Original mutable recruitment row binding required');
     const original=this.res.recruitment(id,p.recruitmentOverrides?.[id]);
     if(original.skills.length!==p.slots[slot].skills.length)throw new Error('Original recruitment skill storage size mismatch');
@@ -850,6 +894,7 @@ class Draft{
           // With GF=0, 1C756 returns before changing its old direction.
           if(scratch.animation&0x7fff)throw new Error('Original slot190 nonzero GF continuation not migrated');
           scratch.direction=d;
+          if(scratch.flags!==undefined)scratch.flags=(scratch.flags&0xbfffffff)>>>0;
         }else if(from.bank==='independent'){if(this.state.chnaLead!.direction!==d)this.scriptLeadDraw(undefined,d);}
         else {const {r,a:live}=this.actor(from.slot);if(r.field10!==d){this.draw(from.slot,d);live.prepared=true;}}
         break;
@@ -953,9 +998,15 @@ class Draft{
       case 0x52:{
         const target=this.scriptPathSlot(a);
         if(b===65535&&!this.state.leader)throw new Error('CHNA relative path needs original lead anchor');
-        this.scriptPathSearch(target,decodeScriptPathTarget(b,args[2],this.state.leader?.offset??0));break;
+        const action=()=>this.scriptPathSearch(target,decodeScriptPathTarget(b,args[2],this.state.leader?.offset??0));
+        if(target===4&&!this.state.chnaTemporaryLead)this.withTemporaryLead(action);else action();
+        break;
       }
-      case 0x53:this.scriptPathStep(this.scriptPathSlot(a),false);break;
+      case 0x53:{
+        const target=this.scriptPathSlot(a),action=()=>this.scriptPathStep(target,false);
+        if(target===4&&!this.state.chnaTemporaryLead)this.withTemporaryLead(action);else action();
+        break;
+      }
       case 0x12:case 0x13:{
         const c=this.camera();c.target(op===0x12?'y':'x',a);this.saveCamera(c);break;
       }
@@ -1046,7 +1097,6 @@ class Draft{
       // @1D477 copies the low word of the live contact register.
       if(a.contactWord!==undefined)carried.field18=a.contactWord&65535;
     }
-    originalBusyPathSlots(this.state.actors,this.state.detachedPathSlots);
     s.field08=3;
     if(di<0){this.events.push({kind:'transfer',from,to,sourceSlot:si,destinationSlot:-1});return;}
     Object.assign(dst.records[di],carried);
@@ -1112,18 +1162,16 @@ export class MapwWorldRuntime {
         throw new Error('CHNA transition with unbound party slots not migrated');
       const g=this.res.loadGrid(destination),spawn=offsetToTile(g,destination.spawnOffset),dir=direction(destination.direction);
       if(g.width<40||g.height<25)throw new Error('Original transition viewport below native 40x25 bounds');
-      let packedTargets=0,releasedPaths=source.state.detachedPathSlots?.length??0;
+      let packedTargets=0,releasedPaths=originalPoolBusy(source.pool()).length;
       // @15128 clears the first four live party records before pack.
       // In this projection no actual packed party member is present.
       for(let i=0;i<4;i++){
-        if(source.state.actors[i].pathSlot!==undefined)releasedPaths++;
         source.sec.records[i].field00=0;source.sec.records[i].field08=3;
       }
       // @151A5: nonzero live targets replace the position array
       // BEFORE the original records are written. This is not a walk.
       for(let i=5;i<source.sec.records.length;i++){
         const a=source.state.actors[i],r=source.sec.records[i];
-        if(a.pathSlot!==undefined)releasedPaths++;
         if(a.target!==undefined&&a.target!==0){
           offsetToTile(source.grid,a.target);
           source.sec.prefixValues[i]=a.target;packedTargets++;
@@ -1136,6 +1184,7 @@ export class MapwWorldRuntime {
       const loaded=this.create(source.state.world,destination.id,source.state.globals,
         {offset:destination.spawnOffset,width:state.leader.width,height:state.leader.height},
         {randomCursor:state.randomCursor,activeChapter:state.activeChapter,patches:state.patches,viewportX:0});
+      loaded.pathPool=resetOriginalPathPool(source.pool());
       if(state.lookupScratch)loaded.lookupScratch={...state.lookupScratch};
       if(request){loaded.pendingScript={...request};loaded.chnaLoads=(state.chnaLoads??0)+1;}
       loaded.chnaLeadHidden=!!(destination.flags&0x8000);
@@ -1234,8 +1283,12 @@ export class MapwWorldRuntime {
     const d=new Draft(state,this.res,true);
     // 2FD01 resets path/target for all actors; 2FEF7 clears
     // path state once more. The unrelated map baseline stays intact.
-    for(const a of d.state.actors){d.release(a);delete a.target;}
-    delete d.state.detachedPathSlots;
+    for(const a of [...d.state.actors,
+      ...(d.state.chnaRestoredLead?[d.state.chnaRestoredLead.actor]:[]),
+      ...(d.state.chnaTemporaryLead?[d.state.chnaTemporaryLead.actor]:[])]){
+      clearOriginalPath(a);delete a.target;
+    }
+    d.state.pathPool=resetOriginalPathPool(d.pool());delete d.state.detachedPathSlots;
     for(const slot of slots){
       const {r,a}=d.actor(slot);
       if(!r.field00)throw new Error('Original preserved behavior actor missing identity');
@@ -1452,7 +1505,7 @@ export class MapwWorldRuntime {
           throw new Error('Original autonomous battle overlay cursor mismatch');
         if(live.pose)this.res.validateFrame(live.pose);
         const restored={...frame.record},actor=structuredClone(live);
-        if(actor.path){
+        if(actor.pathSlot!==undefined||actor.stalePathSlot!==undefined){
           restored.field20=(restored.field20+2)&65535;
           d.release(actor);delete actor.target;
         }
@@ -1888,7 +1941,7 @@ export class MapwWorldRuntime {
       if(!state.pendingScript||slot<5&&state.pendingScript.cause!=='system'&&state.pendingScript.cause!=='region')throw new Error('No suspended CHNA parent');
       if(state.chnaTemporaryLead)throw new Error('CHNA temporary lead must be restored before commit');
       const d=new Draft(state,this.res);d.state.activeChapter=activeChapter;
-      delete d.state.chnaRestoredLead;
+      // @@ does not clear native slot4. A new map load replaces it.
       delete d.state.pendingScript;
       const again=d.state.resumeProximity;delete d.state.resumeProximity;
       const facing=d.state.interactionFacing;delete d.state.interactionFacing;
@@ -1931,7 +1984,7 @@ export class MapwWorldRuntime {
     if(runtime.lookupScratch&&Object.values(runtime.lookupScratch).some(n=>!uint(n,0xffffffff)))
       throw new Error('Invalid original lookup scratch registers');
     return {...structuredClone(runtime),world:world.fork(),entryId,globals:{...structuredClone(globals),mapFlags:e.flags},
-      actors:e.entities.records.map(blankActor),...(leader?{leader:{...leader}}:{})};
+      actors:e.entities.records.map(blankActor),pathPool:{},...(leader?{leader:{...leader}}:{})};
   }
   /** Explicit activation is useful when a caller needs the initial
    * pose independently of the behavior countdown. */

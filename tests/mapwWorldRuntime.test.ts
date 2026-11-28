@@ -4,6 +4,7 @@ import type {BattleCatalog,EncounterDefinition,ActionDefinition} from '../src/co
 import type {ItemCatalog} from '../src/core/item/ItemCatalog.js';
 import type {ChnaPartyState,RecruitmentResource} from '../src/core/scene/ChnaParty.js';
 import {describe,it,expect} from 'vitest';
+import {writeOriginalPathBuffer,originalPoolBusy} from '../src/core/scene/OriginalPathPool.js';
 import {ChnaWorldSession} from '../src/core/scene/ChnaWorldSession.js';
 import {OriginalGameSession,type OriginalGameResources} from '../src/core/scene/OriginalGame.js';
 import {MapwScriptSession} from '../src/core/scene/MapwScriptSession.js';
@@ -189,8 +190,37 @@ describe('Shared MAPW world services',()=>{
    expect(next.kind).toBe('advanced');expect(next.state.actors[6].pathSlot).toBe(1);
    expect(next.state.detachedPathSlots).toEqual([0]);
    const alias=rt.chnaCommand(next.state,5,0x15,[0x8000,12,7,1]);
-   expect(alias.kind).toBe('blocked');expect(alias.state).toBe(next.state);
+   expect(alias.kind).toBe('advanced');expect(alias.state.pathPool?.[1]?.busy).toBe(false);
+   expect(alias.state.actors[6].pathSlot).toBe(undefined);
+   expect(alias.state.actors[6].stalePathSlot).toBe(1);
+   expect(next.state.pathPool?.[1]?.busy).toBe(true);
    expect(replaced.state.actors[5].pathSlot).toBe(1);
+ });
+ it('advances a reallocated buffer through a retained descriptor using the caller relative position',()=>{
+   const {rt,s}=setup([1],grid,{offset:pos(1,1),width:1,height:1},{viewportX:0});
+   let q=rt.chnaCommand(s,5,0x52,[7,pos(5,2),0]);
+   q=rt.chnaCommand(q.state,5,0x15,[0x8000,12,7,1]);
+   expect(q.kind).toBe('advanced');expect(q.state.actors[5].stalePathSlot).toBe(0);
+   q=rt.chnaCommand(q.state,5,0x52,[8,pos(7,4),0]);
+   expect(q.state.actors[6].pathSlot).toBe(0);
+   // Native 15 cleared the target to raw zero; 53 still reads the
+   // retained descriptor before any target placement.
+   const seed=q.state;expect(seed.actors[5].target).toBe(undefined);
+   const a=rt.chnaCommand(seed,5,0x53,[7]);
+   expect(a.kind).toBe('advanced');expect(offset(a.state,5)).toBe(pos(2,1));
+   expect(offset(a.state,6)).toBe(pos(7,7));expect(a.state.pathPool?.[0]?.cursor).toBe(1);
+   const b=rt.chnaCommand(a.state,5,0x53,[8]);
+   expect(b.kind).toBe('advanced');expect(offset(b.state,6)).toBe(pos(7,6));expect(b.state.pathPool?.[0]?.cursor).toBe(2);
+   expect(seed.pathPool?.[0]?.cursor).toBe(0);
+ });
+ it('preserves a leased FF after scripted arrival and only releases it through native step/cancel',()=>{
+   const {rt,s}=setup([1],grid,{offset:pos(1,1),width:1,height:1},{viewportX:0});
+   let q=rt.chnaCommand(s,5,0x52,[7,pos(3,2),0]);
+   q=rt.chnaCommand(q.state,5,0x53,[7]);expect(offset(q.state,5)).toBe(pos(3,2));
+   q=rt.chnaCommand(q.state,5,0x53,[7]);expect(q.kind).toBe('advanced');
+   expect(q.state.actors[5].pathSlot).toBe(0);expect(q.state.pathPool?.[0]?.busy).toBe(true);
+   const next=rt.chnaCommand(q.state,5,0x52,[8,pos(7,6),0]);expect(next.state.actors[6].pathSlot).toBe(1);
+   expect(rt.chnaPathReached(q.state,7)).toBe(true);
  });
  it('rolls back a selected ordered sweep when a later slot cannot execute',()=>{
    const {rt,s}=setup([2,6,1]);const sec=s.world.editHeader(132);sec.records[6].field12=2;
@@ -593,21 +623,26 @@ describe('Native CHNA script paths shared with MAPW',()=>{
    expect(rt.chnaPathReached(again.state,1)).toBe(true);
    expect(restored.state.chnaRestoredLead?.actor).toEqual(again.state.chnaRestoredLead?.actor);
    const committed=rt.completeChna(again.state,1);
-   expect(committed.kind).toBe('advanced');expect(committed.state.chnaRestoredLead).toBe(undefined);
+   expect(committed.kind).toBe('advanced');expect(committed.state.chnaRestoredLead?.record.field08).toBe(3);
+   expect(committed.state.chnaRestoredLead?.actor.pathSlot).toBe(0);
    expect(record(committed.state,4)).toEqual(record(seed,4));
  });
- it('retains bounded reentry only for an arrived path, and replaces the scratch on a new 38',()=>{
+ it('retains in-flight hidden slot4 and its buffer, and overwrites the descriptor on a new 38',()=>{
    const {rt,s}=fixture([0x4040]),seed=rt.seedChna(s,player,undefined,0);
    const p=rt.chnaCommand(seed,5,0x38,[pos(6,2),0]);
    const early=rt.chnaCommand(p.state,5,0x3a,[]);
-   expect(early.kind).toBe('advanced');expect(early.state.chnaRestoredLead).toBe(undefined);
-   expect(rt.chnaCommand(early.state,5,0x39,[]).kind).toBe('blocked');
+   expect(early.kind).toBe('advanced');expect(early.state.chnaRestoredLead?.actor.pathSlot).toBe(0);
+   const hiddenStep=rt.chnaCommand(early.state,5,0x39,[]);
+   expect(hiddenStep.kind).toBe('advanced');expect(hiddenStep.state.chnaRestoredLead?.position).toBe(pos(3,2));
+   expect(hiddenStep.state.leader?.offset).toBe(pos(2,2));
    const q=rt.chnaCommand(p.state,5,0x3b,[]);
    const restored=rt.chnaCommand(q.state,5,0x3a,[]);
    const mutation=rt.chnaCommand(restored.state,5,0x52,[1,pos(5,2),0]);
-   expect(mutation.kind).toBe('blocked');expect(mutation.state).toBe(restored.state);
+   expect(mutation.kind).toBe('advanced');expect(mutation.state.chnaRestoredLead?.actor.target).toBe(pos(5,2));
+   expect(mutation.state.chnaRestoredLead?.actor.pathSlot).toBe(0);
    const newPath=rt.chnaCommand(restored.state,5,0x38,[pos(5,2),0]);
    expect(newPath.kind).toBe('advanced');expect(newPath.state.chnaRestoredLead).toBe(undefined);
+   expect(newPath.state.actors[4].pathSlot).toBe(1);expect(newPath.state.detachedPathSlots).toEqual([0]);
    expect(rt.chnaPathReached(newPath.state,1)).toBe(false);
    expect(rt.chnaPathReached(restored.state,1)).toBe(true);
  });
@@ -1014,6 +1049,7 @@ describe('Native CHNA five-slot party and presentation services',()=>{
    // Simulate the native dormant slot at the point of allocation.
    // It is not a live actor and never participates in a sweep.
    seed.actors[0].pathSlot=0;seed.actors[0].path={start:pos(2,2),target:pos(3,2),index:0,steps:[{offset:pos(3,2),direction:6,cells:[pos(3,2)]}]};
+   writeOriginalPathBuffer(seed.pathPool!,0,[6,255]);
    const q=rt.chnaCommand(seed,5,0x43,[7,1]);
    expect(q.kind).toBe('advanced');expect(q.state.actors[0].pathSlot).toBe(undefined);
    expect(q.state.detachedPathSlots).toEqual([0]);

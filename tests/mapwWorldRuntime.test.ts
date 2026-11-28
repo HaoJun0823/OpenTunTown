@@ -67,7 +67,7 @@ function setup(words:number[],g:TileGrid=grid,leader?:MapwWorldState['leader'],r
  mapFlags:0,palette:{base:[128,128,128],target:[128,128,128],transition:0}};
  const randomStream=new Uint8Array(8192),rv=new DataView(randomStream.buffer);
  rv.setUint32(5052,33,true);rv.setUint32(5056,45,true);
- const world=new SceneWorld(sceneCatalog),rt=new MapwWorldRuntime(new MapwVM(archive(words)),{loadGrid:()=>g,loadPalette:()=>Array(768).fill(30),animations:animation(),randomStream,recruitment,validateFrame:f=>{if(f.spriteId!==11)throw new Error('bad synthetic WSK');}});
+ const world=new SceneWorld(sceneCatalog),rt=new MapwWorldRuntime(new MapwVM(archive(words)),{loadGrid:()=>g,loadPalette:()=>Array(768).fill(30),animations:animation(),randomStream,recruitment,frameSize:()=>({width:24,height:32}),validateFrame:f=>{if(f.spriteId!==11)throw new Error('bad synthetic WSK');}});
  return {rt,s:rt.create(world,4,globals,leader,runtime),world};
 }
 const record=(s:MapwWorldState,slot=5)=>s.world.entry(s.entryId).entities.records[slot];
@@ -1194,6 +1194,31 @@ describe('Shared field owner primitives',()=>{
   expect(m.advance().kind).toBe('wait');expect(m.screenText.length).toBe(1);
   expect(m.advanceWorldFrame()).toEqual({kind:'wait',ticks:1});expect(m.screenText.length).toBe(0);
   expect(m.advance().kind).toBe('end');
+ });
+ it('uses a live pointer slot and low15 conversation word, then restores actor facing after @@',()=>{
+  const {rt,state}=seeded([1]);
+  const r=state.world.editHeader(132).records[5];r.field14=0x8000;r.field10=6;
+  const prepared=rt.prepare(state,5);expect(prepared.kind).toBe('prepared');
+  const p=prepared.state;
+  expect(rt.pointerTarget(p,10,10)).toEqual({slot:5,id:7,type:0,reference:0});
+  expect(rt.pointerTarget(p,300,190)).toBe(undefined);
+  const miss=rt.playerInteract(p,300,190);expect(miss.state).toBe(p);expect(miss.events).toEqual([]);
+  const q=rt.playerInteract(p,10,10);
+  expect(q.kind).toBe('script');expect(q.state.pendingScript).toEqual({scene:4,slot:5,reference:0,cause:'interaction'});
+  expect(q.state.leader?.offset).toBe(p.leader?.offset);expect(p.pendingScript).toBe(undefined);
+  expect(q.state.interactionFacing?.direction).toBe(6);
+  expect(rt.playerInteract(q.state,10,10).kind).toBe('blocked');
+  const m=new ChnaWorldSession(rt,q.state,script78([0x0a,77,0x4040]),createScriptState());
+  expect(m.run().kind).toBe('end');const result=m.finish().world;
+  expect(result.kind).toBe('advanced');expect(record(result.state).field14).toBe(77);
+  expect(record(result.state).field10).toBe(6);expect(result.state.interactionFacing).toBe(undefined);
+  expect(record(p).field14).toBe(0x8000);
+ });
+ it('returns to idle animation with the native HUD bit retained',()=>{
+  const {rt,state}=seeded([1]);state.chnaControls!.control|=16;
+  const q=rt.playerStep(state,6);expect(q.kind).toBe('advanced');
+  const idle=rt.playerIdle(q.state);expect(idle.kind).toBe('advanced');expect(idle.state.chnaLead?.animation).toBe(23);
+  expect(idle.state.chnaControls?.control).toBe(20);
  });
  it('fails closed at an unknown original region and preserves the input state',()=>{
   const g={...grid,cells:grid.cells.slice()};g.cells[2*10+3]=0x10000000;

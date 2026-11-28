@@ -1,3 +1,4 @@
+import {pickOriginalActor,originalTalkFacing,originalMouseDirections,type ActorPointerBox} from './OriginalActorPointer.js';
 import type {ScreenTextStyle} from '../graphics/ScreenText.js';
 import {markInitialOccupancy} from './SceneGraphics.js';
 import {firstRegionCell,readSceneTriggers,containsTile,type TriggerRegion} from './SceneTriggers.js';
@@ -64,6 +65,8 @@ export interface MapwWorldState {
   /** Ordered MAPA contacts waiting behind a region-root CHNA transaction. */
   fieldRegion?:{scene:number;cell:number;next:number};
   resumeProximity?:boolean;
+  /** @1EEC2/@1EF34: direction of the selected actor before a manual conversation. */
+  interactionFacing?:{scene:number;slot:number;id:number;direction:number};
   activeChapter?:number;
   chnaLead?:ChnaLeadPose;
   /** Native 148CB type3 projection for the separately held lead. */
@@ -91,6 +94,7 @@ export interface MapwWorldState {
 }
 export type MapwWorldEvent=
   |{kind:'player-move';from:number;to:number;direction:number;collision?:number}
+  |{kind:'pointer-contact';scene:number;slot:number;reference:number;x:number;y:number}
   |{kind:'region-contact';scene:number;cell:number;region:TriggerRegion}
   |{kind:'frame';slot:number;frame:AnimationFrame}
   |{kind:'camera';camera:CinematicCameraState}
@@ -134,6 +138,7 @@ export interface MapwWorldResources{
   recruitment?:(id:number,override?:RecruitmentOverride)=>RecruitmentResource;
   animations:AnimationCatalog;
   validateFrame:(frame:AnimationFrame)=>void;
+  frameSize?:(frame:AnimationFrame)=>{width:number;height:number};
   randomStream?:Uint8Array;
 }
 /** Partial, explicitly bounded world-service integration; see MAPW_OPCODES.
@@ -148,7 +153,7 @@ const packedFields:Partial<Record<number,keyof EntityRecord>>={
   10:'field10',11:'field11',12:'field12',14:'field14',16:'field16',18:'field18',20:'field20'
 };
 function copy(s:MapwWorldState):MapwWorldState{
-  return {...s,world:s.world.fork(),globals:structuredClone(s.globals),actors:structuredClone(s.actors),...(s.patches?{patches:structuredClone(s.patches)}:{}),...(s.pendingScript?{pendingScript:{...s.pendingScript}}:{}),...(s.fieldRegion?{fieldRegion:{...s.fieldRegion}}:{}),
+  return {...s,world:s.world.fork(),globals:structuredClone(s.globals),actors:structuredClone(s.actors),...(s.patches?{patches:structuredClone(s.patches)}:{}),...(s.pendingScript?{pendingScript:{...s.pendingScript}}:{}),...(s.fieldRegion?{fieldRegion:{...s.fieldRegion}}:{}),...(s.interactionFacing?{interactionFacing:{...s.interactionFacing}}:{}),
     ...(s.leader?{leader:{...s.leader}}:{}),...(s.chnaLead?{chnaLead:structuredClone(s.chnaLead)}:{}),...(s.chnaCamera?{chnaCamera:{...s.chnaCamera}}:{}),...(s.chnaTemporaryLead?{chnaTemporaryLead:structuredClone(s.chnaTemporaryLead)}:{}),...(s.chnaControls?{chnaControls:{...s.chnaControls}}:{}),...(s.chnaPalette?{chnaPalette:structuredClone(s.chnaPalette)}:{}),...(s.chnaParty?{chnaParty:structuredClone(s.chnaParty)}:{}),...(s.chnaAudio?{chnaAudio:structuredClone(s.chnaAudio)}:{}),...(s.chnaPresentation?{chnaPresentation:structuredClone(s.chnaPresentation)}:{})};
 }
 function blankActor(r:EntityRecord):MapwLiveActor{return {prepared:false,remainingDelay:r.field11};}
@@ -1360,6 +1365,68 @@ export class MapwWorldRuntime {
       return {kind:'advanced',state:d.state,events:d.events,slot:-1};
     }catch(error){return {kind:'blocked',state,events:[],slot:-1,reason:String(error)};}
   }
+  /** Native WSK frame hit rectangles from the live actor pose, in slot order.
+   * This is not the draw-depth order or a static MAPA anchor selection.
+   * The verified visible nonparty subset excludes hidden/event-only actors.
+   * No preview-only actor whitelist or adjacency rule. */
+  private pointerBoxes(d:Draft):ActorPointerBox[]{
+    if(!this.res.frameSize||!d.state.chnaCamera)throw new Error('Original pointer needs actual frame extents and camera');
+    const {x,y}=d.state.chnaCamera,boxes:ActorPointerBox[]=[];
+    for(const [slot,r] of d.sec.records.entries()){
+      if(slot<5||!r.field00||!r.field14||[3,7,8,9,10,11,13,14].includes(r.field08))continue;
+      const f=d.state.actors[slot]?.pose;
+      if(!f)continue;
+      const p=offsetToTile(d.grid,d.sec.prefixValues[slot]),size=this.res.frameSize(f);
+      if(!uint(size.width,320)||!uint(size.height,200)||!size.width||!size.height)
+        throw new Error('Invalid original pointer frame extent');
+      boxes.push({slot,x:(p.x-x)*8+f.offsetX,y:(p.y-y)*8+f.offsetY,...size});
+    }
+    return boxes;
+  }
+  pointerTarget(state:MapwWorldState,x:number,y:number){
+    if(state.pendingScript||state.fieldRegion||state.chnaTemporaryLead||state.chnaLeadHidden)return undefined;
+    const d=new Draft(state,this.res),slot=pickOriginalActor(this.pointerBoxes(d),x,y);
+    if(slot===undefined)return undefined;
+    const r=d.sec.records[slot];
+    return {slot,id:r.field00,type:r.field08,reference:r.field14&0x7fff};
+  }
+  /** @21C21/@1EDD0/@1EF55. Host click selects a live actor and then
+   * uses its current conversation word. No movement or proximity hack. */
+  playerInteract(state:MapwWorldState,x:number,y:number):MapwWorldResult{
+    try{
+      if(state.pendingScript||state.fieldRegion||state.interactionFacing||state.chnaTemporaryLead||state.chnaLeadHidden||
+         !state.leader||!state.chnaLead||!state.chnaCamera||![1,22,23].includes(state.chnaLead.animation))
+        throw new Error('Original interaction requires idle independent lead');
+      const d=new Draft(state,this.res),slot=pickOriginalActor(this.pointerBoxes(d),x,y);
+      if(slot===undefined)return {kind:'advanced',state,events:[],slot:-1};
+      const {r,a}=d.actor(slot),p=d.state.chnaLead!,c=d.state.chnaCamera!,
+        l=offsetToTile(d.grid,d.state.leader!.offset),n=offsetToTile(d.grid,d.sec.prefixValues[slot]);
+      // Native pickup/animated cursor upper bits and special actor types
+      // need their own input branches; the ordinary conversation subset
+      // uses the same low15 resolver and facing/restore path.
+      if(![0,2,16].includes(r.field08))throw new Error('Original pointer actor type not migrated: '+r.field08);
+      const reference=r.field14&0x7fff,dir=originalTalkFacing(
+        {x:(l.x-c.x)*8,y:(l.y-c.y)*8,offsetX:p.frame.offsetX,offsetY:p.frame.offsetY},
+        {x:(n.x-c.x)*8,y:(n.y-c.y)*8,offsetX:a.pose!.offsetX,offsetY:a.pose!.offsetY});
+      d.state.interactionFacing={scene:d.entry.id,slot,id:r.field00,direction:r.field10};
+      d.scriptLeadDraw(23,dir);
+      // @1EEC2: actor draw X vs lead draw X; equality faces left.
+      const actorX=originalHorizontalFacingX(n.x,a.pose!.offsetX,c.x*8),
+        leadX=originalHorizontalFacingX(l.x,d.state.chnaLead!.frame.offsetX,c.x*8);
+      d.draw(slot,actorX>=leadX?4:6);
+      d.events.push({kind:'pointer-contact',scene:d.entry.id,slot,reference,x,y});
+      d.request(slot,reference,'interaction');writeEntitySection(d.sec);
+      return {kind:'script',state:d.state,events:d.events,slot};
+    }catch(error){return {kind:'blocked',state,events:[],slot:-1,reason:String(error)};}
+  }
+  mouseDirection(state:MapwWorldState,x:number,y:number){
+    if(!state.leader||!state.chnaCamera||state.chnaLeadHidden||state.chnaTemporaryLead)
+      throw new Error('Original right-click requires visible lead');
+    const p=offsetToTile(this.res.loadGrid(state.world.entry(state.entryId)),state.leader.offset),c=state.chnaCamera;
+    const dirs=originalMouseDirections(x,y,(p.x-c.x)*8,(p.y-c.y)*8);
+    if(dirs.length>1)throw new Error('Original diagonal mouse movement not migrated; use cardinal directions');
+    return dirs[0];
+  }
   /** @21DDB/27DD5: one bounded cardinal movement intent.
    * The original automatic sidestep, repeat input timer, special
    * pickup and bump callbacks are not yet emulated. Do not mutate
@@ -1472,7 +1539,7 @@ export class MapwWorldRuntime {
       if(state.pendingScript||state.fieldRegion)throw new Error('Original field input suspended');
       const p=state.chnaLead;
       if(!p||state.chnaLeadHidden||state.chnaTemporaryLead||state.chnaControls?.control===undefined||
-        state.chnaControls.control&0x10||![1,0x16].includes(p.animation))
+        ![1,0x16].includes(p.animation))
         return {kind:'advanced',state,events:[],slot:-1};
       const d=new Draft(state,this.res);d.scriptLeadDraw(23,p.direction);
       return {kind:'advanced',state:d.state,events:d.events,slot:-1};
@@ -1630,9 +1697,15 @@ export class MapwWorldRuntime {
       const d=new Draft(state,this.res);d.state.activeChapter=activeChapter;
       delete d.state.pendingScript;
       const again=d.state.resumeProximity;delete d.state.resumeProximity;
+      const facing=d.state.interactionFacing;delete d.state.interactionFacing;
       if(!d.state.chnaLoads&&slot>=5){
         if(again)d.proximity(slot);
-        if(!d.state.pendingScript){const {r}=d.actor(slot);if(r.field08===2||r.field08===5)d.draw(slot,r.field10);}
+        if(facing){
+          const {r}=d.actor(slot);
+          if(facing.scene!==d.entry.id||facing.slot!==slot||facing.id!==r.field00)
+            throw new Error('Original interaction actor identity changed before return');
+          if(r.field08!==3&&r.field10!==facing.direction)d.draw(slot,facing.direction);
+        }else if(!d.state.pendingScript){const {r}=d.actor(slot);if(r.field08===2||r.field08===5)d.draw(slot,r.field10);}
       }
       delete d.state.chnaLoads;
       if(d.state.chnaControls)d.state.chnaControls.dialogueTimer=0;

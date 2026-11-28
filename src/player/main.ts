@@ -41,6 +41,7 @@ function render(){
  }
  else if(session.phase==='field'){
   button('更新一帧',()=>session!.tick());
+  message.push('左键点击可交谈人物，右键单轴移动；对话后先更新一帧。');
   const hit=session.events.find(e=>e.kind==='region-contact');
   if(hit?.kind==='region-contact')message.push('原区域 '+hit.scene+' / '+hit.region.index+' · '+hit.region.action.kind);
   for(const [label,dir] of [['↑',0],['←',4],['↓',2],['→',6]] as const)button(label,()=>session!.tick(dir));
@@ -123,11 +124,22 @@ zip.onchange=()=>{
 };
 get('boot').onclick=()=>perform(()=>start('boot'));
 get('diagnostic').onclick=()=>perform(()=>start('diagnostic'));
+function nativePointer(e:MouseEvent){
+ const r=canvas.getBoundingClientRect();
+ return {x:Math.floor((e.clientX-r.left)*320/r.width),y:Math.floor((e.clientY-r.top)*200/r.height)};
+}
 canvas.addEventListener('click',e=>{
- if(session?.phase!=='menu')return;
- const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*320/r.width,y=(e.clientY-r.top)*200/r.height;
- // Original menu hit range at 14698..146DF, upper row only.
- if(x>=99&&x<=212&&y>=77&&y<97)perform(()=>session!.selectTitle(0));
+ if(!session)return;
+ const {x,y}=nativePointer(e);
+ if(session.phase==='menu'){
+  // Original title hit range at 14698..146DF, upper row only.
+  if(x>=99&&x<=212&&y>=77&&y<97)perform(()=>session!.selectTitle(0));
+ }else if(session.phase==='field')perform(()=>session!.interact(x,y));
+});
+canvas.addEventListener('contextmenu',e=>{
+ e.preventDefault();
+ if(session?.phase!=='field')return;
+ const {x,y}=nativePointer(e);perform(()=>session!.mouseMove(x,y));
 });
 window.addEventListener('keydown',e=>{
  if(e.target instanceof HTMLSelectElement||e.target instanceof HTMLInputElement||e.target instanceof HTMLButtonElement)return;

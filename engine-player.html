@@ -11,12 +11,12 @@ canvas{display:block;width:100%;max-width:960px;aspect-ratio:8/5;height:auto;bac
 .screen-wrap{position:relative;max-width:960px;container-type:inline-size}#screen-dialogue{position:absolute;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.0;font-size:5cqw;color:#fff;text-shadow:1px 1px #111;pointer-events:none}
 #status{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0;min-height:4em}footer{color:#91a69b;font-size:13px}
 </style></head><body><main>
-<small>ENGINE MAINLINE · BATCH 102</small><h1>OpenTunTown</h1>
+<small>ENGINE MAINLINE · BATCH 103</small><h1>OpenTunTown</h1>
 <p>原资源驱动的通用运行入口。原启动和独立地图诊断严格分开；不读取存档或注入剧情进度。</p>
 <div class="panel"><label>选择自行提供的 CHS.zip / CHT.zip <input type="file" id="zip" accept=".zip,application/zip"></label><br>
 <label>或选择原 TunTown 安装目录 <input type="file" id="folder" webkitdirectory multiple></label>
 <div class="row" style="margin-top:12px"><button id="boot" disabled>原始启动</button><select id="rooms" aria-label="诊断场景"></select><button id="diagnostic" disabled>独立地图诊断</button></div></div>
 <div class="screen-wrap"><canvas id="screen" width="320" height="200"></canvas><div id="screen-dialogue" hidden></div></div>
 <div class="panel"><div id="status" role="status">尚未载入资源。</div><div class="row" id="actions"></div></div>
-<footer>方向键移动；诊断入口不是自然战役。影片/等待采用预览节拍，音效请求尚未播放，未迁移服务明确停止。项目不附带原版商业素材。</footer>
+<footer>方向键移动，左键交谈、右键单轴方向移动；诊断入口不是自然战役。影片/等待采用预览节拍，音效请求尚未播放，未迁移服务明确停止。项目不附带原版商业素材。</footer>
 </main><script type="module" src="/src/player/main.ts"></script></body></html>

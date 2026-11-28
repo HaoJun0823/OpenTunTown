@@ -70,7 +70,7 @@ export class OriginalGameResources{
     const vm=new MapwVM(new MapwArchive(this.require('MAPW.EXE')),new MapwArchive(this.require('MAPWA.EXE'),'MAPWA'));
     this.runtime=new MapwWorldRuntime(vm,{loadGrid:e=>this.loadMap(e).grid,
       loadPalette:e=>Array.from(this.loadMap(e).tiles.palette6),animations:this.animations,
-      validateFrame:f=>this.frame(f.spriteId,f.frameIndex),randomStream:readRandomStream(exe),
+      validateFrame:f=>this.frame(f.spriteId,f.frameIndex),frameSize:f=>this.frame(f.spriteId,f.frameIndex),randomStream:readRandomStream(exe),
       sampleInfo:id=>{if(!waves)throw new Error('Original WAV.LSK required');return waves.sample(id).info;},
       recruitment:(id,override)=>recruitment.profile(id,override)});
     this.battleResources={catalog:new BattleCatalog(orc),items,registers:readOrdinaryBattleRegisters(this.initial)};
@@ -236,7 +236,7 @@ export class OriginalGameSession{
     const req=this.state.pendingScript!;
     const result=this.chna!.finish();
     if(result.world.kind==='blocked'||!result.script){this.stop(result.world.reason??'Original transaction did not commit');return;}
-    this.recent=[...(req.cause==='region'?this.recent:[]),...this.chna!.events,...result.world.events];
+    this.recent=[...((req.cause==='region'||req.cause==='interaction')?this.recent:[]),...this.chna!.events,...result.world.events];
     this.done.push({scene:req.scene,reference:req.reference,cause:req.cause});
     this.state=result.world.state;this.script=result.script;
     this.chna=undefined;this.combat=undefined;
@@ -258,6 +258,23 @@ export class OriginalGameSession{
     }else if(this.cursor&&(this.cursor.entry!==this.state.entryId||this.recent.some(e=>e.kind==='scene-load'))){
       this.cursor=undefined;this.stop('Original field sweep continuation across scene load not migrated');
     }
+  }
+  pointerTarget(x:number,y:number){
+    if(this.phaseValue!=='field'||this.cursor)return undefined;
+    return this.resources.runtime.pointerTarget(this.state,x,y);
+  }
+  interact(x:number,y:number){
+    if(this.phaseValue!=='field'||this.cursor)throw new Error('Original interaction requires idle field input');
+    const q=this.resources.runtime.playerInteract(this.state,x,y);
+    if(q.kind==='blocked'){this.stop(q.reason);return;}
+    if(q.kind!=='script')return;
+    this.state=q.state;this.recent=q.events;
+    this.cursor={entry:this.state.entryId,next:0,beforeSweep:true};this.openScript();
+  }
+  mouseMove(x:number,y:number){
+    if(this.phaseValue!=='field'||this.cursor)throw new Error('Original mouse movement requires idle field input');
+    const dir=this.resources.runtime.mouseDirection(this.state,x,y);
+    if(dir!==undefined)this.tick(dir);
   }
   /** Input is not replayed on resuming the remainder of a sweep.
    * No clock increment until its final actor has completed. */

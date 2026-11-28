@@ -965,7 +965,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 124,
+          "line": 130,
           "anchor": "private movement("
         }
       ],
@@ -1616,7 +1616,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 18,
+          "line": 22,
           "anchor": "export function originalActionScript"
         }
       ],
@@ -2110,11 +2110,19 @@
           "path": "src/core/script/ScriptVM.ts",
           "line": 635,
           "anchor": "case 0x14:"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleActionOwner.ts",
+          "line": 154,
+          "anchor": "timer(source:BattleActionState,ticks:number)"
         }
       ],
       "evidence": [
-        "docs/formats/CHNA_OPCODES.md"
-      ]
+        "docs/formats/CHNA_OPCODES.md",
+        "docs/MIGRATION-120.md"
+      ],
+      "meaning": "CHNA14 reads timer word and jumps to 2DB6A",
+      "last_review_batch": 120
     },
     {
       "entry_address": "0x1F5E3",
@@ -2151,7 +2159,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 200,
+          "line": 206,
           "anchor": "a.position=a.target;"
         }
       ],
@@ -4559,6 +4567,31 @@
       "meaning": "Recalculate equipment-derived stats"
     },
     {
+      "entry_address": "0x2DB6A",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalBattleActionOwner.ts",
+          "line": 154,
+          "anchor": "timer(source:BattleActionState,ticks:number)"
+        },
+        {
+          "path": "src/core/battle/BattleActionScriptSession.ts",
+          "line": 114,
+          "anchor": "if(e?.kind==='wait'&&!e.requiresWorldUpdate)"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-120.md"
+      ],
+      "meaning": "Native timer wait; explicit bounded logical delay, no GF/idle tick",
+      "last_review_batch": 120
+    },
+    {
       "entry_address": "0x2F3E2",
       "entry_kind": "documented-native-entry",
       "ida_function_start": null,
@@ -4579,6 +4612,26 @@
       "last_review_batch": 119
     },
     {
+      "entry_address": "0x2FB4C",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/BattleEffectPool.ts",
+          "line": 23,
+          "anchor": "export function assertBattleEffectCapacity"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-120.md"
+      ],
+      "meaning": "Reserve 20 original type7 effect slots",
+      "last_review_batch": 120
+    },
+    {
       "entry_address": "0x2FBC1",
       "entry_kind": "documented-native-entry",
       "ida_function_start": null,
@@ -4588,12 +4641,12 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 208,
+          "line": 214,
           "anchor": "if(op===0x5c)return continuation?"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 164,
+          "line": 160,
           "anchor": "mapFrame:cursor=>{"
         }
       ],
@@ -4615,22 +4668,22 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 208,
+          "line": 214,
           "anchor": "if(op===0x5c)return continuation?"
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 165,
+          "line": 171,
           "anchor": "sweepOtherActors(source:BattleActionState)"
         },
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 80,
+          "line": 81,
           "anchor": "frame(source:BattleActionState){"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 147,
+          "line": 145,
           "anchor": "scriptedStock(id:number,target:string,skill:boolean)"
         }
       ],
@@ -4696,7 +4749,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 182,
+          "line": 178,
           "anchor": "complete(){return this.engine.complete();}"
         }
       ],
@@ -4705,6 +4758,31 @@
       ],
       "meaning": "Outer post-action scheduling callback; full native effects not migrated",
       "last_review_batch": 119
+    },
+    {
+      "entry_address": "0x31C75",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/BattleRuntime.ts",
+          "line": 228,
+          "anchor": "private advanceStatusEffects(){"
+        },
+        {
+          "path": "src/core/battle/BattleRuntime.ts",
+          "line": 272,
+          "anchor": "advance(limit=1):number{"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-120.md"
+      ],
+      "meaning": "Full original combat phase dispatcher; existing bounded idle numerical update and effect countdown only",
+      "last_review_batch": 120
     },
     {
       "entry_address": "0x31E42",
@@ -4736,7 +4814,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 222,
+          "line": 228,
           "anchor": "if(gate())this.draw(s,a,frames,sounds);"
         }
       ],
@@ -4756,7 +4834,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 59,
+          "line": 65,
           "anchor": "function setVariant"
         }
       ],
@@ -4776,7 +4854,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 245,
+          "line": 251,
           "anchor": "setVariant(a,variant);setPhase(a,2);"
         }
       ],
@@ -4796,7 +4874,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 124,
+          "line": 130,
           "anchor": "private movement("
         }
       ],
@@ -4816,7 +4894,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 83,
+          "line": 89,
           "anchor": "private targetDirection("
         }
       ],
@@ -4836,7 +4914,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 228,
+          "line": 234,
           "anchor": "setVariant(a,4);setPhase(a,3);"
         }
       ],
@@ -4856,15 +4934,21 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 88,
+          "line": 89,
           "anchor": "hit(source:BattleActionState):BattleActionState{"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleActionOwner.ts",
+          "line": 140,
+          "anchor": "const plan=planBattleEffectAllocation"
         }
       ],
       "evidence": [
-        "docs/MIGRATION-118.md"
+        "docs/MIGRATION-118.md",
+        "docs/MIGRATION-120.md"
       ],
-      "meaning": "Consume FA marker and dispatch numeric hit; bounded stock projection",
-      "last_review_batch": 118
+      "meaning": "FA marker consumption and bounded stock hit / status effect transaction",
+      "last_review_batch": 120
     },
     {
       "entry_address": "0x3238A",
@@ -4881,15 +4965,21 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 389,
+          "line": 371,
           "anchor": "const sequence=resolveStockHitSequence(source,area?this.enemies:[target!]"
+        },
+        {
+          "path": "src/core/battle/PhysicalHit.ts",
+          "line": 91,
+          "anchor": "const allowed=0xebe00000;"
         }
       ],
       "evidence": [
-        "docs/MIGRATION-118.md"
+        "docs/MIGRATION-118.md",
+        "docs/MIGRATION-120.md"
       ],
-      "meaning": "Native numerical hit kernel; existing physical/stock subset",
-      "last_review_batch": 118
+      "meaning": "Original numeric flag composition: elemental and recovery groups, formation bypass, existing physical/stock subsets; MP branch pending",
+      "last_review_batch": 120
     },
     {
       "entry_address": "0x326E9",
@@ -4901,7 +4991,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 209,
+          "line": 215,
           "anchor": "if(continuation?.stage==='after-cleanup'){"
         }
       ],
@@ -4921,7 +5011,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 82,
+          "line": 88,
           "anchor": "private formationDirection("
         }
       ],
@@ -4941,7 +5031,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 73,
+          "line": 90,
           "anchor": "if(area||action.flags&0x80000)"
         }
       ],
@@ -4961,7 +5051,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 78,
+          "line": 95,
           "anchor": "t.targetLocks=(t.targetLocks??0)+1;"
         }
       ],
@@ -4981,32 +5071,43 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 225,
+          "line": 231,
           "anchor": "return request('hit-required','after-hit');"
         },
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 32,
+          "line": 33,
           "anchor": "export function originalBattleHitTargets"
         },
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 88,
+          "line": 89,
           "anchor": "hit(source:BattleActionState):BattleActionState{"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 44,
+          "line": 55,
           "anchor": "export function executePhase15Stock"
+        },
+        {
+          "path": "src/core/battle/Phase15Stock.ts",
+          "line": 137,
+          "anchor": "const effectCommit=n.effectPool?"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleActionOwner.ts",
+          "line": 140,
+          "anchor": "const plan=planBattleEffectAllocation"
         }
       ],
       "evidence": [
         "docs/MIGRATION-117.md",
         "docs/MIGRATION-118.md",
-        "docs/MIGRATION-119.md"
+        "docs/MIGRATION-119.md",
+        "docs/MIGRATION-120.md"
       ],
-      "meaning": "Native ordered hit dispatch now used by formal selected skill transaction",
-      "last_review_batch": 119
+      "meaning": "Ordered target fanout and actual formal stock hit/effect bank projection",
+      "last_review_batch": 120
     },
     {
       "entry_address": "0x335B6",
@@ -5018,17 +5119,17 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 18,
+          "line": 22,
           "anchor": "export function originalActionScript"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 44,
+          "line": 55,
           "anchor": "export function executePhase15Stock"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 101,
+          "line": 120,
           "anchor": "const done=owner.cleanup(session.snapshot)"
         }
       ],
@@ -5049,7 +5150,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 178,
+          "line": 184,
           "anchor": "if(phase(a)===18&&a.flags&0x40000000)"
         }
       ],
@@ -5069,7 +5170,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 62,
+          "line": 68,
           "anchor": "function relative("
         }
       ],
@@ -5089,7 +5190,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 62,
+          "line": 68,
           "anchor": "function relative("
         }
       ],
@@ -5098,6 +5199,66 @@
       ],
       "meaning": "Relative target from EAX anchor and facing",
       "last_review_batch": 117
+    },
+    {
+      "entry_address": "0x3397E",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/BattleRuntime.ts",
+          "line": 228,
+          "anchor": "private advanceStatusEffects(){"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-120.md"
+      ],
+      "meaning": "Phase22 periodic effect callback in existing bounded idle scheduler",
+      "last_review_batch": 120
+    },
+    {
+      "entry_address": "0x339F8",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/BattleRuntime.ts",
+          "line": 237,
+          "anchor": "target.gaugeRate=this.baseRates.get(target.key)!;"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-120.md"
+      ],
+      "meaning": "Effect slot release and restoration of original saved stats",
+      "last_review_batch": 120
+    },
+    {
+      "entry_address": "0x33A5A",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/BattleRuntime.ts",
+          "line": 248,
+          "anchor": "if(e.kind==='gauge-lock')target.gauge=0;"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-120.md"
+      ],
+      "meaning": "Phase23 gauge lock countdown in existing bounded idle scheduler",
+      "last_review_batch": 120
     },
     {
       "entry_address": "0x33B3F",
@@ -5109,22 +5270,22 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 251,
+          "line": 257,
           "anchor": "return request('cleanup-required','after-cleanup');"
         },
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 48,
+          "line": 49,
           "anchor": "export function originalBattleReturnCleanup"
         },
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 54,
+          "line": 55,
           "anchor": "if(s.targetSlot===BATTLE_TARGET_NONE||s.targetSlot===65535||!(a.flags&0x10000000))return s;"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 101,
+          "line": 120,
           "anchor": "const done=owner.cleanup(session.snapshot)"
         }
       ],
@@ -5158,12 +5319,12 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 214,
+          "line": 220,
           "anchor": "if(op===0x5a&&!continuation){"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 76,
+          "line": 77,
           "anchor": "battleAction:(op,args)=>"
         },
         {
@@ -5200,12 +5361,12 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 219,
+          "line": 225,
           "anchor": "if(op===0x5b){"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 76,
+          "line": 77,
           "anchor": "battleAction:(op,args)=>"
         },
         {
@@ -5242,12 +5403,12 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 208,
+          "line": 214,
           "anchor": "if(op===0x5c)return continuation?"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 76,
+          "line": 77,
           "anchor": "battleAction:(op,args)=>"
         },
         {
@@ -5284,12 +5445,12 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 209,
+          "line": 215,
           "anchor": "if(continuation?.stage==='after-cleanup'){"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 76,
+          "line": 77,
           "anchor": "battleAction:(op,args)=>"
         },
         {
@@ -5326,12 +5487,12 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 215,
+          "line": 221,
           "anchor": "if(op===0x62&&!continuation){"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 76,
+          "line": 77,
           "anchor": "battleAction:(op,args)=>"
         },
         {
@@ -5368,12 +5529,12 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 197,
+          "line": 203,
           "anchor": "if(op===0x63){"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 76,
+          "line": 77,
           "anchor": "battleAction:(op,args)=>"
         },
         {
@@ -5410,12 +5571,12 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 196,
+          "line": 202,
           "anchor": "if(op===0x6d){"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 76,
+          "line": 77,
           "anchor": "battleAction:(op,args)=>"
         },
         {
@@ -5429,6 +5590,76 @@
         "docs/MIGRATION-117.md"
       ],
       "last_review_batch": 117
+    },
+    {
+      "entry_address": "0x35929",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/BattleStatus.ts",
+          "line": 44,
+          "anchor": "export function dispatchStatusHit"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleActionOwner.ts",
+          "line": 140,
+          "anchor": "const plan=planBattleEffectAllocation"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-120.md"
+      ],
+      "meaning": "Native status selector dispatch; shared hit kernel and staged allocation",
+      "last_review_batch": 120
+    },
+    {
+      "entry_address": "0x35A40",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/BattleStatus.ts",
+          "line": 84,
+          "anchor": "if(selector===3){"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleActionOwner.ts",
+          "line": 136,
+          "anchor": "if(hit.result.status?.kind==='gauge-reduce'&&hit.result.status.roll)"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-120.md"
+      ],
+      "meaning": "Selector3 gauge shift and caster high-phase clear on nonzero mod3",
+      "last_review_batch": 120
+    },
+    {
+      "entry_address": "0x35CBE",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/BattleEffectPool.ts",
+          "line": 31,
+          "anchor": "export function planBattleEffectAllocation"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-120.md"
+      ],
+      "meaning": "Original type7 effect allocation: numeric pool/attribute projection; full GF/scheduler not modeled",
+      "last_review_batch": 120
     },
     {
       "entry_address": "0x35D3D",
@@ -5741,8 +5972,22 @@
       "kind": "native direct call verified in local LE pages",
       "callsite": "0x3361A",
       "evidence": "docs/MIGRATION-119.md"
+    },
+    {
+      "from_entry": "0x1F5D9",
+      "to_entry": "0x2DB6A",
+      "kind": "native direct jump verified in local LE pages",
+      "callsite": "0x1F5DE",
+      "evidence": "docs/MIGRATION-120.md"
+    },
+    {
+      "from_entry": "0x3238A",
+      "to_entry": "0x35929",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x325B4",
+      "evidence": "docs/MIGRATION-120.md"
     }
   ],
   "full_registry": null,
-  "last_partial_review_batch": 119
+  "last_partial_review_batch": 120
 }

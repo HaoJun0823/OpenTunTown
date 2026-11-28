@@ -412,3 +412,15 @@ StockHitSequence已被正式共享party stock数值服务复用，
 1009依赖零违规、47固定普通战斗通过。仍为bounded positive-power
 stock，旧物理/敌方/普通stock保持原数值路径；无完整2FBC1/30D6F、
 状态池并发及浏览器逐帧战斗，6 D不变。详见 MIGRATION-119.md。
+
+
+## Batch 120 战斗数值位与共享持续效果
+
+3238A通用stock flags、35CBE有界共享20槽效果分配、
+FA草稿与正式pool唯一提交、35A40 selector3 gauge及phase、
+2DB6A显式logical timer。72真实phase15脚本体71结束/1缺槽，
+2786回调3748 GF帧、66命中回调；正式原phase11闪避/加速
+期间17个原phase15动作、34目标回调23实际削减，原状态到期恢复。
+762核心、1015依赖零违规，47固定战斗及89/95/96状态回归通过。
+完整type7/31C75并发、物理与敌方动作及MP数值、帧时序仍未统一；
+无完整自然通关或DOS差分。详见 MIGRATION-120.md。

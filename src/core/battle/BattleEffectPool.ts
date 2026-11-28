@@ -1,0 +1,56 @@
+import type {BattleStatusApplication} from './BattleStatus.js';
+import type {HitResult} from './PhysicalHit.js';
+
+export interface BattleStatusEffect<K extends string|number=string>{
+ poolSlot:number;target:K;kind:'periodic-hit'|'slow'|'attack-reduce'|'gauge-lock'|'evade-boost'|'haste';
+ remaining:number;interval:number;elapsed:number;power:number;actionParameter:number;
+}
+export type BattleStatusEvent<K extends string|number=string>=
+ |{kind:'allocated';tick:number;effect:BattleStatusEffect<K>}
+ |{kind:'pulse';tick:number;poolSlot:number;target:K;effectKind:BattleStatusEffect<K>['kind'];remaining:number;result?:HitResult}
+ |{kind:'expired';tick:number;poolSlot:number;target:K;effectKind:BattleStatusEffect<K>['kind'];reason:'finished'|'target-dead'|'status-cleared'};
+export interface EffectStats{gaugeRate:number;attack:number;evadeWord:number}
+export interface EffectAllocationTarget{current:EffectStats;base:EffectStats}
+export interface EffectHit<K>{target:K;result:HitResult}
+type Allocation=Extract<BattleStatusApplication,{kind:BattleStatusEffect['kind']}>;
+function allocates(s:BattleStatusApplication|undefined):s is Allocation{
+ return !!s&&(s.kind==='slow'||s.kind==='evade-boost'||s.kind==='haste'||
+   (s.kind==='periodic-hit'||s.kind==='attack-reduce'||s.kind==='gauge-lock')&&s.applied);
+}
+/** 2FB4C reserves 20 effect slots; 35CBE acquires a type7 slot.
+ * Do not silently overwrite a full pool: that branch is unreviewed.
+ * Allocation and stat writes are computed on a draft before commit. */
+export function assertBattleEffectCapacity<K extends string|number>(effects:readonly BattleStatusEffect<K>[],hits:readonly EffectHit<K>[]){
+ if(effects.length+hits.filter(h=>allocates(h.result.status)).length>20)
+   throw new Error('Original battle effect pool exhausted (overwrite not migrated)');
+}
+/** Shared 35CBE allocation projection, including 35AAF/35B10/
+ * 35C58/35CB9 live attribute writes. No idle phase callbacks here:
+ * 2FC56 only draws other actors, and 2FBC1 does not call 31C75.
+ * Caller owns the outer scheduler tick. */
+export function planBattleEffectAllocation<K extends string|number>(
+ existing:readonly BattleStatusEffect<K>[],hits:readonly EffectHit<K>[],lookup:(target:K)=>EffectAllocationTarget,
+ tick:number
+):{effects:BattleStatusEffect<K>[];events:BattleStatusEvent<K>[];updates:{target:K;stats:EffectStats}[]}{
+ assertBattleEffectCapacity(existing,hits);
+ if(!Number.isSafeInteger(tick)||tick<0||existing.some(e=>!Number.isInteger(e.poolSlot)||e.poolSlot<0||e.poolSlot>=20)||
+    new Set(existing.map(e=>e.poolSlot)).size!==existing.length)
+   throw new Error('Invalid original battle effect bank');
+ const effects=existing.map(e=>({...e})),events:BattleStatusEvent<K>[]=[],updates=new Map<K,EffectStats>();
+ for(const h of hits){
+   const s=h.result.status;if(!allocates(s))continue;
+   const found=lookup(h.target),current={...(updates.get(h.target)??found.current)},base=found.base;
+   if(!Number.isSafeInteger(s.repeats)||s.repeats!<0)throw new Error('Invalid original effect repeat count');
+   const poolSlot=Array.from({length:20},(_,i)=>i).find(i=>!effects.some(e=>e.poolSlot===i));
+   if(poolSlot===undefined)throw new Error('Original effect capacity precondition violated');
+   const e:BattleStatusEffect<K>={poolSlot,target:h.target,kind:s.kind,
+     remaining:s.repeats!,interval:s.kind==='periodic-hit'?s.interval!:0,elapsed:0,
+     power:s.kind==='periodic-hit'?s.power:0,actionParameter:s.kind==='periodic-hit'?s.actionParameter:0};
+   if(s.kind==='slow')current.gaugeRate=base.gaugeRate>>>1;
+   if(s.kind==='attack-reduce')current.attack=current.attack>>>1;
+   if(s.kind==='evade-boost')current.evadeWord=(current.evadeWord+0x0a000000)>>>0;
+   if(s.kind==='haste')current.gaugeRate=(base.gaugeRate<<1)>>>0;
+   effects.push(e);events.push({kind:'allocated',tick,effect:{...e}});updates.set(h.target,current);
+ }
+ return {effects,events,updates:[...updates].map(([target,stats])=>({target,stats}))};
+}

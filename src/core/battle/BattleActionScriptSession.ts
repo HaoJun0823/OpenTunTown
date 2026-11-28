@@ -14,6 +14,7 @@ export interface BattleActionOwners{
  frame?:(state:BattleActionState)=>BattleActionOwnerResult;
  hit?:(state:BattleActionState)=>BattleActionOwnerResult;
  cleanup?:(state:BattleActionState)=>BattleActionOwnerResult;
+ timer?:(state:BattleActionState,ticks:number)=>BattleActionState;
  /** Same actual one-based WAV resource contract as field CHNA49. */
  sampleInfo?:(id:number)=>{dataBytes:number};
  /** The actual formal bank must not silently discard an unbound
@@ -68,7 +69,7 @@ export class BattleActionScriptSession{
        }
        // These are already implemented pure ScriptVM register/branch
        // services, not battle-world commands. Let the shared VM own them.
-       if([0x0b,0x0c,0x0d,0x11,0x18,0x19,0x1a].includes(op))return undefined;
+       if([0x0b,0x0c,0x0d,0x11,0x14,0x18,0x19,0x1a].includes(op))return undefined;
        throw new Error('Original battle action world opcode not bound: 0x'+op.toString(16));
      },
      frame:()=>{throw new Error('Original battle action field frame not bound');},
@@ -108,7 +109,22 @@ export class BattleActionScriptSession{
    this.callbackCount++;return result;
  }
  run(){return this.machine.run();}
- advance(){return this.machine.advanceBattleAction();}
+ advance(){
+   const e=this.machine.event;
+   if(e?.kind==='wait'&&!e.requiresWorldUpdate){
+     if(!this.owners.timer)throw new Error('Original battle timer owner required');
+     if(this.callbackCount>=10000)throw new Error('Original battle action callback budget exceeded');
+     const before=this.state,next=this.owners.timer(structuredClone(before),e.ticks);
+     // This native timer is not an actor update. Only its delay
+     // journal may change; reject any attempt to acknowledge a hit.
+     const strip=(s:BattleActionState)=>{const {timerTicks,...rest}=s;return rest;};
+     if(JSON.stringify(strip(before))!==JSON.stringify(strip(next))||
+        next.timerTicks!==(before.timerTicks??0)+e.ticks)
+       throw new Error('Original battle timer modified non-timer state');
+     this.state=next;this.callbackCount++;return this.machine.advance();
+   }
+   return this.machine.advanceBattleAction();
+ }
  get event(){return this.machine.event;}
  get snapshot(){return structuredClone(this.state);}
  get trace(){return this.machine.trace;}

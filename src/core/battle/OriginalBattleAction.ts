@@ -3,11 +3,15 @@ import {offsetToTile} from '../scene/SceneCatalog.js';
 import type {TileGrid} from '../graphics/MapGraphics.js';
 import type {ActionDefinition} from './BattleCatalog.js';
 import type {HitActor,HitCounters,HitResult} from './PhysicalHit.js';
+import type {BattleStatusEffect,BattleStatusEvent,EffectStats} from './BattleEffectPool.js';
 import type {ChnaPaletteState} from '../scene/ChnaPalette.js';
 export const BATTLE_TARGET_PARTY=0x41424344,BATTLE_TARGET_ENEMIES=0x46414c4c;
 export const BATTLE_TARGET_NONE=0x4e4f4154;
 export interface BattleActionNumericState{
- profiles:{slot:number;actor:HitActor;formationBack?:boolean}[];
+ profiles:{slot:number;actor:HitActor;formationBack?:boolean;gaugeRate?:number;effectBase?:EffectStats}[];
+ /** Staged copy of the actual formal 20-slot numeric owner.
+  * No countdown advancement at 2FC56/2FBC1 action frame callbacks. */
+ effectPool?:{effects:BattleStatusEffect<number>[];events:BattleStatusEvent<number>[];tick:number};
  rngCursor:number;counters:HitCounters;
  hits:{source:number;target:number;result:HitResult}[];
 }
@@ -40,6 +44,8 @@ export interface BattleActionState{
  tint?:BattleTintRegisters;
  numeric?:BattleActionNumericState;
  frameUpdates?:number;
+ /** Bounded logical 2DB6A delay journal, not DOS wall-clock timing. */
+ timerTicks?:number;
  /** AC79/AC7D camera tile origins for explicit screen-base placement. */
  screenOrigin?:{x:number;y:number};
  palette?:ChnaPaletteState;

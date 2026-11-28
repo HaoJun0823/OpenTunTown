@@ -140,8 +140,6 @@ export class ChnaBattleSession{
   get lastPhase15Action(){return this.lastNativeAction?{...this.lastNativeAction}:undefined;}
   phase15StockChoices(){
     if(!this.worldRuntime||!this.chapters||!this.phase15Seed.partyGF||!this.mapDraft)return [];
-    const s=this.snapshot;
-    if(s.statusEffects?.length||s.party.some(a=>a.statusBits)||s.enemies.some(a=>a.statusBits))return [];
     return this.engine.phase15StockChoices(this.items);
   }
   scriptedStock(id:number,target:string,skill:boolean){
@@ -149,8 +147,6 @@ export class ChnaBattleSession{
     if(!this.worldRuntime||!this.chapters||!seed.partyGF||!this.mapDraft)
       throw new Error('Original phase15 formal resource owner unavailable');
     const source=this.snapshot;
-    if(source.statusEffects?.length||source.party.some(a=>a.statusBits)||source.enemies.some(a=>a.statusBits))
-      throw new Error('Original phase15 active effect pool timing not migrated');
     let draft=this.mapDraft;
     const summaries:BattleMapSweepSummary[]=[];
     const script={...structuredClone(this.phase15Script),inventory:source.inventory!.map(x=>({...x})),

@@ -2,6 +2,7 @@ import {BATTLE_TARGET_PARTY,BATTLE_TARGET_ENEMIES,BATTLE_TARGET_NONE,OriginalBat
 import type {BattleActionOwners} from './BattleActionScriptSession.js';
 import type {ActionDefinition} from './BattleCatalog.js';
 import {resolveStockHitSequence} from './StockHitSequence.js';
+import {planBattleEffectAllocation} from './BattleEffectPool.js';
 import {supportsStockHit,type HitActor} from './PhysicalHit.js';
 import {OriginalRandom} from './OriginalRandom.js';
 
@@ -101,7 +102,7 @@ export class OriginalBattleActionOwner{
    const area=s.targetSlot===BATTLE_TARGET_PARTY||s.targetSlot===BATTLE_TARGET_ENEMIES;
    if(area!==!!(this.action.flags&0x10000000))throw new Error('Original stock target mode/flags mismatch');
    const normalized=area?{...this.action,flags:(this.action.flags&0xefffffff)>>>0}:this.action;
-   if(!supportsStockHit(normalized,true)||normalized.flags&0x00020000)
+   if(!supportsStockHit(normalized,true)||normalized.flags&0x00020000&&!n.effectPool)
      throw new Error('Original action numeric effect/phase23 owner not migrated');
    if(targets.some(t=>actor(s,t).type===3))throw new Error('Original direct target hidden');
    const toNumeric=(slot:number)=>{
@@ -128,13 +129,36 @@ export class OriginalBattleActionOwner{
    };
    sync(a.slot,q.source);
    for(const hit of q.hits){
-     if(hit.result.status)throw new Error('Original timed status owner not migrated for native action callback');
+     if(hit.result.status&&!n.effectPool)throw new Error('Original action status pool not seeded');
      const target=targets[hit.index];sync(target,hit.result.target);
+     // 35A40 clears the caster's high phase word only on a
+     // successful selector3 roll; it does not allocate type7.
+     if(hit.result.status?.kind==='gauge-reduce'&&hit.result.status.roll)a.phaseWord&=65535;
      n.hits.push({source:a.slot,target,result:hit.result});
+   }
+   if(n.effectPool){
+     const plan=planBattleEffectAllocation(n.effectPool.effects,q.hits.map(h=>({target:targets[h.index],result:h.result})),slot=>{
+       const p=profile(s,actor(s,slot));
+       if(p.gaugeRate===undefined||!p.effectBase)throw new Error('Original effect target base registers not seeded');
+       return {current:{gaugeRate:p.gaugeRate,attack:p.actor.attack,evadeWord:p.actor.evadeWord},base:p.effectBase};
+     },n.effectPool.tick);
+     n.effectPool.effects=plan.effects;n.effectPool.events.push(...plan.events);
+     for(const u of plan.updates){
+       const p=profile(s,actor(s,u.target));
+       p.gaugeRate=u.stats.gaugeRate;p.actor.attack=u.stats.attack;p.actor.evadeWord=u.stats.evadeWord;
+     }
    }
    n.rngCursor=q.random.cursor;n.counters={...q.counters};
    return s;
  }
+ timer(source:BattleActionState,ticks:number):BattleActionState{
+   const s=structuredClone(source),prior=s.timerTicks??0;
+   if(!Number.isSafeInteger(prior)||prior<0||!Number.isInteger(ticks)||ticks<0||ticks>65535||prior+ticks>1000000)
+     throw new Error('Original phase15 timer budget exceeded');
+   // 2DB6A clears/waits on the hardware timer only. A logical
+   // acknowledgment must not advance the GF or idle effect pool.
+   s.timerTicks=prior+ticks;return s;
+ }
  cleanup(source:BattleActionState){return originalBattleReturnCleanup(source,this.action);}
- owners():BattleActionOwners{return {frame:s=>this.frame(s),hit:s=>this.hit(s),cleanup:s=>this.cleanup(s)};}
+ owners():BattleActionOwners{return {frame:s=>this.frame(s),hit:s=>this.hit(s),cleanup:s=>this.cleanup(s),timer:(s,ticks)=>this.timer(s,ticks)};}
 }

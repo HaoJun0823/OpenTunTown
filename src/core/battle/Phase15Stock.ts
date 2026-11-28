@@ -5,6 +5,7 @@ import type {ActionDefinition} from './BattleCatalog.js';
 import type {RuntimeActor} from './BattleRuntime.js';
 import {OriginalRandom} from './OriginalRandom.js';
 import type {HitActor,HitCounters,HitResult} from './PhysicalHit.js';
+import type {BattleStatusEffect,BattleStatusEvent,EffectStats} from './BattleEffectPool.js';
 import type {ChapterScripts} from '../script/ChapterScripts.js';
 import type {ScriptState} from '../script/ScriptVM.js';
 import type {AnimationFrame,AnimationSound} from '../scene/Animation.js';
@@ -29,6 +30,16 @@ export interface Phase15StockContext{
   * world only after the stock transaction is accepted. */
  mapFrame?:(cursor:number)=>number;
 }
+export interface Phase15EffectBank{
+ effects:readonly BattleStatusEffect<string>[];
+ tick:number;
+ base:(key:string)=>EffectStats;
+}
+export interface Phase15EffectCommit{
+ effects:BattleStatusEffect<string>[];
+ events:BattleStatusEvent<string>[];
+ profiles:{key:string;actor:HitActor;gaugeRate:number}[];
+}
 export interface Phase15StockExecution{
  actionId:number;callbacks:number;frames:AnimationFrame[];sounds:AnimationSound[];
  state:BattleActionState;script:ScriptState;
@@ -42,10 +53,10 @@ export function numericHitProfile(a:HitActor):HitActor{
    ...(statusBits===undefined?{}:{statusBits}),...(statusGuard===undefined?{}:{statusGuard})};
 }
 export function executePhase15Stock(context:Phase15StockContext,action:ActionDefinition,source:RuntimeActor,
- target:RuntimeActor|undefined,roster:readonly RuntimeActor[],random:OriginalRandom,counters:HitCounters,area:boolean):
- {source:HitActor;hits:{target:string;result:HitResult}[];random:OriginalRandom;counters:HitCounters;execution:Phase15StockExecution}{
- if(action.animation!==15||!action.basePower||action.flags&0x00020000)
-   throw new Error('Phase15 stock action requires supported positive-power non-status shape');
+ target:RuntimeActor|undefined,roster:readonly RuntimeActor[],random:OriginalRandom,counters:HitCounters,area:boolean,effectBank?:Phase15EffectBank):
+ {source:HitActor;hits:{target:string;result:HitResult}[];random:OriginalRandom;counters:HitCounters;execution:Phase15StockExecution;effectCommit?:Phase15EffectCommit}{
+ if(action.animation!==15||!action.basePower||action.flags&0x00020000&&!effectBank)
+   throw new Error('Phase15 stock action requires supported positive-power shape and status owner');
  // Keep inactive/withdrawn slots out of the actor sweep; preserve
  // real defeated actors in the bank for native eligibility tests.
  const active=roster.filter(a=>a.active&&a.entityType!==3);
@@ -59,6 +70,12 @@ export function executePhase15Stock(context:Phase15StockContext,action:ActionDef
      throw new Error('Original combat seed does not match numeric roster');
    return {...seed,flags:(seed.flags|a.flags)>>>0};
  }).sort((a,b)=>a.slot-b.slot);
+ const slotByKey=new Map(active.map(a=>[a.key,nativeCombatSlot(a)]));
+ const toSlot=(key:string)=>{
+   const slot=slotByKey.get(key);
+   if(slot===undefined)throw new Error('Original active effect target not bound in phase15 actor bank');
+   return slot;
+ };
  const currentSlot=nativeCombatSlot(source),caster=actors.find(a=>a.slot===currentSlot);
  if(!caster)throw new Error('Original current combat slot not bound');
  const targets=area?active.filter(a=>a.side==='enemy'&&!(a.flags&0x280004)): [target!];
@@ -82,7 +99,9 @@ export function executePhase15Stock(context:Phase15StockContext,action:ActionDef
    enemySlots:active.filter(a=>a.side==='enemy').map(nativeCombatSlot),
    screenOrigin:{...context.screenOrigin},palette:context.palette?structuredClone(context.palette):undefined,
    numeric:{rngCursor:random.cursor,counters:{...counters},hits:[],
-     profiles:active.map(a=>({slot:nativeCombatSlot(a),actor:numericHitProfile(a),formationBack:a.formationBack}))}};
+     profiles:active.map(a=>({slot:nativeCombatSlot(a),actor:numericHitProfile(a),formationBack:a.formationBack,
+       ...(effectBank?{gaugeRate:a.gaugeRate,effectBase:effectBank.base(a.key)}:{})})),
+     ...(effectBank?{effectPool:{effects:effectBank.effects.map(e=>({...e,target:toSlot(e.target)})),events:[],tick:effectBank.tick}}:{})}};
  const owner=new OriginalBattleActionOwner(context.runtime,action,context.randomStream),owners=owner.owners();
  const session=new BattleActionScriptSession(context.runtime,action,context.chapters,state,context.script,
    context.sceneId,context.sceneChapter,context.activeChapter,{...owners,requireBoundAnimations:true,sampleInfo:context.sampleInfo,
@@ -92,7 +111,7 @@ export function executePhase15Stock(context:Phase15StockContext,action:ActionDef
       return q;
     }});
  let event=session.run(),callbacks=0;
- while(event.kind==='battle-action'&&callbacks<4096){callbacks++;event=session.advance();}
+ while((event.kind==='battle-action'||event.kind==='wait'&&!event.requiresWorldUpdate)&&callbacks<4096){callbacks++;event=session.advance();}
  if(event.kind!=='end'||event.returnMode)
    throw new Error('Original phase15 action body did not finish: '+(event.kind==='stopped'?event.reason:event.kind));
  // 335B6 saves BF59/C279 across the script call and restores
@@ -115,8 +134,16 @@ export function executePhase15Stock(context:Phase15StockContext,action:ActionDef
  const comparable=(s:ScriptState)=>({...s,flags:[],variables:[]});
  if(JSON.stringify(comparable(script))!==JSON.stringify(comparable(context.script)))
    throw new Error('Original phase15 script changed unowned persistent state');
+ const effectCommit=n.effectPool?{
+   effects:n.effectPool.effects.map(e=>({...e,target:ids.get(e.target)!.key})),
+   events:n.effectPool.events.map(e=>{
+     if(e.kind!=='allocated')throw new Error('Original action frame must not tick idle effect pool');
+     return {...e,effect:{...e.effect,target:ids.get(e.effect.target)!.key}};
+   }),
+   profiles:n.profiles.map(p=>({key:ids.get(p.slot)!.key,actor:numericHitProfile(p.actor),gaugeRate:p.gaugeRate!}))
+ }:undefined;
  return {source:numericHitProfile(final.actor),hits:n.hits.map(h=>({target:ids.get(h.target)!.key,
    result:{...h.result,source:numericHitProfile(h.result.source),target:numericHitProfile(h.result.target)}})),
-   random:random.fork(n.rngCursor),counters:n.counters,
+   random:random.fork(n.rngCursor),counters:n.counters,effectCommit,
    execution:{actionId:action.id,callbacks,...session.presentation,state:done,script}};
 }

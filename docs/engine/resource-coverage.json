@@ -539,7 +539,7 @@
     "295 hidden-lead header seeds are not applicable to field-input probes, not failures or successes.",
     "Full IDA function inventory, DOS differential, complete semantic contracts and browser battle verification pending."
   ],
-  "latest_partial_review_batch": 119,
+  "latest_partial_review_batch": 120,
   "batch114": {
     "scope": "Batch114 entity lifecycle cluster. Fixed original-resource diagnostics and synthetic boundary cases; no native DOS differential or new campaign progress.",
     "baseline_commit": "aa44faf016afd242189fb89a60e55ff1a9b306ea",
@@ -1393,6 +1393,188 @@
       "frames": 803,
       "independent_numeric_checks": 11,
       "scope": "Original CHNA requests, actual swapped formal roster, level8 resource fixture, actual native GF/ORC/WSK/CHNA/RNG and staged map callbacks. Independent per-hit numeric re-evaluation at actual hit-entry cursor (intervening MAPW draws retained); original battle result script commit. No DOS differential or full visual timing."
+    }
+  },
+  "batch120": {
+    "schema_version": 1,
+    "baseline_commit": "66e049a196ad7632e421144a0de206fe4dec87b7",
+    "native_sha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+    "scope": "Shared stock numeric bit domain, staged effect-pool ownership across phase11/phase15, explicit logical timer wait. Not continuous native combat phase dispatch or original hardware timing.",
+    "opcode_routes": {
+      "CHNA": {
+        "partial": 113,
+        "decoded": 6
+      },
+      "MAPW_LIVE": {
+        "partial": 33
+      },
+      "MAPW_PACKED": {
+        "partial": 33
+      }
+    },
+    "formal_bounded_phase15_routes": 7,
+    "effect_interactions_summary": [
+      {
+        "skill": 192,
+        "kind": "evade-boost",
+        "allocated_tick": 18,
+        "expired_tick": 269,
+        "scripted_actions": 5,
+        "target_callbacks": 10,
+        "successful_gauge_reductions": 5,
+        "gf_frames": 105,
+        "action_callbacks": 195,
+        "original_attributes_restored": true
+      },
+      {
+        "skill": 206,
+        "kind": "haste",
+        "allocated_tick": 18,
+        "expired_tick": 319,
+        "scripted_actions": 12,
+        "target_callbacks": 24,
+        "successful_gauge_reductions": 18,
+        "gf_frames": 252,
+        "action_callbacks": 468,
+        "original_attributes_restored": true
+      }
+    ],
+    "shared_fixed": {
+      "rows": 415,
+      "shared": {
+        "stopped": 21,
+        "end": 344,
+        "battle": 48,
+        "event-limit": 2
+      },
+      "committed": 344,
+      "stopReasons": {
+        "Original media state seed required for 0x76": 1,
+        "Error: Error: Original CHNA path actor lookup miss: 435 (slot190 registers not seeded)": 6,
+        "Original base controls require explicit scope": 4,
+        "event-limit": 2,
+        "Error: Error: CHNA facing lookup fallback not migrated: slot190 registers not seeded": 1,
+        "Error: Error: Original CHNA path actor lookup miss: 566 (slot190 registers not seeded)": 4,
+        "Error: Error: Original CHNA path actor lookup miss: 26 (slot190 registers not seeded)": 2,
+        "Opcode 0x57 decoded but execution is not implemented": 2,
+        "Error: Error: Original CHNA path actor lookup miss: 551 (slot190 registers not seeded)": 1
+      }
+    },
+    "shared_fixed_pristine_scratch_input": {
+      "rows": 415,
+      "shared": {
+        "stopped": 21,
+        "end": 344,
+        "battle": 48,
+        "event-limit": 2
+      },
+      "committed": 344,
+      "stopReasons": {
+        "Original media state seed required for 0x76": 1,
+        "Error: Error: Original slot190 raw search origin outside decoded map": 14,
+        "Original base controls require explicit scope": 4,
+        "event-limit": 2,
+        "Opcode 0x57 decoded but execution is not implemented": 2
+      }
+    },
+    "formal_world": {
+      "headers": 621,
+      "entries": 1495,
+      "counts": {
+        "field": 322,
+        "not-applicable": 295,
+        "stopped": 3,
+        "paused": 1
+      },
+      "scope": "Formal OriginalGameSession diagnosticRoom; one original entry per unique MAPA header; skip non-field preconditions; idle then right, <=64 dialogue/wait acknowledgements per input; no save, task, position, battle outcome or RNG injection; choices and battles left paused. No natural reachability, all alias spawns, or DOS equivalence claim."
+    },
+    "ordinary_numeric_battle_regression": {
+      "fixed": 47,
+      "committed": 47,
+      "direct": 3,
+      "growth": 2,
+      "mixed": 2
+    },
+    "historic_status_regressions": {
+      "89": {
+        "exit": 0
+      },
+      "95": {
+        "exit": 0
+      },
+      "96": {
+        "exit": 0
+      }
+    },
+    "packed": {
+      "callbacks": 114,
+      "instructions": 37085,
+      "opcodes": {
+        "0": 2648,
+        "1": 15,
+        "2": 530,
+        "3": 8606,
+        "4": 717,
+        "6": 1396,
+        "7": 8251,
+        "8": 952,
+        "9": 2684,
+        "10": 22,
+        "11": 370,
+        "12": 4509,
+        "13": 1582,
+        "14": 338,
+        "15": 807,
+        "16": 141,
+        "24": 51,
+        "32": 3466
+      }
+    },
+    "core_tests": 762,
+    "architecture": {
+      "imports": 1015,
+      "violations": 0
+    },
+    "native_registry": {
+      "known_entry_addresses": 235,
+      "documented_dependencies": 45,
+      "full_ida_function_registry": "not_available"
+    },
+    "remaining": [
+      "One isolated action body (119) stops on required live type edit for ID397 outside the two-actor diagnostic bank. Do not infer a native miss or add a content whitelist.",
+      "The actual 72 phase15 catalog contains only one status selector, 3, which allocates no timed effect. Synthetic persistent-selector FA test verifies shared allocation contract, not a newly observed native phase15 timed skill.",
+      "Existing idle scheduler owns phase22/23/24/25/26 lifetimes; no countdown during 2FC56/2FBC1 action callback or 2DB6A logical wait. Actual native type7 actor rendering, concurrent phase dispatch, pool overwrite remain pending.",
+      "New numerical bit domain does not migrate MP recovery, physical power preparation, full targeting or presentation meaning of bit22. All-party recovery selection and full enemy/player action scheduling remain incomplete.",
+      "New action paths execute through explicit synchronous scriptedStock; no real DOS elapsed pacing, no complete native 30D6F/2FBC1 closure. Ordinary physical and phase11/AI still use existing numeric scheduler.",
+      "Six decoded-only CHNA entries remain; no complete native closure certified. Standard Vite/Vitest blocked. No IDA/DOSBox or full natural ending replay."
+    ],
+    "browser": {
+      "exit": 0,
+      "pageerrors": [],
+      "network": [],
+      "verifier": "tools/verify-engine-browser-110.py",
+      "panel_sha256": "084916bd2831a5962c595ac0abfbce96314544648db961d1011bacf323cf13d4",
+      "scope": "Existing ordinary player startup, transitions, input and field contacts. New effect interactions verified in Node formal owner; not browser battle animation or DOS timing."
+    },
+    "action_bodies_summary": {
+      "bodies": 72,
+      "counts": {
+        "end": 71,
+        "stopped": 1
+      },
+      "hitCounts": {
+        "end": 66
+      },
+      "callbacks": 2786,
+      "frames": 3748,
+      "hits": 66
+    },
+    "formal_phase15_summary": {
+      "actions": 11,
+      "battle_commits": 3,
+      "hits": 16,
+      "callbacks": 422,
+      "frames": 803
     }
   }
 }

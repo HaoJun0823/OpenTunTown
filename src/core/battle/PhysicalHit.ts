@@ -78,7 +78,21 @@ export function supportsStockHit(action:ActionDefinition,sharedStatus=false):boo
   // @32E3A uses it to serialize actions; @3238A..325C4 does not use
   // it as a damage/status effect. Normalize only that bit for this subset.
   const flags=(action.flags&0xfff70000)>>>0;
-  return sharedStatus&&(supportsStatusHit(action)&&!supportsPhysicalStatusHit(action)||supportsRevivalHit(action))||[0x80000000,0xa0000000,0xa1000000,0xa0800000,0xa0200000,0xe2000000].includes(flags)&&action.id!==0;
+  if(action.id===0)return false;
+  if(sharedStatus){
+    if(supportsStatusHit(action)&&!supportsPhysicalStatusHit(action)||supportsRevivalHit(action))return true;
+    // 3238A..325C4 tests individual bits rather than a switch on
+    // observed ORC flag words. bit27 bypasses formation. bit22 has
+    // no numeric branch; its presentation/selector meaning is
+    // not implied. bit29 admits self, bit30 belongs to recovery.
+    // Caller still owns the normalized area bit. MP (bit16),
+    // physical (bit26), revival (bit20) and unknown flags cannot
+    // slip through this ordinary stock domain.
+    const allowed=0xebe00000;
+    if((flags&0x80000000)&&!(flags&~allowed)&&
+       (!(flags&0x40000000)||!!(flags&0x02000000)))return true;
+  }
+  return [0x80000000,0xa0000000,0xa1000000,0xa0800000,0xa0200000,0xe2000000].includes(flags);
 }
 export function resolveStockHit(source:HitActor,target:HitActor,action:ActionDefinition,
   rng:OriginalRandom,counters:HitCounters,formation?:HitFormation,sharedStatus=false):HitResult{

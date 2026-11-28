@@ -7,7 +7,8 @@ import {createScriptState} from '../src/core/script/ScriptVM.js';
 import type {ActionDefinition} from '../src/core/battle/BattleCatalog.js';
 import {OriginalBattleActionOwner,originalBattleHitTargets,originalBattleReturnCleanup} from '../src/core/battle/OriginalBattleActionOwner.js';
 import {BATTLE_TARGET_PARTY,BATTLE_TARGET_ENEMIES,BATTLE_TARGET_NONE} from '../src/core/battle/OriginalBattleAction.js';
-import {newHitActor,resolveStockHit} from '../src/core/battle/PhysicalHit.js';
+import {newHitActor,resolveStockHit,supportsStockHit} from '../src/core/battle/PhysicalHit.js';
+import {planBattleEffectAllocation,type BattleStatusEffect} from '../src/core/battle/BattleEffectPool.js';
 import {OriginalRandom} from '../src/core/battle/OriginalRandom.js';
 import {resolveStockHitSequence} from '../src/core/battle/StockHitSequence.js';
 import {executePhase15Stock,nativeCombatSlot,numericHitProfile,type Phase15StockContext} from '../src/core/battle/Phase15Stock.js';
@@ -277,5 +278,78 @@ describe('Formal native phase15 stock bridge',()=>{
    expect(()=>executePhase15Stock({...context,seed:a=>({...context.seed(a),slot:99})},r,roster[0],roster[1],roster,random,s.numeric!.counters,false)).toThrow();
    expect(()=>executePhase15Stock(context,{...r,animation:11},roster[0],roster[1],roster,random,s.numeric!.counters,false)).toThrow();
    expect(random.cursor).toBe(0);
+ });
+});
+
+describe('Shared original stock flag and effect-pool semantics',()=>{
+ it('composes elemental resistance and formation-bypass bits without admitting physical or MP branches',()=>{
+   const s=numericSeed(),source=s.numeric!.profiles[0].actor,target=s.numeric!.profiles[1].actor,c=s.numeric!.counters;
+   const a={...stockAction(),flags:0x80280000};
+   expect(supportsStockHit(a,true)).toBe(true);expect(supportsStockHit(a,false)).toBe(false);
+   const half=resolveStockHit(source,{...target,effectMask:0x40},a,new OriginalRandom(stream),c,undefined,true);
+   expect(half.afterResistance).toBe(2);expect(half.amount).toBe(3);
+   const absorb=resolveStockHit(source,{...target,effectMask:0x80},a,new OriginalRandom(stream),c,undefined,true);
+   expect(absorb.amount).toBe(0);expect(absorb.random.length).toBe(0);
+   const protectedBoth={sourceProtected:true,targetProtected:true};
+   const plain=resolveStockHit(source,target,stockAction(),new OriginalRandom(stream),c,protectedBoth,true);
+   const bypass=resolveStockHit(source,target,{...stockAction(),flags:0x88480000},new OriginalRandom(stream),c,protectedBoth,true);
+   expect(plain.amount).toBe(2);expect(bypass.amount).toBe(6);
+   const heal=resolveStockHit(source,{...target,hp:10,shownHp:10,previousHp:10},{...a,flags:0xa2080000},new OriginalRandom(stream),c,undefined,true);
+   expect(heal.kind).toBe('heal');expect(heal.target.hp).toBe(16);
+   for(const flags of [0x84080000,0xe0010000,0x80100000,0x90000000,0x80040000])
+     expect(supportsStockHit({...a,flags},true)).toBe(false);
+ });
+ it('allocates the first free type7 slot, stages cumulative stat changes and never mutates the supplied bank',()=>{
+   const {s,r}=bridgeFixture([0x5b,end]),n=s.numeric!,source=n.profiles[0].actor,target=n.profiles[1].actor;
+   const result=resolveStockHit(source,target,{...r,flags:0xa0020000,field10:4},new OriginalRandom(stream),n.counters,undefined,true);
+   const existing:BattleStatusEffect<string>[]=[{poolSlot:1,target:'E0',kind:'slow',remaining:22,interval:0,elapsed:0,power:0,actionParameter:0}];
+   const stats={gaugeRate:8,attack:8,evadeWord:0},before=structuredClone(existing);
+   const q=planBattleEffectAllocation(existing,[{target:'E0',result},{target:'E0',result}],()=>({current:stats,base:stats}),19);
+   expect(q.effects.map(e=>e.poolSlot)).toEqual([1,0,2]);
+   expect(q.updates).toEqual([{target:'E0',stats:{...stats,evadeWord:0x14000000}}]);
+   expect(q.events.length).toBe(2);expect(existing).toEqual(before);expect(stats.evadeWord).toBe(0);
+   const full=Array.from({length:20},(_,poolSlot)=>({...existing[0],poolSlot}));
+   expect(()=>planBattleEffectAllocation(full,[{target:'E0',result}],()=>({current:stats,base:stats}),19)).toThrow();
+   expect(full.length).toBe(20);
+ });
+ it('stages a generic status allocation at FA, preserves an existing effect and returns one authoritative pool',()=>{
+   // Synthetic phase15 persistent selector; original catalog uses
+   // these timed selectors mainly in phase11. The shared allocation
+   // contract is deliberately independent of the action phase.
+   const {s,r,roster,context}=bridgeFixture([0x5b,0x5c,0x14,2,end]),before=structuredClone(roster);
+   const prior:BattleStatusEffect<string>={poolSlot:3,target:'P2',kind:'evade-boost',remaining:40,interval:0,elapsed:0,power:0,actionParameter:0};
+   const base={gaugeRate:8,attack:8,evadeWord:0};
+   const q=executePhase15Stock(context,{...r,flags:0xa00a0000,field10:11},roster[0],roster[1],roster,
+     new OriginalRandom(stream),s.numeric!.counters,false,{effects:[prior],tick:17,base:()=>base});
+   expect(q.hits[0].result.status).toEqual({kind:'haste',selector:11,repeats:300});
+   expect(q.effectCommit!.effects).toEqual([prior,{poolSlot:0,target:'E0',kind:'haste',remaining:300,interval:0,elapsed:0,power:0,actionParameter:0}]);
+   expect(q.effectCommit!.events.length).toBe(1);expect(q.effectCommit!.events[0].tick).toBe(17);
+   expect(q.effectCommit!.profiles.find(p=>p.key==='E0')?.gaugeRate).toBe(16);
+   expect(q.effectCommit!.profiles.find(p=>p.key==='E0')?.actor.statusBits).toBe(0x400);
+   expect(q.execution.state.timerTicks).toBe(2);expect(q.execution.state.frameUpdates).toBe(1);
+   expect(roster).toEqual(before);expect(prior.remaining).toBe(40);
+   const full=Array.from({length:20},(_,poolSlot)=>({...prior,poolSlot})),rng=new OriginalRandom(stream);
+   expect(()=>executePhase15Stock(context,{...r,flags:0xa00a0000,field10:11},roster[0],roster[1],roster,
+     rng,s.numeric!.counters,false,{effects:full,tick:17,base:()=>base})).toThrow();
+   expect(rng.cursor).toBe(0);expect(roster).toEqual(before);expect(full[0].remaining).toBe(40);
+ });
+ it('requires an explicit timer owner and does not turn delay into a world or hit update',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([1,0x444f,0xffff]),grid,()=>{}),s=numericSeed();
+   const a=stockAction(),no=new BattleActionScriptSession(rt,a,chapters([0x14,4,end]),s,createScriptState(),4,2,10);
+   expect(no.run()).toEqual({kind:'wait',ticks:4});expect(()=>no.advance()).toThrow();expect(no.snapshot).toEqual(s);
+   const owner=new OriginalBattleActionOwner(rt,a,stream),m=new BattleActionScriptSession(rt,a,chapters([0x14,4,end]),s,createScriptState(),4,2,10,owner.owners());
+   expect(m.run()).toEqual({kind:'wait',ticks:4});expect(m.advance().kind).toBe('end');expect(m.snapshot.timerTicks).toBe(4);
+   expect(m.snapshot.actors).toEqual(s.actors);expect(m.snapshot.numeric).toEqual(s.numeric);expect(m.snapshot.frameUpdates).toBe(undefined);
+ });
+ it('applies selector3 gauge reduction and clears caster phase without allocating a persistent effect',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([1,0x444f,0xffff]),grid,()=>{}),s=numericSeed();
+   const rng=stream.slice();new DataView(rng.buffer).setUint32(4,1,true);
+   s.actors[0].flags=0xa0000000;s.numeric!.profiles[1].actor.gauge=800;
+   s.numeric!.effectPool={effects:[],events:[],tick:19};
+   const q=new OriginalBattleActionOwner(rt,{...stockAction(),flags:0xa00a0000,field10:3},rng).hit(s);
+   expect(q.numeric!.hits[0].result.status).toEqual({kind:'gauge-reduce',selector:3,roll:1,before:800,after:100});
+   expect(q.numeric!.profiles[1].actor.gauge).toBe(100);expect(q.actors[0].phaseWord>>>16).toBe(0);
+   expect(q.numeric!.effectPool.effects.length).toBe(0);expect(q.numeric!.effectPool.events.length).toBe(0);
+   expect(s.numeric!.profiles[1].actor.gauge).toBe(800);
  });
 });

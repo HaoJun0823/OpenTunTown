@@ -186,3 +186,6 @@
 
 ## Batch 90
 1C/56支持静态非战斗演员原GF及已知cursor；1C FFFF为current slot，56普通ID查找。原513最后失败分支@@。 详见 MIGRATION-90.md。
+
+## Batch 94 自主MAPW/显式GF统一
+原1C写全GF字清帧PC，56沿现有方向和游标；共享mapDraft不另建overlay，原行为PC/delay/path/target保持。原200/300共25槽、45显式操作、3路径恢复后继续，58006地址未见六ID直接引用，故为独立探针。629核心测试、883依赖，原415引用及历史战斗回归通过。详见 MIGRATION-94.md。

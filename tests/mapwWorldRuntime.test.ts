@@ -939,11 +939,61 @@ describe('Native CHNA five-slot party and presentation services',()=>{
        {kind:'battle-map-restore',slot:6,id:8,animation:2,preserved:!!(flag&2)}]);
    }
  });
- it('rejects autonomous noncombat battle GF until its actual MAPW and movement state are known',()=>{
-   const {vm,s}=combatFixture([0x1f,77,1,0x1c,8,2,0x46,0x48,0x4040],false,undefined,false,false,3,1);
-   vm.run();const b=vm.beginBattle(combatResources());b.advance();b.attack('E0');b.complete();
-   expect(vm.resumeBattle().kind).toBe('stopped');expect(()=>vm.finish()).toThrow();
+ it('shares a single owned autonomous MAPW/GF actor through result CHNA, preserving the real path and delay',()=>{
+   const {vm,s}=combatFixture([0x1f,77,1,0x56,8,0x1c,8,2,0x46,0x56,8,0x48,0x4040],
+     false,undefined,false,false,3,1,[3,pos(9,9),0,7,1],255);
+   vm.run();const b=vm.beginBattle(combatResources());b.advance();
+   const prior=b.mapActorOverlays()[0];
+   expect(prior.actor.pathSlot).toBe(0);expect(prior.record.field20).toBe(6);
+   expect(prior.actor.battleMapPhase2).toBe(true);
+   b.attack('E0');b.complete();expect(vm.resumeBattle().kind).toBe('end');
+   const events=vm.events.filter(e=>e.kind==='battle-presentation');
+   const frames=events.map(e=>e.kind==='battle-presentation'?e.mapFrame!:undefined);
+   expect(frames.length).toBe(3);
+   expect(frames[0]?.actor.cursor?.steps).toBe(prior.actor.cursor!.steps+1);
+   expect(frames.map(f=>f?.record.field16)).toEqual([1,2,2]);
+   expect(frames.map(f=>f?.actor.cursor?.steps).slice(1)).toEqual([1,2]);
+   for(const f of frames){
+     expect(f?.position).toBe(prior.position);expect(f?.record.field10).toBe(prior.record.field10);
+     expect(f?.actor.path).toEqual(prior.actor.path);expect(f?.record.field20).toBe(6);
+     expect(f?.actor.remainingDelay).toBe(prior.actor.remainingDelay);
+   }
+   expect(frames[0]?.actor.battleMapPhase2).toBe(true);expect(frames[1]?.actor.battleMapPhase2).toBe(undefined);
+   expect(b.mapPresentationRestores()).toEqual([]);
+   const q=vm.finish();expect(q.world.kind).toBe('advanced');
+   expect(record(q.world.state,6).field16).toBe(2);expect(record(q.world.state,6).field20).toBe(8);
+   expect(q.world.state.actors[6].cursor).toEqual(frames[2]?.actor.cursor);
+   expect(q.world.state.actors[6].path).toBe(undefined);
+   expect(vm.events.filter(e=>e.kind==='battle-map-restore')).toEqual([{kind:'battle-map-restore',slot:6,id:8,animation:2,preserved:true}]);
    expect(record(s,6).field16).toBe(1);expect(s.actors[6].cursor).toBe(undefined);
+ });
+ it('runs MAPW after a shared explicit GF reset without a second cursor or a changed movement PC',()=>{
+   const {rt,s}=setup([12,pos(9,7),0,1],grid,{offset:pos(2,2),width:1,height:1},{viewportX:0,randomCursor:5052});
+   const r=s.world.editHeader(132).records[6];r.field09=3;r.field12=1;r.field11=0;
+   let d=rt.beginBattleMapActors(s,[4,5],4)!;
+   d=rt.battleMapSweep(d,5052).draft;
+   expect(record(d.state,6).field10).toBe(6);
+   const prior=rt.battleMapOverlays(d)[0],q=rt.battleMapPresentation(d,6,2);
+   expect(q.frame.record.field10).toBe(6);expect(q.frame.actor.cursor?.steps).toBe(1);
+   expect(q.frame.actor.target).toBe(prior.actor.target);expect(q.draft.ticks).toBe(d.ticks);
+   const next=rt.battleMapSweep(q.draft,5052).draft;
+   expect(record(next.state,6).field16).toBe(2);expect(record(next.state,6).field20).toBe(6);
+   expect(offset(next.state,6)).toBe(pos(9,7));expect(next.state.actors[6].cursor?.steps).toBe(2);
+   expect(rt.battleMapOverlays(d)[0]).toEqual(prior);
+   const stopped=rt.battleMapSweep(next,5052).draft;
+   expect(record(stopped.state,6).field12).toBe(0);
+   expect(rt.battleMapPresentation(stopped,6).frame.actor.cursor?.steps).toBe(3);
+ });
+ it('rejects bad owned GF words or detached slots atomically, without losing an allocated path',()=>{
+   const {rt,s}=setup([3,pos(9,9),0,7,1],grid,{offset:pos(2,2),width:1,height:1},{viewportX:0,randomCursor:5052});
+   const r=s.world.editHeader(132).records[6];r.field09=3;r.field12=1;
+   const d=rt.battleMapSweep(rt.beginBattleMapActors(s,[4,5],4)!,5052).draft;
+   const before=rt.battleMapOverlays(d);
+   expect(before[0].actor.pathSlot).toBe(0);
+   for(const n of [0,32768,65536,9999])expect(()=>rt.battleMapPresentation(d,6,n)).toThrow();
+   expect(()=>rt.battleMapPresentation(d,5,2)).toThrow();
+   expect(rt.battleMapOverlays(d)).toEqual(before);
+   expect(record(s,6).field20).toBe(0);
  });
  it('uses FFFF only for 1C current slot; 56 follows original ID lookup',()=>{
    const {vm}=combatFixture([0x1f,77,1,0x1c,65535,2,0x56,65535,0x56,7,0x46,0x48,0x4040]);

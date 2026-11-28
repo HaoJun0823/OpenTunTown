@@ -169,3 +169,11 @@ MIT 许可证仅适用于本项目自研代码和工具，不覆盖原游戏程�
 - `node tools/verify-chna-revival-93.mjs /path/to/TunTown report-revival.json`
 
 原两组连续战斗及6个原复活道具验证；实际保留HP0与RNG，无自动HP恢复。详见 [Batch 93迁移说明](docs/MIGRATION-93.md)。
+
+### Batch 94：原自主MAPW与CHNA GF统一
+
+- `node tools/verify-chna-world-94.mjs /path/to/TunTown report-world.json`
+- `node tools/verify-chna-battle-94.mjs /path/to/TunTown report-battle.json`
+- `node tools/verify-chna-battle-gf-94.mjs /path/to/TunTown report-gf.json`
+
+[迁移说明](docs/MIGRATION-94.md)：25原槽45显式GF操作，共享状态恢复；非自然剧情引用。629核心测试。

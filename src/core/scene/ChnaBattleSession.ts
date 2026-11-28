@@ -131,10 +131,20 @@ export class ChnaBattleSession{
   presentation(op:0x1c|0x56,args:number[],currentSlot:number,decode:(slot:number,direction:number,animation?:number,previous?:BattleMapActorFrame,evacuated?:EvacuatedActor)=>BattleMapActorFrame){
     // Only 1C gives FFFF the current-map-slot meaning; 56 goes
     // through ordinary ID lookup. Never select a later duplicate.
+    if(op===0x1c&&args.length!==2||op===0x56&&args.length!==1)
+      throw new Error('Invalid original battle GF operands');
     const id=args[0],slot=op===0x1c&&id===65535?currentSlot:this.slotIds.findIndex(x=>x===id);
     if(slot<0||slot>=this.slotIds.length||!this.slotIds[slot])return undefined;
     const actual=this.slotIds[slot];
-    if(this.mapDraft?.slots.includes(slot))throw new Error('Original explicit autonomous battle GF not migrated');
+    if(this.mapDraft?.slots.includes(slot)){
+      // Result-phase CHNA presentation mutates the existing MAPW
+      // draft; never insert a second overlay for this slot.
+      const q=this.worldRuntime!.battleMapPresentation(this.mapDraft,slot,op===0x1c?args[1]:undefined);
+      const advances=op===0x1c?0:(this.explicitAnimations.get(slot)?.advances??0)+1;
+      this.mapDraft=q.draft;
+      this.explicitAnimations.set(slot,{animation:q.frame.record.field16,advances});
+      return {id:actual,animation:q.frame.record.field16,advances,mapFrame:{...q.frame,advances}};
+    }
     if(!this.combatSlots.has(slot)){
       const frame=decode(slot,this.encounter.enemyDirection,op===0x1c?args[1]:undefined,this.mapFrames.get(slot),this.entryGeometry?.evacuated.find(a=>a.slot===slot));
       this.mapFrames.set(slot,frame);

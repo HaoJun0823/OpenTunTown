@@ -1093,6 +1093,39 @@ export class MapwWorldRuntime {
     writeEntitySection(d.sec);
     return {draft:{state:d.state,slots:draft.slots.slice(),ticks:summary.tick},summary};
   }
+  /** @1F9E8/1FA09 and @20F88 on an actor already owned by
+   * 2FBCC. Both CHNA and MAPW must modify the SAME live columns.
+   * 1C writes a new full GF word (high word becomes zero), clears
+   * the frame PC, then calls 1C756. It does not reset the MAPW PC,
+   * delay, movement target or allocation. 56 calls 1CBC9 using
+   * the current live direction and GF cursor, not the ORC direction.
+   * The shared numeric map still has only bounded occupancy effects.
+   * No unknown animation callbacks or extra scheduler tick here. */
+  battleMapPresentation(draft:BattleMapDraft,slot:number,animation?:number):{draft:BattleMapDraft;frame:Omit<BattleMapActorFrame,'advances'>}{
+    if(!draft.slots.includes(slot))throw new Error('Original battle map actor is not owned by the live scheduler');
+    const d=new Draft(draft.state,this.res,true,new Set(draft.slots)),{r,a}=d.actor(slot);
+    if(!r.field00||!(r.field09&2)||!a.prepared)throw new Error('Invalid original owned battle actor');
+    const dir=direction(r.field10);
+    if(animation!==undefined){
+      if(!uint(animation,65535)||!(animation&0x7fff))throw new Error('Unsupported original battle GF word');
+      r.field16=animation;delete a.cursor;delete a.variant;delete a.battleMapPhase2;
+    }else if(!a.cursor||a.cursor.direction!==dir||a.cursor.id!==r.field16)
+      throw new Error('Original owned battle actor GF cursor unavailable');
+    // A direct descriptor may inherit the already validated live
+    // WSK/geometry (unlike the detached static actor projection).
+    // Refuse unknown data, even if the numeric frame index parses.
+    d.draw(slot,dir,animation!==undefined);
+    const f=a.pose;
+    if(!f||!a.cursor||!Number.isInteger(f.offsetX)||!Number.isInteger(f.offsetY)||
+       f.offsetX< -128||f.offsetX>127||f.offsetY< -128||f.offsetY>127)
+      throw new Error('Original owned battle actor GF geometry unavailable');
+    const pos=offsetToTile(d.grid,d.sec.prefixValues[slot]);
+    if(pos.x+f.footprintWidth>d.grid.width||pos.y+f.footprintHeight>d.grid.height)
+      throw new Error('Original owned battle actor footprint outside map');
+    writeEntitySection(d.sec);
+    return {draft:{state:d.state,slots:draft.slots.slice(),ticks:draft.ticks},
+      frame:{slot,id:r.field00,header:d.entry.headerOffset,preserve:true,position:d.sec.prefixValues[slot],record:{...r},actor:structuredClone(a)}};
+  }
   battleMapOverlays(draft:BattleMapDraft):BattleMapActorOverlay[]{
     const e=draft.state.world.entry(draft.state.entryId);
     return draft.slots.map(slot=>({slot,id:e.entities.records[slot].field00,header:e.headerOffset,

@@ -150,3 +150,6 @@ RetreatPathRuntime通用原语提升至core，原33C61 raw modulo与marked path/
 
 ## Batch 93
 原34898清临时flags不复原HP；304DF/31C75/35701按type/status而非HP筛选。共享零HP活动队员可实际入战、行动和成为目标；32C32/32142原e2100000h复活形状接通，按真实恢复分支清bit4和原cap，非普通治疗。 详见 MIGRATION-93.md。
+
+## Batch 94 自主MAPW/显式GF统一
+原1C写全GF字清帧PC，56沿现有方向和游标；共享mapDraft不另建overlay，原行为PC/delay/path/target保持。原200/300共25槽、45显式操作、3路径恢复后继续，58006地址未见六ID直接引用，故为独立探针。629核心测试、883依赖，原415引用及历史战斗回归通过。详见 MIGRATION-94.md。

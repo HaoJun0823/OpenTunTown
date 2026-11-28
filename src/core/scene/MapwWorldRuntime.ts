@@ -1299,7 +1299,7 @@ export class MapwWorldRuntime {
         screenX:(pos.x-screenOrigin.x)*8,screenY:(pos.y-screenOrigin.y)*8,targetLocks:0,
         actionKind:0,actionBits:0,actionWord:0};
     };
-    return {runtime,seed,screenOrigin:{...screenOrigin},sampleInfo:this.res.sampleInfo,
+    return {runtime,seed,records:e.entities.records.map(r=>({field00:r.field00,field08:r.field08})),screenOrigin:{...screenOrigin},sampleInfo:this.res.sampleInfo,
       palette:state.chnaPalette?structuredClone(state.chnaPalette):undefined};
   }
   battleEntryGeometry(state:MapwWorldState,encounter:EncounterDefinition):BattleEntryGeometry|undefined{
@@ -1349,9 +1349,9 @@ export class MapwWorldRuntime {
    * actors. Battle placement/evacuation and its elapsed frames are
    * not simulated. The isolated callback starts at the projected
    * numeric combat boundary, not the actual DOS battle-entry frame. */
-  beginBattleMapActors(state:MapwWorldState,combatSlots:readonly number[],dir:number):BattleMapDraft|undefined{
+  beginBattleMapActors(state:MapwWorldState,combatSlots:readonly number[],dir:number,includeEmpty=false):BattleMapDraft|undefined{
     const entry=state.world.entry(state.entryId),slots=entry.entities.records.flatMap((r,i)=>i>=5&&(r.field09&2)&&r.field12?[i]:[]);
-    if(!slots.length)return undefined;
+    if(!slots.length&&!includeEmpty)return undefined;
     if(slots.some(i=>combatSlots.includes(i)))throw new Error('Original preserved actor is also a combat binding');
     const d=new Draft(state,this.res,true);
     // 2FD01 resets path/target for all actors; 2FEF7 clears

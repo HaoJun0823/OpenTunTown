@@ -539,7 +539,7 @@
     "295 hidden-lead header seeds are not applicable to field-input probes, not failures or successes.",
     "Full IDA function inventory, DOS differential, complete semantic contracts and browser battle verification pending."
   ],
-  "latest_partial_review_batch": 120,
+  "latest_partial_review_batch": 121,
   "batch114": {
     "scope": "Batch114 entity lifecycle cluster. Fixed original-resource diagnostics and synthetic boundary cases; no native DOS differential or new campaign progress.",
     "baseline_commit": "aa44faf016afd242189fb89a60e55ff1a9b306ea",
@@ -1575,6 +1575,371 @@
       "hits": 16,
       "callbacks": 422,
       "frames": 803
+    }
+  },
+  "batch121": {
+    "schema_version": 1,
+    "baseline_commit": "6ee19b14ee2ccef775bcbe547f6c138b6067da3d",
+    "native_sha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+    "scope": "Original enemy AI phase15 shared transaction, real combat slot identity registration, type edit GF refresh. Explicit resource fixtures, not natural campaign or complete native phase scheduling.",
+    "opcode_routes": {
+      "CHNA": {
+        "partial": 113,
+        "decoded": 6
+      },
+      "MAPW_LIVE": {
+        "partial": 33
+      },
+      "MAPW_PACKED": {
+        "partial": 33
+      }
+    },
+    "action_bodies": {
+      "bodies": 72,
+      "counts": {
+        "end": 71,
+        "stopped": 1
+      },
+      "hitCounts": {
+        "end": 66
+      },
+      "callbacks": 2789,
+      "frames": 3782,
+      "hits": 66
+    },
+    "cross_context_action_bodies_witnessed": 72,
+    "action119_witnesses": [
+      {
+        "scene": 368,
+        "encounter": 46,
+        "actor": 394,
+        "action": 119,
+        "item": 183,
+        "target": "P0",
+        "hits": 1,
+        "frames": 130,
+        "callbacks": 95,
+        "randomBefore": 5496,
+        "randomAfter": 5512,
+        "cursor": 5052,
+        "slotCount": 100,
+        "hitSlots": [
+          0
+        ],
+        "typeEdits": [
+          {
+            "slot": 12,
+            "id": 397,
+            "from": 0,
+            "to": 7
+          },
+          {
+            "slot": 12,
+            "id": 397,
+            "from": 7,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      },
+      {
+        "scene": 368,
+        "encounter": 46,
+        "actor": 394,
+        "action": 119,
+        "item": 183,
+        "target": "P0",
+        "hits": 1,
+        "frames": 130,
+        "callbacks": 95,
+        "randomBefore": 5760,
+        "randomAfter": 5776,
+        "cursor": 5052,
+        "slotCount": 100,
+        "hitSlots": [
+          0
+        ],
+        "typeEdits": [
+          {
+            "slot": 12,
+            "id": 397,
+            "from": 0,
+            "to": 7
+          },
+          {
+            "slot": 12,
+            "id": 397,
+            "from": 7,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      },
+      {
+        "scene": 368,
+        "encounter": 46,
+        "actor": 394,
+        "action": 119,
+        "item": 183,
+        "target": "P2",
+        "hits": 1,
+        "frames": 87,
+        "callbacks": 65,
+        "randomBefore": 5940,
+        "randomAfter": 5956,
+        "cursor": 5052,
+        "slotCount": 100,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [
+          {
+            "slot": 12,
+            "id": 397,
+            "from": 0,
+            "to": 7
+          },
+          {
+            "slot": 12,
+            "id": 397,
+            "from": 7,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      },
+      {
+        "scene": 577,
+        "encounter": 47,
+        "actor": 394,
+        "action": 119,
+        "item": 183,
+        "target": "P2",
+        "hits": 1,
+        "frames": 150,
+        "callbacks": 60,
+        "randomBefore": 5736,
+        "randomAfter": 5752,
+        "cursor": 5052,
+        "slotCount": 113,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [
+          {
+            "slot": 16,
+            "id": 397,
+            "from": 0,
+            "to": 7
+          },
+          {
+            "slot": 16,
+            "id": 397,
+            "from": 7,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      }
+    ],
+    "effect_interaction_summary": [
+      {
+        "skill": 192,
+        "scripted_actions": 5,
+        "allocation_tick": 18,
+        "expiry_tick": 269,
+        "target_callbacks": 10
+      },
+      {
+        "skill": 206,
+        "scripted_actions": 12,
+        "allocation_tick": 18,
+        "expiry_tick": 319,
+        "target_callbacks": 24
+      }
+    ],
+    "shared_fixed": {
+      "rows": 415,
+      "shared": {
+        "stopped": 21,
+        "end": 344,
+        "battle": 48,
+        "event-limit": 2
+      },
+      "committed": 344,
+      "stopReasons": {
+        "Original media state seed required for 0x76": 1,
+        "Error: Error: Original CHNA path actor lookup miss: 435 (slot190 registers not seeded)": 6,
+        "Original base controls require explicit scope": 4,
+        "event-limit": 2,
+        "Error: Error: CHNA facing lookup fallback not migrated: slot190 registers not seeded": 1,
+        "Error: Error: Original CHNA path actor lookup miss: 566 (slot190 registers not seeded)": 4,
+        "Error: Error: Original CHNA path actor lookup miss: 26 (slot190 registers not seeded)": 2,
+        "Opcode 0x57 decoded but execution is not implemented": 2,
+        "Error: Error: Original CHNA path actor lookup miss: 551 (slot190 registers not seeded)": 1
+      }
+    },
+    "shared_fixed_pristine_scratch_input": {
+      "rows": 415,
+      "shared": {
+        "stopped": 21,
+        "end": 344,
+        "battle": 48,
+        "event-limit": 2
+      },
+      "committed": 344,
+      "stopReasons": {
+        "Original media state seed required for 0x76": 1,
+        "Error: Error: Original slot190 raw search origin outside decoded map": 14,
+        "Original base controls require explicit scope": 4,
+        "event-limit": 2,
+        "Opcode 0x57 decoded but execution is not implemented": 2
+      }
+    },
+    "formal_world": {
+      "headers": 621,
+      "entries": 1495,
+      "counts": {
+        "field": 322,
+        "not-applicable": 295,
+        "stopped": 3,
+        "paused": 1
+      },
+      "scope": "Formal OriginalGameSession diagnosticRoom; one original entry per unique MAPA header; skip non-field preconditions; idle then right, <=64 dialogue/wait acknowledgements per input; no save, task, position, battle outcome or RNG injection; choices and battles left paused. No natural reachability, all alias spawns, or DOS equivalence claim."
+    },
+    "ordinary_numeric_battle_regression": {
+      "fixed": 47,
+      "committed": 47,
+      "direct": [
+        {
+          "offset": 14410,
+          "commit": true,
+          "reason": null
+        },
+        {
+          "offset": 19553,
+          "commit": true,
+          "reason": null
+        },
+        {
+          "offset": 21029,
+          "commit": false,
+          "reason": "Audio restore requires prior configuration"
+        }
+      ]
+    },
+    "packed": {
+      "callbacks": 114,
+      "instructions": 37085,
+      "opcodes": {
+        "0": 2648,
+        "1": 15,
+        "2": 530,
+        "3": 8606,
+        "4": 717,
+        "6": 1396,
+        "7": 8251,
+        "8": 952,
+        "9": 2684,
+        "10": 22,
+        "11": 370,
+        "12": 4509,
+        "13": 1582,
+        "14": 338,
+        "15": 807,
+        "16": 141,
+        "24": 51,
+        "32": 3466
+      }
+    },
+    "core_tests": 766,
+    "architecture": {
+      "imports": 1021,
+      "violations": 0
+    },
+    "native_registry": {
+      "known_entry_addresses": 240,
+      "documented_dependencies": 47,
+      "full_ida_function_registry": "not_available"
+    },
+    "remaining": [
+      "Full original 31C75 phase scheduler, phase1/11 native action bodies, native 30D6F and continuous GF/occupancy timing remain incomplete. The explicit scriptedEnemy route uses native phase15 only; other phases intentionally use existing numeric path.",
+      "The live-slot registry registers all actual map identities, swapped party, enemies and twenty reserved effect indices; it is not a full live-register bank. Effect IDs unknown, unprojected map/GF targets and unresolved all-match remain explicit blockers.",
+      "Encounter49/62 rejected by existing special status/reward guard. Compatible ID/geometry resource fixture is not proof of natural battle request ownership.",
+      "The old two-actor test still stops action119; successful witnesses from original encounters46/47 establish cross-context body coverage. No claim of 72/72 single-context or natural campaign coverage.",
+      "Existing direct defeat diagnostic at CHNA2/0x5225 has no prior audio restore configuration; fixed47 commits pass. No full natural campaign or DOS differential, CD audio, full IDA function export. Standard Vite/Vitest unavailable."
+    ],
+    "browser": {
+      "exit": 0,
+      "pageerrors": [],
+      "network": [],
+      "verifier": "tools/verify-engine-browser-110.py",
+      "panel_sha256": "084916bd2831a5962c595ac0abfbce96314544648db961d1011bacf323cf13d4",
+      "scope": "Ordinary startup/map/input/contact regression; new enemy AI button and battle visuals not browser E2E."
+    },
+    "enemy_phase15_summary": {
+      "encounters": 38,
+      "executed": 108,
+      "encountersExecuted": 36,
+      "actions": [
+        30,
+        31,
+        35,
+        49,
+        51,
+        61,
+        67,
+        70,
+        72,
+        74,
+        75,
+        79,
+        83,
+        106,
+        118,
+        120,
+        147,
+        149
+      ],
+      "blocked": 0,
+      "frames": 43075,
+      "hits": 108,
+      "callbacks": 22960
+    },
+    "enemy_multi_actor_summary": {
+      "encounters": 2,
+      "executed": 24,
+      "encountersExecuted": 2,
+      "actions": [
+        106,
+        118,
+        119,
+        120
+      ],
+      "blocked": 0,
+      "frames": 4112,
+      "hits": 24,
+      "callbacks": 2124
+    },
+    "enemy_multi_target_summary": {
+      "encounters": 1,
+      "executed": 12,
+      "encountersExecuted": 1,
+      "actions": [
+        30,
+        31
+      ],
+      "blocked": 0,
+      "frames": 438,
+      "hits": 18,
+      "callbacks": 228
+    },
+    "formal_phase15_summary": {
+      "actions": 11,
+      "battle_commits": 3,
+      "hits": 16,
+      "callbacks": 422,
+      "frames": 813
     }
   }
 }

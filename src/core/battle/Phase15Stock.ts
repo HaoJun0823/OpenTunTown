@@ -1,10 +1,11 @@
 import {BattleActionScriptSession} from './BattleActionScriptSession.js';
 import {OriginalBattleActionOwner} from './OriginalBattleActionOwner.js';
-import {BATTLE_TARGET_ENEMIES,OriginalBattleActionRuntime,type BattleActionActor,type BattleActionState} from './OriginalBattleAction.js';
+import {BATTLE_TARGET_PARTY,BATTLE_TARGET_ENEMIES,OriginalBattleActionRuntime,type BattleActionActor,type BattleActionState} from './OriginalBattleAction.js';
 import type {ActionDefinition} from './BattleCatalog.js';
 import type {RuntimeActor} from './BattleRuntime.js';
 import {OriginalRandom} from './OriginalRandom.js';
 import type {HitActor,HitCounters,HitResult} from './PhysicalHit.js';
+import {originalCombatSlots} from './OriginalCombatSlots.js';
 import type {BattleStatusEffect,BattleStatusEvent,EffectStats} from './BattleEffectPool.js';
 import type {ChapterScripts} from '../script/ChapterScripts.js';
 import type {ScriptState} from '../script/ScriptVM.js';
@@ -21,6 +22,8 @@ export interface Phase15StockContext{
  sceneId:number;sceneChapter:number;activeChapter?:number;
  script:ScriptState;
  seed:(actor:RuntimeActor)=>BattleActionActor;
+ /** Real loaded map records, before the five-slot battle swaps. */
+ records?:readonly {field00:number;field08:number}[];
  partyDirection:number;enemyDirection:number;partyAnchor:number;enemyAnchor:number;
  screenOrigin:{x:number;y:number};
  palette?:ChnaPaletteState;
@@ -78,7 +81,7 @@ export function executePhase15Stock(context:Phase15StockContext,action:ActionDef
  };
  const currentSlot=nativeCombatSlot(source),caster=actors.find(a=>a.slot===currentSlot);
  if(!caster)throw new Error('Original current combat slot not bound');
- const targets=area?active.filter(a=>a.side==='enemy'&&!(a.flags&0x280004)): [target!];
+ const targets=area?active.filter(a=>a.side!==source.side&&!(a.flags&0x20000c)): [target!];
  if(!targets.length)throw new Error('No original phase15 targets');
  caster.phaseWord=((caster.phaseWord&65535)|(15<<16))>>>0;
  caster.target=targets[0].positionOffset;caster.actionWord=action.field06;
@@ -94,7 +97,8 @@ export function executePhase15Stock(context:Phase15StockContext,action:ActionDef
    const t=actors.find(a=>a.slot===nativeCombatSlot(target!))!;
    t.targetLocks=(t.targetLocks??0)+1;
  }
- const state:BattleActionState={actors,currentSlot,targetSlot:area?BATTLE_TARGET_ENEMIES:nativeCombatSlot(target!),
+ const liveSlots=context.records?originalCombatSlots(context.records,roster,effectBank?.effects??[]):undefined;
+ const state:BattleActionState={actors,...(liveSlots?{liveSlots}:{}),currentSlot,targetSlot:area?(source.side==='enemy'?BATTLE_TARGET_PARTY:BATTLE_TARGET_ENEMIES):nativeCombatSlot(target!),
    partyDirection:context.partyDirection,enemyDirection:context.enemyDirection,partyAnchor:context.partyAnchor,enemyAnchor:context.enemyAnchor,
    enemySlots:active.filter(a=>a.side==='enemy').map(nativeCombatSlot),
    screenOrigin:{...context.screenOrigin},palette:context.palette?structuredClone(context.palette):undefined,
@@ -121,6 +125,11 @@ export function executePhase15Stock(context:Phase15StockContext,action:ActionDef
  if(savedScreen.x===undefined)delete finished.screenX;else finished.screenX=savedScreen.x;
  if(savedScreen.y===undefined)delete finished.screenY;else finished.screenY=savedScreen.y;
  finished.variant=2;finished.phaseWord=(finished.phaseWord&0xffff00ff)>>>0;delete finished.cursor;
+ // A temporary explicit type edit must be restored before this
+ // bounded outer return. Do not discard an unowned permanent edit.
+ if(done.liveSlots?.some(s=>s.owner!=='effect'&&
+    s.type!==liveSlots?.find(a=>a.slot===s.slot)?.type))
+   throw new Error('Original phase15 persistent live type edit not migrated');
  const n=done.numeric!;
  if(!n.hits.length)throw new Error('Original phase15 action produced no supported numeric hit');
  const allowed=new Set(targets.map(nativeCombatSlot));

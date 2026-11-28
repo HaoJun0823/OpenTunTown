@@ -1,0 +1,4134 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "6ee19b14ee2ccef775bcbe547f6c138b6067da3d",
+  "native_sha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+  "scope": "Original enemy AI phase15 shared transaction, real combat slot identity registration, type edit GF refresh. Explicit resource fixtures, not natural campaign or complete native phase scheduling.",
+  "opcode_routes": {
+    "CHNA": {
+      "partial": 113,
+      "decoded": 6
+    },
+    "MAPW_LIVE": {
+      "partial": 33
+    },
+    "MAPW_PACKED": {
+      "partial": 33
+    }
+  },
+  "action_bodies": {
+    "bodies": 72,
+    "counts": {
+      "end": 71,
+      "stopped": 1
+    },
+    "hitCounts": {
+      "end": 66
+    },
+    "callbacks": 2789,
+    "frames": 3782,
+    "hits": 66
+  },
+  "cross_context_action_bodies_witnessed": 72,
+  "action119_witnesses": [
+    {
+      "scene": 368,
+      "encounter": 46,
+      "actor": 394,
+      "action": 119,
+      "item": 183,
+      "target": "P0",
+      "hits": 1,
+      "frames": 130,
+      "callbacks": 95,
+      "randomBefore": 5496,
+      "randomAfter": 5512,
+      "cursor": 5052,
+      "slotCount": 100,
+      "hitSlots": [
+        0
+      ],
+      "typeEdits": [
+        {
+          "slot": 12,
+          "id": 397,
+          "from": 0,
+          "to": 7
+        },
+        {
+          "slot": 12,
+          "id": 397,
+          "from": 7,
+          "to": 0
+        }
+      ],
+      "decisionCheck": true
+    },
+    {
+      "scene": 368,
+      "encounter": 46,
+      "actor": 394,
+      "action": 119,
+      "item": 183,
+      "target": "P0",
+      "hits": 1,
+      "frames": 130,
+      "callbacks": 95,
+      "randomBefore": 5760,
+      "randomAfter": 5776,
+      "cursor": 5052,
+      "slotCount": 100,
+      "hitSlots": [
+        0
+      ],
+      "typeEdits": [
+        {
+          "slot": 12,
+          "id": 397,
+          "from": 0,
+          "to": 7
+        },
+        {
+          "slot": 12,
+          "id": 397,
+          "from": 7,
+          "to": 0
+        }
+      ],
+      "decisionCheck": true
+    },
+    {
+      "scene": 368,
+      "encounter": 46,
+      "actor": 394,
+      "action": 119,
+      "item": 183,
+      "target": "P2",
+      "hits": 1,
+      "frames": 87,
+      "callbacks": 65,
+      "randomBefore": 5940,
+      "randomAfter": 5956,
+      "cursor": 5052,
+      "slotCount": 100,
+      "hitSlots": [
+        2
+      ],
+      "typeEdits": [
+        {
+          "slot": 12,
+          "id": 397,
+          "from": 0,
+          "to": 7
+        },
+        {
+          "slot": 12,
+          "id": 397,
+          "from": 7,
+          "to": 0
+        }
+      ],
+      "decisionCheck": true
+    },
+    {
+      "scene": 577,
+      "encounter": 47,
+      "actor": 394,
+      "action": 119,
+      "item": 183,
+      "target": "P2",
+      "hits": 1,
+      "frames": 150,
+      "callbacks": 60,
+      "randomBefore": 5736,
+      "randomAfter": 5752,
+      "cursor": 5052,
+      "slotCount": 113,
+      "hitSlots": [
+        2
+      ],
+      "typeEdits": [
+        {
+          "slot": 16,
+          "id": 397,
+          "from": 0,
+          "to": 7
+        },
+        {
+          "slot": 16,
+          "id": 397,
+          "from": 7,
+          "to": 0
+        }
+      ],
+      "decisionCheck": true
+    }
+  ],
+  "enemy_phase15": {
+    "scope": "Actual ORC encounter and stock decision, original map bindings and GF resources; explicitly seeded battle request, high-defense/low-attack lead. Bounded serial phase15 only. Not natural campaign or DOS differential.",
+    "totals": {
+      "encounters": 38,
+      "executed": 108,
+      "encountersExecuted": 36,
+      "actions": [
+        30,
+        31,
+        35,
+        49,
+        51,
+        61,
+        67,
+        70,
+        72,
+        74,
+        75,
+        79,
+        83,
+        106,
+        118,
+        120,
+        147,
+        149
+      ],
+      "blocked": 0,
+      "frames": 43075,
+      "hits": 108,
+      "callbacks": 22960
+    },
+    "results": [
+      {
+        "scene": 143,
+        "encounter": 4,
+        "actor": 558,
+        "action": 30,
+        "item": 22,
+        "target": "P2",
+        "hits": 1,
+        "frames": 30,
+        "callbacks": 18,
+        "randomBefore": 5088,
+        "randomAfter": 5108,
+        "cursor": 5052,
+        "slotCount": 86,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [
+          {
+            "slot": 35,
+            "id": 558,
+            "from": 0,
+            "to": 20
+          },
+          {
+            "slot": 35,
+            "id": 558,
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      },
+      {
+        "scene": 143,
+        "encounter": 4,
+        "actor": 558,
+        "action": 30,
+        "item": 22,
+        "target": "P2",
+        "hits": 1,
+        "frames": 30,
+        "callbacks": 18,
+        "randomBefore": 5236,
+        "randomAfter": 5256,
+        "cursor": 5052,
+        "slotCount": 86,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [
+          {
+            "slot": 35,
+            "id": 558,
+            "from": 0,
+            "to": 20
+          },
+          {
+            "slot": 35,
+            "id": 558,
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      },
+      {
+        "scene": 143,
+        "encounter": 4,
+        "actor": 558,
+        "action": 31,
+        "item": 23,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 36,
+        "callbacks": 20,
+        "randomBefore": 5488,
+        "randomAfter": 5500,
+        "cursor": 5052,
+        "slotCount": 86,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [
+          {
+            "slot": 35,
+            "id": 558,
+            "from": 0,
+            "to": 20
+          },
+          {
+            "slot": 35,
+            "id": 558,
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      },
+      {
+        "scene": 307,
+        "encounter": 5,
+        "actor": 544,
+        "action": 51,
+        "item": 128,
+        "target": "P2",
+        "hits": 1,
+        "frames": 251,
+        "callbacks": 97,
+        "randomBefore": 5088,
+        "randomAfter": 5108,
+        "cursor": 5052,
+        "slotCount": 68,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [
+          {
+            "slot": 18,
+            "id": 544,
+            "from": 0,
+            "to": 20
+          },
+          {
+            "slot": 18,
+            "id": 544,
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      },
+      {
+        "scene": 307,
+        "encounter": 5,
+        "actor": 560,
+        "action": 49,
+        "item": 126,
+        "target": "P2",
+        "hits": 1,
+        "frames": 301,
+        "callbacks": 116,
+        "randomBefore": 5152,
+        "randomAfter": 5172,
+        "cursor": 5052,
+        "slotCount": 68,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [
+          {
+            "slot": 16,
+            "id": 560,
+            "from": 0,
+            "to": 20
+          },
+          {
+            "slot": 16,
+            "id": 560,
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      },
+      {
+        "scene": 307,
+        "encounter": 5,
+        "actor": 544,
+        "action": 51,
+        "item": 128,
+        "target": "P2",
+        "hits": 1,
+        "frames": 251,
+        "callbacks": 97,
+        "randomBefore": 5188,
+        "randomAfter": 5208,
+        "cursor": 5052,
+        "slotCount": 68,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [
+          {
+            "slot": 18,
+            "id": 544,
+            "from": 0,
+            "to": 20
+          },
+          {
+            "slot": 18,
+            "id": 544,
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      },
+      {
+        "scene": 306,
+        "encounter": 6,
+        "actor": 560,
+        "action": 49,
+        "item": 126,
+        "target": "P2",
+        "hits": 1,
+        "frames": 273,
+        "callbacks": 132,
+        "randomBefore": 5152,
+        "randomAfter": 5172,
+        "cursor": 5052,
+        "slotCount": 72,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [
+          {
+            "slot": 31,
+            "id": 560,
+            "from": 0,
+            "to": 20
+          },
+          {
+            "slot": 31,
+            "id": 560,
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      },
+      {
+        "scene": 306,
+        "encounter": 6,
+        "actor": 560,
+        "action": 49,
+        "item": 126,
+        "target": "P2",
+        "hits": 1,
+        "frames": 273,
+        "callbacks": 132,
+        "randomBefore": 5248,
+        "randomAfter": 5268,
+        "cursor": 5052,
+        "slotCount": 72,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [
+          {
+            "slot": 31,
+            "id": 560,
+            "from": 0,
+            "to": 20
+          },
+          {
+            "slot": 31,
+            "id": 560,
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      },
+      {
+        "scene": 306,
+        "encounter": 6,
+        "actor": 560,
+        "action": 49,
+        "item": 126,
+        "target": "P2",
+        "hits": 1,
+        "frames": 273,
+        "callbacks": 132,
+        "randomBefore": 5348,
+        "randomAfter": 5368,
+        "cursor": 5052,
+        "slotCount": 72,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [
+          {
+            "slot": 31,
+            "id": 560,
+            "from": 0,
+            "to": 20
+          },
+          {
+            "slot": 31,
+            "id": 560,
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      },
+      {
+        "scene": 274,
+        "encounter": 9,
+        "actor": 546,
+        "action": 75,
+        "item": 147,
+        "target": "P2",
+        "hits": 1,
+        "frames": 356,
+        "callbacks": 106,
+        "randomBefore": 5096,
+        "randomAfter": 5116,
+        "cursor": 5052,
+        "slotCount": 142,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 274,
+        "encounter": 9,
+        "actor": 480,
+        "action": 70,
+        "item": 142,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 263,
+        "callbacks": 75,
+        "randomBefore": 5712,
+        "randomAfter": 5728,
+        "cursor": 5052,
+        "slotCount": 142,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 274,
+        "encounter": 9,
+        "actor": 546,
+        "action": 75,
+        "item": 147,
+        "target": "P2",
+        "hits": 1,
+        "frames": 356,
+        "callbacks": 106,
+        "randomBefore": 80,
+        "randomAfter": 100,
+        "cursor": 0,
+        "slotCount": 142,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 56,
+        "encounter": 19,
+        "actor": 480,
+        "action": 70,
+        "item": 142,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 212,
+        "callbacks": 75,
+        "randomBefore": 5208,
+        "randomAfter": 5224,
+        "cursor": 5052,
+        "slotCount": 132,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 56,
+        "encounter": 19,
+        "actor": 480,
+        "action": 70,
+        "item": 142,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 212,
+        "callbacks": 75,
+        "randomBefore": 5336,
+        "randomAfter": 5352,
+        "cursor": 5052,
+        "slotCount": 132,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 56,
+        "encounter": 19,
+        "actor": 480,
+        "action": 70,
+        "item": 142,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 212,
+        "callbacks": 75,
+        "randomBefore": 100,
+        "randomAfter": 116,
+        "cursor": 0,
+        "slotCount": 132,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 274,
+        "encounter": 21,
+        "actor": 467,
+        "action": 79,
+        "item": 2,
+        "target": "P2",
+        "hits": 1,
+        "frames": 200,
+        "callbacks": 86,
+        "randomBefore": 5236,
+        "randomAfter": 5256,
+        "cursor": 5052,
+        "slotCount": 142,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 274,
+        "encounter": 21,
+        "actor": 467,
+        "action": 79,
+        "item": 2,
+        "target": "P2",
+        "hits": 1,
+        "frames": 200,
+        "callbacks": 86,
+        "randomBefore": 5372,
+        "randomAfter": 5392,
+        "cursor": 5052,
+        "slotCount": 142,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 274,
+        "encounter": 21,
+        "actor": 467,
+        "action": 79,
+        "item": 2,
+        "target": "P2",
+        "hits": 1,
+        "frames": 200,
+        "callbacks": 86,
+        "randomBefore": 120,
+        "randomAfter": 140,
+        "cursor": 0,
+        "slotCount": 142,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 288,
+        "encounter": 25,
+        "actor": 480,
+        "action": 70,
+        "item": 142,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 172,
+        "callbacks": 75,
+        "randomBefore": 5428,
+        "randomAfter": 5444,
+        "cursor": 5052,
+        "slotCount": 129,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 288,
+        "encounter": 25,
+        "actor": 480,
+        "action": 70,
+        "item": 142,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 172,
+        "callbacks": 75,
+        "randomBefore": 5576,
+        "randomAfter": 5592,
+        "cursor": 5052,
+        "slotCount": 129,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 288,
+        "encounter": 25,
+        "actor": 480,
+        "action": 70,
+        "item": 142,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 172,
+        "callbacks": 75,
+        "randomBefore": 136,
+        "randomAfter": 152,
+        "cursor": 0,
+        "slotCount": 129,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 122,
+        "encounter": 28,
+        "actor": 652,
+        "action": 74,
+        "item": 146,
+        "target": "P2",
+        "hits": 1,
+        "frames": 131,
+        "callbacks": 152,
+        "randomBefore": 5084,
+        "randomAfter": 5104,
+        "cursor": 5052,
+        "slotCount": 156,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 122,
+        "encounter": 28,
+        "actor": 652,
+        "action": 74,
+        "item": 146,
+        "target": "P2",
+        "hits": 1,
+        "frames": 131,
+        "callbacks": 152,
+        "randomBefore": 5152,
+        "randomAfter": 5172,
+        "cursor": 5052,
+        "slotCount": 156,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 122,
+        "encounter": 28,
+        "actor": 652,
+        "action": 72,
+        "item": 144,
+        "target": "P2",
+        "hits": 1,
+        "frames": 145,
+        "callbacks": 168,
+        "randomBefore": 5188,
+        "randomAfter": 5204,
+        "cursor": 5052,
+        "slotCount": 156,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 157,
+        "encounter": 29,
+        "actor": 714,
+        "action": 83,
+        "item": 105,
+        "target": "P2",
+        "hits": 1,
+        "frames": 192,
+        "callbacks": 69,
+        "randomBefore": 5104,
+        "randomAfter": 5124,
+        "cursor": 5052,
+        "slotCount": 107,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 157,
+        "encounter": 29,
+        "actor": 714,
+        "action": 83,
+        "item": 105,
+        "target": "P2",
+        "hits": 1,
+        "frames": 192,
+        "callbacks": 69,
+        "randomBefore": 5236,
+        "randomAfter": 5256,
+        "cursor": 5052,
+        "slotCount": 107,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 157,
+        "encounter": 29,
+        "actor": 714,
+        "action": 83,
+        "item": 105,
+        "target": "P2",
+        "hits": 1,
+        "frames": 192,
+        "callbacks": 69,
+        "randomBefore": 5496,
+        "randomAfter": 5516,
+        "cursor": 5052,
+        "slotCount": 107,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 38,
+        "actor": 480,
+        "action": 70,
+        "item": 142,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 183,
+        "callbacks": 75,
+        "randomBefore": 52,
+        "randomAfter": 68,
+        "cursor": 0,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 38,
+        "actor": 480,
+        "action": 70,
+        "item": 142,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 183,
+        "callbacks": 75,
+        "randomBefore": 220,
+        "randomAfter": 236,
+        "cursor": 0,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 38,
+        "actor": 480,
+        "action": 70,
+        "item": 142,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 183,
+        "callbacks": 75,
+        "randomBefore": 572,
+        "randomAfter": 588,
+        "cursor": 400,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 368,
+        "encounter": 46,
+        "actor": 397,
+        "action": 106,
+        "item": 114,
+        "target": "P2",
+        "hits": 1,
+        "frames": 96,
+        "callbacks": 87,
+        "randomBefore": 5084,
+        "randomAfter": 5104,
+        "cursor": 5052,
+        "slotCount": 100,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 368,
+        "encounter": 46,
+        "actor": 394,
+        "action": 118,
+        "item": 182,
+        "target": "P2",
+        "hits": 1,
+        "frames": 39,
+        "callbacks": 33,
+        "randomBefore": 5108,
+        "randomAfter": 5128,
+        "cursor": 5052,
+        "slotCount": 100,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 368,
+        "encounter": 46,
+        "actor": 397,
+        "action": 106,
+        "item": 114,
+        "target": "P2",
+        "hits": 1,
+        "frames": 96,
+        "callbacks": 87,
+        "randomBefore": 5212,
+        "randomAfter": 5232,
+        "cursor": 5052,
+        "slotCount": 100,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 577,
+        "encounter": 47,
+        "actor": 397,
+        "action": 106,
+        "item": 114,
+        "target": "P2",
+        "hits": 1,
+        "frames": 240,
+        "callbacks": 105,
+        "randomBefore": 5088,
+        "randomAfter": 5108,
+        "cursor": 5052,
+        "slotCount": 113,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 577,
+        "encounter": 47,
+        "actor": 394,
+        "action": 118,
+        "item": 182,
+        "target": "P2",
+        "hits": 1,
+        "frames": 89,
+        "callbacks": 38,
+        "randomBefore": 5212,
+        "randomAfter": 5232,
+        "cursor": 5052,
+        "slotCount": 113,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 577,
+        "encounter": 47,
+        "actor": 566,
+        "action": 120,
+        "item": 185,
+        "target": "P2",
+        "hits": 1,
+        "frames": 290,
+        "callbacks": 126,
+        "randomBefore": 5236,
+        "randomAfter": 5256,
+        "cursor": 5052,
+        "slotCount": 113,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 979,
+        "encounter": 51,
+        "actor": 389,
+        "action": 147,
+        "item": 212,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 83,
+        "callbacks": 47,
+        "randomBefore": 5284,
+        "randomAfter": 5300,
+        "cursor": 5052,
+        "slotCount": 57,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 979,
+        "encounter": 51,
+        "actor": 389,
+        "action": 147,
+        "item": 212,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 83,
+        "callbacks": 47,
+        "randomBefore": 5404,
+        "randomAfter": 5420,
+        "cursor": 5052,
+        "slotCount": 57,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 979,
+        "encounter": 51,
+        "actor": 389,
+        "action": 147,
+        "item": 212,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 83,
+        "callbacks": 47,
+        "randomBefore": 232,
+        "randomAfter": 248,
+        "cursor": 0,
+        "slotCount": 57,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 734,
+        "encounter": 53,
+        "actor": 389,
+        "action": 147,
+        "item": 212,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 71,
+        "callbacks": 47,
+        "randomBefore": 5252,
+        "randomAfter": 5268,
+        "cursor": 5052,
+        "slotCount": 33,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 734,
+        "encounter": 53,
+        "actor": 389,
+        "action": 147,
+        "item": 212,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 71,
+        "callbacks": 47,
+        "randomBefore": 100,
+        "randomAfter": 116,
+        "cursor": 0,
+        "slotCount": 33,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 734,
+        "encounter": 53,
+        "actor": 389,
+        "action": 147,
+        "item": 212,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 71,
+        "callbacks": 47,
+        "randomBefore": 168,
+        "randomAfter": 184,
+        "cursor": 0,
+        "slotCount": 33,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 155,
+        "encounter": 57,
+        "actor": 600,
+        "action": 149,
+        "item": 295,
+        "target": "P2",
+        "hits": 1,
+        "frames": 89,
+        "callbacks": 55,
+        "randomBefore": 5124,
+        "randomAfter": 5144,
+        "cursor": 5052,
+        "slotCount": 81,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 155,
+        "encounter": 57,
+        "actor": 600,
+        "action": 149,
+        "item": 295,
+        "target": "P2",
+        "hits": 1,
+        "frames": 89,
+        "callbacks": 55,
+        "randomBefore": 5260,
+        "randomAfter": 5280,
+        "cursor": 5052,
+        "slotCount": 81,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 155,
+        "encounter": 57,
+        "actor": 600,
+        "action": 149,
+        "item": 295,
+        "target": "P2",
+        "hits": 1,
+        "frames": 89,
+        "callbacks": 55,
+        "randomBefore": 5512,
+        "randomAfter": 5532,
+        "cursor": 5052,
+        "slotCount": 81,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 61,
+        "actor": 6005,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 1257,
+        "callbacks": 742,
+        "randomBefore": 5196,
+        "randomAfter": 5216,
+        "cursor": 5052,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 61,
+        "actor": 6005,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 1257,
+        "callbacks": 742,
+        "randomBefore": 5520,
+        "randomAfter": 5540,
+        "cursor": 5052,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 61,
+        "actor": 6005,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 1257,
+        "callbacks": 742,
+        "randomBefore": 5600,
+        "randomAfter": 5620,
+        "cursor": 5052,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 63,
+        "actor": 6000,
+        "action": 61,
+        "item": 136,
+        "target": "P2",
+        "hits": 1,
+        "frames": 940,
+        "callbacks": 1214,
+        "randomBefore": 28,
+        "randomAfter": 48,
+        "cursor": 0,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [
+          {
+            "slot": 48,
+            "id": 6000,
+            "from": 0,
+            "to": 20
+          },
+          {
+            "slot": 48,
+            "id": 6000,
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 63,
+        "actor": 6000,
+        "action": 61,
+        "item": 136,
+        "target": "P2",
+        "hits": 1,
+        "frames": 940,
+        "callbacks": 1214,
+        "randomBefore": 428,
+        "randomAfter": 448,
+        "cursor": 400,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [
+          {
+            "slot": 48,
+            "id": 6000,
+            "from": 0,
+            "to": 20
+          },
+          {
+            "slot": 48,
+            "id": 6000,
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 63,
+        "actor": 6000,
+        "action": 61,
+        "item": 136,
+        "target": "P2",
+        "hits": 1,
+        "frames": 940,
+        "callbacks": 1214,
+        "randomBefore": 804,
+        "randomAfter": 824,
+        "cursor": 400,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [
+          {
+            "slot": 48,
+            "id": 6000,
+            "from": 0,
+            "to": 20
+          },
+          {
+            "slot": 48,
+            "id": 6000,
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      },
+      {
+        "scene": 200,
+        "encounter": 64,
+        "actor": 6009,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 139,
+        "callbacks": 98,
+        "randomBefore": 5084,
+        "randomAfter": 5104,
+        "cursor": 5052,
+        "slotCount": 108,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 200,
+        "encounter": 64,
+        "actor": 6000,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 150,
+        "callbacks": 106,
+        "randomBefore": 5108,
+        "randomAfter": 5128,
+        "cursor": 5052,
+        "slotCount": 108,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 200,
+        "encounter": 64,
+        "actor": 6009,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 139,
+        "callbacks": 98,
+        "randomBefore": 5196,
+        "randomAfter": 5216,
+        "cursor": 5052,
+        "slotCount": 108,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 65,
+        "actor": 6001,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 742,
+        "callbacks": 514,
+        "randomBefore": 5084,
+        "randomAfter": 5104,
+        "cursor": 5052,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 65,
+        "actor": 6000,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 197,
+        "callbacks": 138,
+        "randomBefore": 5108,
+        "randomAfter": 5128,
+        "cursor": 5052,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 65,
+        "actor": 6001,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 742,
+        "callbacks": 514,
+        "randomBefore": 5196,
+        "randomAfter": 5216,
+        "cursor": 5052,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 45,
+        "encounter": 66,
+        "actor": 6401,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 176,
+        "callbacks": 106,
+        "randomBefore": 5088,
+        "randomAfter": 5108,
+        "cursor": 5052,
+        "slotCount": 121,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 45,
+        "encounter": 66,
+        "actor": 6400,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 625,
+        "callbacks": 370,
+        "randomBefore": 5180,
+        "randomAfter": 5200,
+        "cursor": 5052,
+        "slotCount": 121,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 45,
+        "encounter": 66,
+        "actor": 6401,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 176,
+        "callbacks": 106,
+        "randomBefore": 5232,
+        "randomAfter": 5252,
+        "cursor": 5052,
+        "slotCount": 121,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 274,
+        "encounter": 67,
+        "actor": 6012,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 187,
+        "callbacks": 98,
+        "randomBefore": 5088,
+        "randomAfter": 5108,
+        "cursor": 5052,
+        "slotCount": 142,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 274,
+        "encounter": 67,
+        "actor": 6011,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 210,
+        "callbacks": 110,
+        "randomBefore": 5196,
+        "randomAfter": 5216,
+        "cursor": 5052,
+        "slotCount": 142,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 274,
+        "encounter": 67,
+        "actor": 6010,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 226,
+        "callbacks": 118,
+        "randomBefore": 5236,
+        "randomAfter": 5256,
+        "cursor": 5052,
+        "slotCount": 142,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 45,
+        "encounter": 68,
+        "actor": 6403,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 202,
+        "callbacks": 106,
+        "randomBefore": 5088,
+        "randomAfter": 5108,
+        "cursor": 5052,
+        "slotCount": 121,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 45,
+        "encounter": 68,
+        "actor": 6401,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 226,
+        "callbacks": 118,
+        "randomBefore": 5196,
+        "randomAfter": 5216,
+        "cursor": 5052,
+        "slotCount": 121,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 45,
+        "encounter": 68,
+        "actor": 6402,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 241,
+        "callbacks": 126,
+        "randomBefore": 5236,
+        "randomAfter": 5256,
+        "cursor": 5052,
+        "slotCount": 121,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 69,
+        "actor": 6003,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 176,
+        "callbacks": 106,
+        "randomBefore": 5088,
+        "randomAfter": 5108,
+        "cursor": 5052,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 69,
+        "actor": 6002,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 754,
+        "callbacks": 446,
+        "randomBefore": 5180,
+        "randomAfter": 5200,
+        "cursor": 5052,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 69,
+        "actor": 6003,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 176,
+        "callbacks": 106,
+        "randomBefore": 5232,
+        "randomAfter": 5252,
+        "cursor": 5052,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 76,
+        "actor": 6000,
+        "action": 35,
+        "item": 201,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 47,
+        "callbacks": 45,
+        "randomBefore": 5236,
+        "randomAfter": 5256,
+        "cursor": 5052,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 76,
+        "actor": 6001,
+        "action": 35,
+        "item": 201,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 47,
+        "callbacks": 45,
+        "randomBefore": 5384,
+        "randomAfter": 5404,
+        "cursor": 5052,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 76,
+        "actor": 6001,
+        "action": 35,
+        "item": 201,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 47,
+        "callbacks": 45,
+        "randomBefore": 36,
+        "randomAfter": 56,
+        "cursor": 0,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 78,
+        "actor": 6001,
+        "action": 35,
+        "item": 201,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 58,
+        "callbacks": 45,
+        "randomBefore": 5196,
+        "randomAfter": 5216,
+        "cursor": 5052,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 78,
+        "actor": 6002,
+        "action": 35,
+        "item": 201,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 58,
+        "callbacks": 45,
+        "randomBefore": 5300,
+        "randomAfter": 5320,
+        "cursor": 5052,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 78,
+        "actor": 6002,
+        "action": 35,
+        "item": 201,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 58,
+        "callbacks": 45,
+        "randomBefore": 80,
+        "randomAfter": 100,
+        "cursor": 0,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 195,
+        "encounter": 109,
+        "actor": 6002,
+        "action": 35,
+        "item": 201,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 47,
+        "callbacks": 45,
+        "randomBefore": 5196,
+        "randomAfter": 5216,
+        "cursor": 5052,
+        "slotCount": 31,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 195,
+        "encounter": 109,
+        "actor": 6002,
+        "action": 35,
+        "item": 201,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 47,
+        "callbacks": 45,
+        "randomBefore": 80,
+        "randomAfter": 100,
+        "cursor": 0,
+        "slotCount": 31,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 195,
+        "encounter": 109,
+        "actor": 6002,
+        "action": 35,
+        "item": 201,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 47,
+        "callbacks": 45,
+        "randomBefore": 648,
+        "randomAfter": 668,
+        "cursor": 400,
+        "slotCount": 31,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 181,
+        "encounter": 110,
+        "actor": 6003,
+        "action": 35,
+        "item": 201,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 47,
+        "callbacks": 45,
+        "randomBefore": 5088,
+        "randomAfter": 5108,
+        "cursor": 5052,
+        "slotCount": 33,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 181,
+        "encounter": 110,
+        "actor": 6002,
+        "action": 35,
+        "item": 201,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 47,
+        "callbacks": 45,
+        "randomBefore": 5240,
+        "randomAfter": 5260,
+        "cursor": 5052,
+        "slotCount": 33,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 181,
+        "encounter": 110,
+        "actor": 6003,
+        "action": 35,
+        "item": 201,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 47,
+        "callbacks": 45,
+        "randomBefore": 68,
+        "randomAfter": 88,
+        "cursor": 0,
+        "slotCount": 33,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 169,
+        "encounter": 112,
+        "actor": 6001,
+        "action": 35,
+        "item": 201,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 58,
+        "callbacks": 45,
+        "randomBefore": 5316,
+        "randomAfter": 5336,
+        "cursor": 5052,
+        "slotCount": 32,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 169,
+        "encounter": 112,
+        "actor": 6001,
+        "action": 35,
+        "item": 201,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 58,
+        "callbacks": 45,
+        "randomBefore": 144,
+        "randomAfter": 164,
+        "cursor": 0,
+        "slotCount": 32,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 169,
+        "encounter": 112,
+        "actor": 6001,
+        "action": 35,
+        "item": 201,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 58,
+        "callbacks": 45,
+        "randomBefore": 500,
+        "randomAfter": 520,
+        "cursor": 400,
+        "slotCount": 32,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 114,
+        "actor": 6001,
+        "action": 35,
+        "item": 201,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 69,
+        "callbacks": 45,
+        "randomBefore": 5240,
+        "randomAfter": 5260,
+        "cursor": 5052,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 114,
+        "actor": 6001,
+        "action": 35,
+        "item": 201,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 69,
+        "callbacks": 45,
+        "randomBefore": 44,
+        "randomAfter": 64,
+        "cursor": 0,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 114,
+        "actor": 6001,
+        "action": 35,
+        "item": 201,
+        "target": "ABCD",
+        "hits": 1,
+        "frames": 69,
+        "callbacks": 45,
+        "randomBefore": 500,
+        "randomAfter": 520,
+        "cursor": 400,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 115,
+        "actor": 6001,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 1264,
+        "callbacks": 746,
+        "randomBefore": 5088,
+        "randomAfter": 5108,
+        "cursor": 5052,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 115,
+        "actor": 6002,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 183,
+        "callbacks": 110,
+        "randomBefore": 5196,
+        "randomAfter": 5216,
+        "cursor": 5052,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 115,
+        "actor": 6002,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 183,
+        "callbacks": 110,
+        "randomBefore": 5268,
+        "randomAfter": 5288,
+        "cursor": 5052,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 116,
+        "actor": 6003,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 2082,
+        "callbacks": 1070,
+        "randomBefore": 5088,
+        "randomAfter": 5108,
+        "cursor": 5052,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 116,
+        "actor": 6002,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 202,
+        "callbacks": 106,
+        "randomBefore": 5236,
+        "randomAfter": 5256,
+        "cursor": 5052,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 116,
+        "actor": 6003,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 2082,
+        "callbacks": 1070,
+        "randomBefore": 5388,
+        "randomAfter": 5408,
+        "cursor": 5052,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 117,
+        "actor": 6001,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 266,
+        "callbacks": 74,
+        "randomBefore": 5232,
+        "randomAfter": 5252,
+        "cursor": 5052,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 117,
+        "actor": 6001,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 266,
+        "callbacks": 74,
+        "randomBefore": 5332,
+        "randomAfter": 5352,
+        "cursor": 5052,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 117,
+        "actor": 6001,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 266,
+        "callbacks": 74,
+        "randomBefore": 168,
+        "randomAfter": 188,
+        "cursor": 0,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 118,
+        "actor": 6001,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 1379,
+        "callbacks": 402,
+        "randomBefore": 5108,
+        "randomAfter": 5128,
+        "cursor": 5052,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 118,
+        "actor": 6001,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 1379,
+        "callbacks": 402,
+        "randomBefore": 5196,
+        "randomAfter": 5216,
+        "cursor": 5052,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 118,
+        "actor": 6001,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 1379,
+        "callbacks": 402,
+        "randomBefore": 5284,
+        "randomAfter": 5304,
+        "cursor": 5052,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 4,
+        "encounter": 141,
+        "actor": 6001,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 142,
+        "callbacks": 86,
+        "randomBefore": 5088,
+        "randomAfter": 5108,
+        "cursor": 5052,
+        "slotCount": 40,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 4,
+        "encounter": 141,
+        "actor": 6001,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 142,
+        "callbacks": 86,
+        "randomBefore": 5572,
+        "randomAfter": 5592,
+        "cursor": 5052,
+        "slotCount": 40,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 4,
+        "encounter": 141,
+        "actor": 6001,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 142,
+        "callbacks": 86,
+        "randomBefore": 32,
+        "randomAfter": 52,
+        "cursor": 0,
+        "slotCount": 40,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 142,
+        "actor": 6001,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 372,
+        "callbacks": 110,
+        "randomBefore": 5108,
+        "randomAfter": 5128,
+        "cursor": 5052,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 142,
+        "actor": 6001,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 372,
+        "callbacks": 110,
+        "randomBefore": 5196,
+        "randomAfter": 5216,
+        "cursor": 5052,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 142,
+        "actor": 6001,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 372,
+        "callbacks": 110,
+        "randomBefore": 5284,
+        "randomAfter": 5304,
+        "cursor": 5052,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 145,
+        "actor": 6004,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 3331,
+        "callbacks": 1362,
+        "randomBefore": 5196,
+        "randomAfter": 5216,
+        "cursor": 5052,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 145,
+        "actor": 6004,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 3331,
+        "callbacks": 1362,
+        "randomBefore": 5600,
+        "randomAfter": 5620,
+        "cursor": 5052,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 10,
+        "encounter": 145,
+        "actor": 6004,
+        "action": 67,
+        "item": 141,
+        "target": "P2",
+        "hits": 1,
+        "frames": 3331,
+        "callbacks": 1362,
+        "randomBefore": 248,
+        "randomAfter": 268,
+        "cursor": 0,
+        "slotCount": 143,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      }
+    ],
+    "blocks": [],
+    "summary": [
+      {
+        "scene": 143,
+        "encounter": 4,
+        "executed": 3,
+        "ordinary": 45,
+        "tries": 17
+      },
+      {
+        "scene": 307,
+        "encounter": 5,
+        "executed": 3,
+        "ordinary": 9,
+        "tries": 5
+      },
+      {
+        "scene": 306,
+        "encounter": 6,
+        "executed": 3,
+        "ordinary": 26,
+        "tries": 12
+      },
+      {
+        "scene": 274,
+        "encounter": 9,
+        "executed": 3,
+        "ordinary": 61,
+        "tries": 33
+      },
+      {
+        "scene": 56,
+        "encounter": 19,
+        "executed": 3,
+        "ordinary": 63,
+        "tries": 35
+      },
+      {
+        "scene": 274,
+        "encounter": 21,
+        "executed": 3,
+        "ordinary": 64,
+        "tries": 42
+      },
+      {
+        "scene": 288,
+        "encounter": 25,
+        "executed": 3,
+        "ordinary": 66,
+        "tries": 42
+      },
+      {
+        "scene": 122,
+        "encounter": 28,
+        "executed": 3,
+        "ordinary": 15,
+        "tries": 4
+      },
+      {
+        "scene": 157,
+        "encounter": 29,
+        "executed": 3,
+        "ordinary": 28,
+        "tries": 19
+      },
+      {
+        "scene": 10,
+        "encounter": 38,
+        "executed": 3,
+        "ordinary": 127,
+        "tries": 73
+      },
+      {
+        "scene": 368,
+        "encounter": 46,
+        "executed": 3,
+        "ordinary": 14,
+        "tries": 6
+      },
+      {
+        "scene": 577,
+        "encounter": 47,
+        "executed": 3,
+        "ordinary": 12,
+        "tries": 8
+      },
+      {
+        "scene": 579,
+        "encounter": 49,
+        "executed": 0,
+        "ordinary": 0,
+        "tries": 0,
+        "error": "Error: Original special battle status/reward field not migrated"
+      },
+      {
+        "scene": 979,
+        "encounter": 51,
+        "executed": 3,
+        "ordinary": 76,
+        "tries": 43
+      },
+      {
+        "scene": 734,
+        "encounter": 53,
+        "executed": 3,
+        "ordinary": 69,
+        "tries": 38
+      },
+      {
+        "scene": 155,
+        "encounter": 57,
+        "executed": 3,
+        "ordinary": 47,
+        "tries": 20
+      },
+      {
+        "scene": 10,
+        "encounter": 61,
+        "executed": 3,
+        "ordinary": 52,
+        "tries": 23
+      },
+      {
+        "scene": 10,
+        "encounter": 62,
+        "executed": 0,
+        "ordinary": 0,
+        "tries": 0,
+        "error": "Error: Original special battle status/reward field not migrated"
+      },
+      {
+        "scene": 10,
+        "encounter": 63,
+        "executed": 3,
+        "ordinary": 168,
+        "tries": 54
+      },
+      {
+        "scene": 200,
+        "encounter": 64,
+        "executed": 3,
+        "ordinary": 13,
+        "tries": 5
+      },
+      {
+        "scene": 10,
+        "encounter": 65,
+        "executed": 3,
+        "ordinary": 13,
+        "tries": 5
+      },
+      {
+        "scene": 45,
+        "encounter": 66,
+        "executed": 3,
+        "ordinary": 15,
+        "tries": 7
+      },
+      {
+        "scene": 274,
+        "encounter": 67,
+        "executed": 3,
+        "ordinary": 12,
+        "tries": 8
+      },
+      {
+        "scene": 45,
+        "encounter": 68,
+        "executed": 3,
+        "ordinary": 12,
+        "tries": 8
+      },
+      {
+        "scene": 10,
+        "encounter": 69,
+        "executed": 3,
+        "ordinary": 15,
+        "tries": 7
+      },
+      {
+        "scene": 10,
+        "encounter": 76,
+        "executed": 3,
+        "ordinary": 58,
+        "tries": 30
+      },
+      {
+        "scene": 10,
+        "encounter": 78,
+        "executed": 3,
+        "ordinary": 62,
+        "tries": 33
+      },
+      {
+        "scene": 195,
+        "encounter": 109,
+        "executed": 3,
+        "ordinary": 141,
+        "tries": 65
+      },
+      {
+        "scene": 181,
+        "encounter": 110,
+        "executed": 3,
+        "ordinary": 60,
+        "tries": 33
+      },
+      {
+        "scene": 169,
+        "encounter": 112,
+        "executed": 3,
+        "ordinary": 123,
+        "tries": 73
+      },
+      {
+        "scene": 10,
+        "encounter": 114,
+        "executed": 3,
+        "ordinary": 123,
+        "tries": 74
+      },
+      {
+        "scene": 10,
+        "encounter": 115,
+        "executed": 3,
+        "ordinary": 18,
+        "tries": 9
+      },
+      {
+        "scene": 10,
+        "encounter": 116,
+        "executed": 3,
+        "ordinary": 27,
+        "tries": 15
+      },
+      {
+        "scene": 10,
+        "encounter": 117,
+        "executed": 3,
+        "ordinary": 70,
+        "tries": 40
+      },
+      {
+        "scene": 10,
+        "encounter": 118,
+        "executed": 3,
+        "ordinary": 18,
+        "tries": 10
+      },
+      {
+        "scene": 4,
+        "encounter": 141,
+        "executed": 3,
+        "ordinary": 58,
+        "tries": 26
+      },
+      {
+        "scene": 10,
+        "encounter": 142,
+        "executed": 3,
+        "ordinary": 18,
+        "tries": 10
+      },
+      {
+        "scene": 10,
+        "encounter": 145,
+        "executed": 3,
+        "ordinary": 73,
+        "tries": 50
+      }
+    ]
+  },
+  "enemy_multi_actor": {
+    "scope": "Actual ORC encounter and stock decision, original map bindings and GF resources; explicitly seeded battle request, high-defense/low-attack lead. Bounded serial phase15 only. Not natural campaign or DOS differential.",
+    "totals": {
+      "encounters": 2,
+      "executed": 24,
+      "encountersExecuted": 2,
+      "actions": [
+        106,
+        118,
+        119,
+        120
+      ],
+      "blocked": 0,
+      "frames": 4112,
+      "hits": 24,
+      "callbacks": 2124
+    },
+    "results": [
+      {
+        "scene": 368,
+        "encounter": 46,
+        "actor": 397,
+        "action": 106,
+        "item": 114,
+        "target": "P0",
+        "hits": 1,
+        "frames": 158,
+        "callbacks": 123,
+        "randomBefore": 5088,
+        "randomAfter": 5108,
+        "cursor": 5052,
+        "slotCount": 100,
+        "hitSlots": [
+          0
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 368,
+        "encounter": 46,
+        "actor": 397,
+        "action": 106,
+        "item": 114,
+        "target": "P0",
+        "hits": 1,
+        "frames": 158,
+        "callbacks": 123,
+        "randomBefore": 5180,
+        "randomAfter": 5200,
+        "cursor": 5052,
+        "slotCount": 100,
+        "hitSlots": [
+          0
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 368,
+        "encounter": 46,
+        "actor": 394,
+        "action": 118,
+        "item": 182,
+        "target": "P2",
+        "hits": 1,
+        "frames": 45,
+        "callbacks": 33,
+        "randomBefore": 5232,
+        "randomAfter": 5252,
+        "cursor": 5052,
+        "slotCount": 100,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 368,
+        "encounter": 46,
+        "actor": 397,
+        "action": 106,
+        "item": 114,
+        "target": "P2",
+        "hits": 1,
+        "frames": 111,
+        "callbacks": 87,
+        "randomBefore": 5260,
+        "randomAfter": 5280,
+        "cursor": 5052,
+        "slotCount": 100,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 368,
+        "encounter": 46,
+        "actor": 394,
+        "action": 118,
+        "item": 182,
+        "target": "P0",
+        "hits": 1,
+        "frames": 88,
+        "callbacks": 63,
+        "randomBefore": 5372,
+        "randomAfter": 5392,
+        "cursor": 5052,
+        "slotCount": 100,
+        "hitSlots": [
+          0
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 368,
+        "encounter": 46,
+        "actor": 394,
+        "action": 118,
+        "item": 182,
+        "target": "P2",
+        "hits": 1,
+        "frames": 45,
+        "callbacks": 33,
+        "randomBefore": 5444,
+        "randomAfter": 5464,
+        "cursor": 5052,
+        "slotCount": 100,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 368,
+        "encounter": 46,
+        "actor": 394,
+        "action": 119,
+        "item": 183,
+        "target": "P0",
+        "hits": 1,
+        "frames": 130,
+        "callbacks": 95,
+        "randomBefore": 5496,
+        "randomAfter": 5512,
+        "cursor": 5052,
+        "slotCount": 100,
+        "hitSlots": [
+          0
+        ],
+        "typeEdits": [
+          {
+            "slot": 12,
+            "id": 397,
+            "from": 0,
+            "to": 7
+          },
+          {
+            "slot": 12,
+            "id": 397,
+            "from": 7,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      },
+      {
+        "scene": 368,
+        "encounter": 46,
+        "actor": 394,
+        "action": 119,
+        "item": 183,
+        "target": "P0",
+        "hits": 1,
+        "frames": 130,
+        "callbacks": 95,
+        "randomBefore": 5760,
+        "randomAfter": 5776,
+        "cursor": 5052,
+        "slotCount": 100,
+        "hitSlots": [
+          0
+        ],
+        "typeEdits": [
+          {
+            "slot": 12,
+            "id": 397,
+            "from": 0,
+            "to": 7
+          },
+          {
+            "slot": 12,
+            "id": 397,
+            "from": 7,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      },
+      {
+        "scene": 368,
+        "encounter": 46,
+        "actor": 394,
+        "action": 119,
+        "item": 183,
+        "target": "P2",
+        "hits": 1,
+        "frames": 87,
+        "callbacks": 65,
+        "randomBefore": 5940,
+        "randomAfter": 5956,
+        "cursor": 5052,
+        "slotCount": 100,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [
+          {
+            "slot": 12,
+            "id": 397,
+            "from": 0,
+            "to": 7
+          },
+          {
+            "slot": 12,
+            "id": 397,
+            "from": 7,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      },
+      {
+        "scene": 368,
+        "encounter": 46,
+        "actor": 397,
+        "action": 106,
+        "item": 114,
+        "target": "P2",
+        "hits": 1,
+        "frames": 111,
+        "callbacks": 87,
+        "randomBefore": 32,
+        "randomAfter": 52,
+        "cursor": 0,
+        "slotCount": 100,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 368,
+        "encounter": 46,
+        "actor": 394,
+        "action": 118,
+        "item": 182,
+        "target": "P0",
+        "hits": 1,
+        "frames": 88,
+        "callbacks": 63,
+        "randomBefore": 128,
+        "randomAfter": 148,
+        "cursor": 0,
+        "slotCount": 100,
+        "hitSlots": [
+          0
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 368,
+        "encounter": 46,
+        "actor": 397,
+        "action": 106,
+        "item": 114,
+        "target": "P0",
+        "hits": 1,
+        "frames": 158,
+        "callbacks": 123,
+        "randomBefore": 200,
+        "randomAfter": 220,
+        "cursor": 0,
+        "slotCount": 100,
+        "hitSlots": [
+          0
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 577,
+        "encounter": 47,
+        "actor": 397,
+        "action": 106,
+        "item": 114,
+        "target": "P0",
+        "hits": 1,
+        "frames": 273,
+        "callbacks": 111,
+        "randomBefore": 5088,
+        "randomAfter": 5108,
+        "cursor": 5052,
+        "slotCount": 113,
+        "hitSlots": [
+          0
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 577,
+        "encounter": 47,
+        "actor": 394,
+        "action": 118,
+        "item": 182,
+        "target": "P0",
+        "hits": 1,
+        "frames": 83,
+        "callbacks": 33,
+        "randomBefore": 5240,
+        "randomAfter": 5260,
+        "cursor": 5052,
+        "slotCount": 113,
+        "hitSlots": [
+          0
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 577,
+        "encounter": 47,
+        "actor": 566,
+        "action": 120,
+        "item": 185,
+        "target": "P2",
+        "hits": 1,
+        "frames": 311,
+        "callbacks": 126,
+        "randomBefore": 5268,
+        "randomAfter": 5288,
+        "cursor": 5052,
+        "slotCount": 113,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 577,
+        "encounter": 47,
+        "actor": 566,
+        "action": 120,
+        "item": 185,
+        "target": "P2",
+        "hits": 1,
+        "frames": 311,
+        "callbacks": 126,
+        "randomBefore": 5376,
+        "randomAfter": 5396,
+        "cursor": 5052,
+        "slotCount": 113,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 577,
+        "encounter": 47,
+        "actor": 394,
+        "action": 118,
+        "item": 182,
+        "target": "P2",
+        "hits": 1,
+        "frames": 95,
+        "callbacks": 38,
+        "randomBefore": 5432,
+        "randomAfter": 5452,
+        "cursor": 5052,
+        "slotCount": 113,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 577,
+        "encounter": 47,
+        "actor": 566,
+        "action": 120,
+        "item": 185,
+        "target": "P0",
+        "hits": 1,
+        "frames": 329,
+        "callbacks": 133,
+        "randomBefore": 5512,
+        "randomAfter": 5532,
+        "cursor": 5052,
+        "slotCount": 113,
+        "hitSlots": [
+          0
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 577,
+        "encounter": 47,
+        "actor": 397,
+        "action": 106,
+        "item": 114,
+        "target": "P2",
+        "hits": 1,
+        "frames": 258,
+        "callbacks": 105,
+        "randomBefore": 5572,
+        "randomAfter": 5592,
+        "cursor": 5052,
+        "slotCount": 113,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 577,
+        "encounter": 47,
+        "actor": 394,
+        "action": 118,
+        "item": 182,
+        "target": "P2",
+        "hits": 1,
+        "frames": 95,
+        "callbacks": 38,
+        "randomBefore": 5628,
+        "randomAfter": 5648,
+        "cursor": 5052,
+        "slotCount": 113,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 577,
+        "encounter": 47,
+        "actor": 566,
+        "action": 120,
+        "item": 185,
+        "target": "P0",
+        "hits": 1,
+        "frames": 329,
+        "callbacks": 133,
+        "randomBefore": 5648,
+        "randomAfter": 5668,
+        "cursor": 5052,
+        "slotCount": 113,
+        "hitSlots": [
+          0
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 577,
+        "encounter": 47,
+        "actor": 397,
+        "action": 106,
+        "item": 114,
+        "target": "P2",
+        "hits": 1,
+        "frames": 258,
+        "callbacks": 105,
+        "randomBefore": 5708,
+        "randomAfter": 5728,
+        "cursor": 5052,
+        "slotCount": 113,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      },
+      {
+        "scene": 577,
+        "encounter": 47,
+        "actor": 394,
+        "action": 119,
+        "item": 183,
+        "target": "P2",
+        "hits": 1,
+        "frames": 150,
+        "callbacks": 60,
+        "randomBefore": 5736,
+        "randomAfter": 5752,
+        "cursor": 5052,
+        "slotCount": 113,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [
+          {
+            "slot": 16,
+            "id": 397,
+            "from": 0,
+            "to": 7
+          },
+          {
+            "slot": 16,
+            "id": 397,
+            "from": 7,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      },
+      {
+        "scene": 577,
+        "encounter": 47,
+        "actor": 566,
+        "action": 120,
+        "item": 185,
+        "target": "P2",
+        "hits": 1,
+        "frames": 311,
+        "callbacks": 126,
+        "randomBefore": 5760,
+        "randomAfter": 5780,
+        "cursor": 5052,
+        "slotCount": 113,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [],
+        "decisionCheck": true
+      }
+    ],
+    "blocks": [],
+    "summary": [
+      {
+        "scene": 368,
+        "encounter": 46,
+        "executed": 12,
+        "ordinary": 175,
+        "tries": 35
+      },
+      {
+        "scene": 577,
+        "encounter": 47,
+        "executed": 12,
+        "ordinary": 68,
+        "tries": 26
+      }
+    ]
+  },
+  "enemy_multi_target": {
+    "scope": "Actual ORC encounter and stock decision, original map bindings and GF resources; explicitly seeded battle request, high-defense/low-attack lead. Bounded serial phase15 only. Not natural campaign or DOS differential.",
+    "totals": {
+      "encounters": 1,
+      "executed": 12,
+      "encountersExecuted": 1,
+      "actions": [
+        30,
+        31
+      ],
+      "blocked": 0,
+      "frames": 438,
+      "hits": 18,
+      "callbacks": 228
+    },
+    "results": [
+      {
+        "scene": 143,
+        "encounter": 4,
+        "actor": 558,
+        "action": 30,
+        "item": 22,
+        "target": "P0",
+        "hits": 1,
+        "frames": 33,
+        "callbacks": 18,
+        "randomBefore": 5416,
+        "randomAfter": 5436,
+        "cursor": 5052,
+        "slotCount": 86,
+        "hitSlots": [
+          0
+        ],
+        "typeEdits": [
+          {
+            "slot": 35,
+            "id": 558,
+            "from": 0,
+            "to": 20
+          },
+          {
+            "slot": 35,
+            "id": 558,
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      },
+      {
+        "scene": 143,
+        "encounter": 4,
+        "actor": 558,
+        "action": 30,
+        "item": 22,
+        "target": "P0",
+        "hits": 1,
+        "frames": 33,
+        "callbacks": 18,
+        "randomBefore": 5604,
+        "randomAfter": 5624,
+        "cursor": 5052,
+        "slotCount": 86,
+        "hitSlots": [
+          0
+        ],
+        "typeEdits": [
+          {
+            "slot": 35,
+            "id": 558,
+            "from": 0,
+            "to": 20
+          },
+          {
+            "slot": 35,
+            "id": 558,
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      },
+      {
+        "scene": 143,
+        "encounter": 4,
+        "actor": 558,
+        "action": 31,
+        "item": 23,
+        "target": "ABCD",
+        "hits": 2,
+        "frames": 40,
+        "callbacks": 20,
+        "randomBefore": 5840,
+        "randomAfter": 5856,
+        "cursor": 5052,
+        "slotCount": 86,
+        "hitSlots": [
+          0,
+          2
+        ],
+        "typeEdits": [
+          {
+            "slot": 35,
+            "id": 558,
+            "from": 0,
+            "to": 20
+          },
+          {
+            "slot": 35,
+            "id": 558,
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      },
+      {
+        "scene": 143,
+        "encounter": 4,
+        "actor": 558,
+        "action": 31,
+        "item": 23,
+        "target": "ABCD",
+        "hits": 2,
+        "frames": 40,
+        "callbacks": 20,
+        "randomBefore": 5928,
+        "randomAfter": 5944,
+        "cursor": 5052,
+        "slotCount": 86,
+        "hitSlots": [
+          0,
+          2
+        ],
+        "typeEdits": [
+          {
+            "slot": 35,
+            "id": 558,
+            "from": 0,
+            "to": 20
+          },
+          {
+            "slot": 35,
+            "id": 558,
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      },
+      {
+        "scene": 143,
+        "encounter": 4,
+        "actor": 558,
+        "action": 30,
+        "item": 22,
+        "target": "P2",
+        "hits": 1,
+        "frames": 33,
+        "callbacks": 18,
+        "randomBefore": 36,
+        "randomAfter": 56,
+        "cursor": 0,
+        "slotCount": 86,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [
+          {
+            "slot": 35,
+            "id": 558,
+            "from": 0,
+            "to": 20
+          },
+          {
+            "slot": 35,
+            "id": 558,
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      },
+      {
+        "scene": 143,
+        "encounter": 4,
+        "actor": 558,
+        "action": 30,
+        "item": 22,
+        "target": "P0",
+        "hits": 1,
+        "frames": 33,
+        "callbacks": 18,
+        "randomBefore": 128,
+        "randomAfter": 148,
+        "cursor": 0,
+        "slotCount": 86,
+        "hitSlots": [
+          0
+        ],
+        "typeEdits": [
+          {
+            "slot": 35,
+            "id": 558,
+            "from": 0,
+            "to": 20
+          },
+          {
+            "slot": 35,
+            "id": 558,
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      },
+      {
+        "scene": 143,
+        "encounter": 4,
+        "actor": 558,
+        "action": 31,
+        "item": 23,
+        "target": "ABCD",
+        "hits": 2,
+        "frames": 40,
+        "callbacks": 20,
+        "randomBefore": 460,
+        "randomAfter": 476,
+        "cursor": 0,
+        "slotCount": 86,
+        "hitSlots": [
+          0,
+          2
+        ],
+        "typeEdits": [
+          {
+            "slot": 35,
+            "id": 558,
+            "from": 0,
+            "to": 20
+          },
+          {
+            "slot": 35,
+            "id": 558,
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      },
+      {
+        "scene": 143,
+        "encounter": 4,
+        "actor": 558,
+        "action": 31,
+        "item": 23,
+        "target": "ABCD",
+        "hits": 2,
+        "frames": 40,
+        "callbacks": 20,
+        "randomBefore": 692,
+        "randomAfter": 708,
+        "cursor": 0,
+        "slotCount": 86,
+        "hitSlots": [
+          0,
+          2
+        ],
+        "typeEdits": [
+          {
+            "slot": 35,
+            "id": 558,
+            "from": 0,
+            "to": 20
+          },
+          {
+            "slot": 35,
+            "id": 558,
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      },
+      {
+        "scene": 143,
+        "encounter": 4,
+        "actor": 558,
+        "action": 30,
+        "item": 22,
+        "target": "P0",
+        "hits": 1,
+        "frames": 33,
+        "callbacks": 18,
+        "randomBefore": 460,
+        "randomAfter": 480,
+        "cursor": 400,
+        "slotCount": 86,
+        "hitSlots": [
+          0
+        ],
+        "typeEdits": [
+          {
+            "slot": 35,
+            "id": 558,
+            "from": 0,
+            "to": 20
+          },
+          {
+            "slot": 35,
+            "id": 558,
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      },
+      {
+        "scene": 143,
+        "encounter": 4,
+        "actor": 558,
+        "action": 30,
+        "item": 22,
+        "target": "P2",
+        "hits": 1,
+        "frames": 33,
+        "callbacks": 18,
+        "randomBefore": 552,
+        "randomAfter": 572,
+        "cursor": 400,
+        "slotCount": 86,
+        "hitSlots": [
+          2
+        ],
+        "typeEdits": [
+          {
+            "slot": 35,
+            "id": 558,
+            "from": 0,
+            "to": 20
+          },
+          {
+            "slot": 35,
+            "id": 558,
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      },
+      {
+        "scene": 143,
+        "encounter": 4,
+        "actor": 558,
+        "action": 31,
+        "item": 23,
+        "target": "ABCD",
+        "hits": 2,
+        "frames": 40,
+        "callbacks": 20,
+        "randomBefore": 628,
+        "randomAfter": 644,
+        "cursor": 400,
+        "slotCount": 86,
+        "hitSlots": [
+          0,
+          2
+        ],
+        "typeEdits": [
+          {
+            "slot": 35,
+            "id": 558,
+            "from": 0,
+            "to": 20
+          },
+          {
+            "slot": 35,
+            "id": 558,
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      },
+      {
+        "scene": 143,
+        "encounter": 4,
+        "actor": 558,
+        "action": 31,
+        "item": 23,
+        "target": "ABCD",
+        "hits": 2,
+        "frames": 40,
+        "callbacks": 20,
+        "randomBefore": 892,
+        "randomAfter": 908,
+        "cursor": 400,
+        "slotCount": 86,
+        "hitSlots": [
+          0,
+          2
+        ],
+        "typeEdits": [
+          {
+            "slot": 35,
+            "id": 558,
+            "from": 0,
+            "to": 20
+          },
+          {
+            "slot": 35,
+            "id": 558,
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "decisionCheck": true
+      }
+    ],
+    "blocks": [],
+    "summary": [
+      {
+        "scene": 143,
+        "encounter": 4,
+        "executed": 12,
+        "ordinary": 377,
+        "tries": 81
+      }
+    ]
+  },
+  "formal_phase15": {
+    "scope": "Original CHNA requests, actual swapped formal roster, level8 resource fixture, actual native GF/ORC/WSK/CHNA/RNG and staged map callbacks. Independent per-hit numeric re-evaluation at actual hit-entry cursor (intervening MAPW draws retained); original battle result script commit. No DOS differential or full visual timing.",
+    "results": [
+      {
+        "offset": 14410,
+        "encounter": 1,
+        "actor": 1,
+        "skill": 10,
+        "action": 8,
+        "result": "end",
+        "hits": 2,
+        "callbacks": 40,
+        "frames": 58,
+        "rngBefore": 5080,
+        "rngAfter": 5088,
+        "mapSweeps": 39,
+        "independentHitCheck": true,
+        "outcome": 0
+      },
+      {
+        "offset": 14410,
+        "encounter": 1,
+        "actor": 435,
+        "skill": 11,
+        "action": 9,
+        "result": "end",
+        "hits": 1,
+        "callbacks": 38,
+        "frames": 97,
+        "rngBefore": 5088,
+        "rngAfter": 5092,
+        "mapSweeps": 36,
+        "independentHitCheck": true,
+        "outcome": 0
+      },
+      {
+        "offset": 14410,
+        "encounter": 1,
+        "actor": 1,
+        "skill": 10,
+        "action": 8,
+        "result": "end",
+        "hits": 1,
+        "callbacks": 40,
+        "frames": 50,
+        "rngBefore": 5112,
+        "rngAfter": 5116,
+        "mapSweeps": 39,
+        "independentHitCheck": true,
+        "outcome": 2
+      },
+      {
+        "offset": 19553,
+        "encounter": 2,
+        "actor": 1,
+        "skill": 10,
+        "action": 8,
+        "result": "end",
+        "hits": 2,
+        "callbacks": 40,
+        "frames": 60,
+        "rngBefore": 5080,
+        "rngAfter": 5088,
+        "mapSweeps": 39,
+        "independentHitCheck": true,
+        "outcome": 0
+      },
+      {
+        "offset": 19553,
+        "encounter": 2,
+        "actor": 435,
+        "skill": 11,
+        "action": 9,
+        "result": "end",
+        "hits": 1,
+        "callbacks": 36,
+        "frames": 92,
+        "rngBefore": 5108,
+        "rngAfter": 5112,
+        "mapSweeps": 34,
+        "independentHitCheck": true,
+        "outcome": 0
+      },
+      {
+        "offset": 19553,
+        "encounter": 2,
+        "actor": 1,
+        "skill": 10,
+        "action": 8,
+        "result": "end",
+        "hits": 2,
+        "callbacks": 40,
+        "frames": 60,
+        "rngBefore": 5128,
+        "rngAfter": 5136,
+        "mapSweeps": 39,
+        "independentHitCheck": true,
+        "outcome": 0
+      },
+      {
+        "offset": 19553,
+        "encounter": 2,
+        "actor": 435,
+        "skill": 11,
+        "action": 9,
+        "result": "end",
+        "hits": 1,
+        "callbacks": 36,
+        "frames": 92,
+        "rngBefore": 5136,
+        "rngAfter": 5140,
+        "mapSweeps": 34,
+        "independentHitCheck": true,
+        "outcome": 0
+      },
+      {
+        "offset": 21029,
+        "encounter": 2,
+        "actor": 1,
+        "skill": 10,
+        "action": 8,
+        "result": "end",
+        "hits": 2,
+        "callbacks": 40,
+        "frames": 60,
+        "rngBefore": 5080,
+        "rngAfter": 5088,
+        "mapSweeps": 39,
+        "independentHitCheck": true,
+        "outcome": 0
+      },
+      {
+        "offset": 21029,
+        "encounter": 2,
+        "actor": 435,
+        "skill": 11,
+        "action": 9,
+        "result": "end",
+        "hits": 1,
+        "callbacks": 36,
+        "frames": 92,
+        "rngBefore": 5108,
+        "rngAfter": 5112,
+        "mapSweeps": 34,
+        "independentHitCheck": true,
+        "outcome": 0
+      },
+      {
+        "offset": 21029,
+        "encounter": 2,
+        "actor": 1,
+        "skill": 10,
+        "action": 8,
+        "result": "end",
+        "hits": 2,
+        "callbacks": 40,
+        "frames": 60,
+        "rngBefore": 5128,
+        "rngAfter": 5136,
+        "mapSweeps": 39,
+        "independentHitCheck": true,
+        "outcome": 0
+      },
+      {
+        "offset": 21029,
+        "encounter": 2,
+        "actor": 435,
+        "skill": 11,
+        "action": 9,
+        "result": "end",
+        "hits": 1,
+        "callbacks": 36,
+        "frames": 92,
+        "rngBefore": 5136,
+        "rngAfter": 5140,
+        "mapSweeps": 34,
+        "independentHitCheck": true,
+        "outcome": 0
+      }
+    ],
+    "battles": [
+      {
+        "offset": 14410,
+        "encounter": 1,
+        "attempted": 3,
+        "executed": 3,
+        "ordinary": 1,
+        "outcome": 2,
+        "commit": true,
+        "errors": []
+      },
+      {
+        "offset": 19553,
+        "encounter": 2,
+        "attempted": 4,
+        "executed": 4,
+        "ordinary": 3,
+        "outcome": 2,
+        "commit": true,
+        "errors": []
+      },
+      {
+        "offset": 21029,
+        "encounter": 2,
+        "attempted": 4,
+        "executed": 4,
+        "ordinary": 3,
+        "outcome": 2,
+        "commit": true,
+        "errors": []
+      }
+    ]
+  },
+  "effect_interaction_summary": [
+    {
+      "skill": 192,
+      "scripted_actions": 5,
+      "allocation_tick": 18,
+      "expiry_tick": 269,
+      "target_callbacks": 10
+    },
+    {
+      "skill": 206,
+      "scripted_actions": 12,
+      "allocation_tick": 18,
+      "expiry_tick": 319,
+      "target_callbacks": 24
+    }
+  ],
+  "shared_fixed": {
+    "rows": 415,
+    "shared": {
+      "stopped": 21,
+      "end": 344,
+      "battle": 48,
+      "event-limit": 2
+    },
+    "committed": 344,
+    "stopReasons": {
+      "Original media state seed required for 0x76": 1,
+      "Error: Error: Original CHNA path actor lookup miss: 435 (slot190 registers not seeded)": 6,
+      "Original base controls require explicit scope": 4,
+      "event-limit": 2,
+      "Error: Error: CHNA facing lookup fallback not migrated: slot190 registers not seeded": 1,
+      "Error: Error: Original CHNA path actor lookup miss: 566 (slot190 registers not seeded)": 4,
+      "Error: Error: Original CHNA path actor lookup miss: 26 (slot190 registers not seeded)": 2,
+      "Opcode 0x57 decoded but execution is not implemented": 2,
+      "Error: Error: Original CHNA path actor lookup miss: 551 (slot190 registers not seeded)": 1
+    }
+  },
+  "shared_fixed_pristine_scratch_input": {
+    "rows": 415,
+    "shared": {
+      "stopped": 21,
+      "end": 344,
+      "battle": 48,
+      "event-limit": 2
+    },
+    "committed": 344,
+    "stopReasons": {
+      "Original media state seed required for 0x76": 1,
+      "Error: Error: Original slot190 raw search origin outside decoded map": 14,
+      "Original base controls require explicit scope": 4,
+      "event-limit": 2,
+      "Opcode 0x57 decoded but execution is not implemented": 2
+    }
+  },
+  "formal_world": {
+    "headers": 621,
+    "entries": 1495,
+    "counts": {
+      "field": 322,
+      "not-applicable": 295,
+      "stopped": 3,
+      "paused": 1
+    },
+    "scope": "Formal OriginalGameSession diagnosticRoom; one original entry per unique MAPA header; skip non-field preconditions; idle then right, <=64 dialogue/wait acknowledgements per input; no save, task, position, battle outcome or RNG injection; choices and battles left paused. No natural reachability, all alias spawns, or DOS equivalence claim."
+  },
+  "ordinary_numeric_battle_regression": {
+    "fixed": 47,
+    "committed": 47,
+    "direct": [
+      {
+        "offset": 14410,
+        "commit": true,
+        "reason": null
+      },
+      {
+        "offset": 19553,
+        "commit": true,
+        "reason": null
+      },
+      {
+        "offset": 21029,
+        "commit": false,
+        "reason": "Audio restore requires prior configuration"
+      }
+    ]
+  },
+  "packed": {
+    "callbacks": 114,
+    "instructions": 37085,
+    "opcodes": {
+      "0": 2648,
+      "1": 15,
+      "2": 530,
+      "3": 8606,
+      "4": 717,
+      "6": 1396,
+      "7": 8251,
+      "8": 952,
+      "9": 2684,
+      "10": 22,
+      "11": 370,
+      "12": 4509,
+      "13": 1582,
+      "14": 338,
+      "15": 807,
+      "16": 141,
+      "24": 51,
+      "32": 3466
+    }
+  },
+  "core_tests": 766,
+  "architecture": {
+    "imports": 1021,
+    "violations": 0
+  },
+  "native_registry": {
+    "known_entry_addresses": 240,
+    "documented_dependencies": 47,
+    "full_ida_function_registry": "not_available"
+  },
+  "remaining": [
+    "Full original 31C75 phase scheduler, phase1/11 native action bodies, native 30D6F and continuous GF/occupancy timing remain incomplete. The explicit scriptedEnemy route uses native phase15 only; other phases intentionally use existing numeric path.",
+    "The live-slot registry registers all actual map identities, swapped party, enemies and twenty reserved effect indices; it is not a full live-register bank. Effect IDs unknown, unprojected map/GF targets and unresolved all-match remain explicit blockers.",
+    "Encounter49/62 rejected by existing special status/reward guard. Compatible ID/geometry resource fixture is not proof of natural battle request ownership.",
+    "The old two-actor test still stops action119; successful witnesses from original encounters46/47 establish cross-context body coverage. No claim of 72/72 single-context or natural campaign coverage.",
+    "Existing direct defeat diagnostic at CHNA2/0x5225 has no prior audio restore configuration; fixed47 commits pass. No full natural campaign or DOS differential, CD audio, full IDA function export. Standard Vite/Vitest unavailable."
+  ],
+  "browser": {
+    "exit": 0,
+    "pageerrors": [],
+    "network": [],
+    "verifier": "tools/verify-engine-browser-110.py",
+    "panel_sha256": "084916bd2831a5962c595ac0abfbce96314544648db961d1011bacf323cf13d4",
+    "scope": "Ordinary startup/map/input/contact regression; new enemy AI button and battle visuals not browser E2E."
+  }
+}

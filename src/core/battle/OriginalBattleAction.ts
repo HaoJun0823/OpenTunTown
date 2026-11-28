@@ -4,6 +4,7 @@ import type {TileGrid} from '../graphics/MapGraphics.js';
 import type {ActionDefinition} from './BattleCatalog.js';
 import type {HitActor,HitCounters,HitResult} from './PhysicalHit.js';
 import type {BattleStatusEffect,BattleStatusEvent,EffectStats} from './BattleEffectPool.js';
+import {combatSlotMatches,type OriginalCombatSlot} from './OriginalCombatSlots.js';
 import type {ChnaPaletteState} from '../scene/ChnaPalette.js';
 export const BATTLE_TARGET_PARTY=0x41424344,BATTLE_TARGET_ENEMIES=0x46414c4c;
 export const BATTLE_TARGET_NONE=0x4e4f4154;
@@ -36,6 +37,10 @@ export interface BattleActionActor{
 }
 export interface BattleActionState{
  actors:BattleActionActor[];currentSlot:number;targetSlot:number;
+ /** Actual map + five swapped slots + reserved type7 identities.
+  * Only the explicitly projected actors own GF and numeric state. */
+ liveSlots?:OriginalCombatSlot[];
+ typeEdits?:{slot:number;id:number;from:number;to:number}[];
  partyDirection:number;enemyDirection:number;partyAnchor:number;enemyAnchor:number;
  /** Actual ordered enemy slot list (8ABC). Required for FALL. */
  enemySlots?:number[];
@@ -152,7 +157,8 @@ export class OriginalBattleActionRuntime{
   * first matching map IDs. Unbound row returns the native skip. */
  animation(source:BattleActionState,id:number,animation?:number):BattleActionStep{
   try{
-    const s=structuredClone(source),a=id===65535&&animation!==undefined?s.actors.find(x=>x.slot===s.currentSlot):s.actors.slice().sort((a,b)=>a.slot-b.slot).find(x=>x.id===id);
+    const s=structuredClone(source),slot=id===65535&&animation!==undefined?s.currentSlot:combatSlotMatches(s.actors,s.liveSlots,id)[0],
+      a=s.actors.find(x=>x.slot===slot);
     const sounds:AnimationSound[]=[],frames:AnimationFrame[]=[];
     if(a){
       if(animation!==undefined){
@@ -163,6 +169,27 @@ export class OriginalBattleActionRuntime{
     }
     return {kind:'advanced',state:s,sounds,frames};
   }catch(error){return {kind:'blocked',state:source,reason:String(error),sounds:[],frames:[]};}
+ }
+ /** 1F814 -> 1CBC9: type write followed by one GF draw.
+  * The combat occupancy grid remains the bounded projection;
+  * noncombat and effect actors require their real service owner. */
+ typeEdit(source:BattleActionState,selector:number,type:number):BattleActionStep{
+  try{
+    if(!u16(selector)||!u16(type))throw new Error('Invalid original combat type edit');
+    const s=structuredClone(source),matches=combatSlotMatches(s.actors,s.liveSlots,selector&0x7fff,!!(selector&0x8000));
+    if(!matches.length)throw new Error('Native battle type edit requires bound live slot');
+    const frames:AnimationFrame[]=[],sounds:AnimationSound[]=[];
+    for(const slot of matches){
+      const a=s.actors.find(a=>a.slot===slot)!;
+      if((s.typeEdits?.length??0)>=10000)throw new Error('Original combat type edit journal budget exceeded');
+      (s.typeEdits??=[]).push({slot,id:a.id,from:a.type,to:type});
+      a.type=type;
+      const live=s.liveSlots?.find(a=>a.slot===slot);if(live)live.type=type;
+      if(a.animation&0x7fff)this.draw(s,a,frames,sounds);
+      else a.flags=(a.flags&0xbfffffff)>>>0;
+    }
+    return {kind:'advanced',state:s,frames,sounds};
+  }catch(error){return {kind:'blocked',state:source,reason:String(error),frames:[],sounds:[]};}
  }
  /** 2FC56: ordered live-slot sweep. It does NOT advance gauges
   * or invoke the full 31C75 phase dispatcher, and must not step the

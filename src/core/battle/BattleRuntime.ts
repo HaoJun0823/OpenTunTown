@@ -1,7 +1,7 @@
 import {supportsStatusClearHit,supportsPhysicalStatusHit} from './BattleStatus.js';
 import {resolveStockHitSequence} from './StockHitSequence.js';
 import {assertBattleEffectCapacity,planBattleEffectAllocation,type BattleStatusEffect,type BattleStatusEvent} from './BattleEffectPool.js';
-import {executePhase15Stock,type Phase15StockContext,type Phase15StockExecution} from './Phase15Stock.js';
+import {executePhase15Stock,type Phase15EffectCommit,type Phase15StockContext,type Phase15StockExecution} from './Phase15Stock.js';
 import {isReviewedFieldEncounter} from './FieldEncounterScope.js';
 import {projectWithdrawal,type RetreatPlan,type WithdrawalTransition} from './EnemyWithdrawal.js';
 import {exchangeInventory,validateInventory,type ItemStack} from '../item/InventoryExchange.js';
@@ -361,6 +361,16 @@ export class BattleRuntime{
     }
     return choices;
   }
+  /** Shared atomic numeric/effect commit for both player and enemy
+   * phase15 transactions. Validate all bindings before writing. */
+  private commitPhase15Effects(c:Phase15EffectCommit){
+    const actors=[...this.party,...this.enemies];
+    if(c.profiles.some(p=>!actors.some(a=>a.key===p.key))||
+       c.effects.some(e=>!actors.some(a=>a.key===e.target)))
+      throw new Error('Original phase15 effect commit identity mismatch');
+    for(const p of c.profiles)Object.assign(actors.find(a=>a.key===p.key)!,p.actor,{gaugeRate:p.gaugeRate});
+    this.statusEffects=c.effects.map(e=>({...e}));this.statusEvents.push(...c.events);
+  }
   useSharedStock(items:ItemCatalog,id:number,targetKey:string,skill:boolean,phase15?:Phase15StockContext):BattleAction{
     const {source,item,action,area,normalized,revival,target,count,mp,cost,bag}=this.prepareSharedStock(items,id,targetKey,skill);
     // A selected original phase15 action executes INSTEAD OF the
@@ -382,12 +392,7 @@ export class BattleRuntime{
     // installStatuses. The ordinary branch uses the same allocator.
     const actors=[...this.party,...this.enemies];
     if(q.effectCommit){
-      const c=q.effectCommit;
-      if(c.profiles.some(p=>!actors.some(a=>a.key===p.key))||
-         c.effects.some(e=>!actors.some(a=>a.key===e.target)))
-        throw new Error('Original phase15 effect commit identity mismatch');
-      for(const p of c.profiles)Object.assign(actors.find(a=>a.key===p.key)!,p.actor,{gaugeRate:p.gaugeRate});
-      this.statusEffects=c.effects.map(e=>({...e}));this.statusEvents.push(...c.events);
+      this.commitPhase15Effects(q.effectCommit);
     }else{
       this.assertStatusCapacity(hits);Object.assign(source,caster);
       for(const hit of hits)Object.assign(actors.find(a=>a.key===hit.target)!,hit.result.target);
@@ -501,7 +506,7 @@ export class BattleRuntime{
   /** Original enemy decision branch. A selected unmigrated effect is retained
    * as a blocked decision; no stock or RNG is committed and no forced attack
    * may bypass the stop. Only resetting the experiment clears it. */
-  actEnemy(items:ItemCatalog):EnemyTurn{
+  actEnemy(items:ItemCatalog,phase15?:Phase15StockContext):EnemyTurn{
     const r=this.readyActors();
     if(r.party)throw new Error('Finish the ready party action first (lab scheduling policy)');
     if(!r.enemy)throw new Error('No ready enemy');
@@ -546,6 +551,36 @@ export class BattleRuntime{
     const normalizedArea={...action,flags:(action.flags&0xefffffff)>>>0};
     const numericArea=!!(action.flags&0x10000000)&&supportsStockHit(normalizedArea,this.sharedOrdinary)&&
       !(normalizedArea.flags&0x02000000)&&decision.group!=='recovery';
+    if(phase15&&action.animation===15){
+      // Explicit original phase15 route. All AI selection work above
+      // is still on the fork, including the stock-group random draws.
+      // Never fall back to a numerical hit if the script is blocked.
+      if(!this.sharedOrdinary||!action.basePower||!supportsStockHit(normalizedArea,true)||
+         supportsRevivalHit(action)||supportsStatusClearHit(action))
+        return block('Original enemy phase15 numeric shape not migrated');
+      const area=!!(action.flags&0x10000000),healing=!!(action.flags&0x02000000);
+      if(area?!numericArea:healing!==(decision.group==='recovery'))
+        return block('Original enemy phase15 target group not migrated');
+      const selection=area?undefined:this.selectEnemyTarget(random);
+      const target=area?undefined:healing?source:selection!.target;
+      const remaining=consumeEnemyStock(source.stocks!,decision);
+      const selectedAction={...action,flags:((action.flags&0xffff0000)|0x80000)>>>0};
+      let q:ReturnType<typeof executePhase15Stock>;
+      try{
+        q=executePhase15Stock(phase15,selectedAction,source,target,[...this.party,...this.enemies],random,this.counters,area,
+          {effects:this.statusEffects,tick:this.elapsed,base:key=>this.baseEffectStats(key)});
+        this.commitPhase15Effects(q.effectCommit!);
+      }catch(error){return block(String(error));}
+      source.gauge=0;source.stocks=remaining;
+      source.effectMarker=decision.group==='second'?(source.effectMarker&0xfbffffff)>>>0:(source.effectMarker|0x04000000)>>>0;
+      this.rng=q.random;this.counters=q.counters;
+      if(selection)this.fallbackCursor=selection.fallback;
+      this.pending={source:source.key,target:area?'ABCD':target!.key,result:q.hits[0].result,
+        ...(area?{areaHits:q.hits}:{}),...(selection?.draw?{targetDraw:selection.draw}:{}),
+        phase15:q.execution,decision,stockUse:{itemId:item.id,name:item.name,actionId:action.id,before:decision.before,after:decision.after}};
+      this.count++;
+      return {kind:'action',action:structuredClone(this.pending)};
+    }
     if(this.sharedOrdinary&&numericArea||!this.sharedOrdinary&&this.sceneId===222&&this.encounterId===4&&source.entityId===558&&decision.group==='second'&&
       item.id===23&&item.name==='流星雨'&&action.id===31&&action.flags===0xb0080008&&action.basePower===6&&action.animation===15){
       // @355CA strips the low word; @356DA sets ABCD without a mod5

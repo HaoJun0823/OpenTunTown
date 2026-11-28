@@ -1,5 +1,5 @@
 import type {BattleEntryGeometry,BattleEvacuationReturn,EvacuatedActor} from '../battle/BattleEntryGeometry.js';
-import {BattleRuntime,alive,type BattlePartyInput} from '../battle/BattleRuntime.js';
+import {BattleRuntime,alive,type BattleAction,type EnemyTurn,type BattlePartyInput} from '../battle/BattleRuntime.js';
 import type {BattleCatalog,EncounterDefinition} from '../battle/BattleCatalog.js';
 import type {ChapterScripts} from '../script/ChapterScripts.js';
 import type {Phase15StockContext} from '../battle/Phase15Stock.js';
@@ -99,11 +99,11 @@ export class ChnaBattleSession{
       ...enc.bindings.map(b=>e.entities.records.findIndex(r=>r.field00===b.entityId))]);
     if(worldRuntime){
       this.entryGeometry=worldRuntime.battleEntryGeometry(state,enc);
-      this.mapDraft=worldRuntime.beginBattleMapActors(state,[...this.combatSlots],enc.enemyDirection);
+      this.mapDraft=worldRuntime.beginBattleMapActors(state,[...this.combatSlots],enc.enemyDirection,!!resources.partyBattleAnimations);
     }
     else if(e.entities.records.some((r,i)=>i>=5&&(r.field09&2)&&r.field12))
       throw new Error('Original autonomous battle MAPW requires owned world runtime');
-    this.engine=new BattleRuntime(resources.catalog,enc,e,input,stream,state.randomCursor,worldRuntime?actor=>worldRuntime.battleEnemyWithdrawal(state,actor.positionOffset,enc.rawHeader[5]):undefined,'shared-ordinary',this.mapDraft?cursor=>{
+    this.engine=new BattleRuntime(resources.catalog,enc,e,input,stream,state.randomCursor,worldRuntime?actor=>worldRuntime.battleEnemyWithdrawal(state,actor.positionOffset,enc.rawHeader[5]):undefined,'shared-ordinary',this.mapDraft?.slots.length?cursor=>{
       // Bound the diagnostic journal just as other shared paths
       // bound original dispatch loops. Do not skip callbacks at cap.
       if(this.mapSweeps.length>=100000)throw new Error('Original battle MAPW journal budget exceeded');
@@ -142,7 +142,7 @@ export class ChnaBattleSession{
     if(!this.worldRuntime||!this.chapters||!this.phase15Seed.partyGF||!this.mapDraft)return [];
     return this.engine.phase15StockChoices(this.items);
   }
-  scriptedStock(id:number,target:string,skill:boolean){
+  private phase15Transaction(){
     const seed=this.phase15Seed;
     if(!this.worldRuntime||!this.chapters||!seed.partyGF||!this.mapDraft)
       throw new Error('Original phase15 formal resource owner unavailable');
@@ -165,16 +165,33 @@ export class ChnaBattleSession{
           throw new Error('Original phase15 simultaneous MAPW/CHNA register writes not migrated');
         draft=q.draft;summaries.push(q.summary);return draft.state.randomCursor!;
       }};
-    const action=this.engine.useSharedStock(this.items,id,target,skill,context);
-    const result=action.phase15!;
+    const commit=(action:BattleAction)=>{
+    const result=action.phase15;
+    if(!result)return;
+
     this.phase15Script=structuredClone(result.script);
     this.mapDraft={...draft,state:{...draft.state,randomCursor:this.snapshot.rngCursor,
       globals:{...draft.state.globals,flags:result.script.flags.slice(),variables:result.script.variables.slice()},
       ...(result.state.palette?{chnaPalette:structuredClone(result.state.palette)}:{})}};
     this.mapSweeps.push(...summaries);
     this.lastNativeAction={actionId:result.actionId,callbacks:result.callbacks,frames:result.frames.length,hits:result.state.numeric!.hits.length};
-    return action;
+    };
+    return {context,commit};
   }
+  scriptedStock(id:number,target:string,skill:boolean){
+    const q=this.phase15Transaction(),action=this.engine.useSharedStock(this.items,id,target,skill,q.context);
+    q.commit(action);return action;
+  }
+  /** Explicit native AI route: the actual selected phase15 action
+   * uses the shared script owner. Other phases keep the existing
+   * ordinary path until their native entry handlers are installed. */
+  scriptedEnemy():EnemyTurn{
+    const q=this.phase15Transaction(),turn=this.engine.actEnemy(this.items,q.context);
+    if(turn.kind==='action')q.commit(turn.action);
+    return turn;
+  }
+  get phase15Available(){return !!(this.worldRuntime&&this.chapters&&this.phase15Seed.partyGF&&this.mapDraft);}
+
   complete(){return this.engine.complete();}
   result(){return this.engine.settlement();}
   /** @1F9B1 / @20F5A use original live lookup after inverse

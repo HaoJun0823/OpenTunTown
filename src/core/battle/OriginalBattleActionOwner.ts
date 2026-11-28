@@ -3,6 +3,7 @@ import type {BattleActionOwners} from './BattleActionScriptSession.js';
 import type {ActionDefinition} from './BattleCatalog.js';
 import {resolveStockHitSequence} from './StockHitSequence.js';
 import {planBattleEffectAllocation} from './BattleEffectPool.js';
+import {syncOriginalEffectSlots} from './OriginalCombatSlots.js';
 import {supportsStockHit,type HitActor} from './PhysicalHit.js';
 import {OriginalRandom} from './OriginalRandom.js';
 
@@ -143,6 +144,7 @@ export class OriginalBattleActionOwner{
        return {current:{gaugeRate:p.gaugeRate,attack:p.actor.attack,evadeWord:p.actor.evadeWord},base:p.effectBase};
      },n.effectPool.tick);
      n.effectPool.effects=plan.effects;n.effectPool.events.push(...plan.events);
+     if(s.liveSlots)syncOriginalEffectSlots(s.liveSlots,n.effectPool.effects);
      for(const u of plan.updates){
        const p=profile(s,actor(s,u.target));
        p.gaugeRate=u.stats.gaugeRate;p.actor.attack=u.stats.attack;p.actor.evadeWord=u.stats.evadeWord;

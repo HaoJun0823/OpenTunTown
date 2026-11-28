@@ -46,12 +46,10 @@ export class BattleActionScriptSession{
          this.accept(runtime.animation(this.state,args[0],op===0x1c?args[1]:undefined),args);
          return 'Original combat GF cursor';
        }
-       // Original 15 in combat mode: type-only live column edit.
+       // Original 15 in combat mode: type column + GF refresh.
        // The current bounded owner has no occupancy grid writes.
        if(op===0x15&&args.length===4&&args[0]===0x8000&&args[1]===0x8008){
-         const matches=this.state.actors.filter(a=>a.id===(args[2]&0x7fff));
-         if(!matches.length)throw new Error('Native battle type edit requires bound live slot');
-         for(const a of (args[2]&0x8000?matches:matches.slice(0,1)))a.type=args[3];
+         this.accept(runtime.typeEdit(this.state,args[2],args[3]),args);
          return 'Original battle live type edit';
        }
        if([2,3,4,5,6].includes(op)){

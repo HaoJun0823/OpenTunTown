@@ -13,6 +13,7 @@ import {OriginalRandom} from '../src/core/battle/OriginalRandom.js';
 import {resolveStockHitSequence} from '../src/core/battle/StockHitSequence.js';
 import {executePhase15Stock,nativeCombatSlot,numericHitProfile,type Phase15StockContext} from '../src/core/battle/Phase15Stock.js';
 import type {RuntimeActor} from '../src/core/battle/BattleRuntime.js';
+import {originalCombatSlots,combatSlotMatches,syncOriginalEffectSlots} from '../src/core/battle/OriginalCombatSlots.js';
 const frame:AnimationFrame={spriteId:1,frameIndex:0,frameWord:0,flipX:false,offsetX:0,offsetY:0,tileOffsetX:0,tileOffsetY:0,footprintWidth:1,footprintHeight:1};
 const grid={width:24,height:12,dataOffset:20,cells:new Uint32Array(288)};
 const at=(x:number,y:number)=>20+4*(y*24+x);
@@ -351,5 +352,51 @@ describe('Shared original stock flag and effect-pool semantics',()=>{
    expect(q.numeric!.profiles[1].actor.gauge).toBe(100);expect(q.actors[0].phaseWord>>>16).toBe(0);
    expect(q.numeric!.effectPool.effects.length).toBe(0);expect(q.numeric!.effectPool.events.length).toBe(0);
    expect(s.numeric!.profiles[1].actor.gauge).toBe(800);
+ });
+});
+
+describe('Original combat slot registry and shared enemy phase15 owner',()=>{
+ it('maps actual five swapped party slots, map residents and 20 reserved effect slots without inventing IDs',()=>{
+   const {roster}=bridgeFixture([0x5b,end]);
+   const lead=roster[0],enemy=roster[1],party=Array.from({length:5},(_,slot)=>slot===2?lead:
+     {...lead,key:'P'+slot,slot,entityId:0,entityType:3,active:false});
+   const records=Array.from({length:8},()=>({field00:0,field08:3}));
+   records[5]={field00:321,field08:13};records[6]={field00:enemy.entityId,field08:3};
+   const effect:BattleStatusEffect<string>={poolSlot:4,target:lead.key,kind:'haste',remaining:10,interval:0,elapsed:0,power:0,actionParameter:0};
+   const bank=originalCombatSlots(records,[...party,enemy],[effect]);
+   expect(bank.length).toBe(28);expect(bank[2]).toEqual({slot:2,id:lead.entityId,owner:'party',type:0,entryFlags:lead.flags});
+   expect(bank[5]).toEqual({slot:5,id:321,owner:'map',type:13});
+   expect(bank[6]).toEqual({slot:6,id:enemy.entityId,owner:'enemy',type:0,entryFlags:enemy.flags});
+   expect(bank[12]).toEqual({slot:12,type:7,entryFlags:0x80080004,owner:'effect',effectPoolSlot:4});
+   expect(bank[8].id).toBe(undefined);
+   syncOriginalEffectSlots(bank,[]);expect(bank[12].type).toBe(3);
+   expect(()=>originalCombatSlots(records,[lead,enemy],[])).toThrow();
+   expect(()=>originalCombatSlots(Array.from({length:181},()=>records[0]),[...party,enemy],[])).toThrow();
+ });
+ it('does not skip an earlier real map ID match to select a later combat duplicate',()=>{
+   const s=seed(),bank=[{slot:5,id:7,type:3,owner:'map' as const},{slot:6,id:7,type:0,owner:'enemy' as const}];
+   expect(()=>combatSlotMatches(s.actors,bank,7)).toThrow();
+   expect(combatSlotMatches(s.actors,undefined,7)).toEqual([6]);
+   expect(()=>combatSlotMatches(s.actors,[{slot:6,id:7,type:0,owner:'enemy'},{slot:10,type:3,owner:'effect'}],7,true)).toThrow();
+   const rt=new OriginalBattleActionRuntime(catalog([1,0x444f,0xffff]),grid,()=>{});
+   expect(rt.animation({...s,liveSlots:bank},7,1).kind).toBe('blocked');
+ });
+ it('refreshes GF on native type edits and leaves an explicit ordered write journal',()=>{
+   const s=seed(),rt=new OriginalBattleActionRuntime(catalog([1,0x444f,2,0x444f,0xffff]),grid,()=>{});
+   s.liveSlots=[{slot:2,id:1,type:0,owner:'party'},{slot:6,id:7,type:0,owner:'enemy'}];
+   const q=rt.typeEdit(s,7,7);expect(q.kind).toBe('advanced');expect(q.frames.length).toBe(1);
+   expect(q.state.actors[1].type).toBe(7);expect(q.state.liveSlots![1].type).toBe(7);
+   const restore=rt.typeEdit(q.state,7,0);expect(restore.kind).toBe('advanced');
+   expect(restore.state.typeEdits).toEqual([{slot:6,id:7,from:0,to:7},{slot:6,id:7,from:7,to:0}]);
+   expect(restore.state.actors[1].frame.frameIndex).toBe(2);expect(s.actors[1].type).toBe(0);
+ });
+ it('uses ABCD and ascending real party slots for an enemy area action, with shared hit RNG',()=>{
+   const {s,r,roster,context}=bridgeFixture([0x5b,end]);
+   const first={...roster[0],key:'P0',slot:0,entityId:9,positionOffset:at(3,4)};
+   const q=executePhase15Stock({...context,seed:a=>a.key==='P0'?{...s.actors[0],slot:0,id:9,position:first.positionOffset,target:first.positionOffset,home:first.positionOffset}:context.seed(a)},
+     {...r,flags:0x90080000},roster[1],undefined,[first,...roster],new OriginalRandom(stream),s.numeric!.counters,true);
+   expect(q.execution.state.targetSlot).toBe(BATTLE_TARGET_PARTY);expect(q.hits.map(h=>h.target)).toEqual(['P0','P2']);
+   expect(q.execution.state.numeric!.hits.map(h=>[h.source,h.target])).toEqual([[6,0],[6,2]]);
+   expect(q.random.cursor).toBe(8);expect(q.execution.state.actors.find(a=>a.slot===6)!.flags&0x10000000).toBe(0);
  });
 });

@@ -1349,6 +1349,23 @@ describe('Shared field owner primitives',()=>{
   expect(result.kind).toBe('advanced');expect(result.state.actors[5]).toEqual(prior);
   expect(result.state.interactionFacing).toBe(undefined);
  });
+ it('clears the original empty caption registers without requiring the historical scene draft',()=>{
+  const {rt,state}=seeded([1]);const e=state.world.editHeader(132);
+  e.records[6].field00=7;
+  state.pendingScript={scene:4,slot:5,reference:0,cause:'instruction'};
+  const m=new ChnaWorldSession(rt,state,script78([0x24,1,0x24,7,0x24,0x8007,0x24,1234,0x24,0xffff,0x4040]),createScriptState());
+  expect(m.run().kind).toBe('end');expect(m.finish().world.kind).toBe('advanced');
+  expect(m.events.filter(e=>e.kind==='caption-clear')).toEqual([
+   {kind:'caption-clear',selector:1,targets:[-1]},
+   {kind:'caption-clear',selector:7,targets:[5]},
+   {kind:'caption-clear',selector:0x8007,targets:[5,6]},
+   {kind:'caption-clear',selector:1234,targets:[]},
+   {kind:'caption-clear',selector:0xffff,targets:[]}
+  ]);
+  expect(record(state).field00).toBe(7);
+  const unsupported=new ChnaWorldSession(rt,state,script78([0x23,7,0,0,0x2424,0x4040]),createScriptState());
+  expect(unsupported.run().kind).toBe('stopped');expect(()=>unsupported.finish()).toThrow();
+ });
  it('dispatches keyboard conversation via the actual front probe, without consuming a move',()=>{
   const {rt,state}=seeded([1]);const e=state.world.editHeader(132);
   e.prefixValues[5]=pos(5,2);e.records[5].field14=42;e.records[5].field18=0x8043;

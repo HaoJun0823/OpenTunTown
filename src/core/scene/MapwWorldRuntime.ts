@@ -101,6 +101,7 @@ export type MapwWorldEvent=
   |{kind:'frame';slot:number;frame:AnimationFrame}
   |{kind:'camera';camera:CinematicCameraState}
   |{kind:'packed-sweep';headers:number;visited:number;executed:number;opcodes:Record<string,number>;nextPhase:number}
+  |{kind:'caption-clear';selector:number;targets:number[]}
   |{kind:'control';opcode:number;words:number[]}
   |{kind:'clock';source:'chna-60'|'main-frame';before:WorldRecoveryClock;after:WorldRecoveryClock;pulse?:RecoveryPulse}
   |{kind:'palette';opcode:number;words:number[]}
@@ -715,6 +716,22 @@ class Draft{
         // to slot4 B609 already: the direction registers are
         // independent until @20546 restores B609 into A801.
         this.scriptLeadDraw(undefined,a,true);break;
+      case 0x24:{
+        // @1FEEC..1FF60 clears A B C1 (party) or EB19 (map)
+        // caption pointers. The shared runtime cannot yet install
+        // a persistent 23 caption: every accepted state therefore
+        // has empty caption registers. Clearing them is idempotent.
+        // High-bit selectors scan all matching packed map records,
+        // not the separately held party leader. Missing ID is a no-op.
+        const targets:number[]=[];
+        if(a&0x8000){
+          for(const [i,r] of this.sec.records.entries())if(r.field00===(a&0x7fff))targets.push(i);
+        }else{
+          const target=this.scriptSelect(a,slot);
+          if(target!==undefined)targets.push(target);
+        }
+        this.events.push({kind:'caption-clear',selector:a,targets});break;
+      }
       case 0x55:{
         const from=this.scriptSelect(a,slot),to=this.scriptSelect(b,slot);
         if(from===undefined||to===undefined)throw new Error('CHNA facing lookup fallback not migrated');

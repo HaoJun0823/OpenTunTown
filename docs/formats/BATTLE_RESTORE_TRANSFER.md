@@ -59,3 +59,6 @@ Batch88接通有界共享restoreOrdinaryBattle，原败北lead取数值post47位
 
 ## Batch 92
 34183/2FCB3/2FE44在34587前按原登记顺序返回589F0；败北不额外返回。原157/274胜利82/90步返回，原packed记录/位置恢复。 详见 MIGRATION-92.md。
+
+## Batch 93
+原战后HP0保留而临时败北位清除，两个原CHNA2连续事务继承完整世界和RNG；原1次HP0主角攻击、4次原@@。复活按实际库存及战果写回，不合成HP1。 详见 MIGRATION-93.md。

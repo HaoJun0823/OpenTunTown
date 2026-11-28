@@ -19,6 +19,8 @@ export interface HitResult{
   afterResistance:number;amount:number;kind:'damage'|'heal'|'miss'|'noop';
   doubled:boolean;lethal:boolean;trace:string[];
   status?:BattleStatusApplication;
+  /** @32152 clears an existing defeat bit during a revival HP callback. */
+  revived?:true;
 }
 const uint=(n:number,label:string,max=0xffffffff)=>{
   if(!Number.isSafeInteger(n)||n<0||n>max)throw new Error('Invalid '+label);
@@ -53,21 +55,27 @@ export function settleHit(actor:HitActor):HitActor{
  * RNG and actors are copied; a rejected input consumes nothing.
  */
 export function resolvePhysicalHit(source:HitActor,target:HitActor,action:ActionDefinition,
-  rng:OriginalRandom,counters:HitCounters,mode:'direct'|'party'='direct',followers=0,formation?:HitFormation):HitResult{
+  rng:OriginalRandom,counters:HitCounters,mode:'direct'|'party'='direct',followers=0,formation?:HitFormation,sharedRules=false):HitResult{
   if(action.id!==source.actionId||action.flags!==0x84000000||action.id===0)throw new Error('Only ordinary physical action flags 84000000 are supported');
-  return resolveHit(source,target,action,rng,counters,mode,followers,formation);
+  return resolveHit(source,target,action,rng,counters,mode,followers,formation,sharedRules);
 }
 
 /** Narrow subset of original item/skill HP effects. @35592 loads action
  * power directly, strips low flags, sets 80000h. No normal attack addition.
  * Area, status and MP flags are rejected. The host has already chosen target.
  */
+/** Original 32C32 / 32142: this bit admits a defeated target and
+ * clears the defeat flag on HP recovery. Restrict the supported
+ * callback to the observed single-target HP-recovery action shape. */
+export function supportsRevivalHit(action:ActionDefinition):boolean{
+  return action.id!==0&&action.basePower>0&&((action.flags&0xfff70000)>>>0)===0xe2100000;
+}
 export function supportsStockHit(action:ActionDefinition,sharedStatus=false):boolean{
   // @355CA/@355D4 strip low 16 bits and set the 80000h scheduling bit.
   // @32E3A uses it to serialize actions; @3238A..325C4 does not use
   // it as a damage/status effect. Normalize only that bit for this subset.
   const flags=(action.flags&0xfff70000)>>>0;
-  return sharedStatus&&supportsStatusHit(action)||[0x80000000,0xa0000000,0xa1000000,0xa0800000,0xa0200000,0xe2000000].includes(flags)&&action.id!==0;
+  return sharedStatus&&(supportsStatusHit(action)||supportsRevivalHit(action))||[0x80000000,0xa0000000,0xa1000000,0xa0800000,0xa0200000,0xe2000000].includes(flags)&&action.id!==0;
 }
 export function resolveStockHit(source:HitActor,target:HitActor,action:ActionDefinition,
   rng:OriginalRandom,counters:HitCounters,formation?:HitFormation,sharedStatus=false):HitResult{
@@ -79,7 +87,13 @@ function resolveHit(source:HitActor,target:HitActor,action:ActionDefinition,
   validate(source);validate(target);
   uint(counters.evadeCounter,'evade counter',255);uint(counters.criticalCounter,'critical counter',255);
   uint(followers,'follower count',5);
-  if(source.hp===0||target.hp===0||(source.flags&4)||(target.flags&4))throw new Error('Cannot attack with or target a defeated actor');
+  const revival=sharedStatus&&mode==='stock'&&supportsRevivalHit(action);
+  // 304DF / 32BEF / 31C75 use flags/type, not HP. The caller
+  // owns the active/type gates. A clean zero-HP actor remains
+  // eligible after 34898 clears temporary battle flags.
+  if(source.flags&4||(target.flags&4)&&!revival||
+     !sharedStatus&&(source.hp===0||target.hp===0))
+    throw new Error('Cannot attack with or target a defeated actor');
   const s={...source},t={...target},c={...counters},random=rng.fork(),draws:RandomDraw[]=[],trace:string[]=[];
   const draw=(divisor:number)=>{const d=random.draw(divisor);draws.push(d);return d.remainder;};
   let doubled=false,status:BattleStatusApplication|undefined,skipHp=false;
@@ -92,7 +106,7 @@ function resolveHit(source:HitActor,target:HitActor,action:ActionDefinition,
     trace.push(`31001 counter branch: roll ${roll}, threshold ${threshold}, doubled ${doubled}`);
   }
   const power=mode==='stock'?action.basePower:normalAttackPower(action,s.attack,doubled);
-  let amount=0,afterDefense=0,afterResistance=0,kind:HitResult['kind']='noop',lethal=false;
+  let amount=0,afterDefense=0,afterResistance=0,kind:HitResult['kind']='noop',lethal=false,revived=false;
   if(power!==0){
     t.effectMarker=(t.effectMarker&0x1fffffff)>>>0;
     let heal=false,miss=false;
@@ -149,7 +163,14 @@ function resolveHit(source:HitActor,target:HitActor,action:ActionDefinition,
     const settled=settleHit(t);Object.assign(t,settled);
     if(kind==='heal'||kind==='miss'){
       t.flags=(t.flags|0x18)>>>0;t.effectMarker=(t.effectMarker|0x80000000)>>>0;
-      t.hp=Math.min(t.maxHp,(t.hp+amount)>>>0);t.shownHp=t.hp;t.previousHp=t.hp;
+      // @3213C adds the numeric HP first. @32142 tests the
+      // actual action bit20 before the cap and displayed HP writes.
+      t.hp=(t.hp+amount)>>>0;
+      if(revival){
+        revived=!!(t.flags&4);t.flags=(t.flags&~4)>>>0;
+        trace.push('32152 revival: clear defeat bit and reset phase2');
+      }
+      t.hp=Math.min(t.maxHp,t.hp);t.shownHp=t.hp;t.previousHp=t.hp;
       trace.push(`3213C recovery path: HP ${t.hp}`);
     }else{
       t.flags=(t.flags|8)>>>0;
@@ -164,5 +185,5 @@ function resolveHit(source:HitActor,target:HitActor,action:ActionDefinition,
   }
     }
   return {source:s,target:t,counters:c,random:draws,nextCursor:random.cursor,power,afterDefense,
-    afterResistance,amount,kind,doubled,lethal,trace,...(status?{status}:{})};
+    afterResistance,amount,kind,doubled,lethal,trace,...(status?{status}:{}),...(revived?{revived:true as const}:{})};
 }

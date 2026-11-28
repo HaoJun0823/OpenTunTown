@@ -68,8 +68,8 @@ export class ChnaBattleSession{
       e.entities.records.slice(0,p.count).some((x,i)=>x.field00!==p.slots[i].id||x.field08!==17)||
       e.entities.records.slice(p.count,5).some(x=>x.field00))
       throw new Error('Ordinary battle roster/live-slot mismatch');
-    if(p.slots.some((s,i)=>(i<p.count||i===4)&&(!s.hp||!s.level)))
-      throw new Error('Original defeated or invalid entry roster not migrated');
+    if(p.slots.some((s,i)=>(i<p.count||i===4)&&(!s.maxHp||!s.level)))
+      throw new Error('Original invalid entry roster');
     this.originalRequest=structuredClone(request);this.originalParty=structuredClone(p);this.capturedControl=c.control;
     this.items=resources.items;
     const enc=resources.catalog.encounter(request.encounterId);this.encounter=enc;

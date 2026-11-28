@@ -1,6 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import {OriginalRandom,readRandomStream} from '../src/core/battle/OriginalRandom.js';
-import {newHitActor,resolvePhysicalHit,resolveStockHit,supportsStockHit,settleHit,type HitActor} from '../src/core/battle/PhysicalHit.js';
+import {newHitActor,resolvePhysicalHit,resolveStockHit,supportsStockHit,supportsRevivalHit,settleHit,type HitActor} from '../src/core/battle/PhysicalHit.js';
 import type {ActionDefinition} from '../src/core/battle/BattleCatalog.js';
 
 const action:ActionDefinition={id:1,offset:0,animation:1,basePower:0,field04:0,field06:0,flags:0x84000000,field0e:1071,field10:0,field14:4};
@@ -158,5 +158,48 @@ describe('Original ORC status dispatch subset',()=>{
     const suppressed=resolveStockHit(actor(),actor(),a,rng(2,1,30),{...counters(),suppressRandom:true},undefined,true);
     expect(suppressed.status).toBe(undefined);expect(suppressed.random.length).toBe(0);expect(suppressed.amount).toBe(8);
     expect(()=>resolveStockHit(actor(),actor(),stock(0xa0020000,2),rng(0),counters(),undefined,true)).toThrow();
+  });
+});
+
+describe('Original zero HP and revival registers',()=>{
+  const revive:ActionDefinition={...action,id:45,basePower:30,flags:0xe2100000};
+  const bandage:ActionDefinition={...revive,id:21,flags:0xe2000000};
+  it('does not synthesize the defeat bit merely from a clean zero-HP source or target in shared mode',()=>{
+    const zero=actor({hp:0}),r=rng(3,5);
+    expect(()=>resolvePhysicalHit(zero,actor(),action,r,counters())).toThrow();
+    const hit=resolvePhysicalHit(zero,actor(),action,r,counters(),'direct',0,undefined,true);
+    expect(hit.source.hp).toBe(0);expect(hit.source.flags).toBe(0x80000000);
+    expect(hit.amount).toBe(42);expect(hit.target.shownHp).toBe(58);
+    const struck=resolvePhysicalHit(actor(),zero,action,r,counters(),'direct',0,undefined,true);
+    expect(struck.lethal).toBe(true);expect(settleHit(struck.target).flags).toBe(0x80000004);
+    const miss=resolvePhysicalHit(actor(),{...zero,evadeWord:0x0a000000},action,r,counters(),'direct',0,undefined,true);
+    expect(miss.kind).toBe('miss');expect(settleHit(miss.target).hp).toBe(0);expect(settleHit(miss.target).flags&4).toBe(0);
+    expect(r.cursor).toBe(0);
+  });
+  it('admits HP0 without defeat bit to normal recovery, but only native revival flags admit defeated targets',()=>{
+    const zero=actor({hp:0}),dead={...zero,flags:0x80000004,gauge:0};
+    expect(supportsRevivalHit(revive)).toBe(true);expect(supportsStockHit(revive)).toBe(false);
+    expect(supportsStockHit(revive,true)).toBe(true);expect(supportsRevivalHit(bandage)).toBe(false);
+    expect(()=>resolveStockHit(actor(),dead,bandage,rng(2),counters(),undefined,true)).toThrow();
+    expect(()=>resolveStockHit(dead,actor(),revive,rng(2),counters(),undefined,true)).toThrow();
+    const ordinary=resolveStockHit(actor(),zero,bandage,rng(2),counters(),undefined,true);
+    expect(ordinary.target.hp).toBe(33);expect(ordinary.revived).toBe(undefined);
+    const hit=resolveStockHit(actor(),dead,revive,rng(2),counters(),undefined,true);
+    expect(hit.kind).toBe('heal');expect(hit.revived).toBe(true);expect(hit.target.hp).toBe(33);
+    expect(hit.target.flags&4).toBe(0);expect(hit.target.gauge).toBe(0);
+    expect(hit.random.map(x=>x.divisor)).toEqual([11]);expect(dead.hp).toBe(0);expect(dead.flags).toBe(0x80000004);
+  });
+  it('applies revival only in the actual recovery branch, respects immunity and caps HP',()=>{
+    const dead={...actor({hp:0,maxHp:10}),flags:0x80000004,gauge:0};
+    const capped=resolveStockHit(actor(),dead,revive,rng(2),counters(),undefined,true);
+    expect(capped.target.hp).toBe(10);expect(capped.revived).toBe(true);
+    // Original recovery resistance first bit suppresses bonus,
+    // still executes the recovery callback and clears flag4.
+    const immune=resolveStockHit(actor(),{...dead,effectMask:0x02000000},revive,rng(2),counters(),undefined,true);
+    expect(immune.target.hp).toBe(0);expect(immune.revived).toBe(true);
+    expect(immune.random.length).toBe(0);expect(immune.target.flags&4).toBe(0);
+    const reversed=resolveStockHit(actor(),{...dead,effectMask:0x00200000},revive,rng(2),counters(),undefined,true);
+    expect(reversed.kind).toBe('damage');expect(reversed.revived).toBe(undefined);
+    expect(reversed.target.flags&4).toBe(4);expect(reversed.lethal).toBe(true);
   });
 });

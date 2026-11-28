@@ -7,7 +7,7 @@ import type {ItemCatalog} from '../item/ItemCatalog.js';
 import type {BattleCatalog,EncounterDefinition,ActionDefinition} from './BattleCatalog.js';
 import {matchEncounter} from './BattleCatalog.js';
 import {advanceGauge,initialGauge} from './BattleMath.js';
-import {newHitActor,resolvePhysicalHit,resolveStockHit,supportsStockHit,settleHit,type HitActor,type HitCounters,type HitResult} from './PhysicalHit.js';
+import {newHitActor,resolvePhysicalHit,resolveStockHit,supportsStockHit,supportsRevivalHit,settleHit,type HitActor,type HitCounters,type HitResult} from './PhysicalHit.js';
 import {OriginalRandom,type RandomDraw} from './OriginalRandom.js';
 import type {SceneEntry} from '../scene/SceneCatalog.js';
 import type {DosSave} from '../save/DosSave.js';
@@ -47,7 +47,10 @@ export interface BattleAction{
 export interface BlockedEnemyTurn{actor:string;decision:EnemyDecision;reason:string}
 export type EnemyTurn={kind:'action';action:BattleAction}|{kind:'blocked';blocked:BlockedEnemyTurn};
 export type OutcomeCode=0|1|2;
-export const alive=(a:RuntimeActor)=>a.active&&a.entityType!==3&&!(a.flags&0x200004)&&a.hp>0;
+/** Historical name; native battle eligibility is not a test of
+ * positive HP. After 34898 a zero-HP member may be unflagged.
+ * 3040D/303BF/304DF all test type and status bits. */
+export const alive=(a:RuntimeActor)=>a.active&&a.entityType!==3&&!(a.flags&0x200004);
 export const ready=(a:RuntimeActor)=>alive(a)&&!a.delayUpdates&&a.gauge>=READY_GAUGE;
 /** @3040D followed by @303BF. Status/type predicates are kept separately
  * from the lab's active/HP guard; no story commit is implied. */
@@ -80,7 +83,7 @@ export type BattlePartyInput={
   inventory?:ItemStack[];
   skillSlots?:number[][];
 };
-export function projectSavedParty(save:BattlePartyInput,rng:OriginalRandom,encounter:EncounterDefinition){
+export function projectSavedParty(save:BattlePartyInput,rng:OriginalRandom,encounter:EncounterDefinition,sharedRules=false){
   if(save.party.length!==1||save.party[0].id===0||save.entities.length<5||
     save.combatProfiles.length!==5||save.equipmentSlots.length!==5)
     throw new Error('Only one saved controllable lead and five original slots are supported');
@@ -90,7 +93,7 @@ export function projectSavedParty(save:BattlePartyInput,rng:OriginalRandom,encou
     const entityId=slot===4?save.party[0].id:e.id,entityType=slot===4?0:e.type;
     const active=entityType!==3;
     if(p.gaugeCap!==READY_GAUGE)throw new Error('Special saved gauge cap not migrated');
-    if(active&&(!entityId||p.runtimeFlags||p.persistentFlags||p.hp===0))throw new Error('Special saved party status not migrated');
+    if(active&&(!entityId||p.runtimeFlags||p.persistentFlags||!sharedRules&&p.hp===0))throw new Error('Special saved party status not migrated');
     const g=initGauge(rng,p.gaugeCap,entityId);
     const actor=newHitActor({name:slot===4?`主角 ID ${entityId}`:active?`随行槽 ${slot} · ID ${entityId}`:`空槽 ${slot}`,
       hp:p.hp,maxHp:p.maxHp,attack:eq.calculated[0],defense:eq.calculated[1],actionId:eq.actionId,
@@ -164,7 +167,7 @@ export class BattleRuntime{
       m.binding.definition.field38&0x7000))throw new Error('Original special battle status/reward field not migrated');
     if(matches.some(m=>m.binding.flags!==0)&&!this.ordinaryContact)throw new Error('Special encounter status flags not migrated');
     this.rng=new OriginalRandom(stream,cursor);
-    const projected=projectSavedParty(save,this.rng,encounter);
+    const projected=projectSavedParty(save,this.rng,encounter,this.sharedOrdinary);
     this.party=projected.actors;this.initialization=projected.initialization;
     this.enemies=matches.map(({binding,index},slot)=>{
       const d=binding.definition,g=initGauge(this.rng,READY_GAUGE,binding.entityId),key=`E${slot}`;
@@ -177,7 +180,7 @@ export class BattleRuntime{
     });
     for(const actor of [...this.party,...this.enemies].filter(a=>a.active)){
       this.baseRates.set(actor.key,actor.gaugeRate);
-      if(!actor.hp||this.catalog.action(actor.actionId).flags!==0x84000000||actor.actionId===0)
+      if((!actor.hp&&(!this.sharedOrdinary||actor.side==='enemy'))||this.catalog.action(actor.actionId).flags!==0x84000000||actor.actionId===0)
         throw new Error('Nonordinary action or HP in roster');
     }
   }
@@ -317,10 +320,11 @@ export class BattleRuntime{
       area=!!(action.flags&0x10000000),normalized=area?{...action,flags:(action.flags&0xefffffff)>>>0}:action;
     if(item.kind!=='definition'||item.fields[3]!== (skill?64:128)||!supportsStockHit(normalized,true))
       throw new Error('Original numeric stock action shape not migrated');
-    const healing=(normalized.flags&0xffff0000)>>>0===0xe2000000;
+    const revival=supportsRevivalHit(normalized),healing=(normalized.flags&0xffff0000)>>>0===0xe2000000||revival;
     if(area&&(healing||targetKey!=='FALL'))throw new Error('Original shared area action needs enemy binding list');
     const target=(healing?this.party:this.enemies).find(a=>a.key===targetKey);
-    if(!area&&(!target||!alive(target)))throw new Error('Invalid original stock target');
+    if(!area&&(!target||!(revival?target.active&&target.entityType!==3&&!(target.flags&0x280000):alive(target))))
+      throw new Error('Invalid original stock target');
     const count=this.inventory?.find(x=>x.id===id)?.count??0,mp=source.mp,cost=action.flags&65535;
     if(skill?(!source.skills?.includes(id)||mp===undefined||mp<cost):(!this.inventory||!count))
       throw new Error('Original skill or carried item unavailable');
@@ -348,7 +352,11 @@ export class BattleRuntime{
     if(!hits.length)throw new Error('No eligible original stock targets');
     this.assertStatusCapacity(hits);
     Object.assign(source,caster);
-    for(const hit of hits)Object.assign([...this.party,...this.enemies].find(a=>a.key===hit.target)!,hit.result.target);
+    for(const hit of hits){
+      const t=[...this.party,...this.enemies].find(a=>a.key===hit.target)!;
+      Object.assign(t,hit.result.target);
+      if(revival&&hit.result.kind==='heal')delete t.delayUpdates;
+    }
     this.installStatuses(hits);
     source.gauge=0;
     if(skill)source.mp=mp!-cost;else this.inventory=bag!;
@@ -531,6 +539,7 @@ export class BattleRuntime{
       this.count++;
       return {kind:'action',action:structuredClone(this.pending)};
     }
+    if(supportsRevivalHit(action))return block('Original enemy revival selection not migrated');
     if(!supportsStockHit(action,this.sharedOrdinary))return block(`Selected item ${item.id} (${item.name}), action ${action.id}, flags 0x${action.flags.toString(16)} not migrated`);
     const healing=((action.flags&0xffff0000)>>>0)===0xe2000000;
     if(healing!==(decision.group==='recovery'))return block('Unsupported recovery/target group combination');
@@ -560,7 +569,7 @@ export class BattleRuntime{
   }
   private attack(source:RuntimeActor,target:RuntimeActor,random:OriginalRandom,targetDraw?:RandomDraw):BattleAction{
     const result=resolvePhysicalHit(source,target,this.catalog.action(source.actionId),random,this.counters,
-      source.side==='party'?'party':'direct',this.followers,this.formation(source,target));
+      source.side==='party'?'party':'direct',this.followers,this.formation(source,target),this.sharedOrdinary);
     // Update the shared RNG only after the whole action succeeds.
     for(const d of result.random)this.rngAdvance(random,d);
     Object.assign(source,result.source,{gauge:0});Object.assign(target,result.target);

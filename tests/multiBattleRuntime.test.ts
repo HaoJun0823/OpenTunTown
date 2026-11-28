@@ -1,6 +1,6 @@
 import type {ItemCatalog} from '../src/core/item/ItemCatalog.js';
 import {describe,expect,it} from 'vitest';
-import {BattleRuntime,checkOutcome,outcomeRoute,projectSavedParty} from '../src/core/battle/BattleRuntime.js';
+import {BattleRuntime,alive,checkOutcome,outcomeRoute,projectSavedParty} from '../src/core/battle/BattleRuntime.js';
 import {OriginalRandom} from '../src/core/battle/OriginalRandom.js';
 import type {BattleCatalog,EncounterDefinition,EnemyDefinition,ActionDefinition} from '../src/core/battle/BattleCatalog.js';
 import type {DosSave} from '../src/core/save/DosSave.js';
@@ -299,5 +299,27 @@ describe('Reviewed all-enemy learned skill',()=>{
     expect(()=>r.useDuelSkill(items,10,'E0')).toThrow();expect(r.snapshot).toEqual(before);
     const q=areaFixture(20,11),old=q.r.snapshot;
     expect(()=>q.r.useDuelSkill(q.items,10,'FALL')).toThrow();expect(q.r.snapshot).toEqual(old);
+  });
+});
+
+describe('Shared original zero-HP eligibility',()=>{
+  it('keeps zero-HP roster slots active and uses the same initial gauge draws, while the legacy constructor stays bounded',()=>{
+    const f=fixture(12);f.save.combatProfiles[0].hp=0;f.save.combatProfiles[0].shownHp=0;
+    expect(()=>make(f)).toThrow();
+    const r=new BattleRuntime(f.catalog,f.encounter,f.scene,f.save,f.stream,0,undefined,'shared-ordinary');
+    expect(r.snapshot.rngCursor).toBe(28);expect(r.snapshot.party[0].hp).toBe(0);
+    expect(alive(r.snapshot.party[0])).toBe(true);
+    expect(r.snapshot.party[0].flags).toBe(0x80000000);expect(r.advance(1000)).toBe(100);
+    expect(r.snapshot.ready.party).toBe('P0');
+    const hit=r.attackParty('E0');expect(hit.result.source.hp).toBe(0);expect(hit.result.kind).toBe('damage');
+    expect(r.complete()).toBe(0);expect(r.snapshot.party[0].hp).toBe(0);
+  });
+  it('allows the native enemy target selection to hit and set the actual defeat bit on a zero-HP active slot',()=>{
+    const f=fixture(200,100);f.save.combatProfiles[0].hp=0;f.save.combatProfiles[0].shownHp=0;
+    const r=new BattleRuntime(f.catalog,f.encounter,f.scene,f.save,f.stream,0,undefined,'shared-ordinary');
+    expect(r.advance(1000)).toBe(10);
+    const a=r.attackEnemy();expect(a.target).toBe('P0');expect(a.result.lethal).toBe(true);
+    expect(r.complete()).toBe(0);expect(r.snapshot.party[0].hp).toBe(0);
+    expect(alive(r.snapshot.party[0])).toBe(false);expect(r.snapshot.party[0].flags&4).toBe(4);
   });
 });

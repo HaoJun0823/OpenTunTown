@@ -1,0 +1,5064 @@
+{
+  "scope": "Original SM roster/ORC growth level8, explicitly weak HP1, original CHNA2 entry points 0x5225 and 0x384a, actual ORC/RNG/MAPZ. Second request explicitly dispatched on first committed state, not natural story order. Serial numeric battle and bounded phase reset, not DOS frame differential.",
+  "revivalDefinitions": [
+    {
+      "id": 263,
+      "name": "萬用急救箱",
+      "kind": 128,
+      "action": {
+        "id": 142,
+        "offset": 40604,
+        "animation": 11,
+        "basePower": 300,
+        "field04": 0,
+        "field06": 131497,
+        "flags": 3792699392,
+        "field0e": 2551,
+        "field10": 0,
+        "field14": 4
+      }
+    },
+    {
+      "id": 323,
+      "name": "蘋果",
+      "kind": 128,
+      "action": {
+        "id": 45,
+        "offset": 38470,
+        "animation": 11,
+        "basePower": 30,
+        "field04": 0,
+        "field06": 131497,
+        "flags": 3792699392,
+        "field0e": 1359,
+        "field10": 0,
+        "field14": 4
+      }
+    },
+    {
+      "id": 325,
+      "name": "蛋糕",
+      "kind": 128,
+      "action": {
+        "id": 42,
+        "offset": 38404,
+        "animation": 11,
+        "basePower": 100,
+        "field04": 0,
+        "field06": 131497,
+        "flags": 3792699392,
+        "field0e": 1359,
+        "field10": 0,
+        "field14": 4
+      }
+    },
+    {
+      "id": 351,
+      "name": "急救箱",
+      "kind": 128,
+      "action": {
+        "id": 45,
+        "offset": 38470,
+        "animation": 11,
+        "basePower": 30,
+        "field04": 0,
+        "field06": 131497,
+        "flags": 3792699392,
+        "field0e": 1359,
+        "field10": 0,
+        "field14": 4
+      }
+    },
+    {
+      "id": 355,
+      "name": "回天聖水",
+      "kind": 128,
+      "action": {
+        "id": 45,
+        "offset": 38470,
+        "animation": 11,
+        "basePower": 30,
+        "field04": 0,
+        "field06": 131497,
+        "flags": 3792699392,
+        "field0e": 1359,
+        "field10": 0,
+        "field14": 4
+      }
+    },
+    {
+      "id": 381,
+      "name": "牛奶",
+      "kind": 128,
+      "action": {
+        "id": 45,
+        "offset": 38470,
+        "animation": 11,
+        "basePower": 30,
+        "field04": 0,
+        "field06": 131497,
+        "flags": 3792699392,
+        "field0e": 1359,
+        "field10": 0,
+        "field14": 4
+      }
+    }
+  ],
+  "enemyRevivalStocks": [],
+  "consecutive": [
+    {
+      "weakSlot": 0,
+      "first": {
+        "encounter": 2,
+        "initialRng": 5052,
+        "initialized": [
+          {
+            "key": "P0",
+            "id": 435,
+            "sourceSlot": 0,
+            "hp": 1,
+            "maxHp": 19,
+            "flags": 2147483648,
+            "gauge": 569,
+            "eligible": true
+          },
+          {
+            "key": "P1",
+            "id": 0,
+            "sourceSlot": 1,
+            "hp": 21,
+            "maxHp": 21,
+            "flags": 0,
+            "gauge": 511,
+            "eligible": false
+          },
+          {
+            "key": "P2",
+            "id": 1,
+            "sourceSlot": 4,
+            "hp": 65,
+            "maxHp": 65,
+            "flags": 2147483648,
+            "gauge": 651,
+            "eligible": true
+          },
+          {
+            "key": "P3",
+            "id": 0,
+            "sourceSlot": 2,
+            "hp": 21,
+            "maxHp": 21,
+            "flags": 0,
+            "gauge": 666,
+            "eligible": false
+          },
+          {
+            "key": "P4",
+            "id": 0,
+            "sourceSlot": 3,
+            "hp": 99,
+            "maxHp": 99,
+            "flags": 0,
+            "gauge": 763,
+            "eligible": false
+          }
+        ],
+        "initialization": [
+          {
+            "key": "P0",
+            "entityId": 435,
+            "gauge": 569,
+            "draw": {
+              "cursor": 5052,
+              "word": 371825,
+              "divisor": 499,
+              "remainder": 70,
+              "nextCursor": 5056
+            }
+          },
+          {
+            "key": "P1",
+            "entityId": 0,
+            "gauge": 511,
+            "draw": {
+              "cursor": 5056,
+              "word": 89832,
+              "divisor": 499,
+              "remainder": 12,
+              "nextCursor": 5060
+            }
+          },
+          {
+            "key": "P2",
+            "entityId": 0,
+            "gauge": 666,
+            "draw": {
+              "cursor": 5060,
+              "word": 16416768,
+              "divisor": 499,
+              "remainder": 167,
+              "nextCursor": 5064
+            }
+          },
+          {
+            "key": "P3",
+            "entityId": 0,
+            "gauge": 763,
+            "draw": {
+              "cursor": 5064,
+              "word": 2425363317,
+              "divisor": 499,
+              "remainder": 264,
+              "nextCursor": 5068
+            }
+          },
+          {
+            "key": "P4",
+            "entityId": 1,
+            "gauge": 651,
+            "draw": {
+              "cursor": 5068,
+              "word": 3146354832,
+              "divisor": 499,
+              "remainder": 152,
+              "nextCursor": 5072
+            }
+          },
+          {
+            "key": "E0",
+            "entityId": 562,
+            "gauge": 617,
+            "draw": {
+              "cursor": 5072,
+              "word": 375865,
+              "divisor": 499,
+              "remainder": 118,
+              "nextCursor": 5076
+            }
+          },
+          {
+            "key": "E1",
+            "entityId": 545,
+            "gauge": 750,
+            "draw": {
+              "cursor": 5076,
+              "word": 3262753667,
+              "divisor": 499,
+              "remainder": 251,
+              "nextCursor": 5080
+            }
+          }
+        ],
+        "actions": 13,
+        "ticks": 1227,
+        "outcome": 2,
+        "history": [
+          {
+            "source": "P2",
+            "target": "E1",
+            "sourceHp": 65,
+            "targetHp": 40,
+            "kind": "damage",
+            "amount": 11,
+            "lethal": false,
+            "rng": 5092
+          },
+          {
+            "source": "E1",
+            "target": "P0",
+            "sourceHp": 29,
+            "targetHp": 1,
+            "kind": "damage",
+            "amount": 7,
+            "lethal": true,
+            "rng": 5108
+          },
+          {
+            "source": "E0",
+            "target": "P2",
+            "sourceHp": 45,
+            "targetHp": 65,
+            "kind": "damage",
+            "amount": 11,
+            "lethal": false,
+            "rng": 5128
+          },
+          {
+            "source": "P2",
+            "target": "E1",
+            "sourceHp": 54,
+            "targetHp": 29,
+            "kind": "damage",
+            "amount": 15,
+            "lethal": false,
+            "rng": 5140
+          },
+          {
+            "source": "P2",
+            "target": "E1",
+            "sourceHp": 54,
+            "targetHp": 14,
+            "kind": "damage",
+            "amount": 14,
+            "lethal": true,
+            "rng": 5152
+          },
+          {
+            "source": "E0",
+            "target": "P2",
+            "sourceHp": 45,
+            "targetHp": 54,
+            "kind": "damage",
+            "amount": 14,
+            "lethal": false,
+            "rng": 5172
+          },
+          {
+            "source": "P2",
+            "target": "E0",
+            "sourceHp": 40,
+            "targetHp": 45,
+            "kind": "damage",
+            "amount": 15,
+            "lethal": false,
+            "rng": 5184
+          },
+          {
+            "source": "P2",
+            "target": "E0",
+            "sourceHp": 40,
+            "targetHp": 30,
+            "kind": "damage",
+            "amount": 18,
+            "lethal": false,
+            "rng": 5196
+          },
+          {
+            "source": "E0",
+            "target": "E0",
+            "sourceHp": 12,
+            "targetHp": 43,
+            "kind": "heal",
+            "amount": 31,
+            "lethal": false,
+            "rng": 5208
+          },
+          {
+            "source": "P2",
+            "target": "E0",
+            "sourceHp": 40,
+            "targetHp": 43,
+            "kind": "damage",
+            "amount": 15,
+            "lethal": false,
+            "rng": 5220
+          },
+          {
+            "source": "P2",
+            "target": "E0",
+            "sourceHp": 40,
+            "targetHp": 28,
+            "kind": "damage",
+            "amount": 15,
+            "lethal": false,
+            "rng": 5232
+          },
+          {
+            "source": "E0",
+            "target": "P2",
+            "sourceHp": 13,
+            "targetHp": 40,
+            "kind": "damage",
+            "amount": 4,
+            "lethal": false,
+            "rng": 5256
+          },
+          {
+            "source": "P2",
+            "target": "E0",
+            "sourceHp": 36,
+            "targetHp": 13,
+            "kind": "damage",
+            "amount": 15,
+            "lethal": true,
+            "rng": 5268
+          }
+        ],
+        "firstDefeat": {
+          "key": "P0",
+          "id": 435,
+          "sourceSlot": 0,
+          "hp": 0,
+          "maxHp": 19,
+          "flags": 2147483652,
+          "gauge": 0,
+          "eligible": false
+        },
+        "finalParty": [
+          {
+            "slot": 0,
+            "id": 435,
+            "hp": 0,
+            "maxHp": 19,
+            "level": 1,
+            "experience": 0
+          },
+          {
+            "slot": 1,
+            "id": 1651,
+            "hp": 21,
+            "maxHp": 21,
+            "level": 1,
+            "experience": 0
+          },
+          {
+            "slot": 2,
+            "id": 482,
+            "hp": 21,
+            "maxHp": 21,
+            "level": 1,
+            "experience": 0
+          },
+          {
+            "slot": 3,
+            "id": 1,
+            "hp": 99,
+            "maxHp": 99,
+            "level": 1,
+            "experience": 0
+          },
+          {
+            "slot": 4,
+            "id": 1,
+            "hp": 36,
+            "maxHp": 65,
+            "level": 8,
+            "experience": 106
+          }
+        ],
+        "finalInventory": [],
+        "finalRng": 5268,
+        "flags": [
+          517
+        ],
+        "settlement": {
+          "sceneId": 202,
+          "encounterId": 2,
+          "initialCursor": 5052,
+          "outcome": 2,
+          "actions": 13,
+          "rngCursor": 5268,
+          "party": [
+            {
+              "sourceSlot": 0,
+              "entityId": 435,
+              "eligible": false,
+              "hp": 0,
+              "maxHp": 19
+            },
+            {
+              "sourceSlot": 1,
+              "entityId": 0,
+              "eligible": false,
+              "hp": 21,
+              "maxHp": 21
+            },
+            {
+              "sourceSlot": 2,
+              "entityId": 0,
+              "eligible": false,
+              "hp": 21,
+              "maxHp": 21
+            },
+            {
+              "sourceSlot": 3,
+              "entityId": 0,
+              "eligible": false,
+              "hp": 99,
+              "maxHp": 99
+            },
+            {
+              "sourceSlot": 4,
+              "entityId": 1,
+              "eligible": true,
+              "hp": 36,
+              "maxHp": 65,
+              "growth": {
+                "levelBefore": 8,
+                "levelAfter": 8,
+                "experienceBefore": 90,
+                "experienceAfter": 106,
+                "hpIncrease": 0,
+                "mpIncrease": 0,
+                "attackIncrease": 0,
+                "defenseIncrease": 0,
+                "rateIncrease": 0,
+                "learning": [],
+                "complete": true
+              }
+            }
+          ],
+          "enemyReset": [
+            {
+              "entityId": 562,
+              "sceneEntityIndex": 52,
+              "hpBefore": 0,
+              "hpAfter": 45,
+              "type3OnVictory": true
+            },
+            {
+              "entityId": 545,
+              "sceneEntityIndex": 53,
+              "hpBefore": 0,
+              "hpAfter": 40,
+              "type3OnVictory": true
+            }
+          ],
+          "reward": {
+            "money": 20,
+            "totalExperience": 16,
+            "experiencePerSurvivor": 16,
+            "creativePoints": 6,
+            "survivors": 1
+          },
+          "inventoryAfter": []
+        },
+        "commit": true
+      },
+      "second": {
+        "encounter": 1,
+        "initialRng": 5268,
+        "initialized": [
+          {
+            "key": "P0",
+            "id": 435,
+            "sourceSlot": 0,
+            "hp": 0,
+            "maxHp": 19,
+            "flags": 2147483648,
+            "gauge": 804,
+            "eligible": true
+          },
+          {
+            "key": "P1",
+            "id": 0,
+            "sourceSlot": 1,
+            "hp": 21,
+            "maxHp": 21,
+            "flags": 0,
+            "gauge": 790,
+            "eligible": false
+          },
+          {
+            "key": "P2",
+            "id": 1,
+            "sourceSlot": 4,
+            "hp": 36,
+            "maxHp": 65,
+            "flags": 2147483648,
+            "gauge": 896,
+            "eligible": true
+          },
+          {
+            "key": "P3",
+            "id": 0,
+            "sourceSlot": 2,
+            "hp": 21,
+            "maxHp": 21,
+            "flags": 0,
+            "gauge": 892,
+            "eligible": false
+          },
+          {
+            "key": "P4",
+            "id": 0,
+            "sourceSlot": 3,
+            "hp": 99,
+            "maxHp": 99,
+            "flags": 0,
+            "gauge": 954,
+            "eligible": false
+          }
+        ],
+        "initialization": [
+          {
+            "key": "P0",
+            "entityId": 435,
+            "gauge": 804,
+            "draw": {
+              "cursor": 5268,
+              "word": 536870912,
+              "divisor": 499,
+              "remainder": 305,
+              "nextCursor": 5272
+            }
+          },
+          {
+            "key": "P1",
+            "entityId": 0,
+            "gauge": 790,
+            "draw": {
+              "cursor": 5272,
+              "word": 8225807,
+              "divisor": 499,
+              "remainder": 291,
+              "nextCursor": 5276
+            }
+          },
+          {
+            "key": "P2",
+            "entityId": 0,
+            "gauge": 892,
+            "draw": {
+              "cursor": 5276,
+              "word": 937951232,
+              "divisor": 499,
+              "remainder": 393,
+              "nextCursor": 5280
+            }
+          },
+          {
+            "key": "P3",
+            "entityId": 0,
+            "gauge": 954,
+            "draw": {
+              "cursor": 5280,
+              "word": 2332033043,
+              "divisor": 499,
+              "remainder": 455,
+              "nextCursor": 5284
+            }
+          },
+          {
+            "key": "P4",
+            "entityId": 1,
+            "gauge": 896,
+            "draw": {
+              "cursor": 5284,
+              "word": 100112771,
+              "divisor": 499,
+              "remainder": 397,
+              "nextCursor": 5288
+            }
+          },
+          {
+            "key": "E0",
+            "entityId": 465,
+            "gauge": 974,
+            "draw": {
+              "cursor": 5288,
+              "word": 4189815552,
+              "divisor": 499,
+              "remainder": 475,
+              "nextCursor": 5292
+            }
+          },
+          {
+            "key": "E1",
+            "entityId": 466,
+            "gauge": 916,
+            "draw": {
+              "cursor": 5292,
+              "word": 369100238,
+              "divisor": 499,
+              "remainder": 417,
+              "nextCursor": 5296
+            }
+          }
+        ],
+        "actions": 6,
+        "ticks": 352,
+        "outcome": 2,
+        "history": [
+          {
+            "source": "E0",
+            "target": "P0",
+            "sourceHp": 20,
+            "targetHp": 0,
+            "kind": "damage",
+            "amount": 4,
+            "lethal": true,
+            "rng": 5312
+          },
+          {
+            "source": "P2",
+            "target": "E1",
+            "sourceHp": 36,
+            "targetHp": 15,
+            "kind": "miss",
+            "amount": 0,
+            "lethal": false,
+            "rng": 5320
+          },
+          {
+            "source": "E1",
+            "target": "P2",
+            "sourceHp": 15,
+            "targetHp": 36,
+            "kind": "damage",
+            "amount": 1,
+            "lethal": false,
+            "rng": 5336
+          },
+          {
+            "source": "P2",
+            "target": "E1",
+            "sourceHp": 35,
+            "targetHp": 15,
+            "kind": "damage",
+            "amount": 23,
+            "lethal": true,
+            "rng": 5348
+          },
+          {
+            "source": "E0",
+            "target": "P2",
+            "sourceHp": 20,
+            "targetHp": 35,
+            "kind": "damage",
+            "amount": 1,
+            "lethal": false,
+            "rng": 5364
+          },
+          {
+            "source": "P2",
+            "target": "E0",
+            "sourceHp": 34,
+            "targetHp": 20,
+            "kind": "damage",
+            "amount": 20,
+            "lethal": true,
+            "rng": 5376
+          }
+        ],
+        "firstDefeat": {
+          "key": "P0",
+          "id": 435,
+          "sourceSlot": 0,
+          "hp": 0,
+          "maxHp": 19,
+          "flags": 2147483652,
+          "gauge": 0,
+          "eligible": false
+        },
+        "finalParty": [
+          {
+            "slot": 0,
+            "id": 435,
+            "hp": 0,
+            "maxHp": 19,
+            "level": 1,
+            "experience": 0
+          },
+          {
+            "slot": 1,
+            "id": 1651,
+            "hp": 21,
+            "maxHp": 21,
+            "level": 1,
+            "experience": 0
+          },
+          {
+            "slot": 2,
+            "id": 482,
+            "hp": 21,
+            "maxHp": 21,
+            "level": 1,
+            "experience": 0
+          },
+          {
+            "slot": 3,
+            "id": 1,
+            "hp": 99,
+            "maxHp": 99,
+            "level": 1,
+            "experience": 0
+          },
+          {
+            "slot": 4,
+            "id": 1,
+            "hp": 34,
+            "maxHp": 65,
+            "level": 8,
+            "experience": 110
+          }
+        ],
+        "finalInventory": [],
+        "finalRng": 5376,
+        "flags": [
+          517,
+          525
+        ],
+        "settlement": {
+          "sceneId": 202,
+          "encounterId": 1,
+          "initialCursor": 5268,
+          "outcome": 2,
+          "actions": 6,
+          "rngCursor": 5376,
+          "party": [
+            {
+              "sourceSlot": 0,
+              "entityId": 435,
+              "eligible": false,
+              "hp": 0,
+              "maxHp": 19
+            },
+            {
+              "sourceSlot": 1,
+              "entityId": 0,
+              "eligible": false,
+              "hp": 21,
+              "maxHp": 21
+            },
+            {
+              "sourceSlot": 2,
+              "entityId": 0,
+              "eligible": false,
+              "hp": 21,
+              "maxHp": 21
+            },
+            {
+              "sourceSlot": 3,
+              "entityId": 0,
+              "eligible": false,
+              "hp": 99,
+              "maxHp": 99
+            },
+            {
+              "sourceSlot": 4,
+              "entityId": 1,
+              "eligible": true,
+              "hp": 34,
+              "maxHp": 65,
+              "growth": {
+                "levelBefore": 8,
+                "levelAfter": 8,
+                "experienceBefore": 106,
+                "experienceAfter": 110,
+                "hpIncrease": 0,
+                "mpIncrease": 0,
+                "attackIncrease": 0,
+                "defenseIncrease": 0,
+                "rateIncrease": 0,
+                "learning": [],
+                "complete": true
+              }
+            }
+          ],
+          "enemyReset": [
+            {
+              "entityId": 465,
+              "sceneEntityIndex": 48,
+              "hpBefore": 0,
+              "hpAfter": 20,
+              "type3OnVictory": true
+            },
+            {
+              "entityId": 466,
+              "sceneEntityIndex": 49,
+              "hpBefore": 0,
+              "hpAfter": 15,
+              "type3OnVictory": true
+            }
+          ],
+          "reward": {
+            "money": 20,
+            "totalExperience": 4,
+            "experiencePerSurvivor": 4,
+            "creativePoints": 3,
+            "survivors": 1
+          },
+          "inventoryAfter": []
+        },
+        "commit": true
+      },
+      "actedAtZero": 0
+    },
+    {
+      "weakSlot": 4,
+      "first": {
+        "encounter": 2,
+        "initialRng": 5052,
+        "initialized": [
+          {
+            "key": "P0",
+            "id": 435,
+            "sourceSlot": 0,
+            "hp": 55,
+            "maxHp": 55,
+            "flags": 2147483648,
+            "gauge": 569,
+            "eligible": true
+          },
+          {
+            "key": "P1",
+            "id": 0,
+            "sourceSlot": 1,
+            "hp": 21,
+            "maxHp": 21,
+            "flags": 0,
+            "gauge": 511,
+            "eligible": false
+          },
+          {
+            "key": "P2",
+            "id": 1,
+            "sourceSlot": 4,
+            "hp": 1,
+            "maxHp": 21,
+            "flags": 2147483648,
+            "gauge": 651,
+            "eligible": true
+          },
+          {
+            "key": "P3",
+            "id": 0,
+            "sourceSlot": 2,
+            "hp": 21,
+            "maxHp": 21,
+            "flags": 0,
+            "gauge": 666,
+            "eligible": false
+          },
+          {
+            "key": "P4",
+            "id": 0,
+            "sourceSlot": 3,
+            "hp": 99,
+            "maxHp": 99,
+            "flags": 0,
+            "gauge": 763,
+            "eligible": false
+          }
+        ],
+        "initialization": [
+          {
+            "key": "P0",
+            "entityId": 435,
+            "gauge": 569,
+            "draw": {
+              "cursor": 5052,
+              "word": 371825,
+              "divisor": 499,
+              "remainder": 70,
+              "nextCursor": 5056
+            }
+          },
+          {
+            "key": "P1",
+            "entityId": 0,
+            "gauge": 511,
+            "draw": {
+              "cursor": 5056,
+              "word": 89832,
+              "divisor": 499,
+              "remainder": 12,
+              "nextCursor": 5060
+            }
+          },
+          {
+            "key": "P2",
+            "entityId": 0,
+            "gauge": 666,
+            "draw": {
+              "cursor": 5060,
+              "word": 16416768,
+              "divisor": 499,
+              "remainder": 167,
+              "nextCursor": 5064
+            }
+          },
+          {
+            "key": "P3",
+            "entityId": 0,
+            "gauge": 763,
+            "draw": {
+              "cursor": 5064,
+              "word": 2425363317,
+              "divisor": 499,
+              "remainder": 264,
+              "nextCursor": 5068
+            }
+          },
+          {
+            "key": "P4",
+            "entityId": 1,
+            "gauge": 651,
+            "draw": {
+              "cursor": 5068,
+              "word": 3146354832,
+              "divisor": 499,
+              "remainder": 152,
+              "nextCursor": 5072
+            }
+          },
+          {
+            "key": "E0",
+            "entityId": 562,
+            "gauge": 617,
+            "draw": {
+              "cursor": 5072,
+              "word": 375865,
+              "divisor": 499,
+              "remainder": 118,
+              "nextCursor": 5076
+            }
+          },
+          {
+            "key": "E1",
+            "entityId": 545,
+            "gauge": 750,
+            "draw": {
+              "cursor": 5076,
+              "word": 3262753667,
+              "divisor": 499,
+              "remainder": 251,
+              "nextCursor": 5080
+            }
+          }
+        ],
+        "actions": 26,
+        "ticks": 2486,
+        "outcome": 2,
+        "history": [
+          {
+            "source": "P2",
+            "target": "E1",
+            "sourceHp": 1,
+            "targetHp": 40,
+            "kind": "damage",
+            "amount": 1,
+            "lethal": false,
+            "rng": 5092
+          },
+          {
+            "source": "E1",
+            "target": "P0",
+            "sourceHp": 39,
+            "targetHp": 55,
+            "kind": "damage",
+            "amount": 1,
+            "lethal": false,
+            "rng": 5108
+          },
+          {
+            "source": "P0",
+            "target": "E1",
+            "sourceHp": 54,
+            "targetHp": 39,
+            "kind": "damage",
+            "amount": 9,
+            "lethal": false,
+            "rng": 5120
+          },
+          {
+            "source": "E0",
+            "target": "P2",
+            "sourceHp": 45,
+            "targetHp": 1,
+            "kind": "damage",
+            "amount": 9,
+            "lethal": true,
+            "rng": 5136
+          },
+          {
+            "source": "P0",
+            "target": "E1",
+            "sourceHp": 54,
+            "targetHp": 30,
+            "kind": "damage",
+            "amount": 6,
+            "lethal": false,
+            "rng": 5148
+          },
+          {
+            "source": "E1",
+            "target": "P0",
+            "sourceHp": 24,
+            "targetHp": 54,
+            "kind": "damage",
+            "amount": 4,
+            "lethal": false,
+            "rng": 5164
+          },
+          {
+            "source": "E0",
+            "target": "P0",
+            "sourceHp": 45,
+            "targetHp": 50,
+            "kind": "damage",
+            "amount": 3,
+            "lethal": false,
+            "rng": 5180
+          },
+          {
+            "source": "P0",
+            "target": "E1",
+            "sourceHp": 47,
+            "targetHp": 24,
+            "kind": "damage",
+            "amount": 9,
+            "lethal": false,
+            "rng": 5192
+          },
+          {
+            "source": "P0",
+            "target": "E1",
+            "sourceHp": 47,
+            "targetHp": 15,
+            "kind": "miss",
+            "amount": 0,
+            "lethal": false,
+            "rng": 5200
+          },
+          {
+            "source": "E1",
+            "target": "P0",
+            "sourceHp": 15,
+            "targetHp": 47,
+            "kind": "damage",
+            "amount": 4,
+            "lethal": false,
+            "rng": 5216
+          },
+          {
+            "source": "E0",
+            "target": "P0",
+            "sourceHp": 45,
+            "targetHp": 43,
+            "kind": "damage",
+            "amount": 3,
+            "lethal": false,
+            "rng": 5232
+          },
+          {
+            "source": "P0",
+            "target": "E1",
+            "sourceHp": 40,
+            "targetHp": 15,
+            "kind": "damage",
+            "amount": 7,
+            "lethal": false,
+            "rng": 5244
+          },
+          {
+            "source": "E1",
+            "target": "P0",
+            "sourceHp": 8,
+            "targetHp": 40,
+            "kind": "damage",
+            "amount": 4,
+            "lethal": false,
+            "rng": 5264
+          },
+          {
+            "source": "P0",
+            "target": "E1",
+            "sourceHp": 36,
+            "targetHp": 8,
+            "kind": "damage",
+            "amount": 11,
+            "lethal": true,
+            "rng": 5276
+          },
+          {
+            "source": "E0",
+            "target": "P0",
+            "sourceHp": 45,
+            "targetHp": 36,
+            "kind": "damage",
+            "amount": 13,
+            "lethal": false,
+            "rng": 5296
+          },
+          {
+            "source": "P0",
+            "target": "E0",
+            "sourceHp": 23,
+            "targetHp": 45,
+            "kind": "damage",
+            "amount": 13,
+            "lethal": false,
+            "rng": 5308
+          },
+          {
+            "source": "E0",
+            "target": "P0",
+            "sourceHp": 32,
+            "targetHp": 23,
+            "kind": "damage",
+            "amount": 14,
+            "lethal": false,
+            "rng": 5328
+          },
+          {
+            "source": "P0",
+            "target": "E0",
+            "sourceHp": 9,
+            "targetHp": 32,
+            "kind": "damage",
+            "amount": 12,
+            "lethal": false,
+            "rng": 5340
+          },
+          {
+            "source": "P0",
+            "target": "E0",
+            "sourceHp": 9,
+            "targetHp": 20,
+            "kind": "damage",
+            "amount": 10,
+            "lethal": false,
+            "rng": 5352
+          },
+          {
+            "source": "E0",
+            "target": "E0",
+            "sourceHp": 10,
+            "targetHp": 43,
+            "kind": "heal",
+            "amount": 33,
+            "lethal": false,
+            "rng": 5364
+          },
+          {
+            "source": "P0",
+            "target": "E0",
+            "sourceHp": 9,
+            "targetHp": 43,
+            "kind": "damage",
+            "amount": 11,
+            "lethal": false,
+            "rng": 5376
+          },
+          {
+            "source": "P0",
+            "target": "E0",
+            "sourceHp": 9,
+            "targetHp": 32,
+            "kind": "damage",
+            "amount": 9,
+            "lethal": false,
+            "rng": 5388
+          },
+          {
+            "source": "E0",
+            "target": "P0",
+            "sourceHp": 23,
+            "targetHp": 9,
+            "kind": "damage",
+            "amount": 6,
+            "lethal": false,
+            "rng": 5408
+          },
+          {
+            "source": "P0",
+            "target": "E0",
+            "sourceHp": 3,
+            "targetHp": 23,
+            "kind": "damage",
+            "amount": 10,
+            "lethal": false,
+            "rng": 5420
+          },
+          {
+            "source": "E0",
+            "target": "P0",
+            "sourceHp": 13,
+            "targetHp": 3,
+            "kind": "miss",
+            "amount": 0,
+            "lethal": false,
+            "rng": 5436
+          },
+          {
+            "source": "P0",
+            "target": "E0",
+            "sourceHp": 3,
+            "targetHp": 13,
+            "kind": "damage",
+            "amount": 24,
+            "lethal": true,
+            "rng": 5448
+          }
+        ],
+        "firstDefeat": {
+          "key": "P2",
+          "id": 1,
+          "sourceSlot": 4,
+          "hp": 0,
+          "maxHp": 21,
+          "flags": 2147483652,
+          "gauge": 0,
+          "eligible": false
+        },
+        "finalParty": [
+          {
+            "slot": 0,
+            "id": 435,
+            "hp": 3,
+            "maxHp": 55,
+            "level": 8,
+            "experience": 106
+          },
+          {
+            "slot": 1,
+            "id": 1651,
+            "hp": 21,
+            "maxHp": 21,
+            "level": 1,
+            "experience": 0
+          },
+          {
+            "slot": 2,
+            "id": 482,
+            "hp": 21,
+            "maxHp": 21,
+            "level": 1,
+            "experience": 0
+          },
+          {
+            "slot": 3,
+            "id": 1,
+            "hp": 99,
+            "maxHp": 99,
+            "level": 1,
+            "experience": 0
+          },
+          {
+            "slot": 4,
+            "id": 1,
+            "hp": 0,
+            "maxHp": 21,
+            "level": 1,
+            "experience": 0
+          }
+        ],
+        "finalInventory": [],
+        "finalRng": 5448,
+        "flags": [
+          517
+        ],
+        "settlement": {
+          "sceneId": 202,
+          "encounterId": 2,
+          "initialCursor": 5052,
+          "outcome": 2,
+          "actions": 26,
+          "rngCursor": 5448,
+          "party": [
+            {
+              "sourceSlot": 0,
+              "entityId": 435,
+              "eligible": true,
+              "hp": 3,
+              "maxHp": 55,
+              "growth": {
+                "levelBefore": 8,
+                "levelAfter": 8,
+                "experienceBefore": 90,
+                "experienceAfter": 106,
+                "hpIncrease": 0,
+                "mpIncrease": 0,
+                "attackIncrease": 0,
+                "defenseIncrease": 0,
+                "rateIncrease": 0,
+                "learning": [],
+                "complete": true
+              }
+            },
+            {
+              "sourceSlot": 1,
+              "entityId": 0,
+              "eligible": false,
+              "hp": 21,
+              "maxHp": 21
+            },
+            {
+              "sourceSlot": 2,
+              "entityId": 0,
+              "eligible": false,
+              "hp": 21,
+              "maxHp": 21
+            },
+            {
+              "sourceSlot": 3,
+              "entityId": 0,
+              "eligible": false,
+              "hp": 99,
+              "maxHp": 99
+            },
+            {
+              "sourceSlot": 4,
+              "entityId": 1,
+              "eligible": false,
+              "hp": 0,
+              "maxHp": 21
+            }
+          ],
+          "enemyReset": [
+            {
+              "entityId": 562,
+              "sceneEntityIndex": 52,
+              "hpBefore": 0,
+              "hpAfter": 45,
+              "type3OnVictory": true
+            },
+            {
+              "entityId": 545,
+              "sceneEntityIndex": 53,
+              "hpBefore": 0,
+              "hpAfter": 40,
+              "type3OnVictory": true
+            }
+          ],
+          "reward": {
+            "money": 20,
+            "totalExperience": 16,
+            "experiencePerSurvivor": 16,
+            "creativePoints": 6,
+            "survivors": 1
+          },
+          "inventoryAfter": []
+        },
+        "commit": true
+      },
+      "second": {
+        "encounter": 1,
+        "initialRng": 5448,
+        "initialized": [
+          {
+            "key": "P0",
+            "id": 435,
+            "sourceSlot": 0,
+            "hp": 3,
+            "maxHp": 55,
+            "flags": 2147483648,
+            "gauge": 739,
+            "eligible": true
+          },
+          {
+            "key": "P1",
+            "id": 0,
+            "sourceSlot": 1,
+            "hp": 21,
+            "maxHp": 21,
+            "flags": 0,
+            "gauge": 570,
+            "eligible": false
+          },
+          {
+            "key": "P2",
+            "id": 1,
+            "sourceSlot": 4,
+            "hp": 0,
+            "maxHp": 21,
+            "flags": 2147483648,
+            "gauge": 632,
+            "eligible": true
+          },
+          {
+            "key": "P3",
+            "id": 0,
+            "sourceSlot": 2,
+            "hp": 21,
+            "maxHp": 21,
+            "flags": 0,
+            "gauge": 870,
+            "eligible": false
+          },
+          {
+            "key": "P4",
+            "id": 0,
+            "sourceSlot": 3,
+            "hp": 99,
+            "maxHp": 99,
+            "flags": 0,
+            "gauge": 644,
+            "eligible": false
+          }
+        ],
+        "initialization": [
+          {
+            "key": "P0",
+            "entityId": 435,
+            "gauge": 739,
+            "draw": {
+              "cursor": 5448,
+              "word": 2575534848,
+              "divisor": 499,
+              "remainder": 240,
+              "nextCursor": 5452
+            }
+          },
+          {
+            "key": "P1",
+            "entityId": 0,
+            "gauge": 570,
+            "draw": {
+              "cursor": 5452,
+              "word": 2734687735,
+              "divisor": 499,
+              "remainder": 71,
+              "nextCursor": 5456
+            }
+          },
+          {
+            "key": "P2",
+            "entityId": 0,
+            "gauge": 870,
+            "draw": {
+              "cursor": 5456,
+              "word": 336697,
+              "divisor": 499,
+              "remainder": 371,
+              "nextCursor": 5460
+            }
+          },
+          {
+            "key": "P3",
+            "entityId": 0,
+            "gauge": 644,
+            "draw": {
+              "cursor": 5460,
+              "word": 591209856,
+              "divisor": 499,
+              "remainder": 145,
+              "nextCursor": 5464
+            }
+          },
+          {
+            "key": "P4",
+            "entityId": 1,
+            "gauge": 632,
+            "draw": {
+              "cursor": 5464,
+              "word": 2432565253,
+              "divisor": 499,
+              "remainder": 133,
+              "nextCursor": 5468
+            }
+          },
+          {
+            "key": "E0",
+            "entityId": 465,
+            "gauge": 666,
+            "draw": {
+              "cursor": 5468,
+              "word": 1398247568,
+              "divisor": 499,
+              "remainder": 167,
+              "nextCursor": 5472
+            }
+          },
+          {
+            "key": "E1",
+            "entityId": 466,
+            "gauge": 635,
+            "draw": {
+              "cursor": 5472,
+              "word": 486793099,
+              "divisor": 499,
+              "remainder": 136,
+              "nextCursor": 5476
+            }
+          }
+        ],
+        "actions": 9,
+        "ticks": 777,
+        "outcome": 1,
+        "history": [
+          {
+            "source": "P0",
+            "target": "E1",
+            "sourceHp": 3,
+            "targetHp": 15,
+            "kind": "miss",
+            "amount": 0,
+            "lethal": false,
+            "rng": 5484
+          },
+          {
+            "source": "P2",
+            "target": "E1",
+            "sourceHp": 0,
+            "targetHp": 15,
+            "kind": "damage",
+            "amount": 7,
+            "lethal": false,
+            "rng": 5496
+          },
+          {
+            "source": "E0",
+            "target": "P2",
+            "sourceHp": 20,
+            "targetHp": 0,
+            "kind": "damage",
+            "amount": 1,
+            "lethal": true,
+            "rng": 5512
+          },
+          {
+            "source": "E1",
+            "target": "P0",
+            "sourceHp": 8,
+            "targetHp": 3,
+            "kind": "damage",
+            "amount": 1,
+            "lethal": false,
+            "rng": 5532
+          },
+          {
+            "source": "P0",
+            "target": "E1",
+            "sourceHp": 2,
+            "targetHp": 8,
+            "kind": "miss",
+            "amount": 0,
+            "lethal": false,
+            "rng": 5540
+          },
+          {
+            "source": "E0",
+            "target": "P0",
+            "sourceHp": 20,
+            "targetHp": 2,
+            "kind": "damage",
+            "amount": 1,
+            "lethal": false,
+            "rng": 5556
+          },
+          {
+            "source": "P0",
+            "target": "E1",
+            "sourceHp": 1,
+            "targetHp": 8,
+            "kind": "damage",
+            "amount": 13,
+            "lethal": true,
+            "rng": 5568
+          },
+          {
+            "source": "P0",
+            "target": "E0",
+            "sourceHp": 1,
+            "targetHp": 20,
+            "kind": "damage",
+            "amount": 17,
+            "lethal": false,
+            "rng": 5580
+          },
+          {
+            "source": "E0",
+            "target": "P0",
+            "sourceHp": 3,
+            "targetHp": 1,
+            "kind": "damage",
+            "amount": 2,
+            "lethal": true,
+            "rng": 5600
+          }
+        ],
+        "firstDefeat": {
+          "key": "P2",
+          "id": 1,
+          "sourceSlot": 4,
+          "hp": 0,
+          "maxHp": 21,
+          "flags": 2147483652,
+          "gauge": 0,
+          "eligible": false
+        },
+        "finalParty": [
+          {
+            "slot": 0,
+            "id": 435,
+            "hp": 0,
+            "maxHp": 55,
+            "level": 8,
+            "experience": 106
+          },
+          {
+            "slot": 1,
+            "id": 1651,
+            "hp": 21,
+            "maxHp": 21,
+            "level": 1,
+            "experience": 0
+          },
+          {
+            "slot": 2,
+            "id": 482,
+            "hp": 21,
+            "maxHp": 21,
+            "level": 1,
+            "experience": 0
+          },
+          {
+            "slot": 3,
+            "id": 1,
+            "hp": 99,
+            "maxHp": 99,
+            "level": 1,
+            "experience": 0
+          },
+          {
+            "slot": 4,
+            "id": 1,
+            "hp": 0,
+            "maxHp": 21,
+            "level": 1,
+            "experience": 0
+          }
+        ],
+        "finalInventory": [],
+        "finalRng": 5600,
+        "flags": [
+          517,
+          525
+        ],
+        "settlement": {
+          "sceneId": 202,
+          "encounterId": 1,
+          "initialCursor": 5448,
+          "outcome": 1,
+          "actions": 9,
+          "rngCursor": 5600,
+          "party": [
+            {
+              "sourceSlot": 0,
+              "entityId": 435,
+              "eligible": false,
+              "hp": 0,
+              "maxHp": 55
+            },
+            {
+              "sourceSlot": 1,
+              "entityId": 0,
+              "eligible": false,
+              "hp": 21,
+              "maxHp": 21
+            },
+            {
+              "sourceSlot": 2,
+              "entityId": 0,
+              "eligible": false,
+              "hp": 21,
+              "maxHp": 21
+            },
+            {
+              "sourceSlot": 3,
+              "entityId": 0,
+              "eligible": false,
+              "hp": 99,
+              "maxHp": 99
+            },
+            {
+              "sourceSlot": 4,
+              "entityId": 1,
+              "eligible": false,
+              "hp": 0,
+              "maxHp": 21
+            }
+          ],
+          "enemyReset": [
+            {
+              "entityId": 465,
+              "sceneEntityIndex": 48,
+              "hpBefore": 3,
+              "hpAfter": 20,
+              "type3OnVictory": false
+            },
+            {
+              "entityId": 466,
+              "sceneEntityIndex": 49,
+              "hpBefore": 0,
+              "hpAfter": 15,
+              "type3OnVictory": false
+            }
+          ],
+          "defeatGeometry": [
+            {
+              "sourceSlot": 0,
+              "entityId": 435,
+              "entityType": 17,
+              "flags": 2147483652,
+              "positionOffset": 20400
+            },
+            {
+              "sourceSlot": 1,
+              "entityId": 0,
+              "entityType": 3,
+              "flags": 0,
+              "positionOffset": 18528
+            },
+            {
+              "sourceSlot": 2,
+              "entityId": 0,
+              "entityType": 3,
+              "flags": 0,
+              "positionOffset": 22272
+            },
+            {
+              "sourceSlot": 3,
+              "entityId": 0,
+              "entityType": 3,
+              "flags": 0,
+              "positionOffset": 26016
+            },
+            {
+              "sourceSlot": 4,
+              "entityId": 1,
+              "entityType": 0,
+              "flags": 2147483652,
+              "positionOffset": 24156
+            }
+          ],
+          "inventoryAfter": []
+        },
+        "commit": true
+      },
+      "actedAtZero": 1
+    }
+  ],
+  "revivals": [
+    {
+      "item": 263,
+      "weakSlot": 0,
+      "encounter": 2,
+      "initialRng": 5052,
+      "initialized": [
+        {
+          "key": "P0",
+          "id": 435,
+          "sourceSlot": 0,
+          "hp": 1,
+          "maxHp": 19,
+          "flags": 2147483648,
+          "gauge": 569,
+          "eligible": true
+        },
+        {
+          "key": "P1",
+          "id": 0,
+          "sourceSlot": 1,
+          "hp": 21,
+          "maxHp": 21,
+          "flags": 0,
+          "gauge": 511,
+          "eligible": false
+        },
+        {
+          "key": "P2",
+          "id": 1,
+          "sourceSlot": 4,
+          "hp": 65,
+          "maxHp": 65,
+          "flags": 2147483648,
+          "gauge": 651,
+          "eligible": true
+        },
+        {
+          "key": "P3",
+          "id": 0,
+          "sourceSlot": 2,
+          "hp": 21,
+          "maxHp": 21,
+          "flags": 0,
+          "gauge": 666,
+          "eligible": false
+        },
+        {
+          "key": "P4",
+          "id": 0,
+          "sourceSlot": 3,
+          "hp": 99,
+          "maxHp": 99,
+          "flags": 0,
+          "gauge": 763,
+          "eligible": false
+        }
+      ],
+      "initialization": [
+        {
+          "key": "P0",
+          "entityId": 435,
+          "gauge": 569,
+          "draw": {
+            "cursor": 5052,
+            "word": 371825,
+            "divisor": 499,
+            "remainder": 70,
+            "nextCursor": 5056
+          }
+        },
+        {
+          "key": "P1",
+          "entityId": 0,
+          "gauge": 511,
+          "draw": {
+            "cursor": 5056,
+            "word": 89832,
+            "divisor": 499,
+            "remainder": 12,
+            "nextCursor": 5060
+          }
+        },
+        {
+          "key": "P2",
+          "entityId": 0,
+          "gauge": 666,
+          "draw": {
+            "cursor": 5060,
+            "word": 16416768,
+            "divisor": 499,
+            "remainder": 167,
+            "nextCursor": 5064
+          }
+        },
+        {
+          "key": "P3",
+          "entityId": 0,
+          "gauge": 763,
+          "draw": {
+            "cursor": 5064,
+            "word": 2425363317,
+            "divisor": 499,
+            "remainder": 264,
+            "nextCursor": 5068
+          }
+        },
+        {
+          "key": "P4",
+          "entityId": 1,
+          "gauge": 651,
+          "draw": {
+            "cursor": 5068,
+            "word": 3146354832,
+            "divisor": 499,
+            "remainder": 152,
+            "nextCursor": 5072
+          }
+        },
+        {
+          "key": "E0",
+          "entityId": 562,
+          "gauge": 617,
+          "draw": {
+            "cursor": 5072,
+            "word": 375865,
+            "divisor": 499,
+            "remainder": 118,
+            "nextCursor": 5076
+          }
+        },
+        {
+          "key": "E1",
+          "entityId": 545,
+          "gauge": 750,
+          "draw": {
+            "cursor": 5076,
+            "word": 3262753667,
+            "divisor": 499,
+            "remainder": 251,
+            "nextCursor": 5080
+          }
+        }
+      ],
+      "actions": 16,
+      "ticks": 1060,
+      "outcome": 2,
+      "history": [
+        {
+          "source": "P2",
+          "target": "E1",
+          "sourceHp": 65,
+          "targetHp": 40,
+          "kind": "damage",
+          "amount": 11,
+          "lethal": false,
+          "rng": 5092
+        },
+        {
+          "source": "E1",
+          "target": "P0",
+          "sourceHp": 29,
+          "targetHp": 1,
+          "kind": "damage",
+          "amount": 7,
+          "lethal": true,
+          "rng": 5108
+        },
+        {
+          "source": "E0",
+          "target": "P2",
+          "sourceHp": 45,
+          "targetHp": 65,
+          "kind": "damage",
+          "amount": 11,
+          "lethal": false,
+          "rng": 5128
+        },
+        {
+          "source": "P2",
+          "target": "P0",
+          "sourceHp": 54,
+          "targetHp": 19,
+          "kind": "heal",
+          "amount": 305,
+          "lethal": false,
+          "revived": true,
+          "rng": 5132
+        },
+        {
+          "source": "P2",
+          "target": "E1",
+          "sourceHp": 54,
+          "targetHp": 29,
+          "kind": "damage",
+          "amount": 11,
+          "lethal": false,
+          "rng": 5144
+        },
+        {
+          "source": "E1",
+          "target": "P2",
+          "sourceHp": 18,
+          "targetHp": 54,
+          "kind": "damage",
+          "amount": 2,
+          "lethal": false,
+          "rng": 5160
+        },
+        {
+          "source": "P0",
+          "target": "E1",
+          "sourceHp": 19,
+          "targetHp": 18,
+          "kind": "damage",
+          "amount": 2,
+          "lethal": false,
+          "rng": 5172
+        },
+        {
+          "source": "E0",
+          "target": "P0",
+          "sourceHp": 45,
+          "targetHp": 19,
+          "kind": "damage",
+          "amount": 11,
+          "lethal": false,
+          "rng": 5188
+        },
+        {
+          "source": "P2",
+          "target": "E1",
+          "sourceHp": 52,
+          "targetHp": 16,
+          "kind": "damage",
+          "amount": 11,
+          "lethal": false,
+          "rng": 5200
+        },
+        {
+          "source": "P0",
+          "target": "E1",
+          "sourceHp": 8,
+          "targetHp": 5,
+          "kind": "miss",
+          "amount": 0,
+          "lethal": false,
+          "rng": 5208
+        },
+        {
+          "source": "P2",
+          "target": "E1",
+          "sourceHp": 52,
+          "targetHp": 5,
+          "kind": "damage",
+          "amount": 13,
+          "lethal": true,
+          "rng": 5220
+        },
+        {
+          "source": "E0",
+          "target": "P2",
+          "sourceHp": 45,
+          "targetHp": 52,
+          "kind": "damage",
+          "amount": 4,
+          "lethal": false,
+          "rng": 5236
+        },
+        {
+          "source": "P0",
+          "target": "E0",
+          "sourceHp": 8,
+          "targetHp": 45,
+          "kind": "damage",
+          "amount": 1,
+          "lethal": false,
+          "rng": 5248
+        },
+        {
+          "source": "P2",
+          "target": "E0",
+          "sourceHp": 48,
+          "targetHp": 44,
+          "kind": "damage",
+          "amount": 37,
+          "lethal": false,
+          "rng": 5260
+        },
+        {
+          "source": "P0",
+          "target": "E0",
+          "sourceHp": 8,
+          "targetHp": 7,
+          "kind": "damage",
+          "amount": 1,
+          "lethal": false,
+          "rng": 5272
+        },
+        {
+          "source": "P2",
+          "target": "E0",
+          "sourceHp": 48,
+          "targetHp": 6,
+          "kind": "damage",
+          "amount": 18,
+          "lethal": true,
+          "rng": 5284
+        }
+      ],
+      "firstDefeat": {
+        "key": "P0",
+        "id": 435,
+        "sourceSlot": 0,
+        "hp": 0,
+        "maxHp": 19,
+        "flags": 2147483652,
+        "gauge": 0,
+        "eligible": false
+      },
+      "revival": {
+        "item": 263,
+        "action": 142,
+        "source": {
+          "key": "P2",
+          "id": 1,
+          "sourceSlot": 4,
+          "hp": 54,
+          "maxHp": 65,
+          "flags": 2147483648,
+          "gauge": 999,
+          "eligible": true
+        },
+        "before": {
+          "key": "P0",
+          "id": 435,
+          "sourceSlot": 0,
+          "hp": 0,
+          "maxHp": 19,
+          "flags": 2147483652,
+          "gauge": 0,
+          "eligible": false
+        },
+        "amount": 305,
+        "hp": 19,
+        "random": [
+          {
+            "cursor": 5128,
+            "word": 2341507216,
+            "divisor": 6,
+            "remainder": 4,
+            "nextCursor": 5132
+          }
+        ],
+        "stock": {
+          "itemId": 263,
+          "name": "萬用急救箱",
+          "actionId": 142,
+          "before": 1,
+          "after": 0
+        },
+        "bandageRejected": true,
+        "emptySlotRejected": true
+      },
+      "finalParty": [
+        {
+          "slot": 0,
+          "id": 435,
+          "hp": 21,
+          "maxHp": 21,
+          "level": 2,
+          "experience": 8
+        },
+        {
+          "slot": 1,
+          "id": 1651,
+          "hp": 21,
+          "maxHp": 21,
+          "level": 1,
+          "experience": 0
+        },
+        {
+          "slot": 2,
+          "id": 482,
+          "hp": 21,
+          "maxHp": 21,
+          "level": 1,
+          "experience": 0
+        },
+        {
+          "slot": 3,
+          "id": 1,
+          "hp": 99,
+          "maxHp": 99,
+          "level": 1,
+          "experience": 0
+        },
+        {
+          "slot": 4,
+          "id": 1,
+          "hp": 48,
+          "maxHp": 65,
+          "level": 8,
+          "experience": 98
+        }
+      ],
+      "finalInventory": [
+        {
+          "id": 331,
+          "count": 1
+        }
+      ],
+      "finalRng": 5284,
+      "flags": [
+        517
+      ],
+      "settlement": {
+        "sceneId": 202,
+        "encounterId": 2,
+        "initialCursor": 5052,
+        "outcome": 2,
+        "actions": 16,
+        "rngCursor": 5284,
+        "party": [
+          {
+            "sourceSlot": 0,
+            "entityId": 435,
+            "eligible": true,
+            "hp": 8,
+            "maxHp": 19,
+            "growth": {
+              "levelBefore": 1,
+              "levelAfter": 2,
+              "experienceBefore": 0,
+              "experienceAfter": 8,
+              "hpIncrease": 2,
+              "mpIncrease": 0,
+              "attackIncrease": 1,
+              "defenseIncrease": 0,
+              "rateIncrease": 0,
+              "learning": [],
+              "complete": true
+            }
+          },
+          {
+            "sourceSlot": 1,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 21,
+            "maxHp": 21
+          },
+          {
+            "sourceSlot": 2,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 21,
+            "maxHp": 21
+          },
+          {
+            "sourceSlot": 3,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 99,
+            "maxHp": 99
+          },
+          {
+            "sourceSlot": 4,
+            "entityId": 1,
+            "eligible": true,
+            "hp": 48,
+            "maxHp": 65,
+            "growth": {
+              "levelBefore": 8,
+              "levelAfter": 8,
+              "experienceBefore": 90,
+              "experienceAfter": 98,
+              "hpIncrease": 0,
+              "mpIncrease": 0,
+              "attackIncrease": 0,
+              "defenseIncrease": 0,
+              "rateIncrease": 0,
+              "learning": [],
+              "complete": true
+            }
+          }
+        ],
+        "enemyReset": [
+          {
+            "entityId": 562,
+            "sceneEntityIndex": 52,
+            "hpBefore": 0,
+            "hpAfter": 45,
+            "type3OnVictory": true
+          },
+          {
+            "entityId": 545,
+            "sceneEntityIndex": 53,
+            "hpBefore": 0,
+            "hpAfter": 40,
+            "type3OnVictory": true
+          }
+        ],
+        "reward": {
+          "money": 20,
+          "totalExperience": 16,
+          "experiencePerSurvivor": 8,
+          "creativePoints": 6,
+          "survivors": 2
+        },
+        "inventoryAfter": [
+          {
+            "id": 331,
+            "count": 1
+          }
+        ]
+      },
+      "commit": true
+    },
+    {
+      "item": 323,
+      "weakSlot": 0,
+      "encounter": 2,
+      "initialRng": 5052,
+      "initialized": [
+        {
+          "key": "P0",
+          "id": 435,
+          "sourceSlot": 0,
+          "hp": 1,
+          "maxHp": 19,
+          "flags": 2147483648,
+          "gauge": 569,
+          "eligible": true
+        },
+        {
+          "key": "P1",
+          "id": 0,
+          "sourceSlot": 1,
+          "hp": 21,
+          "maxHp": 21,
+          "flags": 0,
+          "gauge": 511,
+          "eligible": false
+        },
+        {
+          "key": "P2",
+          "id": 1,
+          "sourceSlot": 4,
+          "hp": 65,
+          "maxHp": 65,
+          "flags": 2147483648,
+          "gauge": 651,
+          "eligible": true
+        },
+        {
+          "key": "P3",
+          "id": 0,
+          "sourceSlot": 2,
+          "hp": 21,
+          "maxHp": 21,
+          "flags": 0,
+          "gauge": 666,
+          "eligible": false
+        },
+        {
+          "key": "P4",
+          "id": 0,
+          "sourceSlot": 3,
+          "hp": 99,
+          "maxHp": 99,
+          "flags": 0,
+          "gauge": 763,
+          "eligible": false
+        }
+      ],
+      "initialization": [
+        {
+          "key": "P0",
+          "entityId": 435,
+          "gauge": 569,
+          "draw": {
+            "cursor": 5052,
+            "word": 371825,
+            "divisor": 499,
+            "remainder": 70,
+            "nextCursor": 5056
+          }
+        },
+        {
+          "key": "P1",
+          "entityId": 0,
+          "gauge": 511,
+          "draw": {
+            "cursor": 5056,
+            "word": 89832,
+            "divisor": 499,
+            "remainder": 12,
+            "nextCursor": 5060
+          }
+        },
+        {
+          "key": "P2",
+          "entityId": 0,
+          "gauge": 666,
+          "draw": {
+            "cursor": 5060,
+            "word": 16416768,
+            "divisor": 499,
+            "remainder": 167,
+            "nextCursor": 5064
+          }
+        },
+        {
+          "key": "P3",
+          "entityId": 0,
+          "gauge": 763,
+          "draw": {
+            "cursor": 5064,
+            "word": 2425363317,
+            "divisor": 499,
+            "remainder": 264,
+            "nextCursor": 5068
+          }
+        },
+        {
+          "key": "P4",
+          "entityId": 1,
+          "gauge": 651,
+          "draw": {
+            "cursor": 5068,
+            "word": 3146354832,
+            "divisor": 499,
+            "remainder": 152,
+            "nextCursor": 5072
+          }
+        },
+        {
+          "key": "E0",
+          "entityId": 562,
+          "gauge": 617,
+          "draw": {
+            "cursor": 5072,
+            "word": 375865,
+            "divisor": 499,
+            "remainder": 118,
+            "nextCursor": 5076
+          }
+        },
+        {
+          "key": "E1",
+          "entityId": 545,
+          "gauge": 750,
+          "draw": {
+            "cursor": 5076,
+            "word": 3262753667,
+            "divisor": 499,
+            "remainder": 251,
+            "nextCursor": 5080
+          }
+        }
+      ],
+      "actions": 16,
+      "ticks": 1060,
+      "outcome": 2,
+      "history": [
+        {
+          "source": "P2",
+          "target": "E1",
+          "sourceHp": 65,
+          "targetHp": 40,
+          "kind": "damage",
+          "amount": 11,
+          "lethal": false,
+          "rng": 5092
+        },
+        {
+          "source": "E1",
+          "target": "P0",
+          "sourceHp": 29,
+          "targetHp": 1,
+          "kind": "damage",
+          "amount": 7,
+          "lethal": true,
+          "rng": 5108
+        },
+        {
+          "source": "E0",
+          "target": "P2",
+          "sourceHp": 45,
+          "targetHp": 65,
+          "kind": "damage",
+          "amount": 11,
+          "lethal": false,
+          "rng": 5128
+        },
+        {
+          "source": "P2",
+          "target": "P0",
+          "sourceHp": 54,
+          "targetHp": 19,
+          "kind": "heal",
+          "amount": 35,
+          "lethal": false,
+          "revived": true,
+          "rng": 5132
+        },
+        {
+          "source": "P2",
+          "target": "E1",
+          "sourceHp": 54,
+          "targetHp": 29,
+          "kind": "damage",
+          "amount": 11,
+          "lethal": false,
+          "rng": 5144
+        },
+        {
+          "source": "E1",
+          "target": "P2",
+          "sourceHp": 18,
+          "targetHp": 54,
+          "kind": "damage",
+          "amount": 2,
+          "lethal": false,
+          "rng": 5160
+        },
+        {
+          "source": "P0",
+          "target": "E1",
+          "sourceHp": 19,
+          "targetHp": 18,
+          "kind": "damage",
+          "amount": 2,
+          "lethal": false,
+          "rng": 5172
+        },
+        {
+          "source": "E0",
+          "target": "P0",
+          "sourceHp": 45,
+          "targetHp": 19,
+          "kind": "damage",
+          "amount": 11,
+          "lethal": false,
+          "rng": 5188
+        },
+        {
+          "source": "P2",
+          "target": "E1",
+          "sourceHp": 52,
+          "targetHp": 16,
+          "kind": "damage",
+          "amount": 11,
+          "lethal": false,
+          "rng": 5200
+        },
+        {
+          "source": "P0",
+          "target": "E1",
+          "sourceHp": 8,
+          "targetHp": 5,
+          "kind": "miss",
+          "amount": 0,
+          "lethal": false,
+          "rng": 5208
+        },
+        {
+          "source": "P2",
+          "target": "E1",
+          "sourceHp": 52,
+          "targetHp": 5,
+          "kind": "damage",
+          "amount": 13,
+          "lethal": true,
+          "rng": 5220
+        },
+        {
+          "source": "E0",
+          "target": "P2",
+          "sourceHp": 45,
+          "targetHp": 52,
+          "kind": "damage",
+          "amount": 4,
+          "lethal": false,
+          "rng": 5236
+        },
+        {
+          "source": "P0",
+          "target": "E0",
+          "sourceHp": 8,
+          "targetHp": 45,
+          "kind": "damage",
+          "amount": 1,
+          "lethal": false,
+          "rng": 5248
+        },
+        {
+          "source": "P2",
+          "target": "E0",
+          "sourceHp": 48,
+          "targetHp": 44,
+          "kind": "damage",
+          "amount": 37,
+          "lethal": false,
+          "rng": 5260
+        },
+        {
+          "source": "P0",
+          "target": "E0",
+          "sourceHp": 8,
+          "targetHp": 7,
+          "kind": "damage",
+          "amount": 1,
+          "lethal": false,
+          "rng": 5272
+        },
+        {
+          "source": "P2",
+          "target": "E0",
+          "sourceHp": 48,
+          "targetHp": 6,
+          "kind": "damage",
+          "amount": 18,
+          "lethal": true,
+          "rng": 5284
+        }
+      ],
+      "firstDefeat": {
+        "key": "P0",
+        "id": 435,
+        "sourceSlot": 0,
+        "hp": 0,
+        "maxHp": 19,
+        "flags": 2147483652,
+        "gauge": 0,
+        "eligible": false
+      },
+      "revival": {
+        "item": 323,
+        "action": 45,
+        "source": {
+          "key": "P2",
+          "id": 1,
+          "sourceSlot": 4,
+          "hp": 54,
+          "maxHp": 65,
+          "flags": 2147483648,
+          "gauge": 999,
+          "eligible": true
+        },
+        "before": {
+          "key": "P0",
+          "id": 435,
+          "sourceSlot": 0,
+          "hp": 0,
+          "maxHp": 19,
+          "flags": 2147483652,
+          "gauge": 0,
+          "eligible": false
+        },
+        "amount": 35,
+        "hp": 19,
+        "random": [
+          {
+            "cursor": 5128,
+            "word": 2341507216,
+            "divisor": 6,
+            "remainder": 4,
+            "nextCursor": 5132
+          }
+        ],
+        "stock": {
+          "itemId": 323,
+          "name": "蘋果",
+          "actionId": 45,
+          "before": 1,
+          "after": 0
+        },
+        "bandageRejected": true,
+        "emptySlotRejected": true
+      },
+      "finalParty": [
+        {
+          "slot": 0,
+          "id": 435,
+          "hp": 21,
+          "maxHp": 21,
+          "level": 2,
+          "experience": 8
+        },
+        {
+          "slot": 1,
+          "id": 1651,
+          "hp": 21,
+          "maxHp": 21,
+          "level": 1,
+          "experience": 0
+        },
+        {
+          "slot": 2,
+          "id": 482,
+          "hp": 21,
+          "maxHp": 21,
+          "level": 1,
+          "experience": 0
+        },
+        {
+          "slot": 3,
+          "id": 1,
+          "hp": 99,
+          "maxHp": 99,
+          "level": 1,
+          "experience": 0
+        },
+        {
+          "slot": 4,
+          "id": 1,
+          "hp": 48,
+          "maxHp": 65,
+          "level": 8,
+          "experience": 98
+        }
+      ],
+      "finalInventory": [
+        {
+          "id": 331,
+          "count": 1
+        }
+      ],
+      "finalRng": 5284,
+      "flags": [
+        517
+      ],
+      "settlement": {
+        "sceneId": 202,
+        "encounterId": 2,
+        "initialCursor": 5052,
+        "outcome": 2,
+        "actions": 16,
+        "rngCursor": 5284,
+        "party": [
+          {
+            "sourceSlot": 0,
+            "entityId": 435,
+            "eligible": true,
+            "hp": 8,
+            "maxHp": 19,
+            "growth": {
+              "levelBefore": 1,
+              "levelAfter": 2,
+              "experienceBefore": 0,
+              "experienceAfter": 8,
+              "hpIncrease": 2,
+              "mpIncrease": 0,
+              "attackIncrease": 1,
+              "defenseIncrease": 0,
+              "rateIncrease": 0,
+              "learning": [],
+              "complete": true
+            }
+          },
+          {
+            "sourceSlot": 1,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 21,
+            "maxHp": 21
+          },
+          {
+            "sourceSlot": 2,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 21,
+            "maxHp": 21
+          },
+          {
+            "sourceSlot": 3,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 99,
+            "maxHp": 99
+          },
+          {
+            "sourceSlot": 4,
+            "entityId": 1,
+            "eligible": true,
+            "hp": 48,
+            "maxHp": 65,
+            "growth": {
+              "levelBefore": 8,
+              "levelAfter": 8,
+              "experienceBefore": 90,
+              "experienceAfter": 98,
+              "hpIncrease": 0,
+              "mpIncrease": 0,
+              "attackIncrease": 0,
+              "defenseIncrease": 0,
+              "rateIncrease": 0,
+              "learning": [],
+              "complete": true
+            }
+          }
+        ],
+        "enemyReset": [
+          {
+            "entityId": 562,
+            "sceneEntityIndex": 52,
+            "hpBefore": 0,
+            "hpAfter": 45,
+            "type3OnVictory": true
+          },
+          {
+            "entityId": 545,
+            "sceneEntityIndex": 53,
+            "hpBefore": 0,
+            "hpAfter": 40,
+            "type3OnVictory": true
+          }
+        ],
+        "reward": {
+          "money": 20,
+          "totalExperience": 16,
+          "experiencePerSurvivor": 8,
+          "creativePoints": 6,
+          "survivors": 2
+        },
+        "inventoryAfter": [
+          {
+            "id": 331,
+            "count": 1
+          }
+        ]
+      },
+      "commit": true
+    },
+    {
+      "item": 325,
+      "weakSlot": 4,
+      "encounter": 2,
+      "initialRng": 5052,
+      "initialized": [
+        {
+          "key": "P0",
+          "id": 435,
+          "sourceSlot": 0,
+          "hp": 55,
+          "maxHp": 55,
+          "flags": 2147483648,
+          "gauge": 569,
+          "eligible": true
+        },
+        {
+          "key": "P1",
+          "id": 0,
+          "sourceSlot": 1,
+          "hp": 21,
+          "maxHp": 21,
+          "flags": 0,
+          "gauge": 511,
+          "eligible": false
+        },
+        {
+          "key": "P2",
+          "id": 1,
+          "sourceSlot": 4,
+          "hp": 1,
+          "maxHp": 21,
+          "flags": 2147483648,
+          "gauge": 651,
+          "eligible": true
+        },
+        {
+          "key": "P3",
+          "id": 0,
+          "sourceSlot": 2,
+          "hp": 21,
+          "maxHp": 21,
+          "flags": 0,
+          "gauge": 666,
+          "eligible": false
+        },
+        {
+          "key": "P4",
+          "id": 0,
+          "sourceSlot": 3,
+          "hp": 99,
+          "maxHp": 99,
+          "flags": 0,
+          "gauge": 763,
+          "eligible": false
+        }
+      ],
+      "initialization": [
+        {
+          "key": "P0",
+          "entityId": 435,
+          "gauge": 569,
+          "draw": {
+            "cursor": 5052,
+            "word": 371825,
+            "divisor": 499,
+            "remainder": 70,
+            "nextCursor": 5056
+          }
+        },
+        {
+          "key": "P1",
+          "entityId": 0,
+          "gauge": 511,
+          "draw": {
+            "cursor": 5056,
+            "word": 89832,
+            "divisor": 499,
+            "remainder": 12,
+            "nextCursor": 5060
+          }
+        },
+        {
+          "key": "P2",
+          "entityId": 0,
+          "gauge": 666,
+          "draw": {
+            "cursor": 5060,
+            "word": 16416768,
+            "divisor": 499,
+            "remainder": 167,
+            "nextCursor": 5064
+          }
+        },
+        {
+          "key": "P3",
+          "entityId": 0,
+          "gauge": 763,
+          "draw": {
+            "cursor": 5064,
+            "word": 2425363317,
+            "divisor": 499,
+            "remainder": 264,
+            "nextCursor": 5068
+          }
+        },
+        {
+          "key": "P4",
+          "entityId": 1,
+          "gauge": 651,
+          "draw": {
+            "cursor": 5068,
+            "word": 3146354832,
+            "divisor": 499,
+            "remainder": 152,
+            "nextCursor": 5072
+          }
+        },
+        {
+          "key": "E0",
+          "entityId": 562,
+          "gauge": 617,
+          "draw": {
+            "cursor": 5072,
+            "word": 375865,
+            "divisor": 499,
+            "remainder": 118,
+            "nextCursor": 5076
+          }
+        },
+        {
+          "key": "E1",
+          "entityId": 545,
+          "gauge": 750,
+          "draw": {
+            "cursor": 5076,
+            "word": 3262753667,
+            "divisor": 499,
+            "remainder": 251,
+            "nextCursor": 5080
+          }
+        }
+      ],
+      "actions": 29,
+      "ticks": 1886,
+      "outcome": 2,
+      "history": [
+        {
+          "source": "P2",
+          "target": "E1",
+          "sourceHp": 1,
+          "targetHp": 40,
+          "kind": "damage",
+          "amount": 1,
+          "lethal": false,
+          "rng": 5092
+        },
+        {
+          "source": "E1",
+          "target": "P0",
+          "sourceHp": 39,
+          "targetHp": 55,
+          "kind": "damage",
+          "amount": 1,
+          "lethal": false,
+          "rng": 5108
+        },
+        {
+          "source": "P0",
+          "target": "E1",
+          "sourceHp": 54,
+          "targetHp": 39,
+          "kind": "damage",
+          "amount": 9,
+          "lethal": false,
+          "rng": 5120
+        },
+        {
+          "source": "E0",
+          "target": "P2",
+          "sourceHp": 45,
+          "targetHp": 1,
+          "kind": "damage",
+          "amount": 9,
+          "lethal": true,
+          "rng": 5136
+        },
+        {
+          "source": "P0",
+          "target": "P2",
+          "sourceHp": 54,
+          "targetHp": 21,
+          "kind": "heal",
+          "amount": 105,
+          "lethal": false,
+          "revived": true,
+          "rng": 5140
+        },
+        {
+          "source": "E1",
+          "target": "P2",
+          "sourceHp": 30,
+          "targetHp": 21,
+          "kind": "damage",
+          "amount": 3,
+          "lethal": false,
+          "rng": 5156
+        },
+        {
+          "source": "P2",
+          "target": "E1",
+          "sourceHp": 18,
+          "targetHp": 30,
+          "kind": "damage",
+          "amount": 2,
+          "lethal": false,
+          "rng": 5168
+        },
+        {
+          "source": "E0",
+          "target": "P0",
+          "sourceHp": 45,
+          "targetHp": 54,
+          "kind": "damage",
+          "amount": 12,
+          "lethal": false,
+          "rng": 5188
+        },
+        {
+          "source": "P0",
+          "target": "E1",
+          "sourceHp": 42,
+          "targetHp": 28,
+          "kind": "damage",
+          "amount": 6,
+          "lethal": false,
+          "rng": 5200
+        },
+        {
+          "source": "P2",
+          "target": "E1",
+          "sourceHp": 18,
+          "targetHp": 22,
+          "kind": "miss",
+          "amount": 0,
+          "lethal": false,
+          "rng": 5208
+        },
+        {
+          "source": "P0",
+          "target": "E1",
+          "sourceHp": 42,
+          "targetHp": 22,
+          "kind": "damage",
+          "amount": 8,
+          "lethal": false,
+          "rng": 5220
+        },
+        {
+          "source": "E1",
+          "target": "P2",
+          "sourceHp": 14,
+          "targetHp": 18,
+          "kind": "damage",
+          "amount": 6,
+          "lethal": false,
+          "rng": 5236
+        },
+        {
+          "source": "P2",
+          "target": "E1",
+          "sourceHp": 12,
+          "targetHp": 14,
+          "kind": "damage",
+          "amount": 1,
+          "lethal": false,
+          "rng": 5248
+        },
+        {
+          "source": "E0",
+          "target": "P0",
+          "sourceHp": 45,
+          "targetHp": 42,
+          "kind": "damage",
+          "amount": 6,
+          "lethal": false,
+          "rng": 5264
+        },
+        {
+          "source": "P0",
+          "target": "E1",
+          "sourceHp": 36,
+          "targetHp": 13,
+          "kind": "damage",
+          "amount": 26,
+          "lethal": true,
+          "rng": 5276
+        },
+        {
+          "source": "P2",
+          "target": "E0",
+          "sourceHp": 12,
+          "targetHp": 45,
+          "kind": "damage",
+          "amount": 3,
+          "lethal": false,
+          "rng": 5288
+        },
+        {
+          "source": "P0",
+          "target": "E0",
+          "sourceHp": 36,
+          "targetHp": 42,
+          "kind": "damage",
+          "amount": 13,
+          "lethal": false,
+          "rng": 5300
+        },
+        {
+          "source": "P2",
+          "target": "E0",
+          "sourceHp": 12,
+          "targetHp": 29,
+          "kind": "damage",
+          "amount": 3,
+          "lethal": false,
+          "rng": 5312
+        },
+        {
+          "source": "E0",
+          "target": "P0",
+          "sourceHp": 26,
+          "targetHp": 36,
+          "kind": "damage",
+          "amount": 6,
+          "lethal": false,
+          "rng": 5328
+        },
+        {
+          "source": "P0",
+          "target": "E0",
+          "sourceHp": 30,
+          "targetHp": 26,
+          "kind": "damage",
+          "amount": 12,
+          "lethal": false,
+          "rng": 5340
+        },
+        {
+          "source": "P2",
+          "target": "E0",
+          "sourceHp": 12,
+          "targetHp": 14,
+          "kind": "damage",
+          "amount": 2,
+          "lethal": false,
+          "rng": 5352
+        },
+        {
+          "source": "P2",
+          "target": "E0",
+          "sourceHp": 12,
+          "targetHp": 12,
+          "kind": "damage",
+          "amount": 2,
+          "lethal": false,
+          "rng": 5364
+        },
+        {
+          "source": "E0",
+          "target": "E0",
+          "sourceHp": 10,
+          "targetHp": 44,
+          "kind": "heal",
+          "amount": 34,
+          "lethal": false,
+          "rng": 5376
+        },
+        {
+          "source": "P0",
+          "target": "E0",
+          "sourceHp": 30,
+          "targetHp": 44,
+          "kind": "damage",
+          "amount": 9,
+          "lethal": false,
+          "rng": 5388
+        },
+        {
+          "source": "P2",
+          "target": "E0",
+          "sourceHp": 12,
+          "targetHp": 35,
+          "kind": "damage",
+          "amount": 3,
+          "lethal": false,
+          "rng": 5400
+        },
+        {
+          "source": "P0",
+          "target": "E0",
+          "sourceHp": 30,
+          "targetHp": 32,
+          "kind": "damage",
+          "amount": 23,
+          "lethal": false,
+          "rng": 5412
+        },
+        {
+          "source": "P2",
+          "target": "E0",
+          "sourceHp": 12,
+          "targetHp": 9,
+          "kind": "damage",
+          "amount": 3,
+          "lethal": false,
+          "rng": 5424
+        },
+        {
+          "source": "E0",
+          "target": "P0",
+          "sourceHp": 6,
+          "targetHp": 30,
+          "kind": "damage",
+          "amount": 14,
+          "lethal": false,
+          "rng": 5448
+        },
+        {
+          "source": "P0",
+          "target": "E0",
+          "sourceHp": 16,
+          "targetHp": 6,
+          "kind": "damage",
+          "amount": 9,
+          "lethal": true,
+          "rng": 5460
+        }
+      ],
+      "firstDefeat": {
+        "key": "P2",
+        "id": 1,
+        "sourceSlot": 4,
+        "hp": 0,
+        "maxHp": 21,
+        "flags": 2147483652,
+        "gauge": 0,
+        "eligible": false
+      },
+      "revival": {
+        "item": 325,
+        "action": 42,
+        "source": {
+          "key": "P0",
+          "id": 435,
+          "sourceSlot": 0,
+          "hp": 54,
+          "maxHp": 55,
+          "flags": 2147483648,
+          "gauge": 999,
+          "eligible": true
+        },
+        "before": {
+          "key": "P2",
+          "id": 1,
+          "sourceSlot": 4,
+          "hp": 0,
+          "maxHp": 21,
+          "flags": 2147483652,
+          "gauge": 0,
+          "eligible": false
+        },
+        "amount": 105,
+        "hp": 21,
+        "random": [
+          {
+            "cursor": 5136,
+            "word": 80184064,
+            "divisor": 6,
+            "remainder": 4,
+            "nextCursor": 5140
+          }
+        ],
+        "stock": {
+          "itemId": 325,
+          "name": "蛋糕",
+          "actionId": 42,
+          "before": 1,
+          "after": 0
+        },
+        "bandageRejected": true,
+        "emptySlotRejected": true
+      },
+      "finalParty": [
+        {
+          "slot": 0,
+          "id": 435,
+          "hp": 16,
+          "maxHp": 55,
+          "level": 8,
+          "experience": 98
+        },
+        {
+          "slot": 1,
+          "id": 1651,
+          "hp": 21,
+          "maxHp": 21,
+          "level": 1,
+          "experience": 0
+        },
+        {
+          "slot": 2,
+          "id": 482,
+          "hp": 21,
+          "maxHp": 21,
+          "level": 1,
+          "experience": 0
+        },
+        {
+          "slot": 3,
+          "id": 1,
+          "hp": 99,
+          "maxHp": 99,
+          "level": 1,
+          "experience": 0
+        },
+        {
+          "slot": 4,
+          "id": 1,
+          "hp": 23,
+          "maxHp": 23,
+          "level": 2,
+          "experience": 8
+        }
+      ],
+      "finalInventory": [
+        {
+          "id": 331,
+          "count": 1
+        }
+      ],
+      "finalRng": 5460,
+      "flags": [
+        517
+      ],
+      "settlement": {
+        "sceneId": 202,
+        "encounterId": 2,
+        "initialCursor": 5052,
+        "outcome": 2,
+        "actions": 29,
+        "rngCursor": 5460,
+        "party": [
+          {
+            "sourceSlot": 0,
+            "entityId": 435,
+            "eligible": true,
+            "hp": 16,
+            "maxHp": 55,
+            "growth": {
+              "levelBefore": 8,
+              "levelAfter": 8,
+              "experienceBefore": 90,
+              "experienceAfter": 98,
+              "hpIncrease": 0,
+              "mpIncrease": 0,
+              "attackIncrease": 0,
+              "defenseIncrease": 0,
+              "rateIncrease": 0,
+              "learning": [],
+              "complete": true
+            }
+          },
+          {
+            "sourceSlot": 1,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 21,
+            "maxHp": 21
+          },
+          {
+            "sourceSlot": 2,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 21,
+            "maxHp": 21
+          },
+          {
+            "sourceSlot": 3,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 99,
+            "maxHp": 99
+          },
+          {
+            "sourceSlot": 4,
+            "entityId": 1,
+            "eligible": true,
+            "hp": 12,
+            "maxHp": 21,
+            "growth": {
+              "levelBefore": 1,
+              "levelAfter": 2,
+              "experienceBefore": 0,
+              "experienceAfter": 8,
+              "hpIncrease": 2,
+              "mpIncrease": 0,
+              "attackIncrease": 1,
+              "defenseIncrease": 0,
+              "rateIncrease": 0,
+              "learning": [
+                {
+                  "level": 2,
+                  "itemId": 9
+                }
+              ],
+              "complete": true
+            }
+          }
+        ],
+        "enemyReset": [
+          {
+            "entityId": 562,
+            "sceneEntityIndex": 52,
+            "hpBefore": 0,
+            "hpAfter": 45,
+            "type3OnVictory": true
+          },
+          {
+            "entityId": 545,
+            "sceneEntityIndex": 53,
+            "hpBefore": 0,
+            "hpAfter": 40,
+            "type3OnVictory": true
+          }
+        ],
+        "reward": {
+          "money": 20,
+          "totalExperience": 16,
+          "experiencePerSurvivor": 8,
+          "creativePoints": 6,
+          "survivors": 2
+        },
+        "inventoryAfter": [
+          {
+            "id": 331,
+            "count": 1
+          }
+        ]
+      },
+      "commit": true
+    },
+    {
+      "item": 351,
+      "weakSlot": 0,
+      "encounter": 2,
+      "initialRng": 5052,
+      "initialized": [
+        {
+          "key": "P0",
+          "id": 435,
+          "sourceSlot": 0,
+          "hp": 1,
+          "maxHp": 19,
+          "flags": 2147483648,
+          "gauge": 569,
+          "eligible": true
+        },
+        {
+          "key": "P1",
+          "id": 0,
+          "sourceSlot": 1,
+          "hp": 21,
+          "maxHp": 21,
+          "flags": 0,
+          "gauge": 511,
+          "eligible": false
+        },
+        {
+          "key": "P2",
+          "id": 1,
+          "sourceSlot": 4,
+          "hp": 65,
+          "maxHp": 65,
+          "flags": 2147483648,
+          "gauge": 651,
+          "eligible": true
+        },
+        {
+          "key": "P3",
+          "id": 0,
+          "sourceSlot": 2,
+          "hp": 21,
+          "maxHp": 21,
+          "flags": 0,
+          "gauge": 666,
+          "eligible": false
+        },
+        {
+          "key": "P4",
+          "id": 0,
+          "sourceSlot": 3,
+          "hp": 99,
+          "maxHp": 99,
+          "flags": 0,
+          "gauge": 763,
+          "eligible": false
+        }
+      ],
+      "initialization": [
+        {
+          "key": "P0",
+          "entityId": 435,
+          "gauge": 569,
+          "draw": {
+            "cursor": 5052,
+            "word": 371825,
+            "divisor": 499,
+            "remainder": 70,
+            "nextCursor": 5056
+          }
+        },
+        {
+          "key": "P1",
+          "entityId": 0,
+          "gauge": 511,
+          "draw": {
+            "cursor": 5056,
+            "word": 89832,
+            "divisor": 499,
+            "remainder": 12,
+            "nextCursor": 5060
+          }
+        },
+        {
+          "key": "P2",
+          "entityId": 0,
+          "gauge": 666,
+          "draw": {
+            "cursor": 5060,
+            "word": 16416768,
+            "divisor": 499,
+            "remainder": 167,
+            "nextCursor": 5064
+          }
+        },
+        {
+          "key": "P3",
+          "entityId": 0,
+          "gauge": 763,
+          "draw": {
+            "cursor": 5064,
+            "word": 2425363317,
+            "divisor": 499,
+            "remainder": 264,
+            "nextCursor": 5068
+          }
+        },
+        {
+          "key": "P4",
+          "entityId": 1,
+          "gauge": 651,
+          "draw": {
+            "cursor": 5068,
+            "word": 3146354832,
+            "divisor": 499,
+            "remainder": 152,
+            "nextCursor": 5072
+          }
+        },
+        {
+          "key": "E0",
+          "entityId": 562,
+          "gauge": 617,
+          "draw": {
+            "cursor": 5072,
+            "word": 375865,
+            "divisor": 499,
+            "remainder": 118,
+            "nextCursor": 5076
+          }
+        },
+        {
+          "key": "E1",
+          "entityId": 545,
+          "gauge": 750,
+          "draw": {
+            "cursor": 5076,
+            "word": 3262753667,
+            "divisor": 499,
+            "remainder": 251,
+            "nextCursor": 5080
+          }
+        }
+      ],
+      "actions": 16,
+      "ticks": 1060,
+      "outcome": 2,
+      "history": [
+        {
+          "source": "P2",
+          "target": "E1",
+          "sourceHp": 65,
+          "targetHp": 40,
+          "kind": "damage",
+          "amount": 11,
+          "lethal": false,
+          "rng": 5092
+        },
+        {
+          "source": "E1",
+          "target": "P0",
+          "sourceHp": 29,
+          "targetHp": 1,
+          "kind": "damage",
+          "amount": 7,
+          "lethal": true,
+          "rng": 5108
+        },
+        {
+          "source": "E0",
+          "target": "P2",
+          "sourceHp": 45,
+          "targetHp": 65,
+          "kind": "damage",
+          "amount": 11,
+          "lethal": false,
+          "rng": 5128
+        },
+        {
+          "source": "P2",
+          "target": "P0",
+          "sourceHp": 54,
+          "targetHp": 19,
+          "kind": "heal",
+          "amount": 35,
+          "lethal": false,
+          "revived": true,
+          "rng": 5132
+        },
+        {
+          "source": "P2",
+          "target": "E1",
+          "sourceHp": 54,
+          "targetHp": 29,
+          "kind": "damage",
+          "amount": 11,
+          "lethal": false,
+          "rng": 5144
+        },
+        {
+          "source": "E1",
+          "target": "P2",
+          "sourceHp": 18,
+          "targetHp": 54,
+          "kind": "damage",
+          "amount": 2,
+          "lethal": false,
+          "rng": 5160
+        },
+        {
+          "source": "P0",
+          "target": "E1",
+          "sourceHp": 19,
+          "targetHp": 18,
+          "kind": "damage",
+          "amount": 2,
+          "lethal": false,
+          "rng": 5172
+        },
+        {
+          "source": "E0",
+          "target": "P0",
+          "sourceHp": 45,
+          "targetHp": 19,
+          "kind": "damage",
+          "amount": 11,
+          "lethal": false,
+          "rng": 5188
+        },
+        {
+          "source": "P2",
+          "target": "E1",
+          "sourceHp": 52,
+          "targetHp": 16,
+          "kind": "damage",
+          "amount": 11,
+          "lethal": false,
+          "rng": 5200
+        },
+        {
+          "source": "P0",
+          "target": "E1",
+          "sourceHp": 8,
+          "targetHp": 5,
+          "kind": "miss",
+          "amount": 0,
+          "lethal": false,
+          "rng": 5208
+        },
+        {
+          "source": "P2",
+          "target": "E1",
+          "sourceHp": 52,
+          "targetHp": 5,
+          "kind": "damage",
+          "amount": 13,
+          "lethal": true,
+          "rng": 5220
+        },
+        {
+          "source": "E0",
+          "target": "P2",
+          "sourceHp": 45,
+          "targetHp": 52,
+          "kind": "damage",
+          "amount": 4,
+          "lethal": false,
+          "rng": 5236
+        },
+        {
+          "source": "P0",
+          "target": "E0",
+          "sourceHp": 8,
+          "targetHp": 45,
+          "kind": "damage",
+          "amount": 1,
+          "lethal": false,
+          "rng": 5248
+        },
+        {
+          "source": "P2",
+          "target": "E0",
+          "sourceHp": 48,
+          "targetHp": 44,
+          "kind": "damage",
+          "amount": 37,
+          "lethal": false,
+          "rng": 5260
+        },
+        {
+          "source": "P0",
+          "target": "E0",
+          "sourceHp": 8,
+          "targetHp": 7,
+          "kind": "damage",
+          "amount": 1,
+          "lethal": false,
+          "rng": 5272
+        },
+        {
+          "source": "P2",
+          "target": "E0",
+          "sourceHp": 48,
+          "targetHp": 6,
+          "kind": "damage",
+          "amount": 18,
+          "lethal": true,
+          "rng": 5284
+        }
+      ],
+      "firstDefeat": {
+        "key": "P0",
+        "id": 435,
+        "sourceSlot": 0,
+        "hp": 0,
+        "maxHp": 19,
+        "flags": 2147483652,
+        "gauge": 0,
+        "eligible": false
+      },
+      "revival": {
+        "item": 351,
+        "action": 45,
+        "source": {
+          "key": "P2",
+          "id": 1,
+          "sourceSlot": 4,
+          "hp": 54,
+          "maxHp": 65,
+          "flags": 2147483648,
+          "gauge": 999,
+          "eligible": true
+        },
+        "before": {
+          "key": "P0",
+          "id": 435,
+          "sourceSlot": 0,
+          "hp": 0,
+          "maxHp": 19,
+          "flags": 2147483652,
+          "gauge": 0,
+          "eligible": false
+        },
+        "amount": 35,
+        "hp": 19,
+        "random": [
+          {
+            "cursor": 5128,
+            "word": 2341507216,
+            "divisor": 6,
+            "remainder": 4,
+            "nextCursor": 5132
+          }
+        ],
+        "stock": {
+          "itemId": 351,
+          "name": "急救箱",
+          "actionId": 45,
+          "before": 1,
+          "after": 0
+        },
+        "bandageRejected": true,
+        "emptySlotRejected": true
+      },
+      "finalParty": [
+        {
+          "slot": 0,
+          "id": 435,
+          "hp": 21,
+          "maxHp": 21,
+          "level": 2,
+          "experience": 8
+        },
+        {
+          "slot": 1,
+          "id": 1651,
+          "hp": 21,
+          "maxHp": 21,
+          "level": 1,
+          "experience": 0
+        },
+        {
+          "slot": 2,
+          "id": 482,
+          "hp": 21,
+          "maxHp": 21,
+          "level": 1,
+          "experience": 0
+        },
+        {
+          "slot": 3,
+          "id": 1,
+          "hp": 99,
+          "maxHp": 99,
+          "level": 1,
+          "experience": 0
+        },
+        {
+          "slot": 4,
+          "id": 1,
+          "hp": 48,
+          "maxHp": 65,
+          "level": 8,
+          "experience": 98
+        }
+      ],
+      "finalInventory": [
+        {
+          "id": 331,
+          "count": 1
+        }
+      ],
+      "finalRng": 5284,
+      "flags": [
+        517
+      ],
+      "settlement": {
+        "sceneId": 202,
+        "encounterId": 2,
+        "initialCursor": 5052,
+        "outcome": 2,
+        "actions": 16,
+        "rngCursor": 5284,
+        "party": [
+          {
+            "sourceSlot": 0,
+            "entityId": 435,
+            "eligible": true,
+            "hp": 8,
+            "maxHp": 19,
+            "growth": {
+              "levelBefore": 1,
+              "levelAfter": 2,
+              "experienceBefore": 0,
+              "experienceAfter": 8,
+              "hpIncrease": 2,
+              "mpIncrease": 0,
+              "attackIncrease": 1,
+              "defenseIncrease": 0,
+              "rateIncrease": 0,
+              "learning": [],
+              "complete": true
+            }
+          },
+          {
+            "sourceSlot": 1,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 21,
+            "maxHp": 21
+          },
+          {
+            "sourceSlot": 2,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 21,
+            "maxHp": 21
+          },
+          {
+            "sourceSlot": 3,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 99,
+            "maxHp": 99
+          },
+          {
+            "sourceSlot": 4,
+            "entityId": 1,
+            "eligible": true,
+            "hp": 48,
+            "maxHp": 65,
+            "growth": {
+              "levelBefore": 8,
+              "levelAfter": 8,
+              "experienceBefore": 90,
+              "experienceAfter": 98,
+              "hpIncrease": 0,
+              "mpIncrease": 0,
+              "attackIncrease": 0,
+              "defenseIncrease": 0,
+              "rateIncrease": 0,
+              "learning": [],
+              "complete": true
+            }
+          }
+        ],
+        "enemyReset": [
+          {
+            "entityId": 562,
+            "sceneEntityIndex": 52,
+            "hpBefore": 0,
+            "hpAfter": 45,
+            "type3OnVictory": true
+          },
+          {
+            "entityId": 545,
+            "sceneEntityIndex": 53,
+            "hpBefore": 0,
+            "hpAfter": 40,
+            "type3OnVictory": true
+          }
+        ],
+        "reward": {
+          "money": 20,
+          "totalExperience": 16,
+          "experiencePerSurvivor": 8,
+          "creativePoints": 6,
+          "survivors": 2
+        },
+        "inventoryAfter": [
+          {
+            "id": 331,
+            "count": 1
+          }
+        ]
+      },
+      "commit": true
+    },
+    {
+      "item": 355,
+      "weakSlot": 0,
+      "encounter": 2,
+      "initialRng": 5052,
+      "initialized": [
+        {
+          "key": "P0",
+          "id": 435,
+          "sourceSlot": 0,
+          "hp": 1,
+          "maxHp": 19,
+          "flags": 2147483648,
+          "gauge": 569,
+          "eligible": true
+        },
+        {
+          "key": "P1",
+          "id": 0,
+          "sourceSlot": 1,
+          "hp": 21,
+          "maxHp": 21,
+          "flags": 0,
+          "gauge": 511,
+          "eligible": false
+        },
+        {
+          "key": "P2",
+          "id": 1,
+          "sourceSlot": 4,
+          "hp": 65,
+          "maxHp": 65,
+          "flags": 2147483648,
+          "gauge": 651,
+          "eligible": true
+        },
+        {
+          "key": "P3",
+          "id": 0,
+          "sourceSlot": 2,
+          "hp": 21,
+          "maxHp": 21,
+          "flags": 0,
+          "gauge": 666,
+          "eligible": false
+        },
+        {
+          "key": "P4",
+          "id": 0,
+          "sourceSlot": 3,
+          "hp": 99,
+          "maxHp": 99,
+          "flags": 0,
+          "gauge": 763,
+          "eligible": false
+        }
+      ],
+      "initialization": [
+        {
+          "key": "P0",
+          "entityId": 435,
+          "gauge": 569,
+          "draw": {
+            "cursor": 5052,
+            "word": 371825,
+            "divisor": 499,
+            "remainder": 70,
+            "nextCursor": 5056
+          }
+        },
+        {
+          "key": "P1",
+          "entityId": 0,
+          "gauge": 511,
+          "draw": {
+            "cursor": 5056,
+            "word": 89832,
+            "divisor": 499,
+            "remainder": 12,
+            "nextCursor": 5060
+          }
+        },
+        {
+          "key": "P2",
+          "entityId": 0,
+          "gauge": 666,
+          "draw": {
+            "cursor": 5060,
+            "word": 16416768,
+            "divisor": 499,
+            "remainder": 167,
+            "nextCursor": 5064
+          }
+        },
+        {
+          "key": "P3",
+          "entityId": 0,
+          "gauge": 763,
+          "draw": {
+            "cursor": 5064,
+            "word": 2425363317,
+            "divisor": 499,
+            "remainder": 264,
+            "nextCursor": 5068
+          }
+        },
+        {
+          "key": "P4",
+          "entityId": 1,
+          "gauge": 651,
+          "draw": {
+            "cursor": 5068,
+            "word": 3146354832,
+            "divisor": 499,
+            "remainder": 152,
+            "nextCursor": 5072
+          }
+        },
+        {
+          "key": "E0",
+          "entityId": 562,
+          "gauge": 617,
+          "draw": {
+            "cursor": 5072,
+            "word": 375865,
+            "divisor": 499,
+            "remainder": 118,
+            "nextCursor": 5076
+          }
+        },
+        {
+          "key": "E1",
+          "entityId": 545,
+          "gauge": 750,
+          "draw": {
+            "cursor": 5076,
+            "word": 3262753667,
+            "divisor": 499,
+            "remainder": 251,
+            "nextCursor": 5080
+          }
+        }
+      ],
+      "actions": 16,
+      "ticks": 1060,
+      "outcome": 2,
+      "history": [
+        {
+          "source": "P2",
+          "target": "E1",
+          "sourceHp": 65,
+          "targetHp": 40,
+          "kind": "damage",
+          "amount": 11,
+          "lethal": false,
+          "rng": 5092
+        },
+        {
+          "source": "E1",
+          "target": "P0",
+          "sourceHp": 29,
+          "targetHp": 1,
+          "kind": "damage",
+          "amount": 7,
+          "lethal": true,
+          "rng": 5108
+        },
+        {
+          "source": "E0",
+          "target": "P2",
+          "sourceHp": 45,
+          "targetHp": 65,
+          "kind": "damage",
+          "amount": 11,
+          "lethal": false,
+          "rng": 5128
+        },
+        {
+          "source": "P2",
+          "target": "P0",
+          "sourceHp": 54,
+          "targetHp": 19,
+          "kind": "heal",
+          "amount": 35,
+          "lethal": false,
+          "revived": true,
+          "rng": 5132
+        },
+        {
+          "source": "P2",
+          "target": "E1",
+          "sourceHp": 54,
+          "targetHp": 29,
+          "kind": "damage",
+          "amount": 11,
+          "lethal": false,
+          "rng": 5144
+        },
+        {
+          "source": "E1",
+          "target": "P2",
+          "sourceHp": 18,
+          "targetHp": 54,
+          "kind": "damage",
+          "amount": 2,
+          "lethal": false,
+          "rng": 5160
+        },
+        {
+          "source": "P0",
+          "target": "E1",
+          "sourceHp": 19,
+          "targetHp": 18,
+          "kind": "damage",
+          "amount": 2,
+          "lethal": false,
+          "rng": 5172
+        },
+        {
+          "source": "E0",
+          "target": "P0",
+          "sourceHp": 45,
+          "targetHp": 19,
+          "kind": "damage",
+          "amount": 11,
+          "lethal": false,
+          "rng": 5188
+        },
+        {
+          "source": "P2",
+          "target": "E1",
+          "sourceHp": 52,
+          "targetHp": 16,
+          "kind": "damage",
+          "amount": 11,
+          "lethal": false,
+          "rng": 5200
+        },
+        {
+          "source": "P0",
+          "target": "E1",
+          "sourceHp": 8,
+          "targetHp": 5,
+          "kind": "miss",
+          "amount": 0,
+          "lethal": false,
+          "rng": 5208
+        },
+        {
+          "source": "P2",
+          "target": "E1",
+          "sourceHp": 52,
+          "targetHp": 5,
+          "kind": "damage",
+          "amount": 13,
+          "lethal": true,
+          "rng": 5220
+        },
+        {
+          "source": "E0",
+          "target": "P2",
+          "sourceHp": 45,
+          "targetHp": 52,
+          "kind": "damage",
+          "amount": 4,
+          "lethal": false,
+          "rng": 5236
+        },
+        {
+          "source": "P0",
+          "target": "E0",
+          "sourceHp": 8,
+          "targetHp": 45,
+          "kind": "damage",
+          "amount": 1,
+          "lethal": false,
+          "rng": 5248
+        },
+        {
+          "source": "P2",
+          "target": "E0",
+          "sourceHp": 48,
+          "targetHp": 44,
+          "kind": "damage",
+          "amount": 37,
+          "lethal": false,
+          "rng": 5260
+        },
+        {
+          "source": "P0",
+          "target": "E0",
+          "sourceHp": 8,
+          "targetHp": 7,
+          "kind": "damage",
+          "amount": 1,
+          "lethal": false,
+          "rng": 5272
+        },
+        {
+          "source": "P2",
+          "target": "E0",
+          "sourceHp": 48,
+          "targetHp": 6,
+          "kind": "damage",
+          "amount": 18,
+          "lethal": true,
+          "rng": 5284
+        }
+      ],
+      "firstDefeat": {
+        "key": "P0",
+        "id": 435,
+        "sourceSlot": 0,
+        "hp": 0,
+        "maxHp": 19,
+        "flags": 2147483652,
+        "gauge": 0,
+        "eligible": false
+      },
+      "revival": {
+        "item": 355,
+        "action": 45,
+        "source": {
+          "key": "P2",
+          "id": 1,
+          "sourceSlot": 4,
+          "hp": 54,
+          "maxHp": 65,
+          "flags": 2147483648,
+          "gauge": 999,
+          "eligible": true
+        },
+        "before": {
+          "key": "P0",
+          "id": 435,
+          "sourceSlot": 0,
+          "hp": 0,
+          "maxHp": 19,
+          "flags": 2147483652,
+          "gauge": 0,
+          "eligible": false
+        },
+        "amount": 35,
+        "hp": 19,
+        "random": [
+          {
+            "cursor": 5128,
+            "word": 2341507216,
+            "divisor": 6,
+            "remainder": 4,
+            "nextCursor": 5132
+          }
+        ],
+        "stock": {
+          "itemId": 355,
+          "name": "回天聖水",
+          "actionId": 45,
+          "before": 1,
+          "after": 0
+        },
+        "bandageRejected": true,
+        "emptySlotRejected": true
+      },
+      "finalParty": [
+        {
+          "slot": 0,
+          "id": 435,
+          "hp": 21,
+          "maxHp": 21,
+          "level": 2,
+          "experience": 8
+        },
+        {
+          "slot": 1,
+          "id": 1651,
+          "hp": 21,
+          "maxHp": 21,
+          "level": 1,
+          "experience": 0
+        },
+        {
+          "slot": 2,
+          "id": 482,
+          "hp": 21,
+          "maxHp": 21,
+          "level": 1,
+          "experience": 0
+        },
+        {
+          "slot": 3,
+          "id": 1,
+          "hp": 99,
+          "maxHp": 99,
+          "level": 1,
+          "experience": 0
+        },
+        {
+          "slot": 4,
+          "id": 1,
+          "hp": 48,
+          "maxHp": 65,
+          "level": 8,
+          "experience": 98
+        }
+      ],
+      "finalInventory": [
+        {
+          "id": 331,
+          "count": 1
+        }
+      ],
+      "finalRng": 5284,
+      "flags": [
+        517
+      ],
+      "settlement": {
+        "sceneId": 202,
+        "encounterId": 2,
+        "initialCursor": 5052,
+        "outcome": 2,
+        "actions": 16,
+        "rngCursor": 5284,
+        "party": [
+          {
+            "sourceSlot": 0,
+            "entityId": 435,
+            "eligible": true,
+            "hp": 8,
+            "maxHp": 19,
+            "growth": {
+              "levelBefore": 1,
+              "levelAfter": 2,
+              "experienceBefore": 0,
+              "experienceAfter": 8,
+              "hpIncrease": 2,
+              "mpIncrease": 0,
+              "attackIncrease": 1,
+              "defenseIncrease": 0,
+              "rateIncrease": 0,
+              "learning": [],
+              "complete": true
+            }
+          },
+          {
+            "sourceSlot": 1,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 21,
+            "maxHp": 21
+          },
+          {
+            "sourceSlot": 2,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 21,
+            "maxHp": 21
+          },
+          {
+            "sourceSlot": 3,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 99,
+            "maxHp": 99
+          },
+          {
+            "sourceSlot": 4,
+            "entityId": 1,
+            "eligible": true,
+            "hp": 48,
+            "maxHp": 65,
+            "growth": {
+              "levelBefore": 8,
+              "levelAfter": 8,
+              "experienceBefore": 90,
+              "experienceAfter": 98,
+              "hpIncrease": 0,
+              "mpIncrease": 0,
+              "attackIncrease": 0,
+              "defenseIncrease": 0,
+              "rateIncrease": 0,
+              "learning": [],
+              "complete": true
+            }
+          }
+        ],
+        "enemyReset": [
+          {
+            "entityId": 562,
+            "sceneEntityIndex": 52,
+            "hpBefore": 0,
+            "hpAfter": 45,
+            "type3OnVictory": true
+          },
+          {
+            "entityId": 545,
+            "sceneEntityIndex": 53,
+            "hpBefore": 0,
+            "hpAfter": 40,
+            "type3OnVictory": true
+          }
+        ],
+        "reward": {
+          "money": 20,
+          "totalExperience": 16,
+          "experiencePerSurvivor": 8,
+          "creativePoints": 6,
+          "survivors": 2
+        },
+        "inventoryAfter": [
+          {
+            "id": 331,
+            "count": 1
+          }
+        ]
+      },
+      "commit": true
+    },
+    {
+      "item": 381,
+      "weakSlot": 0,
+      "encounter": 2,
+      "initialRng": 5052,
+      "initialized": [
+        {
+          "key": "P0",
+          "id": 435,
+          "sourceSlot": 0,
+          "hp": 1,
+          "maxHp": 19,
+          "flags": 2147483648,
+          "gauge": 569,
+          "eligible": true
+        },
+        {
+          "key": "P1",
+          "id": 0,
+          "sourceSlot": 1,
+          "hp": 21,
+          "maxHp": 21,
+          "flags": 0,
+          "gauge": 511,
+          "eligible": false
+        },
+        {
+          "key": "P2",
+          "id": 1,
+          "sourceSlot": 4,
+          "hp": 65,
+          "maxHp": 65,
+          "flags": 2147483648,
+          "gauge": 651,
+          "eligible": true
+        },
+        {
+          "key": "P3",
+          "id": 0,
+          "sourceSlot": 2,
+          "hp": 21,
+          "maxHp": 21,
+          "flags": 0,
+          "gauge": 666,
+          "eligible": false
+        },
+        {
+          "key": "P4",
+          "id": 0,
+          "sourceSlot": 3,
+          "hp": 99,
+          "maxHp": 99,
+          "flags": 0,
+          "gauge": 763,
+          "eligible": false
+        }
+      ],
+      "initialization": [
+        {
+          "key": "P0",
+          "entityId": 435,
+          "gauge": 569,
+          "draw": {
+            "cursor": 5052,
+            "word": 371825,
+            "divisor": 499,
+            "remainder": 70,
+            "nextCursor": 5056
+          }
+        },
+        {
+          "key": "P1",
+          "entityId": 0,
+          "gauge": 511,
+          "draw": {
+            "cursor": 5056,
+            "word": 89832,
+            "divisor": 499,
+            "remainder": 12,
+            "nextCursor": 5060
+          }
+        },
+        {
+          "key": "P2",
+          "entityId": 0,
+          "gauge": 666,
+          "draw": {
+            "cursor": 5060,
+            "word": 16416768,
+            "divisor": 499,
+            "remainder": 167,
+            "nextCursor": 5064
+          }
+        },
+        {
+          "key": "P3",
+          "entityId": 0,
+          "gauge": 763,
+          "draw": {
+            "cursor": 5064,
+            "word": 2425363317,
+            "divisor": 499,
+            "remainder": 264,
+            "nextCursor": 5068
+          }
+        },
+        {
+          "key": "P4",
+          "entityId": 1,
+          "gauge": 651,
+          "draw": {
+            "cursor": 5068,
+            "word": 3146354832,
+            "divisor": 499,
+            "remainder": 152,
+            "nextCursor": 5072
+          }
+        },
+        {
+          "key": "E0",
+          "entityId": 562,
+          "gauge": 617,
+          "draw": {
+            "cursor": 5072,
+            "word": 375865,
+            "divisor": 499,
+            "remainder": 118,
+            "nextCursor": 5076
+          }
+        },
+        {
+          "key": "E1",
+          "entityId": 545,
+          "gauge": 750,
+          "draw": {
+            "cursor": 5076,
+            "word": 3262753667,
+            "divisor": 499,
+            "remainder": 251,
+            "nextCursor": 5080
+          }
+        }
+      ],
+      "actions": 16,
+      "ticks": 1060,
+      "outcome": 2,
+      "history": [
+        {
+          "source": "P2",
+          "target": "E1",
+          "sourceHp": 65,
+          "targetHp": 40,
+          "kind": "damage",
+          "amount": 11,
+          "lethal": false,
+          "rng": 5092
+        },
+        {
+          "source": "E1",
+          "target": "P0",
+          "sourceHp": 29,
+          "targetHp": 1,
+          "kind": "damage",
+          "amount": 7,
+          "lethal": true,
+          "rng": 5108
+        },
+        {
+          "source": "E0",
+          "target": "P2",
+          "sourceHp": 45,
+          "targetHp": 65,
+          "kind": "damage",
+          "amount": 11,
+          "lethal": false,
+          "rng": 5128
+        },
+        {
+          "source": "P2",
+          "target": "P0",
+          "sourceHp": 54,
+          "targetHp": 19,
+          "kind": "heal",
+          "amount": 35,
+          "lethal": false,
+          "revived": true,
+          "rng": 5132
+        },
+        {
+          "source": "P2",
+          "target": "E1",
+          "sourceHp": 54,
+          "targetHp": 29,
+          "kind": "damage",
+          "amount": 11,
+          "lethal": false,
+          "rng": 5144
+        },
+        {
+          "source": "E1",
+          "target": "P2",
+          "sourceHp": 18,
+          "targetHp": 54,
+          "kind": "damage",
+          "amount": 2,
+          "lethal": false,
+          "rng": 5160
+        },
+        {
+          "source": "P0",
+          "target": "E1",
+          "sourceHp": 19,
+          "targetHp": 18,
+          "kind": "damage",
+          "amount": 2,
+          "lethal": false,
+          "rng": 5172
+        },
+        {
+          "source": "E0",
+          "target": "P0",
+          "sourceHp": 45,
+          "targetHp": 19,
+          "kind": "damage",
+          "amount": 11,
+          "lethal": false,
+          "rng": 5188
+        },
+        {
+          "source": "P2",
+          "target": "E1",
+          "sourceHp": 52,
+          "targetHp": 16,
+          "kind": "damage",
+          "amount": 11,
+          "lethal": false,
+          "rng": 5200
+        },
+        {
+          "source": "P0",
+          "target": "E1",
+          "sourceHp": 8,
+          "targetHp": 5,
+          "kind": "miss",
+          "amount": 0,
+          "lethal": false,
+          "rng": 5208
+        },
+        {
+          "source": "P2",
+          "target": "E1",
+          "sourceHp": 52,
+          "targetHp": 5,
+          "kind": "damage",
+          "amount": 13,
+          "lethal": true,
+          "rng": 5220
+        },
+        {
+          "source": "E0",
+          "target": "P2",
+          "sourceHp": 45,
+          "targetHp": 52,
+          "kind": "damage",
+          "amount": 4,
+          "lethal": false,
+          "rng": 5236
+        },
+        {
+          "source": "P0",
+          "target": "E0",
+          "sourceHp": 8,
+          "targetHp": 45,
+          "kind": "damage",
+          "amount": 1,
+          "lethal": false,
+          "rng": 5248
+        },
+        {
+          "source": "P2",
+          "target": "E0",
+          "sourceHp": 48,
+          "targetHp": 44,
+          "kind": "damage",
+          "amount": 37,
+          "lethal": false,
+          "rng": 5260
+        },
+        {
+          "source": "P0",
+          "target": "E0",
+          "sourceHp": 8,
+          "targetHp": 7,
+          "kind": "damage",
+          "amount": 1,
+          "lethal": false,
+          "rng": 5272
+        },
+        {
+          "source": "P2",
+          "target": "E0",
+          "sourceHp": 48,
+          "targetHp": 6,
+          "kind": "damage",
+          "amount": 18,
+          "lethal": true,
+          "rng": 5284
+        }
+      ],
+      "firstDefeat": {
+        "key": "P0",
+        "id": 435,
+        "sourceSlot": 0,
+        "hp": 0,
+        "maxHp": 19,
+        "flags": 2147483652,
+        "gauge": 0,
+        "eligible": false
+      },
+      "revival": {
+        "item": 381,
+        "action": 45,
+        "source": {
+          "key": "P2",
+          "id": 1,
+          "sourceSlot": 4,
+          "hp": 54,
+          "maxHp": 65,
+          "flags": 2147483648,
+          "gauge": 999,
+          "eligible": true
+        },
+        "before": {
+          "key": "P0",
+          "id": 435,
+          "sourceSlot": 0,
+          "hp": 0,
+          "maxHp": 19,
+          "flags": 2147483652,
+          "gauge": 0,
+          "eligible": false
+        },
+        "amount": 35,
+        "hp": 19,
+        "random": [
+          {
+            "cursor": 5128,
+            "word": 2341507216,
+            "divisor": 6,
+            "remainder": 4,
+            "nextCursor": 5132
+          }
+        ],
+        "stock": {
+          "itemId": 381,
+          "name": "牛奶",
+          "actionId": 45,
+          "before": 1,
+          "after": 0
+        },
+        "bandageRejected": true,
+        "emptySlotRejected": true
+      },
+      "finalParty": [
+        {
+          "slot": 0,
+          "id": 435,
+          "hp": 21,
+          "maxHp": 21,
+          "level": 2,
+          "experience": 8
+        },
+        {
+          "slot": 1,
+          "id": 1651,
+          "hp": 21,
+          "maxHp": 21,
+          "level": 1,
+          "experience": 0
+        },
+        {
+          "slot": 2,
+          "id": 482,
+          "hp": 21,
+          "maxHp": 21,
+          "level": 1,
+          "experience": 0
+        },
+        {
+          "slot": 3,
+          "id": 1,
+          "hp": 99,
+          "maxHp": 99,
+          "level": 1,
+          "experience": 0
+        },
+        {
+          "slot": 4,
+          "id": 1,
+          "hp": 48,
+          "maxHp": 65,
+          "level": 8,
+          "experience": 98
+        }
+      ],
+      "finalInventory": [
+        {
+          "id": 331,
+          "count": 1
+        }
+      ],
+      "finalRng": 5284,
+      "flags": [
+        517
+      ],
+      "settlement": {
+        "sceneId": 202,
+        "encounterId": 2,
+        "initialCursor": 5052,
+        "outcome": 2,
+        "actions": 16,
+        "rngCursor": 5284,
+        "party": [
+          {
+            "sourceSlot": 0,
+            "entityId": 435,
+            "eligible": true,
+            "hp": 8,
+            "maxHp": 19,
+            "growth": {
+              "levelBefore": 1,
+              "levelAfter": 2,
+              "experienceBefore": 0,
+              "experienceAfter": 8,
+              "hpIncrease": 2,
+              "mpIncrease": 0,
+              "attackIncrease": 1,
+              "defenseIncrease": 0,
+              "rateIncrease": 0,
+              "learning": [],
+              "complete": true
+            }
+          },
+          {
+            "sourceSlot": 1,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 21,
+            "maxHp": 21
+          },
+          {
+            "sourceSlot": 2,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 21,
+            "maxHp": 21
+          },
+          {
+            "sourceSlot": 3,
+            "entityId": 0,
+            "eligible": false,
+            "hp": 99,
+            "maxHp": 99
+          },
+          {
+            "sourceSlot": 4,
+            "entityId": 1,
+            "eligible": true,
+            "hp": 48,
+            "maxHp": 65,
+            "growth": {
+              "levelBefore": 8,
+              "levelAfter": 8,
+              "experienceBefore": 90,
+              "experienceAfter": 98,
+              "hpIncrease": 0,
+              "mpIncrease": 0,
+              "attackIncrease": 0,
+              "defenseIncrease": 0,
+              "rateIncrease": 0,
+              "learning": [],
+              "complete": true
+            }
+          }
+        ],
+        "enemyReset": [
+          {
+            "entityId": 562,
+            "sceneEntityIndex": 52,
+            "hpBefore": 0,
+            "hpAfter": 45,
+            "type3OnVictory": true
+          },
+          {
+            "entityId": 545,
+            "sceneEntityIndex": 53,
+            "hpBefore": 0,
+            "hpAfter": 40,
+            "type3OnVictory": true
+          }
+        ],
+        "reward": {
+          "money": 20,
+          "totalExperience": 16,
+          "experiencePerSurvivor": 8,
+          "creativePoints": 6,
+          "survivors": 2
+        },
+        "inventoryAfter": [
+          {
+            "id": 331,
+            "count": 1
+          }
+        ]
+      },
+      "commit": true
+    }
+  ]
+}

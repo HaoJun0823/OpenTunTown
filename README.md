@@ -47,7 +47,7 @@ MAPW 审计覆盖两个原行为文件及全33项布局；383个MAPA静态引用
 - [项目目标](docs/PROJECT_GOALS.md) · [源码架构](docs/ARCHITECTURE.md) · [引擎库存](docs/ENGINE_INVENTORY.md)
 - [技术决策](docs/DECISIONS.md) · [原 EXE 侦察](docs/RECON.md) · [问题记录](docs/bringup.md)
 - [Batch 74 整理说明](docs/MIGRATION-74.md) · [模块迁移映射](docs/source-moves-74.json)
-- [MAPW/MAPWA 原操作码目录](docs/formats/MAPW_OPCODES.md) · [Batch 75](docs/MIGRATION-75.md) · [Batch 76](docs/MIGRATION-76.md) · [Batch 77](docs/MIGRATION-77.md) · [Batch 78](docs/MIGRATION-78.md) · [Batch 79](docs/MIGRATION-79.md) · [Batch 80](docs/MIGRATION-80.md) · [Batch 81](docs/MIGRATION-81.md) · [Batch 82](docs/MIGRATION-82.md) · [Batch 83](docs/MIGRATION-83.md) · [Batch 84](docs/MIGRATION-84.md) · [Batch 85](docs/MIGRATION-85.md) · [Batch 86](docs/MIGRATION-86.md) · [Batch 87](docs/MIGRATION-87.md) · [Batch 88](docs/MIGRATION-88.md) · [Batch 89](docs/MIGRATION-89.md) · [Batch 90](docs/MIGRATION-90.md) · [Batch 91](docs/MIGRATION-91.md) · [Batch 92](docs/MIGRATION-92.md)
+- [MAPW/MAPWA 原操作码目录](docs/formats/MAPW_OPCODES.md) · [Batch 75](docs/MIGRATION-75.md) · [Batch 76](docs/MIGRATION-76.md) · [Batch 77](docs/MIGRATION-77.md) · [Batch 78](docs/MIGRATION-78.md) · [Batch 79](docs/MIGRATION-79.md) · [Batch 80](docs/MIGRATION-80.md) · [Batch 81](docs/MIGRATION-81.md) · [Batch 82](docs/MIGRATION-82.md) · [Batch 83](docs/MIGRATION-83.md) · [Batch 84](docs/MIGRATION-84.md) · [Batch 85](docs/MIGRATION-85.md) · [Batch 86](docs/MIGRATION-86.md) · [Batch 87](docs/MIGRATION-87.md) · [Batch 88](docs/MIGRATION-88.md) · [Batch 89](docs/MIGRATION-89.md) · [Batch 90](docs/MIGRATION-90.md) · [Batch 91](docs/MIGRATION-91.md) · [Batch 92](docs/MIGRATION-92.md) · [Batch 93](docs/MIGRATION-93.md)
 - `docs/formats/`：原格式与汇编语义证据；`docs/validation/`：可复现验证记录；`docs/MIGRATION-*.md`：历史日志（旧路径通过迁移映射定位）。
 
 ## 版权
@@ -161,3 +161,11 @@ MIT 许可证仅适用于本项目自研代码和工具，不覆盖原游戏程�
 - `node tools/verify-chna-evacuation-92.mjs /path/to/TunTown report-evacuation.json`
 
 原17次撤离登记1414数值步、两原胜利返回并@@。仍非完整DOS入退场并发。详见 [Batch 92迁移说明](docs/MIGRATION-92.md)。
+
+### Batch 93：原零HP入战与复活
+
+- `node tools/verify-chna-world-93.mjs /path/to/TunTown report-world.json`
+- `node tools/verify-chna-battle-93.mjs /path/to/TunTown report-battle.json`
+- `node tools/verify-chna-revival-93.mjs /path/to/TunTown report-revival.json`
+
+原两组连续战斗及6个原复活道具验证；实际保留HP0与RNG，无自动HP恢复。详见 [Batch 93迁移说明](docs/MIGRATION-93.md)。

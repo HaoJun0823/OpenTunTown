@@ -147,3 +147,6 @@ RetreatPathRuntime通用原语提升至core，原33C61 raw modulo与marked path/
 
 ## Batch 92
 2FD50/2FF41原unsigned筛选与目标、动态相机数值登记、入场40槽路径竞争、2F874最终目标写入。已登记非保留地图演员的显式GF使用实际隔离位置。仍非真实DOS入场并发/计时。 详见 MIGRATION-92.md。
+
+## Batch 93
+原34898清临时flags不复原HP；304DF/31C75/35701按type/status而非HP筛选。共享零HP活动队员可实际入战、行动和成为目标；32C32/32142原e2100000h复活形状接通，按真实恢复分支清bit4和原cap，非普通治疗。 详见 MIGRATION-93.md。

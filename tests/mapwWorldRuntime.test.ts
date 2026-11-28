@@ -1127,3 +1127,40 @@ describe('Shared native CHNA audio register transaction',()=>{
    expect(s.chnaAudio).toBe(undefined);expect(script.audio.current).toEqual(initial);
  });
 });
+
+describe('Shared field owner primitives',()=>{
+ const party:ChnaPartyState={count:0,creativePoints:0,slots:Array.from({length:5},(_,i)=>({
+   id:i===4?1:0,hp:21,maxHp:21,mp:5,maxMp:5,equipment:[151,218,6,6,0],skills:[0,6,0],
+   level:1,experience:0,base:[8,6,25],calculated:[8,6,25],actionId:1,effectMask:0,field6D871:200,field6D8AD:1}))};
+ const player={id:1,animation:23,direction:2,frame:{spriteId:11,frameWord:0,frameIndex:0,flipX:false,
+ offsetX:0,offsetY:0,tileOffsetX:0,tileOffsetY:0,footprintWidth:1,footprintHeight:1}};
+ function seeded(words:number[],g:TileGrid=grid){
+  const {rt,s}=setup(words,g,{offset:pos(2,2),width:1,height:1},{viewportX:0,randomCursor:5052});
+  const state=rt.seedChna(s,player,{x:0,y:0},0,{party,packedSweeps:true,controls:{control:4},elapsedSubtick:0,worldSubtick:0});
+  return {rt,state};
+ }
+ it('accepts a system-root script and does not resume or mutate a fake map actor',()=>{
+  const {rt,state}=seeded([1]);state.pendingScript={scene:4,slot:0,reference:0,cause:'system'};
+  const m=new ChnaWorldSession(rt,state,script78([0x0b,42,1,0x4040]),createScriptState());
+  expect(m.run().kind).toBe('end');const q=m.finish();
+  expect(q.world.kind).toBe('advanced');expect(q.script?.flags).toEqual([42]);
+  expect(q.world.state.pendingScript).toBe(undefined);expect(state.globals.flags).toEqual([]);
+  const bad=new ChnaWorldSession(rt,state,script78([1,3,0x4040]),createScriptState());
+  expect(bad.run().kind).toBe('stopped');
+ });
+ it('moves the independent lead and increments the native clock once after a completed sweep',()=>{
+  const {rt,state}=seeded([1]);const q=rt.playerStep(state,6);
+  expect(q.kind).toBe('advanced');expect(q.state.leader?.offset).toBe(pos(3,2));
+  expect(state.leader?.offset).toBe(pos(2,2));expect(q.state.chnaLead?.animation).toBe(1);
+  const idle=rt.playerIdle(q.state);expect(idle.state.chnaLead?.animation).toBe(23);
+  const frame=rt.fieldFrame(idle.state);expect(frame.kind).toBe('advanced');
+  expect(frame.state.chnaSweepPhase).toBe(1);expect(frame.state.worldSubtick).toBe(1);
+  expect(frame.events.filter(e=>e.kind==='clock').length).toBe(1);
+  expect(state.worldSubtick).toBe(0);
+ });
+ it('fails closed at an unknown original region and preserves the input state',()=>{
+  const g={...grid,cells:grid.cells.slice()};g.cells[2*10+3]=0x10000000;
+  const {rt,state}=seeded([1],g);const q=rt.playerStep(state,6);
+  expect(q.kind).toBe('blocked');expect(q.state).toBe(state);expect(q.events).toEqual([]);
+ });
+});

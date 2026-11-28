@@ -36,19 +36,13 @@ export interface SavedEquipmentSlot{
   party:SavedPartySlot[];followers:SavedFollower[];entities:SavedRuntimeEntity[];
   inventorySlots:number;recordSlots:number;equipmentSlots:SavedEquipmentSlot[];rngCursor:number;combatProfiles:SavedCombatProfile[];
 }
-/** @28C68 writes [5A71C, 6E141+8), exactly 80429 bytes in this version.
- * Read only the documented fields; no serialized runtime pointers are dereferenced.
- */
-export function readDosState(bytes:Uint8Array):DosSave{
-  if(bytes.length!==SM_LENGTH)throw new Error('SM save length does not match this DOS build');
+/** The same initialized numeric register span is present in the
+ * executable before any SM/MA save exists. No pointers are followed. */
+export function readOriginalScriptRegisters(bytes:Uint8Array){
+  if(bytes.length!==SM_LENGTH)throw new Error('Invalid original register span');
   const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
   const word=(address:number)=>v.getUint32(address-SM_BASE,true);
-  const signed=(address:number)=>v.getInt32(address-SM_BASE,true);
-  if(word(MAGIC_ADDRESS)!==0x24242424)throw new Error('SM save terminator missing');
-  const directoryOffset=word(0x5ac11);
-  if(directoryOffset%4)throw new Error('Unaligned saved scene index');
-  const sceneId=integer(directoryOffset/4,4,65535,'scene ID');
-  const sceneName=new TextDecoder('big5').decode(bytes.subarray(0x5ac15-SM_BASE,0x5ac15-SM_BASE+14)).replace(/^[\s$]+|[\s$\0]+$/g,'');
+  if(word(MAGIC_ADDRESS)!==0x24242424)throw new Error('Original register terminator missing');
   const flags:number[]=[];
   // @1F3CC uses the most significant bit first within each dword.
   for(let i=0;i<1600;i++)if(word(0x6d38d+4*(i>>>5))&(0x80000000>>>(i&31)))flags.push(i);
@@ -72,6 +66,22 @@ export function readDosState(bytes:Uint8Array):DosSave{
     inventory:inventory.out.map((id,i)=>({id,count:word(0x6ceed+4*i)})),
     variables:Array.from({length:15},(_,i)=>word(0x6d455+4*i)),
   });
+  return {state,inventorySlots:inventory.sentinel,recordSlots:records.sentinel};
+}
+/** @28C68 writes [5A71C, 6E141+8), exactly 80429 bytes in this version.
+ * Read only the documented fields; no serialized runtime pointers are dereferenced.
+ */
+export function readDosState(bytes:Uint8Array):DosSave{
+  if(bytes.length!==SM_LENGTH)throw new Error('SM save length does not match this DOS build');
+  const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+  const word=(address:number)=>v.getUint32(address-SM_BASE,true);
+  const signed=(address:number)=>v.getInt32(address-SM_BASE,true);
+  if(word(MAGIC_ADDRESS)!==0x24242424)throw new Error('SM save terminator missing');
+  const directoryOffset=word(0x5ac11);
+  if(directoryOffset%4)throw new Error('Unaligned saved scene index');
+  const sceneId=integer(directoryOffset/4,4,65535,'scene ID');
+  const sceneName=new TextDecoder('big5').decode(bytes.subarray(0x5ac15-SM_BASE,0x5ac15-SM_BASE+14)).replace(/^[\s$]+|[\s$\0]+$/g,'');
+  const {state,inventorySlots,recordSlots}=readOriginalScriptRegisters(bytes);
   const partyCount=integer(word(0x5a73d),0,16,'party count');
   const party=Array.from({length:partyCount},(_,i)=>{
     const o=4*i;
@@ -108,7 +118,7 @@ export function readDosState(bytes:Uint8Array):DosSave{
       const o=slot*4;return {slot,hp:word(0x61d19+o),maxHp:word(0x62999+o),shownHp:word(0x62039+o),
         mp:word(0x62cb9+o),maxMp:word(0x62fd9+o),gauge:word(0x632f9+o),gaugeCap:word(0x63619+o),actionParameter:word(0x64f19+o),evadeWord:word(0x65879+o),runtimeFlags:word(0x5fdd9+o),persistentFlags:word(0x6d899+o),effectMarker:word(0x67179+o)};
     });
-    return {creativePoints:word(0x6ca1a),equipmentSlots,combatProfiles,rngCursor:word(0x6d7c9),sceneId,sceneName,camera:{x:word(0x5ac79),y:word(0x5ac7d)},state,party,followers,entities,inventorySlots:inventory.sentinel,recordSlots:records.sentinel};
+    return {creativePoints:word(0x6ca1a),equipmentSlots,combatProfiles,rngCursor:word(0x6d7c9),sceneId,sceneName,camera:{x:word(0x5ac79),y:word(0x5ac7d)},state,party,followers,entities,inventorySlots,recordSlots};
 }
 /** MA save writes exactly the first dword's byte count, excluding the
  * sentinel dword present in MAPA.EXE. Add it only in a private parser copy.

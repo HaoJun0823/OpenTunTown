@@ -1,0 +1,238 @@
+import {SceneCatalog,offsetToTile} from './SceneCatalog.js';
+import type {SceneEntry} from './SceneCatalog.js';
+import {SceneWorld} from './SceneWorld.js';
+import {AnimationCatalog} from './Animation.js';
+import {MapwArchive} from './MapwArchive.js';
+import {MapwVM} from './MapwVM.js';
+import {MapwWorldRuntime,type MapwWorldState,type MapwWorldEvent} from './MapwWorldRuntime.js';
+import {ChnaWorldSession} from './ChnaWorldSession.js';
+import {readOrdinaryBattleRegisters,type SharedBattleResources,type ChnaBattleSession} from './ChnaBattleSession.js';
+import {readPartyRegisters,RecruitmentCatalog} from './ChnaParty.js';
+import {readEmptyHeroSkillSlots,readRecruitmentRows} from '../battle/RecruitmentSeed.js';
+import {readRandomStream} from '../battle/OriginalRandom.js';
+import {BattleCatalog} from '../battle/BattleCatalog.js';
+import {GrowthCatalog} from '../battle/GrowthCatalog.js';
+import {ItemCatalog} from '../item/ItemCatalog.js';
+import {readOriginalLeData} from '../resource/OriginalLeData.js';
+import {readOriginalScriptRegisters,SM_BASE,SM_LENGTH} from '../save/DosSave.js';
+import {readWorldRecoveryClock} from '../time/WorldRecoveryClock.js';
+import {LskArchive} from '../resource/LskArchive.js';
+import {WaveArchive} from '../resource/WaveArchive.js';
+import {SpriteArchive,type IndexedFrame} from '../graphics/SpriteArchive.js';
+import {loadSceneMap,type SceneMap} from './SceneGraphics.js';
+import {ChapterScripts,chapterFilename} from '../script/ChapterScripts.js';
+import {cloneScriptState,type ScriptState,type VMEvent} from '../script/ScriptVM.js';
+import type {PathDirection} from './CinematicPath.js';
+
+/** Original 14571, 145DC, 145F5. This is the title/bootstrap
+ * sequence, NOT a direct jump to a later saved story position. */
+export const ORIGINAL_BOOT={entry:5,scripts:[4,2] as const};
+export class OriginalGameResources{
+  readonly catalog:SceneCatalog;
+  readonly animations:AnimationCatalog;
+  readonly runtime:MapwWorldRuntime;
+  readonly chapters=new Map<number,ChapterScripts>();
+  readonly battleResources:SharedBattleResources;
+  private readonly initial:Uint8Array;
+  private readonly mapArchive:LskArchive;
+  private readonly wsk:LskArchive;
+  private readonly mapCache=new Map<number,SceneMap>();
+  private readonly spriteCache=new Map<number,SpriteArchive>();
+  private readonly frameCache=new Map<string,IndexedFrame>();
+  private readonly files:ReadonlyMap<string,Uint8Array>;
+  constructor(files:ReadonlyMap<string,Uint8Array>){
+    this.files=new Map(files);
+    const exe=this.require('TUNTOWN.EXE'),mapz=this.require('MAPZ.EXE'),orc=this.require('ORC.EXE');
+    this.initial=readOriginalLeData(exe,SM_BASE,SM_LENGTH);
+    this.catalog=new SceneCatalog(this.require('MAPA.EXE'));
+    this.animations=new AnimationCatalog(mapz);
+    this.mapArchive=new LskArchive(this.require('SMMAP.LSK'));
+    this.wsk=new LskArchive(this.require('WSK.LSK'));
+    const items=new ItemCatalog(mapz);
+    const recruitment=new RecruitmentCatalog(this.initial,new GrowthCatalog(orc),items);
+    const waves=files.has('WAV.LSK')?new WaveArchive(this.require('WAV.LSK')):undefined;
+    const vm=new MapwVM(new MapwArchive(this.require('MAPW.EXE')),new MapwArchive(this.require('MAPWA.EXE'),'MAPWA'));
+    this.runtime=new MapwWorldRuntime(vm,{loadGrid:e=>this.loadMap(e).grid,
+      loadPalette:e=>Array.from(this.loadMap(e).tiles.palette6),animations:this.animations,
+      validateFrame:f=>this.frame(f.spriteId,f.frameIndex),randomStream:readRandomStream(exe),
+      sampleInfo:id=>{if(!waves)throw new Error('Original WAV.LSK required');return waves.sample(id).info;},
+      recruitment:(id,override)=>recruitment.profile(id,override)});
+    this.battleResources={catalog:new BattleCatalog(orc),items,registers:readOrdinaryBattleRegisters(this.initial)};
+    for(let i=0;i<=16;i++){const n=chapterFilename(i);if(files.has(n))this.chapters.set(i,new ChapterScripts(this.require(n)));}
+    if(!this.chapters.has(1))throw new Error('Original CHNA1.EXE required');
+  }
+  private require(n:string){const b=this.files.get(n);if(!b)throw new Error('Missing original resource '+n);return b;}
+  loadMovie(id:number){return this.require('V'+String(id).padStart(4,'0')+'.LSK');}
+  loadMap(e:SceneEntry){
+    const key=e.headerOffset;if(!this.mapCache.has(key))this.mapCache.set(key,loadSceneMap(this.mapArchive,e));
+    return this.mapCache.get(key)!;
+  }
+  frame(id:number,index:number){
+    const k=id+':'+index;
+    if(!this.frameCache.has(k)){
+      if(!this.spriteCache.has(id))this.spriteCache.set(id,new SpriteArchive(this.wsk.decode(id)));
+      this.frameCache.set(k,this.spriteCache.get(id)!.frame(index));
+    }
+    return this.frameCache.get(k)!;
+  }
+  /** Initialized EXE numeric fields, not a modified SM0. Skill-list
+   * offsets are checked against decoded recruitment row boundaries. */
+  initialRegisters(){
+    const v=new DataView(this.initial.buffer,this.initial.byteOffset,this.initial.byteLength),u=(a:number)=>v.getUint32(a-SM_BASE,true);
+    const byOffset=new Map<number,number[]>();let at=0x6da55;
+    for(const row of readRecruitmentRows(this.initial)){
+      byOffset.set(at+20-0x6d9b1,row.skillSlots);
+      at+=(6+row.skillSlots.length)*4;
+    }
+    const skills=Array.from({length:5},(_,i)=>{
+      const p=u(0x6d9b1+4*i);
+      if(p===0x28)return readEmptyHeroSkillSlots(this.initial);
+      const s=byOffset.get(p);if(!s)throw new Error('Unknown initialized skill-list boundary '+p);return s.slice();
+    });
+    const party=readPartyRegisters(this.initial,skills),clock=readWorldRecoveryClock(this.initial);
+    if(party.count!==0)throw new Error('Pristine executable must have empty follower roster');
+    return {party,clock,script:readOriginalScriptRegisters(this.initial).state,randomCursor:u(0x6d7c9),
+      delay:u(0x5a720),leadId:u(0x5a741),leadSprite:u(0x5a9c1)>>>16,leadFootprint:u(0x5ab01),
+      tone:[0x6ca3f,0x6ca47,0x6ca4f].map(a=>v.getUint16(a-SM_BASE,true)) as [number,number,number]};
+  }
+  /** Bounded room-load projection. Diagnostic entries start with
+   * the same pristine registers, not a fabricated campaign history. */
+  seedRoom(entryId:number){
+    const i=this.initialRegisters(),entry=this.catalog.entry(entryId),g=this.loadMap(entry).grid;
+    const p=offsetToTile(g,entry.spawnOffset);
+    if(![0,2,4,6].includes(entry.direction))throw new Error('Unsupported spawn direction');
+    const initial={spriteId:i.leadSprite,frameWord:0,frameIndex:0,flipX:false,offsetX:0,offsetY:0,
+      tileOffsetX:0,tileOffsetY:0,footprintWidth:i.leadFootprint>>>8,footprintHeight:i.leadFootprint&255};
+    const step=this.animations.begin(23,entry.direction,initial,true),f=step.cursor.frame;
+    this.frame(f.spriteId,f.frameIndex);
+    const player={id:i.leadId,animation:23,direction:entry.direction,frame:f,cursor:step.cursor};
+    const camera={x:Math.max(0,Math.min(g.width-40,p.x-18)),y:Math.max(0,Math.min(g.height-25,p.y-12))};
+    const s=this.runtime.create(new SceneWorld(this.catalog),entry.id,{flags:i.script.flags,variables:i.script.variables,
+      worldTime:{hour:i.clock.hour,minute:i.clock.minute},elapsedTime:{hours:i.clock.elapsedHours,minutes:i.clock.elapsedMinutes},
+      mapFlags:entry.flags,palette:{base:i.tone,target:i.tone,transition:0}},
+      {offset:entry.spawnOffset,width:f.footprintWidth,height:f.footprintHeight},
+      {randomCursor:i.randomCursor,viewportX:camera.x*8,activeChapter:entry.headerByte14});
+    const q=this.runtime.activateParty(s,i.party,player);if(q.kind==='blocked')throw new Error(q.reason);
+    const world=this.runtime.seedChna(q.state,player,camera,0,{packedSweeps:true,paletteEffects:true,
+      controls:{control:i.clock.control},elapsedSubtick:i.clock.elapsedSubtick,worldSubtick:i.clock.subtick,
+      presentation:{defaultFrameDelay:i.delay,frameDelay:i.delay,fadeStep:4,cursorGuard:false,
+        cursorEnabled:true,hudSuppressed:false,paletteCurrent:i.tone.slice()}});
+    const script={...i.script,audio:{current:[...entry.musicIds,...entry.musicParameters]}};
+    return {world,script};
+  }
+  boot(){return new OriginalGameSession(this,'boot',ORIGINAL_BOOT.entry);}
+  diagnosticRoom(entryId:number){return new OriginalGameSession(this,'diagnostic',entryId);}
+}
+export type OriginalGamePhase='boot'|'menu'|'field'|'script'|'stopped';
+/** The host owns input, one suspended original transaction, and
+ * its numeric battle. All commits are through the same shared VM. */
+export class OriginalGameSession{
+  private state:MapwWorldState;
+  private script:ScriptState;
+  private chna?:ChnaWorldSession;
+  private combat?:ChnaBattleSession;
+  private cursor?:{entry:number;next:number};
+  private bootIndex=0;
+  private phaseValue:OriginalGamePhase;
+  private failure?:string;
+  private recent:MapwWorldEvent[]=[];
+  private done:{scene:number;reference:number;cause:string}[]=[];
+  private frames=0;
+  private immediateDepth=0;
+  constructor(readonly resources:OriginalGameResources,readonly mode:'boot'|'diagnostic',entryId:number){
+    if(mode==='boot'&&entryId!==ORIGINAL_BOOT.entry)throw new Error('Original board-init entry mismatch');
+    const q=resources.seedRoom(entryId);this.state=q.world;this.script=q.script;
+    this.phaseValue=mode==='boot'?'boot':'field';
+    if(mode==='boot')this.startBoot();
+  }
+  get phase(){return this.phaseValue;}
+  get reason(){return this.failure;}
+  get event(){return this.chna?.event;}
+  get battle(){return this.combat;}
+  get completedScripts(){return structuredClone(this.done);}
+  get frameCount(){return this.frames;}
+  get events(){return structuredClone(this.recent);}
+  get committedWorld(){return this.resources.runtime.seedChna(this.state,undefined,undefined);}
+  get committedScript(){return cloneScriptState(this.script);}
+  get displayWorld(){return this.chna?.worldDraft??this.committedWorld;}
+  get displayScript(){return this.chna?.scriptDraft??this.committedScript;}
+  get movieFrame(){return this.chna?.currentMovieFrame;}
+  get trace(){return this.chna?.trace??[];}
+  private stop(reason:unknown){this.failure=String(reason);this.phaseValue='stopped';}
+  private startBoot(){
+    if(this.bootIndex>=ORIGINAL_BOOT.scripts.length){this.phaseValue='menu';return;}
+    this.state={...this.state,pendingScript:{scene:this.state.entryId,slot:0,reference:ORIGINAL_BOOT.scripts[this.bootIndex],cause:'system'}};
+    this.openScript();
+  }
+  private openScript(){
+    if(this.immediateDepth>=64){this.stop('Original immediate script chain exceeds budget');return;}
+    this.immediateDepth++;
+    try{
+      this.chna=new ChnaWorldSession(this.resources.runtime,this.state,this.resources.chapters,this.script,
+        {loadMovie:id=>this.resources.loadMovie(id)});
+      this.phaseValue=this.mode==='boot'?'boot':'script';
+      this.accept(this.chna.run());
+    }catch(e){this.stop(e);}finally{this.immediateDepth--;}
+  }
+  private accept(event:VMEvent){
+    if(event.kind==='stopped'){this.stop(event.reason);return;}
+    if(event.kind!=='end')return;
+    const req=this.state.pendingScript!;
+    const result=this.chna!.finish();
+    if(result.world.kind==='blocked'||!result.script){this.stop(result.world.reason??'Original transaction did not commit');return;}
+    this.recent=[...this.chna!.events,...result.world.events];
+    this.done.push({scene:req.scene,reference:req.reference,cause:req.cause});
+    this.state=result.world.state;this.script=result.script;
+    this.chna=undefined;this.combat=undefined;
+    if(this.state.pendingScript){this.openScript();return;}
+    if(this.mode==='boot'){this.bootIndex++;this.startBoot();return;}
+    this.phaseValue='field';
+    if(this.cursor&&(this.cursor.entry!==this.state.entryId||this.recent.some(e=>e.kind==='scene-load'))){
+      this.cursor=undefined;this.stop('Original field sweep continuation across scene load not migrated');
+    }
+  }
+  /** Input is not replayed on resuming the remainder of a sweep.
+   * No clock increment until its final actor has completed. */
+  tick(direction?:PathDirection){
+    if(this.phaseValue!=='field')throw new Error('Field input requires idle field phase');
+    this.recent=[];
+    try{
+      let state=this.state;const prior:MapwWorldEvent[]=[];
+      if(!this.cursor){
+        const q=direction===undefined?this.resources.runtime.playerIdle(state):this.resources.runtime.playerStep(state,direction);
+        if(q.kind==='blocked'){this.stop(q.reason);return;}
+        state=q.state;prior.push(...q.events);
+      }
+      const q=this.resources.runtime.fieldFrame(state,this.cursor?.next??0);
+      if(q.kind==='blocked'){this.stop(q.reason);return;}
+      this.state=q.state;this.script=cloneScriptState({...this.script,flags:q.state.globals.flags.slice(),variables:q.state.globals.variables.slice()});
+      this.recent=[...prior,...q.events];
+      if(q.kind==='script'){
+        this.cursor={entry:state.entryId,next:q.nextSlot!};
+        this.openScript();return;
+      }
+      this.cursor=undefined;this.frames++;
+    }catch(e){this.stop(e);}
+  }
+  advance(choice?:number){
+    if(!this.chna||this.phaseValue==='stopped')throw new Error('No active original script');
+    try{
+      const e=this.chna.event;
+      if(e?.kind==='movie')this.accept(this.chna.advanceMovieFrame());
+      else if(e?.kind==='choice'){
+        if(choice===undefined)throw new Error('Original choice required');
+        this.accept(this.chna.choose(choice));
+      }else if(e?.kind==='wait'&&e.requiresWorldUpdate)this.accept(this.chna.advanceWorldFrame());
+      else if(e?.kind==='dialogue'||e?.kind==='wait')this.accept(this.chna.advance());
+      else throw new Error('Original script is not awaiting input');
+    }catch(e){this.stop(e);}
+  }
+  beginBattle(){
+    if(!this.chna||this.combat||this.phaseValue==='stopped')throw new Error('No fresh battle request');
+    this.combat=this.chna.beginBattle(this.resources.battleResources);return this.combat;
+  }
+  resumeBattle(){
+    if(!this.chna||!this.combat||this.phaseValue==='stopped')throw new Error('No owned battle');
+    const e=this.chna.resumeBattle();this.combat=undefined;this.accept(e);
+  }
+}

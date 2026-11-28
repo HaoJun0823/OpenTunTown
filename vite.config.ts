@@ -7,6 +7,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: 'index.html',
+        player: 'engine-player.html',
         scene: 'scene-demo.html',
         resources: 'resource-viewer.html',
       },

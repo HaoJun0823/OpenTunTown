@@ -239,3 +239,30 @@ it('decodes 6A actor/skill operands but rejects use outside the verified trainin
  expect(i.kind).toBe('command');if(i.kind==='command')expect(i.operands).toEqual([435,8]);
  expect(vm([words(0x6a,435,8,END)]).run().kind).toBe('stopped');
 });
+
+describe('Original movie event ownership',()=>{
+ it('suspends at 57 and advances only through owned frame callbacks',()=>{
+  const calls:number[][]=[];
+  const machine=new ScriptVM(new Map([[1,chapter([words(0x57,56,0,2,0x32,10,END)])]]),
+    {chapter:1,kind:'index',value:0},createScriptState(500),{sceneChapter:1,worldService:{
+      sceneId:5,command:()=>undefined,frame:()=>({flags:[],variables:Array(15).fill(0)}),cameraValue:()=>0,
+      beginMovie:a=>calls.push(a),movieFrame:(id,index)=>calls.push([id,index])}});
+  expect(machine.run()).toEqual({kind:'movie',archive:56,start:0,count:2,nextFrame:0,remaining:2});
+  expect(machine.snapshot.money).toBe(500);
+  expect(()=>machine.advance()).toThrow();
+  expect(machine.advanceMovieFrame()).toEqual({kind:'movie',archive:56,start:0,count:2,nextFrame:1,remaining:1});
+  expect(machine.snapshot.money).toBe(500);
+  expect(machine.advanceMovieFrame().kind).toBe('end');
+  expect(machine.snapshot.money).toBe(510);expect(calls).toEqual([[56,0,2],[56,0],[56,1]]);
+  expect(()=>machine.advanceMovieFrame()).toThrow();
+ });
+ it('leaves the pending frame intact if decoding fails and refuses unbound movie execution',()=>{
+  const words57=words(0x57,56,0,1,END);
+  const machine=new ScriptVM(new Map([[1,chapter([words57])]]),{chapter:1,kind:'index',value:0},
+    createScriptState(),{sceneChapter:1,worldService:{sceneId:5,command:()=>undefined,
+      frame:()=>({flags:[],variables:Array(15).fill(0)}),cameraValue:()=>0,beginMovie:()=>{},
+      movieFrame:()=>{throw new Error('decode failure');}}});
+  const pending=machine.run();expect(pending.kind).toBe('movie');expect(()=>machine.advanceMovieFrame()).toThrow();
+  expect(machine.event).toEqual(pending);expect(vm([words57]).run().kind).toBe('stopped');
+ });
+});

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenTunTown · 通用引擎入口</title>
+<style>
+:root{color-scheme:dark;font:15px/1.6 system-ui,sans-serif;background:#101716;color:#e4ede8}
+body{margin:0}main{max-width:1000px;margin:32px auto;padding:0 20px}h1{font-size:clamp(26px,4vw,40px);margin:.2em 0}
+small{letter-spacing:.12em;color:#90b6a6}p{color:#aac0b5}a{color:#a3d3b9}
+.panel{border:1px solid #344b41;border-radius:12px;background:#16221d;padding:16px;margin:18px 0}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}button,select,input{font:inherit}button,select{background:#253c30;color:inherit;border:1px solid #587465;border-radius:6px;padding:8px 12px}button:not(:disabled){cursor:pointer}button:disabled{opacity:.45}
+canvas{display:block;width:100%;max-width:960px;aspect-ratio:8/5;height:auto;background:#000;image-rendering:pixelated;border-radius:6px}
+#status{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0;min-height:4em}footer{color:#91a69b;font-size:13px}
+</style></head><body><main>
+<small>ENGINE MAINLINE · BATCH 98</small><h1>OpenTunTown</h1>
+<p>原资源驱动的通用运行入口。原启动和独立地图诊断严格分开；不读取存档或注入剧情进度。</p>
+<div class="panel"><label>选择自行提供的原 TunTown 安装目录 <input type="file" id="folder" webkitdirectory multiple></label>
+<div class="row" style="margin-top:12px"><button id="boot" disabled>原始启动</button><select id="rooms" aria-label="诊断场景"></select><button id="diagnostic" disabled>独立地图诊断</button></div></div>
+<canvas id="screen" width="320" height="200"></canvas>
+<div class="panel"><div id="status" role="status">尚未载入资源。</div><div class="row" id="actions"></div></div>
+<footer>方向键移动；诊断入口不是自然战役。影片/等待采用预览节拍，音效请求尚未播放，未迁移服务明确停止。项目不附带原版商业素材。</footer>
+</main><script type="module" src="/src/player/main.ts"></script></body></html>

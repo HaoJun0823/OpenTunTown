@@ -1,0 +1,90 @@
+import {OriginalGameResources,type OriginalGameSession} from '../core/scene/OriginalGame.js';
+import {renderOriginalGameFrame} from '../core/scene/OriginalGameFrame.js';
+import {selectOriginalInstall} from '../core/resource/OriginalInstall.js';
+import {alive} from '../core/battle/BattleRuntime.js';
+import type {PathDirection} from '../core/scene/CinematicPath.js';
+const get=<T extends HTMLElement>(id:string)=>document.getElementById(id) as T;
+const canvas=get<HTMLCanvasElement>('screen'),ctx=canvas.getContext('2d')!;
+const status=get('status'),actions=get('actions'),rooms=get<HTMLSelectElement>('rooms');
+let resources:OriginalGameResources|undefined,session:OriginalGameSession|undefined,busy=false,auto=false;
+function button(label:string,fn:()=>void){const b=document.createElement('button');b.textContent=label;
+ b.onclick=()=>perform(fn);actions.append(b);}
+function perform(fn:()=>void){
+ try{fn();render();}catch(e){auto=false;status.textContent=String(e);}
+}
+function start(mode:'boot'|'diagnostic'){
+ if(!resources)return;auto=false;
+ session=mode==='boot'?resources.boot():resources.diagnosticRoom(Number(rooms.value));
+}
+function render(){
+ actions.replaceChildren();if(!session||!resources)return;
+ const s=session.displayWorld,e=session.event,frame=renderOriginalGameFrame(resources,s,session.movieFrame);
+ ctx.putImageData(new ImageData(new Uint8ClampedArray(frame.rgba),320,200),0,0);
+ const p=s.chnaParty!.slots[4],c=s.globals.worldTime;
+ const message=[session.mode==='boot'?'原启动':'独立地图诊断',
+  '场景 '+s.entryId+' · '+s.world.entry(s.entryId).name,'时间 '+c.hour+':'+String(c.minute).padStart(2,'0'),
+  'HP '+p.hp+'/'+p.maxHp+' · MP '+p.mp+'/'+p.maxMp+' · 金钱 '+session.displayScript.money,
+  '已提交脚本 '+session.completedScripts.length+' · 普通帧 '+session.frameCount];
+ if(frame.unprepared)message.push('未初始化可见演员 '+frame.unprepared+'（仅绘制已验证姿态）');
+ if(session.phase==='stopped'){auto=false;message.push('安全停止：'+session.reason);}
+ else if(session.phase==='menu'){auto=false;message.push('原标题脚本完成；菜单输入尚未迁移。');}
+ else if(session.phase==='field'){
+  button('更新一帧',()=>session!.tick());
+  for(const [label,dir] of [['↑',0],['←',4],['↓',2],['→',6]] as const)button(label,()=>session!.tick(dir));
+ }else if(e?.kind==='movie'){
+  message.push('原影片 V'+String(e.archive).padStart(4,'0')+' · 下一帧 '+e.nextFrame+' · 剩余 '+e.remaining);
+  button('下一影片帧',()=>session!.advance());
+  button(auto?'暂停自动更新':'连续播放（预览）',()=>{auto=!auto;});
+ }else if(e?.kind==='dialogue'){auto=false;message.push(e.text);button('继续',()=>session!.advance());}
+ else if(e?.kind==='wait'){
+  message.push(e.requiresWorldUpdate?'原脚本地图更新':'原计时等待 '+e.ticks+'（手动或预览节拍）');
+  button('继续',()=>session!.advance());
+  button(auto?'暂停自动更新':'连续更新（预览）',()=>{auto=!auto;});
+ }else if(e?.kind==='choice'){auto=false;e.options.forEach((o,i)=>button(o.label,()=>session!.advance(i)));}
+ else if(e?.kind==='battle'){
+  auto=false;message.push('原战斗 '+e.encounterId+' · 数值界面（未合并完整战斗动画）');
+  const b=session.battle;
+  if(!b)button('进入战斗',()=>{session!.beginBattle();});
+  else{
+   const v=b.snapshot;
+   message.push([...v.party,...v.enemies].filter(a=>a.active).map(a=>a.key+' / '+a.entityId+' HP '+a.hp).join(' · '));
+   if(v.blocked)message.push(v.blocked.reason);
+   else if(v.outcome)button('执行原战果续演',()=>session!.resumeBattle());
+   else if(v.ready.party){
+    for(const a of v.enemies.filter(alive))button('攻击 '+a.entityId,()=>{b.attack(a.key);b.complete();});
+    // Item/skill menus await original PDA selection migration.
+   }else if(v.ready.enemy)button('执行敌方行动',()=>{const q=b.enemy();if(q.kind!=='blocked')b.complete();});
+   else button('推进计量槽',()=>{b.advance(10000);});
+  }
+ }
+ status.textContent=message.join('\n');
+}
+get<HTMLInputElement>('folder').onchange=async e=>{
+ if(busy)return;busy=true;auto=false;session=undefined;resources=undefined;actions.replaceChildren();
+ try{
+  const files=Array.from((e.target as HTMLInputElement).files??[]);
+  const selected=selectOriginalInstall(files.map(f=>({path:f.webkitRelativePath||f.name,value:f})),{allMovies:true});
+  const data=new Map<string,Uint8Array>();let n=0;
+  const source=selected.files.filter(f=>!f.name.endsWith('.SAV'));
+  for(const f of source){status.textContent='读取原资源 '+(++n)+'/'+source.length+' · '+f.name;data.set(f.name,new Uint8Array(await f.value.arrayBuffer()));}
+  resources=new OriginalGameResources(data);rooms.replaceChildren();
+  for(const id of resources.catalog.ids){
+   const en=resources.catalog.entry(id),o=document.createElement('option');o.value=String(id);o.textContent=id+' · '+en.name;rooms.append(o);
+  }
+  rooms.value='200';get<HTMLButtonElement>('boot').disabled=false;get<HTMLButtonElement>('diagnostic').disabled=false;
+  status.textContent='已读取原资源；请选择原启动流程，或明确的独立地图诊断。';
+ }catch(err){status.textContent=String(err);}finally{busy=false;}
+};
+get('boot').onclick=()=>perform(()=>start('boot'));
+get('diagnostic').onclick=()=>perform(()=>start('diagnostic'));
+window.addEventListener('keydown',e=>{
+ if(session?.phase!=='field'||e.target instanceof HTMLSelectElement||e.target instanceof HTMLInputElement)return;
+ const d:Record<string,PathDirection>={ArrowUp:0,ArrowDown:2,ArrowLeft:4,ArrowRight:6};
+ if(d[e.key]!==undefined){e.preventDefault();perform(()=>session!.tick(d[e.key]));}
+});
+window.setInterval(()=>{
+ if(!auto||!session||busy)return;
+ const e=session.event;
+ if(session.phase!=='stopped'&&(e?.kind==='movie'||e?.kind==='wait'))perform(()=>session!.advance());
+ else auto=false;
+},60);

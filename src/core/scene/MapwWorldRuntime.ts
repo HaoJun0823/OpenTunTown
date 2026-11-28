@@ -1,3 +1,4 @@
+import {markInitialOccupancy} from './SceneGraphics.js';
 import {projectSharedRetreatPath,type RetreatPlan} from '../battle/EnemyWithdrawal.js';
 import {originalEvacuationCandidate,replayOriginalBattleEntry,replayOriginalEvacuationReturn,type BattleEntryGeometry,type BattleEvacuationReturn,type EntryGeometryActor,type FormationAnchor,type EvacuatedActor} from '../battle/BattleEntryGeometry.js';
 import type {EncounterDefinition} from '../battle/BattleCatalog.js';
@@ -44,7 +45,7 @@ export interface BattleMapDraft{
   state:MapwWorldState;slots:number[];ticks:number;
 }
 export interface MapwScriptRequest {
-  scene:number;slot:number;reference:number;cause:'instruction'|'proximity'|'collision';
+  scene:number;slot:number;reference:number;cause:'instruction'|'proximity'|'collision'|'system'|'interaction'|'region';
 }
 export interface ChnaLeadPose{
   id:number;animation:number;direction:number;frame:AnimationFrame;cursor?:AnimationCursor;
@@ -85,6 +86,7 @@ export interface MapwWorldState {
   chnaPresentation?:{defaultFrameDelay?:number;frameDelay?:number;timingWords?:number[];fadeStep?:number;hudSuppressed?:boolean;cursorGuard?:boolean;cursorEnabled?:boolean;paletteCurrent?:number[];paletteTransition?:number;musicReleaseRequested?:boolean};
 }
 export type MapwWorldEvent=
+  |{kind:'player-move';from:number;to:number;direction:number;collision?:number}
   |{kind:'frame';slot:number;frame:AnimationFrame}
   |{kind:'camera';camera:CinematicCameraState}
   |{kind:'packed-sweep';headers:number;visited:number;executed:number;opcodes:Record<string,number>;nextPhase:number}
@@ -414,7 +416,7 @@ class Draft{
     r.field08=type;this.events.push({kind:'type',slot,type});
   }
   scriptSelect(id:number,current:number,allowCurrent=false):number|undefined{
-    if(id===65535&&allowCurrent){if(this.state.chnaLoads)throw new Error('CHNA original current-entity continuation across load not migrated');return current;}
+    if(id===65535&&allowCurrent){if(current<0||this.state.pendingScript?.cause==='system'||this.state.pendingScript?.cause==='region')throw new Error('Original system/region current scratch actor not migrated');if(this.state.chnaLoads)throw new Error('CHNA original current-entity continuation across load not migrated');return current;}
     if(!this.state.chnaTemporaryLead&&this.state.chnaLead?.id===id)return -1;
     const slot=this.sec.records.findIndex(r=>r.field00===id&&id!==0);
     if(slot<0)return undefined;
@@ -666,7 +668,7 @@ class Draft{
     const [a,b]=args;
     switch(op){
       case 1:case 10:{
-        if(!(a&0x8000)&&this.state.chnaLoads)throw new Error('CHNA original current-entity continuation across load not migrated');
+        if(!(a&0x8000)&&(this.state.chnaLoads||this.state.pendingScript?.cause==='system'||this.state.pendingScript?.cause==='region'))throw new Error('CHNA original current-entity continuation/scratch not migrated');
         const target=a&0x8000?a&0x7fff:slot,value=a&0x8000?b:a;
         if(op===1)this.scriptType(target,value);
         else this.actor(target).r.field14=value;
@@ -718,7 +720,7 @@ class Draft{
         else p.creativePoints=(p.creativePoints+a)>>>0;
         this.events.push({kind:'party',opcode:op,words:args.slice()});break;
       }
-      case 7:case 8:case 0x45:case 0x4d:case 0x4e:case 0x26:case 0x2c:case 0x2d:case 0x2e:{
+      case 7:case 8:case 0x45:case 0x49:case 0x4d:case 0x4e:case 0x26:case 0x2c:case 0x2d:case 0x2e:{
         const p=this.state.chnaPresentation;
         if(!p)throw new Error('Explicit native presentation register seed required');
         if(op===7)p.frameDelay=a;
@@ -736,6 +738,13 @@ class Draft{
           p.paletteCurrent=this.state.globals.palette.base.slice();
           this.state.globals.palette.target=this.state.globals.palette.base.slice() as [number,number,number];
           this.events.push({kind:'presentation-request',opcode:op,words:args.slice(),service:'fade-refresh'});
+        }else if(op===0x49){
+          // @20A19 selects an available sample channel. Emit the
+          // original one-based sample request, not a fabricated channel.
+          const info=this.res.sampleInfo?.(a);
+          if(!info||args.length!==2||!a||!args.every(n=>uint(n,65535))||!info.dataBytes)
+            throw new Error('Original automatic sample needs bounded WAV resource');
+          this.events.push({kind:'presentation-request',opcode:op,words:args.slice(),service:'sample-play'});
         }else if(op===0x2d){
           // @201E4 reads buffer index, one-based WAV entry, channel,
           // play parameter. Retain the original register/request
@@ -914,7 +923,7 @@ export class MapwWorldRuntime {
   chnaTransition(state:MapwWorldState,args:number[]):MapwWorldResult{
     const request=state.pendingScript,slot=request?.slot??-1;
     try{
-      if(!request||slot<5||!state.chnaLead||!state.leader)
+      if(!request||slot<5&&request.cause!=='system'&&request.cause!=='region'||!state.chnaLead||!state.leader)
         throw new Error('Original CHNA transition needs a suspended request and explicit lead');
       if(state.chnaTemporaryLead||state.resumeProximity)
         throw new Error('CHNA transition with temporary lead or collision continuation not migrated');
@@ -1326,6 +1335,86 @@ export class MapwWorldRuntime {
       return {kind:'advanced',state:d.state,events:d.events,slot:-1};
     }catch(error){return {kind:'blocked',state,events:[],slot:-1,reason:String(error)};}
   }
+  /** @21DDB/27DD5: one bounded cardinal movement intent.
+   * The original automatic sidestep, repeat input timer, special
+   * pickup and bump callbacks are not yet emulated. Do not mutate
+   * a flag or actor to permit walking through an unknown event. */
+  playerStep(state:MapwWorldState,dir:PathDirection):MapwWorldResult{
+    try{
+      if(state.pendingScript||state.chnaTemporaryLead||state.chnaLeadHidden||!state.leader||!state.chnaLead||!state.chnaControls)
+        throw new Error('Original field input requires a visible independent lead and no pending script');
+      direction(dir);
+      if(state.chnaLead.animation>23)throw new Error('Original special lead pose input not migrated');
+      if(state.chnaControls.control&0x10)throw new Error('Original scripted party control active');
+      const d=new Draft(state,this.res),lead=d.state.leader!,from=lead.offset,p=offsetToTile(d.grid,from);
+      const [dx,dy]=dir===0?[0,-1]:dir===2?[0,1]:dir===4?[-1,0]:[1,0],x=p.x+dx,y=p.y+dy;
+      const g=markInitialOccupancy(d.grid,{...d.entry,entities:d.sec});
+      let collision=0,legal=x>=0&&y>=0&&x+lead.width<=g.width&&y+lead.height<=g.height;
+      let regionCell:number|undefined;
+      if(legal)outer:for(let yy=y;yy<y+lead.height;yy++)for(let xx=x;xx<x+lead.width;xx++){
+        const cell=g.cells[yy*g.width+xx];
+        if((cell&0x88000000)||((d.state.chnaControls!.control&8)&&(cell&0x02000000))){legal=false;collision=cell>>>0;break outer;}
+        if(cell&0x10000000)regionCell=g.dataOffset+4*(yy*g.width+xx);
+      }
+      if(!legal){
+        // Turning/standing is numeric only. A collision with an
+        // interactive entity is NOT silently interpreted as no-op.
+        if(collision&0x0a000000)throw new Error('Original player bump interaction/sidestep not migrated');
+        d.scriptLeadDraw(23,dir);
+        d.events.push({kind:'player-move',from,to:from,direction:dir,collision});
+        return {kind:'advanced',state:d.state,events:d.events,slot:-1};
+      }
+      if(regionCell!==undefined)throw new Error('Original region contact dispatcher not migrated at '+regionCell);
+      lead.offset=g.dataOffset+4*(y*g.width+x);
+      const animation=(d.state.chnaControls!.control&2)?0x16:1;
+      // Same movement GF does not restart on each key event.
+      d.scriptLeadDraw(d.state.chnaLead!.animation===animation?undefined:animation,dir);
+      const cam=d.camera(),c=cam.snapshot;
+      // Known original horizontal threshold (0x90 pixels), vertical
+      // center threshold is 0x60; clamp only the walked axis.
+      if(dx&&((x-c.x)*8>=144&&dx>0||(x-c.x)*8<=144&&dx<0))
+        cam.target('x',Math.max(0,Math.min(g.width-40,c.x+dx)));
+      if(dy&&((y-c.y)*8>=96&&dy>0||(y-c.y)*8<=96&&dy<0))
+        cam.target('y',Math.max(0,Math.min(g.height-25,c.y+dy)));
+      cam.advance();d.saveCamera(cam);
+      d.events.push({kind:'player-move',from,to:lead.offset,direction:dir});
+      return {kind:'advanced',state:d.state,events:d.events,slot:-1};
+    }catch(error){return {kind:'blocked',state,events:[],slot:-1,reason:String(error)};}
+  }
+  playerIdle(state:MapwWorldState):MapwWorldResult{
+    try{
+      if(state.pendingScript)throw new Error('Original field input suspended');
+      const p=state.chnaLead;
+      if(!p||state.chnaLeadHidden||state.chnaTemporaryLead||state.chnaControls?.control===undefined||
+        state.chnaControls.control&0x10||![1,0x16].includes(p.animation))
+        return {kind:'advanced',state,events:[],slot:-1};
+      const d=new Draft(state,this.res);d.scriptLeadDraw(23,p.direction);
+      return {kind:'advanced',state:d.state,events:d.events,slot:-1};
+    }catch(error){return {kind:'blocked',state,events:[],slot:-1,reason:String(error)};}
+  }
+  /** @1186A, 1CEA2, 11B08: finish an ordered ordinary sweep
+   * (possibly resumed after an original CHNA request), off-map
+   * packed callback, camera and numeric clock exactly once.
+   * The host retains nextSlot while a CHNA transaction is pending.
+   * 11874 state-machine/UI and native input timing remain separate. */
+  fieldFrame(state:MapwWorldState,startSlot=0):MapwWorldResult&{nextSlot?:number}{
+    try{
+      if(state.pendingScript)throw new Error('Field frame suspended by CHNA');
+      if(!uint(startSlot,state.actors.length))throw new Error('Invalid original sweep continuation');
+      const count=state.chnaParty?.count??0,slots=state.actors.map((_,i)=>i)
+        .filter(i=>i>=startSlot&&(i<count||i>=5||i===4&&!!state.chnaTemporaryLead));
+      const q=this.sweep(state,slots);
+      if(q.kind==='blocked')return {...q.blocker!,state,events:[]};
+      const events=q.results.flatMap(r=>r.events);
+      if(q.kind==='script')return {kind:'script',state:q.state,events,slot:q.state.pendingScript!.slot,nextSlot:q.state.pendingScript!.slot+1};
+      const d=new Draft(q.state,this.res),phase=d.state.chnaSweepPhase;
+      if(phase===undefined||!d.state.packedSweeps)throw new Error('Original field frame needs packed scheduler seed');
+      d.state.chnaSweepPhase=(phase+1)&255;if(d.state.chnaSweepPhase>=25)this.packedSweep(d);
+      if(d.state.chnaCamera){const c=d.camera();c.advance();d.saveCamera(c);}
+      d.clockTick('main-frame');
+      return {kind:'advanced',state:d.state,events:[...events,...d.events],slot:-1};
+    }catch(error){return {kind:'blocked',state,events:[],slot:-1,reason:String(error)};}
+  }
   /** Numeric half of main-loop frame_step @11B08. Caller must
    * have completed the original sweep; this is not a renderer or
    * a general-purpose elapsed wall clock. */
@@ -1450,12 +1539,12 @@ export class MapwWorldRuntime {
   completeChna(state:MapwWorldState,activeChapter:number):MapwWorldResult{
     const slot=state.pendingScript?.slot??-1;
     try{
-      if(slot<5)throw new Error('No suspended CHNA parent');
+      if(!state.pendingScript||slot<5&&state.pendingScript.cause!=='system'&&state.pendingScript.cause!=='region')throw new Error('No suspended CHNA parent');
       if(state.chnaTemporaryLead)throw new Error('CHNA temporary lead must be restored before commit');
       const d=new Draft(state,this.res);d.state.activeChapter=activeChapter;
       delete d.state.pendingScript;
       const again=d.state.resumeProximity;delete d.state.resumeProximity;
-      if(!d.state.chnaLoads){
+      if(!d.state.chnaLoads&&slot>=5){
         if(again)d.proximity(slot);
         if(!d.state.pendingScript){const {r}=d.actor(slot);if(r.field08===2||r.field08===5)d.draw(slot,r.field10);}
       }

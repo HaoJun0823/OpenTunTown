@@ -56,11 +56,14 @@ export type VMEvent =
   | {kind:'dialogue';instruction:DialogueInstruction;text:string;presentation?:{timer?:number;skipPause?:boolean}}
   | {kind:'choice';options:{label:string;target:number}[]}
   | {kind:'wait';ticks:number;frame?:'draw'|'update';requiresWorldUpdate?:true}
+  | {kind:'movie';archive:number;start:number;count:number;nextFrame:number;remaining:number}
   | {kind:'battle';encounterId:number;returnScript:number;special:boolean;sceneId?:number}
   | {kind:'end';state:ScriptState;previewOnly?:true}
   | {kind:'stopped';reason:string};
 export interface ChnaWorldService{
   command(opcode:number,args:number[],state:ScriptState,randomCursor?:number):string|undefined;
+  beginMovie?(args:number[]):void;
+  movieFrame?(archive:number,index:number):void;
   frame(update:boolean,state:ScriptState,randomCursor?:number):{flags:number[];variables:number[];randomCursor?:number};
   cameraValue(axis:'x'|'y'):number;
   pathReached?(id:number):boolean;
@@ -384,6 +387,11 @@ export class ScriptVM {
         }
         const [a,b,d]=i.operands;
         const state=this.draft;
+        if(opcode===0x57&&this.options.worldService?.beginMovie){
+          this.options.worldService.beginMovie(i.operands);
+          record('Original movie range '+a+'/'+b+'+'+d);
+          return this.pending={kind:'movie',archive:a,start:b,count:d,nextFrame:b,remaining:d};
+        }
         if(this.options.worldService){
           try{
             const detail=this.options.worldService.command(opcode,i.operands,this.snapshot,this.randomCursor);
@@ -776,6 +784,13 @@ export class ScriptVM {
   }
   /** Only the installed shared service can acknowledge a frame. A
    * blocked frame leaves the pending event and interpreter state intact. */
+  advanceMovieFrame():VMEvent{
+    const e=this.pending,service=this.options.worldService;
+    if(e?.kind!=='movie'||!service?.movieFrame)throw new Error('No owned original movie frame pending');
+    service.movieFrame(e.archive,e.nextFrame);
+    if(e.remaining>1)return this.pending={...e,nextFrame:e.nextFrame+1,remaining:e.remaining-1};
+    this.pending=undefined;return this.run();
+  }
   advanceWorldFrame():VMEvent{
     const e=this.pending,service=this.options.worldService;
     if(e?.kind!=='wait'||!e.requiresWorldUpdate||!service)throw new Error('No shared world frame pending');

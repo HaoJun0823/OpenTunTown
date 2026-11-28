@@ -7,17 +7,17 @@ export function normalizedInstallPath(path:string):string{
     throw new Error('Invalid installation path: '+path);
   return parts.join('/').toUpperCase();
 }
-function selectedName(relative:string):string|undefined{
+function selectedName(relative:string,allMovies=false):string|undefined{
   if(REQUIRED_INSTALL_PATHS.includes(relative as typeof REQUIRED_INSTALL_PATHS[number]))
     return relative.split('/').at(-1);
   if(relative==='WAV/WAV.LSK')return 'WAV.LSK';
-  if(relative==='MVE/V0003.LSK'||relative==='MVE/V0004.LSK')return relative.slice(4);
-  if(/^(CHNA[0-9A-Z]\.EXE|CHAIN\.DSK|MAPW\.EXE|ORC\.EXE|TUNTOWN\.EXE)$/.test(relative))return relative;
+  if(relative==="MVE/V0003.LSK"||relative==="MVE/V0004.LSK"||allMovies&&/^MVE\/V\d{4}\.LSK$/.test(relative))return relative.slice(4);
+  if(/^(CHNA[0-9A-Z]\.EXE|CHAIN\.DSK|MAPWA?\.EXE|ORC\.EXE|TUNTOWN\.EXE)$/.test(relative))return relative;
   if(/^SAVE\/(SM|MA)\d+\.SAV$/.test(relative))return relative.slice(5);
 }
 /** Reject incomplete/ambiguous roots and duplicate relevant paths rather
  * than mixing CHS/CHT or stale resources from a previous installation. */
-export function selectOriginalInstall<T>(entries:readonly InstallEntry<T>[]){
+export function selectOriginalInstall<T>(entries:readonly InstallEntry<T>[],options:{allMovies?:boolean}={}){
   const byPath=new Map<string,InstallEntry<T>[]>();
   for(const entry of entries){
     const path=normalizedInstallPath(entry.path);
@@ -29,7 +29,7 @@ export function selectOriginalInstall<T>(entries:readonly InstallEntry<T>[]){
   const root=roots[0],files:{name:string;path:string;value:T}[]=[];
   for(const [path,matches] of byPath){
     if(!path.startsWith(root))continue;
-    const name=selectedName(path.slice(root.length));
+    const name=selectedName(path.slice(root.length),options.allMovies);
     if(!name)continue;
     if(matches.length!==1)throw new Error('Duplicate installation resource: '+path);
     files.push({name,path:matches[0].path,value:matches[0].value});

@@ -84,3 +84,10 @@ describe('Bounded local ZIP32 loader',()=>{
     await rejects(()=>readInstallZip(blob(archive(unsupported))));
   });
 });
+
+it('selects MAPWA and opts into the original full movie directory only for the new host',()=>{
+ const files=[...entries('game/'),{path:'game/MAPWA.EXE',value:8},{path:'game/MVE/V0056.LSK',value:9}];
+ expect(selectOriginalInstall(files).files.map(f=>f.name).includes('MAPWA.EXE')).toBe(true);
+ expect(selectOriginalInstall(files).files.map(f=>f.name).includes('V0056.LSK')).toBe(false);
+ expect(selectOriginalInstall(files,{allMovies:true}).files.map(f=>f.name).includes('V0056.LSK')).toBe(true);
+});

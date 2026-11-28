@@ -201,3 +201,18 @@ MIT 许可证仅适用于本项目自研代码和工具，不覆盖原游戏程�
 - `node tools/verify-chna-withdrawal-97.mjs /path/to/TunTown report-withdrawal.json`
 
 [迁移说明](docs/MIGRATION-97.md)：selector6等级判定及原撤退结算；装备原selector7实际物理伤害/状态。五次原胜败提交、两装备隔离探针。642核心测试。
+
+### Batch 98：通用原始启动入口
+
+独立浏览器入口 `engine-player.html`，或执行
+`node tools/build-engine-player.mjs OpenTunTown-engine-player.html`
+生成可离线打开的HTML（须自行选择原 TunTown 安装目录）。
+不要用旧兼容场景代替新游戏入口。原启动停在标题0x50，
+诊断房间可验证地图及数值战斗，不是自然剧情。
+
+- `node tools/verify-original-game-98.mjs /path/to/TunTown report.json`
+- `node tools/run-node-core-tests.cjs`
+
+[迁移说明](docs/MIGRATION-98.md)：原95影片帧、5房间150帧、
+真实MAPW触发ORC20及败北后续帧。648核心测试。浏览器E2E
+因本地访问策略未通过导航，不能宣称已完成。

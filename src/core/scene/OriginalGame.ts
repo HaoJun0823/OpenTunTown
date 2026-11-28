@@ -14,6 +14,8 @@ import {BattleCatalog} from '../battle/BattleCatalog.js';
 import {GrowthCatalog} from '../battle/GrowthCatalog.js';
 import {ItemCatalog} from '../item/ItemCatalog.js';
 import {readOriginalLeData} from '../resource/OriginalLeData.js';
+import {readOriginalLookupScratch} from './OriginalLookupScratch.js';
+import type {OriginalLookupScratch} from './OriginalEntityLookup.js';
 import {readOriginalScriptRegisters,SM_BASE,SM_LENGTH} from '../save/DosSave.js';
 import {readWorldRecoveryClock} from '../time/WorldRecoveryClock.js';
 import {ChainFont} from '../graphics/ChainFont.js';
@@ -41,6 +43,7 @@ export class OriginalGameResources{
   readonly chainFont?:ChainFont;
   readonly initialScreenTextStyle:ScreenTextStyle;
   private readonly initial:Uint8Array;
+  private readonly initialLookupScratch:OriginalLookupScratch;
   private readonly media:{mode:number;currentCode:number;acceptedCode:number};
   private readonly mapArchive:LskArchive;
   private readonly wsk:LskArchive;
@@ -53,6 +56,7 @@ export class OriginalGameResources{
     this.files=new Map(files);
     const exe=this.require('TUNTOWN.EXE'),mapz=this.require('MAPZ.EXE'),orc=this.require('ORC.EXE');
     this.initial=readOriginalLeData(exe,SM_BASE,SM_LENGTH);
+    this.initialLookupScratch=readOriginalLookupScratch(exe);
     const textStyle=readOriginalLeData(exe,0x58120,3);
     this.initialScreenTextStyle={ink:textStyle[0],shadow:textStyle[1],plain:!!(textStyle[2]&1)};
     if(files.has('CHAIN.DSK'))this.chainFont=new ChainFont(this.require('CHAIN.DSK'));
@@ -121,6 +125,9 @@ export class OriginalGameResources{
     if(party.count!==0)throw new Error('Pristine executable must have empty follower roster');
     return {party,clock,script:readOriginalScriptRegisters(this.initial).state,randomCursor:u(0x6d7c9),
       delay:u(0x5a720),leadId:u(0x5a741),leadSprite:u(0x5a9c1)>>>16,leadFootprint:u(0x5ab01),
+      // Native selectors return EBX=0x2F8 on miss. Read the
+      // actual pristine scratch columns, never add a fake map record.
+      lookupScratch:{...this.initialLookupScratch},
       tone:[0x6ca3f,0x6ca47,0x6ca4f].map(a=>v.getUint16(a-SM_BASE,true)) as [number,number,number]};
   }
   /** Bounded room-load projection. Diagnostic entries start with
@@ -139,7 +146,7 @@ export class OriginalGameResources{
       worldTime:{hour:i.clock.hour,minute:i.clock.minute},elapsedTime:{hours:i.clock.elapsedHours,minutes:i.clock.elapsedMinutes},
       mapFlags:entry.flags,palette:{base:i.tone,target:i.tone,transition:0}},
       {offset:entry.spawnOffset,width:f.footprintWidth,height:f.footprintHeight},
-      {randomCursor:i.randomCursor,viewportX:camera.x*8,activeChapter:entry.headerByte14});
+      {randomCursor:i.randomCursor,viewportX:camera.x*8,activeChapter:entry.headerByte14,lookupScratch:i.lookupScratch});
     const q=this.runtime.activateParty(s,i.party,player);if(q.kind==='blocked')throw new Error(q.reason);
     const world=this.runtime.seedChna(q.state,player,camera,0,{packedSweeps:true,paletteEffects:true,
       controls:{control:i.clock.control},elapsedSubtick:i.clock.elapsedSubtick,worldSubtick:i.clock.subtick,

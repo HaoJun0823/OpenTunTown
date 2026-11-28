@@ -185,3 +185,15 @@ live当前22有界放行/11拒绝（不代表原适用性或完整率）。全�
 完整维护版112自然首战/续行断言本轮重跑exit0；无新剧情。
 704核心测试、946依赖零违规、5导入合成测试；标准工具链仍受阻。
 详见 MIGRATION-113.md 与 engine/ENTITY_LIFECYCLE.md。
+
+
+## Batch 114 实体选择及路径租约（部分语义）
+
+`OriginalEntityLookup`、`OriginalLookupScratch`、`OriginalPathLeases`
+集中迁移原选择器与40槽 busy/descriptor 分离；moving/hidden source
+43、moving follower54、live17/13 不提前释放路径；52 取消和新搜索
+覆盖区分；21/55 可读取原初始slot190。5组原招募/离队、3 scratch
+探针、历史生命周期/路径、715核心断言、953依赖零违规。
+固定415组344提交48battle21停止2预算；1040迁移阻塞移至预算，
+680明确scratch种子越过55后停52。未迁移原500B buffer/alias、slot190
+路径写入、诊断、slot4全生命周期和全部原列。详见 MIGRATION-114.md。

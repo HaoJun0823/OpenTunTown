@@ -22,6 +22,8 @@ import {RecruitmentCatalog,readPartyRegisters} from '../.lsk-check/src/core/scen
 import {readRecruitmentRows,readEmptyHeroSkillSlots} from '../.lsk-check/src/core/battle/RecruitmentSeed.js';
 import {GrowthCatalog} from '../.lsk-check/src/core/battle/GrowthCatalog.js';
 import {ItemCatalog} from '../.lsk-check/src/core/item/ItemCatalog.js';
+import {readOriginalLookupScratch} from '../.lsk-check/src/core/scene/OriginalLookupScratch.js';
+const nativeScratch=process.argv.includes('--native-scratch')?readOriginalLookupScratch(read('TunTown.EXE')):undefined;
 const sm=read('SAVE/SM0.SAV'),recruitmentCatalog=new RecruitmentCatalog(sm,new GrowthCatalog(read('ORC.EXE')),new ItemCatalog(read('MAPZ.EXE')));
 const partySeed=readPartyRegisters(sm,[[],[],[],[],readEmptyHeroSkillSlots(sm)]);
 partySeed.count=0;partySeed.followers=[];
@@ -38,13 +40,13 @@ import {inspectScript} from '../.lsk-check/src/core/script/ChapterScripts.js';
 const chapters=new Map();
 for(let i=0;i<=16;i++){const n=chapterFilename(i);if(fs.existsSync(path.join(process.argv[2],n)))chapters.set(i,new ChapterScripts(read(n)));}
 assert.equal(chapters.size,15);
-const packed=s=>({entryId:s.entryId,globals:s.globals,actors:s.actors,randomCursor:s.randomCursor,viewportX:s.viewportX,patches:s.patches,pendingScript:s.pendingScript,resumeProximity:s.resumeProximity,activeChapter:s.activeChapter,chnaLead:s.chnaLead,chnaCamera:s.chnaCamera,chnaSweepPhase:s.chnaSweepPhase,chnaTemporaryLead:s.chnaTemporaryLead,chnaLoads:s.chnaLoads,chnaLeadHidden:s.chnaLeadHidden,packedSweeps:s.packedSweeps,chnaControls:s.chnaControls,elapsedSubtick:s.elapsedSubtick,worldSubtick:s.worldSubtick,chnaPalette:s.chnaPalette,chnaParty:s.chnaParty,chnaAudio:s.chnaAudio,chnaPresentation:s.chnaPresentation,edits:s.world.exportEdits(),music:s.world.exportHuntMusic()});
+const packed=s=>({entryId:s.entryId,globals:s.globals,actors:s.actors,lookupScratch:s.lookupScratch,detachedPathSlots:s.detachedPathSlots,randomCursor:s.randomCursor,viewportX:s.viewportX,patches:s.patches,pendingScript:s.pendingScript,resumeProximity:s.resumeProximity,activeChapter:s.activeChapter,chnaLead:s.chnaLead,chnaCamera:s.chnaCamera,chnaSweepPhase:s.chnaSweepPhase,chnaTemporaryLead:s.chnaTemporaryLead,chnaLoads:s.chnaLoads,chnaLeadHidden:s.chnaLeadHidden,packedSweeps:s.packedSweeps,chnaControls:s.chnaControls,elapsedSubtick:s.elapsedSubtick,worldSubtick:s.worldSubtick,chnaPalette:s.chnaPalette,chnaParty:s.chnaParty,chnaAudio:s.chnaAudio,chnaPresentation:s.chnaPresentation,edits:s.world.exportEdits(),music:s.world.exportHuntMusic()});
 const initialFrame={spriteId:1,frameWord:0,frameIndex:0,flipX:false,offsetX:0,offsetY:0,tileOffsetX:0,tileOffsetY:0,footprintWidth:3,footprintHeight:1};
 function seed(e,slot,reference,world=new SceneWorld(catalog)){
  const g=loadGrid(e),p=offsetToTile(g,e.spawnOffset),direction=[0,2,4,6].includes(e.direction)?e.direction:2;
  const step=animations.begin(23,direction,initialFrame,true),frame=step.cursor.frame;validateFrame(frame);
  const camera={x:Math.max(0,Math.min(g.width-40,p.x-20)),y:Math.max(0,Math.min(g.height-25,p.y-12))};
- const s=rt.create(world,e.id,globals,{offset:e.spawnOffset,width:frame.footprintWidth,height:frame.footprintHeight},{viewportX:camera.x*8,randomCursor:5052});
+ const s=rt.create(world,e.id,globals,{offset:e.spawnOffset,width:frame.footprintWidth,height:frame.footprintHeight}, {viewportX:camera.x*8,randomCursor:5052,...(nativeScratch?{lookupScratch:nativeScratch}:{})});
  s.pendingScript={scene:e.id,slot,reference,cause:'proximity'};
  return {s,player:{id:1,animation:23,direction,frame,cursor:step.cursor},camera,sweepPhase:0};
 }
@@ -99,7 +101,7 @@ for(const id of catalog.ids){
 const count=key=>rows.reduce((o,r)=>(inc(o,r[key]?.result??'seed-error'),o),{});
 const previous=JSON.parse(fs.readFileSync(new URL('../docs/validation/chna-world-96.json',import.meta.url),'utf8'));
 assert.deepEqual(rows.map(r=>[r.scene,r.header,r.slot,r.reference]),previous.details.map(r=>[r.scene,r.header,r.slot,r.reference]));
-const result={scope:'One representative per original header, visible nonempty actor references, original script and GF/WSK; 10:00 empty flags, 1000 money, first choice, explicit test lead ID1/GF23 at original spawn, camera, RNG5052, phase0; new shared session packed callback enabled, explicit control byte4 and absolute and elapsed subtick0, original map palette and validated WAV archive; explicit empty follower seed using original SM0 numeric slots, original hero skill seed, fade step4 test seed; no natural campaign activation, full DOS rendering, or battle resolution.',
+const result={lookupScratchSeeded:!!nativeScratch,scope:'One representative per original header, visible nonempty actor references, original script and GF/WSK; 10:00 empty flags, 1000 money, first choice, explicit test lead ID1/GF23 at original spawn, camera, RNG5052, phase0; new shared session packed callback enabled, explicit control byte4 and absolute and elapsed subtick0, original map palette and validated WAV archive; explicit empty follower seed using original SM0 numeric slots, original hero skill seed, fade step4 test seed; no natural campaign activation, full DOS rendering, or battle resolution.',
  headers:headers.size,rows:rows.length,baseline:count('baseline'),previousShared:previous.shared,previousCommitted:previous.committed,shared:count('shared'),
  committed:rows.filter(r=>r.shared?.commit).length,sharedOpTraces:opCounts,committedOpTraces:committedOps,eventCounts,
  improved:rows.filter(r=>r.shared?.result==='end'&&r.baseline?.result!=='end').length,

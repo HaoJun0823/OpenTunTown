@@ -145,6 +145,53 @@ describe('Shared MAPW world services',()=>{
    expect(next.kind).toBe('advanced');expect(record(next.state).field20).toBe(14);expect(record(next.state).field10).toBe(6);
    expect(offset(next.state)).toBe(pos(5,5));expect(rt.tick(next.state,5).kind).toBe('stopped');
  });
+ it('keeps the path buffers and targets at both endpoints of a live transfer',()=>{
+   const {rt,s}=setup([1],grid,{offset:pos(1,1),width:1,height:1},{viewportX:0});
+   let q=rt.chnaCommand(s,5,0x52,[7,pos(5,2),0]);
+   expect(q.kind).toBe('advanced');
+   q=rt.chnaCommand(q.state,5,0x52,[8,pos(7,5),0]);
+   expect(q.kind).toBe('advanced');
+   const before=q.state,source=structuredClone(before.actors[5]),dest=structuredClone(before.actors[6]);
+   // Source and destination share the current header; no geometry
+   // or path descriptor is among the seven transferred fields.
+   const transferred=rt.chnaCommand(before,5,0x17,[0,7,0,8]);
+   expect(transferred.kind).toBe('advanced');expect(record(transferred.state,5).field08).toBe(3);
+   expect(transferred.state.actors[5]).toEqual(source);
+   expect(transferred.state.actors[6].path).toEqual(dest.path);
+   expect(transferred.state.actors[6].pathSlot).toBe(dest.pathSlot);
+   expect(transferred.state.actors[6].target).toBe(dest.target);
+   expect(offset(transferred.state,6)).toBe(offset(before,6));
+   expect(record(before,5).field08).toBe(0);
+ });
+ it('retains a moving source lease when transferring off map, and packs only the behavioral columns',()=>{
+   const {rt,s}=setup([1],grid,{offset:pos(1,1),width:1,height:1},{viewportX:0});
+   const q=rt.chnaCommand(s,5,0x52,[7,pos(5,2),0]);
+   const moved=rt.chnaCommand(q.state,5,0x17,[0,7,2,7]);
+   expect(moved.kind).toBe('advanced');
+   expect(moved.state.actors[5]).toEqual(q.state.actors[5]);
+   expect(record(moved.state,5).field08).toBe(3);
+   expect(moved.state.world.entry(6).entities.prefixValues[5]).toBe(pos(5,5));
+   const other=rt.chnaCommand(moved.state,5,0x52,[8,pos(7,5),0]);
+   expect(other.kind).toBe('advanced');expect(other.state.actors[6].pathSlot).toBe(1);
+ });
+ it('distinguishes cancellation from overwriting a path descriptor at native search',()=>{
+   const {rt,s}=setup([3,pos(5,2),0,3,pos(6,2),0,1],grid,{offset:pos(1,1),width:1,height:1},{viewportX:0});
+   const q=rt.tick(s,5);expect(q.state.actors[5].pathSlot).toBe(0);
+   const replaced=rt.tick(q.state,5);
+   expect(replaced.kind).toBe('advanced');
+   expect(replaced.state.actors[5].pathSlot).toBe(1);
+   expect(replaced.state.detachedPathSlots).toEqual([0]);
+   const canceled=rt.chnaCommand(replaced.state,5,0x15,[0x8000,12,7,1]);
+   expect(canceled.kind).toBe('advanced');expect(canceled.state.actors[5].stalePathSlot).toBe(1);
+   expect(canceled.state.actors[5].pathSlot).toBe(undefined);
+   expect(canceled.state.actors[5].target).toBe(undefined);
+   const next=rt.chnaCommand(canceled.state,5,0x52,[8,pos(7,5),0]);
+   expect(next.kind).toBe('advanced');expect(next.state.actors[6].pathSlot).toBe(1);
+   expect(next.state.detachedPathSlots).toEqual([0]);
+   const alias=rt.chnaCommand(next.state,5,0x15,[0x8000,12,7,1]);
+   expect(alias.kind).toBe('blocked');expect(alias.state).toBe(next.state);
+   expect(replaced.state.actors[5].pathSlot).toBe(1);
+ });
  it('rolls back a selected ordered sweep when a later slot cannot execute',()=>{
    const {rt,s}=setup([2,6,1]);const sec=s.world.editHeader(132);sec.records[6].field12=2;
    const q=rt.sweep(s,[5,6]);expect(q.kind).toBe('blocked');expect(q.state).toBe(s);
@@ -564,6 +611,21 @@ describe('Native CHNA script paths shared with MAPW',()=>{
    expect(rt.chnaPathReached(newPath.state,1)).toBe(false);
    expect(rt.chnaPathReached(restored.state,1)).toBe(true);
  });
+ it('uses explicit native slot190 dwords for read-only arrival and zero-GF facing, never inserts a fake actor',()=>{
+   const {rt,s}=setup([1],grid,{offset:pos(2,2),width:1,height:1},{viewportX:0});
+   const seeded={...s,lookupScratch:{position:0,target:0,screenX:0,offsetX:0,direction:0,previousDirection:0,animation:0}};
+   expect(rt.chnaPathReached(seeded,99)).toBe(true);
+   expect(rt.chnaPathReached({...seeded,lookupScratch:{...seeded.lookupScratch,target:4}},99)).toBe(false);
+   const from=rt.chnaCommand(seeded,5,0x55,[99,7]);
+   expect(from.kind).toBe('advanced');expect(from.state.lookupScratch?.direction).toBe(6);
+   expect(from.state.lookupScratch?.previousDirection).toBe(0);
+   const to=rt.chnaCommand(from.state,5,0x55,[7,99]);
+   expect(to.kind).toBe('advanced');expect(record(to.state,5).field10).toBe(4);
+   expect(to.state.actors.length).toBe(s.actors.length);
+   expect(seeded.lookupScratch.direction).toBe(0);
+   const mutation=rt.chnaCommand(seeded,5,0x52,[99,pos(4,4),0]);
+   expect(mutation.kind).toBe('blocked');expect(mutation.state).toBe(seeded);
+ });
  it('does not commit a CHNA terminator while temporary lead is still active or fabricate a missing path actor',()=>{
    const {s,vm}=fixture([0x38,65535,65535,0x4040]);expect(vm.run().kind).toBe('end');
    const q=vm.finish().world;expect(q.kind).toBe('blocked');expect(q.state).toBe(s);
@@ -836,7 +898,12 @@ describe('Native CHNA five-slot party and presentation services',()=>{
    const search=rt.chnaCommand(seed,5,0x52,[7,pos(5,2),0]);
    expect(search.kind).toBe('advanced');expect(search.state.actors[5].pathSlot).toBe(0);
    const premature=rt.chnaCommand(search.state,5,0x43,[7,1]);
-   expect(premature.kind).toBe('blocked');expect(premature.state).toBe(search.state);
+   expect(premature.kind).toBe('advanced');
+   expect(premature.state.actors[5]).toEqual(search.state.actors[5]);
+   expect(record(premature.state,5).field08).toBe(3);
+   expect(offset(premature.state,0)).toBe(offset(search.state,5));
+   expect(premature.state.actors[0].path).toBe(undefined);
+   expect(search.state.chnaParty?.count).toBe(0);
    let q=search;
    for(let i=0;i<10&&!rt.chnaPathReached(q.state,7);i++)q=rt.chnaCommand(q.state,5,0x53,[7]);
    expect(q.kind).toBe('advanced');expect(rt.chnaPathReached(q.state,7)).toBe(true);
@@ -917,7 +984,10 @@ describe('Native CHNA five-slot party and presentation services',()=>{
    const st=recruited.state;
    const missing=rt.chnaDismiss(st,99,[]);expect(missing.result.kind).toBe('advanced');expect(missing.result.state.chnaParty?.count).toBe(1);
    const q=rt.chnaCommand(st,5,0x52,[7,pos(5,2),0]);expect(q.kind).toBe('advanced');expect(q.state.actors[0].pathSlot).toBe(0);
-   const b=rt.chnaDismiss(q.state,7,[]);expect(b.result.kind).toBe('blocked');expect(b.result.state).toBe(q.state);
+   const b=rt.chnaDismiss(q.state,7,[]);expect(b.result.kind).toBe('advanced');
+   expect(b.result.state.actors[3]).toEqual(q.state.actors[0]);
+   expect(record(b.result.state,3).field08).toBe(3);
+   expect(q.state.chnaParty?.count).toBe(1);
  });
  it('dismisses an arrived follower with an unconsumed terminator lease, retaining it in dormant slot3',()=>{
    const {rt,s}=fixture([0x4040]),seed=rt.seedChna(s,player,undefined,0,{party:party()});
@@ -938,6 +1008,18 @@ describe('Native CHNA five-slot party and presentation services',()=>{
    const next=rt.chnaCommand(after,5,0x52,[8,pos(5,2),0]);
    expect(next.kind).toBe('advanced');expect(next.state.actors[6].pathSlot).toBe(1);
    const sweep=rt.chnaFrame(after,true);expect(sweep.kind).toBe('advanced');expect(sweep.state.actors[3]).toEqual(lease);
+ });
+ it('does not release a dormant busy descriptor overwritten by native 43',()=>{
+   const {rt,s}=fixture([0x4040]),seed=rt.seedChna(s,player,undefined,0,{party:party()});
+   // Simulate the native dormant slot at the point of allocation.
+   // It is not a live actor and never participates in a sweep.
+   seed.actors[0].pathSlot=0;seed.actors[0].path={start:pos(2,2),target:pos(3,2),index:0,steps:[{offset:pos(3,2),direction:6,cells:[pos(3,2)]}]};
+   const q=rt.chnaCommand(seed,5,0x43,[7,1]);
+   expect(q.kind).toBe('advanced');expect(q.state.actors[0].pathSlot).toBe(undefined);
+   expect(q.state.detachedPathSlots).toEqual([0]);
+   const next=rt.chnaCommand(q.state,5,0x52,[8,pos(7,5),0]);
+   expect(next.kind).toBe('advanced');expect(next.state.actors[6].pathSlot).toBe(1);
+   expect(seed.actors[0].pathSlot).toBe(0);
  });
  it('reloads persistent roster words instead of live GF/PC/path across ordinary and hidden destinations',()=>{
    const wide:TileGrid={width:80,height:40,dataOffset:20,cells:new Uint32Array(3200)};

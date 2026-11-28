@@ -6,7 +6,10 @@ export type BattleStatusApplication=
  |{kind:'slow';selector:12;discardedRoll:number;repeats:200}
  |{kind:'attack-reduce';selector:5;roll:number;applied:boolean;repeats?:number}
  |{kind:'clear-status';mask:number;before:number;after:number}
- |{kind:'source-inhibited';selector:1|3|5|8|9|10|12};
+ |{kind:'gauge-lock';selector:2;immune:boolean;roll?:number;applied:boolean;repeats?:number}
+ |{kind:'evade-boost';selector:4;repeats:250}
+ |{kind:'haste';selector:11;repeats:300}
+ |{kind:'source-inhibited';selector:1|2|3|4|5|8|9|10|11|12};
 
 const flag=(action:ActionDefinition)=>(action.flags&0xfff70000)>>>0;
 /** 35938 clears only the selected target bits before the normal
@@ -21,7 +24,8 @@ export function supportsStatusClearHit(action:ActionDefinition):boolean{
  * Caller normalizes the area bit before the hit callback. */
 export function supportsStatusHit(action:ActionDefinition):boolean{
  return action.id!==0&&action.basePower>0&&(
-   flag(action)===0xa0020000&&(action.field10===3||action.field10===5||action.field10===12)||
+   flag(action)===0xa0020000&&([2,3,4,5,11,12].includes(action.field10))||
+   flag(action)===0x80020000&&action.field10===2||
    flag(action)===0xa0420000&&action.field10===1||
    flag(action)===0xa1020000&&action.field10===8||
    flag(action)===0xa0820000&&action.field10===9||
@@ -34,15 +38,28 @@ export function supportsStatusHit(action:ActionDefinition):boolean{
  * 3597F leaves the regular initial hit active and, on mod3!=0,
  * allocates a separate repeating effect with a copied power/level. */
 export function dispatchStatusHit(action:ActionDefinition,source:{statusBits?:number;actionParameter:number},
- target:{statusBits?:number;gauge:number},draw:(divisor:number)=>number):
+ target:{statusBits?:number;gauge:number;statusGuard?:number},draw:(divisor:number)=>number):
  {status:BattleStatusApplication;skipHp:boolean;gauge:number;statusBits?:number}{
  if(!supportsStatusHit(action))throw new Error('Unmigrated original status selector');
  if(supportsStatusClearHit(action)){
    const mask=action.field10&0xfff,before=target.statusBits??0,after=(before&~mask)>>>0;
    return {status:{kind:'clear-status',mask,before,after},skipHp:false,gauge:target.gauge,statusBits:after};
  }
- const selector=action.field10 as 1|3|5|8|9|10|12,mask=1<<(selector-1);
+ const selector=action.field10 as 1|2|3|4|5|8|9|10|11|12,mask=1<<(selector-1);
  if((source.statusBits??0)&mask)return {status:{kind:'source-inhibited',selector},skipHp:false,gauge:target.gauge,statusBits:target.statusBits};
+ if(selector===2){
+   // 359D7 sets the no-HP latch even for a protected target.
+   // ORC field38 bit15 (67499) suppresses BOTH selector draws.
+   if((target.statusGuard??0)&0x8000)
+     return {status:{kind:'gauge-lock',selector,immune:true,applied:false},skipHp:true,gauge:target.gauge,statusBits:target.statusBits};
+   const roll=draw(3);
+   return {status:{kind:'gauge-lock',selector,immune:false,roll,applied:roll!==0,...(roll?{repeats:draw(120)+100}:{})},
+     skipHp:true,gauge:target.gauge,statusBits:roll?((target.statusBits??0)|mask)>>>0:target.statusBits};
+ }
+ if(selector===4)
+   return {status:{kind:'evade-boost',selector,repeats:250},skipHp:true,gauge:target.gauge,statusBits:((target.statusBits??0)|mask)>>>0};
+ if(selector===11)
+   return {status:{kind:'haste',selector,repeats:300},skipHp:true,gauge:target.gauge,statusBits:((target.statusBits??0)|mask)>>>0};
  if(selector===3){
    const roll=draw(3),after=roll?target.gauge>>>3:target.gauge;
    return {status:{kind:'gauge-reduce',selector,roll,before:target.gauge,after},skipHp:true,gauge:after,statusBits:target.statusBits};

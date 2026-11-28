@@ -353,3 +353,45 @@ describe('Original attack-reduction effect lifetime',()=>{
     expect(b.snapshot.enemies[0].attack).toBe(37);expect(b.snapshot.enemies[0].statusBits).toBe(0);
   });
 });
+
+describe('Original phase23 and phase26 runtime boundaries',()=>{
+ it('keeps the actual phase23 timer after a cure clears bit1, resetting gauge until the original countdown ends',()=>{
+   const f=fixture(1,1),v=new DataView(f.stream.buffer);
+   f.encounter.bindings[1].definition.hp=1000;f.encounter.bindings[1].definition.maxHp=1000;
+   v.setUint32(32,2,true);
+   const catalog={action:(id:number)=>id===2?{...action,id:2,basePower:1,flags:0xa0020000,field10:2}:
+     id===3?{...action,id:3,basePower:1,flags:0xa2020000,field10:0x8002}:{...action}} as unknown as BattleCatalog;
+   const items={definition:(id:number)=>({kind:'definition',name:'Synthetic status',fields:[0,0,0,128,id===10?2:3]})} as unknown as ItemCatalog;
+   const save={...f.save,combatProfiles:f.save.combatProfiles.map(p=>({...p,mp:5,maxMp:5})),inventory:[{id:10,count:1},{id:11,count:1}],skillSlots:[[],[],[],[],[]]};
+   const b=new BattleRuntime(catalog,f.encounter,f.scene,save,f.stream,0,undefined,'shared-ordinary');
+   b.advance(1000);
+   expect(b.snapshot.ready.party).toBe('P0');
+   const lock=b.useSharedStock(items,10,'P0',false);expect(lock.result.status).toEqual({kind:'gauge-lock',selector:2,immune:false,roll:2,applied:true,repeats:100});
+   b.complete();expect(b.snapshot.ready.party).toBe('P2');
+   const cure=b.useSharedStock(items,11,'P0',false);
+   expect(cure.result.status).toEqual({kind:'clear-status',mask:2,before:2,after:0});
+   b.complete();expect(b.snapshot.statusEffects?.length).toBe(1);
+   expect(b.advance(100)).toBe(100);expect(b.snapshot.party[0].gauge).toBe(0);
+   expect(b.snapshot.statusEffects?.[0].remaining).toBe(0);
+   expect(b.snapshot.ready.party).toBe(undefined);
+   expect(b.advance(1)).toBe(1);expect(b.snapshot.statusEffects?.length).toBe(0);
+   expect(b.snapshot.party[0].gauge).toBe(5);
+   expect(b.snapshot.statusEvents?.at(-1)?.kind).toBe('expired');
+ });
+ it('uses recovery stock haste on the enemy itself, preserves the original discarded mod5 target draw and doubles the backed-up rate',()=>{
+   const f=fixture(200,1),def=f.encounter.bindings[0].definition;
+   def.hp=20;def.maxHp=90;def.rawDwords[6]=(1<<16)|10;
+   const catalog={action:(id:number)=>id===2?{...action,id:2,basePower:1,flags:0xa0020000,field10:11}:{...action}} as unknown as BattleCatalog;
+   const items={definition:()=>({id:10,kind:'definition',name:'Synthetic haste',fields:[0,0,0,64,2]})} as unknown as ItemCatalog;
+   const b=new BattleRuntime(catalog,f.encounter,f.scene,f.save,f.stream,0,undefined,'shared-ordinary');
+   expect(b.advance(1000)).toBe(10);
+   const q=b.actEnemy(items);expect(q.kind).toBe('action');if(q.kind!=='action')throw Error('Expected original stock');
+   expect(q.action.source).toBe('E0');expect(q.action.target).toBe('E0');
+   expect(q.action.targetDraw?.divisor).toBe(5);
+   expect(q.action.result.status).toEqual({kind:'haste',selector:11,repeats:300});
+   expect(b.snapshot.enemies[0].gaugeRate).toBe(400);
+   expect(b.snapshot.enemies[0].hp).toBe(20);
+   expect(b.snapshot.enemies[0].stocks?.[5].count).toBe(0);
+   expect(b.snapshot.party[0].gaugeRate).toBe(20);
+ });
+});

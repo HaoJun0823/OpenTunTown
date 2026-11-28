@@ -13,7 +13,7 @@ import type {MapwWorldState,BattleMapActorFrame,BattleMapDraft,BattleMapSweepSum
 
 export type BattleRequest=Extract<VMEvent,{kind:'battle'}>;
 export interface OrdinaryBattleRegisters {
-  slots:{gaugeCap:number;evadeWord:number;runtimeFlags:number;persistentFlags:number}[];
+  slots:{gaugeCap:number;evadeWord:number;runtimeFlags:number;persistentFlags:number;statusGuard?:number}[];
   /** Current bounded engine only supports the observed 999 enemy cap. */
   enemyGaugeCap:number;
 }
@@ -22,7 +22,7 @@ export function readOrdinaryBattleRegisters(sm:Uint8Array):OrdinaryBattleRegiste
   const v=new DataView(sm.buffer,sm.byteOffset,sm.byteLength),w=(a:number)=>v.getUint32(a-SM_BASE,true);
   if(w(0x6e141)!==0x24242424)throw new Error('Invalid original SM terminator');
   return {slots:Array.from({length:5},(_,i)=>({gaugeCap:w(0x63619+4*i),evadeWord:w(0x65879+4*i),
-    runtimeFlags:w(0x5fdd9+4*i),persistentFlags:w(0x6d899+4*i)})),enemyGaugeCap:w(0x63619+5*4)};
+    runtimeFlags:w(0x5fdd9+4*i),persistentFlags:w(0x6d899+4*i),...(w(0x67499+4*i)?{statusGuard:w(0x67499+4*i)}:{})})),enemyGaugeCap:w(0x63619+5*4)};
 }
 export interface SharedBattleResources{catalog:BattleCatalog;items:ItemCatalog;registers:OrdinaryBattleRegisters}
 export interface OrdinaryRestorePlan{
@@ -62,7 +62,7 @@ export class ChnaBattleSession{
     const e=state.world.entry(state.entryId),r=resources.registers;
     if(r.slots.length!==5||r.enemyGaugeCap!==999||r.slots.some(s=>s.gaugeCap!==999||
       !Number.isSafeInteger(s.evadeWord)||s.evadeWord<0||s.evadeWord>0xffffffff||
-      s.runtimeFlags!==0||s.persistentFlags!==0))
+      s.runtimeFlags!==0||s.persistentFlags!==0||s.statusGuard!==undefined&&![0,0x8000].includes(s.statusGuard)))
       throw new Error('Original special gauge/status registers not migrated');
     if(state.chnaLead.id!==p.slots[4].id||
       e.entities.records.slice(0,p.count).some((x,i)=>x.field00!==p.slots[i].id||x.field08!==17)||
@@ -78,7 +78,7 @@ export class ChnaBattleSession{
       entities:e.entities.records.map((x,i)=>i<5?{id:i<p.count?x.field00:0,type:i<p.count?17:3}:{id:x.field00,type:x.field08}),
       combatProfiles:p.slots.map((s,i)=>({slot:i,hp:s.hp,maxHp:s.maxHp,shownHp:s.hp,mp:s.mp,maxMp:s.maxMp,gauge:0,
         gaugeCap:r.slots[i].gaugeCap,actionParameter:s.level,evadeWord:r.slots[i].evadeWord,
-        runtimeFlags:r.slots[i].runtimeFlags,persistentFlags:r.slots[i].persistentFlags,effectMarker:s.experience})),
+        runtimeFlags:r.slots[i].runtimeFlags,persistentFlags:r.slots[i].persistentFlags,effectMarker:s.experience,...(r.slots[i].statusGuard?{statusGuard:r.slots[i].statusGuard}:{})})),
       equipmentSlots:p.slots.map((s,i)=>({slot:i,equipment:s.equipment.slice(0,4),base:s.base.slice() as StatTriplet,
         calculated:s.calculated.slice() as StatTriplet,actionId:s.actionId,effectMask:s.effectMask})),
       rngCursor:state.randomCursor,inventory:script.inventory.map(x=>({...x})),skillSlots:p.slots.map(s=>s.skills.slice())

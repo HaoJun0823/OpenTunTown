@@ -157,7 +157,7 @@ describe('Original ORC status dispatch subset',()=>{
     expect(duplicate.status?.kind).toBe('periodic-hit');expect(duplicate.random.length).toBe(3);
     const suppressed=resolveStockHit(actor(),actor(),a,rng(2,1,30),{...counters(),suppressRandom:true},undefined,true);
     expect(suppressed.status).toBe(undefined);expect(suppressed.random.length).toBe(0);expect(suppressed.amount).toBe(8);
-    expect(()=>resolveStockHit(actor(),actor(),stock(0xa0020000,2),rng(0),counters(),undefined,true)).toThrow();
+    expect(()=>resolveStockHit(actor(),actor(),stock(0xa0020000,6),rng(0),counters(),undefined,true)).toThrow();
   });
 });
 
@@ -241,4 +241,34 @@ describe('Original status selector extensions',()=>{
     }
     expect(()=>resolveStockHit(actor(),actor(),stock(0xa2020000,0x8200),rng(0),counters(),undefined,true)).toThrow();
   });
+});
+
+describe('Original remaining timed selectors',()=>{
+ const stock=(flags:number,field10:number):ActionDefinition=>({...action,id:80,flags,field10,basePower:1});
+ it('359D7 uses ORC67499 bit15 before mod3 and mod120; even immunity suppresses HP damage',()=>{
+   const a=stock(0xa0020000,2);
+   const hit=resolveStockHit(actor(),actor(),a,rng(5,2,119),counters(),undefined,true);
+   expect(hit.status).toEqual({kind:'gauge-lock',selector:2,immune:false,roll:2,applied:true,repeats:219});
+   expect(hit.kind).toBe('noop');expect(hit.target.statusBits).toBe(2);
+   expect(hit.target.gauge).toBe(499);expect(hit.random.map(x=>x.divisor)).toEqual([11,3,120]);
+   const blocked=resolveStockHit(actor(),actor({statusGuard:0x8000}),a,rng(5,2,119),counters(),undefined,true);
+   expect(blocked.status).toEqual({kind:'gauge-lock',selector:2,immune:true,applied:false});
+   expect(blocked.random.map(x=>x.divisor)).toEqual([11]);expect(blocked.kind).toBe('noop');
+   const zero=resolveStockHit(actor(),actor(),stock(0x80020000,2),rng(5,0),counters(),undefined,true);
+   expect(zero.status).toEqual({kind:'gauge-lock',selector:2,immune:false,roll:0,applied:false});
+   expect(zero.kind).toBe('noop');expect(zero.random.length).toBe(2);
+   expect(resolveStockHit(actor({statusBits:2}),actor(),a,rng(5),counters(),undefined,true).status)
+     .toEqual({kind:'source-inhibited',selector:2});
+ });
+ it('35A75 and 35C1A allocate fixed countdowns without extra selector RNG or HP subtraction',()=>{
+   for(const [selector,kind,repeats,mask] of [[4,'evade-boost',250,8],[11,'haste',300,0x400]] as const){
+     const a=stock(0xa0020000,selector);
+     const q=resolveStockHit(actor(),actor(),a,rng(5),counters(),undefined,true);
+     expect(q.status).toEqual({kind,selector,repeats});
+     expect(q.target.statusBits).toBe(mask);expect(q.target.hp).toBe(100);expect(q.kind).toBe('noop');
+     expect(q.random.map(d=>d.divisor)).toEqual([11]);
+     const inhibited=resolveStockHit(actor({statusBits:mask}),actor(),a,rng(5),counters(),undefined,true);
+     expect(inhibited.status).toEqual({kind:'source-inhibited',selector});expect(inhibited.kind).toBe('damage');
+   }
+ });
 });

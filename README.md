@@ -185,3 +185,11 @@ MIT 许可证仅适用于本项目自研代码和工具，不覆盖原游戏程�
 - `node tools/verify-chna-status-95.mjs /path/to/TunTown report-status.json`
 
 [迁移说明](docs/MIGRATION-95.md)：selector5/8/9/10及四种clear掩码，四原技能及两个原实际中毒解除试验，非自然战役进度。
+
+### Batch 96：原麻痹、闪避、加速及免疫
+
+- `node tools/verify-chna-world-96.mjs /path/to/TunTown report-world.json`
+- `node tools/verify-chna-battle-96.mjs /path/to/TunTown report-battle.json`
+- `node tools/verify-chna-status-96.mjs /path/to/TunTown report-status.json`
+
+[迁移说明](docs/MIGRATION-96.md)：三个选择器实际数值生命周期，原免疫字段及恢复库存目标；6/7仍待迁移。

@@ -10,6 +10,8 @@ export interface HitActor{
   effectMask:number;evadeWord:number;gauge:number;flags:number;effectMarker:number;
   /** Original 5EB19 status bits, distinct from actor flags. */
   statusBits?:number;
+  /** Original 67499 bit15 status immunity, independent of equipment resistance. */
+  statusGuard?:number;
 }
 export interface HitFormation {sourceProtected:boolean;targetProtected:boolean}
 export interface HitCounters{evadeCounter:number;criticalCounter:number;suppressRandom:boolean}
@@ -32,6 +34,7 @@ export function newHitActor(data:Omit<HitActor,'shownHp'|'previousHp'|'flags'|'e
 }
 function validate(a:HitActor){
   for(const n of ['hp','maxHp','shownHp','previousHp','attack','defense','actionId','actionParameter','effectMask','evadeWord','gauge','flags','effectMarker'] as const)uint(a[n],n);
+  if(a.statusGuard!==undefined)uint(a.statusGuard,'status guard');
   if(a.maxHp===0||a.hp>a.maxHp||a.shownHp>a.maxHp||a.previousHp>a.maxHp)throw new Error('Unsupported HP state');
   // Only clean, active ordinary actors and the flags produced by our subset.
   // Do not treat arbitrary DOS statuses as equivalent to the clean experiment.

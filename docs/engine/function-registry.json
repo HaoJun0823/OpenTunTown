@@ -21,7 +21,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2024,
+          "line": 2026,
           "anchor": "if(returnMode==='main-loop'){"
         },
         {
@@ -226,13 +226,19 @@
           "path": "src/core/battle/OriginalBattleAction.ts",
           "line": 282,
           "anchor": "typeEdit(source:BattleActionState"
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 578,
+          "anchor": "scriptPlace(slot:number,target:number,reason:"
         }
       ],
       "evidence": [
-        "docs/MIGRATION-121.md"
+        "docs/MIGRATION-121.md",
+        "docs/MIGRATION-124.md"
       ],
-      "meaning": "Shared occupancy remove / GF draw / occupancy add; combat type-edit GF projection only, full occupancy pending",
-      "last_review_batch": 121
+      "meaning": "Native occupancy remove, GF draw, occupancy add; shared placement and type-edit bounded projection, full occupancy/screen registers pending",
+      "last_review_batch": 124
     },
     {
       "entry_address": "0x1CBD9",
@@ -277,12 +283,19 @@
           "path": "src/core/scene/MapwWorldRuntime.ts",
           "anchor": "recruit(",
           "mapping": "related projection; not certified 1:1"
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 218,
+          "anchor": "hardGrid(except:number,markRestricted=false):TileGrid"
         }
       ],
       "evidence": [
-        "docs/MIGRATION-112.md"
+        "docs/MIGRATION-112.md",
+        "docs/MIGRATION-124.md"
       ],
-      "meaning": "Occupancy removal"
+      "meaning": "Occupancy removal before GF refresh; world collision projection uses current records, not native occupancy bytes",
+      "last_review_batch": 124
     },
     {
       "entry_address": "0x1CD4C",
@@ -296,12 +309,19 @@
           "path": "src/core/scene/MapwWorldRuntime.ts",
           "anchor": "setType(",
           "mapping": "related projection; not certified 1:1"
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 218,
+          "anchor": "hardGrid(except:number,markRestricted=false):TileGrid"
         }
       ],
       "evidence": [
-        "docs/formats/BATTLE_RESTORE_TRANSFER.md"
+        "docs/formats/BATTLE_RESTORE_TRANSFER.md",
+        "docs/MIGRATION-124.md"
       ],
-      "meaning": "Occupancy addition"
+      "meaning": "Occupancy addition after GF refresh; type/footprint projection remains bounded",
+      "last_review_batch": 124
     },
     {
       "entry_address": "0x1CFB5",
@@ -394,7 +414,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2126,
+          "line": 2128,
           "anchor": "case 2:"
         }
       ],
@@ -454,7 +474,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2128,
+          "line": 2130,
           "anchor": "case 7:"
         },
         {
@@ -532,7 +552,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2129,
+          "line": 2131,
           "anchor": "case 10:"
         }
       ],
@@ -552,7 +572,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2130,
+          "line": 2132,
           "anchor": "case 11:"
         }
       ],
@@ -572,7 +592,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2141,
+          "line": 2143,
           "anchor": "case 13:"
         },
         {
@@ -638,7 +658,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2142,
+          "line": 2144,
           "anchor": "case 16:"
         }
       ],
@@ -658,7 +678,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2143,
+          "line": 2145,
           "anchor": "case 17:"
         }
       ],
@@ -678,7 +698,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2144,
+          "line": 2146,
           "anchor": "case 18:"
         }
       ],
@@ -698,7 +718,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2155,
+          "line": 2157,
           "anchor": "case 19:"
         }
       ],
@@ -718,7 +738,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2155,
+          "line": 2157,
           "anchor": "case 26:"
         }
       ],
@@ -858,7 +878,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2156,
+          "line": 2158,
           "anchor": "case 27:"
         }
       ],
@@ -878,7 +898,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2157,
+          "line": 2159,
           "anchor": "case 28:"
         }
       ],
@@ -898,7 +918,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2158,
+          "line": 2160,
           "anchor": "case 29:"
         }
       ],
@@ -918,7 +938,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2159,
+          "line": 2161,
           "anchor": "case 30:"
         }
       ],
@@ -938,7 +958,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2160,
+          "line": 2162,
           "anchor": "case 31:"
         }
       ],
@@ -958,7 +978,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2131,
+          "line": 2133,
           "anchor": "case 32:"
         }
       ],
@@ -978,7 +998,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2131,
+          "line": 2133,
           "anchor": "case 12:"
         }
       ],
@@ -1018,7 +1038,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2127,
+          "line": 2129,
           "anchor": "case 3:"
         }
       ],
@@ -2049,7 +2069,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1989,
+          "line": 1991,
           "anchor": "chnaFrame(state:"
         }
       ],
@@ -2184,14 +2204,20 @@
           "path": "src/core/battle/OriginalCombatSlots.ts",
           "line": 40,
           "anchor": "export function combatSlotMatches"
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 1084,
+          "anchor": "this.scriptPlace(slot,dword(value,high),'live-edit')"
         }
       ],
       "evidence": [
         "docs/formats/CHNA_OPCODES.md",
-        "docs/MIGRATION-121.md"
+        "docs/MIGRATION-121.md",
+        "docs/MIGRATION-124.md"
       ],
-      "meaning": "Original field edit selector; combat type field uses real live slot lookup and GF refresh",
-      "last_review_batch": 121
+      "meaning": "Shared field edit: live FFFF delegates to original placement without path reset; remote packed edits retain separate semantics",
+      "last_review_batch": 124
     },
     {
       "entry_address": "0x1F774",
@@ -2205,13 +2231,19 @@
           "path": "src/core/battle/OriginalBattleAction.ts",
           "line": 339,
           "anchor": "a.position=a.target;"
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 578,
+          "anchor": "scriptPlace(slot:number,target:number,reason:"
         }
       ],
       "evidence": [
-        "docs/MIGRATION-117.md"
+        "docs/MIGRATION-117.md",
+        "docs/MIGRATION-124.md"
       ],
-      "meaning": "Native placement plus GF redraw",
-      "last_review_batch": 117
+      "meaning": "Native position and screen-base update plus GF/occupancy refresh, preserving F479/FAB9/E4D9; world geometry projection only",
+      "last_review_batch": 124
     },
     {
       "entry_address": "0x1F814",
@@ -2493,7 +2525,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1989,
+          "line": 1991,
           "anchor": "chnaFrame(state:"
         }
       ],
@@ -4144,7 +4176,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2042,
+          "line": 2044,
           "anchor": "const saved=d.state.savedInteractionDirection??facing.direction;"
         }
       ],
@@ -4392,7 +4424,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2024,
+          "line": 2026,
           "anchor": "if(returnMode==='main-loop'){"
         },
         {
@@ -4612,7 +4644,7 @@
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1274,
+          "line": 1276,
           "anchor": "battleActionContext(state:MapwWorldState"
         }
       ],
@@ -4676,7 +4708,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1274,
+          "line": 1276,
           "anchor": "battleActionContext(state:MapwWorldState"
         }
       ],
@@ -6648,8 +6680,29 @@
       "kind": "native direct call verified in local LE pages",
       "callsite": "0x32E75",
       "evidence": "docs/MIGRATION-123.md"
+    },
+    {
+      "from_entry": "0x1F774",
+      "to_entry": "0x1CBC9",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x1F7B5",
+      "evidence": "docs/MIGRATION-124.md"
+    },
+    {
+      "from_entry": "0x1CBC9",
+      "to_entry": "0x1CD03",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x1CBC9",
+      "evidence": "docs/MIGRATION-124.md"
+    },
+    {
+      "from_entry": "0x1CBC9",
+      "to_entry": "0x1CD4C",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x1CBD3",
+      "evidence": "docs/MIGRATION-124.md"
     }
   ],
   "full_registry": null,
-  "last_partial_review_batch": 123
+  "last_partial_review_batch": 124
 }

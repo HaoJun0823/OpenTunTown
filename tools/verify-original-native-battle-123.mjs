@@ -812,7 +812,14 @@ const naturalBattle={request:naturalRequest,approach:battleApproach,before:battl
  after:{point:point(),kinds:naturalAfterKinds,money:b.committedScript.money,flags:b.committedScript.flags,
  records:b.committedScript.recordIds,party:winWorld.chnaParty,clock:winWorld.globals.worldTime,events:nativeBattleEvents,
  digest:hash(renderOriginalGameFrame(res,b.displayWorld).rgba)}};
-assert.equal(naturalBattle.after.digest,'227089b824434b85fc2a77aab7989a04be478dcde297a4b826f17e7b848e47a2');
+const renderChecks=[{stage:'post-victory',actual:naturalBattle.after.digest,
+ expected:'227089b824434b85fc2a77aab7989a04be478dcde297a4b826f17e7b848e47a2'}];
+console.log('natural logical victory',JSON.stringify({actions:nativeJournals.length,
+ frames:nativeJournals.reduce((n,r)=>n+r.frames,0),callbacks:nativeJournals.reduce((n,r)=>n+r.callbacks,0),
+ money:b.committedScript.money,random:winWorld.randomCursor,render:renderChecks[0]}));
+// Keep running the logical continuation to collect independent
+// evidence. Strict render comparison still fails at the end.
+
 const continued=[];
 for(const d of [undefined,6,6,4,undefined]){
  const q=action(d),w=b.committedWorld,e=w.world.entry(w.entryId);
@@ -827,8 +834,14 @@ for(const d of [undefined,6,6,4,undefined]){
 assert.deepEqual(continued.map(r=>r.point.frame),[1530,1530,1531,1531,1532]);
 assert.equal(b.completedScripts.length,187);
 assert.equal(b.committedWorld.leader.offset,24156);
-assert.equal(hash(renderOriginalGameFrame(res,b.displayWorld).rgba),'6de39ace2685062a2b51a61a68ee4093a1ae4e090372668e1023b3a337beea1c');
+renderChecks.push({stage:'continued-field',actual:hash(renderOriginalGameFrame(res,b.displayWorld).rgba),
+ expected:'6de39ace2685062a2b51a61a68ee4093a1ae4e090372668e1023b3a337beea1c'});
 naturalBattle.continued=continued;
 naturalBattle.nativeJournals=nativeJournals;
+naturalBattle.renderChecks=renderChecks.map(r=>({...r,matched:r.actual===r.expected}));
 fs.writeFileSync(process.argv[3],JSON.stringify({scope:'Natural pristine boot to first victory and subsequent field frames; native serial combat action route. Existing 112 exact outcome/field digest assertions retained; not DOS differential.',naturalBattle},null,2)+'\n');
 console.log(JSON.stringify({actions:nativeJournals.length,frames:nativeJournals.reduce((n,r)=>n+r.frames,0),callbacks:nativeJournals.reduce((n,r)=>n+r.callbacks,0),settlement:naturalSettlement,continued:continued.at(-1)}));
+
+// A diagnostic report is retained even if the old render digest differs.
+// Do not relabel an unmatched legacy reference as a passing oracle.
+assert(naturalBattle.renderChecks.every(r=>r.matched),'Natural postbattle render differs from Batch112 reference');

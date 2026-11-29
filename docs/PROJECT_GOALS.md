@@ -254,3 +254,17 @@ type7 GF/occupancy和未投影槽依然未闭合。详见 MIGRATION-121.md。
 步按共享path/实体服务闭合，不追剧情白名单。完整
 31C75/30D6F、physical stock、并发/渲染未完成。
 详见 MIGRATION-123.md。
+
+
+## Batch 124 原位置编辑与完成度
+
+live FFFF/1F774->1CBC9共用placement，保留原目标、
+F479/PC及raw buffer/cursor/busy，4新增核心；
+781核心、1021依赖零违规；415两策略不退化，
+47原动作/47旧固定战果提交。自然202/ref239恢复，
+ref242原ORC1 10次phase1实际胜利、265更新690帧，
+战后续行至1532普通帧/187脚本提交，112逻辑断言
+一致；两历史RGBA哈希不同，严格验收仍失败。
+179/185部分执行、6仅解码，252原入口/63关系，
+非完整函数数或全游戏完成率。详见 MIGRATION-124.md
+及 engine/COMPLETION_STATUS.md。

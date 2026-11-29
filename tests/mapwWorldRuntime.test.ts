@@ -1825,3 +1825,56 @@ describe('Native 270F bounded raw header word',()=>{
    expect(()=>m.finish()).toThrow();
  });
 });
+
+describe('Native live position edit with shared path descriptors',()=>{
+ it('preserves the allocated path, target, behavior PC and cursor and continues relative to the new anchor',()=>{
+   const {rt,s}=setup([1],grid,{offset:pos(1,1),width:1,height:1},{viewportX:0});
+   const found=rt.chnaCommand(s,5,0x52,[7,pos(6,2),0]);
+   expect(found.kind).toBe('advanced');
+   const moving=rt.chnaCommand(found.state,5,0x53,[7]);expect(moving.kind).toBe('advanced');
+   const before=moving.state,old=structuredClone(before.actors[5]),pool=structuredClone(before.pathPool);
+   const q=rt.chnaCommand(before,5,0x15,[0x8000,65535,7,pos(3,4),0]);
+   expect(q.kind).toBe('advanced');expect(offset(q.state)).toBe(pos(3,4));
+   expect(q.state.actors[5].pathSlot).toBe(old.pathSlot);expect(q.state.actors[5].path).toEqual(old.path);
+   expect(q.state.actors[5].target).toBe(old.target);expect(q.state.pathPool).toEqual(pool);
+   expect(record(q.state).field20).toBe(record(before).field20);
+   expect(q.events.some(e=>e.kind==='place'&&e.reason==='live-edit')).toBe(true);
+   expect(q.events.some(e=>e.kind==='path-search'||e.kind==='move')).toBe(false);
+   const next=rt.chnaCommand(q.state,5,0x53,[7]);expect(next.kind).toBe('advanced');
+   expect(offset(next.state)).toBe(pos(4,4));expect(next.state.pathPool?.[0]?.cursor).toBe(2);
+   expect(before.pathPool).toEqual(pool);expect(offset(before)).toBe(pos(3,2));
+ });
+ it('preserves an unconsumed FF at arrival even when the actor is placed elsewhere',()=>{
+   const {rt,s}=setup([1],grid,{offset:pos(1,1),width:1,height:1},{viewportX:0});
+   const p=rt.chnaCommand(s,5,0x52,[7,pos(3,2),0]),a=rt.chnaCommand(p.state,5,0x53,[7]);
+   expect(rt.chnaPathReached(a.state,7)).toBe(true);
+   const q=rt.chnaCommand(a.state,5,0x15,[0x8000,65535,7,pos(4,4),0]);
+   expect(q.kind).toBe('advanced');expect(rt.chnaPathReached(q.state,7)).toBe(false);
+   expect(q.state.pathPool).toEqual(a.state.pathPool);expect(q.state.actors[5].pathSlot).toBe(0);
+   const next=rt.chnaCommand(q.state,5,0x53,[7]);expect(next.kind).toBe('advanced');
+   expect(offset(next.state)).toBe(pos(3,2));expect(next.state.pathPool?.[0]?.busy).toBe(false);
+ });
+ it('retains stale aliases and does not allocate/release an unrelated busy buffer',()=>{
+   const {rt,s}=setup([1],grid,{offset:pos(1,1),width:1,height:1},{viewportX:0});
+   let a=rt.chnaCommand(s,5,0x52,[7,pos(5,2),0]);
+   a=rt.chnaCommand(a.state,5,0x15,[0x8000,12,7,1]);
+   a=rt.chnaCommand(a.state,5,0x52,[8,pos(7,4),0]);
+   const q=rt.chnaCommand(a.state,5,0x15,[0x8000,65535,7,pos(4,5),0]);
+   expect(q.kind).toBe('advanced');expect(q.state.actors[5].stalePathSlot).toBe(0);
+   expect(q.state.actors[5].target).toBe(undefined);expect(q.state.pathPool).toEqual(a.state.pathPool);
+   const step=rt.chnaCommand(q.state,5,0x53,[7]);expect(step.kind).toBe('advanced');
+   expect(offset(step.state)).toBe(pos(4,4));expect(step.state.pathPool?.[0]?.cursor).toBe(1);
+   expect(offset(step.state,6)).toBe(pos(7,7));
+ });
+ it('uses the same live placement semantics for MAPW edits, and rolls back invalid targets',()=>{
+   const {rt,s}=setup([3,pos(6,2),0,11,0x8000,65535,7,pos(3,4),0,7,1],
+     grid,{offset:pos(1,1),width:1,height:1},{viewportX:0});
+   const a=rt.tick(s,5);expect(a.kind).toBe('advanced');expect(a.state.actors[5].pathSlot).toBe(0);
+   const q=rt.tick(a.state,5);expect(q.kind).toBe('advanced');
+   expect(offset(q.state)).toBe(pos(3,4));expect(q.state.pathPool).toEqual(a.state.pathPool);
+   expect(q.state.actors[5].target).toBe(pos(6,2));
+   const bad=rt.chnaCommand(q.state,5,0x15,[0x8000,65535,7,0,0]);
+   expect(bad.kind).toBe('blocked');expect(bad.state).toBe(q.state);expect(bad.events).toEqual([]);
+   expect(q.state.pathPool).toEqual(a.state.pathPool);
+ });
+});

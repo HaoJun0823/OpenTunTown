@@ -149,7 +149,7 @@ export type MapwWorldEvent=
   |{kind:'path-search';slot:number;target:number;found:boolean;attempts:number}
   |{kind:'random';slot:number;draw:RandomDraw}
   |{kind:'move';slot:number;from:number;to:number;direction:number}
-  |{kind:'place';slot:number;from:number;to:number;reason:'search-failed'|'pool-exhausted'|'path-end'|'explicit-target'}
+  |{kind:'place';slot:number;from:number;to:number;reason:'search-failed'|'pool-exhausted'|'path-end'|'explicit-target'|'live-edit'}
   |{kind:'temporary-lead';phase:'begin'|'restore';position:number}
   |{kind:'collision';slot:number;target:number;collision:'hard'|'leader'}
   |{kind:'script';request:MapwScriptRequest}
@@ -1077,9 +1077,11 @@ class Draft{
       if(live){
         const {r,a}=this.actor(slot);
         if(field===65535){
-          const pos=dword(value,high);offsetToTile(this.grid,pos);
-          if(a.path)throw new Error('Position edit with allocated path needs original repath semantics');
-          this.sec.prefixValues[slot]=pos;this.draw(slot,r.field10);continue;
+          // 1F768 -> 1F774 -> 1CBC9: replace the anchor and
+          // refresh GF/occupancy without touching FAB9, F479,
+          // E4D9 or the shared buffer cursor. Relative path bytes
+          // are consumed from the new position, not replanned.
+          this.scriptPlace(slot,dword(value,high),'live-edit');continue;
         }
         const off=field&0x7fff,key=packedFields[off];
         if(!key||off===9||off>=0x4000)throw new Error('Unmapped live record field '+off);

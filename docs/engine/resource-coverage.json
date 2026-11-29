@@ -539,7 +539,7 @@
     "295 hidden-lead header seeds are not applicable to field-input probes, not failures or successes.",
     "Full IDA function inventory, DOS differential, complete semantic contracts and browser battle verification pending."
   ],
-  "latest_partial_review_batch": 123,
+  "latest_partial_review_batch": 124,
   "batch114": {
     "scope": "Batch114 entity lifecycle cluster. Fixed original-resource diagnostics and synthetic boundary cases; no native DOS differential or new campaign progress.",
     "baseline_commit": "aa44faf016afd242189fb89a60e55ff1a9b306ea",
@@ -2308,5 +2308,542 @@
       "phase15": 5,
       "other": 0
     }
+  },
+  "batch124": {
+    "schema_version": 1,
+    "baseline_commit": "8800f535b251ed1b32153757df1f08ba3719ab6c",
+    "native_sha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+    "scope": "Native live placement and shared relative path descriptor preservation. Current original resource regressions and explicit natural logical/render separation.",
+    "progress": {
+      "historical_ida": {
+        "functions": 1312,
+        "leaves": 536,
+        "call_edges": 3811,
+        "full_export_available": false
+      },
+      "registry": {
+        "known_entry_addresses": 252,
+        "documented_relationships": 63,
+        "all_entry_rows_status": "unreviewed-function-closure",
+        "remaining_game_semantic_functions": null
+      },
+      "dispatch": {
+        "total": 185,
+        "partial": 179,
+        "decoded_only": 6,
+        "implemented_full_contract": 0,
+        "verified_full_contract": 0,
+        "replacement": 0,
+        "excluded": 0,
+        "unreviewed": 0,
+        "by_table": {
+          "CHNA": {
+            "partial": 113,
+            "decoded": 6
+          },
+          "MAPW_LIVE": {
+            "partial": 33
+          },
+          "MAPW_PACKED": {
+            "partial": 33
+          }
+        },
+        "decoded_only_chna": [
+          {
+            "opcode": "0x09",
+            "meaning": "Set entity position values"
+          },
+          {
+            "opcode": "0x6F",
+            "meaning": "Display demo image sequence"
+          },
+          {
+            "opcode": "0x70",
+            "meaning": "Enter battle with two extra registers"
+          },
+          {
+            "opcode": "0x71",
+            "meaning": "Copy framebuffer and load palette"
+          },
+          {
+            "opcode": "0x72",
+            "meaning": "Load numbered movie image"
+          },
+          {
+            "opcode": "0x74",
+            "meaning": "Validate original save selection or jump"
+          }
+        ]
+      },
+      "static": {
+        "chna_roots": 1469,
+        "chna_roots_decodable": 1469,
+        "distinct_instruction_addresses": 58006,
+        "mapw_directories": 726,
+        "mapw_complete_static": 724,
+        "map_headers": 621,
+        "entry_aliases": 1495
+      },
+      "dynamic": {
+        "shared_fixed": {
+          "stopped": 21,
+          "end": 344,
+          "battle": 48,
+          "event-limit": 2
+        },
+        "shared_fixed_native_scratch_input": {
+          "stopped": 21,
+          "end": 344,
+          "battle": 48,
+          "event-limit": 2
+        },
+        "formal_headers": {
+          "field": 322,
+          "not-applicable": 295,
+          "stopped": 3,
+          "paused": 1
+        },
+        "native_battle_fixed": {
+          "requests": 47,
+          "committed": 47,
+          "phase1": 131,
+          "phase11": 16,
+          "phase15": 5,
+          "other": 0
+        },
+        "core_tests": 781
+      },
+      "historical_battle_action_witnesses": {
+        "phase1": {
+          "definitions": 5,
+          "witnessed": 4,
+          "batch": 123
+        },
+        "phase11": {
+          "definitions": 72,
+          "ordinary_item_skill_references": 68,
+          "witnessed": 67,
+          "batch": 122
+        },
+        "phase15": {
+          "definitions": 72,
+          "cross_context_witnessed": 72,
+          "two_actor_witnessed": 71,
+          "batch": 121
+        }
+      },
+      "completion_percent": null,
+      "interpretation": "Do not use entry addresses / historical IDA count, partial opcodes, or static roots as whole-engine completion. All 185 entries still need final native contract review; 179 already have partial execution, only 6 have no formal route. Remaining work includes cross-module services and natural campaign integration.",
+      "natural_current": {
+        "logical_first_victory": true,
+        "logical_field_continuation": true,
+        "strict_verifier_exit": 1,
+        "request": {
+          "kind": "battle",
+          "encounterId": 1,
+          "returnScript": 14420,
+          "special": false,
+          "sceneId": 202
+        },
+        "action_count": 10,
+        "frames": 690,
+        "callbacks": 265,
+        "action_phases": {
+          "1": 10
+        },
+        "actions": [
+          {
+            "source": "P0",
+            "target": "E1",
+            "kind": "damage",
+            "amount": 5
+          },
+          {
+            "source": "E1",
+            "target": "P2",
+            "kind": "damage",
+            "amount": 2
+          },
+          {
+            "source": "P2",
+            "target": "E1",
+            "kind": "damage",
+            "amount": 8
+          },
+          {
+            "source": "E0",
+            "target": "P0",
+            "kind": "damage",
+            "amount": 4
+          },
+          {
+            "source": "P0",
+            "target": "E1",
+            "kind": "damage",
+            "amount": 5
+          },
+          {
+            "source": "P2",
+            "target": "E0",
+            "kind": "damage",
+            "amount": 7
+          },
+          {
+            "source": "P2",
+            "target": "E0",
+            "kind": "damage",
+            "amount": 7
+          },
+          {
+            "source": "P0",
+            "target": "E0",
+            "kind": "damage",
+            "amount": 4
+          },
+          {
+            "source": "E0",
+            "target": "P0",
+            "kind": "damage",
+            "amount": 3
+          },
+          {
+            "source": "P2",
+            "target": "E0",
+            "kind": "damage",
+            "amount": 7
+          }
+        ],
+        "reward": {
+          "money": 20,
+          "totalExperience": 4,
+          "experiencePerSurvivor": 2,
+          "creativePoints": 3,
+          "survivors": 2
+        },
+        "rngCursor": 164,
+        "final": {
+          "point": {
+            "scene": 202,
+            "p": {
+              "x": 184,
+              "y": 25
+            },
+            "offset": 24156,
+            "dir": 4,
+            "frame": 1532,
+            "phase": "field"
+          },
+          "party": 1,
+          "follower": {
+            "id": 435,
+            "type": 17,
+            "offset": 20400,
+            "behavior": 381
+          },
+          "enemies": [
+            {
+              "slot": 48,
+              "id": 465,
+              "type": 3
+            },
+            {
+              "slot": 49,
+              "id": 466,
+              "type": 3
+            }
+          ],
+          "money": 520,
+          "clock": {
+            "hour": 11,
+            "minute": 56
+          },
+          "completed": 187,
+          "random": 164
+        },
+        "renderChecks": [
+          {
+            "stage": "post-victory",
+            "actual": "80a1b3a81f6cd169958fd616bdd6d76e711179a63b4a6ace3690364c330589cb",
+            "expected": "227089b824434b85fc2a77aab7989a04be478dcde297a4b826f17e7b848e47a2",
+            "matched": false
+          },
+          {
+            "stage": "continued-field",
+            "actual": "f8898419a65702b17a3ad3d2dbe59e07ccd0453bd63afdd889cc14fc752c7327",
+            "expected": "6de39ace2685062a2b51a61a68ee4093a1ae4e090372668e1023b3a337beea1c",
+            "matched": false
+          }
+        ],
+        "scope": "Pristine natural original startup, region239 errand, recruitment, region242 native phase1 first victory, five postbattle field inputs. Historical numerical and field-state assertions pass; historical 112 RGBA reference comparisons both fail. No DOS differential or full campaign."
+      }
+    },
+    "shared_fixed": {
+      "rows": 415,
+      "shared": {
+        "stopped": 21,
+        "end": 344,
+        "battle": 48,
+        "event-limit": 2
+      },
+      "committed": 344,
+      "stopReasons": {
+        "Original media state seed required for 0x76": 1,
+        "Error: Error: Original CHNA path actor lookup miss: 435 (slot190 registers not seeded)": 6,
+        "Original base controls require explicit scope": 4,
+        "event-limit": 2,
+        "Error: Error: CHNA facing lookup fallback not migrated: slot190 registers not seeded": 1,
+        "Error: Error: Original CHNA path actor lookup miss: 566 (slot190 registers not seeded)": 4,
+        "Error: Error: Original CHNA path actor lookup miss: 26 (slot190 registers not seeded)": 2,
+        "Opcode 0x57 decoded but execution is not implemented": 2,
+        "Error: Error: Original CHNA path actor lookup miss: 551 (slot190 registers not seeded)": 1
+      }
+    },
+    "shared_fixed_native_scratch_input": {
+      "rows": 415,
+      "shared": {
+        "stopped": 21,
+        "end": 344,
+        "battle": 48,
+        "event-limit": 2
+      },
+      "committed": 344,
+      "stopReasons": {
+        "Original media state seed required for 0x76": 1,
+        "Error: Error: Original slot190 raw search origin outside decoded map": 14,
+        "Original base controls require explicit scope": 4,
+        "event-limit": 2,
+        "Opcode 0x57 decoded but execution is not implemented": 2
+      }
+    },
+    "formal_world": {
+      "headers": 621,
+      "entries": 1495,
+      "counts": {
+        "field": 322,
+        "not-applicable": 295,
+        "stopped": 3,
+        "paused": 1
+      },
+      "scope": "Formal OriginalGameSession diagnosticRoom; one original entry per unique MAPA header; skip non-field preconditions; idle then right, <=64 dialogue/wait acknowledgements per input; no save, task, position, battle outcome or RNG injection; choices and battles left paused. No natural reachability, all alias spawns, or DOS equivalence claim."
+    },
+    "packed": {
+      "callbacks": 114,
+      "instructions": 37085,
+      "opcodes": {
+        "0": 2648,
+        "1": 15,
+        "2": 530,
+        "3": 8606,
+        "4": 717,
+        "6": 1396,
+        "7": 8251,
+        "8": 952,
+        "9": 2684,
+        "10": 22,
+        "11": 370,
+        "12": 4509,
+        "13": 1582,
+        "14": 338,
+        "15": 807,
+        "16": 141,
+        "24": 51,
+        "32": 3466
+      }
+    },
+    "native_fixed": {
+      "requests": 47,
+      "committed": 47,
+      "phase1": 131,
+      "phase11": 16,
+      "phase15": 5,
+      "other": 0
+    },
+    "ordinary_numeric_fixed": {
+      "committed": 47,
+      "requests": 47,
+      "direct": [
+        {
+          "offset": 14410,
+          "commit": true,
+          "reason": null
+        },
+        {
+          "offset": 19553,
+          "commit": true,
+          "reason": null
+        },
+        {
+          "offset": 21029,
+          "commit": false,
+          "reason": "Audio restore requires prior configuration"
+        }
+      ]
+    },
+    "physical": {
+      "actions": 31,
+      "party": 23,
+      "enemy": 8,
+      "frames": 2550,
+      "callbacks": 970
+    },
+    "core_tests": 781,
+    "architecture": {
+      "imports": 1021,
+      "violations": 0
+    },
+    "browser": {
+      "exit": 0,
+      "pageerrors": [],
+      "network": [],
+      "panel_sha256": "084916bd2831a5962c595ac0abfbce96314544648db961d1011bacf323cf13d4",
+      "scope": "Ordinary startup, map input and contact regression. Not browser battle E2E."
+    },
+    "natural_replay": {
+      "logical_first_victory": true,
+      "logical_field_continuation": true,
+      "strict_verifier_exit": 1,
+      "request": {
+        "kind": "battle",
+        "encounterId": 1,
+        "returnScript": 14420,
+        "special": false,
+        "sceneId": 202
+      },
+      "action_count": 10,
+      "frames": 690,
+      "callbacks": 265,
+      "action_phases": {
+        "1": 10
+      },
+      "actions": [
+        {
+          "source": "P0",
+          "target": "E1",
+          "kind": "damage",
+          "amount": 5
+        },
+        {
+          "source": "E1",
+          "target": "P2",
+          "kind": "damage",
+          "amount": 2
+        },
+        {
+          "source": "P2",
+          "target": "E1",
+          "kind": "damage",
+          "amount": 8
+        },
+        {
+          "source": "E0",
+          "target": "P0",
+          "kind": "damage",
+          "amount": 4
+        },
+        {
+          "source": "P0",
+          "target": "E1",
+          "kind": "damage",
+          "amount": 5
+        },
+        {
+          "source": "P2",
+          "target": "E0",
+          "kind": "damage",
+          "amount": 7
+        },
+        {
+          "source": "P2",
+          "target": "E0",
+          "kind": "damage",
+          "amount": 7
+        },
+        {
+          "source": "P0",
+          "target": "E0",
+          "kind": "damage",
+          "amount": 4
+        },
+        {
+          "source": "E0",
+          "target": "P0",
+          "kind": "damage",
+          "amount": 3
+        },
+        {
+          "source": "P2",
+          "target": "E0",
+          "kind": "damage",
+          "amount": 7
+        }
+      ],
+      "reward": {
+        "money": 20,
+        "totalExperience": 4,
+        "experiencePerSurvivor": 2,
+        "creativePoints": 3,
+        "survivors": 2
+      },
+      "rngCursor": 164,
+      "final": {
+        "point": {
+          "scene": 202,
+          "p": {
+            "x": 184,
+            "y": 25
+          },
+          "offset": 24156,
+          "dir": 4,
+          "frame": 1532,
+          "phase": "field"
+        },
+        "party": 1,
+        "follower": {
+          "id": 435,
+          "type": 17,
+          "offset": 20400,
+          "behavior": 381
+        },
+        "enemies": [
+          {
+            "slot": 48,
+            "id": 465,
+            "type": 3
+          },
+          {
+            "slot": 49,
+            "id": 466,
+            "type": 3
+          }
+        ],
+        "money": 520,
+        "clock": {
+          "hour": 11,
+          "minute": 56
+        },
+        "completed": 187,
+        "random": 164
+      },
+      "renderChecks": [
+        {
+          "stage": "post-victory",
+          "actual": "80a1b3a81f6cd169958fd616bdd6d76e711179a63b4a6ace3690364c330589cb",
+          "expected": "227089b824434b85fc2a77aab7989a04be478dcde297a4b826f17e7b848e47a2",
+          "matched": false
+        },
+        {
+          "stage": "continued-field",
+          "actual": "f8898419a65702b17a3ad3d2dbe59e07ccd0453bd63afdd889cc14fc752c7327",
+          "expected": "6de39ace2685062a2b51a61a68ee4093a1ae4e090372668e1023b3a337beea1c",
+          "matched": false
+        }
+      ],
+      "scope": "Pristine natural original startup, region239 errand, recruitment, region242 native phase1 first victory, five postbattle field inputs. Historical numerical and field-state assertions pass; historical 112 RGBA reference comparisons both fail. No DOS differential or full campaign."
+    },
+    "remaining": [
+      "Live position write retains F479/FAB9/E4D9 and shared bytes/cursor, but independent screen registers and full native occupancy remain partial.",
+      "Natural logical first victory and subsequent field continuation pass, but both historical render hashes differ. Do not accept strict render gate or claim original DOS equality.",
+      "Six decoded-only CHNA instructions, all partial closure branches and original continuous battle scheduler, persistence and media remain. Full IDA inventory and DOSBox unavailable; standard Vite/Vitest blocked. No verified whole-game completion percentage."
+    ]
   }
 }

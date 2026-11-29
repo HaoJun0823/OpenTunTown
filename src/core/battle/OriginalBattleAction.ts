@@ -41,6 +41,9 @@ export interface BattleActionState{
   * Only the explicitly projected actors own GF and numeric state. */
  liveSlots?:OriginalCombatSlot[];
  typeEdits?:{slot:number;id:number;from:number;to:number}[];
+ /** Anonymous appended type12 actor, never an invented live ID.
+  * Numeric source projection retains only copied stock inputs. */
+ transientEffect?:{slot:number;poolSlot:number;casterSlot:number};
  partyDirection:number;enemyDirection:number;partyAnchor:number;enemyAnchor:number;
  /** Actual ordered enemy slot list (8ABC). Required for FALL. */
  enemySlots?:number[];
@@ -169,6 +172,30 @@ export class OriginalBattleActionRuntime{
     }
     return {kind:'advanced',state:s,sounds,frames};
   }catch(error){return {kind:'blocked',state:source,reason:String(error),sounds:[],frames:[]};}
+ }
+ /** 33221..3323C: clear FA/cycle, perform gated GF draw of
+  * the transient type12 actor, then let 3200D consume FA.
+  * No full 31C75 scheduler or extra independent effect animation. */
+ phase11Frame(source:BattleActionState):BattleActionStep{
+  try{
+    const s=structuredClone(source),e=s.transientEffect;
+    const a=s.actors.find(a=>a.slot===e?.slot);
+    if(!e||!a||a.type!==12||a.id!==0||s.currentSlot!==a.slot||
+       !s.liveSlots?.some(x=>x.slot===a.slot&&x.owner==='effect'&&x.type===12))
+      throw new Error('Original phase11 temporary slot not allocated');
+    a.flags=(a.flags&0x9fffffff)>>>0;
+    const frames:AnimationFrame[]=[],sounds:AnimationSound[]=[];
+    const gate=battleAnimationGate(a.phaseWord);a.phaseWord=gate.word;
+    if(gate.ready){
+      this.draw(s,a,frames,sounds);
+      const f=a.frame;
+      if(!Number.isInteger(f.offsetX)||f.offsetX< -128||f.offsetX>127||
+         !Number.isInteger(f.offsetY)||f.offsetY< -128||f.offsetY>127||
+         f.footprintWidth<0||f.footprintWidth>255||f.footprintHeight<0||f.footprintHeight>255)
+        throw new Error('Original temporary GF requires explicit initial geometry');
+    }
+    return {kind:'advanced',state:s,frames,sounds};
+  }catch(error){return {kind:'blocked',state:source,reason:String(error),frames:[],sounds:[]};}
  }
  /** 1F814 -> 1CBC9: type write followed by one GF draw.
   * The combat occupancy grid remains the bounded projection;

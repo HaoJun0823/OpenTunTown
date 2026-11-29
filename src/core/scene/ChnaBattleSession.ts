@@ -138,11 +138,11 @@ export class ChnaBattleSession{
    * Until full native timing is installed the ordinary methods
    * remain a separately named compatibility path. No fallback. */
   get lastPhase15Action(){return this.lastNativeAction?{...this.lastNativeAction}:undefined;}
-  phase15StockChoices(){
+  phase15StockChoices(includePhase11=false){
     if(!this.worldRuntime||!this.chapters||!this.phase15Seed.partyGF||!this.mapDraft)return [];
-    return this.engine.phase15StockChoices(this.items);
+    return this.engine.phase15StockChoices(this.items,includePhase11);
   }
-  private phase15Transaction(){
+  private phase15Transaction(includePhase11=false){
     const seed=this.phase15Seed;
     if(!this.worldRuntime||!this.chapters||!seed.partyGF||!this.mapDraft)
       throw new Error('Original phase15 formal resource owner unavailable');
@@ -154,7 +154,7 @@ export class ChnaBattleSession{
     const geometry=this.worldRuntime.battleActionContext(draft.state,this.encounter,seed.partyGF,this.entryGeometry?.camera);
     const entry=seed.world.world.entry(seed.world.entryId);
     const context:Phase15StockContext={...geometry,chapters:this.chapters,sceneId:entry.id,sceneChapter:entry.headerByte14,
-      activeChapter:seed.world.activeChapter,script,randomStream:seed.stream,
+      activeChapter:seed.world.activeChapter,script,randomStream:seed.stream,includePhase11,
       partyDirection:this.encounter.partyDirection,enemyDirection:this.encounter.enemyDirection,
       partyAnchor:this.encounter.rawHeader[4],enemyAnchor:this.encounter.rawHeader[5],
       mapFrame:cursor=>{
@@ -178,15 +178,15 @@ export class ChnaBattleSession{
     };
     return {context,commit};
   }
-  scriptedStock(id:number,target:string,skill:boolean){
-    const q=this.phase15Transaction(),action=this.engine.useSharedStock(this.items,id,target,skill,q.context);
+  scriptedStock(id:number,target:string,skill:boolean,includePhase11=false){
+    const q=this.phase15Transaction(includePhase11),action=this.engine.useSharedStock(this.items,id,target,skill,q.context);
     q.commit(action);return action;
   }
   /** Explicit native AI route: the actual selected phase15 action
    * uses the shared script owner. Other phases keep the existing
    * ordinary path until their native entry handlers are installed. */
-  scriptedEnemy():EnemyTurn{
-    const q=this.phase15Transaction(),turn=this.engine.actEnemy(this.items,q.context);
+  scriptedEnemy(includePhase11=false):EnemyTurn{
+    const q=this.phase15Transaction(includePhase11),turn=this.engine.actEnemy(this.items,q.context);
     if(turn.kind==='action')q.commit(turn.action);
     return turn;
   }

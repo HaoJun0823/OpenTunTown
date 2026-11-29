@@ -5,7 +5,7 @@ import type {ActionDefinition} from './BattleCatalog.js';
 import type {RuntimeActor} from './BattleRuntime.js';
 import {OriginalRandom} from './OriginalRandom.js';
 import type {HitActor,HitCounters,HitResult} from './PhysicalHit.js';
-import {originalCombatSlots} from './OriginalCombatSlots.js';
+import {originalCombatSlots,acquireOriginalTransientSlot} from './OriginalCombatSlots.js';
 import type {BattleStatusEffect,BattleStatusEvent,EffectStats} from './BattleEffectPool.js';
 import type {ChapterScripts} from '../script/ChapterScripts.js';
 import type {ScriptState} from '../script/ScriptVM.js';
@@ -29,6 +29,8 @@ export interface Phase15StockContext{
  palette?:ChnaPaletteState;
  sampleInfo?:(id:number)=>{dataBytes:number};
  randomStream:Uint8Array;
+ /** Explicit expanded native stock entry for phase11 as well. */
+ includePhase11?:boolean;
  /** Stage the already migrated battle MAPW sweep. Commit the staged
   * world only after the stock transaction is accepted. */
  mapFrame?:(cursor:number)=>number;
@@ -41,25 +43,31 @@ export interface Phase15EffectBank{
 export interface Phase15EffectCommit{
  effects:BattleStatusEffect<string>[];
  events:BattleStatusEvent<string>[];
- profiles:{key:string;actor:HitActor;gaugeRate:number}[];
+ profiles:{key:string;actor:HitActor;gaugeRate:number;entityType?:number}[];
 }
 export interface Phase15StockExecution{
  actionId:number;callbacks:number;frames:AnimationFrame[];sounds:AnimationSound[];
+ /** Historical journal field is named phase15; phase identifies
+  * the actual entry. Phase11 uses an anonymous reserved slot. */
+ phase?:11|15;
+ temporary?:{slot:number;poolSlot:number;animation:number;draws:number;hitMarkers:number;released:true};
  state:BattleActionState;script:ScriptState;
 }
 export const nativeCombatSlot=(a:RuntimeActor)=>a.side==='party'?a.slot:a.sceneEntityIndex!;
 /** Strip temporary native slot/key/formation metadata before crossing
  * the numeric boundary. Enemy.slot is the ORC ordinal, NOT live slot. */
 export function numericHitProfile(a:HitActor):HitActor{
- const {name,hp,maxHp,shownHp,previousHp,attack,defense,actionId,actionParameter,effectMask,evadeWord,gauge,flags,effectMarker,statusBits,statusGuard}=a;
+ const {name,hp,maxHp,shownHp,previousHp,attack,defense,actionId,actionParameter,effectMask,evadeWord,gauge,flags,effectMarker,statusBits,statusGuard,mp,maxMp}=a;
  return {name,hp,maxHp,shownHp,previousHp,attack,defense,actionId,actionParameter,effectMask,evadeWord,gauge,flags,effectMarker,
-   ...(statusBits===undefined?{}:{statusBits}),...(statusGuard===undefined?{}:{statusGuard})};
+   ...(statusBits===undefined?{}:{statusBits}),...(statusGuard===undefined?{}:{statusGuard}),...(mp===undefined?{}:{mp,maxMp})};
 }
-export function executePhase15Stock(context:Phase15StockContext,action:ActionDefinition,source:RuntimeActor,
- target:RuntimeActor|undefined,roster:readonly RuntimeActor[],random:OriginalRandom,counters:HitCounters,area:boolean,effectBank?:Phase15EffectBank):
+export function executeOriginalStock(context:Phase15StockContext,action:ActionDefinition,source:RuntimeActor,
+ target:RuntimeActor|undefined,roster:readonly RuntimeActor[],random:OriginalRandom,counters:HitCounters,area:boolean,effectBank?:Phase15EffectBank,areaSide?:'party'|'enemy'):
  {source:HitActor;hits:{target:string;result:HitResult}[];random:OriginalRandom;counters:HitCounters;execution:Phase15StockExecution;effectCommit?:Phase15EffectCommit}{
- if(action.animation!==15||!action.basePower||action.flags&0x00020000&&!effectBank)
-   throw new Error('Phase15 stock action requires supported positive-power shape and status owner');
+ if(![11,15].includes(action.animation)||!action.basePower||action.flags&0x00020000&&!effectBank)
+   throw new Error('Original stock action requires supported positive-power phase and status owner');
+ if(action.animation===11&&(!context.includePhase11||!context.records||!effectBank))
+   throw new Error('Original phase11 requires actual reserved effect bank and explicit owner');
  // Keep inactive/withdrawn slots out of the actor sweep; preserve
  // real defeated actors in the bank for native eligibility tests.
  const active=roster.filter(a=>a.active&&a.entityType!==3);
@@ -81,9 +89,12 @@ export function executePhase15Stock(context:Phase15StockContext,action:ActionDef
  };
  const currentSlot=nativeCombatSlot(source),caster=actors.find(a=>a.slot===currentSlot);
  if(!caster)throw new Error('Original current combat slot not bound');
- const targets=area?active.filter(a=>a.side!==source.side&&!(a.flags&0x20000c)): [target!];
+ const selectedSide=areaSide??(source.side==='party'?'enemy':'party');
+ if(areaSide&&(!area||action.animation!==11||source.side!=='party'||areaSide!=='party'||!(action.flags&0x02000000)))
+   throw new Error('Original explicit area recovery selector not migrated');
+ const targets=area?active.filter(a=>a.side===selectedSide&&!(a.flags&0x20000c)): [target!];
  if(!targets.length)throw new Error('No original phase15 targets');
- caster.phaseWord=((caster.phaseWord&65535)|(15<<16))>>>0;
+ caster.phaseWord=((caster.phaseWord&65535)|(action.animation<<16))>>>0;
  caster.target=targets[0].positionOffset;caster.actionWord=action.field06;
  const savedScreen={x:caster.screenX,y:caster.screenY};
  // 32D39..32D89 locks all eligible other actors for a serialized
@@ -98,7 +109,7 @@ export function executePhase15Stock(context:Phase15StockContext,action:ActionDef
    t.targetLocks=(t.targetLocks??0)+1;
  }
  const liveSlots=context.records?originalCombatSlots(context.records,roster,effectBank?.effects??[]):undefined;
- const state:BattleActionState={actors,...(liveSlots?{liveSlots}:{}),currentSlot,targetSlot:area?(source.side==='enemy'?BATTLE_TARGET_PARTY:BATTLE_TARGET_ENEMIES):nativeCombatSlot(target!),
+ const state:BattleActionState={actors,...(liveSlots?{liveSlots}:{}),currentSlot,targetSlot:area?(selectedSide==='party'?BATTLE_TARGET_PARTY:BATTLE_TARGET_ENEMIES):nativeCombatSlot(target!),
    partyDirection:context.partyDirection,enemyDirection:context.enemyDirection,partyAnchor:context.partyAnchor,enemyAnchor:context.enemyAnchor,
    enemySlots:active.filter(a=>a.side==='enemy').map(nativeCombatSlot),
    screenOrigin:{...context.screenOrigin},palette:context.palette?structuredClone(context.palette):undefined,
@@ -107,29 +118,93 @@ export function executePhase15Stock(context:Phase15StockContext,action:ActionDef
        ...(effectBank?{gaugeRate:a.gaugeRate,effectBase:effectBank.base(a.key)}:{})})),
      ...(effectBank?{effectPool:{effects:effectBank.effects.map(e=>({...e,target:toSlot(e.target)})),events:[],tick:effectBank.tick}}:{})}};
  const owner=new OriginalBattleActionOwner(context.runtime,action,context.randomStream),owners=owner.owners();
- const session=new BattleActionScriptSession(context.runtime,action,context.chapters,state,context.script,
-   context.sceneId,context.sceneChapter,context.activeChapter,{...owners,requireBoundAnimations:true,sampleInfo:context.sampleInfo,
-    frame:s=>{
-      const q=owner.frame(s);
-      if(context.mapFrame)q.state.numeric!.rngCursor=context.mapFrame(q.state.numeric!.rngCursor);
-      return q;
-    }});
- let event=session.run(),callbacks=0;
- while((event.kind==='battle-action'||event.kind==='wait'&&!event.requiresWorldUpdate)&&callbacks<4096){callbacks++;event=session.advance();}
- if(event.kind!=='end'||event.returnMode)
-   throw new Error('Original phase15 action body did not finish: '+(event.kind==='stopped'?event.reason:event.kind));
+ const frame=(s:BattleActionState)=>{
+   const q=owner.frame(s);
+   if(context.mapFrame)q.state.numeric!.rngCursor=context.mapFrame(q.state.numeric!.rngCursor);
+   return q;
+ };
+ let body:BattleActionState,script:ScriptState,presentation:{frames:AnimationFrame[];sounds:AnimationSound[]},callbacks=0;
+ let temporary:Phase15StockExecution['temporary'];
+ if(action.animation===11){
+   // 330D1/33296 allocate from the exact same twenty-slot bank as
+   // 35CBE. Unknown stale registers are not used for a fake ID or
+   // GF pose: the initial stream must establish its own geometry.
+   if(source.actionParameter>>>16)throw new Error('Original phase11 highword special stock input not migrated');
+   const s=structuredClone(state),slot=acquireOriginalTransientSlot(s.liveSlots!),poolSlot=slot.effectPoolSlot!;
+   const a=s.actors.find(a=>a.slot===currentSlot)!;
+   const animation=action.field06&65535;
+   if(!animation)throw new Error('Original phase11 has no effect GF');
+   const proxy:BattleActionActor={slot:slot.slot,id:0,type:12,position:a.position,home:a.position,target:a.target,
+     direction:a.direction,animation,variant:0,phaseWord:12<<16,movementWord:1,flags:0x80080004,
+     hp:a.hp,maxHp:a.maxHp,frame:{spriteId:0,frameWord:0,frameIndex:0,flipX:false,offsetX:-999,offsetY:-999,
+       footprintWidth:999,footprintHeight:999,tileOffsetX:0,tileOffsetY:0},
+     actionKind:0,actionBits:0,actionWord:action.field06,screenX:0,screenY:0,targetActorSlot:s.targetSlot};
+   s.actors.push(proxy);s.currentSlot=proxy.slot;s.transientEffect={slot:proxy.slot,poolSlot,casterSlot:currentSlot};
+   // Only the copied stock inputs participate in the shared kernel.
+   // HP/attack/defense here are a validation carrier, not real
+   // temporary-slot numeric HP. Never commit this anonymous profile.
+   s.numeric!.profiles.push({slot:proxy.slot,actor:{...numericHitProfile(source),flags:0x80000000,statusBits:0},formationBack:false});
+   let q=s,draws=0,hitMarkers=0,finished=false;
+   presentation={frames:[],sounds:[]};
+   for(;callbacks<4096;callbacks++){
+     const step=context.runtime.phase11Frame(q);
+     if(step.kind!=='advanced')throw new Error(step.kind==='blocked'?step.reason:'Unexpected phase11 continuation');
+     q=step.state;presentation.frames.push(...step.frames);presentation.sounds.push(...step.sounds);draws+=step.frames.length;
+     const e=q.actors.find(a=>a.slot===proxy.slot)!;
+     if(e.flags&0x20000000){q=owner.hit(q);hitMarkers++;}
+     if(q.actors.find(a=>a.slot===proxy.slot)!.flags&0x40000000){
+       // 33252 releases type/GF/phase before restoring caster and
+       // calling 33B3F/31E85. No extra numeric hit on return.
+       finished=true;callbacks++;break;
+     }
+     const next=frame(q);q=next.state;
+     presentation.frames.push(...next.frames);presentation.sounds.push(...next.sounds);
+   }
+   if(!finished)throw new Error('Original phase11 effect GF did not terminate');
+   // Keep the actual source slot of each hit as explicit evidence
+   // in temporary metadata; formal numeric keys refer to caster.
+   q.numeric!.hits=q.numeric!.hits.map(h=>{
+     if(h.source!==proxy.slot)throw new Error('Original phase11 hit source escaped temporary slot');
+     return {...h,source:currentSlot};
+   });
+   q.numeric!.profiles=q.numeric!.profiles.filter(p=>p.slot!==proxy.slot);
+   q.actors=q.actors.filter(a=>a.slot!==proxy.slot);
+   q.liveSlots!.find(s=>s.slot===proxy.slot)!.type=3;
+   q.currentSlot=currentSlot;delete q.transientEffect;
+   temporary={slot:proxy.slot,poolSlot,animation,draws,hitMarkers,released:true};
+   body=q;script=structuredClone(context.script);
+ }else{
+   const session=new BattleActionScriptSession(context.runtime,action,context.chapters,state,context.script,
+     context.sceneId,context.sceneChapter,context.activeChapter,{...owners,requireBoundAnimations:true,sampleInfo:context.sampleInfo,frame});
+   let event=session.run();
+   while((event.kind==='battle-action'||event.kind==='wait'&&!event.requiresWorldUpdate)&&callbacks<4096){callbacks++;event=session.advance();}
+   if(event.kind!=='end'||event.returnMode)
+     throw new Error('Original phase15 action body did not finish: '+(event.kind==='stopped'?event.reason:event.kind));
+   body=session.snapshot;script=session.scriptSnapshot;presentation=session.presentation;
+ }
  // 335B6 saves BF59/C279 across the script call and restores
  // them before 33B3F and 31E85. The final outer 30D6F scheduler
  // has not yet been installed; the host retains its explicit complete().
- const done=owner.cleanup(session.snapshot),finished=done.actors.find(a=>a.slot===currentSlot)!;
+ const done=owner.cleanup(body),finished=done.actors.find(a=>a.slot===currentSlot)!;
  if(savedScreen.x===undefined)delete finished.screenX;else finished.screenX=savedScreen.x;
  if(savedScreen.y===undefined)delete finished.screenY;else finished.screenY=savedScreen.y;
  finished.variant=2;finished.phaseWord=(finished.phaseWord&0xffff00ff)>>>0;delete finished.cursor;
  // A temporary explicit type edit must be restored before this
  // bounded outer return. Do not discard an unowned permanent edit.
- if(done.liveSlots?.some(s=>s.owner!=='effect'&&
-    s.type!==liveSlots?.find(a=>a.slot===s.slot)?.type))
-   throw new Error('Original phase15 persistent live type edit not migrated');
+ // The original CHNA type write may leave a follower as ordinary
+ // type0 rather than its exploration type17. Both are already valid
+ // numeric combat carriers; preserve this explicit write in the owner.
+ // Other permanent changes (hidden, type7, scripted types) still need
+ // their full lifecycle and occupancy services.
+ const typeChanges=new Map<number,number>();
+ for(const row of done.liveSlots??[]){
+   if(row.owner==='effect')continue;
+   const prior=liveSlots?.find(a=>a.slot===row.slot);
+   if(row.type===prior?.type)continue;
+   if(!effectBank||!ids.has(row.slot)||!prior||![0,17].includes(prior.type)||![0,17].includes(row.type))
+     throw new Error('Original phase15 persistent live type edit not migrated');
+   typeChanges.set(row.slot,row.type);
+ }
  const n=done.numeric!;
  if(!n.hits.length)throw new Error('Original phase15 action produced no supported numeric hit');
  const allowed=new Set(targets.map(nativeCombatSlot));
@@ -137,7 +212,6 @@ export function executePhase15Stock(context:Phase15StockContext,action:ActionDef
    throw new Error('Original phase15 hit escaped selected target bank');
  const final=n.profiles.find(p=>p.slot===currentSlot);
  if(!final)throw new Error('Original source profile lost');
- const script=session.scriptSnapshot;
  // This bounded stock transaction owns flags/variables, but not
  // arbitrary money, inventory, records, audio or outcome mutations.
  const comparable=(s:ScriptState)=>({...s,flags:[],variables:[]});
@@ -149,10 +223,17 @@ export function executePhase15Stock(context:Phase15StockContext,action:ActionDef
      if(e.kind!=='allocated')throw new Error('Original action frame must not tick idle effect pool');
      return {...e,effect:{...e.effect,target:ids.get(e.effect.target)!.key}};
    }),
-   profiles:n.profiles.map(p=>({key:ids.get(p.slot)!.key,actor:numericHitProfile(p.actor),gaugeRate:p.gaugeRate!}))
+   profiles:n.profiles.map(p=>({key:ids.get(p.slot)!.key,actor:numericHitProfile(p.actor),gaugeRate:p.gaugeRate!,
+     ...(typeChanges.has(p.slot)?{entityType:typeChanges.get(p.slot)!}:{})}))
  }:undefined;
  return {source:numericHitProfile(final.actor),hits:n.hits.map(h=>({target:ids.get(h.target)!.key,
    result:{...h.result,source:numericHitProfile(h.result.source),target:numericHitProfile(h.result.target)}})),
    random:random.fork(n.rngCursor),counters:n.counters,effectCommit,
-   execution:{actionId:action.id,callbacks,...session.presentation,state:done,script}};
+   execution:{actionId:action.id,callbacks,...presentation,state:done,script,phase:action.animation as 11|15,...(temporary?{temporary}:{})}};
+}
+
+/** Compatibility entry used by the original phase15-only probes. */
+export function executePhase15Stock(...args:Parameters<typeof executeOriginalStock>){
+ if(args[1].animation!==15)throw new Error('Original phase15 entry requires phase15');
+ return executeOriginalStock(...args);
 }

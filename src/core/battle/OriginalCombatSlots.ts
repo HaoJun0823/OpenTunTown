@@ -51,5 +51,19 @@ export function syncOriginalEffectSlots(bank:OriginalCombatSlot[],effects:readon
  const reserved=bank.filter(s=>s.owner==='effect');
  if(reserved.length!==20||effects.some(e=>!reserved.some(s=>s.effectPoolSlot===e.poolSlot)))
    throw new Error('Original effect reservation mismatch');
- for(const slot of reserved)slot.type=effects.some(e=>e.poolSlot===slot.effectPoolSlot)?7:3;
+ for(const slot of reserved){
+   const used=effects.some(e=>e.poolSlot===slot.effectPoolSlot);
+   if(slot.type===12){if(used)throw new Error('Original effect allocation overlaps active phase12 slot');continue;}
+   slot.type=used?7:3;
+ }
+}
+
+/** 33296 scans type3 slots in original allocation order. A full
+ * pool falls back to the first slot in DOS; the overwrite semantics
+ * are not yet closed, so the bounded transaction must stop. */
+export function acquireOriginalTransientSlot(bank:OriginalCombatSlot[]):OriginalCombatSlot{
+ const slot=bank.find(s=>s.owner==='effect'&&s.type===3);
+ if(!slot||slot.effectPoolSlot===undefined)throw new Error('Original phase11 temporary effect pool exhausted');
+ slot.type=12;
+ return slot;
 }

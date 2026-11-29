@@ -1,7 +1,7 @@
 import {supportsStatusClearHit,supportsPhysicalStatusHit} from './BattleStatus.js';
 import {resolveStockHitSequence} from './StockHitSequence.js';
 import {assertBattleEffectCapacity,planBattleEffectAllocation,type BattleStatusEffect,type BattleStatusEvent} from './BattleEffectPool.js';
-import {executePhase15Stock,type Phase15EffectCommit,type Phase15StockContext,type Phase15StockExecution} from './Phase15Stock.js';
+import {executeOriginalStock,type Phase15EffectCommit,type Phase15StockContext,type Phase15StockExecution} from './Phase15Stock.js';
 import {isReviewedFieldEncounter} from './FieldEncounterScope.js';
 import {projectWithdrawal,type RetreatPlan,type WithdrawalTransition} from './EnemyWithdrawal.js';
 import {exchangeInventory,validateInventory,type ItemStack} from '../item/InventoryExchange.js';
@@ -11,7 +11,7 @@ import type {ItemCatalog} from '../item/ItemCatalog.js';
 import type {BattleCatalog,EncounterDefinition,ActionDefinition} from './BattleCatalog.js';
 import {matchEncounter} from './BattleCatalog.js';
 import {advanceGauge,initialGauge} from './BattleMath.js';
-import {newHitActor,resolvePhysicalHit,resolveStockHit,supportsStockHit,supportsRevivalHit,settleHit,type HitActor,type HitCounters,type HitResult} from './PhysicalHit.js';
+import {newHitActor,resolvePhysicalHit,resolveStockHit,supportsStockHit,supportsRevivalHit,supportsMpRecoveryHit,settleHit,type HitActor,type HitCounters,type HitResult} from './PhysicalHit.js';
 import {OriginalRandom,type RandomDraw} from './OriginalRandom.js';
 import type {SceneEntry} from '../scene/SceneCatalog.js';
 import type {DosSave} from '../save/DosSave.js';
@@ -313,7 +313,7 @@ export class BattleRuntime{
     if(!target||!alive(target))throw new Error('Invalid enemy target');
     return this.attack(source,target,this.rng.fork());
   }
-  private prepareSharedStock(items:ItemCatalog,id:number,targetKey:string,skill:boolean){
+  private prepareSharedStock(items:ItemCatalog,id:number,targetKey:string,skill:boolean,includePhase11=false){
     if(!this.sharedOrdinary)throw new Error('Shared stock action needs shared battle mode');
     const r=this.readyActors(),source=this.party.find(a=>a.key===r.party);
     if(!source)throw new Error('No ready original party actor');
@@ -321,8 +321,10 @@ export class BattleRuntime{
       area=!!(action.flags&0x10000000),normalized=area?{...action,flags:(action.flags&0xefffffff)>>>0}:action;
     if(item.kind!=='definition'||item.fields[3]!== (skill?64:128)||!supportsStockHit(normalized,true))
       throw new Error('Original numeric stock action shape not migrated');
-    const revival=supportsRevivalHit(normalized),healing=!!(normalized.flags&0x02000000)||revival||supportsStatusClearHit(normalized);
-    if(area&&(healing||targetKey!=='FALL'))throw new Error('Original shared area action needs enemy binding list');
+    const revival=supportsRevivalHit(normalized),healing=!!(normalized.flags&0x02000000)||revival||supportsStatusClearHit(normalized)||supportsMpRecoveryHit(normalized);
+    const areaRecovery=area&&healing&&includePhase11&&action.animation===11&&!!(action.flags&0x02000000)&&!revival;
+    if(area&&(areaRecovery?targetKey!=='ABCD':healing||targetKey!=='FALL'))
+      throw new Error('Original shared area action needs selected binding list');
     // 32BEF permits explicit selection of the active actor on
     // either side for these known status shapes. Bit29 permits self.
     // Keep earlier damage and recovery projections unchanged.
@@ -341,7 +343,7 @@ export class BattleRuntime{
   /** Discover only original stock selections that pass the same
    * numerical/roster/MP checks as the executor. Geometry and GF
    * dependencies can still stop the explicit experimental action. */
-  phase15StockChoices(items:ItemCatalog){
+  phase15StockChoices(items:ItemCatalog,includePhase11=false){
     const source=this.party.find(a=>a.key===this.readyActors().party);
     if(!source)return [];
     const choices:{id:number;name:string;skill:boolean;target:string;actionId:number;mpCost:number}[]=[];
@@ -350,10 +352,10 @@ export class BattleRuntime{
         if(!id||id===6)continue;
         let item,action;
         try{item=items.definition(id);action=this.catalog.action(item.fields[4]);}catch{continue;}
-        if(action.animation!==15||!action.basePower)continue;
-        const keys=action.flags&0x10000000?['FALL']:[...this.party,...this.enemies].filter(alive).map(a=>a.key);
+        if(!(action.animation===15||action.animation===11&&includePhase11)||!action.basePower)continue;
+        const keys=action.flags&0x10000000?[includePhase11&&action.animation===11&&action.flags&0x02000000?'ABCD':'FALL']:[...this.party,...this.enemies].filter(alive).map(a=>a.key);
         for(const target of keys){
-          try{this.prepareSharedStock(items,id,target,skill);}
+          try{this.prepareSharedStock(items,id,target,skill,includePhase11);}
           catch{continue;}
           choices.push({id,name:item.name,skill,target,actionId:action.id,mpCost:skill?action.flags&65535:0});
         }
@@ -368,15 +370,15 @@ export class BattleRuntime{
     if(c.profiles.some(p=>!actors.some(a=>a.key===p.key))||
        c.effects.some(e=>!actors.some(a=>a.key===e.target)))
       throw new Error('Original phase15 effect commit identity mismatch');
-    for(const p of c.profiles)Object.assign(actors.find(a=>a.key===p.key)!,p.actor,{gaugeRate:p.gaugeRate});
+    for(const p of c.profiles)Object.assign(actors.find(a=>a.key===p.key)!,p.actor,{gaugeRate:p.gaugeRate},p.entityType===undefined?{}:{entityType:p.entityType});
     this.statusEffects=c.effects.map(e=>({...e}));this.statusEvents.push(...c.events);
   }
   useSharedStock(items:ItemCatalog,id:number,targetKey:string,skill:boolean,phase15?:Phase15StockContext):BattleAction{
-    const {source,item,action,area,normalized,revival,target,count,mp,cost,bag}=this.prepareSharedStock(items,id,targetKey,skill);
+    const {source,item,action,area,normalized,revival,target,count,mp,cost,bag}=this.prepareSharedStock(items,id,targetKey,skill,!!phase15?.includePhase11);
     // A selected original phase15 action executes INSTEAD OF the
     // ordinary numerical shortcut. Only one source of HP/RNG writes.
-    const q=phase15?executePhase15Stock(phase15,action,source,target,[...this.party,...this.enemies],this.rng,this.counters,area,
-      {effects:this.statusEffects,tick:this.elapsed,base:key=>this.baseEffectStats(key)}):
+    const q=phase15?executeOriginalStock(phase15,action,source,target,[...this.party,...this.enemies],this.rng,this.counters,area,
+      {effects:this.statusEffects,tick:this.elapsed,base:key=>this.baseEffectStats(key)},targetKey==='ABCD'?'party':undefined):
       (()=>{
         const sequence=resolveStockHitSequence(source,area?this.enemies:[target!],normalized,this.rng,this.counters,
           t=>!area||alive(t)&&!(t.flags&0x80000),
@@ -548,10 +550,11 @@ export class BattleRuntime{
     let item,action;
     try{item=items.definition(decision.itemId);action=this.catalog.action(item.fields[4]);}
     catch(e){return block(String(e));}
+    if(supportsMpRecoveryHit(action))return block('Original enemy MP columns not migrated');
     const normalizedArea={...action,flags:(action.flags&0xefffffff)>>>0};
     const numericArea=!!(action.flags&0x10000000)&&supportsStockHit(normalizedArea,this.sharedOrdinary)&&
       !(normalizedArea.flags&0x02000000)&&decision.group!=='recovery';
-    if(phase15&&action.animation===15){
+    if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11)){
       // Explicit original phase15 route. All AI selection work above
       // is still on the fork, including the stock-group random draws.
       // Never fall back to a numerical hit if the script is blocked.
@@ -559,15 +562,16 @@ export class BattleRuntime{
          supportsRevivalHit(action)||supportsStatusClearHit(action))
         return block('Original enemy phase15 numeric shape not migrated');
       const area=!!(action.flags&0x10000000),healing=!!(action.flags&0x02000000);
-      if(area?!numericArea:healing!==(decision.group==='recovery'))
+      const selfBuff=action.animation===11&&decision.group==='recovery'&&[4,11].includes(action.field10);
+      if(area?!numericArea:!selfBuff&&healing!==(decision.group==='recovery'))
         return block('Original enemy phase15 target group not migrated');
       const selection=area?undefined:this.selectEnemyTarget(random);
-      const target=area?undefined:healing?source:selection!.target;
+      const target=area?undefined:healing||selfBuff?source:selection!.target;
       const remaining=consumeEnemyStock(source.stocks!,decision);
       const selectedAction={...action,flags:((action.flags&0xffff0000)|0x80000)>>>0};
-      let q:ReturnType<typeof executePhase15Stock>;
+      let q:ReturnType<typeof executeOriginalStock>;
       try{
-        q=executePhase15Stock(phase15,selectedAction,source,target,[...this.party,...this.enemies],random,this.counters,area,
+        q=executeOriginalStock(phase15,selectedAction,source,target,[...this.party,...this.enemies],random,this.counters,area,
           {effects:this.statusEffects,tick:this.elapsed,base:key=>this.baseEffectStats(key)});
         this.commitPhase15Effects(q.effectCommit!);
       }catch(error){return block(String(error));}

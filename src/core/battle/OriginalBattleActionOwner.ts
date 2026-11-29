@@ -17,7 +17,8 @@ const profile=(s:BattleActionState,a:BattleActionActor)=>{
 };
 function actor(s:BattleActionState,slot:number){
  const a=s.actors.find(x=>x.slot===slot);
- if(!a||!a.id)throw new Error('Original target slot not bound');
+ if(!a||!a.id&&!(s.transientEffect?.slot===slot&&s.currentSlot===slot&&a.type===12))
+   throw new Error('Original target slot not bound');
  return a;
 }
 function enemySlots(s:BattleActionState){
@@ -76,7 +77,7 @@ export class OriginalBattleActionOwner{
  private readonly stream:Uint8Array;
  private readonly action:ActionDefinition;
  constructor(private readonly runtime:OriginalBattleActionRuntime,action:ActionDefinition,stream:Uint8Array){
-   if(action.animation!==15)throw new Error('Native action callback owner requires phase15');
+   if(action.animation!==15&&action.animation!==11)throw new Error('Native action callback owner requires stock phase11/15');
    this.action={...action};this.stream=stream.slice();new OriginalRandom(this.stream);
  }
  frame(source:BattleActionState){
@@ -108,7 +109,11 @@ export class OriginalBattleActionOwner{
    if(targets.some(t=>actor(s,t).type===3))throw new Error('Original direct target hidden');
    const toNumeric=(slot:number)=>{
      const a=actor(s,slot),p=profile(s,a);
-     return {...p.actor,slot,flags:(a.flags&NUMERIC_FLAGS)>>>0,formationBack:p.formationBack??false};
+     // 330D1 copies power/level/target/flags, not the caster's
+     // formation, HP status or source status word. Bit2 marks the
+     // temporary slot, not a defeated attacking combatant.
+     const temporary=s.transientEffect?.slot===slot;
+     return {...p.actor,slot,flags:(a.flags&NUMERIC_FLAGS&(temporary?~4:0xffffffff))>>>0,formationBack:temporary?false:p.formationBack??false};
    };
    const rng=new OriginalRandom(this.stream,n.rngCursor);
    const liveFront=(slot:number,updated:readonly (HitActor&{slot:number;formationBack:boolean})[])=>{
@@ -126,7 +131,9 @@ export class OriginalBattleActionOwner{
      // Preserve actual animation/phase/lock bits, update only the
      // numeric HP and combat-status subset owned by PhysicalHit.
      const {slot:ignoredSlot,formationBack:ignoredFormation,...numeric}=value as HitActor&{slot?:number;formationBack?:boolean};
-     p.actor={...p.actor,...numeric};t.hp=value.hp;t.flags=((t.flags&~NUMERIC_FLAGS)|(value.flags&NUMERIC_FLAGS))>>>0;
+     p.actor={...p.actor,...numeric};t.hp=value.hp;
+     const mask=s.transientEffect?.slot===slot?NUMERIC_FLAGS&~4:NUMERIC_FLAGS;
+     t.flags=((t.flags&~mask)|(value.flags&mask))>>>0;
    };
    sync(a.slot,q.source);
    for(const hit of q.hits){
@@ -142,7 +149,7 @@ export class OriginalBattleActionOwner{
        const p=profile(s,actor(s,slot));
        if(p.gaugeRate===undefined||!p.effectBase)throw new Error('Original effect target base registers not seeded');
        return {current:{gaugeRate:p.gaugeRate,attack:p.actor.attack,evadeWord:p.actor.evadeWord},base:p.effectBase};
-     },n.effectPool.tick);
+     },n.effectPool.tick,s.transientEffect?[s.transientEffect.poolSlot]:[]);
      n.effectPool.effects=plan.effects;n.effectPool.events.push(...plan.events);
      if(s.liveSlots)syncOriginalEffectSlots(s.liveSlots,n.effectPool.effects);
      for(const u of plan.updates){

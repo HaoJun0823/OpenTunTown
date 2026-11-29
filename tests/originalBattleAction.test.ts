@@ -11,7 +11,7 @@ import {newHitActor,resolveStockHit,supportsStockHit} from '../src/core/battle/P
 import {planBattleEffectAllocation,type BattleStatusEffect} from '../src/core/battle/BattleEffectPool.js';
 import {OriginalRandom} from '../src/core/battle/OriginalRandom.js';
 import {resolveStockHitSequence} from '../src/core/battle/StockHitSequence.js';
-import {executePhase15Stock,nativeCombatSlot,numericHitProfile,type Phase15StockContext} from '../src/core/battle/Phase15Stock.js';
+import {executeOriginalStock,executePhase15Stock,nativeCombatSlot,numericHitProfile,type Phase15StockContext} from '../src/core/battle/Phase15Stock.js';
 import type {RuntimeActor} from '../src/core/battle/BattleRuntime.js';
 import {originalCombatSlots,combatSlotMatches,syncOriginalEffectSlots} from '../src/core/battle/OriginalCombatSlots.js';
 const frame:AnimationFrame={spriteId:1,frameIndex:0,frameWord:0,flipX:false,offsetX:0,offsetY:0,tileOffsetX:0,tileOffsetY:0,footprintWidth:1,footprintHeight:1};
@@ -297,7 +297,7 @@ describe('Shared original stock flag and effect-pool semantics',()=>{
    expect(plain.amount).toBe(2);expect(bypass.amount).toBe(6);
    const heal=resolveStockHit(source,{...target,hp:10,shownHp:10,previousHp:10},{...a,flags:0xa2080000},new OriginalRandom(stream),c,undefined,true);
    expect(heal.kind).toBe('heal');expect(heal.target.hp).toBe(16);
-   for(const flags of [0x84080000,0xe0010000,0x80100000,0x90000000,0x80040000])
+   for(const flags of [0x84080000,0xe1010000,0x80100000,0x90000000,0x80040000])
      expect(supportsStockHit({...a,flags},true)).toBe(false);
  });
  it('allocates the first free type7 slot, stages cumulative stat changes and never mutates the supplied bank',()=>{
@@ -398,5 +398,83 @@ describe('Original combat slot registry and shared enemy phase15 owner',()=>{
    expect(q.execution.state.targetSlot).toBe(BATTLE_TARGET_PARTY);expect(q.hits.map(h=>h.target)).toEqual(['P0','P2']);
    expect(q.execution.state.numeric!.hits.map(h=>[h.source,h.target])).toEqual([[6,0],[6,2]]);
    expect(q.random.cursor).toBe(8);expect(q.execution.state.actors.find(a=>a.slot===6)!.flags&0x10000000).toBe(0);
+ });
+});
+
+describe('Original phase11 temporary effect transaction',()=>{
+ function fixture(body:number[]){
+   const {s,r,roster,context}=bridgeFixture([end]),lead=roster[0],enemy=roster[1];
+   const party=Array.from({length:5},(_,slot)=>slot===2?lead:
+     {...lead,key:'P'+slot,slot,entityId:0,entityType:3,active:false});
+   const records=Array.from({length:8},()=>({field00:0,field08:3}));
+   records[6]={field00:enemy.entityId,field08:0};
+   const ctx={...context,includePhase11:true,records,
+     runtime:new OriginalBattleActionRuntime(catalog(body),grid,()=>{})};
+   return {s,r:{...r,animation:11,field06:1},roster:[...party,enemy],lead,enemy,ctx};
+ }
+ // FD resource, FC gate2, first frame establishes geometry,
+ // FA marker belongs to the second GF image, cycle end at FFFF.
+ const body=[0xfd,1,0xfc,2,1,0x0101,0,0,2,0x444f,0xfa,3,0x444f,0xffff];
+ it('draws the real effect stream, waits on AH, and consumes one FA before release',()=>{
+   const {s,r,roster,lead,enemy,ctx}=fixture(body),before=structuredClone(roster);
+   const q=executeOriginalStock(ctx,r,lead,enemy,roster,new OriginalRandom(stream),s.numeric!.counters,false,
+     {effects:[],tick:3,base:()=>({gaugeRate:8,attack:8,evadeWord:0})});
+   expect(q.execution.phase).toBe(11);expect(q.execution.callbacks).toBe(5);
+   expect(q.execution.temporary).toEqual({slot:8,poolSlot:0,animation:1,draws:3,hitMarkers:1,released:true});
+   expect(q.hits.length).toBe(1);expect(q.hits[0].target).toBe('E0');expect(q.random.cursor).toBe(4);
+   expect(q.execution.state.liveSlots![8].type).toBe(3);
+   expect(q.execution.state.actors.some(a=>a.slot===8)).toBe(false);
+   expect(q.effectCommit!.profiles.some(a=>a.key==='')).toBe(false);expect(roster).toEqual(before);
+ });
+ it('does not allocate a persistent effect in the transient occupied slot',()=>{
+   const {s,r,roster,lead,enemy,ctx}=fixture(body);
+   const prior:BattleStatusEffect<string>={poolSlot:0,target:'P2',kind:'evade-boost',remaining:40,interval:0,elapsed:0,power:0,actionParameter:0};
+   const q=executeOriginalStock(ctx,{...r,flags:0xa00a0000,field10:11},lead,enemy,roster,new OriginalRandom(stream),s.numeric!.counters,false,
+     {effects:[prior],tick:7,base:()=>({gaugeRate:8,attack:8,evadeWord:0})});
+   expect(q.execution.temporary!.poolSlot).toBe(1);expect(q.effectCommit!.effects.map(e=>e.poolSlot)).toEqual([0,2]);
+   expect(q.execution.state.liveSlots!.slice(8,11).map(s=>s.type)).toEqual([7,3,7]);
+   expect(q.effectCommit!.events.length).toBe(1);expect(prior.remaining).toBe(40);
+ });
+ it('rolls back when all persistent slots except the temporary slot are occupied',()=>{
+   const {s,r,roster,lead,enemy,ctx}=fixture(body),before=structuredClone(roster),rng=new OriginalRandom(stream);
+   const effects:BattleStatusEffect<string>[]=Array.from({length:19},(_,poolSlot)=>({poolSlot,target:'P2',kind:'haste',remaining:10,interval:0,elapsed:0,power:0,actionParameter:0}));
+   expect(()=>executeOriginalStock(ctx,{...r,flags:0xa00a0000,field10:11},lead,enemy,roster,rng,s.numeric!.counters,false,
+     {effects,tick:7,base:()=>({gaugeRate:8,attack:8,evadeWord:0})})).toThrow();
+   expect(roster).toEqual(before);expect(rng.cursor).toBe(0);expect(effects.length).toBe(19);
+ });
+ it('requires a real FA marker and initial geometry, not an elapsed-delay substitute',()=>{
+   for(const words of [[0xfd,1,1,0x0101,0,0,0xffff],[0xfd,1,0xfa,1,0x444f,0xffff]]){
+     const {s,r,roster,lead,enemy,ctx}=fixture(words),rng=new OriginalRandom(stream);
+     expect(()=>executeOriginalStock(ctx,r,lead,enemy,roster,rng,s.numeric!.counters,false,
+       {effects:[],tick:0,base:()=>({gaugeRate:8,attack:8,evadeWord:0})})).toThrow();
+     expect(rng.cursor).toBe(0);
+   }
+ });
+ it('restores capped MP with the original latch2, skipping formation and preserving HP',()=>{
+   const s=numericSeed(),source={...s.numeric!.profiles[0].actor,mp:5,maxMp:20},target={...s.numeric!.profiles[1].actor,mp:8,maxMp:10};
+   const a={...stockAction(),animation:11,flags:0xe0010000};
+   const q=resolveStockHit(source,target,a,new OriginalRandom(stream),s.numeric!.counters,{sourceProtected:true,targetProtected:true},true);
+   expect(q.resource).toBe('mp');expect(q.kind).toBe('heal');expect(q.amount).toBe(6);
+   expect(q.target.mp).toBe(10);expect(q.target.hp).toBe(target.hp);expect(q.target.shownHp).toBe(target.shownHp);
+   expect(q.target.effectMarker>>>30).toBe(1);expect(q.nextCursor).toBe(4);
+   expect(()=>resolveStockHit(source,s.numeric!.profiles[1].actor,a,new OriginalRandom(stream),s.numeric!.counters,undefined,true)).toThrow();
+   expect(supportsStockHit(a,false)).toBe(false);
+ });
+});
+
+describe('Original action ordinary combat type commit',()=>{
+ it('retains explicit follower type17 -> type0 and rejects a permanent unowned type7',()=>{
+   const {s,r,roster,context}=bridgeFixture([0x15,0x8000,0x8008,1,0,0x5b,end]);
+   const lead={...roster[0],entityType:17};
+   const enemy=roster[1],party=Array.from({length:5},(_,slot)=>slot===2?lead:
+     {...lead,key:'P'+slot,slot,entityId:0,entityType:3,active:false});
+   const records=Array.from({length:8},()=>({field00:0,field08:3}));records[6]={field00:enemy.entityId,field08:0};
+   const ctx={...context,records,seed:(a:RuntimeActor)=>({...context.seed(a),type:a.entityType})};
+   const bank={effects:[],tick:0,base:()=>({gaugeRate:8,attack:8,evadeWord:0})};
+   const q=executePhase15Stock(ctx,r,lead,enemy,[...party,enemy],new OriginalRandom(stream),s.numeric!.counters,false,bank);
+   expect(q.effectCommit!.profiles.find(p=>p.key==='P2')?.entityType).toBe(0);
+   expect(lead.entityType).toBe(17);
+   expect(()=>executePhase15Stock({...ctx,chapters:chapters([0x15,0x8000,0x8008,1,7,0x5b,end])},r,lead,enemy,[...party,enemy],
+     new OriginalRandom(stream),s.numeric!.counters,false,bank)).toThrow();
  });
 });

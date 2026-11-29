@@ -88,13 +88,13 @@ function render(){
     for(const a of v.enemies.filter(alive))button('攻击 '+a.entityId,()=>{b.attack(a.key);b.complete();});
     // Experimental, explicit original phase15 route. Labels use
     // the actual item directory; no scene, skill or actor allowlist.
-    for(const c of b.phase15StockChoices()){
-      const label=c.target==='FALL'?'全体敌方':c.target;
-      button('原动作 '+c.name+' → '+label+(c.skill?'（MP '+c.mpCost+'）':''),()=>{b.scriptedStock(c.id,c.target,c.skill);b.complete();});
+    for(const c of b.phase15StockChoices(true)){
+      const label=c.target==='FALL'?'全体敌方':c.target==='ABCD'?'全体我方':c.target;
+      button('原动作 '+c.name+' → '+label+(c.skill?'（MP '+c.mpCost+'）':''),()=>{b.scriptedStock(c.id,c.target,c.skill,true);b.complete();});
     }
     // The original PDA/menu and real frame pacing are still pending.
    }else if(v.ready.enemy){
-     if(b.phase15Available)button('原动作 · 敌方 AI',()=>{const q=b.scriptedEnemy();if(q.kind!=='blocked')b.complete();});
+     if(b.phase15Available)button('原动作 · 敌方 AI',()=>{const q=b.scriptedEnemy(true);if(q.kind!=='blocked')b.complete();});
      button('执行敌方行动（数值模式）',()=>{const q=b.enemy();if(q.kind!=='blocked')b.complete();});
    }
    else button('推进计量槽',()=>{b.advance(10000);});

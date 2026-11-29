@@ -12,6 +12,8 @@ export interface HitActor{
   statusBits?:number;
   /** Original 67499 bit15 status immunity, independent of equipment resistance. */
   statusGuard?:number;
+  /** Actual party MP columns; absent on unprojected enemy rows. */
+  mp?:number;maxMp?:number;
 }
 export interface HitFormation {sourceProtected:boolean;targetProtected:boolean}
 export interface HitCounters{evadeCounter:number;criticalCounter:number;suppressRandom:boolean}
@@ -23,6 +25,7 @@ export interface HitResult{
   status?:BattleStatusApplication;
   /** @32152 clears an existing defeat bit during a revival HP callback. */
   revived?:true;
+  resource?:'mp';
 }
 const uint=(n:number,label:string,max=0xffffffff)=>{
   if(!Number.isSafeInteger(n)||n<0||n>max)throw new Error('Invalid '+label);
@@ -35,6 +38,10 @@ export function newHitActor(data:Omit<HitActor,'shownHp'|'previousHp'|'flags'|'e
 function validate(a:HitActor){
   for(const n of ['hp','maxHp','shownHp','previousHp','attack','defense','actionId','actionParameter','effectMask','evadeWord','gauge','flags','effectMarker'] as const)uint(a[n],n);
   if(a.statusGuard!==undefined)uint(a.statusGuard,'status guard');
+  if(a.mp!==undefined||a.maxMp!==undefined){
+    uint(a.mp!,'MP');uint(a.maxMp!,'maximum MP');
+    if(a.mp!>a.maxMp!)throw new Error('Unsupported MP state');
+  }
   if(a.maxHp===0||a.hp>a.maxHp||a.shownHp>a.maxHp||a.previousHp>a.maxHp)throw new Error('Unsupported HP state');
   // Only clean, active ordinary actors and the flags produced by our subset.
   // Do not treat arbitrary DOS statuses as equivalent to the clean experiment.
@@ -73,6 +80,9 @@ export function resolvePhysicalHit(source:HitActor,target:HitActor,action:Action
 export function supportsRevivalHit(action:ActionDefinition):boolean{
   return action.id!==0&&action.basePower>0&&((action.flags&0xfff70000)>>>0)===0xe2100000;
 }
+export function supportsMpRecoveryHit(action:ActionDefinition):boolean{
+ return action.id!==0&&action.basePower>0&&((action.flags&0xfff70000)>>>0)===0xe0010000;
+}
 export function supportsStockHit(action:ActionDefinition,sharedStatus=false):boolean{
   // @355CA/@355D4 strip low 16 bits and set the 80000h scheduling bit.
   // @32E3A uses it to serialize actions; @3238A..325C4 does not use
@@ -80,7 +90,7 @@ export function supportsStockHit(action:ActionDefinition,sharedStatus=false):boo
   const flags=(action.flags&0xfff70000)>>>0;
   if(action.id===0)return false;
   if(sharedStatus){
-    if(supportsStatusHit(action)&&!supportsPhysicalStatusHit(action)||supportsRevivalHit(action))return true;
+    if(supportsStatusHit(action)&&!supportsPhysicalStatusHit(action)||supportsRevivalHit(action)||supportsMpRecoveryHit(action))return true;
     // 3238A..325C4 tests individual bits rather than a switch on
     // observed ORC flag words. bit27 bypasses formation. bit22 has
     // no numeric branch; its presentation/selector meaning is
@@ -105,6 +115,9 @@ function resolveHit(source:HitActor,target:HitActor,action:ActionDefinition,
   uint(counters.evadeCounter,'evade counter',255);uint(counters.criticalCounter,'critical counter',255);
   uint(followers,'follower count',5);
   const revival=sharedStatus&&mode==='stock'&&supportsRevivalHit(action);
+  const mpRecovery=sharedStatus&&mode==='stock'&&supportsMpRecoveryHit(action);
+  if(mpRecovery&&(target.mp===undefined||target.maxMp===undefined))
+    throw new Error('Original MP recovery requires bound target MP columns');
   // 304DF / 32BEF / 31C75 use flags/type, not HP. The caller
   // owns the active/type gates. A clean zero-HP actor remains
   // eligible after 34898 clears temporary battle flags.
@@ -158,7 +171,7 @@ function resolveHit(source:HitActor,target:HitActor,action:ActionDefinition,
       // @324CF..32533: back-row source/target is halved independently
       // if that side still has a front-row survivor, unless action bit
       // 08000000 bypasses protection. Before @3258B random bonus.
-      if(formation&&!(action.flags&0x08000000)){
+      if(formation&&!mpRecovery&&!(action.flags&0x08000000)){
         if(formation.sourceProtected){amount=amount>>>1;trace.push('324CF protected source: halve');}
         if(formation.targetProtected){amount=amount>>>1;trace.push('32511 protected target: halve');}
       }
@@ -177,7 +190,15 @@ function resolveHit(source:HitActor,target:HitActor,action:ActionDefinition,
     }
     // @3200D calls @32239 before applying either an HP recovery or damage.
     if(skipHp){kind='noop';amount=0;trace.push('321BC status-only: no HP subtraction');}
-    else{
+    else if(mpRecovery){
+      // 324B1 sets recovery latch2 and skips formation. 3209F
+      // settles prior HP, sets the MP display marker, then adds
+      // and caps the actual 12CB9 register against 12FD9.
+      Object.assign(t,settleHit(t));t.flags=(t.flags|0x18)>>>0;
+      t.effectMarker=(t.effectMarker|0x40000000)>>>0;
+      t.mp=Math.min(t.maxMp!,t.mp!+amount);kind='heal';
+      trace.push(`3209F MP recovery: ${t.mp}/${t.maxMp}`);
+    }else{
     const settled=settleHit(t);Object.assign(t,settled);
     if(kind==='heal'||kind==='miss'){
       t.flags=(t.flags|0x18)>>>0;t.effectMarker=(t.effectMarker|0x80000000)>>>0;
@@ -203,5 +224,5 @@ function resolveHit(source:HitActor,target:HitActor,action:ActionDefinition,
   }
     }
   return {source:s,target:t,counters:c,random:draws,nextCursor:random.cursor,power,afterDefense,
-    afterResistance,amount,kind,doubled,lethal,trace,...(status?{status}:{}),...(revived?{revived:true as const}:{})};
+    afterResistance,amount,kind,doubled,lethal,trace,...(status?{status}:{}),...(revived?{revived:true as const}:{}),...(mpRecovery?{resource:'mp' as const}:{})};
 }

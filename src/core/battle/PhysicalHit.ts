@@ -64,6 +64,44 @@ export function settleHit(actor:HitActor):HitActor{
  * No movement, hit-animation timing, AI, outcome or special actions.
  * RNG and actors are copied; a rejected input consumes nothing.
  */
+export interface PhysicalPreparation{
+  power:number;doubled:boolean;source:HitActor;counters:HitCounters;
+  random:RandomDraw[];nextCursor:number;trace:string[];
+}
+/** @31001/@356AB: normal power and critical choice precede movement.
+ * This stage never touches the target or runs damage/evasion. */
+export function preparePhysicalAttack(source:HitActor,action:ActionDefinition,rng:OriginalRandom,counters:HitCounters,
+ mode:'direct'|'party'='direct',followers=0,sharedRules=false):PhysicalPreparation{
+  validate(source);uint(followers,'follower count',5);
+  uint(counters.evadeCounter,'evade counter',255);uint(counters.criticalCounter,'critical counter',255);
+  if(source.flags&4||action.id!==source.actionId||action.id===0||
+     action.flags!==0x84000000&&!(sharedRules&&supportsPhysicalStatusHit(action)))
+    throw new Error('Original physical preparation not supported');
+  const s={...source},c={...counters},random=rng.fork(),draws:RandomDraw[]=[],trace:string[]=[];
+  const draw=(divisor:number)=>{const d=random.draw(divisor);draws.push(d);return d.remainder;};
+  let doubled=false;
+  if(mode==='party'){
+    // @3104B always draws mod 10, even when the byte counter is below threshold.
+    const roll=draw(10),threshold=(followers+1)*4;
+    if(c.criticalCounter>=threshold&&(roll>7||c.criticalCounter>=threshold+5)){
+      doubled=true;c.criticalCounter=0;s.effectMarker=(s.effectMarker|0x10000000)>>>0;
+    }
+    trace.push(`31001 counter branch: roll ${roll}, threshold ${threshold}, doubled ${doubled}`);
+  }
+  const power=normalAttackPower(action,s.attack,doubled);
+  return {source:s,counters:c,power,doubled,random:draws,nextCursor:random.cursor,trace};
+}
+/** FA-time numerical branch. Power and critical choice have already
+ * been prepared. The supplied RNG is the actual cursor at FA. */
+export function resolvePreparedPhysicalHit(source:HitActor,target:HitActor,action:ActionDefinition,
+ rng:OriginalRandom,counters:HitCounters,prepared:Pick<PhysicalPreparation,'power'|'doubled'>,formation?:HitFormation,sharedRules=false):HitResult{
+ if(action.id!==source.actionId||action.id===0||
+    action.flags!==0x84000000&&!(sharedRules&&supportsPhysicalStatusHit(action)))
+   throw new Error('Original physical callback not supported');
+ uint(prepared.power,'prepared physical power');
+ return resolveHit(source,target,action,rng,counters,'direct',0,formation,sharedRules,prepared);
+}
+
 export function resolvePhysicalHit(source:HitActor,target:HitActor,action:ActionDefinition,
   rng:OriginalRandom,counters:HitCounters,mode:'direct'|'party'='direct',followers=0,formation?:HitFormation,sharedRules=false):HitResult{
   if(action.id!==source.actionId||action.flags!==0x84000000&&!(sharedRules&&supportsPhysicalStatusHit(action))||action.id===0)throw new Error('Only ordinary physical action flags 84000000 are supported');
@@ -110,7 +148,7 @@ export function resolveStockHit(source:HitActor,target:HitActor,action:ActionDef
   return resolveHit(source,target,action,rng,counters,'stock',0,formation,sharedStatus);
 }
 function resolveHit(source:HitActor,target:HitActor,action:ActionDefinition,
-  rng:OriginalRandom,counters:HitCounters,mode:'direct'|'party'|'stock',followers:number,formation?:HitFormation,sharedStatus=false):HitResult{
+  rng:OriginalRandom,counters:HitCounters,mode:'direct'|'party'|'stock',followers:number,formation?:HitFormation,sharedStatus=false,prepared?:Pick<PhysicalPreparation,'power'|'doubled'>):HitResult{
   validate(source);validate(target);
   uint(counters.evadeCounter,'evade counter',255);uint(counters.criticalCounter,'critical counter',255);
   uint(followers,'follower count',5);
@@ -127,15 +165,21 @@ function resolveHit(source:HitActor,target:HitActor,action:ActionDefinition,
   const s={...source},t={...target},c={...counters},random=rng.fork(),draws:RandomDraw[]=[],trace:string[]=[];
   const draw=(divisor:number)=>{const d=random.draw(divisor);draws.push(d);return d.remainder;};
   let doubled=false,status:BattleStatusApplication|undefined,skipHp=false;
-  if(mode==='party'){
-    // @3104B always draws mod 10, even when the byte counter is below threshold.
-    const roll=draw(10),threshold=(followers+1)*4;
-    if(c.criticalCounter>=threshold&&(roll>7||c.criticalCounter>=threshold+5)){
-      doubled=true;c.criticalCounter=0;s.effectMarker=(s.effectMarker|0x10000000)>>>0;
+  let power=action.basePower;
+  if(mode!=='stock'){
+    if(prepared){power=prepared.power;doubled=prepared.doubled;}
+    else{
+      const prep=preparePhysicalAttack(s,action,random,c,mode,followers,sharedStatus);
+      for(const d of prep.random){
+        const actual=random.draw(d.divisor);
+        if(actual.cursor!==d.cursor||actual.word!==d.word||actual.remainder!==d.remainder)
+          throw new Error('Original physical preparation RNG mismatch');
+        draws.push(actual);
+      }
+      Object.assign(s,prep.source);Object.assign(c,prep.counters);trace.push(...prep.trace);
+      power=prep.power;doubled=prep.doubled;
     }
-    trace.push(`31001 counter branch: roll ${roll}, threshold ${threshold}, doubled ${doubled}`);
   }
-  const power=mode==='stock'?action.basePower:normalAttackPower(action,s.attack,doubled);
   let amount=0,afterDefense=0,afterResistance=0,kind:HitResult['kind']='noop',lethal=false,revived=false;
   if(power!==0){
     t.effectMarker=(t.effectMarker&0x1fffffff)>>>0;

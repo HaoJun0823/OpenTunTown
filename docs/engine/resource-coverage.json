@@ -539,7 +539,7 @@
     "295 hidden-lead header seeds are not applicable to field-input probes, not failures or successes.",
     "Full IDA function inventory, DOS differential, complete semantic contracts and browser battle verification pending."
   ],
-  "latest_partial_review_batch": 122,
+  "latest_partial_review_batch": 123,
   "batch114": {
     "scope": "Batch114 entity lifecycle cluster. Fixed original-resource diagnostics and synthetic boundary cases; no native DOS differential or new campaign progress.",
     "baseline_commit": "aa44faf016afd242189fb89a60e55ff1a9b306ea",
@@ -2143,6 +2143,170 @@
       "hits": 8,
       "mp": 0,
       "allocated": 0
+    }
+  },
+  "batch123": {
+    "schema_version": 1,
+    "baseline_commit": "8ad661e829dfe402e35444087196a99f5a813e5a",
+    "native_sha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+    "scope": "Bounded serial native phase1/2/3 physical preparation/GF/FA/return plus existing phase11/15. Not continuous original 31C75 or DOS differential.",
+    "opcode_routes": {
+      "CHNA": {
+        "partial": 113,
+        "decoded": 6
+      },
+      "MAPW_LIVE": {
+        "partial": 33
+      },
+      "MAPW_PACKED": {
+        "partial": 33
+      }
+    },
+    "phase11_summary": {
+      "counts": {
+        "selection-blocked": 1,
+        "unreferenced": 4,
+        "end": 67
+      },
+      "totals": {
+        "actions": 72,
+        "frames": 2606,
+        "callbacks": 1635,
+        "hits": 81,
+        "mp": 6,
+        "allocated": 15
+      }
+    },
+    "isolated_action_bodies": {
+      "bodies": 72,
+      "counts": {
+        "end": 71,
+        "stopped": 1
+      },
+      "hitCounts": {
+        "end": 66
+      },
+      "callbacks": 2789,
+      "frames": 3782,
+      "hits": 66
+    },
+    "shared_fixed": {
+      "rows": 415,
+      "shared": {
+        "stopped": 21,
+        "end": 344,
+        "battle": 48,
+        "event-limit": 2
+      },
+      "committed": 344,
+      "stopReasons": {
+        "Original media state seed required for 0x76": 1,
+        "Error: Error: Original CHNA path actor lookup miss: 435 (slot190 registers not seeded)": 6,
+        "Original base controls require explicit scope": 4,
+        "event-limit": 2,
+        "Error: Error: CHNA facing lookup fallback not migrated: slot190 registers not seeded": 1,
+        "Error: Error: Original CHNA path actor lookup miss: 566 (slot190 registers not seeded)": 4,
+        "Error: Error: Original CHNA path actor lookup miss: 26 (slot190 registers not seeded)": 2,
+        "Opcode 0x57 decoded but execution is not implemented": 2,
+        "Error: Error: Original CHNA path actor lookup miss: 551 (slot190 registers not seeded)": 1
+      }
+    },
+    "formal_world": {
+      "headers": 621,
+      "entries": 1495,
+      "counts": {
+        "field": 322,
+        "not-applicable": 295,
+        "stopped": 3,
+        "paused": 1
+      },
+      "scope": "Formal OriginalGameSession diagnosticRoom; one original entry per unique MAPA header; skip non-field preconditions; idle then right, <=64 dialogue/wait acknowledgements per input; no save, task, position, battle outcome or RNG injection; choices and battles left paused. No natural reachability, all alias spawns, or DOS equivalence claim."
+    },
+    "packed": {
+      "callbacks": 114,
+      "instructions": 37085,
+      "opcodes": {
+        "0": 2648,
+        "1": 15,
+        "2": 530,
+        "3": 8606,
+        "4": 717,
+        "6": 1396,
+        "7": 8251,
+        "8": 952,
+        "9": 2684,
+        "10": 22,
+        "11": 370,
+        "12": 4509,
+        "13": 1582,
+        "14": 338,
+        "15": 807,
+        "16": 141,
+        "24": 51,
+        "32": 3466
+      }
+    },
+    "ordinary_numeric_battle_regression": {
+      "fixed": 47,
+      "committed": 47
+    },
+    "core_tests": 777,
+    "architecture": {
+      "imports": 1021,
+      "violations": 0
+    },
+    "native_registry": {
+      "known_entry_addresses": 252,
+      "documented_dependencies": 60,
+      "full_ida_function_registry": "not_available"
+    },
+    "browser": {
+      "exit": 0,
+      "pageerrors": [],
+      "network": [],
+      "verifier": "tools/verify-engine-browser-110.py",
+      "panel_sha256": "084916bd2831a5962c595ac0abfbce96314544648db961d1011bacf323cf13d4",
+      "scope": "Original startup/field regression only, not battle E2E."
+    },
+    "natural_replay": {
+      "exit": 1,
+      "phase": "stopped",
+      "scene": 202,
+      "reference": 239,
+      "chapter": 5,
+      "opcode": 21,
+      "offset": 29194,
+      "reason": "Position edit with allocated path needs original repath semantics",
+      "earlier_assertion_adjustment": "Existing 115 retained hidden lead contract at scene509",
+      "scope": "No natural first-battle pass. World guard unchanged."
+    },
+    "remaining": [
+      "Phase1 limited to supported ordinary physical shape and one FA, home return. Action3 physical stock and action62 phase15 physical normal are not unified. Phase1 action2 has no observed normal equipment/enemy reference.",
+      "Continuous combat actor/GF state, full 31C75 phase dispatch and 30D6F, occupancy, real rendering and phase-specific clock remain incomplete.",
+      "Existing serial critical count/settlement timing retained. Fixed 47 native requests are all defeat returns, six separate fixture victories, no natural campaign completion.",
+      "Natural first battle not reached due existing world path position-edit guard. Standard Vite/Vitest unavailable. No IDA/DOS differential or full function export. Six decoded-only CHNA entries unchanged."
+    ],
+    "physical_summary": {
+      "actions": 31,
+      "party": 23,
+      "enemy": 8,
+      "frames": 2550,
+      "callbacks": 970
+    },
+    "equipment_summary": {
+      "actions": 35,
+      "party": 26,
+      "enemy": 9,
+      "frames": 2950,
+      "callbacks": 1152
+    },
+    "native_fixed_summary": {
+      "requests": 47,
+      "committed": 47,
+      "phase1": 131,
+      "phase11": 16,
+      "phase15": 5,
+      "other": 0
     }
   }
 }

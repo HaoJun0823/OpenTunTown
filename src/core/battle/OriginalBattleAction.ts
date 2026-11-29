@@ -2,7 +2,7 @@ import {AnimationCatalog,battleAnimationGate,type AnimationCursor,type Animation
 import {offsetToTile} from '../scene/SceneCatalog.js';
 import type {TileGrid} from '../graphics/MapGraphics.js';
 import type {ActionDefinition} from './BattleCatalog.js';
-import type {HitActor,HitCounters,HitResult} from './PhysicalHit.js';
+import type {HitActor,HitCounters,HitResult,PhysicalPreparation} from './PhysicalHit.js';
 import type {BattleStatusEffect,BattleStatusEvent,EffectStats} from './BattleEffectPool.js';
 import {combatSlotMatches,type OriginalCombatSlot} from './OriginalCombatSlots.js';
 import type {ChnaPaletteState} from '../scene/ChnaPalette.js';
@@ -13,6 +13,7 @@ export interface BattleActionNumericState{
  /** Staged copy of the actual formal 20-slot numeric owner.
   * No countdown advancement at 2FC56/2FBC1 action frame callbacks. */
  effectPool?:{effects:BattleStatusEffect<number>[];events:BattleStatusEvent<number>[];tick:number};
+ physical?:Pick<PhysicalPreparation,'power'|'doubled'>;
  rngCursor:number;counters:HitCounters;
  hits:{source:number;target:number;result:HitResult}[];
 }
@@ -63,6 +64,9 @@ export type BattleActionContinuation={opcode:BattleActionOpcode;stage:'after-hit
 export type BattleActionStep=
  |{kind:'advanced';state:BattleActionState;sounds:AnimationSound[];frames:AnimationFrame[]}
  |{kind:'frame-required'|'hit-required'|'cleanup-required';state:BattleActionState;continuation:BattleActionContinuation;sounds:AnimationSound[];frames:AnimationFrame[]}
+ |{kind:'blocked';state:BattleActionState;reason:string;sounds:[];frames:[]};
+export type PhysicalFrameStep=
+ |{kind:'advanced'|'cleanup-required';state:BattleActionState;sounds:AnimationSound[];frames:AnimationFrame[]}
  |{kind:'blocked';state:BattleActionState;reason:string;sounds:[];frames:[]};
 const u32=(v:number)=>Number.isInteger(v)&&v>=0&&v<=0xffffffff;
 const u16=(v:number)=>Number.isInteger(v)&&v>=0&&v<=65535;
@@ -172,6 +176,81 @@ export class OriginalBattleActionRuntime{
     }
     return {kind:'advanced',state:s,sounds,frames};
   }catch(error){return {kind:'blocked',state:source,reason:String(error),sounds:[],frames:[]};}
+ }
+ /** Shared 31EC3 arrival and 31FBD return preparation. */
+ private arriveAttack(s:BattleActionState,a:BattleActionActor,frames:AnimationFrame[],sounds:AnimationSound[]){
+   a.direction=this.targetDirection(s);
+   const alt=!!(a.actionBits&0x10000000);
+   // Unseeded actionKind0 is retained only for the historical
+   // bounded script carrier; actual equipped action1 uses 3/9.
+   const variant=a.actionKind===0||a.actionKind===1?(alt?9:3):(alt?(a.actionWord>>>8)&255:a.actionWord&255);
+   setVariant(a,variant);setPhase(a,2);a.type=20;this.draw(s,a,frames,sounds);
+ }
+ private beginReturn(s:BattleActionState,a:BattleActionActor,mirrorType=false){
+   setVariant(a,4);setPhase(a,3);a.target=a.home;a.type=0;
+   const slot=mirrorType?s.liveSlots?.find(t=>t.slot===a.slot):undefined;if(slot)slot.type=0;
+ }
+ /** 310CB..31132: target-facing approach, measured in native
+  * byte offsets. Action word 100F adds the second displacement.
+  * No content-specific actor or encounter IDs. */
+ preparePhysical(source:BattleActionState):BattleActionState{
+   const s=structuredClone(source),a=this.actor(s),t=this.actor(s,s.targetSlot);
+   if(!s.numeric?.physical||phase(a)!==1)throw new Error('Original physical power/phase not seeded');
+   const right=this.formationDirection(s,t)===4;
+   const width=t.frame.footprintWidth;
+   if(!Number.isInteger(width)||width<0||width>255)throw new Error('Original target footprint not seeded');
+   let offset=right?-16:width*4;
+   if((a.actionWord&65535)===0x100f)offset+=right?-16:24;
+   const p=offsetToTile(this.grid,t.position),x=p.x+offset/4;
+   if(x<0||x>=this.grid.width)throw new Error('Original physical approach crosses map row');
+   a.target=(t.position+offset)>>>0;offsetToTile(this.grid,a.target);
+   a.home=a.position;setVariant(a,4);
+   if(s.numeric.physical.doubled)a.actionBits=(a.actionBits|0x10000000)>>>0;
+   return s;
+ }
+ /** Shared 31EC3/31FBD/326E9 phase iteration. The caller owns
+  * the actual hit and cleanup, and the global frame service.
+  * This does not execute any synthetic CHNA opcodes. */
+ physicalFrame(source:BattleActionState):PhysicalFrameStep{
+   try{
+     const s=structuredClone(source),a=this.actor(s),frames:AnimationFrame[]=[],sounds:AnimationSound[]=[];
+     const out=():PhysicalFrameStep=>({kind:'advanced',state:s,frames,sounds});
+     const gate=()=>{const q=battleAnimationGate(a.phaseWord);a.phaseWord=q.word;return q.ready;};
+     switch(phase(a)){
+       case 1:
+         if(gate()){
+           if(a.position!==a.target)this.movement(s,a,frames,sounds);
+           else{
+             this.arriveAttack(s,a,frames,sounds);
+           }
+         }
+         return out();
+       case 2:
+         a.flags=(a.flags&0xbfffffff)>>>0;
+         if(gate())this.draw(s,a,frames,sounds);
+         return out();
+       case 3:
+         if(!gate())return out();
+         if(a.position!==a.target){this.movement(s,a,frames,sounds);return out();}
+         // 326E9 calls cleanup before the last formation-facing draw.
+         setVariant(a,2);return {kind:'cleanup-required',state:s,frames,sounds};
+       default:throw new Error('Original physical phase not migrated');
+     }
+   }catch(error){return {kind:'blocked',state:source,reason:String(error),frames:[],sounds:[]};}
+ }
+ physicalAfterHit(source:BattleActionState):BattleActionState{
+   const s=structuredClone(source),a=this.actor(s);
+   if(phase(a)!==2||a.flags&0x20000000)throw new Error('Original physical hit continuation invalid');
+   if(a.flags&0x40000000)this.beginReturn(s,a,true);
+   return s;
+ }
+ physicalAfterCleanup(source:BattleActionState):BattleActionStep{
+   try{
+     const s=structuredClone(source),a=this.actor(s),frames:AnimationFrame[]=[],sounds:AnimationSound[]=[];
+     if(phase(a)!==0)throw new Error('Original physical cleanup did not return idle phase');
+     a.direction=this.formationDirection(s,a);this.draw(s,a,frames,sounds);
+     return {kind:'advanced',state:s,frames,sounds};
+   }catch(error){return {kind:'blocked',state:source,reason:String(error),frames:[],sounds:[]};}
  }
  /** 33221..3323C: clear FA/cycle, perform gated GF draw of
   * the transient type12 actor, then let 3200D consume FA.
@@ -285,7 +364,7 @@ export class OriginalBattleActionRuntime{
         if(a.flags&0x20000000)return request('hit-required','after-hit');
       }else if(a.flags&0x20000000)throw new Error('Original hit callback has not consumed FA marker');
       if(a.flags&0x40000000){
-        setVariant(a,4);setPhase(a,3);a.target=a.home;a.type=0;return done();
+        this.beginReturn(s,a);return done();
       }
       return request('frame-required','after-frame');
     }
@@ -299,10 +378,7 @@ export class OriginalBattleActionRuntime{
     if(gate()){
       if(a.position===a.target){
         if(op===0x5a){
-          a.direction=this.targetDirection(s);
-          const alternate=!!(a.actionBits&0x10000000);
-          const variant=a.actionKind===1?(alternate?(a.actionWord>>>8)&255:a.actionWord&255):alternate?9:3;
-          setVariant(a,variant);setPhase(a,2);a.type=20;this.draw(s,a,frames,sounds);
+          this.arriveAttack(s,a,frames,sounds);
         }else{
           // 326E9 -> 33B3F: ordinary cleanup only. The native
           // special marker selects phase21 and other side effects.

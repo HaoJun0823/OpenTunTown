@@ -7,7 +7,7 @@ import {createScriptState} from '../src/core/script/ScriptVM.js';
 import type {ActionDefinition} from '../src/core/battle/BattleCatalog.js';
 import {OriginalBattleActionOwner,originalBattleHitTargets,originalBattleReturnCleanup} from '../src/core/battle/OriginalBattleActionOwner.js';
 import {BATTLE_TARGET_PARTY,BATTLE_TARGET_ENEMIES,BATTLE_TARGET_NONE} from '../src/core/battle/OriginalBattleAction.js';
-import {newHitActor,resolveStockHit,supportsStockHit} from '../src/core/battle/PhysicalHit.js';
+import {newHitActor,resolveStockHit,supportsStockHit,preparePhysicalAttack,resolvePreparedPhysicalHit,resolvePhysicalHit} from '../src/core/battle/PhysicalHit.js';
 import {planBattleEffectAllocation,type BattleStatusEffect} from '../src/core/battle/BattleEffectPool.js';
 import {OriginalRandom} from '../src/core/battle/OriginalRandom.js';
 import {resolveStockHitSequence} from '../src/core/battle/StockHitSequence.js';
@@ -476,5 +476,66 @@ describe('Original action ordinary combat type commit',()=>{
    expect(lead.entityType).toBe(17);
    expect(()=>executePhase15Stock({...ctx,chapters:chapters([0x15,0x8000,0x8008,1,7,0x5b,end])},r,lead,enemy,[...party,enemy],
      new OriginalRandom(stream),s.numeric!.counters,false,bank)).toThrow();
+ });
+});
+
+describe('Original physical phase1/2/3 transaction',()=>{
+ const physicalAction={...stockAction(),id:1,animation:1,flags:0x84000000,basePower:0,field06:0x20000};
+ it('separates the party critical draw from FA damage, preserving the ordinary numerical oracle',()=>{
+   const s=numericSeed(),source={...s.numeric!.profiles[0].actor,actionId:1},target=s.numeric!.profiles[1].actor;
+   const counters={...s.numeric!.counters,criticalCounter:13};
+   const random=new OriginalRandom(stream);
+   const prep=preparePhysicalAttack(source,physicalAction,random,counters,'party',1,true);
+   expect(prep.doubled).toBe(true);expect(prep.power).toBe(source.attack*2);
+   expect(prep.random.map(d=>d.divisor)).toEqual([10]);expect(prep.nextCursor).toBe(4);
+   expect(prep.counters.criticalCounter).toBe(0);expect(random.cursor).toBe(0);
+   const q=resolvePreparedPhysicalHit(prep.source,target,physicalAction,random.fork(prep.nextCursor),prep.counters,prep,undefined,true);
+   const ordinary=resolvePhysicalHit(source,target,physicalAction,random,counters,'party',1,undefined,true);
+   expect(q.amount).toBe(ordinary.amount);expect(q.target).toEqual(ordinary.target);
+   expect(q.counters).toEqual(ordinary.counters);expect(q.nextCursor).toBe(ordinary.nextCursor);
+   expect([...prep.random,...q.random]).toEqual(ordinary.random);
+   expect(q.doubled).toBe(true);
+ });
+ it('uses the target footprint and the original special action-word displacement',()=>{
+   const s=numericSeed(),rt=new OriginalBattleActionRuntime(catalog([1,0x444f,0xffff]),grid,()=>{});
+   s.numeric!.physical={power:8,doubled:false};s.actors[0].phaseWord=1<<16;s.actors[1].frame.footprintWidth=3;
+   const q=rt.preparePhysical(s);expect(q.actors[0].target).toBe(at(11,4));
+   s.actors[0].actionWord=0x2100f;expect(rt.preparePhysical(s).actors[0].target).toBe(at(7,4));
+   s.enemyDirection=6;expect(()=>rt.preparePhysical(s)).toThrow();
+   s.actors[0].actionWord=0;expect(rt.preparePhysical(s).actors[0].target).toBe(at(18,4));
+ });
+ it('moves to the target, performs one FA at its live cursor, and returns to its home with a released lock',()=>{
+   const {s,roster,context}=bridgeFixture([end]);
+   const lead={...roster[0],actionId:1},enemy=roster[1],before=structuredClone([lead,enemy]);
+   let frames=0;
+   const q=executeOriginalStock({...context,includePhysical:true,followers:0,mapFrame:cursor=>{
+     frames++;return new OriginalRandom(stream,cursor).draw(3).nextCursor;
+   }},physicalAction,lead,enemy,[lead,enemy],new OriginalRandom(stream),s.numeric!.counters,false,
+     {effects:[],tick:0,base:()=>({gaugeRate:8,attack:8,evadeWord:0})});
+   expect(q.execution.physical!.phases).toEqual([1,2,3,0]);
+   expect(q.execution.physical!.approach).toBe(at(11,4));expect(q.execution.physical!.home).toBe(at(5,4));
+   expect(q.execution.physical!.hitCursor>4).toBe(true);expect(q.hits.length).toBe(1);
+   expect(q.execution.state.actors[0].position).toBe(at(5,4));expect(q.execution.state.actors[1].targetLocks).toBe(1);
+   expect(q.execution.state.actors[0].flags&0x10000000).toBe(0);expect(frames).toBe(q.execution.callbacks);
+   expect(q.random.cursor>q.hits[0].result.nextCursor).toBe(true);
+   expect([lead,enemy]).toEqual(before);
+ });
+ it('stops atomically if the original attack GF never emits FA',()=>{
+   const {s,roster,context}=bridgeFixture([end]),lead={...roster[0],actionId:1},enemy=roster[1],rng=new OriginalRandom(stream);
+   const ctx={...context,includePhysical:true,runtime:new OriginalBattleActionRuntime(catalog([1,0x444f,0xffff]),grid,()=>{})};
+   expect(()=>executeOriginalStock(ctx,physicalAction,lead,enemy,[lead,enemy],rng,s.numeric!.counters,false,
+     {effects:[],tick:0,base:()=>({gaugeRate:8,attack:8,evadeWord:0})})).toThrow();
+   expect(rng.cursor).toBe(0);expect(enemy.hp).toBe(20);
+ });
+ it('reads extended remap variants only inside the actual descriptor boundary',()=>{
+   const bytes=new Uint8Array(512),v=new DataView(bytes.buffer);
+   v.setUint32(0,8,true);bytes.set([68,79,77,79],4);
+   v.setUint32(8,32,true);v.setUint32(12,68,true);
+   v.setUint16(32,0x4647,true);for(let i=0;i<17;i++)v.setUint16(34+i*2,2,true);
+   for(let i=0;i<4;i++)v.setUint32(68+4*i,128,true);
+   [1,0x444f,0xffff].forEach((n,i)=>v.setUint16(128+2*i,n,true));
+   const c=new AnimationCatalog(bytes);
+   expect(c.battleStep(1,16,6,frame,{phaseWord:0,movementWord:1}).cursor.frame.frameIndex).toBe(1);
+   expect(()=>c.battleStep(1,17,6,frame,{phaseWord:0,movementWord:1})).toThrow();
  });
 });

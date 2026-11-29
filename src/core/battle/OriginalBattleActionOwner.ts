@@ -4,7 +4,7 @@ import type {ActionDefinition} from './BattleCatalog.js';
 import {resolveStockHitSequence} from './StockHitSequence.js';
 import {planBattleEffectAllocation} from './BattleEffectPool.js';
 import {syncOriginalEffectSlots} from './OriginalCombatSlots.js';
-import {supportsStockHit,type HitActor} from './PhysicalHit.js';
+import {supportsStockHit,resolvePreparedPhysicalHit,type HitActor} from './PhysicalHit.js';
 import {OriginalRandom} from './OriginalRandom.js';
 
 const NUMERIC_FLAGS=0x8000001c;
@@ -77,7 +77,7 @@ export class OriginalBattleActionOwner{
  private readonly stream:Uint8Array;
  private readonly action:ActionDefinition;
  constructor(private readonly runtime:OriginalBattleActionRuntime,action:ActionDefinition,stream:Uint8Array){
-   if(action.animation!==15&&action.animation!==11)throw new Error('Native action callback owner requires stock phase11/15');
+   if(![1,11,15].includes(action.animation))throw new Error('Native action callback owner requires phase1/11/15');
    this.action={...action};this.stream=stream.slice();new OriginalRandom(this.stream);
  }
  frame(source:BattleActionState){
@@ -93,18 +93,20 @@ export class OriginalBattleActionOwner{
    if(!n||new Set(n.profiles.map(p=>p.slot)).size!==n.profiles.length||
      !Array.isArray(n.hits)||n.hits.length>=10000)throw new Error('Original action numeric bank required');
    if(!(a.flags&HIT_MARKER))throw new Error('Original FA marker already consumed or absent');
-   if(a.actionBits&0x10000000)throw new Error('Original critical/special action power preparation not migrated');
+   const physical=this.action.animation===1?n.physical:undefined;
+   if(this.action.animation===1&&!physical)throw new Error('Original physical power not prepared');
+   if(a.actionBits&0x10000000&&!physical)throw new Error('Original critical/special action power preparation not migrated');
    profile(s,a);const targets=originalBattleHitTargets(s);
    if(!targets.length)throw new Error('Original area hit has no eligible target callback');
    // @3200D consumes the FA bit before the zero-power RET.
    // The power here is the already selected stock ORC basePower,
    // not a normal attack calculation or precomputed pending result.
    a.flags=(a.flags&~HIT_MARKER)>>>0;
-   if(this.action.basePower===0)return s;
+   if(!physical&&this.action.basePower===0)return s;
    const area=s.targetSlot===BATTLE_TARGET_PARTY||s.targetSlot===BATTLE_TARGET_ENEMIES;
    if(area!==!!(this.action.flags&0x10000000))throw new Error('Original stock target mode/flags mismatch');
    const normalized=area?{...this.action,flags:(this.action.flags&0xefffffff)>>>0}:this.action;
-   if(!supportsStockHit(normalized,true)||normalized.flags&0x00020000&&!n.effectPool)
+   if(!physical&&!supportsStockHit(normalized,true)||normalized.flags&0x00020000&&!n.effectPool)
      throw new Error('Original action numeric effect/phase23 owner not migrated');
    if(targets.some(t=>actor(s,t).type===3))throw new Error('Original direct target hidden');
    const toNumeric=(slot:number)=>{
@@ -123,9 +125,17 @@ export class OriginalBattleActionOwner{
        return t.type!==3&&!(t.flags&0x200000)&&!((d?.flags??t.flags)&4)&&!p.formationBack;
      });
    };
-   const q=resolveStockHitSequence(toNumeric(a.slot),targets.map(toNumeric),normalized,rng,n.counters,()=>true,
-     (caster,t,draft)=>({sourceProtected:caster.formationBack&&liveFront(caster.slot,draft),
-       targetProtected:t.formationBack&&liveFront(t.slot,draft)}));
+   const formation=(caster:ReturnType<typeof toNumeric>,t:ReturnType<typeof toNumeric>,draft:ReturnType<typeof toNumeric>[])=>({
+     sourceProtected:caster.formationBack&&liveFront(caster.slot,draft),
+     targetProtected:t.formationBack&&liveFront(t.slot,draft)});
+   const q=physical?(()=>{
+     if(area||targets.length!==1||n.hits.length)throw new Error('Original physical action requires one FA hit');
+     const caster=toNumeric(a.slot),target=toNumeric(targets[0]);
+     const result=resolvePreparedPhysicalHit(caster,target,normalized,rng,n.counters,physical,formation(caster,target,[target]),true);
+     a.actionBits=(a.actionBits&0xefffffff)>>>0;
+     return {source:result.source,targets:[result.target],hits:[{index:0,result}],random:rng.fork(result.nextCursor),counters:result.counters};
+   })():resolveStockHitSequence(toNumeric(a.slot),targets.map(toNumeric),normalized,rng,n.counters,()=>true,
+     (caster,t,draft)=>formation(caster,t,[...draft]));
    const sync=(slot:number,value:HitActor)=>{
      const t=actor(s,slot),p=profile(s,t);
      // Preserve actual animation/phase/lock bits, update only the

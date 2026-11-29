@@ -142,7 +142,7 @@ export class ChnaBattleSession{
     if(!this.worldRuntime||!this.chapters||!this.phase15Seed.partyGF||!this.mapDraft)return [];
     return this.engine.phase15StockChoices(this.items,includePhase11);
   }
-  private phase15Transaction(includePhase11=false){
+  private phase15Transaction(includePhase11=false,includePhysical=false){
     const seed=this.phase15Seed;
     if(!this.worldRuntime||!this.chapters||!seed.partyGF||!this.mapDraft)
       throw new Error('Original phase15 formal resource owner unavailable');
@@ -154,7 +154,7 @@ export class ChnaBattleSession{
     const geometry=this.worldRuntime.battleActionContext(draft.state,this.encounter,seed.partyGF,this.entryGeometry?.camera);
     const entry=seed.world.world.entry(seed.world.entryId);
     const context:Phase15StockContext={...geometry,chapters:this.chapters,sceneId:entry.id,sceneChapter:entry.headerByte14,
-      activeChapter:seed.world.activeChapter,script,randomStream:seed.stream,includePhase11,
+      activeChapter:seed.world.activeChapter,script,randomStream:seed.stream,includePhase11,includePhysical,
       partyDirection:this.encounter.partyDirection,enemyDirection:this.encounter.enemyDirection,
       partyAnchor:this.encounter.rawHeader[4],enemyAnchor:this.encounter.rawHeader[5],
       mapFrame:cursor=>{
@@ -185,8 +185,12 @@ export class ChnaBattleSession{
   /** Explicit native AI route: the actual selected phase15 action
    * uses the shared script owner. Other phases keep the existing
    * ordinary path until their native entry handlers are installed. */
-  scriptedEnemy(includePhase11=false):EnemyTurn{
-    const q=this.phase15Transaction(includePhase11),turn=this.engine.actEnemy(this.items,q.context);
+  scriptedAttack(target:string){
+    const q=this.phase15Transaction(true,true),action=this.engine.attackParty(target,q.context);
+    q.commit(action);return action;
+  }
+  scriptedEnemy(includePhase11=false,includePhysical=false):EnemyTurn{
+    const q=this.phase15Transaction(includePhase11,includePhysical),turn=this.engine.actEnemy(this.items,q.context);
     if(turn.kind==='action')q.commit(turn.action);
     return turn;
   }

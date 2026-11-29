@@ -4,7 +4,7 @@ import {BATTLE_TARGET_PARTY,BATTLE_TARGET_ENEMIES,OriginalBattleActionRuntime,ty
 import type {ActionDefinition} from './BattleCatalog.js';
 import type {RuntimeActor} from './BattleRuntime.js';
 import {OriginalRandom} from './OriginalRandom.js';
-import type {HitActor,HitCounters,HitResult} from './PhysicalHit.js';
+import {preparePhysicalAttack,type PhysicalPreparation,type HitActor,type HitCounters,type HitResult} from './PhysicalHit.js';
 import {originalCombatSlots,acquireOriginalTransientSlot} from './OriginalCombatSlots.js';
 import type {BattleStatusEffect,BattleStatusEvent,EffectStats} from './BattleEffectPool.js';
 import type {ChapterScripts} from '../script/ChapterScripts.js';
@@ -31,6 +31,9 @@ export interface Phase15StockContext{
  randomStream:Uint8Array;
  /** Explicit expanded native stock entry for phase11 as well. */
  includePhase11?:boolean;
+ /** Explicit original ordinary attack route; old numeric APIs retained. */
+ includePhysical?:boolean;
+ followers?:number;
  /** Stage the already migrated battle MAPW sweep. Commit the staged
   * world only after the stock transaction is accepted. */
  mapFrame?:(cursor:number)=>number;
@@ -49,7 +52,9 @@ export interface Phase15StockExecution{
  actionId:number;callbacks:number;frames:AnimationFrame[];sounds:AnimationSound[];
  /** Historical journal field is named phase15; phase identifies
   * the actual entry. Phase11 uses an anonymous reserved slot. */
- phase?:11|15;
+ phase?:1|11|15;
+ physical?:{preparation:PhysicalPreparation;approach:number;home:number;phases:number[];
+   movementSteps:number;hitCursor:number;returnPosition:number};
  temporary?:{slot:number;poolSlot:number;animation:number;draws:number;hitMarkers:number;released:true};
  state:BattleActionState;script:ScriptState;
 }
@@ -64,7 +69,9 @@ export function numericHitProfile(a:HitActor):HitActor{
 export function executeOriginalStock(context:Phase15StockContext,action:ActionDefinition,source:RuntimeActor,
  target:RuntimeActor|undefined,roster:readonly RuntimeActor[],random:OriginalRandom,counters:HitCounters,area:boolean,effectBank?:Phase15EffectBank,areaSide?:'party'|'enemy'):
  {source:HitActor;hits:{target:string;result:HitResult}[];random:OriginalRandom;counters:HitCounters;execution:Phase15StockExecution;effectCommit?:Phase15EffectCommit}{
- if(![11,15].includes(action.animation)||!action.basePower||action.flags&0x00020000&&!effectBank)
+ const physical=action.animation===1;
+ if(!(physical&&context.includePhysical&&!area&&effectBank||[11,15].includes(action.animation)&&action.basePower)||
+    action.flags&0x00020000&&!effectBank)
    throw new Error('Original stock action requires supported positive-power phase and status owner');
  if(action.animation===11&&(!context.includePhase11||!context.records||!effectBank))
    throw new Error('Original phase11 requires actual reserved effect bank and explicit owner');
@@ -124,8 +131,51 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
    return q;
  };
  let body:BattleActionState,script:ScriptState,presentation:{frames:AnimationFrame[];sounds:AnimationSound[]},callbacks=0;
- let temporary:Phase15StockExecution['temporary'];
- if(action.animation===11){
+ let temporary:Phase15StockExecution['temporary'],physicalJournal:Phase15StockExecution['physical'];
+ if(physical){
+   const prep=preparePhysicalAttack(source,action,random,counters,source.side==='party'?'party':'direct',context.followers??0,true);
+   state.numeric!.physical={power:prep.power,doubled:prep.doubled};
+   state.numeric!.rngCursor=prep.nextCursor;state.numeric!.counters={...prep.counters};
+   state.numeric!.profiles.find(p=>p.slot===currentSlot)!.actor=numericHitProfile(prep.source);
+   caster.actionKind=action.id;
+   caster.flags=(caster.flags&0x9fffffff)>>>0;
+   let q=context.runtime.preparePhysical(state);
+   const start=q.actors.find(a=>a.slot===currentSlot)!;
+   const approach=start.target,home=start.home,phases=[1];
+   let movementSteps=0,hitCursor:number|undefined,finished=false;
+   presentation={frames:[],sounds:[]};
+   const record=(step:{frames:AnimationFrame[];sounds:AnimationSound[]})=>{
+     presentation.frames.push(...step.frames);presentation.sounds.push(...step.sounds);
+   };
+   for(;callbacks<4096;callbacks++){
+     const before=q.actors.find(a=>a.slot===currentSlot)!,phase=before.phaseWord>>>16;
+     const step=context.runtime.physicalFrame(q);
+     if(step.kind==='blocked')throw new Error(step.reason);
+     q=step.state;record(step);
+     if(q.actors.find(a=>a.slot===currentSlot)!.position!==before.position)movementSteps++;
+     if(phase===2){
+       if(q.actors.find(a=>a.slot===currentSlot)!.flags&0x20000000){
+         hitCursor=q.numeric!.rngCursor;q=owner.hit(q);
+       }
+       q=context.runtime.physicalAfterHit(q);
+     }
+     if(step.kind==='cleanup-required'){
+       q=owner.cleanup(q);
+       const last=context.runtime.physicalAfterCleanup(q);
+       if(last.kind!=='advanced')throw new Error(last.kind==='blocked'?last.reason:'Original physical return draw failed');
+       q=last.state;record(last);finished=true;
+     }
+     const nextPhase=q.actors.find(a=>a.slot===currentSlot)!.phaseWord>>>16;
+     if(phases.at(-1)!==nextPhase)phases.push(nextPhase);
+     const next=frame(q);q=next.state;record(next);
+     if(finished){callbacks++;break;}
+   }
+   if(!finished||hitCursor===undefined||q.numeric!.hits.length!==1||
+      q.actors.find(a=>a.slot===currentSlot)!.position!==home)
+     throw new Error('Original physical phase1/2/3 did not complete at home with one hit');
+   physicalJournal={preparation:prep,approach,home,phases,movementSteps,hitCursor,returnPosition:home};
+   body=q;script=structuredClone(context.script);
+ }else if(action.animation===11){
    // 330D1/33296 allocate from the exact same twenty-slot bank as
    // 35CBE. Unknown stale registers are not used for a fake ID or
    // GF pose: the initial stream must establish its own geometry.
@@ -185,10 +235,12 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
  // 335B6 saves BF59/C279 across the script call and restores
  // them before 33B3F and 31E85. The final outer 30D6F scheduler
  // has not yet been installed; the host retains its explicit complete().
- const done=owner.cleanup(body),finished=done.actors.find(a=>a.slot===currentSlot)!;
- if(savedScreen.x===undefined)delete finished.screenX;else finished.screenX=savedScreen.x;
- if(savedScreen.y===undefined)delete finished.screenY;else finished.screenY=savedScreen.y;
- finished.variant=2;finished.phaseWord=(finished.phaseWord&0xffff00ff)>>>0;delete finished.cursor;
+ const done=physical?body:owner.cleanup(body),finished=done.actors.find(a=>a.slot===currentSlot)!;
+ if(!physical){
+   if(savedScreen.x===undefined)delete finished.screenX;else finished.screenX=savedScreen.x;
+   if(savedScreen.y===undefined)delete finished.screenY;else finished.screenY=savedScreen.y;
+   finished.variant=2;finished.phaseWord=(finished.phaseWord&0xffff00ff)>>>0;delete finished.cursor;
+ }
  // A temporary explicit type edit must be restored before this
  // bounded outer return. Do not discard an unowned permanent edit.
  // The original CHNA type write may leave a follower as ordinary
@@ -229,7 +281,7 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
  return {source:numericHitProfile(final.actor),hits:n.hits.map(h=>({target:ids.get(h.target)!.key,
    result:{...h.result,source:numericHitProfile(h.result.source),target:numericHitProfile(h.result.target)}})),
    random:random.fork(n.rngCursor),counters:n.counters,effectCommit,
-   execution:{actionId:action.id,callbacks,...presentation,state:done,script,phase:action.animation as 11|15,...(temporary?{temporary}:{})}};
+   execution:{actionId:action.id,callbacks,...presentation,state:done,script,phase:action.animation as 1|11|15,...(temporary?{temporary}:{}),...(physicalJournal?{physical:physicalJournal}:{})}};
 }
 
 /** Compatibility entry used by the original phase15-only probes. */

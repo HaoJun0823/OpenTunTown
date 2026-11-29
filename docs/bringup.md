@@ -447,3 +447,17 @@ type7 GF/occupancy和未投影槽依然未闭合。详见 MIGRATION-121.md。
 原phase15 11动作/3胜利回归恢复。完整31C75/phase1、
 原type7画面与真实帧时序、特殊高word/满池覆盖仍待迁移。
 详见 MIGRATION-122.md。
+
+
+## Batch 123 原物理攻击
+
+31001/356AB准备与FA数值分离、310CB原接近位、31EC3/
+31FBD/326E9 phase1/2/3及home/锁、1CBD9扩展GF边界。
+正式native mode 31+35物理动作及6次胜利；47固定请求
+131 phase1/16 phase11/5 phase15均提交(全败北)，0旧
+数值动作。777核心、1021依赖零违规，47旧固定回归。
+额外自然开场复验已到scene202/ref239，CHNA5 0x720A
+位置编辑因原path槽仍分配而停止；尚未自然首战。下一
+步按共享path/实体服务闭合，不追剧情白名单。完整
+31C75/30D6F、physical stock、并发/渲染未完成。
+详见 MIGRATION-123.md。

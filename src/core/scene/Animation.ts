@@ -32,6 +32,7 @@ export function battleAnimationGate(word:number):{word:number;ready:boolean}{
 export class AnimationCatalog{
   private readonly data:Uint8Array;
   private readonly v:DataView;
+  private battleDescriptorDirectory?:{end:number;starts:number[]};
   constructor(exe:Uint8Array){this.data=findDomo(exe,4);this.v=new DataView(this.data.buffer,this.data.byteOffset,this.data.byteLength);}
   sequence(id:number,direction:number,initialSprite=0,party=false):AnimationSequence{
     if(!Number.isSafeInteger(id)||id<1||id>0x7fff||![0,2,4,6].includes(direction))throw new Error('Invalid animation ID or direction');
@@ -128,6 +129,24 @@ export class AnimationCatalog{
     const p=this.v.getUint32(this.v.getUint32(0,true)+4*((id&0x7fff)-1),true);
     return this.v.getUint16(p,true)===0x4647;
   }
+  /** MAPZ stores the GF pointer directory before its first
+   * descriptor. Zero entries are holes, and physical descriptor
+   * order differs from ID order. Use the next distinct pointer
+   * to bound extended variant reads, not a fixed eleven-word table. */
+  private descriptorDirectory(){
+    if(this.battleDescriptorDirectory)return this.battleDescriptorDirectory;
+    const v=this.v,start=v.getUint32(0,true),starts=new Set<number>();
+    let end=v.byteLength;
+    for(let p=start;p+4<=end;p+=4){
+      const a=v.getUint32(p,true);
+      if(a===0)continue;
+      if(a<p+4||a+2>v.byteLength)throw new Error('Invalid original GF directory pointer');
+      end=Math.min(end,a);starts.add(a);
+    }
+    if(end<=start||(end-start)%4!==0||!starts.size)
+      throw new Error('Invalid original GF directory boundary');
+    return this.battleDescriptorDirectory={end,starts:[...starts].sort((a,b)=>a-b)};
+  }
   /** 1CBD9 + 1C756 in combat mode. The variant is the live GF
    * highword, NOT the highword phase of D539. Descriptor FC writes
    * AL without clearing AH; sequence FC clears AH only on change.
@@ -135,7 +154,7 @@ export class AnimationCatalog{
    * No guessed pending GF switch, linked screen writes or sound mixing. */
   battleStep(id:number,variant:number,direction:number,initial:AnimationFrame,registers:BattleAnimationRegisters,
     previous?:AnimationCursor):AnimationStep{
-    if(!Number.isInteger(id)||id<1||id>65535||!(id&0x7fff)||!Number.isInteger(variant)||variant<0||variant>10||![0,2,4,6].includes(direction))
+    if(!Number.isInteger(id)||id<1||id>65535||!(id&0x7fff)||!Number.isInteger(variant)||variant<0||variant>255||![0,2,4,6].includes(direction))
       throw new Error('Invalid native battle GF selector');
     battleAnimationGate(registers.phaseWord);
     if(!Number.isInteger(registers.movementWord)||registers.movementWord<0||registers.movementWord>0xffffffff)
@@ -151,9 +170,16 @@ export class AnimationCatalog{
       ...(registers.tint?{tint:registers.tint.slice() as BattleTintRegisters}:{})};
     let p=address(id&0x7fff);
     if(v.getUint16(p,true)===0x4647){
-      // Original GF remap has eleven variant words in this build.
-      // Verify the requested descriptor fits the decoded resource.
+      // Ordinary actors often have eleven entries; equipment
+      // attacks can use extended 11..16 in the same descriptor.
       if(p+24>v.byteLength)throw new Error('Truncated original GF remap');
+      if(variant>10){
+        const directory=this.descriptorDirectory(),next=directory.starts.find(a=>a>p);
+        if(!next||p+2+2*(variant+1)>next)
+          throw new Error('Original extended GF variant outside descriptor');
+        const selected=v.getUint16(p+2+variant*2,true);
+        if(!selected||table+4*selected>directory.end)throw new Error('Original extended GF variant points outside directory');
+      }
       let resolved=v.getUint16(p+2+variant*2,true);p=address(resolved);
       for(let n=0;n<32;n++){
         const w=v.getUint16(p,true);

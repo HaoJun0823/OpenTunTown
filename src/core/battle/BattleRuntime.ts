@@ -306,12 +306,12 @@ export class BattleRuntime{
     }
     throw new Error('No eligible party target');
   }
-  attackParty(targetKey:string):BattleAction{
+  attackParty(targetKey:string,context?:Phase15StockContext):BattleAction{
     const r=this.readyActors();
     if(!r.party)throw new Error('No ready party actor');
     const source=this.party.find(a=>a.key===r.party)!,target=this.enemies.find(a=>a.key===targetKey);
     if(!target||!alive(target))throw new Error('Invalid enemy target');
-    return this.attack(source,target,this.rng.fork());
+    return this.attack(source,target,this.rng.fork(),undefined,context);
   }
   private prepareSharedStock(items:ItemCatalog,id:number,targetKey:string,skill:boolean,includePhase11=false){
     if(!this.sharedOrdinary)throw new Error('Shared stock action needs shared battle mode');
@@ -541,7 +541,8 @@ export class BattleRuntime{
     for(const d of decision.draws)this.rngAdvance(random,d);
     if(decision.kind==='normal'){
       const selection=this.selectEnemyTarget(random);
-      this.attack(source,selection.target,random,selection.draw);
+      try{this.attack(source,selection.target,random,selection.draw,phase15?.includePhysical?phase15:undefined);}
+      catch(error){return block(String(error));}
       this.fallbackCursor=selection.fallback;
       this.pending!.decision=decision;
       return {kind:'action',action:structuredClone(this.pending!)};
@@ -645,7 +646,18 @@ export class BattleRuntime{
     const protectedByFront=(a:RuntimeActor)=>!!a.formationBack&&(a.side==='party'?this.party:this.enemies).some(b=>alive(b)&&!b.formationBack);
     return this.ordinaryContact?{sourceProtected:protectedByFront(source),targetProtected:protectedByFront(target)}:undefined;
   }
-  private attack(source:RuntimeActor,target:RuntimeActor,random:OriginalRandom,targetDraw?:RandomDraw):BattleAction{
+  private attack(source:RuntimeActor,target:RuntimeActor,random:OriginalRandom,targetDraw?:RandomDraw,context?:Phase15StockContext):BattleAction{
+    if(context){
+      const action=this.catalog.action(source.actionId);
+      if(!this.sharedOrdinary||action.animation!==1||!context.includePhysical)
+        throw new Error('Original ordinary attack phase not migrated');
+      const q=executeOriginalStock({...context,followers:this.followers},action,source,target,[...this.party,...this.enemies],random,this.counters,false,
+        {effects:this.statusEffects,tick:this.elapsed,base:key=>this.baseEffectStats(key)});
+      this.commitPhase15Effects(q.effectCommit!);source.gauge=0;
+      this.rng=q.random;this.counters=q.counters;
+      this.pending={source:source.key,target:target.key,targetDraw,result:q.hits[0].result,phase15:q.execution};
+      this.count++;return structuredClone(this.pending);
+    }
     const result=resolvePhysicalHit(source,target,this.catalog.action(source.actionId),random,this.counters,
       source.side==='party'?'party':'direct',this.followers,this.formation(source,target),this.sharedOrdinary);
     // Normal equipment attacks may also allocate a phase23 actor.

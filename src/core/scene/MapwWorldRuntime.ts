@@ -53,6 +53,9 @@ export interface BattleMapActorOverlay{
 }
 export interface BattleMapSweepSummary{
   tick:number;visited:number;dispatched:number;delayed:number;opcodes:Record<string,number>;events:MapwWorldEvent[];
+  /** Actual shared RNG boundary of 2FBCC, including no-draw sweeps. */
+  rngBefore:number;rngAfter:number;
+  clock?:'idle'|'action';
 }
 export interface BattleMapDraft{
   state:MapwWorldState;slots:number[];ticks:number;
@@ -1389,7 +1392,8 @@ export class MapwWorldRuntime {
     const pending=d.state.pendingScript;
     delete d.state.pendingScript;delete d.state.resumeProximity;
     d.state.randomCursor=randomCursor;
-    const summary:BattleMapSweepSummary={tick:draft.ticks+1,visited:0,dispatched:0,delayed:0,opcodes:{},events:d.events};
+    const summary:BattleMapSweepSummary={tick:draft.ticks+1,visited:0,dispatched:0,delayed:0,opcodes:{},events:d.events,
+      rngBefore:randomCursor,rngAfter:randomCursor};
     for(const slot of draft.slots){
       const {r,a}=d.actor(slot);
       if(!(r.field09&2)||!r.field12)continue;
@@ -1405,6 +1409,7 @@ export class MapwWorldRuntime {
       if(q.opcode!==undefined)summary.opcodes[q.opcode]=(summary.opcodes[q.opcode]??0)+1;
     }
     d.state.pendingScript=pending;d.state.resumeProximity=draft.state.resumeProximity;
+    summary.rngAfter=d.state.randomCursor!;
     writeEntitySection(d.sec);
     return {draft:{state:d.state,slots:draft.slots.slice(),ticks:summary.tick},summary};
   }

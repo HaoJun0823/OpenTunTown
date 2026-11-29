@@ -11,7 +11,7 @@ import {newHitActor,resolveStockHit,supportsStockHit,preparePhysicalAttack,resol
 import {planBattleEffectAllocation,type BattleStatusEffect} from '../src/core/battle/BattleEffectPool.js';
 import {OriginalRandom} from '../src/core/battle/OriginalRandom.js';
 import {resolveStockHitSequence} from '../src/core/battle/StockHitSequence.js';
-import {executeOriginalStock,executePhase15Stock,nativeCombatSlot,numericHitProfile,type Phase15StockContext} from '../src/core/battle/Phase15Stock.js';
+import {executeOriginalStock,executePhase15Stock,nativeCombatSlot,numericHitProfile,rebindOriginalIdleActor,type Phase15StockContext} from '../src/core/battle/Phase15Stock.js';
 import type {RuntimeActor} from '../src/core/battle/BattleRuntime.js';
 import {originalCombatSlots,combatSlotMatches,syncOriginalEffectSlots} from '../src/core/battle/OriginalCombatSlots.js';
 const frame:AnimationFrame={spriteId:1,frameIndex:0,frameWord:0,flipX:false,offsetX:0,offsetY:0,tileOffsetX:0,tileOffsetY:0,footprintWidth:1,footprintHeight:1};
@@ -537,5 +537,51 @@ describe('Original physical phase1/2/3 transaction',()=>{
    const c=new AnimationCatalog(bytes);
    expect(c.battleStep(1,16,6,frame,{phaseWord:0,movementWord:1}).cursor.frame.frameIndex).toBe(1);
    expect(()=>c.battleStep(1,17,6,frame,{phaseWord:0,movementWord:1})).toThrow();
+ });
+});
+
+describe('Continuous original idle GF bank',()=>{
+ it('advances both live slots on their own AL/AH gate without a dispatch exclusion',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([1,0x444f,2,0x444f,0xffff]),grid,()=>{});
+   const s=seed();s.actors[0].phaseWord=0x0102;s.actors[1].phaseWord=2;
+   const q=rt.idleFrame(s);expect(q.kind).toBe('advanced');expect(q.frames.length).toBe(1);
+   expect(q.state.actors[0].phaseWord).toBe(2);expect(q.state.actors[0].cursor).toBe(undefined);
+   expect(q.state.actors[1].cursor?.steps).toBe(1);expect(q.state.actors[1].phaseWord).toBe(0x0202);
+   const r=rt.idleFrame(q.state);expect(r.kind).toBe('advanced');expect(r.frames.length).toBe(1);
+   expect(r.state.actors[0].cursor?.steps).toBe(1);expect(r.state.actors[1].cursor).toEqual(q.state.actors[1].cursor);
+   expect(s.actors[0].phaseWord).toBe(0x0102);expect(s.actors[1].cursor).toBe(undefined);
+   const bad=structuredClone(q.state);bad.actors[1].phaseWord=1<<16;
+   const stopped=rt.idleFrame(bad);expect(stopped.kind).toBe('blocked');expect(stopped.state).toBe(bad);
+ });
+ it('resets relative GF PC only when original HP threshold changes remap variant',()=>{
+   const bytes=new Uint8Array(512),v=new DataView(bytes.buffer);
+   v.setUint32(0,8,true);bytes.set([68,79,77,79],4);
+   [32,64,80].forEach((p,i)=>v.setUint32(8+4*i,p,true));
+   v.setUint16(32,0x4647,true);
+   for(let i=0;i<11;i++)v.setUint16(34+i*2,i===7?3:2,true);
+   for(let i=0;i<4;i++){v.setUint32(64+i*4,128,true);v.setUint32(80+i*4,192,true);}
+   [1,0x444f,2,0x444f,3,0x444f,0xffff].forEach((n,i)=>v.setUint16(128+2*i,n,true));
+   [7,0x444f,8,0x444f,0xffff].forEach((n,i)=>v.setUint16(192+2*i,n,true));
+   const rt=new OriginalBattleActionRuntime(new AnimationCatalog(bytes),grid,()=>{}),s=seed();
+   s.actors=[s.actors[0]];s.actors[0].phaseWord=0;s.actors[0].variant=2;
+   let q=rt.idleFrame(s);q=rt.idleFrame(q.state);
+   expect(q.state.actors[0].frame.frameIndex).toBe(2);expect(q.state.actors[0].cursor?.nextOffset).toBe(136);
+   q.state.actors[0].hp=5;const low=rt.idleFrame(q.state);
+   expect(low.kind).toBe('advanced');expect(low.state.actors[0].variant).toBe(7);
+   expect(low.state.actors[0].frame.frameIndex).toBe(7);expect(low.state.actors[0].cursor?.nextOffset).toBe(196);
+   const next=rt.idleFrame(low.state);expect(next.state.actors[0].frame.frameIndex).toBe(8);
+   next.state.actors[0].hp=6;const high=rt.idleFrame(next.state);
+   expect(high.state.actors[0].variant).toBe(2);expect(high.state.actors[0].frame.frameIndex).toBe(1);
+ });
+ it('rebinds current numeric state without recreating the GF cursor or moving a live actor',()=>{
+   const {roster}=bridgeFixture([end]),s=seed(),a=roster[0],p=s.actors[0];
+   p.phaseWord=2;p.variant=2;p.cursor=catalog([1,0x444f,2,0x444f,0xffff]).battleStep(1,2,p.direction,p.frame,{phaseWord:2,movementWord:1}).cursor;
+   p.flags=0xc0000018;
+   const q=rebindOriginalIdleActor(p,{...a,hp:7,flags:0x80000000});
+   expect(q.hp).toBe(7);expect(q.flags).toBe(0xc0000000);expect(q.cursor).toEqual(p.cursor);
+   expect(q.cursor===p.cursor).toBe(false);expect(p.hp).toBe(20);
+   for(const edit of [{position:at(6,4)},{phaseWord:1<<16},{targetLocks:1},{flags:0x90000000}]){
+     expect(()=>rebindOriginalIdleActor({...p,...edit},a)).toThrow();
+   }
  });
 });

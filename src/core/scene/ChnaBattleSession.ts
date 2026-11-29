@@ -2,7 +2,10 @@ import type {BattleEntryGeometry,BattleEvacuationReturn,EvacuatedActor} from '..
 import {BattleRuntime,alive,type BattleAction,type EnemyTurn,type BattlePartyInput} from '../battle/BattleRuntime.js';
 import type {BattleCatalog,EncounterDefinition} from '../battle/BattleCatalog.js';
 import type {ChapterScripts} from '../script/ChapterScripts.js';
-import type {Phase15StockContext} from '../battle/Phase15Stock.js';
+import {nativeCombatSlot,rebindOriginalIdleActor,type Phase15StockContext} from '../battle/Phase15Stock.js';
+import type {BattleActionActor,OriginalBattleActionRuntime} from '../battle/OriginalBattleAction.js';
+import {BATTLE_TARGET_NONE} from '../battle/OriginalBattleAction.js';
+import type {BattleTintRegisters,AnimationSound} from './Animation.js';
 import type {BattleSettlement} from '../battle/BattleSettlement.js';
 import {calculateEquipment,type ItemCatalog,type StatTriplet} from '../item/ItemCatalog.js';
 import {insertSkillSlot} from '../battle/SkillSlots.js';
@@ -56,6 +59,8 @@ export class ChnaBattleSession{
   private readonly originalRequest:BattleRequest;
   private readonly phase15Seed:{world:MapwWorldState;script:ScriptState;stream:Uint8Array;partyGF?:ReadonlyMap<number,number>};
   private phase15Script:ScriptState;
+  private nativeFrames?:{runtime:OriginalBattleActionRuntime;actors:BattleActionActor[];
+    tint?:BattleTintRegisters;idleUpdates:number;idleDraws:number;actionUpdates:number;actionDraws:number;sounds:AnimationSound[]};
   private lastNativeAction?:{actionId:number;callbacks:number;frames:number;hits:number};
   get request(){return structuredClone(this.originalRequest);}
 
@@ -103,18 +108,61 @@ export class ChnaBattleSession{
     }
     else if(e.entities.records.some((r,i)=>i>=5&&(r.field09&2)&&r.field12))
       throw new Error('Original autonomous battle MAPW requires owned world runtime');
-    this.engine=new BattleRuntime(resources.catalog,enc,e,input,stream,state.randomCursor,worldRuntime?actor=>worldRuntime.battleEnemyWithdrawal(state,actor.positionOffset,enc.rawHeader[5]):undefined,'shared-ordinary',this.mapDraft?.slots.length?cursor=>{
+    this.engine=new BattleRuntime(resources.catalog,enc,e,input,stream,state.randomCursor,worldRuntime?actor=>worldRuntime.battleEnemyWithdrawal(state,actor.positionOffset,enc.rawHeader[5]):undefined,'shared-ordinary',this.mapDraft?cursor=>{
+      const staged=this.stageNativeIdle();
+      if(!this.mapDraft!.slots.length&&!staged)return cursor;
       // Bound the diagnostic journal just as other shared paths
       // bound original dispatch loops. Do not skip callbacks at cap.
       if(this.mapSweeps.length>=100000)throw new Error('Original battle MAPW journal budget exceeded');
       const q=this.worldRuntime!.battleMapSweep(this.mapDraft!,cursor);
-      this.mapDraft=q.draft;this.mapSweeps.push(q.summary);
+      this.mapDraft=q.draft;this.mapSweeps.push({...q.summary,clock:'idle'});
+      if(staged)this.nativeFrames=staged;
       return q.draft.state.randomCursor!;
     }:undefined);
   }
   get snapshot(){return this.engine.snapshot;}
   get initialization(){return structuredClone(this.engine.initialization);}
   advance(limit=10000){return this.engine.advance(limit);}
+  /** Enter one continuous native GF clock at fresh battle entry.
+   * The existing numeric scheduler still owns gauge/effect timing.
+   * No reseed at every ready action and no numeric fallback. */
+  enableNativeFrames(){
+    if(this.nativeFrames)return;
+    const s=this.snapshot,seed=this.phase15Seed;
+    if(!this.phase15Available||s.ticks||s.actions||s.pending||s.outcome||s.blocked)
+      throw new Error('Original continuous GF clock requires fresh native battle');
+    const g=this.worldRuntime!.battleActionContext(this.mapDraft!.state,this.encounter,seed.partyGF!,this.entryGeometry?.camera);
+    const actors=[...s.party,...s.enemies].filter(a=>a.active&&a.entityType!==3).map(g.seed).sort((a,b)=>a.slot-b.slot);
+    this.nativeFrames={runtime:g.runtime,actors,idleUpdates:0,idleDraws:0,actionUpdates:0,actionDraws:0,sounds:[]};
+  }
+  get nativeFramesEnabled(){return !!this.nativeFrames;}
+  get nativeFrameSnapshot(){
+    if(!this.nativeFrames)return undefined;
+    const {runtime,...state}=this.nativeFrames;return structuredClone(state);
+  }
+  private stageNativeIdle(){
+    const bank=this.nativeFrames;if(!bank)return undefined;
+    const s=this.snapshot,actors=[...s.party,...s.enemies].filter(a=>a.active&&a.entityType!==3).map(a=>{
+      const prior=bank.actors.find(p=>p.slot===nativeCombatSlot(a));
+      if(!prior)throw new Error('Original continuous GF slot missing');
+      return rebindOriginalIdleActor(prior,a);
+    });
+    const step=bank.runtime.idleFrame({actors,currentSlot:-1,targetSlot:BATTLE_TARGET_NONE,
+      partyDirection:this.encounter.partyDirection,enemyDirection:this.encounter.enemyDirection,
+      partyAnchor:this.encounter.rawHeader[4],enemyAnchor:this.encounter.rawHeader[5],tint:bank.tint,
+      screenOrigin:this.entryGeometry?.camera??{x:this.encounter.rawHeader[7],y:this.encounter.rawHeader[8]}});
+    if(step.kind!=='advanced')throw new Error(step.kind==='blocked'?step.reason:'Unexpected original idle continuation');
+    // Reject unowned geometry changes without mutating the numeric
+    // roster, committed GF bank, MAPW, or RNG for this tick.
+    for(const a of [...s.party,...s.enemies].filter(a=>a.active&&a.entityType!==3))
+      rebindOriginalIdleActor(step.state.actors.find(p=>p.slot===nativeCombatSlot(a))!,a);
+    if(bank.sounds.length+step.sounds.length>=100000)throw new Error('Original GF sound journal budget exceeded');
+    return {...bank,actors:step.state.actors,tint:step.state.tint,idleUpdates:bank.idleUpdates+1,
+      idleDraws:bank.idleDraws+step.frames.length,sounds:[...bank.sounds,...step.sounds]};
+  }
+  private requireNumericCompatibility(){
+    if(this.nativeFrames)throw new Error('Original continuous GF clock requires native action route');
+  }
   get battleEntryGeometry(){return this.entryGeometry?structuredClone(this.entryGeometry):undefined;}
   /** Victory 48 invokes 2FCB3; defeat 25 instead reloads map.
    * The geometric walk is isolated from persistent exploration. */
@@ -128,10 +176,10 @@ export class ChnaBattleSession{
     const g=this.mapDraft?.state.globals;
     return g?{flags:g.flags.slice(),variables:g.variables.slice()}:undefined;
   }
-  attack(target:string){return this.engine.attackParty(target);}
-  enemy(){return this.engine.actEnemy(this.items);}
-  item(id:number,target:string){return this.engine.useSharedStock(this.items,id,target,false);}
-  skill(id:number,target:string){return this.engine.useSharedStock(this.items,id,target,true);}
+  attack(target:string){this.requireNumericCompatibility();return this.engine.attackParty(target);}
+  enemy(){this.requireNumericCompatibility();return this.engine.actEnemy(this.items);}
+  item(id:number,target:string){this.requireNumericCompatibility();return this.engine.useSharedStock(this.items,id,target,false);}
+  skill(id:number,target:string){this.requireNumericCompatibility();return this.engine.useSharedStock(this.items,id,target,true);}
   /** Explicit formal phase15 route. The original action body, actual
    * numeric owner and staged map callbacks run before the existing
    * stock commit; never call item()/skill() again on success.
@@ -153,8 +201,14 @@ export class ChnaBattleSession{
       flags:draft.state.globals.flags.slice(),variables:draft.state.globals.variables.slice()};
     const geometry=this.worldRuntime.battleActionContext(draft.state,this.encounter,seed.partyGF,this.entryGeometry?.camera);
     const entry=seed.world.world.entry(seed.world.entryId);
-    const context:Phase15StockContext={...geometry,chapters:this.chapters,sceneId:entry.id,sceneChapter:entry.headerByte14,
-      activeChapter:seed.world.activeChapter,script,randomStream:seed.stream,includePhase11,includePhysical,
+    const bank=this.nativeFrames;
+    const context:Phase15StockContext={...geometry,
+      ...(bank?{runtime:bank.runtime,continuousFrames:true,tint:bank.tint,soundBudget:99999-bank.sounds.length,seed:a=>{
+        const prior=bank.actors.find(p=>p.slot===nativeCombatSlot(a));
+        if(!prior)throw new Error('Original continuous GF slot missing');
+        return rebindOriginalIdleActor(prior,a);
+      }}:{}),chapters:this.chapters,sceneId:entry.id,sceneChapter:entry.headerByte14,
+      activeChapter:seed.world.activeChapter,script,randomStream:seed.stream,includePhase11:includePhase11||!!bank,includePhysical:includePhysical||!!bank,
       partyDirection:this.encounter.partyDirection,enemyDirection:this.encounter.enemyDirection,
       partyAnchor:this.encounter.rawHeader[4],enemyAnchor:this.encounter.rawHeader[5],
       mapFrame:cursor=>{
@@ -163,7 +217,7 @@ export class ChnaBattleSession{
         if(JSON.stringify(q.draft.state.globals.flags)!==JSON.stringify(before.flags)||
            JSON.stringify(q.draft.state.globals.variables)!==JSON.stringify(before.variables))
           throw new Error('Original phase15 simultaneous MAPW/CHNA register writes not migrated');
-        draft=q.draft;summaries.push(q.summary);return draft.state.randomCursor!;
+        draft=q.draft;summaries.push({...q.summary,clock:'action'});return draft.state.randomCursor!;
       }};
     const commit=(action:BattleAction)=>{
     const result=action.phase15;
@@ -174,6 +228,9 @@ export class ChnaBattleSession{
       globals:{...draft.state.globals,flags:result.script.flags.slice(),variables:result.script.variables.slice()},
       ...(result.state.palette?{chnaPalette:structuredClone(result.state.palette)}:{})}};
     this.mapSweeps.push(...summaries);
+    if(bank)this.nativeFrames={...bank,actors:structuredClone(result.state.actors),tint:structuredClone(result.state.tint),
+      actionUpdates:bank.actionUpdates+(result.state.frameUpdates??0),actionDraws:bank.actionDraws+result.frames.length,
+      sounds:[...bank.sounds,...result.sounds]};
     this.lastNativeAction={actionId:result.actionId,callbacks:result.callbacks,frames:result.frames.length,hits:result.state.numeric!.hits.length};
     };
     return {context,commit};

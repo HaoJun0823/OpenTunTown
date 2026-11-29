@@ -79,7 +79,7 @@ function combat(m,{useStock=false}={}){
  const entryBefore=m.worldDraft.world.entry(e.sceneId),before=packed(m.worldDraft),initial=m.scriptDraft;
  const out={request:{...e},startTrace:m.trace.length};
  let b;
- try{b=m.beginBattle(resources);}catch(error){return {...out,entry:'blocked',reason:String(error)};}
+ try{b=m.beginBattle(resources);if(process.argv.includes('--continuous'))b.enableNativeFrames();}catch(error){return {...out,entry:'blocked',reason:String(error)};}
  const first=b.snapshot,enc=bc.encounter(e.encounterId);
  assert.deepEqual(first.party.map(x=>x.sourceSlot),[0,1,4,2,3]);
  assert.deepEqual(first.enemies.map(x=>x.entityId),enc.bindings.map(x=>x.entityId));

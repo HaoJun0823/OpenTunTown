@@ -76,10 +76,17 @@ function render(){
  else if(e?.kind==='battle'){
   auto=false;message.push('原战斗 '+e.encounterId+' · 数值界面 / 原动作脚本实验入口（尚非完整战斗动画）');
   const b=session.battle;
-  if(!b)button('进入战斗',()=>{session!.beginBattle();});
+  if(!b){
+   button('进入原动作战斗（连续GF）',()=>{session!.beginBattle().enableNativeFrames();});
+   button('进入战斗（数值兼容）',()=>{session!.beginBattle();});
+  }
   else{
    const v=b.snapshot;
    message.push([...v.party,...v.enemies].filter(a=>a.active).map(a=>a.key+' / '+a.entityId+' HP '+a.hp).join(' · '));
+   if(b.nativeFramesEnabled){
+     const c=b.nativeFrameSnapshot!;
+     message.push('连续GF · 等待更新 '+c.idleUpdates+' / 动作更新 '+c.actionUpdates+' / GF '+(c.idleDraws+c.actionDraws));
+   }
    const native=b.lastPhase15Action;
    if(native)message.push('最近原动作 '+native.actionId+' · '+native.callbacks+'次续接 / '+native.frames+'个GF帧 / '+native.hits+'次命中');
    if(v.blocked)message.push(v.blocked.reason);
@@ -87,7 +94,7 @@ function render(){
    else if(v.ready.party){
     for(const a of v.enemies.filter(alive)){
       if(b.phase15Available)button('原动作 · 攻击 '+a.entityId,()=>{b.scriptedAttack(a.key);b.complete();});
-      button('攻击（数值模式） '+a.entityId,()=>{b.attack(a.key);b.complete();});
+      if(!b.nativeFramesEnabled)button('攻击（数值模式） '+a.entityId,()=>{b.attack(a.key);b.complete();});
     }
     // Experimental, explicit original phase15 route. Labels use
     // the actual item directory; no scene, skill or actor allowlist.
@@ -98,7 +105,7 @@ function render(){
     // The original PDA/menu and real frame pacing are still pending.
    }else if(v.ready.enemy){
      if(b.phase15Available)button('原动作 · 敌方 AI',()=>{const q=b.scriptedEnemy(true,true);if(q.kind!=='blocked')b.complete();});
-     button('执行敌方行动（数值模式）',()=>{const q=b.enemy();if(q.kind!=='blocked')b.complete();});
+     if(!b.nativeFramesEnabled)button('执行敌方行动（数值模式）',()=>{const q=b.enemy();if(q.kind!=='blocked')b.complete();});
    }
    else button('推进计量槽',()=>{b.advance(10000);});
   }

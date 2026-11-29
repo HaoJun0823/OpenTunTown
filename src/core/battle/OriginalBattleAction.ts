@@ -109,7 +109,14 @@ export class OriginalBattleActionRuntime{
  private draw(s:BattleActionState,a:BattleActionActor,frames:AnimationFrame[],sounds:AnimationSound[]){
   // 1CBD9 resolves variant2/7 using current HP, even when the
   // caller wrote variant2. Preserve this native highword update.
-  if((a.variant===2||a.variant===7)&&this.animations.isBattleRemap(a.animation))a.variant=a.hp<=(a.maxHp>>>2)?7:2;
+  if((a.variant===2||a.variant===7)&&this.animations.isBattleRemap(a.animation)){
+    const variant=a.hp<=(a.maxHp>>>2)?7:2;
+    if(variant!==a.variant){
+      // 1CC4B clears EE39 when HP chooses a different GF remap.
+      // Unlike 31E85 this branch does not reset AH.
+      a.variant=variant;delete a.cursor;
+    }
+  }
   const q=this.animations.battleStep(a.animation,a.variant,a.direction,a.frame,
     {phaseWord:a.phaseWord,movementWord:a.movementWord,tint:s.tint},a.cursor);
   const f=q.cursor.frame;
@@ -302,18 +309,32 @@ export class OriginalBattleActionRuntime{
   * currently executing actor recursively. Phase18 uses 33861.
   * Global draw/update and MAPW are owned separately. */
  sweepOtherActors(source:BattleActionState):BattleActionStep{
+  const excluded=source.dispatchSlot??source.currentSlot;
+  if(!source.actors.some(a=>a.slot===excluded))
+    return {kind:'blocked',state:source,reason:'Native 8B2A dispatch slot not bound',frames:[],sounds:[]};
+  return this.sweepAnimationBank(source,excluded,false);
+ }
+ /** 31C75 phase-zero branch calls 31E71 before the global frame
+  * pair. Share the gated GF interpreter with 2FC56, but do not
+  * mistake an unimplemented nonzero phase for idle. */
+ idleFrame(source:BattleActionState):BattleActionStep{
+  return this.sweepAnimationBank(source,undefined,true);
+ }
+ private sweepAnimationBank(source:BattleActionState,excluded:number|undefined,idleOnly:boolean):BattleActionStep{
   try{
     const s=structuredClone(source),frames:AnimationFrame[]=[],sounds:AnimationSound[]=[];
-    const excluded=s.dispatchSlot??s.currentSlot;
-    if(!s.actors.some(a=>a.slot===excluded))throw new Error('Native 8B2A dispatch slot not bound');
     const actors=s.actors.slice().sort((a,b)=>a.slot-b.slot);
     if(new Set(actors.map(a=>a.slot)).size!==actors.length)throw new Error('Duplicate native battle slots');
     for(const a of actors){
       if(a.slot===excluded||!(a.flags&0x80000000)||a.type===3)continue;
       this.actor(s,a.slot);
+      if(idleOnly&&phase(a)!==0)throw new Error('Original nonzero phase requires full dispatcher');
       if(phase(a)===18)a.flags=(a.flags&0xbfffffff)>>>0;
       const q=battleAnimationGate(a.phaseWord);a.phaseWord=q.word;
-      if(q.ready)this.draw(s,a,frames,sounds);
+      if(q.ready){
+        try{this.draw(s,a,frames,sounds);}
+        catch(error){throw new Error(`Original GF slot ${a.slot} GF ${a.animation} variant ${a.variant}: ${String(error)}`);}
+      }
       if(phase(a)===18&&a.flags&0x40000000){a.type=3;a.phaseWord=0;}
     }
     return {kind:'advanced',state:s,frames,sounds};

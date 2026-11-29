@@ -9,7 +9,7 @@ import {originalCombatSlots,acquireOriginalTransientSlot} from './OriginalCombat
 import type {BattleStatusEffect,BattleStatusEvent,EffectStats} from './BattleEffectPool.js';
 import type {ChapterScripts} from '../script/ChapterScripts.js';
 import type {ScriptState} from '../script/ScriptVM.js';
-import type {AnimationFrame,AnimationSound} from '../scene/Animation.js';
+import type {AnimationFrame,AnimationSound,BattleTintRegisters} from '../scene/Animation.js';
 import type {ChnaPaletteState} from '../scene/ChnaPalette.js';
 
 /** Explicit phase15 action-body context from the formal battle owner.
@@ -27,6 +27,11 @@ export interface Phase15StockContext{
  partyDirection:number;enemyDirection:number;partyAnchor:number;enemyAnchor:number;
  screenOrigin:{x:number;y:number};
  palette?:ChnaPaletteState;
+ tint?:BattleTintRegisters;
+ /** Explicit continuous GF owner. Reject action returns which
+  * cannot be retained as an idle ordinary combat bank. */
+ continuousFrames?:boolean;
+ soundBudget?:number;
  sampleInfo?:(id:number)=>{dataBytes:number};
  randomStream:Uint8Array;
  /** Explicit expanded native stock entry for phase11 as well. */
@@ -66,6 +71,26 @@ export function numericHitProfile(a:HitActor):HitActor{
  return {name,hp,maxHp,shownHp,previousHp,attack,defense,actionId,actionParameter,effectMask,evadeWord,gauge,flags,effectMarker,
    ...(statusBits===undefined?{}:{statusBits}),...(statusGuard===undefined?{}:{statusGuard}),...(mp===undefined?{}:{mp,maxMp})};
 }
+/** Retain actual GF PC, AH/AL, motion registers, frame and direction
+ * across transactions. Numeric HP/flags/type have one owner.
+ * Position-changing persistent scripts and nonzero phases need the
+ * full scheduler instead of being silently reset to an idle seed. */
+export function rebindOriginalIdleActor(previous:BattleActionActor,a:RuntimeActor):BattleActionActor{
+ if(previous.slot!==nativeCombatSlot(a)||previous.id!==a.entityId||
+    previous.home!==a.positionOffset||previous.position!==a.positionOffset||
+    previous.phaseWord>>>16||previous.targetLocks||
+    previous.flags&0x14000000||
+    previous.type!==a.entityType&&(![0,17].includes(previous.type)||![0,17].includes(a.entityType)))
+   throw new Error('Original continuous GF idle carrier mismatch');
+ if(previous.frame.tileOffsetX||previous.frame.tileOffsetY)
+   throw new Error('Original continuous idle tile displacement needs live geometry owner');
+ const q=structuredClone(previous);
+ // Numeric combat columns are authoritative; retain only the
+ // animation/action register subset outside the numeric flag mask.
+ q.hp=a.hp;q.maxHp=a.maxHp;q.type=a.entityType;
+ q.flags=((q.flags&~0x8000001c)|(a.flags&0x8000001c))>>>0;
+ return q;
+}
 export function executeOriginalStock(context:Phase15StockContext,action:ActionDefinition,source:RuntimeActor,
  target:RuntimeActor|undefined,roster:readonly RuntimeActor[],random:OriginalRandom,counters:HitCounters,area:boolean,effectBank?:Phase15EffectBank,areaSide?:'party'|'enemy'):
  {source:HitActor;hits:{target:string;result:HitResult}[];random:OriginalRandom;counters:HitCounters;execution:Phase15StockExecution;effectCommit?:Phase15EffectCommit}{
@@ -103,6 +128,8 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
  if(!targets.length)throw new Error('No original phase15 targets');
  caster.phaseWord=((caster.phaseWord&65535)|(action.animation<<16))>>>0;
  caster.target=targets[0].positionOffset;caster.actionWord=action.field06;
+ if(context.continuousFrames)
+   caster.targetActorSlot=area?(selectedSide==='party'?BATTLE_TARGET_PARTY:BATTLE_TARGET_ENEMIES):nativeCombatSlot(target!);
  const savedScreen={x:caster.screenX,y:caster.screenY};
  // 32D39..32D89 locks all eligible other actors for a serialized
  // action (80000h) or all-target action. 32E5A increments the
@@ -120,6 +147,7 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
    partyDirection:context.partyDirection,enemyDirection:context.enemyDirection,partyAnchor:context.partyAnchor,enemyAnchor:context.enemyAnchor,
    enemySlots:active.filter(a=>a.side==='enemy').map(nativeCombatSlot),
    screenOrigin:{...context.screenOrigin},palette:context.palette?structuredClone(context.palette):undefined,
+   ...(context.tint?{tint:structuredClone(context.tint)}:{}),
    numeric:{rngCursor:random.cursor,counters:{...counters},hits:[],
      profiles:active.map(a=>({slot:nativeCombatSlot(a),actor:numericHitProfile(a),formationBack:a.formationBack,
        ...(effectBank?{gaugeRate:a.gaugeRate,effectBase:effectBank.base(a.key)}:{})})),
@@ -262,6 +290,17 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
  const allowed=new Set(targets.map(nativeCombatSlot));
  if(n.hits.some(h=>h.source!==currentSlot||!allowed.has(h.target)))
    throw new Error('Original phase15 hit escaped selected target bank');
+ if(context.continuousFrames){
+   if(context.soundBudget!==undefined&&presentation.sounds.length>context.soundBudget)
+     throw new Error('Original GF sound journal budget exceeded');
+   // Validate the next idle carrier BEFORE numerical commit.
+   // 0/17 ordinary types already have an explicit commit contract.
+   for(const p of n.profiles){
+     const a=ids.get(p.slot)!,pose=done.actors.find(x=>x.slot===p.slot);
+     if(!pose)throw new Error('Original continuous GF actor lost at action return');
+     rebindOriginalIdleActor(pose,{...a,...p.actor,entityType:typeChanges.get(p.slot)??a.entityType});
+   }
+ }
  const final=n.profiles.find(p=>p.slot===currentSlot);
  if(!final)throw new Error('Original source profile lost');
  // This bounded stock transaction owns flags/variables, but not

@@ -95,7 +95,7 @@ function start(offset){
 
 import {resolvePreparedPhysicalHit,preparePhysicalAttack} from '../.lsk-check/src/core/battle/PhysicalHit.js';
 const results=[],battles=[],blocks=[];
-const equipment=process.argv[4]==='--equipment';
+const equipment=process.argv.includes('--equipment'),continuous=process.argv.includes('--continuous');
 const trials=equipment?Array.from({length:items.count},(_,id)=>items.definition(id))
  .filter(d=>d.kind==='definition'&&[13,20,40].includes(d.fields[11]))
  .filter((d,i,all)=>all.findIndex(a=>a.fields[11]===d.fields[11])===i).map(d=>({offset:0x5225,item:d})):
@@ -129,9 +129,11 @@ for(const {offset,item} of trials){
    assert.equal(lead.actionId,item.fields[11]);
  }
  const {m,b,world,initial}=start(offset);
+ if(continuous)b.enableNativeFrames();
  let physical=0,ordinary=0;
  for(let n=0;n<100&&!b.snapshot.outcome;n++){
-   b.advance(10000);const before=b.snapshot,sw=b.mapActorSweeps.length;
+   b.advance(10000);const before=b.snapshot,sw=b.mapActorSweeps.length,prior=b.nativeFrameSnapshot;
+   if(continuous)assert.equal(prior.idleUpdates,before.ticks);
    if(before.outcome)break;
    let a;
    if(before.ready.party){
@@ -146,11 +148,19 @@ for(const {offset,item} of trials){
    }else break;
    if(a.phase15?.phase===1){check(before,b.snapshot,a,sw,b);physical++;}
    else ordinary++;
+   if(continuous){
+     assert(a.phase15);
+     const next=b.nativeFrameSnapshot;
+     assert.deepEqual(next.actors,a.phase15.state.actors);
+     assert.equal(next.actionUpdates-prior.actionUpdates,a.phase15.state.frameUpdates??0);
+     assert.equal(next.idleUpdates,prior.idleUpdates);
+     assert.equal(next.actionDraws-prior.actionDraws,a.phase15.frames.length);
+   }
    b.complete();
  }
  const outcome=b.snapshot.outcome;let commit=false;
  if(outcome){const q=advanceScript(m,m.resumeBattle());if(q.kind==='end')commit=m.finish().world.kind==='advanced';}
- battles.push({offset,item:item?.id,encounter:b.snapshot.encounterId,outcome,commit,physical,ordinary});
+ battles.push({offset,item:item?.id,encounter:b.snapshot.encounterId,outcome,commit,physical,ordinary,...(continuous?{clock:{...b.nativeFrameSnapshot,actors:undefined,sounds:undefined}}:{})});
 }
 const totals={actions:results.length,party:results.filter(x=>x.source[0]==='P').length,enemy:results.filter(x=>x.source[0]==='E').length,
  frames:results.reduce((n,r)=>n+r.frames,0),callbacks:results.reduce((n,r)=>n+r.callbacks,0)};

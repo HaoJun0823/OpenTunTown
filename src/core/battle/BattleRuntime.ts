@@ -519,6 +519,7 @@ export class BattleRuntime{
       this.blocked={actor:source.key,decision,reason};return {kind:'blocked',blocked:structuredClone(this.blocked)};
     };
     if(decision.kind==='delay'||decision.kind==='retreat'){
+      if(phase15?.continuousFrames)return block('Original continuous withdrawal/delay phase not migrated');
       if(!this.ordinaryContact||decision.kind==='retreat'&&!this.retreatPlan||!this.sharedOrdinary&&!this.retreatPlan)return block('Original retreat/delay animation and state transitions not migrated');
       const b=this.catalog.encounter(this.encounterId).bindings[source.slot];
       let transition:WithdrawalTransition;
@@ -586,6 +587,7 @@ export class BattleRuntime{
       this.count++;
       return {kind:'action',action:structuredClone(this.pending)};
     }
+    if(phase15?.continuousFrames)return block('Original continuous stock phase not migrated');
     if(this.sharedOrdinary&&numericArea||!this.sharedOrdinary&&this.sceneId===222&&this.encounterId===4&&source.entityId===558&&decision.group==='second'&&
       item.id===23&&item.name==='流星雨'&&action.id===31&&action.flags===0xb0080008&&action.basePower===6&&action.animation===15){
       // @355CA strips the low word; @356DA sets ABCD without a mod5

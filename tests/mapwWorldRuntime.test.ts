@@ -1254,6 +1254,29 @@ describe('Native CHNA five-slot party and presentation services',()=>{
    const vm=new ChnaWorldSession(rt,start,ch,initial,{player,party:p,controls:{control:4},...(evacuation?{camera:{x:0,y:0}}:{})});
    return {vm,s:start,initial,p};
  }
+ it('keeps a continuous native GF clock on the formal battle owner without allowing numeric action mixing',()=>{
+   const {vm}=combatFixture([0x1f,77,1,0x46,0x48,0x4040]);
+   vm.run();const b=vm.beginBattle({...combatResources(),partyBattleAnimations:new Map([[1,1]])});
+   b.enableNativeFrames();const initial=b.nativeFrameSnapshot!,initialCursor=b.snapshot.rngCursor;
+   expect(initial.actors.length).toBe(2);expect(initial.idleUpdates).toBe(0);
+   expect(b.advance(1)).toBe(1);const current=b.nativeFrameSnapshot!;
+   expect(current.idleUpdates).toBe(1);expect(current.idleDraws).toBe(2);
+   expect(current.actors.map(a=>a.cursor?.steps)).toEqual(initial.actors.map(a=>(a.cursor?.steps??0)+1));
+   expect(b.mapActorSweeps.map(s=>[s.clock,s.rngBefore,s.rngAfter])).toEqual([['idle',initialCursor,initialCursor]]);
+   expect(()=>b.attack('E0')).toThrow();expect(()=>b.enemy()).toThrow();
+   b.enableNativeFrames();expect(b.nativeFrameSnapshot).toEqual(current);
+   const f=combatFixture([0x1f,77,1,0x46,0x48,0x4040]);f.vm.run();
+   const late=f.vm.beginBattle({...combatResources(),partyBattleAnimations:new Map([[1,1]])});
+   late.advance(1);expect(()=>late.enableNativeFrames()).toThrow();
+ });
+ it('does not commit idle GF progress when the same global frame MAPW service fails',()=>{
+   const {vm}=combatFixture([0x1f,77,1,0x46,0x48,0x4040],false,undefined,false,false,3,1,[17,42,1]);
+   vm.run();const b=vm.beginBattle({...combatResources(),partyBattleAnimations:new Map([[1,1]])});
+   b.enableNativeFrames();
+   const before=b.snapshot,clock=b.nativeFrameSnapshot,overlays=b.mapActorOverlays();
+   expect(()=>b.advance(1)).toThrow();expect(b.snapshot).toEqual(before);
+   expect(b.nativeFrameSnapshot).toEqual(clock);expect(b.mapActorOverlays()).toEqual(overlays);expect(b.mapActorSweeps).toEqual([]);
+ });
  it('owns a generic original battle, runs actual 46/48 and commits growth/learning/flags only at @@',()=>{
    const {vm,s,initial,p}=combatFixture([0x1f,77,1,0x1c,7,1,0x56,7,0x46,0x48,0x0b,42,1,0x4040]);
    expect(vm.run().kind).toBe('battle');expect(()=>vm.resumeBattle()).toThrow();

@@ -267,3 +267,19 @@ ref242原ORC1 10次phase1实际胜利、265更新690帧，
 179/185部分执行、6仅解码，252原入口/63关系，
 非完整函数数或全游戏完成率。详见 MIGRATION-124.md
 及 engine/COMPLETION_STATUS.md。
+
+
+## Batch 125 连续GF owner与战后画面因果验证
+
+同自然入口旧558 MAPW更新两历史hash一致，原串行
+823更新的差异仅11 mask2保留actor。31C75 phase0/
+31E71共享idle GF，连续bank跨phase1/11/15，1CC4B
+低HP variant切换重置PC，idle/action RNG journal。
+47固定原动作战果全提交、66物理动作六诊断胜利。
+自然连续10动作、558 idle/259 action、817 MAPW
+逐次回放及11保留槽恢复精确，隔离idle-only反事实
+重建旧post-victory hash；新两旧RGBA仍不相等，
+不声称DOS差分。自然逻辑1532帧/187提交通过。
+786核心、1024依赖零违规；257地址/68关系，
+179 P/6 D不变。完整并发/时序/战斗渲染仍待迁移。
+详见 MIGRATION-125.md。

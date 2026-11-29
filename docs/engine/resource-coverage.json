@@ -539,7 +539,7 @@
     "295 hidden-lead header seeds are not applicable to field-input probes, not failures or successes.",
     "Full IDA function inventory, DOS differential, complete semantic contracts and browser battle verification pending."
   ],
-  "latest_partial_review_batch": 125,
+  "latest_partial_review_batch": 126,
   "batch114": {
     "scope": "Batch114 entity lifecycle cluster. Fixed original-resource diagnostics and synthetic boundary cases; no native DOS differential or new campaign progress.",
     "baseline_commit": "aa44faf016afd242189fb89a60e55ff1a9b306ea",
@@ -3397,6 +3397,246 @@
       "Continuous mode explicitly bounded to ordinary idle home positions. Unsupported stock/withdrawal branches blocked rather than silently falling back. Existing numeric compatibility remains separately selectable.",
       "Both legacy render hashes remain unmatched by native route; independent replay and idle-only counterfactual explain the postbattle state difference, not DOS equivalence.",
       "No full campaign, full IDA function registry, DOS differential or browser combat E2E. Standard Vite/Vitest blocked. Six decoded-only CHNA entries unchanged."
+    ]
+  },
+  "batch126": {
+    "schema_version": 1,
+    "baseline_commit": "9f4911c0a56368105fc4662207deb41bda4c7cfb",
+    "native_sha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+    "scope": "Continuous phase16 countdown/animation/ordinary return at 3362A. 30D6F prefix only, not complete phase10 or main scheduler.",
+    "phase16": {
+      "trials": 48,
+      "completed": 27,
+      "direct_phase10_blocked": 18,
+      "return_path_reaction_blocked": 3,
+      "committed_delay_updates": 1497,
+      "return_rng_draws": 27
+    },
+    "continuous_fixed": {
+      "requests": 47,
+      "committed": 47,
+      "phase1": 131,
+      "phase11": 16,
+      "phase15": 5,
+      "other": 0
+    },
+    "continuous_physical": {
+      "totals": {
+        "actions": 31,
+        "party": 23,
+        "enemy": 8,
+        "frames": 2501,
+        "callbacks": 961
+      },
+      "battles": [
+        {
+          "offset": 14410,
+          "encounter": 1,
+          "outcome": 2,
+          "commit": true,
+          "physical": 7,
+          "ordinary": 0,
+          "clock": {
+            "idleUpdates": 392,
+            "idleDraws": 261,
+            "actionUpdates": 179,
+            "actionDraws": 457,
+            "delayFrames": 0,
+            "delayReturns": []
+          }
+        },
+        {
+          "offset": 19553,
+          "encounter": 2,
+          "outcome": 2,
+          "commit": true,
+          "physical": 12,
+          "ordinary": 0,
+          "clock": {
+            "idleUpdates": 726,
+            "idleDraws": 599,
+            "actionUpdates": 391,
+            "actionDraws": 1022,
+            "delayFrames": 0,
+            "delayReturns": []
+          }
+        },
+        {
+          "offset": 21029,
+          "encounter": 2,
+          "outcome": 2,
+          "commit": true,
+          "physical": 12,
+          "ordinary": 0,
+          "clock": {
+            "idleUpdates": 726,
+            "idleDraws": 599,
+            "actionUpdates": 391,
+            "actionDraws": 1022,
+            "delayFrames": 0,
+            "delayReturns": []
+          }
+        }
+      ]
+    },
+    "continuous_equipment": {
+      "totals": {
+        "actions": 35,
+        "party": 26,
+        "enemy": 9,
+        "frames": 2907,
+        "callbacks": 1144
+      },
+      "battles": [
+        {
+          "offset": 21029,
+          "item": 150,
+          "encounter": 2,
+          "outcome": 2,
+          "commit": true,
+          "physical": 13,
+          "ordinary": 1,
+          "clock": {
+            "idleUpdates": 765,
+            "idleDraws": 628,
+            "actionUpdates": 432,
+            "actionDraws": 1047,
+            "delayFrames": 0,
+            "delayReturns": [],
+            "tint": [
+              55,
+              55,
+              71,
+              128,
+              128,
+              128
+            ]
+          }
+        },
+        {
+          "offset": 21029,
+          "item": 151,
+          "encounter": 2,
+          "outcome": 2,
+          "commit": true,
+          "physical": 12,
+          "ordinary": 0,
+          "clock": {
+            "idleUpdates": 726,
+            "idleDraws": 599,
+            "actionUpdates": 391,
+            "actionDraws": 1022,
+            "delayFrames": 0,
+            "delayReturns": []
+          }
+        },
+        {
+          "offset": 21029,
+          "item": 268,
+          "encounter": 2,
+          "outcome": 2,
+          "commit": true,
+          "physical": 10,
+          "ordinary": 0,
+          "clock": {
+            "idleUpdates": 559,
+            "idleDraws": 464,
+            "actionUpdates": 337,
+            "actionDraws": 868,
+            "delayFrames": 0,
+            "delayReturns": []
+          }
+        }
+      ]
+    },
+    "phase15_formal": {
+      "actions": 11,
+      "battles": [
+        {
+          "offset": 14410,
+          "encounter": 1,
+          "attempted": 3,
+          "executed": 3,
+          "ordinary": 1,
+          "outcome": 2,
+          "commit": true,
+          "errors": []
+        },
+        {
+          "offset": 19553,
+          "encounter": 2,
+          "attempted": 4,
+          "executed": 4,
+          "ordinary": 3,
+          "outcome": 2,
+          "commit": true,
+          "errors": []
+        },
+        {
+          "offset": 21029,
+          "encounter": 2,
+          "attempted": 4,
+          "executed": 4,
+          "ordinary": 3,
+          "outcome": 2,
+          "commit": true,
+          "errors": []
+        }
+      ]
+    },
+    "phase11": {
+      "counts": {
+        "selection-blocked": 1,
+        "unreferenced": 4,
+        "end": 67
+      },
+      "totals": {
+        "actions": 72,
+        "frames": 2606,
+        "callbacks": 1635,
+        "hits": 81,
+        "mp": 6,
+        "allocated": 15
+      }
+    },
+    "legacy_fixed": {
+      "requests": 47,
+      "committed": 47
+    },
+    "legacy_withdrawal": {
+      "skills": 3,
+      "committed": 3,
+      "scope": "Prior numeric projection, not native phase10"
+    },
+    "core_tests": 790,
+    "architecture": {
+      "imports": 1027,
+      "violations": 0
+    },
+    "opcode_routes": {
+      "CHNA": {
+        "partial": 113,
+        "decoded": 6
+      },
+      "MAPW_LIVE": {
+        "partial": 33
+      },
+      "MAPW_PACKED": {
+        "partial": 33
+      }
+    },
+    "native_registry": {
+      "known_entry_addresses": 261,
+      "documented_dependencies": 74,
+      "full_ida_function_registry": "not_available"
+    },
+    "player_build": true,
+    "browser_retested": false,
+    "natural_campaign_retested": false,
+    "remaining": [
+      "30D6F mod63==2 branch and actual continuous phase10 require shared path owner, including distinct anchor and reward semantics.",
+      "Other 30D6F callsites and saved-animation latch writer, full nonzero phase dispatch and death/effect/interruption still partial.",
+      "No full campaign, DOS differential, full IDA export, browser battle E2E; Vite/Vitest environment blocked. Six decoded-only CHNA entries unchanged."
     ]
   }
 }

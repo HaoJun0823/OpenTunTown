@@ -1,0 +1,5630 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "9f4911c0a56368105fc4662207deb41bda4c7cfb",
+  "native_sha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+  "scope": "Continuous phase16 countdown/animation/ordinary return at 3362A. 30D6F prefix only, not complete phase10 or main scheduler.",
+  "phase16": {
+    "trials": 48,
+    "completed": 27,
+    "direct_phase10_blocked": 18,
+    "return_path_reaction_blocked": 3,
+    "committed_delay_updates": 1497,
+    "return_rng_draws": 27,
+    "results": [
+      {
+        "skill": 251,
+        "cursor": 5052,
+        "encounter": 108,
+        "finished": false,
+        "reason": "Error: Original 30D6F path reaction requires phase10 path owner",
+        "blockedAt": {
+          "tick": 67,
+          "rng": 5108,
+          "delay": 1,
+          "nextReturnDraw": {
+            "cursor": 5108,
+            "word": 2156957840,
+            "divisor": 63,
+            "remainder": 2,
+            "nextCursor": 5112
+          }
+        },
+        "history": [
+          {
+            "tick": 18,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          },
+          {
+            "tick": 18,
+            "source": "E0",
+            "target": "E0",
+            "withdrawal": {
+              "kind": "delay",
+              "gaugeBefore": 999,
+              "gaugeAfter": 999,
+              "remainingUpdates": 50,
+              "phase": 16,
+              "animationVariant": 4
+            },
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5088,
+                  "word": 0,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5092
+                }
+              ],
+              "nextCursor": 5092,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            }
+          },
+          {
+            "tick": 50,
+            "source": "E1",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5092,
+                  "word": 3711798016,
+                  "divisor": 10,
+                  "remainder": 6,
+                  "nextCursor": 5096
+                }
+              ],
+              "nextCursor": 5096,
+              "trace": [
+                "35524 stock check 6 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          }
+        ],
+        "delays": [],
+        "clock": {
+          "idleUpdates": 67,
+          "actionUpdates": 88,
+          "delayFrames": 49
+        },
+        "rng": 5108
+      },
+      {
+        "skill": 251,
+        "cursor": 5056,
+        "encounter": 108,
+        "finished": false,
+        "reason": "Original continuous retreat path phase not migrated",
+        "history": [
+          {
+            "tick": 8,
+            "source": "E2",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5088,
+                  "word": 0,
+                  "divisor": 10,
+                  "remainder": 0,
+                  "nextCursor": 5092
+                },
+                {
+                  "cursor": 5092,
+                  "word": 3711798016,
+                  "divisor": 10,
+                  "remainder": 6,
+                  "nextCursor": 5096
+                }
+              ],
+              "nextCursor": 5096,
+              "trace": [
+                "35524 stock check 0 <= 0",
+                "3553F second group preference 6 < 0",
+                "35607 first: no available stock",
+                "35607 second: no available stock",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 20,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          }
+        ],
+        "delays": [],
+        "clock": {
+          "idleUpdates": 20,
+          "actionUpdates": 102,
+          "delayFrames": 0
+        },
+        "rng": 5112
+      },
+      {
+        "skill": 251,
+        "cursor": 5060,
+        "encounter": 108,
+        "finished": false,
+        "reason": "Original continuous retreat path phase not migrated",
+        "history": [
+          {
+            "tick": 5,
+            "source": "E1",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5092,
+                  "word": 3711798016,
+                  "divisor": 10,
+                  "remainder": 6,
+                  "nextCursor": 5096
+                }
+              ],
+              "nextCursor": 5096,
+              "trace": [
+                "35524 stock check 6 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 13,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          }
+        ],
+        "delays": [],
+        "clock": {
+          "idleUpdates": 13,
+          "actionUpdates": 88,
+          "delayFrames": 0
+        },
+        "rng": 5112
+      },
+      {
+        "skill": 251,
+        "cursor": 5064,
+        "encounter": 108,
+        "finished": false,
+        "reason": "Original continuous retreat path phase not migrated",
+        "history": [
+          {
+            "tick": 4,
+            "source": "E2",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5096,
+                  "word": 956302970,
+                  "divisor": 10,
+                  "remainder": 0,
+                  "nextCursor": 5100
+                },
+                {
+                  "cursor": 5100,
+                  "word": 113891645,
+                  "divisor": 10,
+                  "remainder": 5,
+                  "nextCursor": 5104
+                }
+              ],
+              "nextCursor": 5104,
+              "trace": [
+                "35524 stock check 0 <= 0",
+                "3553F second group preference 5 < 0",
+                "35607 first: no available stock",
+                "35607 second: no available stock",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 6,
+            "source": "E0",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5112,
+                  "word": 2232353018,
+                  "divisor": 10,
+                  "remainder": 8,
+                  "nextCursor": 5116
+                }
+              ],
+              "nextCursor": 5116,
+              "trace": [
+                "35524 stock check 8 <= 5",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 23,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          }
+        ],
+        "delays": [],
+        "clock": {
+          "idleUpdates": 23,
+          "actionUpdates": 176,
+          "delayFrames": 0
+        },
+        "rng": 5132
+      },
+      {
+        "skill": 251,
+        "cursor": 5068,
+        "encounter": 108,
+        "finished": true,
+        "history": [
+          {
+            "tick": 2,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          },
+          {
+            "tick": 2,
+            "source": "E0",
+            "target": "E0",
+            "withdrawal": {
+              "kind": "delay",
+              "gaugeBefore": 999,
+              "gaugeAfter": 999,
+              "remainingUpdates": 50,
+              "phase": 16,
+              "animationVariant": 4
+            },
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5104,
+                  "word": 2417128704,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5108
+                }
+              ],
+              "nextCursor": 5108,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            }
+          },
+          {
+            "tick": 3,
+            "source": "E1",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5108,
+                  "word": 2156957840,
+                  "divisor": 10,
+                  "remainder": 0,
+                  "nextCursor": 5112
+                },
+                {
+                  "cursor": 5112,
+                  "word": 2232353018,
+                  "divisor": 10,
+                  "remainder": 8,
+                  "nextCursor": 5116
+                }
+              ],
+              "nextCursor": 5116,
+              "trace": [
+                "35524 stock check 0 <= 0",
+                "3553F second group preference 8 < 0",
+                "35607 first: no available stock",
+                "35607 second: no available stock",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 31,
+            "source": "E2",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5128,
+                  "word": 2341507216,
+                  "divisor": 10,
+                  "remainder": 6,
+                  "nextCursor": 5132
+                }
+              ],
+              "nextCursor": 5132,
+              "trace": [
+                "35524 stock check 6 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          }
+        ],
+        "delays": [
+          {
+            "key": "E0",
+            "slot": 8,
+            "tick": 2,
+            "gauge": 999,
+            "idleDraws": 4,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5104,
+                  "word": 2417128704,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5108
+                }
+              ],
+              "nextCursor": 5108,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            },
+            "return": {
+              "plan": {
+                "registers": {
+                  "savedAnimation": 0,
+                  "animationWord": 133476,
+                  "targetLocks": 0,
+                  "flags": 3221225472,
+                  "gauge": 499
+                },
+                "kind": "idle",
+                "draws": [
+                  {
+                    "cursor": 5144,
+                    "word": 16416768,
+                    "divisor": 63,
+                    "remainder": 39,
+                    "nextCursor": 5148
+                  }
+                ],
+                "nextCursor": 5148
+              },
+              "tick": 52,
+              "gauge": 503,
+              "draws": 62
+            }
+          }
+        ],
+        "clock": {
+          "idleUpdates": 52,
+          "actionUpdates": 141,
+          "delayFrames": 50
+        },
+        "rng": 5148
+      },
+      {
+        "skill": 251,
+        "cursor": 5072,
+        "encounter": 108,
+        "finished": true,
+        "history": [
+          {
+            "tick": 3,
+            "source": "E0",
+            "target": "P2",
+            "phase": 11,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5104,
+                  "word": 2417128704,
+                  "divisor": 10,
+                  "remainder": 4,
+                  "nextCursor": 5108
+                },
+                {
+                  "cursor": 5108,
+                  "word": 2156957840,
+                  "divisor": 10,
+                  "remainder": 0,
+                  "nextCursor": 5112
+                },
+                {
+                  "cursor": 5112,
+                  "word": 2232353018,
+                  "divisor": 3,
+                  "remainder": 2,
+                  "nextCursor": 5116
+                }
+              ],
+              "nextCursor": 5116,
+              "trace": [
+                "35524 stock check 4 <= 5",
+                "3553F second group preference 0 < 0",
+                "35607 first: mod3=2; first nonzero slot 0",
+                "355A4 first: item 267, 2 -> 1"
+              ],
+              "kind": "stock",
+              "group": "first",
+              "index": 0,
+              "itemId": 267,
+              "before": 2,
+              "after": 1
+            },
+            "status": {
+              "kind": "periodic-hit",
+              "selector": 9,
+              "roll": 0,
+              "applied": false,
+              "power": 10,
+              "actionParameter": 15
+            }
+          },
+          {
+            "tick": 19,
+            "source": "E1",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5128,
+                  "word": 2341507216,
+                  "divisor": 10,
+                  "remainder": 6,
+                  "nextCursor": 5132
+                }
+              ],
+              "nextCursor": 5132,
+              "trace": [
+                "35524 stock check 6 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 25,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          },
+          {
+            "tick": 25,
+            "source": "E0",
+            "target": "E0",
+            "withdrawal": {
+              "kind": "delay",
+              "gaugeBefore": 999,
+              "gaugeAfter": 999,
+              "remainingUpdates": 50,
+              "phase": 16,
+              "animationVariant": 4
+            },
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5148,
+                  "word": 2425386357,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5152
+                }
+              ],
+              "nextCursor": 5152,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            }
+          },
+          {
+            "tick": 39,
+            "source": "E2",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5152,
+                  "word": 3146354832,
+                  "divisor": 10,
+                  "remainder": 2,
+                  "nextCursor": 5156
+                }
+              ],
+              "nextCursor": 5156,
+              "trace": [
+                "35524 stock check 2 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          }
+        ],
+        "delays": [
+          {
+            "key": "E0",
+            "slot": 8,
+            "tick": 25,
+            "gauge": 999,
+            "idleDraws": 25,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5148,
+                  "word": 2425386357,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5152
+                }
+              ],
+              "nextCursor": 5152,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            },
+            "return": {
+              "plan": {
+                "registers": {
+                  "savedAnimation": 0,
+                  "animationWord": 133476,
+                  "targetLocks": 0,
+                  "flags": 2147483648,
+                  "gauge": 499
+                },
+                "kind": "idle",
+                "draws": [
+                  {
+                    "cursor": 5168,
+                    "word": 95811971,
+                    "divisor": 63,
+                    "remainder": 59,
+                    "nextCursor": 5172
+                  }
+                ],
+                "nextCursor": 5172
+              },
+              "tick": 75,
+              "gauge": 503,
+              "draws": 61
+            }
+          }
+        ],
+        "clock": {
+          "idleUpdates": 75,
+          "actionUpdates": 157,
+          "delayFrames": 50
+        },
+        "rng": 5172
+      },
+      {
+        "skill": 251,
+        "cursor": 5076,
+        "encounter": 108,
+        "finished": false,
+        "reason": "Original continuous retreat path phase not migrated",
+        "history": [
+          {
+            "tick": 1,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          }
+        ],
+        "delays": [],
+        "clock": {
+          "idleUpdates": 1,
+          "actionUpdates": 49,
+          "delayFrames": 0
+        },
+        "rng": 5112
+      },
+      {
+        "skill": 251,
+        "cursor": 5080,
+        "encounter": 108,
+        "finished": true,
+        "history": [
+          {
+            "tick": 5,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          },
+          {
+            "tick": 5,
+            "source": "E0",
+            "target": "E0",
+            "withdrawal": {
+              "kind": "delay",
+              "gaugeBefore": 999,
+              "gaugeAfter": 999,
+              "remainingUpdates": 50,
+              "phase": 16,
+              "animationVariant": 4
+            },
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5116,
+                  "word": 147,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5120
+                }
+              ],
+              "nextCursor": 5120,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            }
+          },
+          {
+            "tick": 34,
+            "source": "E2",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5120,
+                  "word": 2425383659,
+                  "divisor": 10,
+                  "remainder": 9,
+                  "nextCursor": 5124
+                }
+              ],
+              "nextCursor": 5124,
+              "trace": [
+                "35524 stock check 9 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          }
+        ],
+        "delays": [
+          {
+            "key": "E0",
+            "slot": 8,
+            "tick": 5,
+            "gauge": 999,
+            "idleDraws": 7,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5116,
+                  "word": 147,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5120
+                }
+              ],
+              "nextCursor": 5120,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            },
+            "return": {
+              "plan": {
+                "registers": {
+                  "savedAnimation": 0,
+                  "animationWord": 133476,
+                  "targetLocks": 0,
+                  "flags": 2147483648,
+                  "gauge": 499
+                },
+                "kind": "idle",
+                "draws": [
+                  {
+                    "cursor": 5136,
+                    "word": 80184064,
+                    "divisor": 63,
+                    "remainder": 58,
+                    "nextCursor": 5140
+                  }
+                ],
+                "nextCursor": 5140
+              },
+              "tick": 55,
+              "gauge": 503,
+              "draws": 61
+            }
+          }
+        ],
+        "clock": {
+          "idleUpdates": 55,
+          "actionUpdates": 102,
+          "delayFrames": 50
+        },
+        "rng": 5140
+      },
+      {
+        "skill": 251,
+        "cursor": 5084,
+        "encounter": 108,
+        "finished": false,
+        "reason": "Original continuous retreat path phase not migrated",
+        "history": [
+          {
+            "tick": 6,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          }
+        ],
+        "delays": [],
+        "clock": {
+          "idleUpdates": 6,
+          "actionUpdates": 49,
+          "delayFrames": 0
+        },
+        "rng": 5120
+      },
+      {
+        "skill": 251,
+        "cursor": 5088,
+        "encounter": 108,
+        "finished": true,
+        "history": [
+          {
+            "tick": 18,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          },
+          {
+            "tick": 18,
+            "source": "E0",
+            "target": "E0",
+            "withdrawal": {
+              "kind": "delay",
+              "gaugeBefore": 999,
+              "gaugeAfter": 999,
+              "remainingUpdates": 50,
+              "phase": 16,
+              "animationVariant": 4
+            },
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5124,
+                  "word": 2419554192,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5128
+                }
+              ],
+              "nextCursor": 5128,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            }
+          },
+          {
+            "tick": 66,
+            "source": "E1",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5128,
+                  "word": 2341507216,
+                  "divisor": 10,
+                  "remainder": 6,
+                  "nextCursor": 5132
+                }
+              ],
+              "nextCursor": 5132,
+              "trace": [
+                "35524 stock check 6 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          }
+        ],
+        "delays": [
+          {
+            "key": "E0",
+            "slot": 8,
+            "tick": 18,
+            "gauge": 999,
+            "idleDraws": 19,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5124,
+                  "word": 2419554192,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5128
+                }
+              ],
+              "nextCursor": 5128,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            },
+            "return": {
+              "plan": {
+                "registers": {
+                  "savedAnimation": 0,
+                  "animationWord": 133476,
+                  "targetLocks": 0,
+                  "flags": 2147483648,
+                  "gauge": 499
+                },
+                "kind": "idle",
+                "draws": [
+                  {
+                    "cursor": 5144,
+                    "word": 16416768,
+                    "divisor": 63,
+                    "remainder": 39,
+                    "nextCursor": 5148
+                  }
+                ],
+                "nextCursor": 5148
+              },
+              "tick": 68,
+              "gauge": 503,
+              "draws": 61
+            }
+          }
+        ],
+        "clock": {
+          "idleUpdates": 68,
+          "actionUpdates": 88,
+          "delayFrames": 50
+        },
+        "rng": 5148
+      },
+      {
+        "skill": 251,
+        "cursor": 5092,
+        "encounter": 108,
+        "finished": true,
+        "history": [
+          {
+            "tick": 5,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          },
+          {
+            "tick": 5,
+            "source": "E0",
+            "target": "E0",
+            "withdrawal": {
+              "kind": "delay",
+              "gaugeBefore": 999,
+              "gaugeAfter": 999,
+              "remainingUpdates": 50,
+              "phase": 16,
+              "animationVariant": 4
+            },
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5128,
+                  "word": 2341507216,
+                  "divisor": 3,
+                  "remainder": 1,
+                  "nextCursor": 5132
+                }
+              ],
+              "nextCursor": 5132,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 1: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            }
+          }
+        ],
+        "delays": [
+          {
+            "key": "E0",
+            "slot": 8,
+            "tick": 5,
+            "gauge": 999,
+            "idleDraws": 7,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5128,
+                  "word": 2341507216,
+                  "divisor": 3,
+                  "remainder": 1,
+                  "nextCursor": 5132
+                }
+              ],
+              "nextCursor": 5132,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 1: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            },
+            "return": {
+              "plan": {
+                "registers": {
+                  "savedAnimation": 0,
+                  "animationWord": 133476,
+                  "targetLocks": 0,
+                  "flags": 2147483648,
+                  "gauge": 499
+                },
+                "kind": "idle",
+                "draws": [
+                  {
+                    "cursor": 5132,
+                    "word": 96221627,
+                    "divisor": 63,
+                    "remainder": 26,
+                    "nextCursor": 5136
+                  }
+                ],
+                "nextCursor": 5136
+              },
+              "tick": 55,
+              "gauge": 503,
+              "draws": 60
+            }
+          }
+        ],
+        "clock": {
+          "idleUpdates": 55,
+          "actionUpdates": 49,
+          "delayFrames": 50
+        },
+        "rng": 5136
+      },
+      {
+        "skill": 251,
+        "cursor": 5096,
+        "encounter": 108,
+        "finished": true,
+        "history": [
+          {
+            "tick": 1,
+            "source": "E2",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5128,
+                  "word": 2341507216,
+                  "divisor": 10,
+                  "remainder": 6,
+                  "nextCursor": 5132
+                }
+              ],
+              "nextCursor": 5132,
+              "trace": [
+                "35524 stock check 6 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 17,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          },
+          {
+            "tick": 17,
+            "source": "E0",
+            "target": "E0",
+            "withdrawal": {
+              "kind": "delay",
+              "gaugeBefore": 999,
+              "gaugeAfter": 999,
+              "remainingUpdates": 50,
+              "phase": 16,
+              "animationVariant": 4
+            },
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5148,
+                  "word": 2425386357,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5152
+                }
+              ],
+              "nextCursor": 5152,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            }
+          }
+        ],
+        "delays": [
+          {
+            "key": "E0",
+            "slot": 8,
+            "tick": 17,
+            "gauge": 999,
+            "idleDraws": 19,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5148,
+                  "word": 2425386357,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5152
+                }
+              ],
+              "nextCursor": 5152,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            },
+            "return": {
+              "plan": {
+                "registers": {
+                  "savedAnimation": 0,
+                  "animationWord": 133476,
+                  "targetLocks": 0,
+                  "flags": 2147483648,
+                  "gauge": 499
+                },
+                "kind": "idle",
+                "draws": [
+                  {
+                    "cursor": 5152,
+                    "word": 3146354832,
+                    "divisor": 63,
+                    "remainder": 12,
+                    "nextCursor": 5156
+                  }
+                ],
+                "nextCursor": 5156
+              },
+              "tick": 67,
+              "gauge": 503,
+              "draws": 61
+            }
+          }
+        ],
+        "clock": {
+          "idleUpdates": 67,
+          "actionUpdates": 102,
+          "delayFrames": 50
+        },
+        "rng": 5156
+      },
+      {
+        "skill": 251,
+        "cursor": 5100,
+        "encounter": 108,
+        "finished": true,
+        "history": [
+          {
+            "tick": 1,
+            "source": "E1",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5132,
+                  "word": 96221627,
+                  "divisor": 10,
+                  "remainder": 7,
+                  "nextCursor": 5136
+                }
+              ],
+              "nextCursor": 5136,
+              "trace": [
+                "35524 stock check 7 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 18,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          },
+          {
+            "tick": 18,
+            "source": "E0",
+            "target": "E0",
+            "withdrawal": {
+              "kind": "delay",
+              "gaugeBefore": 999,
+              "gaugeAfter": 999,
+              "remainingUpdates": 50,
+              "phase": 16,
+              "animationVariant": 4
+            },
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5152,
+                  "word": 3146354832,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5156
+                }
+              ],
+              "nextCursor": 5156,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            }
+          }
+        ],
+        "delays": [
+          {
+            "key": "E0",
+            "slot": 8,
+            "tick": 18,
+            "gauge": 999,
+            "idleDraws": 23,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5152,
+                  "word": 3146354832,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5156
+                }
+              ],
+              "nextCursor": 5156,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            },
+            "return": {
+              "plan": {
+                "registers": {
+                  "savedAnimation": 0,
+                  "animationWord": 133476,
+                  "targetLocks": 0,
+                  "flags": 2147483648,
+                  "gauge": 499
+                },
+                "kind": "idle",
+                "draws": [
+                  {
+                    "cursor": 5156,
+                    "word": 375865,
+                    "divisor": 63,
+                    "remainder": 7,
+                    "nextCursor": 5160
+                  }
+                ],
+                "nextCursor": 5160
+              },
+              "tick": 68,
+              "gauge": 503,
+              "draws": 60
+            }
+          }
+        ],
+        "clock": {
+          "idleUpdates": 68,
+          "actionUpdates": 88,
+          "delayFrames": 50
+        },
+        "rng": 5160
+      },
+      {
+        "skill": 251,
+        "cursor": 5104,
+        "encounter": 108,
+        "finished": true,
+        "history": [
+          {
+            "tick": 1,
+            "source": "E0",
+            "target": "P2",
+            "phase": 11,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5136,
+                  "word": 80184064,
+                  "divisor": 10,
+                  "remainder": 4,
+                  "nextCursor": 5140
+                },
+                {
+                  "cursor": 5140,
+                  "word": 68328,
+                  "divisor": 10,
+                  "remainder": 8,
+                  "nextCursor": 5144
+                },
+                {
+                  "cursor": 5144,
+                  "word": 16416768,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5148
+                }
+              ],
+              "nextCursor": 5148,
+              "trace": [
+                "35524 stock check 4 <= 5",
+                "3553F second group preference 8 < 0",
+                "35607 first: mod3=0; first nonzero slot 0",
+                "355A4 first: item 267, 2 -> 1"
+              ],
+              "kind": "stock",
+              "group": "first",
+              "index": 0,
+              "itemId": 267,
+              "before": 2,
+              "after": 1
+            },
+            "status": {
+              "kind": "periodic-hit",
+              "selector": 9,
+              "roll": 1,
+              "applied": true,
+              "power": 10,
+              "actionParameter": 15,
+              "repeats": 2,
+              "interval": 227
+            }
+          },
+          {
+            "tick": 15,
+            "source": "E2",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5164,
+                  "word": 3339190277,
+                  "divisor": 10,
+                  "remainder": 7,
+                  "nextCursor": 5168
+                }
+              ],
+              "nextCursor": 5168,
+              "trace": [
+                "35524 stock check 7 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 18,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          },
+          {
+            "tick": 18,
+            "source": "E0",
+            "target": "E0",
+            "withdrawal": {
+              "kind": "delay",
+              "gaugeBefore": 999,
+              "gaugeAfter": 999,
+              "remainingUpdates": 50,
+              "phase": 16,
+              "animationVariant": 4
+            },
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5184,
+                  "word": 375865,
+                  "divisor": 3,
+                  "remainder": 1,
+                  "nextCursor": 5188
+                }
+              ],
+              "nextCursor": 5188,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 1: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            }
+          }
+        ],
+        "delays": [
+          {
+            "key": "E0",
+            "slot": 8,
+            "tick": 18,
+            "gauge": 999,
+            "idleDraws": 21,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5184,
+                  "word": 375865,
+                  "divisor": 3,
+                  "remainder": 1,
+                  "nextCursor": 5188
+                }
+              ],
+              "nextCursor": 5188,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 1: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            },
+            "return": {
+              "plan": {
+                "registers": {
+                  "savedAnimation": 0,
+                  "animationWord": 133476,
+                  "targetLocks": 0,
+                  "flags": 2147483648,
+                  "gauge": 499
+                },
+                "kind": "idle",
+                "draws": [
+                  {
+                    "cursor": 5188,
+                    "word": 3892637571,
+                    "divisor": 63,
+                    "remainder": 60,
+                    "nextCursor": 5192
+                  }
+                ],
+                "nextCursor": 5192
+              },
+              "tick": 68,
+              "gauge": 503,
+              "draws": 62
+            }
+          }
+        ],
+        "clock": {
+          "idleUpdates": 68,
+          "actionUpdates": 118,
+          "delayFrames": 50
+        },
+        "rng": 5192
+      },
+      {
+        "skill": 251,
+        "cursor": 5108,
+        "encounter": 108,
+        "finished": true,
+        "history": [
+          {
+            "tick": 1,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          },
+          {
+            "tick": 1,
+            "source": "E0",
+            "target": "E0",
+            "withdrawal": {
+              "kind": "delay",
+              "gaugeBefore": 999,
+              "gaugeAfter": 999,
+              "remainingUpdates": 50,
+              "phase": 16,
+              "animationVariant": 4
+            },
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5144,
+                  "word": 16416768,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5148
+                }
+              ],
+              "nextCursor": 5148,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            }
+          },
+          {
+            "tick": 9,
+            "source": "E1",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5148,
+                  "word": 2425386357,
+                  "divisor": 10,
+                  "remainder": 7,
+                  "nextCursor": 5152
+                }
+              ],
+              "nextCursor": 5152,
+              "trace": [
+                "35524 stock check 7 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          }
+        ],
+        "delays": [
+          {
+            "key": "E0",
+            "slot": 8,
+            "tick": 1,
+            "gauge": 999,
+            "idleDraws": 4,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5144,
+                  "word": 16416768,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5148
+                }
+              ],
+              "nextCursor": 5148,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            },
+            "return": {
+              "plan": {
+                "registers": {
+                  "savedAnimation": 0,
+                  "animationWord": 133476,
+                  "targetLocks": 0,
+                  "flags": 2147483648,
+                  "gauge": 499
+                },
+                "kind": "idle",
+                "draws": [
+                  {
+                    "cursor": 5164,
+                    "word": 3339190277,
+                    "divisor": 63,
+                    "remainder": 17,
+                    "nextCursor": 5168
+                  }
+                ],
+                "nextCursor": 5168
+              },
+              "tick": 51,
+              "gauge": 503,
+              "draws": 61
+            }
+          }
+        ],
+        "clock": {
+          "idleUpdates": 51,
+          "actionUpdates": 88,
+          "delayFrames": 50
+        },
+        "rng": 5168
+      },
+      {
+        "skill": 251,
+        "cursor": 5112,
+        "encounter": 108,
+        "finished": false,
+        "reason": "Original continuous retreat path phase not migrated",
+        "history": [
+          {
+            "tick": 12,
+            "source": "E0",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5144,
+                  "word": 16416768,
+                  "divisor": 10,
+                  "remainder": 8,
+                  "nextCursor": 5148
+                }
+              ],
+              "nextCursor": 5148,
+              "trace": [
+                "35524 stock check 8 <= 5",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 12,
+            "source": "E2",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5160,
+                  "word": 3210314627,
+                  "divisor": 10,
+                  "remainder": 7,
+                  "nextCursor": 5164
+                }
+              ],
+              "nextCursor": 5164,
+              "trace": [
+                "35524 stock check 7 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 20,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          }
+        ],
+        "delays": [],
+        "clock": {
+          "idleUpdates": 20,
+          "actionUpdates": 176,
+          "delayFrames": 0
+        },
+        "rng": 5180
+      },
+      {
+        "skill": 279,
+        "cursor": 5052,
+        "encounter": 108,
+        "finished": false,
+        "reason": "Error: Original 30D6F path reaction requires phase10 path owner",
+        "blockedAt": {
+          "tick": 67,
+          "rng": 5108,
+          "delay": 1,
+          "nextReturnDraw": {
+            "cursor": 5108,
+            "word": 2156957840,
+            "divisor": 63,
+            "remainder": 2,
+            "nextCursor": 5112
+          }
+        },
+        "history": [
+          {
+            "tick": 18,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          },
+          {
+            "tick": 18,
+            "source": "E0",
+            "target": "E0",
+            "withdrawal": {
+              "kind": "delay",
+              "gaugeBefore": 999,
+              "gaugeAfter": 999,
+              "remainingUpdates": 50,
+              "phase": 16,
+              "animationVariant": 4
+            },
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5088,
+                  "word": 0,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5092
+                }
+              ],
+              "nextCursor": 5092,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            }
+          },
+          {
+            "tick": 50,
+            "source": "E1",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5092,
+                  "word": 3711798016,
+                  "divisor": 10,
+                  "remainder": 6,
+                  "nextCursor": 5096
+                }
+              ],
+              "nextCursor": 5096,
+              "trace": [
+                "35524 stock check 6 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          }
+        ],
+        "delays": [],
+        "clock": {
+          "idleUpdates": 67,
+          "actionUpdates": 88,
+          "delayFrames": 49
+        },
+        "rng": 5108
+      },
+      {
+        "skill": 279,
+        "cursor": 5056,
+        "encounter": 108,
+        "finished": false,
+        "reason": "Original continuous retreat path phase not migrated",
+        "history": [
+          {
+            "tick": 8,
+            "source": "E2",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5088,
+                  "word": 0,
+                  "divisor": 10,
+                  "remainder": 0,
+                  "nextCursor": 5092
+                },
+                {
+                  "cursor": 5092,
+                  "word": 3711798016,
+                  "divisor": 10,
+                  "remainder": 6,
+                  "nextCursor": 5096
+                }
+              ],
+              "nextCursor": 5096,
+              "trace": [
+                "35524 stock check 0 <= 0",
+                "3553F second group preference 6 < 0",
+                "35607 first: no available stock",
+                "35607 second: no available stock",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 20,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          }
+        ],
+        "delays": [],
+        "clock": {
+          "idleUpdates": 20,
+          "actionUpdates": 102,
+          "delayFrames": 0
+        },
+        "rng": 5112
+      },
+      {
+        "skill": 279,
+        "cursor": 5060,
+        "encounter": 108,
+        "finished": false,
+        "reason": "Original continuous retreat path phase not migrated",
+        "history": [
+          {
+            "tick": 5,
+            "source": "E1",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5092,
+                  "word": 3711798016,
+                  "divisor": 10,
+                  "remainder": 6,
+                  "nextCursor": 5096
+                }
+              ],
+              "nextCursor": 5096,
+              "trace": [
+                "35524 stock check 6 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 13,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          }
+        ],
+        "delays": [],
+        "clock": {
+          "idleUpdates": 13,
+          "actionUpdates": 88,
+          "delayFrames": 0
+        },
+        "rng": 5112
+      },
+      {
+        "skill": 279,
+        "cursor": 5064,
+        "encounter": 108,
+        "finished": false,
+        "reason": "Original continuous retreat path phase not migrated",
+        "history": [
+          {
+            "tick": 4,
+            "source": "E2",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5096,
+                  "word": 956302970,
+                  "divisor": 10,
+                  "remainder": 0,
+                  "nextCursor": 5100
+                },
+                {
+                  "cursor": 5100,
+                  "word": 113891645,
+                  "divisor": 10,
+                  "remainder": 5,
+                  "nextCursor": 5104
+                }
+              ],
+              "nextCursor": 5104,
+              "trace": [
+                "35524 stock check 0 <= 0",
+                "3553F second group preference 5 < 0",
+                "35607 first: no available stock",
+                "35607 second: no available stock",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 6,
+            "source": "E0",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5112,
+                  "word": 2232353018,
+                  "divisor": 10,
+                  "remainder": 8,
+                  "nextCursor": 5116
+                }
+              ],
+              "nextCursor": 5116,
+              "trace": [
+                "35524 stock check 8 <= 5",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 23,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          }
+        ],
+        "delays": [],
+        "clock": {
+          "idleUpdates": 23,
+          "actionUpdates": 176,
+          "delayFrames": 0
+        },
+        "rng": 5132
+      },
+      {
+        "skill": 279,
+        "cursor": 5068,
+        "encounter": 108,
+        "finished": true,
+        "history": [
+          {
+            "tick": 2,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          },
+          {
+            "tick": 2,
+            "source": "E0",
+            "target": "E0",
+            "withdrawal": {
+              "kind": "delay",
+              "gaugeBefore": 999,
+              "gaugeAfter": 999,
+              "remainingUpdates": 50,
+              "phase": 16,
+              "animationVariant": 4
+            },
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5104,
+                  "word": 2417128704,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5108
+                }
+              ],
+              "nextCursor": 5108,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            }
+          },
+          {
+            "tick": 3,
+            "source": "E1",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5108,
+                  "word": 2156957840,
+                  "divisor": 10,
+                  "remainder": 0,
+                  "nextCursor": 5112
+                },
+                {
+                  "cursor": 5112,
+                  "word": 2232353018,
+                  "divisor": 10,
+                  "remainder": 8,
+                  "nextCursor": 5116
+                }
+              ],
+              "nextCursor": 5116,
+              "trace": [
+                "35524 stock check 0 <= 0",
+                "3553F second group preference 8 < 0",
+                "35607 first: no available stock",
+                "35607 second: no available stock",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 31,
+            "source": "E2",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5128,
+                  "word": 2341507216,
+                  "divisor": 10,
+                  "remainder": 6,
+                  "nextCursor": 5132
+                }
+              ],
+              "nextCursor": 5132,
+              "trace": [
+                "35524 stock check 6 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          }
+        ],
+        "delays": [
+          {
+            "key": "E0",
+            "slot": 8,
+            "tick": 2,
+            "gauge": 999,
+            "idleDraws": 4,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5104,
+                  "word": 2417128704,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5108
+                }
+              ],
+              "nextCursor": 5108,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            },
+            "return": {
+              "plan": {
+                "registers": {
+                  "savedAnimation": 0,
+                  "animationWord": 133476,
+                  "targetLocks": 0,
+                  "flags": 3221225472,
+                  "gauge": 499
+                },
+                "kind": "idle",
+                "draws": [
+                  {
+                    "cursor": 5144,
+                    "word": 16416768,
+                    "divisor": 63,
+                    "remainder": 39,
+                    "nextCursor": 5148
+                  }
+                ],
+                "nextCursor": 5148
+              },
+              "tick": 52,
+              "gauge": 503,
+              "draws": 62
+            }
+          }
+        ],
+        "clock": {
+          "idleUpdates": 52,
+          "actionUpdates": 141,
+          "delayFrames": 50
+        },
+        "rng": 5148
+      },
+      {
+        "skill": 279,
+        "cursor": 5072,
+        "encounter": 108,
+        "finished": true,
+        "history": [
+          {
+            "tick": 3,
+            "source": "E0",
+            "target": "P2",
+            "phase": 11,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5104,
+                  "word": 2417128704,
+                  "divisor": 10,
+                  "remainder": 4,
+                  "nextCursor": 5108
+                },
+                {
+                  "cursor": 5108,
+                  "word": 2156957840,
+                  "divisor": 10,
+                  "remainder": 0,
+                  "nextCursor": 5112
+                },
+                {
+                  "cursor": 5112,
+                  "word": 2232353018,
+                  "divisor": 3,
+                  "remainder": 2,
+                  "nextCursor": 5116
+                }
+              ],
+              "nextCursor": 5116,
+              "trace": [
+                "35524 stock check 4 <= 5",
+                "3553F second group preference 0 < 0",
+                "35607 first: mod3=2; first nonzero slot 0",
+                "355A4 first: item 267, 2 -> 1"
+              ],
+              "kind": "stock",
+              "group": "first",
+              "index": 0,
+              "itemId": 267,
+              "before": 2,
+              "after": 1
+            },
+            "status": {
+              "kind": "periodic-hit",
+              "selector": 9,
+              "roll": 0,
+              "applied": false,
+              "power": 10,
+              "actionParameter": 15
+            }
+          },
+          {
+            "tick": 19,
+            "source": "E1",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5128,
+                  "word": 2341507216,
+                  "divisor": 10,
+                  "remainder": 6,
+                  "nextCursor": 5132
+                }
+              ],
+              "nextCursor": 5132,
+              "trace": [
+                "35524 stock check 6 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 25,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          },
+          {
+            "tick": 25,
+            "source": "E0",
+            "target": "E0",
+            "withdrawal": {
+              "kind": "delay",
+              "gaugeBefore": 999,
+              "gaugeAfter": 999,
+              "remainingUpdates": 50,
+              "phase": 16,
+              "animationVariant": 4
+            },
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5148,
+                  "word": 2425386357,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5152
+                }
+              ],
+              "nextCursor": 5152,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            }
+          },
+          {
+            "tick": 39,
+            "source": "E2",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5152,
+                  "word": 3146354832,
+                  "divisor": 10,
+                  "remainder": 2,
+                  "nextCursor": 5156
+                }
+              ],
+              "nextCursor": 5156,
+              "trace": [
+                "35524 stock check 2 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          }
+        ],
+        "delays": [
+          {
+            "key": "E0",
+            "slot": 8,
+            "tick": 25,
+            "gauge": 999,
+            "idleDraws": 25,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5148,
+                  "word": 2425386357,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5152
+                }
+              ],
+              "nextCursor": 5152,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            },
+            "return": {
+              "plan": {
+                "registers": {
+                  "savedAnimation": 0,
+                  "animationWord": 133476,
+                  "targetLocks": 0,
+                  "flags": 2147483648,
+                  "gauge": 499
+                },
+                "kind": "idle",
+                "draws": [
+                  {
+                    "cursor": 5168,
+                    "word": 95811971,
+                    "divisor": 63,
+                    "remainder": 59,
+                    "nextCursor": 5172
+                  }
+                ],
+                "nextCursor": 5172
+              },
+              "tick": 75,
+              "gauge": 503,
+              "draws": 61
+            }
+          }
+        ],
+        "clock": {
+          "idleUpdates": 75,
+          "actionUpdates": 157,
+          "delayFrames": 50
+        },
+        "rng": 5172
+      },
+      {
+        "skill": 279,
+        "cursor": 5076,
+        "encounter": 108,
+        "finished": false,
+        "reason": "Original continuous retreat path phase not migrated",
+        "history": [
+          {
+            "tick": 1,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          }
+        ],
+        "delays": [],
+        "clock": {
+          "idleUpdates": 1,
+          "actionUpdates": 49,
+          "delayFrames": 0
+        },
+        "rng": 5112
+      },
+      {
+        "skill": 279,
+        "cursor": 5080,
+        "encounter": 108,
+        "finished": true,
+        "history": [
+          {
+            "tick": 5,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          },
+          {
+            "tick": 5,
+            "source": "E0",
+            "target": "E0",
+            "withdrawal": {
+              "kind": "delay",
+              "gaugeBefore": 999,
+              "gaugeAfter": 999,
+              "remainingUpdates": 50,
+              "phase": 16,
+              "animationVariant": 4
+            },
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5116,
+                  "word": 147,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5120
+                }
+              ],
+              "nextCursor": 5120,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            }
+          },
+          {
+            "tick": 34,
+            "source": "E2",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5120,
+                  "word": 2425383659,
+                  "divisor": 10,
+                  "remainder": 9,
+                  "nextCursor": 5124
+                }
+              ],
+              "nextCursor": 5124,
+              "trace": [
+                "35524 stock check 9 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          }
+        ],
+        "delays": [
+          {
+            "key": "E0",
+            "slot": 8,
+            "tick": 5,
+            "gauge": 999,
+            "idleDraws": 7,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5116,
+                  "word": 147,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5120
+                }
+              ],
+              "nextCursor": 5120,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            },
+            "return": {
+              "plan": {
+                "registers": {
+                  "savedAnimation": 0,
+                  "animationWord": 133476,
+                  "targetLocks": 0,
+                  "flags": 2147483648,
+                  "gauge": 499
+                },
+                "kind": "idle",
+                "draws": [
+                  {
+                    "cursor": 5136,
+                    "word": 80184064,
+                    "divisor": 63,
+                    "remainder": 58,
+                    "nextCursor": 5140
+                  }
+                ],
+                "nextCursor": 5140
+              },
+              "tick": 55,
+              "gauge": 503,
+              "draws": 61
+            }
+          }
+        ],
+        "clock": {
+          "idleUpdates": 55,
+          "actionUpdates": 102,
+          "delayFrames": 50
+        },
+        "rng": 5140
+      },
+      {
+        "skill": 279,
+        "cursor": 5084,
+        "encounter": 108,
+        "finished": false,
+        "reason": "Original continuous retreat path phase not migrated",
+        "history": [
+          {
+            "tick": 6,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          }
+        ],
+        "delays": [],
+        "clock": {
+          "idleUpdates": 6,
+          "actionUpdates": 49,
+          "delayFrames": 0
+        },
+        "rng": 5120
+      },
+      {
+        "skill": 279,
+        "cursor": 5088,
+        "encounter": 108,
+        "finished": true,
+        "history": [
+          {
+            "tick": 18,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          },
+          {
+            "tick": 18,
+            "source": "E0",
+            "target": "E0",
+            "withdrawal": {
+              "kind": "delay",
+              "gaugeBefore": 999,
+              "gaugeAfter": 999,
+              "remainingUpdates": 50,
+              "phase": 16,
+              "animationVariant": 4
+            },
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5124,
+                  "word": 2419554192,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5128
+                }
+              ],
+              "nextCursor": 5128,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            }
+          },
+          {
+            "tick": 66,
+            "source": "E1",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5128,
+                  "word": 2341507216,
+                  "divisor": 10,
+                  "remainder": 6,
+                  "nextCursor": 5132
+                }
+              ],
+              "nextCursor": 5132,
+              "trace": [
+                "35524 stock check 6 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          }
+        ],
+        "delays": [
+          {
+            "key": "E0",
+            "slot": 8,
+            "tick": 18,
+            "gauge": 999,
+            "idleDraws": 19,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5124,
+                  "word": 2419554192,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5128
+                }
+              ],
+              "nextCursor": 5128,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            },
+            "return": {
+              "plan": {
+                "registers": {
+                  "savedAnimation": 0,
+                  "animationWord": 133476,
+                  "targetLocks": 0,
+                  "flags": 2147483648,
+                  "gauge": 499
+                },
+                "kind": "idle",
+                "draws": [
+                  {
+                    "cursor": 5144,
+                    "word": 16416768,
+                    "divisor": 63,
+                    "remainder": 39,
+                    "nextCursor": 5148
+                  }
+                ],
+                "nextCursor": 5148
+              },
+              "tick": 68,
+              "gauge": 503,
+              "draws": 61
+            }
+          }
+        ],
+        "clock": {
+          "idleUpdates": 68,
+          "actionUpdates": 88,
+          "delayFrames": 50
+        },
+        "rng": 5148
+      },
+      {
+        "skill": 279,
+        "cursor": 5092,
+        "encounter": 108,
+        "finished": true,
+        "history": [
+          {
+            "tick": 5,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          },
+          {
+            "tick": 5,
+            "source": "E0",
+            "target": "E0",
+            "withdrawal": {
+              "kind": "delay",
+              "gaugeBefore": 999,
+              "gaugeAfter": 999,
+              "remainingUpdates": 50,
+              "phase": 16,
+              "animationVariant": 4
+            },
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5128,
+                  "word": 2341507216,
+                  "divisor": 3,
+                  "remainder": 1,
+                  "nextCursor": 5132
+                }
+              ],
+              "nextCursor": 5132,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 1: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            }
+          }
+        ],
+        "delays": [
+          {
+            "key": "E0",
+            "slot": 8,
+            "tick": 5,
+            "gauge": 999,
+            "idleDraws": 7,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5128,
+                  "word": 2341507216,
+                  "divisor": 3,
+                  "remainder": 1,
+                  "nextCursor": 5132
+                }
+              ],
+              "nextCursor": 5132,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 1: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            },
+            "return": {
+              "plan": {
+                "registers": {
+                  "savedAnimation": 0,
+                  "animationWord": 133476,
+                  "targetLocks": 0,
+                  "flags": 2147483648,
+                  "gauge": 499
+                },
+                "kind": "idle",
+                "draws": [
+                  {
+                    "cursor": 5132,
+                    "word": 96221627,
+                    "divisor": 63,
+                    "remainder": 26,
+                    "nextCursor": 5136
+                  }
+                ],
+                "nextCursor": 5136
+              },
+              "tick": 55,
+              "gauge": 503,
+              "draws": 60
+            }
+          }
+        ],
+        "clock": {
+          "idleUpdates": 55,
+          "actionUpdates": 49,
+          "delayFrames": 50
+        },
+        "rng": 5136
+      },
+      {
+        "skill": 279,
+        "cursor": 5096,
+        "encounter": 108,
+        "finished": true,
+        "history": [
+          {
+            "tick": 1,
+            "source": "E2",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5128,
+                  "word": 2341507216,
+                  "divisor": 10,
+                  "remainder": 6,
+                  "nextCursor": 5132
+                }
+              ],
+              "nextCursor": 5132,
+              "trace": [
+                "35524 stock check 6 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 17,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          },
+          {
+            "tick": 17,
+            "source": "E0",
+            "target": "E0",
+            "withdrawal": {
+              "kind": "delay",
+              "gaugeBefore": 999,
+              "gaugeAfter": 999,
+              "remainingUpdates": 50,
+              "phase": 16,
+              "animationVariant": 4
+            },
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5148,
+                  "word": 2425386357,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5152
+                }
+              ],
+              "nextCursor": 5152,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            }
+          }
+        ],
+        "delays": [
+          {
+            "key": "E0",
+            "slot": 8,
+            "tick": 17,
+            "gauge": 999,
+            "idleDraws": 19,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5148,
+                  "word": 2425386357,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5152
+                }
+              ],
+              "nextCursor": 5152,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            },
+            "return": {
+              "plan": {
+                "registers": {
+                  "savedAnimation": 0,
+                  "animationWord": 133476,
+                  "targetLocks": 0,
+                  "flags": 2147483648,
+                  "gauge": 499
+                },
+                "kind": "idle",
+                "draws": [
+                  {
+                    "cursor": 5152,
+                    "word": 3146354832,
+                    "divisor": 63,
+                    "remainder": 12,
+                    "nextCursor": 5156
+                  }
+                ],
+                "nextCursor": 5156
+              },
+              "tick": 67,
+              "gauge": 503,
+              "draws": 61
+            }
+          }
+        ],
+        "clock": {
+          "idleUpdates": 67,
+          "actionUpdates": 102,
+          "delayFrames": 50
+        },
+        "rng": 5156
+      },
+      {
+        "skill": 279,
+        "cursor": 5100,
+        "encounter": 108,
+        "finished": true,
+        "history": [
+          {
+            "tick": 1,
+            "source": "E1",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5132,
+                  "word": 96221627,
+                  "divisor": 10,
+                  "remainder": 7,
+                  "nextCursor": 5136
+                }
+              ],
+              "nextCursor": 5136,
+              "trace": [
+                "35524 stock check 7 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 18,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          },
+          {
+            "tick": 18,
+            "source": "E0",
+            "target": "E0",
+            "withdrawal": {
+              "kind": "delay",
+              "gaugeBefore": 999,
+              "gaugeAfter": 999,
+              "remainingUpdates": 50,
+              "phase": 16,
+              "animationVariant": 4
+            },
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5152,
+                  "word": 3146354832,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5156
+                }
+              ],
+              "nextCursor": 5156,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            }
+          }
+        ],
+        "delays": [
+          {
+            "key": "E0",
+            "slot": 8,
+            "tick": 18,
+            "gauge": 999,
+            "idleDraws": 23,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5152,
+                  "word": 3146354832,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5156
+                }
+              ],
+              "nextCursor": 5156,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            },
+            "return": {
+              "plan": {
+                "registers": {
+                  "savedAnimation": 0,
+                  "animationWord": 133476,
+                  "targetLocks": 0,
+                  "flags": 2147483648,
+                  "gauge": 499
+                },
+                "kind": "idle",
+                "draws": [
+                  {
+                    "cursor": 5156,
+                    "word": 375865,
+                    "divisor": 63,
+                    "remainder": 7,
+                    "nextCursor": 5160
+                  }
+                ],
+                "nextCursor": 5160
+              },
+              "tick": 68,
+              "gauge": 503,
+              "draws": 60
+            }
+          }
+        ],
+        "clock": {
+          "idleUpdates": 68,
+          "actionUpdates": 88,
+          "delayFrames": 50
+        },
+        "rng": 5160
+      },
+      {
+        "skill": 279,
+        "cursor": 5104,
+        "encounter": 108,
+        "finished": true,
+        "history": [
+          {
+            "tick": 1,
+            "source": "E0",
+            "target": "P2",
+            "phase": 11,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5136,
+                  "word": 80184064,
+                  "divisor": 10,
+                  "remainder": 4,
+                  "nextCursor": 5140
+                },
+                {
+                  "cursor": 5140,
+                  "word": 68328,
+                  "divisor": 10,
+                  "remainder": 8,
+                  "nextCursor": 5144
+                },
+                {
+                  "cursor": 5144,
+                  "word": 16416768,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5148
+                }
+              ],
+              "nextCursor": 5148,
+              "trace": [
+                "35524 stock check 4 <= 5",
+                "3553F second group preference 8 < 0",
+                "35607 first: mod3=0; first nonzero slot 0",
+                "355A4 first: item 267, 2 -> 1"
+              ],
+              "kind": "stock",
+              "group": "first",
+              "index": 0,
+              "itemId": 267,
+              "before": 2,
+              "after": 1
+            },
+            "status": {
+              "kind": "periodic-hit",
+              "selector": 9,
+              "roll": 1,
+              "applied": true,
+              "power": 10,
+              "actionParameter": 15,
+              "repeats": 2,
+              "interval": 227
+            }
+          },
+          {
+            "tick": 15,
+            "source": "E2",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5164,
+                  "word": 3339190277,
+                  "divisor": 10,
+                  "remainder": 7,
+                  "nextCursor": 5168
+                }
+              ],
+              "nextCursor": 5168,
+              "trace": [
+                "35524 stock check 7 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 18,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          },
+          {
+            "tick": 18,
+            "source": "E0",
+            "target": "E0",
+            "withdrawal": {
+              "kind": "delay",
+              "gaugeBefore": 999,
+              "gaugeAfter": 999,
+              "remainingUpdates": 50,
+              "phase": 16,
+              "animationVariant": 4
+            },
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5184,
+                  "word": 375865,
+                  "divisor": 3,
+                  "remainder": 1,
+                  "nextCursor": 5188
+                }
+              ],
+              "nextCursor": 5188,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 1: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            }
+          }
+        ],
+        "delays": [
+          {
+            "key": "E0",
+            "slot": 8,
+            "tick": 18,
+            "gauge": 999,
+            "idleDraws": 21,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5184,
+                  "word": 375865,
+                  "divisor": 3,
+                  "remainder": 1,
+                  "nextCursor": 5188
+                }
+              ],
+              "nextCursor": 5188,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 1: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            },
+            "return": {
+              "plan": {
+                "registers": {
+                  "savedAnimation": 0,
+                  "animationWord": 133476,
+                  "targetLocks": 0,
+                  "flags": 2147483648,
+                  "gauge": 499
+                },
+                "kind": "idle",
+                "draws": [
+                  {
+                    "cursor": 5188,
+                    "word": 3892637571,
+                    "divisor": 63,
+                    "remainder": 60,
+                    "nextCursor": 5192
+                  }
+                ],
+                "nextCursor": 5192
+              },
+              "tick": 68,
+              "gauge": 503,
+              "draws": 62
+            }
+          }
+        ],
+        "clock": {
+          "idleUpdates": 68,
+          "actionUpdates": 118,
+          "delayFrames": 50
+        },
+        "rng": 5192
+      },
+      {
+        "skill": 279,
+        "cursor": 5108,
+        "encounter": 108,
+        "finished": true,
+        "history": [
+          {
+            "tick": 1,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          },
+          {
+            "tick": 1,
+            "source": "E0",
+            "target": "E0",
+            "withdrawal": {
+              "kind": "delay",
+              "gaugeBefore": 999,
+              "gaugeAfter": 999,
+              "remainingUpdates": 50,
+              "phase": 16,
+              "animationVariant": 4
+            },
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5144,
+                  "word": 16416768,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5148
+                }
+              ],
+              "nextCursor": 5148,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            }
+          },
+          {
+            "tick": 9,
+            "source": "E1",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5148,
+                  "word": 2425386357,
+                  "divisor": 10,
+                  "remainder": 7,
+                  "nextCursor": 5152
+                }
+              ],
+              "nextCursor": 5152,
+              "trace": [
+                "35524 stock check 7 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          }
+        ],
+        "delays": [
+          {
+            "key": "E0",
+            "slot": 8,
+            "tick": 1,
+            "gauge": 999,
+            "idleDraws": 4,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5144,
+                  "word": 16416768,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5148
+                }
+              ],
+              "nextCursor": 5148,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            },
+            "return": {
+              "plan": {
+                "registers": {
+                  "savedAnimation": 0,
+                  "animationWord": 133476,
+                  "targetLocks": 0,
+                  "flags": 2147483648,
+                  "gauge": 499
+                },
+                "kind": "idle",
+                "draws": [
+                  {
+                    "cursor": 5164,
+                    "word": 3339190277,
+                    "divisor": 63,
+                    "remainder": 17,
+                    "nextCursor": 5168
+                  }
+                ],
+                "nextCursor": 5168
+              },
+              "tick": 51,
+              "gauge": 503,
+              "draws": 61
+            }
+          }
+        ],
+        "clock": {
+          "idleUpdates": 51,
+          "actionUpdates": 88,
+          "delayFrames": 50
+        },
+        "rng": 5168
+      },
+      {
+        "skill": 279,
+        "cursor": 5112,
+        "encounter": 108,
+        "finished": false,
+        "reason": "Original continuous retreat path phase not migrated",
+        "history": [
+          {
+            "tick": 12,
+            "source": "E0",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5144,
+                  "word": 16416768,
+                  "divisor": 10,
+                  "remainder": 8,
+                  "nextCursor": 5148
+                }
+              ],
+              "nextCursor": 5148,
+              "trace": [
+                "35524 stock check 8 <= 5",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 12,
+            "source": "E2",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5160,
+                  "word": 3210314627,
+                  "divisor": 10,
+                  "remainder": 7,
+                  "nextCursor": 5164
+                }
+              ],
+              "nextCursor": 5164,
+              "trace": [
+                "35524 stock check 7 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 20,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          }
+        ],
+        "delays": [],
+        "clock": {
+          "idleUpdates": 20,
+          "actionUpdates": 176,
+          "delayFrames": 0
+        },
+        "rng": 5180
+      },
+      {
+        "skill": 290,
+        "cursor": 5052,
+        "encounter": 108,
+        "finished": false,
+        "reason": "Error: Original 30D6F path reaction requires phase10 path owner",
+        "blockedAt": {
+          "tick": 67,
+          "rng": 5108,
+          "delay": 1,
+          "nextReturnDraw": {
+            "cursor": 5108,
+            "word": 2156957840,
+            "divisor": 63,
+            "remainder": 2,
+            "nextCursor": 5112
+          }
+        },
+        "history": [
+          {
+            "tick": 18,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          },
+          {
+            "tick": 18,
+            "source": "E0",
+            "target": "E0",
+            "withdrawal": {
+              "kind": "delay",
+              "gaugeBefore": 999,
+              "gaugeAfter": 999,
+              "remainingUpdates": 50,
+              "phase": 16,
+              "animationVariant": 4
+            },
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5088,
+                  "word": 0,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5092
+                }
+              ],
+              "nextCursor": 5092,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            }
+          },
+          {
+            "tick": 50,
+            "source": "E1",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5092,
+                  "word": 3711798016,
+                  "divisor": 10,
+                  "remainder": 6,
+                  "nextCursor": 5096
+                }
+              ],
+              "nextCursor": 5096,
+              "trace": [
+                "35524 stock check 6 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          }
+        ],
+        "delays": [],
+        "clock": {
+          "idleUpdates": 67,
+          "actionUpdates": 55,
+          "delayFrames": 49
+        },
+        "rng": 5108
+      },
+      {
+        "skill": 290,
+        "cursor": 5056,
+        "encounter": 108,
+        "finished": false,
+        "reason": "Original continuous retreat path phase not migrated",
+        "history": [
+          {
+            "tick": 8,
+            "source": "E2",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5088,
+                  "word": 0,
+                  "divisor": 10,
+                  "remainder": 0,
+                  "nextCursor": 5092
+                },
+                {
+                  "cursor": 5092,
+                  "word": 3711798016,
+                  "divisor": 10,
+                  "remainder": 6,
+                  "nextCursor": 5096
+                }
+              ],
+              "nextCursor": 5096,
+              "trace": [
+                "35524 stock check 0 <= 0",
+                "3553F second group preference 6 < 0",
+                "35607 first: no available stock",
+                "35607 second: no available stock",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 20,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          }
+        ],
+        "delays": [],
+        "clock": {
+          "idleUpdates": 20,
+          "actionUpdates": 69,
+          "delayFrames": 0
+        },
+        "rng": 5112
+      },
+      {
+        "skill": 290,
+        "cursor": 5060,
+        "encounter": 108,
+        "finished": false,
+        "reason": "Original continuous retreat path phase not migrated",
+        "history": [
+          {
+            "tick": 5,
+            "source": "E1",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5092,
+                  "word": 3711798016,
+                  "divisor": 10,
+                  "remainder": 6,
+                  "nextCursor": 5096
+                }
+              ],
+              "nextCursor": 5096,
+              "trace": [
+                "35524 stock check 6 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 13,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          }
+        ],
+        "delays": [],
+        "clock": {
+          "idleUpdates": 13,
+          "actionUpdates": 55,
+          "delayFrames": 0
+        },
+        "rng": 5112
+      },
+      {
+        "skill": 290,
+        "cursor": 5064,
+        "encounter": 108,
+        "finished": false,
+        "reason": "Original continuous retreat path phase not migrated",
+        "history": [
+          {
+            "tick": 4,
+            "source": "E2",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5096,
+                  "word": 956302970,
+                  "divisor": 10,
+                  "remainder": 0,
+                  "nextCursor": 5100
+                },
+                {
+                  "cursor": 5100,
+                  "word": 113891645,
+                  "divisor": 10,
+                  "remainder": 5,
+                  "nextCursor": 5104
+                }
+              ],
+              "nextCursor": 5104,
+              "trace": [
+                "35524 stock check 0 <= 0",
+                "3553F second group preference 5 < 0",
+                "35607 first: no available stock",
+                "35607 second: no available stock",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 6,
+            "source": "E0",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5112,
+                  "word": 2232353018,
+                  "divisor": 10,
+                  "remainder": 8,
+                  "nextCursor": 5116
+                }
+              ],
+              "nextCursor": 5116,
+              "trace": [
+                "35524 stock check 8 <= 5",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 23,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          }
+        ],
+        "delays": [],
+        "clock": {
+          "idleUpdates": 23,
+          "actionUpdates": 143,
+          "delayFrames": 0
+        },
+        "rng": 5132
+      },
+      {
+        "skill": 290,
+        "cursor": 5068,
+        "encounter": 108,
+        "finished": true,
+        "history": [
+          {
+            "tick": 2,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          },
+          {
+            "tick": 2,
+            "source": "E0",
+            "target": "E0",
+            "withdrawal": {
+              "kind": "delay",
+              "gaugeBefore": 999,
+              "gaugeAfter": 999,
+              "remainingUpdates": 50,
+              "phase": 16,
+              "animationVariant": 4
+            },
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5104,
+                  "word": 2417128704,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5108
+                }
+              ],
+              "nextCursor": 5108,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            }
+          },
+          {
+            "tick": 3,
+            "source": "E1",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5108,
+                  "word": 2156957840,
+                  "divisor": 10,
+                  "remainder": 0,
+                  "nextCursor": 5112
+                },
+                {
+                  "cursor": 5112,
+                  "word": 2232353018,
+                  "divisor": 10,
+                  "remainder": 8,
+                  "nextCursor": 5116
+                }
+              ],
+              "nextCursor": 5116,
+              "trace": [
+                "35524 stock check 0 <= 0",
+                "3553F second group preference 8 < 0",
+                "35607 first: no available stock",
+                "35607 second: no available stock",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 31,
+            "source": "E2",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5128,
+                  "word": 2341507216,
+                  "divisor": 10,
+                  "remainder": 6,
+                  "nextCursor": 5132
+                }
+              ],
+              "nextCursor": 5132,
+              "trace": [
+                "35524 stock check 6 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          }
+        ],
+        "delays": [
+          {
+            "key": "E0",
+            "slot": 8,
+            "tick": 2,
+            "gauge": 999,
+            "idleDraws": 4,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5104,
+                  "word": 2417128704,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5108
+                }
+              ],
+              "nextCursor": 5108,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            },
+            "return": {
+              "plan": {
+                "registers": {
+                  "savedAnimation": 0,
+                  "animationWord": 133476,
+                  "targetLocks": 0,
+                  "flags": 3221225472,
+                  "gauge": 499
+                },
+                "kind": "idle",
+                "draws": [
+                  {
+                    "cursor": 5144,
+                    "word": 16416768,
+                    "divisor": 63,
+                    "remainder": 39,
+                    "nextCursor": 5148
+                  }
+                ],
+                "nextCursor": 5148
+              },
+              "tick": 52,
+              "gauge": 503,
+              "draws": 62
+            }
+          }
+        ],
+        "clock": {
+          "idleUpdates": 52,
+          "actionUpdates": 108,
+          "delayFrames": 50
+        },
+        "rng": 5148
+      },
+      {
+        "skill": 290,
+        "cursor": 5072,
+        "encounter": 108,
+        "finished": true,
+        "history": [
+          {
+            "tick": 3,
+            "source": "E0",
+            "target": "P2",
+            "phase": 11,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5104,
+                  "word": 2417128704,
+                  "divisor": 10,
+                  "remainder": 4,
+                  "nextCursor": 5108
+                },
+                {
+                  "cursor": 5108,
+                  "word": 2156957840,
+                  "divisor": 10,
+                  "remainder": 0,
+                  "nextCursor": 5112
+                },
+                {
+                  "cursor": 5112,
+                  "word": 2232353018,
+                  "divisor": 3,
+                  "remainder": 2,
+                  "nextCursor": 5116
+                }
+              ],
+              "nextCursor": 5116,
+              "trace": [
+                "35524 stock check 4 <= 5",
+                "3553F second group preference 0 < 0",
+                "35607 first: mod3=2; first nonzero slot 0",
+                "355A4 first: item 267, 2 -> 1"
+              ],
+              "kind": "stock",
+              "group": "first",
+              "index": 0,
+              "itemId": 267,
+              "before": 2,
+              "after": 1
+            },
+            "status": {
+              "kind": "periodic-hit",
+              "selector": 9,
+              "roll": 0,
+              "applied": false,
+              "power": 10,
+              "actionParameter": 15
+            }
+          },
+          {
+            "tick": 19,
+            "source": "E1",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5128,
+                  "word": 2341507216,
+                  "divisor": 10,
+                  "remainder": 6,
+                  "nextCursor": 5132
+                }
+              ],
+              "nextCursor": 5132,
+              "trace": [
+                "35524 stock check 6 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 25,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          },
+          {
+            "tick": 25,
+            "source": "E0",
+            "target": "E0",
+            "withdrawal": {
+              "kind": "delay",
+              "gaugeBefore": 999,
+              "gaugeAfter": 999,
+              "remainingUpdates": 50,
+              "phase": 16,
+              "animationVariant": 4
+            },
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5148,
+                  "word": 2425386357,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5152
+                }
+              ],
+              "nextCursor": 5152,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            }
+          },
+          {
+            "tick": 39,
+            "source": "E2",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5152,
+                  "word": 3146354832,
+                  "divisor": 10,
+                  "remainder": 2,
+                  "nextCursor": 5156
+                }
+              ],
+              "nextCursor": 5156,
+              "trace": [
+                "35524 stock check 2 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          }
+        ],
+        "delays": [
+          {
+            "key": "E0",
+            "slot": 8,
+            "tick": 25,
+            "gauge": 999,
+            "idleDraws": 25,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5148,
+                  "word": 2425386357,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5152
+                }
+              ],
+              "nextCursor": 5152,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            },
+            "return": {
+              "plan": {
+                "registers": {
+                  "savedAnimation": 0,
+                  "animationWord": 133476,
+                  "targetLocks": 0,
+                  "flags": 2147483648,
+                  "gauge": 499
+                },
+                "kind": "idle",
+                "draws": [
+                  {
+                    "cursor": 5168,
+                    "word": 95811971,
+                    "divisor": 63,
+                    "remainder": 59,
+                    "nextCursor": 5172
+                  }
+                ],
+                "nextCursor": 5172
+              },
+              "tick": 75,
+              "gauge": 503,
+              "draws": 61
+            }
+          }
+        ],
+        "clock": {
+          "idleUpdates": 75,
+          "actionUpdates": 124,
+          "delayFrames": 50
+        },
+        "rng": 5172
+      },
+      {
+        "skill": 290,
+        "cursor": 5076,
+        "encounter": 108,
+        "finished": false,
+        "reason": "Original continuous retreat path phase not migrated",
+        "history": [
+          {
+            "tick": 1,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          }
+        ],
+        "delays": [],
+        "clock": {
+          "idleUpdates": 1,
+          "actionUpdates": 16,
+          "delayFrames": 0
+        },
+        "rng": 5112
+      },
+      {
+        "skill": 290,
+        "cursor": 5080,
+        "encounter": 108,
+        "finished": true,
+        "history": [
+          {
+            "tick": 5,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          },
+          {
+            "tick": 5,
+            "source": "E0",
+            "target": "E0",
+            "withdrawal": {
+              "kind": "delay",
+              "gaugeBefore": 999,
+              "gaugeAfter": 999,
+              "remainingUpdates": 50,
+              "phase": 16,
+              "animationVariant": 4
+            },
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5116,
+                  "word": 147,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5120
+                }
+              ],
+              "nextCursor": 5120,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            }
+          },
+          {
+            "tick": 34,
+            "source": "E2",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5120,
+                  "word": 2425383659,
+                  "divisor": 10,
+                  "remainder": 9,
+                  "nextCursor": 5124
+                }
+              ],
+              "nextCursor": 5124,
+              "trace": [
+                "35524 stock check 9 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          }
+        ],
+        "delays": [
+          {
+            "key": "E0",
+            "slot": 8,
+            "tick": 5,
+            "gauge": 999,
+            "idleDraws": 7,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5116,
+                  "word": 147,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5120
+                }
+              ],
+              "nextCursor": 5120,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            },
+            "return": {
+              "plan": {
+                "registers": {
+                  "savedAnimation": 0,
+                  "animationWord": 133476,
+                  "targetLocks": 0,
+                  "flags": 2147483648,
+                  "gauge": 499
+                },
+                "kind": "idle",
+                "draws": [
+                  {
+                    "cursor": 5136,
+                    "word": 80184064,
+                    "divisor": 63,
+                    "remainder": 58,
+                    "nextCursor": 5140
+                  }
+                ],
+                "nextCursor": 5140
+              },
+              "tick": 55,
+              "gauge": 503,
+              "draws": 60
+            }
+          }
+        ],
+        "clock": {
+          "idleUpdates": 55,
+          "actionUpdates": 69,
+          "delayFrames": 50
+        },
+        "rng": 5140
+      },
+      {
+        "skill": 290,
+        "cursor": 5084,
+        "encounter": 108,
+        "finished": false,
+        "reason": "Original continuous retreat path phase not migrated",
+        "history": [
+          {
+            "tick": 6,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          }
+        ],
+        "delays": [],
+        "clock": {
+          "idleUpdates": 6,
+          "actionUpdates": 16,
+          "delayFrames": 0
+        },
+        "rng": 5120
+      },
+      {
+        "skill": 290,
+        "cursor": 5088,
+        "encounter": 108,
+        "finished": true,
+        "history": [
+          {
+            "tick": 18,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          },
+          {
+            "tick": 18,
+            "source": "E0",
+            "target": "E0",
+            "withdrawal": {
+              "kind": "delay",
+              "gaugeBefore": 999,
+              "gaugeAfter": 999,
+              "remainingUpdates": 50,
+              "phase": 16,
+              "animationVariant": 4
+            },
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5124,
+                  "word": 2419554192,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5128
+                }
+              ],
+              "nextCursor": 5128,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            }
+          },
+          {
+            "tick": 66,
+            "source": "E1",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5128,
+                  "word": 2341507216,
+                  "divisor": 10,
+                  "remainder": 6,
+                  "nextCursor": 5132
+                }
+              ],
+              "nextCursor": 5132,
+              "trace": [
+                "35524 stock check 6 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          }
+        ],
+        "delays": [
+          {
+            "key": "E0",
+            "slot": 8,
+            "tick": 18,
+            "gauge": 999,
+            "idleDraws": 19,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5124,
+                  "word": 2419554192,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5128
+                }
+              ],
+              "nextCursor": 5128,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            },
+            "return": {
+              "plan": {
+                "registers": {
+                  "savedAnimation": 0,
+                  "animationWord": 133476,
+                  "targetLocks": 0,
+                  "flags": 2147483648,
+                  "gauge": 499
+                },
+                "kind": "idle",
+                "draws": [
+                  {
+                    "cursor": 5144,
+                    "word": 16416768,
+                    "divisor": 63,
+                    "remainder": 39,
+                    "nextCursor": 5148
+                  }
+                ],
+                "nextCursor": 5148
+              },
+              "tick": 68,
+              "gauge": 503,
+              "draws": 61
+            }
+          }
+        ],
+        "clock": {
+          "idleUpdates": 68,
+          "actionUpdates": 55,
+          "delayFrames": 50
+        },
+        "rng": 5148
+      },
+      {
+        "skill": 290,
+        "cursor": 5092,
+        "encounter": 108,
+        "finished": true,
+        "history": [
+          {
+            "tick": 5,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          },
+          {
+            "tick": 5,
+            "source": "E0",
+            "target": "E0",
+            "withdrawal": {
+              "kind": "delay",
+              "gaugeBefore": 999,
+              "gaugeAfter": 999,
+              "remainingUpdates": 50,
+              "phase": 16,
+              "animationVariant": 4
+            },
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5128,
+                  "word": 2341507216,
+                  "divisor": 3,
+                  "remainder": 1,
+                  "nextCursor": 5132
+                }
+              ],
+              "nextCursor": 5132,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 1: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            }
+          }
+        ],
+        "delays": [
+          {
+            "key": "E0",
+            "slot": 8,
+            "tick": 5,
+            "gauge": 999,
+            "idleDraws": 7,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5128,
+                  "word": 2341507216,
+                  "divisor": 3,
+                  "remainder": 1,
+                  "nextCursor": 5132
+                }
+              ],
+              "nextCursor": 5132,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 1: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            },
+            "return": {
+              "plan": {
+                "registers": {
+                  "savedAnimation": 0,
+                  "animationWord": 133476,
+                  "targetLocks": 0,
+                  "flags": 2147483648,
+                  "gauge": 499
+                },
+                "kind": "idle",
+                "draws": [
+                  {
+                    "cursor": 5132,
+                    "word": 96221627,
+                    "divisor": 63,
+                    "remainder": 26,
+                    "nextCursor": 5136
+                  }
+                ],
+                "nextCursor": 5136
+              },
+              "tick": 55,
+              "gauge": 503,
+              "draws": 60
+            }
+          }
+        ],
+        "clock": {
+          "idleUpdates": 55,
+          "actionUpdates": 16,
+          "delayFrames": 50
+        },
+        "rng": 5136
+      },
+      {
+        "skill": 290,
+        "cursor": 5096,
+        "encounter": 108,
+        "finished": true,
+        "history": [
+          {
+            "tick": 1,
+            "source": "E2",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5128,
+                  "word": 2341507216,
+                  "divisor": 10,
+                  "remainder": 6,
+                  "nextCursor": 5132
+                }
+              ],
+              "nextCursor": 5132,
+              "trace": [
+                "35524 stock check 6 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 17,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          },
+          {
+            "tick": 17,
+            "source": "E0",
+            "target": "E0",
+            "withdrawal": {
+              "kind": "delay",
+              "gaugeBefore": 999,
+              "gaugeAfter": 999,
+              "remainingUpdates": 50,
+              "phase": 16,
+              "animationVariant": 4
+            },
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5148,
+                  "word": 2425386357,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5152
+                }
+              ],
+              "nextCursor": 5152,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            }
+          }
+        ],
+        "delays": [
+          {
+            "key": "E0",
+            "slot": 8,
+            "tick": 17,
+            "gauge": 999,
+            "idleDraws": 19,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5148,
+                  "word": 2425386357,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5152
+                }
+              ],
+              "nextCursor": 5152,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            },
+            "return": {
+              "plan": {
+                "registers": {
+                  "savedAnimation": 0,
+                  "animationWord": 133476,
+                  "targetLocks": 0,
+                  "flags": 2147483648,
+                  "gauge": 499
+                },
+                "kind": "idle",
+                "draws": [
+                  {
+                    "cursor": 5152,
+                    "word": 3146354832,
+                    "divisor": 63,
+                    "remainder": 12,
+                    "nextCursor": 5156
+                  }
+                ],
+                "nextCursor": 5156
+              },
+              "tick": 67,
+              "gauge": 503,
+              "draws": 61
+            }
+          }
+        ],
+        "clock": {
+          "idleUpdates": 67,
+          "actionUpdates": 69,
+          "delayFrames": 50
+        },
+        "rng": 5156
+      },
+      {
+        "skill": 290,
+        "cursor": 5100,
+        "encounter": 108,
+        "finished": true,
+        "history": [
+          {
+            "tick": 1,
+            "source": "E1",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5132,
+                  "word": 96221627,
+                  "divisor": 10,
+                  "remainder": 7,
+                  "nextCursor": 5136
+                }
+              ],
+              "nextCursor": 5136,
+              "trace": [
+                "35524 stock check 7 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 18,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          },
+          {
+            "tick": 18,
+            "source": "E0",
+            "target": "E0",
+            "withdrawal": {
+              "kind": "delay",
+              "gaugeBefore": 999,
+              "gaugeAfter": 999,
+              "remainingUpdates": 50,
+              "phase": 16,
+              "animationVariant": 4
+            },
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5152,
+                  "word": 3146354832,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5156
+                }
+              ],
+              "nextCursor": 5156,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            }
+          }
+        ],
+        "delays": [
+          {
+            "key": "E0",
+            "slot": 8,
+            "tick": 18,
+            "gauge": 999,
+            "idleDraws": 23,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5152,
+                  "word": 3146354832,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5156
+                }
+              ],
+              "nextCursor": 5156,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            },
+            "return": {
+              "plan": {
+                "registers": {
+                  "savedAnimation": 0,
+                  "animationWord": 133476,
+                  "targetLocks": 0,
+                  "flags": 2147483648,
+                  "gauge": 499
+                },
+                "kind": "idle",
+                "draws": [
+                  {
+                    "cursor": 5156,
+                    "word": 375865,
+                    "divisor": 63,
+                    "remainder": 7,
+                    "nextCursor": 5160
+                  }
+                ],
+                "nextCursor": 5160
+              },
+              "tick": 68,
+              "gauge": 503,
+              "draws": 60
+            }
+          }
+        ],
+        "clock": {
+          "idleUpdates": 68,
+          "actionUpdates": 55,
+          "delayFrames": 50
+        },
+        "rng": 5160
+      },
+      {
+        "skill": 290,
+        "cursor": 5104,
+        "encounter": 108,
+        "finished": true,
+        "history": [
+          {
+            "tick": 1,
+            "source": "E0",
+            "target": "P2",
+            "phase": 11,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5136,
+                  "word": 80184064,
+                  "divisor": 10,
+                  "remainder": 4,
+                  "nextCursor": 5140
+                },
+                {
+                  "cursor": 5140,
+                  "word": 68328,
+                  "divisor": 10,
+                  "remainder": 8,
+                  "nextCursor": 5144
+                },
+                {
+                  "cursor": 5144,
+                  "word": 16416768,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5148
+                }
+              ],
+              "nextCursor": 5148,
+              "trace": [
+                "35524 stock check 4 <= 5",
+                "3553F second group preference 8 < 0",
+                "35607 first: mod3=0; first nonzero slot 0",
+                "355A4 first: item 267, 2 -> 1"
+              ],
+              "kind": "stock",
+              "group": "first",
+              "index": 0,
+              "itemId": 267,
+              "before": 2,
+              "after": 1
+            },
+            "status": {
+              "kind": "periodic-hit",
+              "selector": 9,
+              "roll": 1,
+              "applied": true,
+              "power": 10,
+              "actionParameter": 15,
+              "repeats": 2,
+              "interval": 227
+            }
+          },
+          {
+            "tick": 15,
+            "source": "E2",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5164,
+                  "word": 3339190277,
+                  "divisor": 10,
+                  "remainder": 7,
+                  "nextCursor": 5168
+                }
+              ],
+              "nextCursor": 5168,
+              "trace": [
+                "35524 stock check 7 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 18,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          },
+          {
+            "tick": 18,
+            "source": "E0",
+            "target": "E0",
+            "withdrawal": {
+              "kind": "delay",
+              "gaugeBefore": 999,
+              "gaugeAfter": 999,
+              "remainingUpdates": 50,
+              "phase": 16,
+              "animationVariant": 4
+            },
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5184,
+                  "word": 375865,
+                  "divisor": 3,
+                  "remainder": 1,
+                  "nextCursor": 5188
+                }
+              ],
+              "nextCursor": 5188,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 1: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            }
+          }
+        ],
+        "delays": [
+          {
+            "key": "E0",
+            "slot": 8,
+            "tick": 18,
+            "gauge": 999,
+            "idleDraws": 21,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5184,
+                  "word": 375865,
+                  "divisor": 3,
+                  "remainder": 1,
+                  "nextCursor": 5188
+                }
+              ],
+              "nextCursor": 5188,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 1: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            },
+            "return": {
+              "plan": {
+                "registers": {
+                  "savedAnimation": 0,
+                  "animationWord": 133476,
+                  "targetLocks": 0,
+                  "flags": 2147483648,
+                  "gauge": 499
+                },
+                "kind": "idle",
+                "draws": [
+                  {
+                    "cursor": 5188,
+                    "word": 3892637571,
+                    "divisor": 63,
+                    "remainder": 60,
+                    "nextCursor": 5192
+                  }
+                ],
+                "nextCursor": 5192
+              },
+              "tick": 68,
+              "gauge": 503,
+              "draws": 62
+            }
+          }
+        ],
+        "clock": {
+          "idleUpdates": 68,
+          "actionUpdates": 85,
+          "delayFrames": 50
+        },
+        "rng": 5192
+      },
+      {
+        "skill": 290,
+        "cursor": 5108,
+        "encounter": 108,
+        "finished": true,
+        "history": [
+          {
+            "tick": 1,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          },
+          {
+            "tick": 1,
+            "source": "E0",
+            "target": "E0",
+            "withdrawal": {
+              "kind": "delay",
+              "gaugeBefore": 999,
+              "gaugeAfter": 999,
+              "remainingUpdates": 50,
+              "phase": 16,
+              "animationVariant": 4
+            },
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5144,
+                  "word": 16416768,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5148
+                }
+              ],
+              "nextCursor": 5148,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            }
+          },
+          {
+            "tick": 9,
+            "source": "E1",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5148,
+                  "word": 2425386357,
+                  "divisor": 10,
+                  "remainder": 7,
+                  "nextCursor": 5152
+                }
+              ],
+              "nextCursor": 5152,
+              "trace": [
+                "35524 stock check 7 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          }
+        ],
+        "delays": [
+          {
+            "key": "E0",
+            "slot": 8,
+            "tick": 1,
+            "gauge": 999,
+            "idleDraws": 4,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5144,
+                  "word": 16416768,
+                  "divisor": 3,
+                  "remainder": 0,
+                  "nextCursor": 5148
+                }
+              ],
+              "nextCursor": 5148,
+              "trace": [
+                "35387: retreat branch, byte >=10",
+                "35440 retreat outcome roll 0: delay"
+              ],
+              "kind": "delay",
+              "halveGauge": false
+            },
+            "return": {
+              "plan": {
+                "registers": {
+                  "savedAnimation": 0,
+                  "animationWord": 133476,
+                  "targetLocks": 0,
+                  "flags": 2147483648,
+                  "gauge": 499
+                },
+                "kind": "idle",
+                "draws": [
+                  {
+                    "cursor": 5164,
+                    "word": 3339190277,
+                    "divisor": 63,
+                    "remainder": 17,
+                    "nextCursor": 5168
+                  }
+                ],
+                "nextCursor": 5168
+              },
+              "tick": 51,
+              "gauge": 503,
+              "draws": 62
+            }
+          }
+        ],
+        "clock": {
+          "idleUpdates": 51,
+          "actionUpdates": 55,
+          "delayFrames": 50
+        },
+        "rng": 5168
+      },
+      {
+        "skill": 290,
+        "cursor": 5112,
+        "encounter": 108,
+        "finished": false,
+        "reason": "Original continuous retreat path phase not migrated",
+        "history": [
+          {
+            "tick": 12,
+            "source": "E0",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5144,
+                  "word": 16416768,
+                  "divisor": 10,
+                  "remainder": 8,
+                  "nextCursor": 5148
+                }
+              ],
+              "nextCursor": 5148,
+              "trace": [
+                "35524 stock check 8 <= 5",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 12,
+            "source": "E2",
+            "target": "P2",
+            "phase": 1,
+            "decision": {
+              "draws": [
+                {
+                  "cursor": 5160,
+                  "word": 3210314627,
+                  "divisor": 10,
+                  "remainder": 7,
+                  "nextCursor": 5164
+                }
+              ],
+              "nextCursor": 5164,
+              "trace": [
+                "35524 stock check 7 <= 0",
+                "356AB normal action 1"
+              ],
+              "kind": "normal",
+              "actionId": 1
+            }
+          },
+          {
+            "tick": 20,
+            "source": "P2",
+            "target": "E0",
+            "phase": 11,
+            "status": {
+              "kind": "retreat-induce",
+              "selector": 6,
+              "immune": false,
+              "sourceLevel": 30,
+              "targetLevel": 15,
+              "applied": true
+            }
+          }
+        ],
+        "delays": [],
+        "clock": {
+          "idleUpdates": 20,
+          "actionUpdates": 143,
+          "delayFrames": 0
+        },
+        "rng": 5180
+      }
+    ]
+  },
+  "continuous_fixed": {
+    "requests": 47,
+    "committed": 47,
+    "phase1": 131,
+    "phase11": 16,
+    "phase15": 5,
+    "other": 0
+  },
+  "continuous_physical": {
+    "totals": {
+      "actions": 31,
+      "party": 23,
+      "enemy": 8,
+      "frames": 2501,
+      "callbacks": 961
+    },
+    "battles": [
+      {
+        "offset": 14410,
+        "encounter": 1,
+        "outcome": 2,
+        "commit": true,
+        "physical": 7,
+        "ordinary": 0,
+        "clock": {
+          "idleUpdates": 392,
+          "idleDraws": 261,
+          "actionUpdates": 179,
+          "actionDraws": 457,
+          "delayFrames": 0,
+          "delayReturns": []
+        }
+      },
+      {
+        "offset": 19553,
+        "encounter": 2,
+        "outcome": 2,
+        "commit": true,
+        "physical": 12,
+        "ordinary": 0,
+        "clock": {
+          "idleUpdates": 726,
+          "idleDraws": 599,
+          "actionUpdates": 391,
+          "actionDraws": 1022,
+          "delayFrames": 0,
+          "delayReturns": []
+        }
+      },
+      {
+        "offset": 21029,
+        "encounter": 2,
+        "outcome": 2,
+        "commit": true,
+        "physical": 12,
+        "ordinary": 0,
+        "clock": {
+          "idleUpdates": 726,
+          "idleDraws": 599,
+          "actionUpdates": 391,
+          "actionDraws": 1022,
+          "delayFrames": 0,
+          "delayReturns": []
+        }
+      }
+    ]
+  },
+  "continuous_equipment": {
+    "totals": {
+      "actions": 35,
+      "party": 26,
+      "enemy": 9,
+      "frames": 2907,
+      "callbacks": 1144
+    },
+    "battles": [
+      {
+        "offset": 21029,
+        "item": 150,
+        "encounter": 2,
+        "outcome": 2,
+        "commit": true,
+        "physical": 13,
+        "ordinary": 1,
+        "clock": {
+          "idleUpdates": 765,
+          "idleDraws": 628,
+          "actionUpdates": 432,
+          "actionDraws": 1047,
+          "delayFrames": 0,
+          "delayReturns": [],
+          "tint": [
+            55,
+            55,
+            71,
+            128,
+            128,
+            128
+          ]
+        }
+      },
+      {
+        "offset": 21029,
+        "item": 151,
+        "encounter": 2,
+        "outcome": 2,
+        "commit": true,
+        "physical": 12,
+        "ordinary": 0,
+        "clock": {
+          "idleUpdates": 726,
+          "idleDraws": 599,
+          "actionUpdates": 391,
+          "actionDraws": 1022,
+          "delayFrames": 0,
+          "delayReturns": []
+        }
+      },
+      {
+        "offset": 21029,
+        "item": 268,
+        "encounter": 2,
+        "outcome": 2,
+        "commit": true,
+        "physical": 10,
+        "ordinary": 0,
+        "clock": {
+          "idleUpdates": 559,
+          "idleDraws": 464,
+          "actionUpdates": 337,
+          "actionDraws": 868,
+          "delayFrames": 0,
+          "delayReturns": []
+        }
+      }
+    ]
+  },
+  "phase15_formal": {
+    "actions": 11,
+    "battles": [
+      {
+        "offset": 14410,
+        "encounter": 1,
+        "attempted": 3,
+        "executed": 3,
+        "ordinary": 1,
+        "outcome": 2,
+        "commit": true,
+        "errors": []
+      },
+      {
+        "offset": 19553,
+        "encounter": 2,
+        "attempted": 4,
+        "executed": 4,
+        "ordinary": 3,
+        "outcome": 2,
+        "commit": true,
+        "errors": []
+      },
+      {
+        "offset": 21029,
+        "encounter": 2,
+        "attempted": 4,
+        "executed": 4,
+        "ordinary": 3,
+        "outcome": 2,
+        "commit": true,
+        "errors": []
+      }
+    ]
+  },
+  "phase11": {
+    "counts": {
+      "selection-blocked": 1,
+      "unreferenced": 4,
+      "end": 67
+    },
+    "totals": {
+      "actions": 72,
+      "frames": 2606,
+      "callbacks": 1635,
+      "hits": 81,
+      "mp": 6,
+      "allocated": 15
+    }
+  },
+  "legacy_fixed": {
+    "requests": 47,
+    "committed": 47
+  },
+  "legacy_withdrawal": {
+    "skills": 3,
+    "committed": 3,
+    "scope": "Prior numeric projection, not native phase10"
+  },
+  "core_tests": 790,
+  "architecture": {
+    "imports": 1027,
+    "violations": 0
+  },
+  "opcode_routes": {
+    "CHNA": {
+      "partial": 113,
+      "decoded": 6
+    },
+    "MAPW_LIVE": {
+      "partial": 33
+    },
+    "MAPW_PACKED": {
+      "partial": 33
+    }
+  },
+  "native_registry": {
+    "known_entry_addresses": 261,
+    "documented_dependencies": 74,
+    "full_ida_function_registry": "not_available"
+  },
+  "player_build": true,
+  "browser_retested": false,
+  "natural_campaign_retested": false,
+  "remaining": [
+    "30D6F mod63==2 branch and actual continuous phase10 require shared path owner, including distinct anchor and reward semantics.",
+    "Other 30D6F callsites and saved-animation latch writer, full nonzero phase dispatch and death/effect/interruption still partial.",
+    "No full campaign, DOS differential, full IDA export, browser battle E2E; Vite/Vitest environment blocked. Six decoded-only CHNA entries unchanged."
+  ]
+}

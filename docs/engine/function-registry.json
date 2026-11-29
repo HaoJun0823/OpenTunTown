@@ -224,7 +224,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 289,
+          "line": 303,
           "anchor": "typeEdit(source:BattleActionState"
         },
         {
@@ -265,7 +265,7 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 114,
+          "line": 128,
           "anchor": "if(variant!==a.variant){"
         }
       ],
@@ -287,7 +287,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 114,
+          "line": 128,
           "anchor": "if(variant!==a.variant){"
         }
       ],
@@ -1042,7 +1042,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 149,
+          "line": 163,
           "anchor": "private movement("
         }
       ],
@@ -2190,7 +2190,7 @@
         },
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 173,
+          "line": 171,
           "anchor": "timer(source:BattleActionState,ticks:number)"
         }
       ],
@@ -2223,7 +2223,7 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 289,
+          "line": 303,
           "anchor": "typeEdit(source:BattleActionState"
         },
         {
@@ -2255,7 +2255,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 360,
+          "line": 407,
           "anchor": "a.position=a.target;"
         },
         {
@@ -2281,17 +2281,17 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 289,
+          "line": 303,
           "anchor": "typeEdit(source:BattleActionState"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 279,
+          "line": 281,
           "anchor": "const typeChanges=new Map<number,number>();"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 373,
+          "line": 391,
           "anchor": "p.entityType===undefined?{}:{entityType:p.entityType}"
         }
       ],
@@ -4709,7 +4709,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 173,
+          "line": 171,
           "anchor": "timer(source:BattleActionState,ticks:number)"
         },
         {
@@ -4743,6 +4743,26 @@
       ],
       "meaning": "Original battle setup: party and encounter actor register bindings",
       "last_review_batch": 119
+    },
+    {
+      "entry_address": "0x2FA8A",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 1304,
+          "anchor": "targetLocks:0,savedAnimation:0"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-126.md"
+      ],
+      "meaning": "Battle entry clears all 10A59 saved-animation words and target locks 10419.",
+      "last_review_batch": 126
     },
     {
       "entry_address": "0x2FB4C",
@@ -4791,18 +4811,18 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 368,
+          "line": 415,
           "anchor": "if(op===0x5c)return continuation?"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 214,
+          "line": 256,
           "anchor": "mapFrame:cursor=>{"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 143,
-          "anchor": "private stageNativeIdle(){"
+          "line": 150,
+          "anchor": "private stageNativeIdle(cursor:number){"
         }
       ],
       "evidence": [
@@ -4829,7 +4849,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 118,
+          "line": 121,
           "anchor": "this.mapDraft=q.draft;this.mapSweeps.push({...q.summary,clock:"
         }
       ],
@@ -4869,27 +4889,27 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 368,
+          "line": 415,
           "anchor": "if(op===0x5c)return continuation?"
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 311,
+          "line": 325,
           "anchor": "sweepOtherActors(source:BattleActionState)"
         },
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 83,
+          "line": 81,
           "anchor": "frame(source:BattleActionState){"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 238,
+          "line": 286,
           "anchor": "scriptedStock(id:number,target:string,skill:boolean,includePhase11=false)"
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 323,
+          "line": 358,
           "anchor": "private sweepAnimationBank("
         }
       ],
@@ -4963,7 +4983,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 129,
+          "line": 135,
           "anchor": "enableNativeFrames(){"
         }
       ],
@@ -4983,15 +5003,26 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 256,
+          "line": 304,
           "anchor": "complete(){return this.engine.complete();}"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleReturn.ts",
+          "line": 18,
+          "anchor": "export function planOriginalBattleReturn"
+        },
+        {
+          "path": "src/core/scene/ChnaBattleSession.ts",
+          "line": 172,
+          "anchor": "const plan=planOriginalBattleReturn("
         }
       ],
       "evidence": [
-        "docs/MIGRATION-119.md"
+        "docs/MIGRATION-119.md",
+        "docs/MIGRATION-126.md"
       ],
-      "meaning": "Outer post-action scheduling callback; full native effects not migrated",
-      "last_review_batch": 119
+      "meaning": "Original return guard and gauge/flags/RNG prefix, consumed at continuous phase16 completion. Special mod63==2 path handoff and saved-animation writer lifecycle remain incomplete; phase11/15 and HP callsites not yet connected.",
+      "last_review_batch": 126
     },
     {
       "entry_address": "0x31001",
@@ -5008,7 +5039,7 @@
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 164,
+          "line": 166,
           "anchor": "const prep=preparePhysicalAttack("
         }
       ],
@@ -5028,7 +5059,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 203,
+          "line": 217,
           "anchor": "preparePhysical(source:BattleActionState)"
         }
       ],
@@ -5048,7 +5079,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 209,
+          "line": 223,
           "anchor": "let offset=right?-16:width*4;"
         }
       ],
@@ -5068,31 +5099,42 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 228,
+          "line": 234,
           "anchor": "private advanceStatusEffects(){"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 272,
+          "line": 278,
           "anchor": "advance(limit=1):number{"
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 320,
-          "anchor": "idleFrame(source:BattleActionState)"
+          "line": 351,
+          "anchor": "idleFrame(source:BattleActionState,delays:"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 143,
-          "anchor": "private stageNativeIdle(){"
+          "line": 150,
+          "anchor": "private stageNativeIdle(cursor:number){"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 351,
+          "anchor": "idleFrame(source:BattleActionState,delays:"
+        },
+        {
+          "path": "src/core/scene/ChnaBattleSession.ts",
+          "line": 150,
+          "anchor": "private stageNativeIdle(cursor:number){"
         }
       ],
       "evidence": [
         "docs/MIGRATION-120.md",
-        "docs/MIGRATION-125.md"
+        "docs/MIGRATION-125.md",
+        "docs/MIGRATION-126.md"
       ],
-      "meaning": "Original phase-zero GF scan before global frame; continuous idle projection carries GF cursors across actions. Full gauge/phase/concurrency still pending.",
-      "last_review_batch": 125
+      "meaning": "Ordinary full-scan phase0 and phase16 projection; phase16 decrements authoritative 11099 only in the main scan, not 2FC56. Other phases and native gauge/parallel timing remain partial.",
+      "last_review_batch": 126
     },
     {
       "entry_address": "0x31E42",
@@ -5124,17 +5166,17 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 382,
+          "line": 429,
           "anchor": "if(gate())this.draw(s,a,frames,sounds);"
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 265,
+          "line": 279,
           "anchor": "phase11Frame(source:BattleActionState)"
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 323,
+          "line": 358,
           "anchor": "private sweepAnimationBank("
         }
       ],
@@ -5156,7 +5198,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 77,
+          "line": 85,
           "anchor": "function setVariant"
         }
       ],
@@ -5165,6 +5207,31 @@
       ],
       "meaning": "Write GF variant and reset cursor / delay counter",
       "last_review_batch": 117
+    },
+    {
+      "entry_address": "0x31EB2",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 84,
+          "anchor": "function setPhase("
+        },
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 337,
+          "anchor": "setVariant(a,4);setPhase(a,16)"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-126.md"
+      ],
+      "meaning": "Set highword phase without changing lowword delay. Used by physical phases and native delay selection.",
+      "last_review_batch": 126
     },
     {
       "entry_address": "0x31EC3",
@@ -5176,17 +5243,17 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 194,
+          "line": 208,
           "anchor": "setVariant(a,variant);setPhase(a,2);"
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 188,
+          "line": 202,
           "anchor": "private arriveAttack("
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 221,
+          "line": 235,
           "anchor": "physicalFrame(source:BattleActionState)"
         }
       ],
@@ -5207,12 +5274,12 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 149,
+          "line": 163,
           "anchor": "private movement("
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 149,
+          "line": 163,
           "anchor": "private movement("
         }
       ],
@@ -5233,7 +5300,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 101,
+          "line": 115,
           "anchor": "private targetDirection("
         }
       ],
@@ -5253,12 +5320,12 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 248,
+          "line": 262,
           "anchor": "physicalAfterHit(source:BattleActionState)"
         },
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 134,
+          "line": 132,
           "anchor": "resolvePreparedPhysicalHit(caster,target"
         }
       ],
@@ -5278,7 +5345,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 197,
+          "line": 211,
           "anchor": "setVariant(a,4);setPhase(a,3);"
         }
       ],
@@ -5298,27 +5365,27 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 91,
+          "line": 89,
           "anchor": "hit(source:BattleActionState):BattleActionState{"
         },
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 158,
+          "line": 156,
           "anchor": "const plan=planBattleEffectAllocation"
         },
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 91,
+          "line": 89,
           "anchor": "hit(source:BattleActionState):BattleActionState{"
         },
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 117,
+          "line": 115,
           "anchor": "const temporary=s.transientEffect?.slot===slot;"
         },
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 96,
+          "line": 94,
           "anchor": "const physical=this.action.animation===1?n.physical:undefined;"
         },
         {
@@ -5371,7 +5438,7 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 383,
+          "line": 401,
           "anchor": "const sequence=resolveStockHitSequence(source,area?this.enemies:[target!]"
         },
         {
@@ -5428,17 +5495,17 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 369,
+          "line": 416,
           "anchor": "if(continuation?.stage==='after-cleanup'){"
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 254,
+          "line": 268,
           "anchor": "physicalAfterCleanup(source:BattleActionState)"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 190,
+          "line": 192,
           "anchor": "if(step.kind==='cleanup-required'){"
         }
       ],
@@ -5459,7 +5526,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 100,
+          "line": 114,
           "anchor": "private formationDirection("
         }
       ],
@@ -5479,7 +5546,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 138,
+          "line": 140,
           "anchor": "if(area||action.flags&0x80000)"
         }
       ],
@@ -5499,17 +5566,17 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 143,
+          "line": 145,
           "anchor": "t.targetLocks=(t.targetLocks??0)+1;"
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 203,
+          "line": 217,
           "anchor": "preparePhysical(source:BattleActionState)"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 172,
+          "line": 174,
           "anchor": "const approach=start.target,home=start.home,phases=[1];"
         }
       ],
@@ -5530,12 +5597,12 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 206,
+          "line": 208,
           "anchor": "if(action.animation===11){"
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 265,
+          "line": 279,
           "anchor": "phase11Frame(source:BattleActionState)"
         }
       ],
@@ -5555,12 +5622,12 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 265,
+          "line": 279,
           "anchor": "phase11Frame(source:BattleActionState)"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 232,
+          "line": 234,
           "anchor": "if(e.flags&0x20000000){"
         }
       ],
@@ -5580,7 +5647,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 250,
+          "line": 252,
           "anchor": "q.liveSlots!.find(s=>s.slot===proxy.slot)!.type=3;"
         }
       ],
@@ -5600,7 +5667,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 220,
+          "line": 222,
           "anchor": "s.actors.push(proxy);"
         }
       ],
@@ -5645,7 +5712,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 385,
+          "line": 432,
           "anchor": "return request('hit-required','after-hit');"
         },
         {
@@ -5655,42 +5722,42 @@
         },
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 91,
+          "line": 89,
           "anchor": "hit(source:BattleActionState):BattleActionState{"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 327,
+          "line": 329,
           "anchor": "export function executePhase15Stock"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 311,
+          "line": 313,
           "anchor": "const effectCommit=n.effectPool?"
         },
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 158,
+          "line": 156,
           "anchor": "const plan=planBattleEffectAllocation"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 127,
+          "line": 129,
           "anchor": "const targets=area?active.filter(a=>a.side===selectedSide"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 559,
+          "line": 581,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 124,
+          "line": 126,
           "anchor": "const selectedSide=areaSide??"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 325,
+          "line": 343,
           "anchor": "const areaRecovery=area&&healing"
         }
       ],
@@ -5720,22 +5787,22 @@
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 327,
+          "line": 329,
           "anchor": "export function executePhase15Stock"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 266,
+          "line": 268,
           "anchor": "const done=physical?body:owner.cleanup(body)"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 249,
+          "line": 297,
           "anchor": "scriptedEnemy(includePhase11=false,includePhysical=false):EnemyTurn"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 368,
+          "line": 386,
           "anchor": "private commitPhase15Effects("
         }
       ],
@@ -5748,6 +5815,36 @@
       "last_review_batch": 121
     },
     {
+      "entry_address": "0x3362A",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 377,
+          "anchor": "if(delayed){"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 341,
+          "anchor": "finishDelay(source:BattleActionActor,enemyDirection:number)"
+        },
+        {
+          "path": "src/core/scene/ChnaBattleSession.ts",
+          "line": 172,
+          "anchor": "const plan=planOriginalBattleReturn("
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-126.md"
+      ],
+      "meaning": "Phase16 switches B5F9 to party direction, calls 31E71, decrements 11099. At zero, 33B3F, enemy direction, 31E85 variant2 and 30D6F. Bounded ordinary delay owner.",
+      "last_review_batch": 126
+    },
+    {
       "entry_address": "0x33861",
       "entry_kind": "documented-native-entry",
       "ida_function_start": null,
@@ -5757,7 +5854,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 338,
+          "line": 385,
           "anchor": "if(phase(a)===18&&a.flags&0x40000000)"
         }
       ],
@@ -5777,7 +5874,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 80,
+          "line": 94,
           "anchor": "function relative("
         }
       ],
@@ -5797,7 +5894,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 80,
+          "line": 94,
           "anchor": "function relative("
         }
       ],
@@ -5817,7 +5914,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 228,
+          "line": 234,
           "anchor": "private advanceStatusEffects(){"
         }
       ],
@@ -5837,7 +5934,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 237,
+          "line": 243,
           "anchor": "target.gaugeRate=this.baseRates.get(target.key)!;"
         }
       ],
@@ -5857,7 +5954,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 248,
+          "line": 254,
           "anchor": "if(e.kind==='gauge-lock')target.gauge=0;"
         }
       ],
@@ -5877,7 +5974,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 408,
+          "line": 455,
           "anchor": "return request('cleanup-required','after-cleanup');"
         },
         {
@@ -5887,28 +5984,39 @@
         },
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 57,
+          "line": 55,
           "anchor": "if(s.targetSlot===BATTLE_TARGET_NONE||s.targetSlot===65535||!(a.flags&0x10000000))return s;"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 266,
+          "line": 268,
           "anchor": "const done=physical?body:owner.cleanup(body)"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 191,
+          "line": 193,
           "anchor": "q=owner.cleanup(q);"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 89,
+          "anchor": "export function clearOrdinaryReturnRegisters"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 341,
+          "anchor": "finishDelay(source:BattleActionActor,enemyDirection:number)"
         }
       ],
       "evidence": [
         "docs/MIGRATION-117.md",
         "docs/MIGRATION-118.md",
         "docs/MIGRATION-119.md",
-        "docs/MIGRATION-123.md"
+        "docs/MIGRATION-123.md",
+        "docs/MIGRATION-126.md"
       ],
-      "meaning": "Native phase return and single target lock cleanup in physical and stock serial transactions",
-      "last_review_batch": 123
+      "meaning": "Shared ordinary phase/flags/actionBits cleanup; existing lock release and bounded phase16 no-owner cleanup.",
+      "last_review_batch": 126
     },
     {
       "entry_address": "0x34587",
@@ -5952,7 +6060,7 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 374,
+          "line": 421,
           "anchor": "if(op===0x5a&&!continuation){"
         },
         {
@@ -5994,7 +6102,7 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 379,
+          "line": 426,
           "anchor": "if(op===0x5b){"
         },
         {
@@ -6036,7 +6144,7 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 368,
+          "line": 415,
           "anchor": "if(op===0x5c)return continuation?"
         },
         {
@@ -6078,7 +6186,7 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 369,
+          "line": 416,
           "anchor": "if(continuation?.stage==='after-cleanup'){"
         },
         {
@@ -6120,7 +6228,7 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 375,
+          "line": 422,
           "anchor": "if(op===0x62&&!continuation){"
         },
         {
@@ -6162,7 +6270,7 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 357,
+          "line": 404,
           "anchor": "if(op===0x63){"
         },
         {
@@ -6204,7 +6312,7 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 356,
+          "line": 403,
           "anchor": "if(op===0x6d){"
         },
         {
@@ -6234,7 +6342,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 511,
+          "line": 529,
           "anchor": "actEnemy(items:ItemCatalog,phase15?"
         }
       ],
@@ -6243,6 +6351,36 @@
       ],
       "meaning": "Original enemy decision cluster; reuse prior stock choice and draw trace with explicit phase15 execution",
       "last_review_batch": 121
+    },
+    {
+      "entry_address": "0x35449",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 333,
+          "anchor": "beginDelay(source:BattleActionActor)"
+        },
+        {
+          "path": "src/core/scene/ChnaBattleSession.ts",
+          "line": 244,
+          "anchor": "prepareDelay:a=>{"
+        },
+        {
+          "path": "src/core/battle/BattleRuntime.ts",
+          "line": 550,
+          "anchor": "phase15.prepareDelay!(source)"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-126.md"
+      ],
+      "meaning": "Enemy delay selection 31E85 variant4, writes countdown50, 31EB2 phase16. Existing enemy decision and continuous GF entry are staged together.",
+      "last_review_batch": 126
     },
     {
       "entry_address": "0x35592",
@@ -6254,7 +6392,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 573,
+          "line": 595,
           "anchor": "const selectedAction={...action,flags:"
         }
       ],
@@ -6279,7 +6417,7 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 651,
+          "line": 673,
           "anchor": "private attack(source:RuntimeActor,target:RuntimeActor"
         }
       ],
@@ -6299,12 +6437,12 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 570,
+          "line": 592,
           "anchor": "const selection=area?undefined:this.selectEnemyTarget(random);"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 146,
+          "line": 148,
           "anchor": "targetSlot:area?(selectedSide"
         }
       ],
@@ -6329,7 +6467,7 @@
         },
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 158,
+          "line": 156,
           "anchor": "const plan=planBattleEffectAllocation"
         }
       ],
@@ -6354,7 +6492,7 @@
         },
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 154,
+          "line": 152,
           "anchor": "if(hit.result.status?.kind==='gauge-reduce'&&hit.result.status.roll)"
         }
       ],
@@ -6876,8 +7014,50 @@
       "kind": "native direct call verified in local LE pages",
       "callsite": "0x2FC2C",
       "evidence": "docs/MIGRATION-125.md"
+    },
+    {
+      "from_entry": "0x3362A",
+      "to_entry": "0x31E71",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x33635",
+      "evidence": "docs/MIGRATION-126.md"
+    },
+    {
+      "from_entry": "0x3362A",
+      "to_entry": "0x33B3F",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x33646",
+      "evidence": "docs/MIGRATION-126.md"
+    },
+    {
+      "from_entry": "0x3362A",
+      "to_entry": "0x31E85",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x3365B",
+      "evidence": "docs/MIGRATION-126.md"
+    },
+    {
+      "from_entry": "0x3362A",
+      "to_entry": "0x30D6F",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x33660",
+      "evidence": "docs/MIGRATION-126.md"
+    },
+    {
+      "from_entry": "0x35449",
+      "to_entry": "0x31E85",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x3544E",
+      "evidence": "docs/MIGRATION-126.md"
+    },
+    {
+      "from_entry": "0x35449",
+      "to_entry": "0x31EB2",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x35462",
+      "evidence": "docs/MIGRATION-126.md"
     }
   ],
   "full_registry": null,
-  "last_partial_review_batch": 125
+  "last_partial_review_batch": 126
 }

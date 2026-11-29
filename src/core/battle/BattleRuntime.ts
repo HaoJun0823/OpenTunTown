@@ -33,6 +33,12 @@ export interface InitializationDraw{
   key:string;entityId:number;gauge:number;draw?:RandomDraw;
 }
 export interface ReadyState{party?:string;enemy?:string}
+export interface NativeDelayUpdate{
+ key:string;before:number;after:number;gauge:number;flags:number;
+}
+export interface SharedTickProjection{
+ cursor:number;delays:NativeDelayUpdate[];
+}
 export interface BattleAction{
   source:string;target:string;targetDraw?:RandomDraw;result:HitResult;
   withdrawal?:WithdrawalTransition;
@@ -149,7 +155,7 @@ export class BattleRuntime{
   private readonly followers:number;
   constructor(private readonly catalog:BattleCatalog,encounter:EncounterDefinition,scene:SceneEntry,
     save:BattlePartyInput,stream:Uint8Array,cursor=save.rngCursor,private readonly retreatPlan?:(actor:RuntimeActor)=>RetreatPlan,
-    mode:'legacy'|'shared-ordinary'='legacy',private readonly beforeSharedTick?:(cursor:number)=>number){
+    mode:'legacy'|'shared-ordinary'='legacy',private readonly beforeSharedTick?:(cursor:number)=>number|SharedTickProjection){
     // Shared mode is selected by the generic CHNA session, then
     // constrained by original record/action/status shapes, not IDs.
     this.sharedOrdinary=mode==='shared-ordinary';
@@ -278,14 +284,26 @@ export class BattleRuntime{
       // 2FC27 calls 2FBCC before the next numeric combat update.
       // The owned isolated map service returns its actual RNG cursor.
       // A failed sweep leaves this tick's gauges/effects untouched.
+      let delays:NativeDelayUpdate[]|undefined;
       if(this.beforeSharedTick){
-        const cursor=this.beforeSharedTick(this.rng.cursor);
-        this.rng=this.rng.fork(cursor);
+        const q=this.beforeSharedTick(this.rng.cursor);
+        if(typeof q==='number')this.rng=this.rng.fork(q);
+        else{this.rng=this.rng.fork(q.cursor);delays=q.delays;}
+      }
+      // The native dispatcher returns the actual post-3362A
+      // state. Do not decrement the same phase a second time.
+      if(delays)for(const d of delays){
+        const a=[...this.party,...this.enemies].find(a=>a.key===d.key)!;
+        a.gauge=d.gauge;a.flags=d.flags;
+        if(d.after)a.delayUpdates=d.after;else delete a.delayUpdates;
       }
       for(const a of [...this.party,...this.enemies])if(alive(a)){
         // @31C75: phase16 freezes gauge until the last @3362A
         // update clears it, then normal idle gain resumes.
-        if(a.delayUpdates){if(--a.delayUpdates)continue;delete a.delayUpdates;}
+        if(a.delayUpdates){
+          if(delays)continue;
+          if(--a.delayUpdates)continue;delete a.delayUpdates;
+        }
         a.gauge=advanceGauge(a.gauge,a.gaugeCap,a.gaugeRate);
       }
       this.elapsed++;n++;
@@ -519,7 +537,8 @@ export class BattleRuntime{
       this.blocked={actor:source.key,decision,reason};return {kind:'blocked',blocked:structuredClone(this.blocked)};
     };
     if(decision.kind==='delay'||decision.kind==='retreat'){
-      if(phase15?.continuousFrames)return block('Original continuous withdrawal/delay phase not migrated');
+      if(phase15?.continuousFrames&&(decision.kind==='retreat'||!phase15.prepareDelay))
+        return block('Original continuous retreat path phase not migrated');
       if(!this.ordinaryContact||decision.kind==='retreat'&&!this.retreatPlan||!this.sharedOrdinary&&!this.retreatPlan)return block('Original retreat/delay animation and state transitions not migrated');
       const b=this.catalog.encounter(this.encounterId).bindings[source.slot];
       let transition:WithdrawalTransition;
@@ -527,6 +546,9 @@ export class BattleRuntime{
         transition=projectWithdrawal(decision,source.gauge,source.effectMarker&65535,b.definition.field38&4095,
           source.evadeWord,decision.kind==='retreat'?this.retreatPlan!(source):undefined);
       }catch(e){return block(String(e));}
+      if(phase15?.continuousFrames){
+        try{phase15.prepareDelay!(source);}catch(error){return block(String(error));}
+      }
       for(const d of decision.draws)this.rngAdvance(random,d);
       // A non-hit command: self key is the journal actor, never an
       // attack target. No target draw, HP/critical/evasion callback.

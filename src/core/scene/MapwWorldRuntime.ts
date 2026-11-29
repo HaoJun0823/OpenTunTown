@@ -1301,7 +1301,7 @@ export class MapwWorldRuntime {
       return {slot,id,type:a.entityType,position,target:position,home:position,direction,animation,variant,
         phaseWord:step.battleRegisters!.phaseWord,movementWord:step.battleRegisters!.movementWord,
         flags:(a.flags|step.cursor.flags)>>>0,hp:a.hp,maxHp:a.maxHp,frame:step.cursor.frame,cursor:step.cursor,
-        screenX:(pos.x-screenOrigin.x)*8,screenY:(pos.y-screenOrigin.y)*8,targetLocks:0,
+        screenX:(pos.x-screenOrigin.x)*8,screenY:(pos.y-screenOrigin.y)*8,targetLocks:0,savedAnimation:0,
         actionKind:0,actionBits:0,actionWord:0};
     };
     return {runtime,seed,records:e.entities.records.map(r=>({field00:r.field00,field08:r.field08})),screenOrigin:{...screenOrigin},sampleInfo:this.res.sampleInfo,

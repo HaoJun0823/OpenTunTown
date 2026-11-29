@@ -31,6 +31,8 @@ export interface Phase15StockContext{
  /** Explicit continuous GF owner. Reject action returns which
   * cannot be retained as an idle ordinary combat bank. */
  continuousFrames?:boolean;
+ /** Stage selected phase16 GF entry before numeric AI commit. */
+ prepareDelay?:(actor:RuntimeActor)=>void;
  soundBudget?:number;
  sampleInfo?:(id:number)=>{dataBytes:number};
  randomStream:Uint8Array;
@@ -78,7 +80,7 @@ export function numericHitProfile(a:HitActor):HitActor{
 export function rebindOriginalIdleActor(previous:BattleActionActor,a:RuntimeActor):BattleActionActor{
  if(previous.slot!==nativeCombatSlot(a)||previous.id!==a.entityId||
     previous.home!==a.positionOffset||previous.position!==a.positionOffset||
-    previous.phaseWord>>>16||previous.targetLocks||
+    (previous.phaseWord>>>16)!==(a.delayUpdates?16:0)||previous.targetLocks||
     previous.flags&0x14000000||
     previous.type!==a.entityType&&(![0,17].includes(previous.type)||![0,17].includes(a.entityType)))
    throw new Error('Original continuous GF idle carrier mismatch');

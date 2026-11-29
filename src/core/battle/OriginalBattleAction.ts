@@ -32,9 +32,14 @@ export interface BattleActionActor{
  actionKind:number;actionBits:number;actionWord:number;
  /** Native target-lock reference count 10419. Absent means not seeded. */
  targetLocks?:number;
+ /** 10A59 is zeroed for every actor at 2FA8A. */
+ savedAnimation?:number;
  renderFlags?:number;
  /** BF59/C279 screen bases, not BC39 map anchor. */
  screenX?:number;screenY?:number;targetActorSlot?:number;
+}
+export interface BattleDelayFrame{
+ slot:number;before:number;after:number;
 }
 export interface BattleActionState{
  actors:BattleActionActor[];currentSlot:number;targetSlot:number;
@@ -53,6 +58,9 @@ export interface BattleActionState{
  tint?:BattleTintRegisters;
  numeric?:BattleActionNumericState;
  frameUpdates?:number;
+ /** Per-main-scan phase16 countdown input/output. Other-actor
+  * 2FC56 sweeps never own or advance these 11099 words. */
+ delayFrames?:BattleDelayFrame[];
  /** Bounded logical 2DB6A delay journal, not DOS wall-clock timing. */
  timerTicks?:number;
  /** AC79/AC7D camera tile origins for explicit screen-base placement. */
@@ -76,6 +84,12 @@ const phase=(a:BattleActionActor)=>a.phaseWord>>>16;
 function setPhase(a:BattleActionActor,n:number){a.phaseWord=((a.phaseWord&65535)|(n<<16))>>>0;}
 function setVariant(a:BattleActionActor,n:number){
  a.variant=n;a.phaseWord=(a.phaseWord&0xffff00ff)>>>0;delete a.cursor;
+}
+/** 33B5D ordinary cleanup write set; target release is separate. */
+export function clearOrdinaryReturnRegisters(a:BattleActionActor){
+ a.phaseWord&=65535;
+ a.flags=(a.flags&0xd168001f)>>>0;
+ a.actionBits=(a.actionBits&0xfdffffff)>>>0;
 }
 function relative(anchor:number,word:number,direction:number){
  if(!u16(word)||!u32(anchor))throw new Error('Invalid native relative target');
@@ -314,26 +328,59 @@ export class OriginalBattleActionRuntime{
     return {kind:'blocked',state:source,reason:'Native 8B2A dispatch slot not bound',frames:[],sounds:[]};
   return this.sweepAnimationBank(source,excluded,false);
  }
+ /** 35449..35467: enemy delay selects variant4 and phase16.
+  * 31E85 resets AH and the relative GF PC, not AL. */
+ beginDelay(source:BattleActionActor):BattleActionActor{
+  const a=structuredClone(source);
+  if(phase(a)!==0||a.flags&0x10000000||a.targetLocks||a.actionBits&0x08000000)
+    throw new Error('Original delay entry requires unowned idle actor');
+  setVariant(a,4);setPhase(a,16);return a;
+ }
+ /** 3362A calls 33B3F then 31E85 after the final draw. The
+  * numeric owner handles the 30D6F return at the same scan. */
+ finishDelay(source:BattleActionActor,enemyDirection:number):BattleActionActor{
+  const a=structuredClone(source);
+  if(phase(a)!==16||a.flags&0x10000000||a.targetLocks||a.actionBits&0x08000000)
+    throw new Error('Original delay cleanup requires unowned phase16 actor');
+  clearOrdinaryReturnRegisters(a);
+  a.direction=dir(enemyDirection);setVariant(a,2);return a;
+ }
  /** 31C75 phase-zero branch calls 31E71 before the global frame
   * pair. Share the gated GF interpreter with 2FC56, but do not
   * mistake an unimplemented nonzero phase for idle. */
- idleFrame(source:BattleActionState):BattleActionStep{
-  return this.sweepAnimationBank(source,undefined,true);
+ idleFrame(source:BattleActionState,delays:readonly {slot:number;remaining:number}[]=[]):BattleActionStep{
+  if(new Set(delays.map(d=>d.slot)).size!==delays.length||
+     delays.some(d=>!Number.isInteger(d.remaining)||d.remaining<1||d.remaining>50||
+       !source.actors.some(a=>a.slot===d.slot&&phase(a)===16&&a.type!==3&&(a.flags&0x80000000))))
+    return {kind:'blocked',state:source,reason:'Invalid original phase16 countdown bank',frames:[],sounds:[]};
+  return this.sweepAnimationBank(source,undefined,true,delays);
  }
- private sweepAnimationBank(source:BattleActionState,excluded:number|undefined,idleOnly:boolean):BattleActionStep{
+ private sweepAnimationBank(source:BattleActionState,excluded:number|undefined,idleOnly:boolean,
+   delays:readonly {slot:number;remaining:number}[]=[]):BattleActionStep{
   try{
     const s=structuredClone(source),frames:AnimationFrame[]=[],sounds:AnimationSound[]=[];
     const actors=s.actors.slice().sort((a,b)=>a.slot-b.slot);
+    if(idleOnly)delete s.delayFrames;
     if(new Set(actors.map(a=>a.slot)).size!==actors.length)throw new Error('Duplicate native battle slots');
     for(const a of actors){
       if(a.slot===excluded||!(a.flags&0x80000000)||a.type===3)continue;
       this.actor(s,a.slot);
-      if(idleOnly&&phase(a)!==0)throw new Error('Original nonzero phase requires full dispatcher');
+      const delayed=idleOnly&&phase(a)===16?delays.find(d=>d.slot===a.slot):undefined;
+      if(idleOnly&&phase(a)!==0&&!delayed)throw new Error('Original nonzero phase requires full dispatcher');
+      if(delayed)a.direction=dir(s.partyDirection);
       if(phase(a)===18)a.flags=(a.flags&0xbfffffff)>>>0;
       const q=battleAnimationGate(a.phaseWord);a.phaseWord=q.word;
       if(q.ready){
         try{this.draw(s,a,frames,sounds);}
         catch(error){throw new Error(`Original GF slot ${a.slot} GF ${a.animation} variant ${a.variant}: ${String(error)}`);}
+      }
+      if(delayed){
+        const after=delayed.remaining-1;
+        (s.delayFrames??=[]).push({slot:a.slot,before:delayed.remaining,after});
+        if(!after){
+          const finished=this.finishDelay(a,s.enemyDirection);
+          delete a.cursor;Object.assign(a,finished);
+        }
       }
       if(phase(a)===18&&a.flags&0x40000000){a.type=3;a.phaseWord=0;}
     }

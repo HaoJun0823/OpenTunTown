@@ -10,6 +10,7 @@ import {BATTLE_TARGET_PARTY,BATTLE_TARGET_ENEMIES,BATTLE_TARGET_NONE} from '../s
 import {newHitActor,resolveStockHit,supportsStockHit,preparePhysicalAttack,resolvePreparedPhysicalHit,resolvePhysicalHit} from '../src/core/battle/PhysicalHit.js';
 import {planBattleEffectAllocation,type BattleStatusEffect} from '../src/core/battle/BattleEffectPool.js';
 import {OriginalRandom} from '../src/core/battle/OriginalRandom.js';
+import {planOriginalBattleReturn} from '../src/core/battle/OriginalBattleReturn.js';
 import {resolveStockHitSequence} from '../src/core/battle/StockHitSequence.js';
 import {executeOriginalStock,executePhase15Stock,nativeCombatSlot,numericHitProfile,rebindOriginalIdleActor,type Phase15StockContext} from '../src/core/battle/Phase15Stock.js';
 import type {RuntimeActor} from '../src/core/battle/BattleRuntime.js';
@@ -583,5 +584,61 @@ describe('Continuous original idle GF bank',()=>{
    for(const edit of [{position:at(6,4)},{phaseWord:1<<16},{targetLocks:1},{flags:0x90000000}]){
      expect(()=>rebindOriginalIdleActor({...p,...edit},a)).toThrow();
    }
+ });
+});
+
+describe('Native phase16 and 30D6F return guards',()=>{
+ const registers={savedAnimation:0,animationWord:0x20001,targetLocks:0,flags:0x80060000,gauge:999};
+ it('uses native guard precedence and does not consume the return RNG for a guarded actor',()=>{
+   const r=new OriginalRandom(stream);
+   for(const [patch,kind] of [
+     [{savedAnimation:0x50001,targetLocks:1,flags:0x8000000c},'saved-animation'],
+     [{targetLocks:1,flags:0x8000000c},'target-locked'],
+     [{flags:0x8000000c},'pending-hp'],
+     [{flags:0x80000004},'defeated']
+   ] as const){
+     const q=planOriginalBattleReturn({...registers,...patch},r);
+     expect(q.kind).toBe(kind);expect(q.draws).toEqual([]);expect(q.nextCursor).toBe(0);
+     expect(q.registers.gauge).toBe(999);
+     expect(q.registers.savedAnimation).toBe(kind==='saved-animation'?registers.animationWord:0);
+   }
+   expect(r.cursor).toBe(0);
+ });
+ it('halves the actual gauge, clears bits17/18, and exposes the path reaction instead of dropping it',()=>{
+   const bytes=new Uint8Array(8192),v=new DataView(bytes.buffer);
+   v.setUint32(0,65,true);v.setUint32(4,1,true);
+   const r=new OriginalRandom(bytes),q=planOriginalBattleReturn(registers,r);
+   expect(q.kind).toBe('path-reaction');expect(q.registers.gauge).toBe(499);
+   expect(q.registers.flags).toBe(0x80000000);expect(q.draws[0].remainder).toBe(2);expect(q.nextCursor).toBe(4);
+   expect(r.cursor).toBe(0);expect(registers.gauge).toBe(999);
+   const idle=planOriginalBattleReturn(registers,r.fork(4));
+   expect(idle.kind).toBe('idle');expect(idle.draws[0].divisor).toBe(63);expect(idle.nextCursor).toBe(8);
+ });
+ it('sets variant4/phase16, draws toward party, decrements once even if AH prevents a draw, and resets to enemy idle',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([1,0x444f,2,0x444f,0xffff]),grid,()=>{});
+   const s=seed();s.actors[0].phaseWord=0;s.actors[1].phaseWord=2;
+   s.actors[1]=rt.beginDelay(s.actors[1]);expect(s.actors[1].variant).toBe(4);
+   expect(s.actors[1].phaseWord>>>16).toBe(16);
+   let q=rt.idleFrame(s,[{slot:6,remaining:50}]);
+   expect(q.kind).toBe('advanced');expect(q.state.delayFrames).toEqual([{slot:6,before:50,after:49}]);
+   expect(q.state.actors[1].direction).toBe(6);expect(q.state.actors[1].phaseWord).toBe(0x100202);
+   q=rt.idleFrame(q.state,[{slot:6,remaining:49}]);
+   expect(q.state.delayFrames).toEqual([{slot:6,before:49,after:48}]);
+   expect(q.state.actors[1].phaseWord).toBe(0x100102);
+   const prior=q.state,other=rt.sweepOtherActors(prior);
+   expect(other.kind).toBe('advanced');expect(other.state.delayFrames).toEqual(prior.delayFrames);
+   expect(other.state.actors[1].phaseWord>>>16).toBe(16);
+   const end=rt.idleFrame(q.state,[{slot:6,remaining:1}]);
+   expect(end.kind).toBe('advanced');expect(end.state.delayFrames).toEqual([{slot:6,before:1,after:0}]);
+   expect(end.state.actors[1].variant).toBe(2);expect(end.state.actors[1].phaseWord).toBe(2);
+   expect(end.state.actors[1].direction).toBe(4);expect(end.state.actors[1].cursor).toBe(undefined);
+   expect(rt.idleFrame(s).kind).toBe('blocked');expect(rt.idleFrame(s,[{slot:6,remaining:0}]).kind).toBe('blocked');
+ });
+ it('rebinds the original nonzero delay phase to its sole numeric countdown owner',()=>{
+   const {roster}=bridgeFixture([end]),rt=new OriginalBattleActionRuntime(catalog([1,0x444f,0xffff]),grid,()=>{});
+   const a=roster[1],p=seed().actors[1];p.phaseWord=0;
+   const delay=rt.beginDelay(p);
+   expect(rebindOriginalIdleActor(delay,{...a,delayUpdates:50}).phaseWord>>>16).toBe(16);
+   expect(()=>rebindOriginalIdleActor(delay,a)).toThrow();
  });
 });

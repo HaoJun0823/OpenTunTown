@@ -1,4 +1,4 @@
-import {BATTLE_TARGET_PARTY,BATTLE_TARGET_ENEMIES,BATTLE_TARGET_NONE,OriginalBattleActionRuntime,type BattleActionActor,type BattleActionState} from './OriginalBattleAction.js';
+import {BATTLE_TARGET_PARTY,BATTLE_TARGET_ENEMIES,BATTLE_TARGET_NONE,OriginalBattleActionRuntime,clearOrdinaryReturnRegisters,type BattleActionActor,type BattleActionState} from './OriginalBattleAction.js';
 import type {BattleActionOwners} from './BattleActionScriptSession.js';
 import type {ActionDefinition} from './BattleCatalog.js';
 import {resolveStockHitSequence} from './StockHitSequence.js';
@@ -51,9 +51,7 @@ export function originalBattleHitTargets(s:BattleActionState):number[]{
 export function originalBattleReturnCleanup(source:BattleActionState,action:ActionDefinition):BattleActionState{
  const s=structuredClone(source),a=actor(s,s.currentSlot);
  if(a.actionBits&0x08000000)throw new Error('Original special phase21 cleanup not migrated');
- a.phaseWord&=65535;
- a.flags=(a.flags&0xd168001f)>>>0;
- a.actionBits=(a.actionBits&0xfdffffff)>>>0;
+ clearOrdinaryReturnRegisters(a);
  if(s.targetSlot===BATTLE_TARGET_NONE||s.targetSlot===65535||!(a.flags&0x10000000))return s;
  a.flags=(a.flags&0xefffffff)>>>0;
  if(action.flags&0x00080000||s.targetSlot===BATTLE_TARGET_PARTY||s.targetSlot===BATTLE_TARGET_ENEMIES){

@@ -103,3 +103,18 @@ describe('Generic original withdrawal rewards',()=>{
    expect(()=>projectBattleSettlement(s,encounter,undefined,'shared-ordinary')).toThrow();
  });
 });
+
+describe('Original random return exits versus AI low-HP withdrawal',()=>{
+ it('retains reward words for 30DDA even when the ORC retreat-rate byte is below ten',()=>{
+   const {s,encounter}=sample(),a=s.enemies[0],d=encounter.bindings[0].definition;
+   d.rawDwords=[0x01030000,0,0,0,0,0,0,0];d.field36=2;
+   Object.assign(a,{entityType:3,hp:7,flags:0,withdrawn:true,withdrawalKind:'reaction',withdrawalRate:3,rewardMoney:10,effectMarker:2});
+   expect(projectBattleSettlement(s,encounter,undefined,'shared-ordinary').reward?.money).toBe(20);
+   expect(projectBattleSettlement(s,encounter,undefined,'shared-ordinary').reward?.totalExperience).toBe(4);
+   delete a.withdrawalKind;
+   expect(()=>projectBattleSettlement(s,encounter,undefined,'shared-ordinary')).toThrow();
+   a.rewardMoney=0;a.effectMarker=0;
+   expect(projectBattleSettlement(s,encounter,undefined,'shared-ordinary').reward?.money).toBe(10);
+   expect(projectBattleSettlement(s,encounter,undefined,'shared-ordinary').reward?.totalExperience).toBe(2);
+ });
+});

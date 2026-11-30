@@ -1387,8 +1387,18 @@ export class MapwWorldRuntime {
   /** 2FBCC: scan packed slot order, mask2 AND nonzero behavior;
    * no type filter, no exploration prepare/automatic GF draw.
    * Commit one full projected sweep or reject it atomically. */
+  withBattlePathPool(draft:BattleMapDraft,pool:OriginalPathPool):BattleMapDraft{
+    const state={...draft.state,pathPool:structuredClone(pool)};
+    const carriers=[...state.actors,...(state.chnaRestoredLead?[state.chnaRestoredLead.actor]:[]),
+      ...(state.chnaTemporaryLead?[state.chnaTemporaryLead.actor]:[])];
+    const owned=new Set(carriers.flatMap(a=>a.pathSlot===undefined?[]:[a.pathSlot]));
+    const detached=originalPoolBusy(pool).filter(n=>!owned.has(n));
+    if(detached.length)state.detachedPathSlots=detached;else delete state.detachedPathSlots;
+    return {...draft,state};
+  }
   battleMapSweep(draft:BattleMapDraft,randomCursor:number):{draft:BattleMapDraft;summary:BattleMapSweepSummary}{
     const d=new Draft(draft.state,this.res,true,new Set(draft.slots));
+    d.syncPoolViews();
     const pending=d.state.pendingScript;
     delete d.state.pendingScript;delete d.state.resumeProximity;
     d.state.randomCursor=randomCursor;

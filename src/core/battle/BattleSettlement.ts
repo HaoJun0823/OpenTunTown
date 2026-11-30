@@ -47,10 +47,12 @@ export function projectBattleSettlement(s:SettlementInput,encounter:EncounterDef
       const a=s.enemies[i],raw=b.definition.field38&4095;
       if(a.withdrawn){
         const baseRate=(b.definition.rawDwords[0]>>>16)&255,rate=mode==='shared-ordinary'?a.withdrawalRate:baseRate;
-        if(mode==='legacy'&&!isReviewedFieldEncounter(s.sceneId,encounter)||
+        const exclude=a.withdrawalKind==='reaction'?false:rate!<10;
+        if(a.withdrawalKind==='reaction'&&mode!=='shared-ordinary'||
+          mode==='legacy'&&!isReviewedFieldEncounter(s.sceneId,encounter)||
           mode==='shared-ordinary'&&(rate===undefined||![baseRate,baseRate|10].includes(rate))||
-          a.entityType!==3||a.hp<1||a.rewardMoney!==(rate!<10?0:raw)||
-          (a.effectMarker&65535)!==(rate!<10?0:b.definition.field36))
+          a.entityType!==3||a.hp<1||a.rewardMoney!==(exclude?0:raw)||
+          (a.effectMarker&65535)!==(exclude?0:b.definition.field36))
           throw new Error('Invalid original withdrawal reward');
         return (n+a.rewardMoney)>>>0;
       }

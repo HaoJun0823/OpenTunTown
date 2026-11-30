@@ -1,14 +1,15 @@
 import type {BattleEntryGeometry,BattleEvacuationReturn,EvacuatedActor} from '../battle/BattleEntryGeometry.js';
-import {BattleRuntime,alive,type BattleAction,type EnemyTurn,type BattlePartyInput,type NativeDelayUpdate} from '../battle/BattleRuntime.js';
+import {BattleRuntime,alive,type BattleAction,type EnemyTurn,type BattlePartyInput,type NativeDelayUpdate,type NativeExitUpdate} from '../battle/BattleRuntime.js';
 import type {BattleCatalog,EncounterDefinition} from '../battle/BattleCatalog.js';
 import type {ChapterScripts} from '../script/ChapterScripts.js';
 import {nativeCombatSlot,rebindOriginalIdleActor,type Phase15StockContext} from '../battle/Phase15Stock.js';
-import type {BattleActionActor,OriginalBattleActionRuntime} from '../battle/OriginalBattleAction.js';
+import type {BattleActionActor,BattleActionState,BattleExitFrame,OriginalBattleActionRuntime} from '../battle/OriginalBattleAction.js';
 import {BATTLE_TARGET_NONE} from '../battle/OriginalBattleAction.js';
 import {OriginalRandom} from '../battle/OriginalRandom.js';
 import {planOriginalBattleReturn,type OriginalReturnPlan} from '../battle/OriginalBattleReturn.js';
-import type {BattleTintRegisters,AnimationSound} from './Animation.js';
+import type {BattleTintRegisters,AnimationSound,AnimationFrame} from './Animation.js';
 import type {BattleSettlement} from '../battle/BattleSettlement.js';
+import type {OriginalPathPool} from './OriginalPathPool.js';
 import {calculateEquipment,type ItemCatalog,type StatTriplet} from '../item/ItemCatalog.js';
 import {insertSkillSlot} from '../battle/SkillSlots.js';
 import {SM_BASE,SM_LENGTH} from '../save/DosSave.js';
@@ -63,7 +64,8 @@ export class ChnaBattleSession{
   private phase15Script:ScriptState;
   private nativeFrames?:{runtime:OriginalBattleActionRuntime;actors:BattleActionActor[];
     tint?:BattleTintRegisters;idleUpdates:number;idleDraws:number;actionUpdates:number;actionDraws:number;sounds:AnimationSound[];
-    delayFrames:number;delayReturns:{slot:number;tick:number;plan:OriginalReturnPlan}[]};
+    delayFrames:number;delayReturns:{slot:number;tick:number;plan:OriginalReturnPlan}[];
+    exitFrames:BattleExitFrame[];exitEntryDraws:number;exitReturns:{slot:number;tick:number;plan:OriginalReturnPlan}[]};
   private lastNativeAction?:{actionId:number;callbacks:number;frames:number;hits:number};
   get request(){return structuredClone(this.originalRequest);}
 
@@ -117,11 +119,11 @@ export class ChnaBattleSession{
       // Bound the diagnostic journal just as other shared paths
       // bound original dispatch loops. Do not skip callbacks at cap.
       if(this.mapSweeps.length>=100000)throw new Error('Original battle MAPW journal budget exceeded');
-      const q=this.worldRuntime!.battleMapSweep(this.mapDraft!,staged?.cursor??cursor);
+      const q=this.worldRuntime!.battleMapSweep(staged?.draft??this.mapDraft!,staged?.cursor??cursor);
       this.mapDraft=q.draft;this.mapSweeps.push({...q.summary,clock:'idle'});
       if(staged){
         this.nativeFrames=staged.bank;
-        return {cursor:q.draft.state.randomCursor!,delays:staged.delays};
+        return {cursor:q.draft.state.randomCursor!,delays:staged.delays,exits:staged.exits};
       }
       return q.draft.state.randomCursor!;
     }:undefined);
@@ -140,12 +142,51 @@ export class ChnaBattleSession{
     const g=this.worldRuntime!.battleActionContext(this.mapDraft!.state,this.encounter,seed.partyGF!,this.entryGeometry?.camera);
     const actors=[...s.party,...s.enemies].filter(a=>a.active&&a.entityType!==3).map(g.seed).sort((a,b)=>a.slot-b.slot);
     this.nativeFrames={runtime:g.runtime,actors,idleUpdates:0,idleDraws:0,actionUpdates:0,actionDraws:0,sounds:[],
-      delayFrames:0,delayReturns:[]};
+      delayFrames:0,delayReturns:[],exitFrames:[],exitEntryDraws:0,exitReturns:[]};
   }
   get nativeFramesEnabled(){return !!this.nativeFrames;}
   get nativeFrameSnapshot(){
     if(!this.nativeFrames)return undefined;
     const {runtime,...state}=this.nativeFrames;return structuredClone(state);
+  }
+  get nativePathPoolSnapshot(){
+    return this.nativeFrames?structuredClone(this.mapDraft?.state.pathPool??{}):undefined;
+  }
+  private nativeScanState(actors:BattleActionActor[],pool:OriginalPathPool,tint?:BattleTintRegisters):BattleActionState{
+    return {actors,pathPool:pool,currentSlot:-1,targetSlot:BATTLE_TARGET_NONE,
+      partyDirection:this.encounter.partyDirection,enemyDirection:this.encounter.enemyDirection,
+      partyAnchor:this.encounter.rawHeader[4],enemyAnchor:this.encounter.rawHeader[5],tint,
+      screenOrigin:this.entryGeometry?.camera??{x:this.encounter.rawHeader[7],y:this.encounter.rawHeader[8]}};
+  }
+  /** 30D6F can recurse after bit21/variant4 are set. The
+   * nested 30DDA path install returns before its caller installs
+   * the outer path. Keep all actual draws and allocations.
+   * AI 35468 uses enemyAnchor; random 30DDA uses partyAnchor. */
+  private stageNativeReturn(source:BattleActionState,slot:number,gauge:number,cursor:number,directRetreat=false){
+    const runtime=this.nativeFrames!.runtime;
+    let state=structuredClone(source),pose=state.actors.find(a=>a.slot===slot)!;
+    const plans:OriginalReturnPlan[]=[],frames:AnimationFrame[]=[],sounds:AnimationSound[]=[];
+    const anchors:number[]=[];
+    if(directRetreat){Object.assign(pose,runtime.prepareExitActor(pose));delete pose.cursor;anchors.push(state.enemyAnchor);}
+    for(let depth=0;;depth++){
+      if(depth>=32)throw new Error('Original recursive 30D6F return budget exceeded');
+      if(pose.savedAnimation===undefined||pose.targetLocks===undefined)
+        throw new Error('Original return registers not seeded');
+      const plan=planOriginalBattleReturn({savedAnimation:pose.savedAnimation,
+        animationWord:(pose.animation|(pose.variant<<16))>>>0,targetLocks:pose.targetLocks,flags:pose.flags,gauge},
+        new OriginalRandom(this.phase15Seed.stream,cursor));
+      plans.push(plan);pose.flags=plan.registers.flags;gauge=plan.registers.gauge;cursor=plan.nextCursor;
+      if(plan.kind==='saved-animation')throw new Error('Original 30D6F saved animation owner not migrated');
+      if(plan.kind!=='path-reaction')break;
+      Object.assign(pose,runtime.prepareExitActor(pose));delete pose.cursor;
+      anchors.push(state.partyAnchor);
+    }
+    let path:ReturnType<OriginalBattleActionRuntime['installExitPath']>['plan']|undefined;
+    for(const anchor of anchors.reverse()){
+      const q=runtime.installExitPath(state,slot,anchor);
+      state=q.state;path=q.plan;frames.push(...q.frames);sounds.push(...q.sounds);
+    }
+    return {state,gauge,cursor,plans,path,frames,sounds};
   }
   private stageNativeIdle(cursor:number){
     const bank=this.nativeFrames;if(!bank)return undefined;
@@ -156,45 +197,60 @@ export class ChnaBattleSession{
     });
     const active=[...s.party,...s.enemies].filter(a=>a.active&&a.entityType!==3);
     const countdowns=active.filter(a=>a.delayUpdates).map(a=>({slot:nativeCombatSlot(a),remaining:a.delayUpdates!}));
-    const step=bank.runtime.idleFrame({actors,currentSlot:-1,targetSlot:BATTLE_TARGET_NONE,
-      partyDirection:this.encounter.partyDirection,enemyDirection:this.encounter.enemyDirection,
-      partyAnchor:this.encounter.rawHeader[4],enemyAnchor:this.encounter.rawHeader[5],tint:bank.tint,
-      screenOrigin:this.entryGeometry?.camera??{x:this.encounter.rawHeader[7],y:this.encounter.rawHeader[8]}},countdowns);
+    const completedReturns=new Map<number,ReturnType<ChnaBattleSession['stageNativeReturn']>>();
+    const step=bank.runtime.idleFrame(this.nativeScanState(actors,this.mapDraft!.state.pathPool??{},bank.tint),countdowns,(state,slot)=>{
+      const a=active.find(a=>nativeCombatSlot(a)===slot)!;
+      const q=this.stageNativeReturn(state,slot,a.gauge,cursor);cursor=q.cursor;completedReturns.set(slot,q);
+      return q;
+    });
     if(step.kind!=='advanced')throw new Error(step.kind==='blocked'?step.reason:'Unexpected original idle continuation');
-    const delays:NativeDelayUpdate[]=[],returns=bank.delayReturns.slice();
-    for(const d of step.state.delayFrames??[]){
-      const a=active.find(a=>nativeCombatSlot(a)===d.slot)!,pose=step.state.actors.find(p=>p.slot===d.slot)!;
+    const state=step.state;
+    const delays:NativeDelayUpdate[]=[],exits:NativeExitUpdate[]=[],returns=bank.delayReturns.slice(),
+      exitReturns=bank.exitReturns.slice();let entryDraws=0;
+    for(const x of state.exitFrames??[]){
+      const a=active.find(a=>nativeCombatSlot(a)===x.slot)!;
+      if(!a.nativeExit||a.side!=='enemy')throw new Error('Original phase10 numeric exit owner mismatch');
+      exits.push({key:a.key,kind:a.nativeExit,position:x.to,done:x.done,gauge:a.gauge});
+    }
+    for(const d of state.delayFrames??[]){
+      const a=active.find(a=>nativeCombatSlot(a)===d.slot)!;
       if(a.delayUpdates!==d.before)throw new Error('Original phase16 countdown owner mismatch');
       let gauge=a.gauge,flags=a.flags;
       if(!d.after){
-        if(pose.savedAnimation===undefined||pose.targetLocks===undefined)
-          throw new Error('Original phase16 return registers not seeded');
-        const plan=planOriginalBattleReturn({savedAnimation:pose.savedAnimation,
-          animationWord:(pose.animation|(pose.variant<<16))>>>0,targetLocks:pose.targetLocks,flags:pose.flags,gauge},
-          new OriginalRandom(this.phase15Seed.stream,cursor));
-        if(plan.kind==='path-reaction')throw new Error('Original 30D6F path reaction requires phase10 path owner');
-        // The saved-animation latch is supported by the shared
-        // return planner, but F4/321FF is not yet a live owner.
-        if(plan.kind==='saved-animation')throw new Error('Original 30D6F saved animation owner not migrated');
-        pose.flags=plan.registers.flags;
+        const q=completedReturns.get(d.slot);
+        if(!q)throw new Error('Original phase16 return missing from ordered scan');
+        gauge=q.gauge;
+        const pose=state.actors.find(a=>a.slot===d.slot)!;
         flags=((flags&~0x8000001c)|(pose.flags&0x8000001c))>>>0;
-        gauge=plan.registers.gauge;cursor=plan.nextCursor;
-        returns.push({slot:d.slot,tick:s.ticks+1,plan});
+        returns.push({slot:d.slot,tick:s.ticks+1,plan:q.plans[0]});
+        if(q.path){
+          exits.push({key:a.key,kind:'reaction',position:pose.position,done:false,gauge});
+          exitReturns.push(...q.plans.slice(1).map(plan=>({slot:d.slot,tick:s.ticks+1,plan})));
+          entryDraws+=q.frames.length;
+        }
       }
       delays.push({key:a.key,before:d.before,after:d.after,gauge,flags});
     }
     if(delays.length!==countdowns.length)throw new Error('Original phase16 scan lost a delayed slot');
-    // Reject unowned geometry changes without mutating the numeric
-    // roster, committed GF bank, MAPW, or RNG for this tick.
+    // Validate committed geometry and numeric/GF agreement.
     for(const a of active){
-      const d=delays.find(x=>x.key===a.key);
-      rebindOriginalIdleActor(step.state.actors.find(p=>p.slot===nativeCombatSlot(a))!,
-        d?{...a,gauge:d.gauge,flags:d.flags,delayUpdates:d.after||undefined}:a);
+      const d=delays.find(x=>x.key===a.key),x=exits.find(x=>x.key===a.key);
+      const pose=state.actors.find(p=>p.slot===nativeCombatSlot(a))!;
+      if(x?.done){
+        if(pose.type!==3||pose.position!==x.position)throw new Error('Original phase10 terminal slot mismatch');
+        continue;
+      }
+      rebindOriginalIdleActor(pose,{...a,...(d?{gauge:d.gauge,flags:d.flags,delayUpdates:d.after||undefined}:{}),
+        ...(x?{positionOffset:x.position,nativeExit:x.kind,gauge:x.gauge}:{})});
     }
     if(bank.sounds.length+step.sounds.length>=100000)throw new Error('Original GF sound journal budget exceeded');
-    return {cursor,delays,bank:{...bank,actors:step.state.actors,tint:step.state.tint,idleUpdates:bank.idleUpdates+1,
+    if(bank.exitFrames.length+(state.exitFrames?.length??0)>=100000)throw new Error('Original exit frame budget exceeded');
+    return {cursor,delays,exits,draft:this.worldRuntime!.withBattlePathPool(this.mapDraft!,state.pathPool!),
+      bank:{...bank,actors:state.actors,tint:state.tint,idleUpdates:bank.idleUpdates+1,
       idleDraws:bank.idleDraws+step.frames.length,sounds:[...bank.sounds,...step.sounds],
-      delayFrames:bank.delayFrames+delays.length,delayReturns:returns}};
+      delayFrames:bank.delayFrames+delays.length,delayReturns:returns,
+      exitFrames:[...bank.exitFrames,...(state.exitFrames??[])],exitEntryDraws:bank.exitEntryDraws+entryDraws,
+      exitReturns}};
   }
   private requireNumericCompatibility(){
     if(this.nativeFrames)throw new Error('Original continuous GF clock requires native action route');
@@ -238,13 +294,25 @@ export class ChnaBattleSession{
     const geometry=this.worldRuntime.battleActionContext(draft.state,this.encounter,seed.partyGF,this.entryGeometry?.camera);
     const entry=seed.world.world.entry(seed.world.entryId);
     const bank=this.nativeFrames;
-    let delayed:BattleActionActor|undefined;
+    let delayed:BattleActionActor|undefined,retreated:ReturnType<ChnaBattleSession['stageNativeReturn']>|undefined;
     const context:Phase15StockContext={...geometry,
       ...(bank?{runtime:bank.runtime,continuousFrames:true,tint:bank.tint,soundBudget:99999-bank.sounds.length,
         prepareDelay:a=>{
           const prior=bank.actors.find(p=>p.slot===nativeCombatSlot(a));
           if(!prior)throw new Error('Original continuous delay slot missing');
           delayed=bank.runtime.beginDelay(rebindOriginalIdleActor(prior,a));
+        },prepareRetreat:(a,cursor)=>{
+          const actors=[...source.party,...source.enemies].filter(x=>x.active&&x.entityType!==3).map(x=>{
+            const prior=bank.actors.find(p=>p.slot===nativeCombatSlot(x));
+            if(!prior)throw new Error('Original exit slot missing');
+            return rebindOriginalIdleActor(prior,x);
+          });
+          const q=this.stageNativeReturn(this.nativeScanState(actors,draft.state.pathPool??{},bank.tint),
+            nativeCombatSlot(a),0,cursor,true);
+          if(!q.path||bank.sounds.length+q.sounds.length>=100000)
+            throw new Error('Original exit entry failed to stage');
+          retreated=q;draft=this.worldRuntime!.withBattlePathPool(draft,q.state.pathPool!);
+          return {plan:q.path,nextCursor:q.cursor};
         },seed:a=>{
         const prior=bank.actors.find(p=>p.slot===nativeCombatSlot(a));
         if(!prior)throw new Error('Original continuous GF slot missing');
@@ -264,6 +332,14 @@ export class ChnaBattleSession{
     const commit=(action:BattleAction)=>{
     const result=action.phase15;
     if(!result){
+      if(bank&&action.nativeRetreat){
+        if(!retreated)throw new Error('Original phase10 entry not staged');
+        this.mapDraft={...draft,state:{...draft.state,randomCursor:this.snapshot.rngCursor}};
+        this.nativeFrames={...bank,actors:retreated.state.actors,tint:retreated.state.tint,
+          exitEntryDraws:bank.exitEntryDraws+retreated.frames.length,sounds:[...bank.sounds,...retreated.sounds],
+          exitReturns:[...bank.exitReturns,...retreated.plans.map(plan=>({slot:nativeCombatSlot(source.enemies.find(a=>a.key===action.source)!),
+            tick:source.ticks,plan}))]};
+      }
       if(bank&&action.withdrawal?.kind==='delay'){
         if(!delayed)throw new Error('Original phase16 entry not staged');
         this.nativeFrames={...bank,actors:bank.actors.map(a=>a.slot===delayed!.slot?delayed!:a)};

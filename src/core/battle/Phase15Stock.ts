@@ -33,6 +33,7 @@ export interface Phase15StockContext{
  continuousFrames?:boolean;
  /** Stage selected phase16 GF entry before numeric AI commit. */
  prepareDelay?:(actor:RuntimeActor)=>void;
+ prepareRetreat?:(actor:RuntimeActor,cursor:number)=>{plan:import('./EnemyWithdrawal.js').RetreatPlan;nextCursor:number};
  soundBudget?:number;
  sampleInfo?:(id:number)=>{dataBytes:number};
  randomStream:Uint8Array;
@@ -79,8 +80,9 @@ export function numericHitProfile(a:HitActor):HitActor{
  * full scheduler instead of being silently reset to an idle seed. */
 export function rebindOriginalIdleActor(previous:BattleActionActor,a:RuntimeActor):BattleActionActor{
  if(previous.slot!==nativeCombatSlot(a)||previous.id!==a.entityId||
-    previous.home!==a.positionOffset||previous.position!==a.positionOffset||
-    (previous.phaseWord>>>16)!==(a.delayUpdates?16:0)||previous.targetLocks||
+    (!a.nativeExit&&previous.home!==a.positionOffset)||previous.position!==a.positionOffset||
+    (previous.phaseWord>>>16)!==(a.nativeExit?10:a.delayUpdates?16:0)||previous.targetLocks||
+    !!(previous.flags&0x200000)!==!!a.nativeExit||
     previous.flags&0x14000000||
     previous.type!==a.entityType&&(![0,17].includes(previous.type)||![0,17].includes(a.entityType)))
    throw new Error('Original continuous GF idle carrier mismatch');
@@ -126,7 +128,7 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
  const selectedSide=areaSide??(source.side==='party'?'enemy':'party');
  if(areaSide&&(!area||action.animation!==11||source.side!=='party'||areaSide!=='party'||!(action.flags&0x02000000)))
    throw new Error('Original explicit area recovery selector not migrated');
- const targets=area?active.filter(a=>a.side===selectedSide&&!(a.flags&0x20000c)): [target!];
+ const targets=area?active.filter(a=>a.side===selectedSide&&!a.nativeExit&&!(a.flags&0x20000c)): [target!];
  if(!targets.length)throw new Error('No original phase15 targets');
  caster.phaseWord=((caster.phaseWord&65535)|(action.animation<<16))>>>0;
  caster.target=targets[0].positionOffset;caster.actionWord=action.field06;

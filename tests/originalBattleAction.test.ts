@@ -11,6 +11,7 @@ import {newHitActor,resolveStockHit,supportsStockHit,preparePhysicalAttack,resol
 import {planBattleEffectAllocation,type BattleStatusEffect} from '../src/core/battle/BattleEffectPool.js';
 import {OriginalRandom} from '../src/core/battle/OriginalRandom.js';
 import {planOriginalBattleReturn} from '../src/core/battle/OriginalBattleReturn.js';
+import {writeOriginalPathBuffer,originalPoolBusy} from '../src/core/scene/OriginalPathPool.js';
 import {resolveStockHitSequence} from '../src/core/battle/StockHitSequence.js';
 import {executeOriginalStock,executePhase15Stock,nativeCombatSlot,numericHitProfile,rebindOriginalIdleActor,type Phase15StockContext} from '../src/core/battle/Phase15Stock.js';
 import type {RuntimeActor} from '../src/core/battle/BattleRuntime.js';
@@ -640,5 +641,75 @@ describe('Native phase16 and 30D6F return guards',()=>{
    const delay=rt.beginDelay(p);
    expect(rebindOriginalIdleActor(delay,{...a,delayUpdates:50}).phaseWord>>>16).toBe(16);
    expect(()=>rebindOriginalIdleActor(delay,a)).toThrow();
+ });
+});
+
+describe('Shared original phase10 exit buffers',()=>{
+ const make=()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([1,0x444f,2,0x444f,0xffff]),grid,()=>{});
+   const s=seed();s.actors.forEach(a=>{a.phaseWord=0;a.targetLocks=0;});
+   s.pathPool={};s.actors[1]=rt.prepareExitActor(s.actors[1]);
+   return {rt,s};
+ };
+ it('allocates the first shared free slot and retains terminal FF on hide instead of releasing or teleporting',()=>{
+   const {rt,s}=make();writeOriginalPathBuffer(s.pathPool!,0,[4,255]);
+   const start=rt.installExitPath(s,6,at(17,4)),a=start.state.actors[1];
+   expect(a.pathSlot).toBe(1);expect(a.position).toBe(at(15,4));expect(a.target).toBe(at(17,4));
+   expect(a.phaseWord>>>16).toBe(10);expect(a.pathPcDelta).toBe(4);
+   expect(originalPoolBusy(start.state.pathPool!)).toEqual([0,1]);
+   expect(originalPoolBusy(s.pathPool!)).toEqual([0]);
+   const outer=rt.sweepOtherActors(start.state);expect(outer.kind).toBe('advanced');
+   expect(outer.state.actors[1].position).toBe(a.position);expect(outer.state.pathPool).toEqual(start.state.pathPool);
+   let q=rt.idleFrame(start.state);expect(q.kind).toBe('advanced');
+   expect(q.state.actors[1].position).toBe(at(16,4));expect(q.state.pathPool![1]?.cursor).toBe(1);
+   q=rt.idleFrame(q.state);expect(q.kind).toBe('advanced');
+   expect(q.state.exitFrames).toEqual([{slot:6,from:at(16,4),to:at(17,4),done:true,pathSlot:1,released:false,cells:[at(17,4)]}]);
+   expect(q.state.actors[1].type).toBe(3);expect(q.state.actors[1].flags&0x200000).toBe(0);
+   expect(q.state.actors[1].pathSlot).toBe(1);expect(q.state.pathPool![1]?.busy).toBe(true);
+   expect(q.state.pathPool![1]?.bytes?.[q.state.pathPool![1]!.cursor]).toBe(255);
+ });
+ it('consumes FF for a zero-length route and honors a full pool without borrowing a live descriptor',()=>{
+   const {rt,s}=make(),q=rt.installExitPath(s,6,s.actors[1].position);
+   const a=rt.idleFrame(q.state);
+   expect(a.kind).toBe('advanced');expect(a.state.exitFrames?.[0]?.released).toBe(true);
+   expect(a.state.actors[1].type).toBe(3);expect(a.state.actors[1].pathSlot).toBe(undefined);
+   expect(originalPoolBusy(a.state.pathPool!)).toEqual([]);
+   for(let i=0;i<40;i++)writeOriginalPathBuffer(s.pathPool!,i,[255]);
+   const full=rt.installExitPath(s,6,at(19,4));
+   expect(full.plan.pathFound).toBe(false);expect(full.state.actors[1].pathSlot).toBe(undefined);
+   expect(full.state.actors[1].pathPcDelta).toBe(-2);
+   const hidden=rt.idleFrame(full.state);expect(hidden.kind).toBe('advanced');
+   expect(hidden.state.actors[1].position).toBe(at(15,4));expect(hidden.state.actors[1].type).toBe(3);
+   expect(hidden.state.pathPool).toEqual(s.pathPool);
+ });
+ it('preserves prior allocations on an outer recursive install and resets the same descriptor to the new first free index',()=>{
+   const {rt,s}=make(),inner=rt.installExitPath(s,6,at(3,4)),outer=rt.installExitPath(inner.state,6,at(20,4));
+   expect(inner.state.actors[1].pathSlot).toBe(0);expect(outer.state.actors[1].pathSlot).toBe(1);
+   // Raw byte-row modulo includes the map's 20-byte header;
+   // this anchor crosses a raw row even on the same logical tile row.
+   expect(outer.state.actors[1].target).toBe(at(20,3));expect(originalPoolBusy(outer.state.pathPool!)).toEqual([0,1]);
+   expect(outer.state.pathPool![0]).toEqual(inner.state.pathPool![0]);expect(outer.state.actors[1].pathPcDelta).toBe(8);
+ });
+ it('runs phase16 return allocation in original slot order before a later FF release',()=>{
+   const {rt,s}=make();
+   s.actors[1]=rt.beginDelay({...s.actors[1],flags:0x80000000,phaseWord:0});
+   const other=actor(8,8,19);other.phaseWord=0;s.actors.push(rt.prepareExitActor(other));
+   const entry=rt.installExitPath(s,8,other.position);
+   const q=rt.idleFrame(entry.state,[{slot:6,remaining:1}],(state,slot)=>{
+     const p=state.actors.find(a=>a.slot===slot)!;
+     Object.assign(p,rt.prepareExitActor(p));delete p.cursor;
+     return rt.installExitPath(state,slot,at(17,4));
+   });
+   expect(q.kind).toBe('advanced');expect(q.state.actors[1].pathSlot).toBe(1);
+   expect(q.state.actors[2].type).toBe(3);expect(q.state.pathPool![0]?.busy).toBe(false);
+   expect(q.state.pathPool![1]?.busy).toBe(true);expect(q.state.exitFrames?.length).toBe(1);
+   expect(entry.state.actors[1].phaseWord>>>16).toBe(16);expect(entry.state.pathPool![1]).toBe(undefined);
+ });
+ it('rejects an unbound shared pool or invalid direction byte atomically',()=>{
+   const {rt,s}=make(),entry=rt.installExitPath(s,6,at(17,4));
+   const bad=structuredClone(entry.state);bad.pathPool![0]!.bytes![0]=99;
+   const stop=rt.idleFrame(bad);expect(stop.kind).toBe('blocked');expect(stop.state).toBe(bad);
+   expect(stop.frames).toEqual([]);expect(bad.pathPool![0]?.cursor).toBe(0);
+   expect(bad.actors[1].position).toBe(at(15,4));
  });
 });

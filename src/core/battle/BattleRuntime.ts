@@ -22,6 +22,7 @@ export interface RuntimeActor extends HitActor{
   entityId:number;entityType:number;gaugeRate:number;gaugeCap:number;
   active:boolean;positionOffset:number;sceneEntityIndex?:number;stocks?:EnemyStock[];
   mp?:number;maxMp?:number;skills?:number[];formationBack?:true;withdrawn?:true;rewardMoney?:number;withdrawalRate?:number;delayUpdates?:number;
+  nativeExit?:'retreat'|'reaction';withdrawalKind?:'reaction';
 }
 /** Numeric effect-pool projection of the original 20 type7 slots.
  * The count is stored in the EFFECT actor's 63619, not target cap.
@@ -36,12 +37,16 @@ export interface ReadyState{party?:string;enemy?:string}
 export interface NativeDelayUpdate{
  key:string;before:number;after:number;gauge:number;flags:number;
 }
+export interface NativeExitUpdate{
+ key:string;kind:'retreat'|'reaction';position:number;done:boolean;gauge:number;
+}
 export interface SharedTickProjection{
- cursor:number;delays:NativeDelayUpdate[];
+ cursor:number;delays:NativeDelayUpdate[];exits?:NativeExitUpdate[];
 }
 export interface BattleAction{
   source:string;target:string;targetDraw?:RandomDraw;result:HitResult;
   withdrawal?:WithdrawalTransition;
+  nativeRetreat?:true;
   areaHits?:{target:string;result:HitResult}[];
   sharedSkillUse?:{skillId:number;name:string;actionId:number;mpBefore:number;mpAfter:number};
   partySkillUse?:{skillId:8|9|10|11;name:string;actionId:number;mpBefore:number;mpAfter:number};
@@ -55,12 +60,12 @@ export type OutcomeCode=0|1|2;
 /** Historical name; native battle eligibility is not a test of
  * positive HP. After 34898 a zero-HP member may be unflagged.
  * 3040D/303BF/304DF all test type and status bits. */
-export const alive=(a:RuntimeActor)=>a.active&&a.entityType!==3&&!(a.flags&0x200004);
+export const alive=(a:RuntimeActor)=>a.active&&a.entityType!==3&&!a.nativeExit&&!(a.flags&0x200004);
 export const ready=(a:RuntimeActor)=>alive(a)&&!a.delayUpdates&&a.gauge>=READY_GAUGE;
 /** @3040D followed by @303BF. Status/type predicates are kept separately
  * from the lab's active/HP guard; no story commit is implied. */
 export function checkOutcome(party:readonly RuntimeActor[],enemies:readonly RuntimeActor[]):OutcomeCode{
-  const remaining=(a:RuntimeActor)=>a.entityType!==3&&!(a.flags&0x200004);
+  const remaining=(a:RuntimeActor)=>a.entityType!==3&&!a.nativeExit&&!(a.flags&0x200004);
   let outcome:OutcomeCode=party.some(remaining)?0:1;
   if(!enemies.some(remaining))outcome=2;
   return outcome;
@@ -204,7 +209,8 @@ export class BattleRuntime{
       pending:this.pending?structuredClone(this.pending):undefined,blocked:this.blocked?structuredClone(this.blocked):undefined,ready:this.readyActors()};
   }
   readyActors():ReadyState{
-    if(this.pending||this.code||this.blocked)return {};
+    if(this.pending||this.code||this.blocked||
+       this.enemies.some(a=>a.nativeExit)&&checkOutcome(this.party,this.enemies))return {};
     let party:RuntimeActor|undefined;
     for(let j=0;j<5;j++){const a=this.party[(this.partyCursor+j)%5];if(ready(a)){party=a;break;}}
     const enemy=this.enemies.find(ready);
@@ -231,6 +237,9 @@ export class BattleRuntime{
    * This is the same bounded serial host timing as action completion:
    * execute the known numeric callback at the timer boundary, not
    * the unimplemented intervening GF animation frames. */
+  private refreshOutcome(){
+    this.code=this.enemies.some(a=>a.nativeExit)?0:checkOutcome(this.party,this.enemies);
+  }
   private advanceStatusEffects(){
     if(!this.statusEffects.length)return;
     for(const e of this.statusEffects.slice().sort((a,b)=>a.poolSlot-b.poolSlot)){
@@ -268,7 +277,7 @@ export class BattleRuntime{
         this.rng=random;this.counters={...result.counters};
         this.statusEvents.push({kind:'pulse',tick:this.elapsed,poolSlot:e.poolSlot,target:e.target,
           effectKind:e.kind,remaining:e.remaining,result});
-        this.code=checkOutcome(this.party,this.enemies);
+        this.refreshOutcome();
         if(this.code)return;
       }
     }
@@ -284,11 +293,12 @@ export class BattleRuntime{
       // 2FC27 calls 2FBCC before the next numeric combat update.
       // The owned isolated map service returns its actual RNG cursor.
       // A failed sweep leaves this tick's gauges/effects untouched.
-      let delays:NativeDelayUpdate[]|undefined;
+      const terminalDrain=this.enemies.some(a=>a.nativeExit)&&!!checkOutcome(this.party,this.enemies);
+      let delays:NativeDelayUpdate[]|undefined,exits:NativeExitUpdate[]|undefined;
       if(this.beforeSharedTick){
         const q=this.beforeSharedTick(this.rng.cursor);
         if(typeof q==='number')this.rng=this.rng.fork(q);
-        else{this.rng=this.rng.fork(q.cursor);delays=q.delays;}
+        else{this.rng=this.rng.fork(q.cursor);delays=q.delays;exits=q.exits;}
       }
       // The native dispatcher returns the actual post-3362A
       // state. Do not decrement the same phase a second time.
@@ -297,7 +307,17 @@ export class BattleRuntime{
         a.gauge=d.gauge;a.flags=d.flags;
         if(d.after)a.delayUpdates=d.after;else delete a.delayUpdates;
       }
-      for(const a of [...this.party,...this.enemies])if(alive(a)){
+      if(exits)for(const x of exits){
+        const a=this.enemies.find(a=>a.key===x.key)!;
+        a.positionOffset=x.position;a.gauge=x.gauge;
+        if(x.kind==='reaction'&&!a.nativeExit){
+          a.withdrawalKind='reaction';a.withdrawalRate=(a.evadeWord>>>16)&255;
+          a.rewardMoney=this.catalog.encounter(this.encounterId).bindings[a.slot].definition.field38&4095;
+        }
+        if(x.done){a.entityType=3;a.withdrawn=true;delete a.nativeExit;}
+        else a.nativeExit=x.kind;
+      }
+      for(const a of [...this.party,...this.enemies])if(!terminalDrain&&alive(a)){
         // @31C75: phase16 freezes gauge until the last @3362A
         // update clears it, then normal idle gain resumes.
         if(a.delayUpdates){
@@ -307,7 +327,8 @@ export class BattleRuntime{
         a.gauge=advanceGauge(a.gauge,a.gaugeCap,a.gaugeRate);
       }
       this.elapsed++;n++;
-      if(this.sharedOrdinary)this.advanceStatusEffects();
+      if(this.sharedOrdinary&&!terminalDrain)this.advanceStatusEffects();
+      this.refreshOutcome();
       if(this.code)break;
     }
     return n;
@@ -537,27 +558,29 @@ export class BattleRuntime{
       this.blocked={actor:source.key,decision,reason};return {kind:'blocked',blocked:structuredClone(this.blocked)};
     };
     if(decision.kind==='delay'||decision.kind==='retreat'){
-      if(phase15?.continuousFrames&&(decision.kind==='retreat'||!phase15.prepareDelay))
-        return block('Original continuous retreat path phase not migrated');
+      if(phase15?.continuousFrames&&(decision.kind==='retreat'?!phase15.prepareRetreat:!phase15.prepareDelay))
+        return block('Original continuous exit phase owner not seeded');
       if(!this.ordinaryContact||decision.kind==='retreat'&&!this.retreatPlan||!this.sharedOrdinary&&!this.retreatPlan)return block('Original retreat/delay animation and state transitions not migrated');
       const b=this.catalog.encounter(this.encounterId).bindings[source.slot];
-      let transition:WithdrawalTransition;
+      let transition:WithdrawalTransition,nextRandom=random,nativeRetreat=false;
       try{
-        transition=projectWithdrawal(decision,source.gauge,source.effectMarker&65535,b.definition.field38&4095,
-          source.evadeWord,decision.kind==='retreat'?this.retreatPlan!(source):undefined);
+        for(const d of decision.draws)this.rngAdvance(random,d);
+        let plan:RetreatPlan|undefined;
+        if(decision.kind==='retreat'){
+          if(phase15?.continuousFrames){
+            const q=phase15.prepareRetreat!(source,random.cursor);plan=q.plan;nextRandom=random.fork(q.nextCursor);nativeRetreat=true;
+          }else plan=this.retreatPlan!(source);
+        }else if(phase15?.continuousFrames)phase15.prepareDelay!(source);
+        transition=projectWithdrawal(decision,source.gauge,source.effectMarker&65535,b.definition.field38&4095,source.evadeWord,plan);
       }catch(e){return block(String(e));}
-      if(phase15?.continuousFrames){
-        try{phase15.prepareDelay!(source);}catch(error){return block(String(error));}
-      }
-      for(const d of decision.draws)this.rngAdvance(random,d);
       // A non-hit command: self key is the journal actor, never an
       // attack target. No target draw, HP/critical/evasion callback.
       const projected={...source,gauge:transition.gaugeAfter};
       const result:HitResult={source:{...projected},target:{...projected},counters:{...this.counters},
-        random:[],nextCursor:random.cursor,power:0,afterDefense:0,afterResistance:0,amount:0,kind:'noop',
+        random:[],nextCursor:nextRandom.cursor,power:0,afterDefense:0,afterResistance:0,amount:0,kind:'noop',
         doubled:false,lethal:false,trace:[transition.kind==='retreat'?'35468 -> 33091 retreat (no HP callback)':'35449 -> 3362A delay (no HP callback)']};
-      this.rng=random;source.gauge=transition.gaugeAfter;
-      this.pending={source:source.key,target:source.key,result,decision,withdrawal:transition};this.count++;
+      this.rng=nextRandom;source.gauge=transition.gaugeAfter;
+      this.pending={source:source.key,target:source.key,result,decision,withdrawal:transition,...(nativeRetreat?{nativeRetreat:true as const}:{})};this.count++;
       return {kind:'action',action:structuredClone(this.pending)};
     }
     if(decision.kind==='idle')return block('Original zero-action wait not migrated');
@@ -718,7 +741,8 @@ export class BattleRuntime{
       else{
         // Original phase10: path completed OR no path slot -> type3,
         // clear 200000h. Keep HP distinct from a killed enemy.
-        a.positionOffset=withdrawal.plan.finalOffset;a.entityType=3;a.withdrawn=true;
+        if(this.pending.nativeRetreat)a.nativeExit='retreat';
+        else{a.positionOffset=withdrawal.plan.finalOffset;a.entityType=3;a.withdrawn=true;}
         a.effectMarker=((a.effectMarker&0xffff0000)|withdrawal.experienceAfter)>>>0;
         a.rewardMoney=withdrawal.moneyAfter;a.gauge=0;
         if(this.sharedOrdinary)a.withdrawalRate=(a.evadeWord>>>16)&255;
@@ -734,7 +758,7 @@ export class BattleRuntime{
           {kind:source?(this.pending.partyItemUse?'bandage':'party'):'enemy',source:actor,target});
       }
     }
-    this.pending=undefined;this.code=checkOutcome(this.party,this.enemies);
+    this.pending=undefined;this.refreshOutcome();
     return this.code;
   }
 }

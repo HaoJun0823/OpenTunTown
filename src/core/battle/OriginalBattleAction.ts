@@ -1,6 +1,9 @@
 import {AnimationCatalog,battleAnimationGate,type AnimationCursor,type AnimationFrame,type AnimationSound,type BattleTintRegisters} from '../scene/Animation.js';
 import {offsetToTile} from '../scene/SceneCatalog.js';
 import type {TileGrid} from '../graphics/MapGraphics.js';
+import {planOriginalMarkedPath} from '../scene/OriginalMarkedPath.js';
+import {originalPoolFree,writeOriginalPathBuffer,freeOriginalPathBuffer,readOriginalPathStep,commitOriginalPathStep,type OriginalPathPool} from '../scene/OriginalPathPool.js';
+import type {RetreatPlan} from './EnemyWithdrawal.js';
 import type {ActionDefinition} from './BattleCatalog.js';
 import type {HitActor,HitCounters,HitResult,PhysicalPreparation} from './PhysicalHit.js';
 import type {BattleStatusEffect,BattleStatusEvent,EffectStats} from './BattleEffectPool.js';
@@ -34,12 +37,22 @@ export interface BattleActionActor{
  targetLocks?:number;
  /** 10A59 is zeroed for every actor at 2FA8A. */
  savedAnimation?:number;
+ /** Actual shared F479 path descriptor. A hidden phase10 slot
+  * may retain the descriptor/busy byte until the battle reset. */
+ pathSlot?:number;
+ /** Relative E4D9 writes made by 1DCF6 and 1D10F. */
+ pathPcDelta?:number;
  renderFlags?:number;
  /** BF59/C279 screen bases, not BC39 map anchor. */
  screenX?:number;screenY?:number;targetActorSlot?:number;
 }
 export interface BattleDelayFrame{
  slot:number;before:number;after:number;
+}
+export type BattleDelayReturnHook=(state:BattleActionState,slot:number)=>{state:BattleActionState;frames:AnimationFrame[];sounds:AnimationSound[]};
+export interface BattleExitFrame{
+ slot:number;from:number;to:number;done:boolean;
+ pathSlot?:number;released:boolean;cells:number[];
 }
 export interface BattleActionState{
  actors:BattleActionActor[];currentSlot:number;targetSlot:number;
@@ -61,6 +74,10 @@ export interface BattleActionState{
  /** Per-main-scan phase16 countdown input/output. Other-actor
   * 2FC56 sweeps never own or advance these 11099 words. */
  delayFrames?:BattleDelayFrame[];
+ /** Shared map draft pool during the main scan, never a new
+  * allocation namespace for combat. */
+ pathPool?:OriginalPathPool;
+ exitFrames?:BattleExitFrame[];
  /** Bounded logical 2DB6A delay journal, not DOS wall-clock timing. */
  timerTicks?:number;
  /** AC79/AC7D camera tile origins for explicit screen-base placement. */
@@ -328,6 +345,65 @@ export class OriginalBattleActionRuntime{
     return {kind:'blocked',state:source,reason:'Native 8B2A dispatch slot not bound',frames:[],sounds:[]};
   return this.sweepAnimationBank(source,excluded,false);
  }
+ /** 35468 / 30DDA: mark exit, save the current map anchor,
+  * reset the running GF variant before the recursive return. */
+ prepareExitActor(source:BattleActionActor):BattleActionActor{
+  const a=structuredClone(source);
+  if(phase(a)!==0||a.targetLocks||a.flags&0x10000000||a.actionBits&0x08000000||a.slot<5||a.type===3||
+     a.frame.tileOffsetX||a.frame.tileOffsetY)
+    throw new Error('Original exit entry requires unowned enemy at an ordinary anchor');
+  a.flags=(a.flags|0x200000)>>>0;a.home=a.position;setVariant(a,4);return a;
+ }
+ /** 1C756 then 33D0B/1DCF6/1DCCC/1CD03, using the raw
+  * byte-row remainder of the selected ORC anchor. Multiple
+  * recursive return searches overwrite F479, not old busy bytes. */
+ installExitPath(source:BattleActionState,slot:number,anchor:number):{state:BattleActionState;plan:RetreatPlan;frames:AnimationFrame[];sounds:AnimationSound[]}{
+  const s=structuredClone(source),a=this.actor(s,slot),frames:AnimationFrame[]=[],sounds:AnimationSound[]=[];
+  if(!s.pathPool||!(a.flags&0x200000)||a.slot<5||![0,10].includes(phase(a)))
+    throw new Error('Original exit path requires shared pool and prepared actor');
+  if(!u32(anchor))throw new Error('Invalid original exit anchor');
+  this.draw(s,a,frames,sounds);
+  if(a.frame.tileOffsetX||a.frame.tileOffsetY)throw new Error('Original exit tile displacement needs live occupancy owner');
+  const stride=this.grid.width*4,from=a.position,target=from-from%stride+anchor%stride;
+  offsetToTile(this.grid,target);a.target=target;
+  const index=originalPoolFree(s.pathPool);delete a.pathSlot;
+  a.pathPcDelta=(a.pathPcDelta??0)+4;
+  const q=index===undefined?undefined:planOriginalMarkedPath(this.grid,from,target,0,0,true,{zeroFootprintPass:true});
+  if(index===undefined)a.pathPcDelta-=6;
+  else{
+    writeOriginalPathBuffer(s.pathPool,index,q!.rawBytes);
+    if(q!.path)a.pathSlot=index;
+  }
+  setPhase(a,10);
+  return {state:s,frames,sounds,plan:{sourceOffset:from,targetOffset:target,
+    finalOffset:q?.path?target:from,width:0,height:0,pathOffsets:q?.path?.steps.map(x=>x.offset)??[],
+    pathFound:!!q?.path,targetBlocked:false,disconnected:false,attempts:q?.attempts??0,backtracks:q?.backtracks??0}};
+ }
+ /** 33091 calls 1D10F directly, not the idle AH gate.
+  * A successful movement draws once; FF releases without a draw.
+  * Arrival may hide the actor with the FF still unconsumed. */
+ private stepExitPath(s:BattleActionState,a:BattleActionActor,frames:AnimationFrame[],sounds:AnimationSound[]):BattleExitFrame{
+  if(!s.pathPool||!(a.flags&0x200000)||a.slot<5||a.targetLocks||a.flags&0x10000000||a.actionBits&0x08000000)
+    throw new Error('Original phase10 path/lock owner missing');
+  const from=a.position,pathSlot=a.pathSlot,cells:number[]=[];let released=false;
+  if(pathSlot!==undefined){
+    const q=readOriginalPathStep(s.pathPool,pathSlot,this.grid,a.position);
+    if(q.kind==='end'){freeOriginalPathBuffer(s.pathPool,pathSlot);delete a.pathSlot;released=true;}
+    else{
+      const p=offsetToTile(this.grid,a.position),t=offsetToTile(this.grid,q.offset);
+      a.position=q.offset;a.direction=q.direction;
+      if(a.screenX!==undefined)a.screenX=(a.screenX+(t.x-p.x)*8)|0;
+      if(a.screenY!==undefined)a.screenY=(a.screenY+(t.y-p.y)*8)|0;
+      a.pathPcDelta=(a.pathPcDelta??0)-2;
+      commitOriginalPathStep(s.pathPool,pathSlot,q);cells.push(...q.cells);
+      this.draw(s,a,frames,sounds);
+      if(a.frame.tileOffsetX||a.frame.tileOffsetY)throw new Error('Original exit GF displaced the path anchor');
+    }
+  }
+  const done=a.pathSlot===undefined||a.position===a.target;
+  if(done){a.type=3;a.flags=(a.flags&~0x200000)>>>0;clearOrdinaryReturnRegisters(a);}
+  return {slot:a.slot,from,to:a.position,done,pathSlot,released,cells};
+ }
  /** 35449..35467: enemy delay selects variant4 and phase16.
   * 31E85 resets AH and the relative GF PC, not AL. */
  beginDelay(source:BattleActionActor):BattleActionActor{
@@ -348,23 +424,29 @@ export class OriginalBattleActionRuntime{
  /** 31C75 phase-zero branch calls 31E71 before the global frame
   * pair. Share the gated GF interpreter with 2FC56, but do not
   * mistake an unimplemented nonzero phase for idle. */
- idleFrame(source:BattleActionState,delays:readonly {slot:number;remaining:number}[]=[]):BattleActionStep{
+ idleFrame(source:BattleActionState,delays:readonly {slot:number;remaining:number}[]=[],
+   onDelayReturn?:BattleDelayReturnHook):BattleActionStep{
   if(new Set(delays.map(d=>d.slot)).size!==delays.length||
      delays.some(d=>!Number.isInteger(d.remaining)||d.remaining<1||d.remaining>50||
        !source.actors.some(a=>a.slot===d.slot&&phase(a)===16&&a.type!==3&&(a.flags&0x80000000))))
     return {kind:'blocked',state:source,reason:'Invalid original phase16 countdown bank',frames:[],sounds:[]};
-  return this.sweepAnimationBank(source,undefined,true,delays);
+  return this.sweepAnimationBank(source,undefined,true,delays,onDelayReturn);
  }
  private sweepAnimationBank(source:BattleActionState,excluded:number|undefined,idleOnly:boolean,
-   delays:readonly {slot:number;remaining:number}[]=[]):BattleActionStep{
+   delays:readonly {slot:number;remaining:number}[]=[],onDelayReturn?:BattleDelayReturnHook):BattleActionStep{
   try{
-    const s=structuredClone(source),frames:AnimationFrame[]=[],sounds:AnimationSound[]=[];
-    const actors=s.actors.slice().sort((a,b)=>a.slot-b.slot);
-    if(idleOnly)delete s.delayFrames;
-    if(new Set(actors.map(a=>a.slot)).size!==actors.length)throw new Error('Duplicate native battle slots');
-    for(const a of actors){
+    let s=structuredClone(source);
+    const frames:AnimationFrame[]=[],sounds:AnimationSound[]=[],slots=s.actors.map(a=>a.slot).sort((a,b)=>a-b);
+    if(idleOnly){delete s.delayFrames;delete s.exitFrames;}
+    if(new Set(slots).size!==slots.length)throw new Error('Duplicate native battle slots');
+    for(const slot of slots){
+      const a=s.actors.find(a=>a.slot===slot)!;
       if(a.slot===excluded||!(a.flags&0x80000000)||a.type===3)continue;
       this.actor(s,a.slot);
+      if(idleOnly&&phase(a)===10){
+        (s.exitFrames??=[]).push(this.stepExitPath(s,a,frames,sounds));
+        continue;
+      }
       const delayed=idleOnly&&phase(a)===16?delays.find(d=>d.slot===a.slot):undefined;
       if(idleOnly&&phase(a)!==0&&!delayed)throw new Error('Original nonzero phase requires full dispatcher');
       if(delayed)a.direction=dir(s.partyDirection);
@@ -380,6 +462,10 @@ export class OriginalBattleActionRuntime{
         if(!after){
           const finished=this.finishDelay(a,s.enemyDirection);
           delete a.cursor;Object.assign(a,finished);
+          if(onDelayReturn){
+            const q=onDelayReturn(s,a.slot);s=q.state;
+            frames.push(...q.frames);sounds.push(...q.sounds);
+          }
         }
       }
       if(phase(a)===18&&a.flags&0x40000000){a.type=3;a.phaseWord=0;}

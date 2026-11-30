@@ -11,6 +11,7 @@ export interface OriginalInstallOptions{allMovies?:boolean;excludeSaves?:boolean
 function selectedName(relative:string,options:OriginalInstallOptions):string|undefined{
   if(REQUIRED_INSTALL_PATHS.includes(relative as typeof REQUIRED_INSTALL_PATHS[number]))
     return relative.split('/').at(-1);
+  if(relative==='WSK/MENU.WSK')return 'MENU.WSK';
   if(relative==='WAV/WAV.LSK')return 'WAV.LSK';
   if(relative==='XMI/XMI.LSK')return 'XMI.LSK';
   if(relative==="MVE/V0003.LSK"||relative==="MVE/V0004.LSK"||options.allMovies&&/^MVE\/V\d{4}\.LSK$/.test(relative))return relative.slice(4);

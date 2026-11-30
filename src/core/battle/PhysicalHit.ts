@@ -14,6 +14,8 @@ export interface HitActor{
   statusGuard?:number;
   /** Native 13F79, present only with the continuous display owner. */
   hpDisplayWord?:number;
+  /** 12679 magnitude before HP/MP cap, seeded only by native display. */
+  hitDisplayAmount?:number;
   /** Actual party MP columns; absent on unprojected enemy rows. */
   mp?:number;maxMp?:number;
 }
@@ -41,6 +43,7 @@ function validate(a:HitActor){
   for(const n of ['hp','maxHp','shownHp','previousHp','attack','defense','actionId','actionParameter','effectMask','evadeWord','gauge','flags','effectMarker'] as const)uint(a[n],n);
   if(a.statusGuard!==undefined)uint(a.statusGuard,'status guard');
   if(a.hpDisplayWord!==undefined)uint(a.hpDisplayWord,'HP display word');
+  if(a.hitDisplayAmount!==undefined)uint(a.hitDisplayAmount,'hit display amount');
   if(a.mp!==undefined||a.maxMp!==undefined){
     uint(a.mp!,'MP');uint(a.maxMp!,'maximum MP');
     if(a.mp!>a.maxMp!)throw new Error('Unsupported MP state');
@@ -238,6 +241,7 @@ function resolveHit(source:HitActor,target:HitActor,action:ActionDefinition,
       c.suppressRandom=false;kind=heal?'heal':'damage';
     }
     // @3200D calls @32239 before applying either an HP recovery or damage.
+    if(!skipHp&&t.hpDisplayWord!==undefined)t.hitDisplayAmount=amount;
     if(skipHp){kind='noop';amount=0;trace.push('321BC status-only: no HP subtraction');}
     else if(mpRecovery){
       // 324B1 sets recovery latch2 and skips formation. 3209F

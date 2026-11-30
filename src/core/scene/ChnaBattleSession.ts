@@ -6,6 +6,7 @@ import {nativeCombatSlot,rebindOriginalIdleActor,type Phase15StockContext} from 
 import type {BattleActionActor,BattleActionState,BattleExitFrame,OriginalBattleActionRuntime} from '../battle/OriginalBattleAction.js';
 import {BATTLE_TARGET_NONE} from '../battle/OriginalBattleAction.js';
 import {OriginalRandom} from '../battle/OriginalRandom.js';
+import {originalHitNumberInputs,type OriginalHitNumberInput} from '../battle/OriginalHitNumbers.js';
 import {captureOriginalBattleView,type OriginalBattleVisualFrame} from '../battle/OriginalBattleView.js';
 import {originalImpactAnimation,type OriginalImpactSlot,type OriginalImpactEvent} from '../battle/OriginalImpact.js';
 import {applyOriginalHitReaction,type OriginalHitPoseEvent} from '../battle/OriginalHitReaction.js';
@@ -75,6 +76,7 @@ export class ChnaBattleSession{
     delayFrames:number;delayReturns:{slot:number;tick:number;plan:OriginalReturnPlan}[];
     videoFills:{slot:number;index:number;bytes:number}[];
     hitPoseEvents:OriginalHitPoseEvent[];
+    hitNumberInputs:OriginalHitNumberInput[];
     impacts:OriginalImpactSlot[];impactEvents:OriginalImpactEvent[];
     exitFrames:BattleExitFrame[];exitEntryDraws:number;exitReturns:{slot:number;tick:number;plan:OriginalReturnPlan}[]};
   private captureVisuals=false;
@@ -161,7 +163,7 @@ export class ChnaBattleSession{
       return !!pose&&!(pose.flags&0x08000000);
     });
     this.nativeFrames={runtime:g.runtime,actors,idleUpdates:0,idleDraws:0,actionUpdates:0,actionDraws:0,sounds:[],
-      delayFrames:0,delayReturns:[],videoFills:[],hitPoseEvents:[],impacts:[],impactEvents:[],exitFrames:[],exitEntryDraws:0,exitReturns:[]};
+      delayFrames:0,delayReturns:[],videoFills:[],hitPoseEvents:[],hitNumberInputs:[],impacts:[],impactEvents:[],exitFrames:[],exitEntryDraws:0,exitReturns:[]};
   }
   /** Read-only live presentation including noncombat map poses.
    * Do not replace combatants with the pre-battle field leader. */
@@ -186,7 +188,7 @@ export class ChnaBattleSession{
   get battleVisualFrame(){
     const bank=this.nativeFrames,draft=this.mapDraft;
     if(!bank||!draft)return undefined;
-    return this.visualFrame(this.nativeScanState(bank.actors,draft.state.pathPool??{},bank.tint),draft);
+    return this.visualFrame({...this.nativeScanState(bank.actors,draft.state.pathPool??{},bank.tint),hitNumberInputs:bank.hitNumberInputs},draft);
   }
   /** Consume only after a successful native action commit. */
   drainBattleVisuals(){const q=this.actionViews;this.actionViews=[];return q;}
@@ -313,7 +315,9 @@ export class ChnaBattleSession{
     // Same 12203 global HP pass during main scans and action frames.
     // A terminal drain keeps ordinary selection disabled until the
     // remaining pending display words clear. No forced HP copy.
-    const displayRoster=(effectCommit?.roster??projected.roster).map(a=>advanceOriginalHitDisplay(a,this.hitDisplayMode));
+    const preDisplay=effectCommit?.roster??projected.roster;
+    const hitNumberInputs=originalHitNumberInputs(state.actors,preDisplay.filter(a=>a.active).map(a=>({slot:nativeCombatSlot(a),actor:a})),this.hitDisplayMode);
+    const displayRoster=preDisplay.map(a=>advanceOriginalHitDisplay(a,this.hitDisplayMode));
     if(effectCommit)effectCommit.roster=displayRoster;
     for(const a of displayRoster){
       const p=state.actors.find(p=>p.slot===nativeCombatSlot(a));if(!p)continue;
@@ -326,7 +330,7 @@ export class ChnaBattleSession{
     if(bank.hitPoseEvents.length+(state.hitPoseEvents?.length??0)>=100000)throw new Error('Original hit pose journal budget exceeded');
     if(bank.videoFills.length+(state.videoFills?.length??0)>=100000)throw new Error('Original video fill journal budget exceeded');
     return {cursor,delays,exits,effectCommit,displayRoster,draft:this.worldRuntime!.withBattlePathPool(this.mapDraft!,state.pathPool!),
-      bank:{...bank,actors:state.actors,tint:state.tint,idleUpdates:bank.idleUpdates+1,
+      bank:{...bank,actors:state.actors,tint:state.tint,hitNumberInputs,idleUpdates:bank.idleUpdates+1,
       idleDraws:bank.idleDraws+step.frames.length,sounds:[...bank.sounds,...step.sounds],
       delayFrames:bank.delayFrames+delays.length,delayReturns:returns,
       exitFrames:[...bank.exitFrames,...(state.exitFrames??[])],exitEntryDraws:bank.exitEntryDraws+entryDraws,
@@ -440,6 +444,7 @@ export class ChnaBattleSession{
       ...(result.state.palette?{chnaPalette:structuredClone(result.state.palette)}:{})}};
     this.mapSweeps.push(...summaries);
     if(bank)this.nativeFrames={...bank,actors:structuredClone(result.state.actors),tint:structuredClone(result.state.tint),
+      hitNumberInputs:structuredClone(result.state.hitNumberInputs??[]),
       actionUpdates:bank.actionUpdates+(result.state.frameUpdates??0),actionDraws:bank.actionDraws+result.frames.length,
       sounds:[...bank.sounds,...result.sounds],videoFills:[...bank.videoFills,...(result.state.videoFills??[])],hitPoseEvents:[...bank.hitPoseEvents,...(result.state.hitPoseEvents??[])],impacts:structuredClone(result.state.impacts??[]),impactEvents:[...bank.impactEvents,...(result.state.impactEvents??[])]};
     this.actionViews=visuals;

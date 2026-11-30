@@ -38,6 +38,10 @@ describe('Original installation root isolation',()=>{
     const r=selectOriginalInstall(es);expect(r.root).toBe('CHS/TUNTOWN/');
     expect(r.files.map(x=>x.name).sort()).toEqual(['CHNA1.EXE','MAPA.EXE','MAPZ.EXE','SM0.SAV','SMMAP.LSK','WSK.LSK']);
   });
+  it('selects the optional original MENU.WSK from the correct root only',()=>{
+    const r=selectOriginalInstall([...entries('a/'),{path:'a/wsk/menu.wsk',value:8},{path:'other/wsk/menu.wsk',value:9}]);
+    expect(r.files.filter(f=>f.name==='MENU.WSK').map(f=>f.value)).toEqual([8]);
+  });
   it('accepts a rootless archive and normalizes case and separators',()=>{
     expect(selectOriginalInstall(entries('')).root).toBe('');
     expect(normalizedInstallPath('chs\\map\\smmap.lsk')).toBe('CHS/MAP/SMMAP.LSK');

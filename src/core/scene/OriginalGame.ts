@@ -1,7 +1,7 @@
 import {SceneCatalog,offsetToTile} from './SceneCatalog.js';
 import type {SceneEntry} from './SceneCatalog.js';
 import {SceneWorld} from './SceneWorld.js';
-import {AnimationCatalog} from './Animation.js';
+import {AnimationCatalog,type BattleTintRegisters} from './Animation.js';
 import {MapwArchive} from './MapwArchive.js';
 import {MapwVM} from './MapwVM.js';
 import {MapwWorldRuntime,type MapwWorldState,type MapwWorldEvent} from './MapwWorldRuntime.js';
@@ -27,6 +27,7 @@ import {LskArchive} from '../resource/LskArchive.js';
 import {WaveArchive} from '../resource/WaveArchive.js';
 import {XmiArchive} from '../resource/XmiArchive.js';
 import {animationAudioCue,originalAudioCue,type OriginalAudioCue} from './OriginalAudio.js';
+import {decodeOriginalMenuSprites} from '../graphics/OriginalMenuSprites.js';
 import {SpriteArchive,type IndexedFrame} from '../graphics/SpriteArchive.js';
 import {loadSceneMap,type SceneMap} from './SceneGraphics.js';
 import {ChapterScripts,chapterFilename} from '../script/ChapterScripts.js';
@@ -48,6 +49,9 @@ export class OriginalGameResources{
   readonly waves?:WaveArchive;
   readonly music?:XmiArchive;
   readonly initialScreenTextStyle:ScreenTextStyle;
+  readonly initialBattleTint:BattleTintRegisters;
+  readonly hitNumberOffsets:number[];
+  readonly menuSprites?:SpriteArchive;
   private readonly initial:Uint8Array;
   private readonly initialLookupScratch:OriginalLookupScratch;
   private readonly initialInput:OriginalInputRegisters;
@@ -67,6 +71,13 @@ export class OriginalGameResources{
     this.initialLookupScratch=readOriginalLookupScratch(exe);
     this.initialInput=readOriginalInputRegisters(exe);
     this.initialSavedDirection=new DataView(readOriginalLeData(exe,0x52303,4).buffer).getUint32(0,true);
+    // Original 2C17F/F6: three byte maxima and three dword factors.
+    const tint=readOriginalLeData(exe,0x55bb8,15),tv=new DataView(tint.buffer,tint.byteOffset,tint.byteLength);
+    this.initialBattleTint=[tint[0],tint[1],tint[2],tv.getUint32(3,true),tv.getUint32(7,true),tv.getUint32(11,true)];
+    if(this.initialBattleTint.some(n=>n>255))throw new Error('Unsupported initial original tint factors');
+    const digitOffsets=readOriginalLeData(exe,0x5211f,30),dv=new DataView(digitOffsets.buffer,digitOffsets.byteOffset,digitOffsets.byteLength);
+    this.hitNumberOffsets=Array.from({length:15},(_,i)=>dv.getInt16(2*i,true));
+    if(files.has('MENU.WSK'))this.menuSprites=decodeOriginalMenuSprites(this.require('MENU.WSK'));
     const textStyle=readOriginalLeData(exe,0x58120,3);
     this.initialScreenTextStyle={ink:textStyle[0],shadow:textStyle[1],plain:!!(textStyle[2]&1)};
     if(files.has('CHAIN.DSK'))this.chainFont=new ChainFont(this.require('CHAIN.DSK'));

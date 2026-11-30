@@ -1,3 +1,4 @@
+import {originalHitNumberInputs} from './OriginalHitNumbers.js';
 import type {OriginalImpactSlot} from './OriginalImpact.js';
 import {BattleActionScriptSession} from './BattleActionScriptSession.js';
 import {OriginalBattleActionOwner} from './OriginalBattleActionOwner.js';
@@ -80,10 +81,10 @@ export const nativeCombatSlot=(a:RuntimeActor)=>a.side==='party'?a.slot:a.sceneE
 /** Strip temporary native slot/key/formation metadata before crossing
  * the numeric boundary. Enemy.slot is the ORC ordinal, NOT live slot. */
 export function numericHitProfile(a:HitActor):HitActor{
- const {name,hp,maxHp,shownHp,previousHp,attack,defense,actionId,actionParameter,effectMask,evadeWord,gauge,flags,effectMarker,statusBits,statusGuard,mp,maxMp,hpDisplayWord}=a;
+ const {name,hp,maxHp,shownHp,previousHp,attack,defense,actionId,actionParameter,effectMask,evadeWord,gauge,flags,effectMarker,statusBits,statusGuard,mp,maxMp,hpDisplayWord,hitDisplayAmount}=a;
  return {name,hp,maxHp,shownHp,previousHp,attack,defense,actionId,actionParameter,effectMask,evadeWord,gauge,flags,effectMarker,
    ...(statusBits===undefined?{}:{statusBits}),...(statusGuard===undefined?{}:{statusGuard}),...(mp===undefined?{}:{mp,maxMp}),
-   ...(hpDisplayWord===undefined?{}:{hpDisplayWord})};
+   ...(hpDisplayWord===undefined?{}:{hpDisplayWord}),...(hitDisplayAmount===undefined?{}:{hitDisplayAmount})};
 }
 /** Retain actual GF PC, AH/AL, motion registers, frame and direction
  * across transactions. Numeric HP/flags/type have one owner.
@@ -174,6 +175,7 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
    // 12203 is a global render pass, not one call per GF image.
    // Advance once after the owned world callback, including the
    // executing slot, and mirror only numeric HP/flags to GF.
+   if(q.state.nativeHitDisplay)q.state.hitNumberInputs=originalHitNumberInputs(q.state.actors,q.state.numeric!.profiles,q.state.nativeHitDisplay);
    if(q.state.nativeHitDisplay)for(const p of q.state.numeric!.profiles){
      if(!originalHitDisplayPending(p.actor))continue;
      const prior=p.actor,a=advanceOriginalHitDisplay(prior,q.state.nativeHitDisplay);

@@ -10,7 +10,7 @@ import {OriginalAudioPlayer} from './OriginalAudioPlayer.js';
 import type {OriginalBattleVisualFrame} from '../core/battle/OriginalBattleView.js';
 import {animationAudioCue} from '../core/scene/OriginalAudio.js';
 
-const BUILD=134;
+const BUILD=135;
 const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const canvas=get<HTMLCanvasElement>('screen'),ctx=canvas.getContext('2d')!;
 const overlay=get('screen-dialogue'),actions=get('actions'),dialogue=get('dialogue'),board=get('battle-board'),
@@ -191,6 +191,10 @@ function render(){
    '场景 '+s.entryId+' · '+s.world.entry(s.entryId).name,'时间 '+c.hour+':'+String(c.minute).padStart(2,'0'),
    'HP '+p.hp+'/'+p.maxHp+' · MP '+p.mp+'/'+p.maxMp+' · 金钱 '+session.displayScript.money,
    '已提交脚本 '+session.completedScripts.length+' · 普通帧 '+session.frameCount];
+ if(frame.mode==='battle'){
+   message.push('原索引色绘制 '+JSON.stringify(frame.rasterModes)+' · 查表像素 '+frame.mappedPixels+' · 数字图元 '+frame.hitGlyphs);
+   for(const reason of frame.partial)message.push('绘制预览缺口：'+reason);
+ }
  for(const l of layers)message.push(l.text);
  if(frame.unprepared)message.push('未初始化可见演员 '+frame.unprepared+'（仅绘制已验证姿态）');
  const loc=s.world.entry(s.entryId).name;

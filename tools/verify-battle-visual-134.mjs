@@ -108,7 +108,14 @@ function fixture({skill,weapon,level=30,scene=192,attack=0,inventory=[],hp=10000
 import {renderOriginalBattleFrame} from '../.lsk-check/src/core/scene/OriginalGameFrame.js';
 import {createHash} from 'node:crypto';
 const hash=b=>createHash('sha256').update(b).digest('hex');
-const res={loadMap,frame:(spriteId,frameIndex)=>validateFrame({spriteId,frameIndex})};
+import {decodeOriginalMenuSprites} from '../.lsk-check/src/core/graphics/OriginalMenuSprites.js';
+import {readOriginalLeData} from '../.lsk-check/src/core/resource/OriginalLeData.js';
+const exe=read('TunTown.EXE'),tint=readOriginalLeData(exe,0x55bb8,15),tv=new DataView(tint.buffer,tint.byteOffset,tint.byteLength),
+ offsets=readOriginalLeData(exe,0x5211f,30),dv=new DataView(offsets.buffer,offsets.byteOffset,offsets.byteLength);
+const res={loadMap,frame:(spriteId,frameIndex)=>validateFrame({spriteId,frameIndex}),
+ menuSprites:decodeOriginalMenuSprites(read('WSK/MENU.WSK')),
+ initialBattleTint:[tint[0],tint[1],tint[2],tv.getUint32(3,true),tv.getUint32(7,true),tv.getUint32(11,true)],
+ hitNumberOffsets:Array.from({length:15},(_,i)=>dv.getInt16(i*2,true))};
 function run(skill,target,capture){
  const {m,b,event}=fixture({skill,cursor:5056,level:1});
  b.enableNativeFrames(capture);
@@ -120,16 +127,19 @@ function run(skill,target,capture){
  const a=b.scriptedStock(skill,target,true,true);
  const views=b.drainBattleVisuals();
  assert.deepEqual(b.drainBattleVisuals(),[]);
- const h=new Set(),types=new Set(),fills=[],sounds=[];
+ const h=new Set(),types=new Set(),fills=[],sounds=[],modes={},partial=new Set();let hitGlyphs=0,mappedPixels=0;
  for(const v of views){
    for(const a of v.actors)types.add(a.type);
-   h.add(hash(renderOriginalBattleFrame(res,m.worldDraft,v).rgba));fills.push(...v.fills);sounds.push(...v.sounds);
+   const rendered=renderOriginalBattleFrame(res,m.worldDraft,v);
+   h.add(hash(rendered.rgba));fills.push(...v.fills);sounds.push(...v.sounds);
+   for(const [key,n] of Object.entries(rendered.rasterModes))modes[key]=(modes[key]??0)+n;
+   hitGlyphs+=rendered.hitGlyphs;mappedPixels+=rendered.mappedPixels;rendered.partial.forEach(x=>partial.add(x));
  }
  if(capture){assert(views.length>1);assert(h.size>1);assert.deepEqual(sounds,a.phase15.sounds);assert.deepEqual(fills,a.phase15.state.videoFills??[]);}
  else assert.equal(views.length,0);
  b.complete();
  return {phase:a.phase15.phase,snapshot:b.snapshot,state:a.phase15.state,frames:a.phase15.frames,sounds:a.phase15.sounds,
-   sweeps:b.mapActorSweeps,visual:{frames:views.length,distinctRgba:h.size,types:[...types],sounds:sounds.length,fills:fills.length}};
+   sweeps:b.mapActorSweeps,visual:{frames:views.length,distinctRgba:h.size,types:[...types],sounds:sounds.length,fills:fills.length,modes,hitGlyphs,mappedPixels,partial:[...partial]}};
 }
 const results=[];
 for(const [skill,target] of [[192,'P2'],[293,'FALL'],[304,'E0'],[201,'FALL']]){

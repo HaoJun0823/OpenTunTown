@@ -820,18 +820,22 @@ for(let i=0;i<500&&!naturalCombat.snapshot.outcome&&!naturalCombat.snapshot.bloc
    const frames=naturalCombat.drainBattleVisuals();
    assert(frames.length>1);
    assert.deepEqual(frames.flatMap(v=>v.sounds),a.phase15.sounds);
-   const hashes=new Set(),effects=new Set();let moved=false,visibleEffects=0;
+   const hashes=new Set(),effects=new Set(),modes={};let moved=false,visibleEffects=0,mappedPixels=0,hitGlyphs=0,hitFrames=0;const partial=new Set();
    const first=frames[0].actors.find(x=>x.slot===a.phase15.state.currentSlot);
    for(const v of frames){
      assert.equal(new Set(v.actors.map(a=>a.slot)).size,v.actors.length);
      for(const x of v.actors)if(x.type===20){effects.add(x.frame.spriteId);visibleEffects++;}
      const current=v.actors.find(x=>x.slot===first?.slot);
      if(current&&current.position!==first.position)moved=true;
-     hashes.add(hash(renderOriginalBattleFrame(res,b.displayWorld,v).rgba));
+     const rendered=renderOriginalBattleFrame(res,b.displayWorld,v);
+     hashes.add(hash(rendered.rgba));mappedPixels+=rendered.mappedPixels;hitGlyphs+=rendered.hitGlyphs;
+     if(rendered.hitGlyphs)hitFrames++;
+     for(const [mode,n] of Object.entries(rendered.rasterModes))modes[mode]=(modes[mode]??0)+n;
+     rendered.partial.forEach(x=>partial.add(x));
    }
    assert(hashes.size>1,'Native battle raster must change during a real action');
    visualEvidence.battle.push({source:a.source,target:a.target,frames:frames.length,distinctRgba:hashes.size,
-     moved,visibleEffectRows:visibleEffects,effectSpriteIds:[...effects],sounds:frames.flatMap(v=>v.sounds).length});
+     moved,visibleEffectRows:visibleEffects,effectSpriteIds:[...effects],sounds:frames.flatMap(v=>v.sounds).length,modes,mappedPixels,hitGlyphs,hitFrames,partial:[...partial]});
  }
  naturalCombat.complete();naturalActions.push({source:a.source,target:a.target,kind:a.result.kind,amount:a.result.amount});
 }
@@ -940,6 +944,8 @@ if(visual134){
   naturalBattle.visual134=visualEvidence;
   assert(visualEvidence.battle.some(x=>x.visibleEffectRows>0));
   assert(visualEvidence.battle.some(x=>x.moved));
+  assert(visualEvidence.battle.some(x=>x.hitGlyphs>0));
+  assert(visualEvidence.battle.some(x=>x.modes.tint>0));
 }
 naturalBattle.renderChecks=renderChecks.map(r=>({...r,matched:r.actual===r.expected}));
 fs.writeFileSync(process.argv[3],JSON.stringify({scope:'Natural pristine boot to first victory and subsequent field frames; native serial combat action route. Existing 112 exact outcome/field digest assertions retained with explicit terminal HP display drain and 558-scan historical counterfactual; not DOS differential.',naturalBattle},null,2)+'\n');

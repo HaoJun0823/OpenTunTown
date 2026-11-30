@@ -1,3 +1,4 @@
+import type {OriginalHitNumberInput} from './OriginalHitNumbers.js';
 import type {BattleActionActor,BattleActionState} from './OriginalBattleAction.js';
 import type {AnimationFrame,AnimationSound,BattleTintRegisters} from '../scene/Animation.js';
 import type {ChnaPaletteState} from '../scene/ChnaPalette.js';
@@ -13,6 +14,7 @@ export interface OriginalBattleVisualFrame{
  tint?:BattleTintRegisters;
  fills:{slot:number;index:number;bytes:number}[];
  sounds:AnimationSound[];
+ hitNumbers?:OriginalHitNumberInput[];
 }
 /** 12A86/12C37 draws ordinary rows first, and defers the
  * type12/20/17 rows. Type7, type3/8/9/13 are not sprite rows.
@@ -37,7 +39,8 @@ export function captureOriginalBattleView(state:BattleActionState,afterFill=0,so
  const actors=state.actors.filter(a=>a.type!==3&&a.frame.spriteId!==0).map(visual);
  for(const a of state.impacts??[])actors.push(visual(a));
  return {actors,camera:{...state.screenOrigin},palette:structuredClone(state.palette),tint:structuredClone(state.tint),
-   fills:(state.videoFills??[]).slice(afterFill).map(x=>({...x})),sounds:structuredClone([...sounds])};
+   fills:(state.videoFills??[]).slice(afterFill).map(x=>({...x})),sounds:structuredClone([...sounds]),
+   hitNumbers:structuredClone(state.hitNumberInputs??[])};
 }
 /** 13577/13588 uses BF59/C279 plus the signed GF pixel
  * offsets. 12D29/12D3F apply the packed frame-word -128 bits.

@@ -1296,7 +1296,7 @@ export class MapwWorldRuntime {
       const step=this.res.animations.battleStep(animation,variant,direction,initial,{phaseWord:0,movementWord:1});
       this.res.validateFrame(step.cursor.frame);
       if(step.cursor.frame.tileOffsetX||step.cursor.frame.tileOffsetY||step.sounds.length||
-         step.battleRegisters?.tint||step.battleRegisters?.linkedScreen?.length)
+         step.battleRegisters?.tint||step.battleRegisters?.linkedScreen?.length||step.battleRegisters?.videoFills?.length)
         throw new Error('Original phase15 idle GF seed needs unprojected entry effects');
       return {slot,id,type:a.entityType,position,target:position,home:position,direction,animation,variant,
         phaseWord:step.battleRegisters!.phaseWord,movementWord:step.battleRegisters!.movementWord,

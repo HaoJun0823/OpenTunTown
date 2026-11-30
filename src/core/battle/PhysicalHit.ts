@@ -12,6 +12,8 @@ export interface HitActor{
   statusBits?:number;
   /** Original 67499 bit15 status immunity, independent of equipment resistance. */
   statusGuard?:number;
+  /** Native 13F79, present only with the continuous display owner. */
+  hpDisplayWord?:number;
   /** Actual party MP columns; absent on unprojected enemy rows. */
   mp?:number;maxMp?:number;
 }
@@ -38,6 +40,7 @@ export function newHitActor(data:Omit<HitActor,'shownHp'|'previousHp'|'flags'|'e
 function validate(a:HitActor){
   for(const n of ['hp','maxHp','shownHp','previousHp','attack','defense','actionId','actionParameter','effectMask','evadeWord','gauge','flags','effectMarker'] as const)uint(a[n],n);
   if(a.statusGuard!==undefined)uint(a.statusGuard,'status guard');
+  if(a.hpDisplayWord!==undefined)uint(a.hpDisplayWord,'HP display word');
   if(a.mp!==undefined||a.maxMp!==undefined){
     uint(a.mp!,'MP');uint(a.maxMp!,'maximum MP');
     if(a.mp!>a.maxMp!)throw new Error('Unsupported MP state');
@@ -53,6 +56,8 @@ export function settleHit(actor:HitActor):HitActor{
   validate(actor);
   const a={...actor};
   if(a.flags&8){a.hp=a.shownHp;a.previousHp=a.shownHp;a.flags=(a.flags&~8)>>>0;}
+  // 32262 resets 13F79 unconditionally, even if there was no bit3.
+  if(a.hpDisplayWord!==undefined)a.hpDisplayWord=0;
   return a;
 }
 

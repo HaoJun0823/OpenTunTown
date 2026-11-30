@@ -7,7 +7,7 @@ import type {PathDirection} from '../core/scene/CinematicPath.js';
 
 import {OriginalAudioPlayer} from './OriginalAudioPlayer.js';
 
-const BUILD=130;
+const BUILD=131;
 const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const canvas=get<HTMLCanvasElement>('screen'),ctx=canvas.getContext('2d')!;
 const overlay=get('screen-dialogue'),actions=get('actions'),dialogue=get('dialogue'),board=get('battle-board'),
@@ -148,7 +148,7 @@ function renderBattleBoard(roster:RuntimeActor[],ready:string|undefined,native:b
    for(const a of roster.filter(a=>a.active&&a.side===side)){
      const card=document.createElement('div');card.className='combatant'+(a.key===ready?' ready':'')+(!alive(a)?' dead':'');
      const name=document.createElement('b');name.textContent=a.name||('角色 '+a.entityId);card.append(name);
-     const hp=document.createElement('small');hp.textContent='HP '+a.hp+'/'+a.maxHp+(a.mp===undefined?'':' · MP '+a.mp+'/'+a.maxMp)+(a.nativeExit?' · 退出中':a.delayUpdates?' · 迟滞':!alive(a)?' · 离场':'');
+     const hp=document.createElement('small');hp.textContent='HP '+a.hp+'/'+a.maxHp+(a.flags&8&&a.shownHp!==a.hp?' → '+a.shownHp:'')+(a.mp===undefined?'':' · MP '+a.mp+'/'+a.maxMp)+(a.nativeExit?' · 退出中':a.delayUpdates?' · 迟滞':!alive(a)?' · 离场':'');
      card.append(hp);
      for(const [value,max,cl] of [[a.hp,a.maxHp,'meter'],[a.gauge,a.gaugeCap,'meter gauge']] as const){
        const meter=document.createElement('div'),fill=document.createElement('span');

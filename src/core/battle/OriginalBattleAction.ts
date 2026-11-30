@@ -6,6 +6,7 @@ import {originalPoolFree,writeOriginalPathBuffer,freeOriginalPathBuffer,readOrig
 import type {RetreatPlan} from './EnemyWithdrawal.js';
 import type {ActionDefinition} from './BattleCatalog.js';
 import type {HitActor,HitCounters,HitResult,PhysicalPreparation} from './PhysicalHit.js';
+import type {OriginalHitDisplayMode,HitDisplayFrame} from './OriginalHitDisplay.js';
 import type {BattleStatusEffect,BattleStatusEvent,EffectStats,NativeEffectRegisters} from './BattleEffectPool.js';
 import {combatSlotMatches,type OriginalCombatSlot} from './OriginalCombatSlots.js';
 import type {ChnaPaletteState} from '../scene/ChnaPalette.js';
@@ -71,6 +72,11 @@ export interface BattleActionState{
  tint?:BattleTintRegisters;
  numeric?:BattleActionNumericState;
  nativeEffectClock?:true;
+ nativeHitDisplay?:OriginalHitDisplayMode;
+ hitDisplayFrames?:HitDisplayFrame[];
+ /** 1C96E fills the 64000-byte VGA aperture. Ordered presentation
+  * requests; no fabricated image composition or frame time. */
+ videoFills?:{slot:number;index:number;bytes:number}[];
  frameUpdates?:number;
  /** Per-main-scan phase16 countdown input/output. Other-actor
   * 2FC56 sweeps never own or advance these 11099 words. */
@@ -162,6 +168,10 @@ export class OriginalBattleActionRuntime{
   a.frame={...f};a.cursor=q.cursor;a.phaseWord=q.battleRegisters!.phaseWord;a.movementWord=q.battleRegisters!.movementWord;
   if(q.battleRegisters!.tint)s.tint=q.battleRegisters!.tint.slice() as BattleTintRegisters;
   a.renderFlags=q.battleRegisters!.renderFlags??0;
+  for(const index of q.battleRegisters!.videoFills??[]){
+    if((s.videoFills?.length??0)>=10000)throw new Error('Original VGA fill journal budget exceeded');
+    (s.videoFills??=[]).push({slot:a.slot,index,bytes:64000});
+  }
   for(const link of q.battleRegisters!.linkedScreen??[]){
     const key=link.axis==='x'?'screenX':'screenY';
     if(!link.copyTarget){a[key]=0;continue;}
@@ -366,7 +376,7 @@ export class OriginalBattleActionRuntime{
   const f=q.cursor.frame,r=q.battleRegisters!;
   this.validateFrame(f);
   if(f.spriteId===0||f.offsetX===-999||f.offsetY===-999||f.footprintWidth===999||f.footprintHeight===999||
-     f.tileOffsetX||f.tileOffsetY||r.tint||r.linkedScreen?.length)
+     f.tileOffsetX||f.tileOffsetY||r.tint||r.linkedScreen?.length||r.videoFills?.length)
     throw new Error('Original GF404 unowned inherited geometry');
   a.frame={...f};a.cursor=q.cursor;a.phaseWord=r.phaseWord;a.movementWord=r.movementWord;
   a.flags=((a.flags&0xbfffffff)|q.cursor.flags|(q.cursor.cycleEnd?0x40000000:0))>>>0;a.draws++;

@@ -21,8 +21,8 @@ const order=(a:RuntimeActor)=>a.slot;
  * 13939. It arms a distinct next-phase callback and acquires a
  * target reference, rather than consuming a repeat on this scan.
  * The appended type7 rows follow ordinary combatants in slot order.
- * 2FC56 uses only the shared GF gate, not this timer. Numeric HP
- * display settling remains the bounded existing hit service. */
+ * 2FC56 uses only the shared GF gate, not this timer. The shared
+ * global render pass owns pending HP in continuous mode. */
 export function planOriginalEffectTick(source:readonly RuntimeActor[],existing:readonly BattleStatusEffect<string>[],
  random:OriginalRandom,counters:HitCounters,tick:number,base:(key:string)=>EffectStats,
  pose:(key:string)=>NativeEffectTargetPose|undefined,
@@ -87,7 +87,8 @@ export function planOriginalEffectTick(source:readonly RuntimeActor[],existing:r
        flags:0x80000000,field0e:0,field10:0,field14:0};
      const result=resolveStockHit(effectSource,target,action,rng,counts,{sourceProtected:false,
        targetProtected:!!target.formationBack&&roster.some(a=>a.side===target.side&&eligible(a)&&!a.formationBack)});
-     Object.assign(target,settleHit(result.target));target.flags=(target.flags&~0x10)>>>0;
+     if(target.hpDisplayWord!==undefined)Object.assign(target,result.target);
+     else{Object.assign(target,settleHit(result.target));target.flags=(target.flags&~0x10)>>>0;}
      rng=rng.fork(result.nextCursor);counts={...result.counters};
      events.push({kind:'pulse',tick,poolSlot:e.poolSlot,target:e.target,effectKind:e.kind,remaining:e.remaining,result});
      e.elapsed=0;

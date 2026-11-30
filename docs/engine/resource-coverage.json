@@ -539,7 +539,7 @@
     "295 hidden-lead header seeds are not applicable to field-input probes, not failures or successes.",
     "Full IDA function inventory, DOS differential, complete semantic contracts and browser battle verification pending."
   ],
-  "latest_partial_review_batch": 128,
+  "latest_partial_review_batch": 131,
   "batch114": {
     "scope": "Batch114 entity lifecycle cluster. Fixed original-resource diagnostics and synthetic boundary cases; no native DOS differential or new campaign progress.",
     "baseline_commit": "aa44faf016afd242189fb89a60e55ff1a9b306ea",
@@ -5208,5 +5208,82 @@
       "External/digital flagged music, CD audio, original AIL buffer aliases/release/driver timing, complete battle sound timing remain partial. Boot splash cues are not replayed after fast title startup.",
       "Browser title/new game/field/return/issue report checked; full natural first battle and all battle audio not rerun this batch. Standard Vite/client and Vitest environment still blocked."
     ]
+  },
+  "batch131": {
+    "batch": 131,
+    "scope": "Original HP display register service in continuous battle; area mask correction; explicit VGA fill request. No complete native animation/timing closure.",
+    "core_tests": 817,
+    "architecture": {
+      "imports": 1057,
+      "violations": 0
+    },
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47,
+      "phase1": 134,
+      "phase11": 18,
+      "phase15": 5,
+      "other": 0
+    },
+    "effect_clock": {
+      "cases": 27,
+      "completed": 22,
+      "no_allocation": 5,
+      "effect_slots_completed": 25,
+      "main_scans": 14748,
+      "periodic_pulses": 24,
+      "actions": 376
+    },
+    "physical": {
+      "totals": {
+        "actions": 31,
+        "party": 23,
+        "enemy": 8,
+        "frames": 2505,
+        "callbacks": 961
+      },
+      "victories": 3
+    },
+    "equipment": {
+      "totals": {
+        "actions": 35,
+        "party": 26,
+        "enemy": 9,
+        "frames": 2908,
+        "callbacks": 1144
+      },
+      "victories": 3
+    },
+    "exit_delay": {
+      "cases": 48,
+      "path_updates": 402,
+      "delay_updates": 1500,
+      "full_victory_cases": 3
+    },
+    "test_scope_note": "Physical/equipment/exit-delay/withdrawal probes earlier in Batch131, before final area mask and F4 correction. Final fixed/revival/effect/natural/core completed. No new browser/audio listening test or DOS timing reference.",
+    "limitations": [
+      "Full saved-animation and death phase ownership pending",
+      "VGA fill journal not yet rendered",
+      "Two historical postbattle pixel hashes differ; independent replay and restoration pass",
+      "Standard Vite/Vitest environment unavailable; core fallback and standalone build pass",
+      "User reports Batch130 music normal and Web/DOS playback speed mismatch; audio unchanged"
+    ],
+    "natural": {
+      "outcome": 2,
+      "actions": 10,
+      "rng_cursor": 164,
+      "money": 520,
+      "frame": 1532,
+      "scripts": 187,
+      "terminal_display_updates": 19
+    },
+    "revival": {
+      "battle_count": 10,
+      "victories": 9,
+      "defeats": 1,
+      "actions": 163,
+      "display_updates": 4878,
+      "video_fill_requests": 9
+    }
   }
 }

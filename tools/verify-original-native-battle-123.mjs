@@ -783,8 +783,14 @@ if(continuous)naturalCombat.enableNativeFrames();
 assert.equal(naturalInitial.initialCursor,0);
 assert.deepEqual(naturalInitial.party.filter(alive).filter(p=>p.active).map(p=>p.entityId),[435,1]);
 assert.deepEqual(naturalInitial.enemies.map(e=>e.entityId),[465,466]);
+let terminalDisplayUpdates=0;
 for(let i=0;i<500&&!naturalCombat.snapshot.outcome&&!naturalCombat.snapshot.blocked;i++){
- naturalCombat.advance(10000);const v=naturalCombat.snapshot;if(v.outcome||v.blocked)break;let a;
+ const prior=naturalCombat.snapshot;
+ const draining=continuous&&!prior.enemies.some(alive);
+ const remaining=draining?Math.max(0,...prior.party.concat(prior.enemies).filter(a=>a.active&&(a.flags&8)).map(a=>30-(a.hpDisplayWord>>>16))):0;
+ const count=naturalCombat.advance(10000);
+ if(draining){assert.equal(count,remaining);terminalDisplayUpdates+=count;}
+ const v=naturalCombat.snapshot;if(v.outcome||v.blocked)break;let a;
  if(v.ready.party){const e=v.enemies.filter(alive).sort((a,b)=>a.hp-b.hp)[0];assert(e);a=numericDiagnostic?naturalCombat.attack(e.key):naturalCombat.scriptedAttack(e.key);}
  else if(v.ready.enemy){const r=numericDiagnostic?naturalCombat.enemy():naturalCombat.scriptedEnemy(true,true);assert.equal(r.kind,'action');a=r.action;}
  else throw Error('No ready actor');
@@ -803,19 +809,24 @@ if(continuous){
  assert.equal(clock.idleUpdates,naturalCombat.snapshot.ticks);
  assert.equal(clock.actionUpdates,nativeJournals.reduce((n,a)=>n+a.callbacks,0));
 }
-assert.equal(journal.filter(s=>s.clock==='idle').length,558);
+assert.equal(journal.filter(s=>s.clock==='idle').length,558+terminalDisplayUpdates);
+if(continuous)assert(terminalDisplayUpdates>0);
 assert.equal(journal.filter(s=>s.clock==='action').length,nativeJournals.reduce((n,a)=>n+a.callbacks,0));
 const enc=res.battleResources.catalog.encounter(naturalRequest.encounterId);
 const combatSlots=[...naturalInitial.party.filter(a=>a.active).map(a=>a.sourceSlot),...naturalInitial.enemies.map(a=>a.sceneEntityIndex)];
-let oracle=res.runtime.beginBattleMapActors(entryWorld,combatSlots,enc.enemyDirection,true),idleOnly=oracle;
+let oracle=res.runtime.beginBattleMapActors(entryWorld,combatSlots,enc.enemyDirection,true),idleOnly=oracle,legacyIdle=oracle,idleCount=0;
 for(const {clock:kind,...summary} of journal){
  assert.equal(summary.rngBefore,summary.rngAfter); // observed first-battle MAPW has no draws
  const q=res.runtime.battleMapSweep(oracle,summary.rngBefore);
  assert.deepEqual(q.summary,summary);oracle=q.draft;
- if(kind==='idle')idleOnly=res.runtime.battleMapSweep(idleOnly,summary.rngBefore).draft;
+ if(kind==='idle'){
+   idleCount++;
+   idleOnly=res.runtime.battleMapSweep(idleOnly,summary.rngBefore).draft;
+   if(idleCount<=558)legacyIdle=idleOnly;
+ }
 }
 assert.deepEqual(res.runtime.battleMapOverlays(oracle),naturalCombat.mapActorOverlays());
-const counterfactual=res.runtime.battleMapOverlays(idleOnly);
+const counterfactual=res.runtime.battleMapOverlays(legacyIdle);
 const preRestoreEvidence={sweeps:journal.length,
  overlays:naturalCombat.mapActorOverlays(),frames:naturalCombat.mapPresentationRestores()};
 b.resumeBattle();
@@ -883,12 +894,13 @@ renderChecks.push({stage:'continued-field',actual:hash(renderOriginalGameFrame(r
 naturalBattle.continued=continued;
 naturalBattle.nativeJournals=nativeJournals;
 naturalBattle.frameClock={idleSweeps:journal.filter(s=>s.clock==='idle').length,actionSweeps:journal.filter(s=>s.clock==='action').length,
- preservedSlots:counterfactual.map(a=>a.slot),exactReplay:true,restoreMatches:true,idleOnlyDigest,
+ preservedSlots:counterfactual.map(a=>a.slot),exactReplay:true,restoreMatches:true,idleOnlyDigest,terminalDisplayUpdates,
+ legacyIdleReferenceSweeps:558,
  ...(clock?{continuous:{idleUpdates:clock.idleUpdates,idleDraws:clock.idleDraws,actionUpdates:clock.actionUpdates,actionDraws:clock.actionDraws,sounds:clock.sounds.length}}:{})};
 if(process.argv.includes('--local-frame-evidence'))fs.writeFileSync(process.argv[3]+'.local.json',
  JSON.stringify({entry:entryEvidence,preRestore:preRestoreEvidence,victory:victoryEvidence,continued:frameEvidence(b.committedWorld)}));
 naturalBattle.renderChecks=renderChecks.map(r=>({...r,matched:r.actual===r.expected}));
-fs.writeFileSync(process.argv[3],JSON.stringify({scope:'Natural pristine boot to first victory and subsequent field frames; native serial combat action route. Existing 112 exact outcome/field digest assertions retained; not DOS differential.',naturalBattle},null,2)+'\n');
+fs.writeFileSync(process.argv[3],JSON.stringify({scope:'Natural pristine boot to first victory and subsequent field frames; native serial combat action route. Existing 112 exact outcome/field digest assertions retained with explicit terminal HP display drain and 558-scan historical counterfactual; not DOS differential.',naturalBattle},null,2)+'\n');
 console.log(JSON.stringify({actions:nativeJournals.length,frames:nativeJournals.reduce((n,r)=>n+r.frames,0),callbacks:nativeJournals.reduce((n,r)=>n+r.callbacks,0),settlement:naturalSettlement,continued:continued.at(-1)}));
 
 // A diagnostic report is retained even if the old render digest differs.

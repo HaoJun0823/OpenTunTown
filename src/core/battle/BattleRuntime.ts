@@ -1,6 +1,7 @@
 import {supportsStatusClearHit,supportsPhysicalStatusHit} from './BattleStatus.js';
 import {resolveStockHitSequence} from './StockHitSequence.js';
 import {assertBattleEffectCapacity,planBattleEffectAllocation,type BattleStatusEffect,type BattleStatusEvent} from './BattleEffectPool.js';
+import {originalHitDisplayPending,type OriginalHitDisplayMode} from './OriginalHitDisplay.js';
 import type {NativeEffectTickCommit} from './OriginalEffectClock.js';
 import {executeOriginalStock,type Phase15EffectCommit,type Phase15StockContext,type Phase15StockExecution} from './Phase15Stock.js';
 import {isReviewedFieldEncounter} from './FieldEncounterScope.js';
@@ -42,7 +43,7 @@ export interface NativeExitUpdate{
  key:string;kind:'retreat'|'reaction';position:number;done:boolean;gauge:number;
 }
 export interface SharedTickProjection{
- cursor:number;delays:NativeDelayUpdate[];exits?:NativeExitUpdate[];effectCommit?:NativeEffectTickCommit;
+ cursor:number;delays:NativeDelayUpdate[];exits?:NativeExitUpdate[];effectCommit?:NativeEffectTickCommit;displayRoster?:RuntimeActor[];
 }
 export interface BattleAction{
   source:string;target:string;targetDraw?:RandomDraw;result:HitResult;
@@ -154,6 +155,7 @@ export class BattleRuntime{
   private replayCommands:BattleReplayCommand[]=[];
   private replayable=true;
   private code:OutcomeCode=0;
+  private nativeHpDisplay?:OriginalHitDisplayMode;
   readonly initialization:InitializationDraw[];
   readonly sceneId:number;
   readonly encounterId:number;
@@ -209,9 +211,18 @@ export class BattleRuntime{
       ...(this.sharedOrdinary?{statusEffects:structuredClone(this.statusEffects),statusEvents:structuredClone(this.statusEvents)}:{}),
       pending:this.pending?structuredClone(this.pending):undefined,blocked:this.blocked?structuredClone(this.blocked):undefined,ready:this.readyActors()};
   }
+  enableNativeHitDisplay(mode:OriginalHitDisplayMode){
+    if(!this.sharedOrdinary||this.elapsed||this.count||this.pending||!this.beforeSharedTick)
+      throw new Error('Original HP display requires fresh continuous battle');
+    this.nativeHpDisplay=mode;
+    for(const a of [...this.party,...this.enemies])if(a.active)a.hpDisplayWord=0;
+  }
+  private terminalDrainRequired(){
+    return !!checkOutcome(this.party,this.enemies)&&(this.enemies.some(a=>a.nativeExit)||
+      !!this.nativeHpDisplay&&[...this.party,...this.enemies].some(a=>a.active&&originalHitDisplayPending(a)));
+  }
   readyActors():ReadyState{
-    if(this.pending||this.code||this.blocked||
-       this.enemies.some(a=>a.nativeExit)&&checkOutcome(this.party,this.enemies))return {};
+    if(this.pending||this.code||this.blocked||this.terminalDrainRequired())return {};
     let party:RuntimeActor|undefined;
     for(let j=0;j<5;j++){const a=this.party[(this.partyCursor+j)%5];if(ready(a)){party=a;break;}}
     const enemy=this.enemies.find(ready);
@@ -239,7 +250,7 @@ export class BattleRuntime{
    * execute the known numeric callback at the timer boundary, not
    * the unimplemented intervening GF animation frames. */
   private refreshOutcome(){
-    this.code=this.enemies.some(a=>a.nativeExit)?0:checkOutcome(this.party,this.enemies);
+    this.code=this.enemies.some(a=>a.nativeExit)||this.terminalDrainRequired()?0:checkOutcome(this.party,this.enemies);
   }
   private advanceStatusEffects(){
     if(!this.statusEffects.length)return;
@@ -288,7 +299,7 @@ export class BattleRuntime{
    * numeric owner and patch path as the committed tick. */
   projectNativeTickRoster(delays:readonly NativeDelayUpdate[],exits:readonly NativeExitUpdate[]):{roster:RuntimeActor[];terminalDrain:boolean}{
     const roster=structuredClone([...this.party,...this.enemies]);
-    const terminalDrain=this.enemies.some(a=>a.nativeExit)&&!!checkOutcome(this.party,this.enemies);
+    const terminalDrain=this.terminalDrainRequired();
     for(const d of delays){
       const a=roster.find(a=>a.key===d.key)!;
       a.gauge=d.gauge;a.flags=d.flags;
@@ -320,7 +331,7 @@ export class BattleRuntime{
       // 2FC27 calls 2FBCC before the next numeric combat update.
       // The owned isolated map service returns its actual RNG cursor.
       // A failed sweep leaves this tick's gauges/effects untouched.
-      const terminalDrain=this.enemies.some(a=>a.nativeExit)&&!!checkOutcome(this.party,this.enemies);
+      const terminalDrain=this.terminalDrainRequired();
       let projection:SharedTickProjection|undefined;
       if(this.beforeSharedTick){
         const q=this.beforeSharedTick(this.rng.cursor);
@@ -329,7 +340,7 @@ export class BattleRuntime{
       }
       const commit=projection?.effectCommit;
       if(projection){
-        const roster=commit?.roster??this.projectNativeTickRoster(projection.delays,projection.exits??[]).roster;
+        const roster=commit?.roster??projection.displayRoster??this.projectNativeTickRoster(projection.delays,projection.exits??[]).roster;
         for(const a of roster){
           const dest=[...this.party,...this.enemies].find(x=>x.key===a.key)!;
           // structuredClone of the full draft is authoritative,
@@ -743,7 +754,8 @@ export class BattleRuntime{
     if(actual.cursor!==expected.cursor||actual.word!==expected.word)throw new Error('Random trace mismatch');
   }
   /** Explicit host boundary replacing the original animation callbacks.
-   * @32239 settles HP; @32F10 increments party critical byte;
+   * Compatibility settles HP here; continuous mode uses 12F27.
+   * @32F10 increments party critical byte;
    * @32B9F/32BBF consumes gauge and advances the party scan cursor.
    * @3040D/@303BF evaluate the projected roster after settlement.
    */
@@ -751,8 +763,10 @@ export class BattleRuntime{
     if(!this.pending)throw new Error('No pending action');
     const source=this.party.find(a=>a.key===this.pending!.source);
     for(const actor of [...this.party,...this.enemies].filter(a=>a.active)){
-      Object.assign(actor,settleHit(actor));
-      actor.flags=(actor.flags&~0x10)>>>0; // lab clears visual recovery marker at boundary
+      if(!this.nativeHpDisplay){
+        Object.assign(actor,settleHit(actor));
+        actor.flags=(actor.flags&~0x10)>>>0; // compatibility boundary only
+      }
     }
     const withdrawal=this.pending.withdrawal;
     if(withdrawal){

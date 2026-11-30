@@ -6,6 +6,7 @@ import type {RuntimeActor} from './BattleRuntime.js';
 import {OriginalRandom} from './OriginalRandom.js';
 import {preparePhysicalAttack,type PhysicalPreparation,type HitActor,type HitCounters,type HitResult} from './PhysicalHit.js';
 import {originalCombatSlots,acquireOriginalTransientSlot} from './OriginalCombatSlots.js';
+import {advanceOriginalHitDisplay,originalHitDisplayPending,type OriginalHitDisplayMode} from './OriginalHitDisplay.js';
 import {nativeEffectLocks,type BattleStatusEffect,type BattleStatusEvent,type EffectStats} from './BattleEffectPool.js';
 import type {ChapterScripts} from '../script/ChapterScripts.js';
 import type {ScriptState} from '../script/ScriptVM.js';
@@ -31,10 +32,12 @@ export interface Phase15StockContext{
  /** Explicit continuous GF owner. Reject action returns which
   * cannot be retained as an idle ordinary combat bank. */
  continuousFrames?:boolean;
+ nativeHitDisplay?:OriginalHitDisplayMode;
  /** Stage selected phase16 GF entry before numeric AI commit. */
  prepareDelay?:(actor:RuntimeActor)=>void;
  prepareRetreat?:(actor:RuntimeActor,cursor:number)=>{plan:import('./EnemyWithdrawal.js').RetreatPlan;nextCursor:number};
  soundBudget?:number;
+ videoFillBudget?:number;
  sampleInfo?:(id:number)=>{dataBytes:number};
  randomStream:Uint8Array;
  /** Explicit expanded native stock entry for phase11 as well. */
@@ -70,9 +73,10 @@ export const nativeCombatSlot=(a:RuntimeActor)=>a.side==='party'?a.slot:a.sceneE
 /** Strip temporary native slot/key/formation metadata before crossing
  * the numeric boundary. Enemy.slot is the ORC ordinal, NOT live slot. */
 export function numericHitProfile(a:HitActor):HitActor{
- const {name,hp,maxHp,shownHp,previousHp,attack,defense,actionId,actionParameter,effectMask,evadeWord,gauge,flags,effectMarker,statusBits,statusGuard,mp,maxMp}=a;
+ const {name,hp,maxHp,shownHp,previousHp,attack,defense,actionId,actionParameter,effectMask,evadeWord,gauge,flags,effectMarker,statusBits,statusGuard,mp,maxMp,hpDisplayWord}=a;
  return {name,hp,maxHp,shownHp,previousHp,attack,defense,actionId,actionParameter,effectMask,evadeWord,gauge,flags,effectMarker,
-   ...(statusBits===undefined?{}:{statusBits}),...(statusGuard===undefined?{}:{statusGuard}),...(mp===undefined?{}:{mp,maxMp})};
+   ...(statusBits===undefined?{}:{statusBits}),...(statusGuard===undefined?{}:{statusGuard}),...(mp===undefined?{}:{mp,maxMp}),
+   ...(hpDisplayWord===undefined?{}:{hpDisplayWord})};
 }
 /** Retain actual GF PC, AH/AL, motion registers, frame and direction
  * across transactions. Numeric HP/flags/type have one owner.
@@ -128,7 +132,7 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
  const selectedSide=areaSide??(source.side==='party'?'enemy':'party');
  if(areaSide&&(!area||action.animation!==11||source.side!=='party'||areaSide!=='party'||!(action.flags&0x02000000)))
    throw new Error('Original explicit area recovery selector not migrated');
- const targets=area?active.filter(a=>a.side===selectedSide&&!a.nativeExit&&!(a.flags&0x20000c)): [target!];
+ const targets=area?active.filter(a=>a.side===selectedSide&&!a.nativeExit&&!(a.flags&0x280004)): [target!];
  if(!targets.length)throw new Error('No original phase15 targets');
  caster.phaseWord=((caster.phaseWord&65535)|(action.animation<<16))>>>0;
  caster.target=targets[0].positionOffset;caster.actionWord=action.field06;
@@ -147,7 +151,7 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
    t.targetLocks=(t.targetLocks??0)+1;
  }
  const liveSlots=context.records?originalCombatSlots(context.records,roster,effectBank?.effects??[]):undefined;
- const state:BattleActionState={actors,...(context.continuousFrames?{nativeEffectClock:true as const}:{}),...(liveSlots?{liveSlots}:{}),currentSlot,targetSlot:area?(selectedSide==='party'?BATTLE_TARGET_PARTY:BATTLE_TARGET_ENEMIES):nativeCombatSlot(target!),
+ const state:BattleActionState={actors,...(context.continuousFrames?{nativeEffectClock:true as const}:{}),...(context.nativeHitDisplay?{nativeHitDisplay:context.nativeHitDisplay}:{}),...(liveSlots?{liveSlots}:{}),currentSlot,targetSlot:area?(selectedSide==='party'?BATTLE_TARGET_PARTY:BATTLE_TARGET_ENEMIES):nativeCombatSlot(target!),
    partyDirection:context.partyDirection,enemyDirection:context.enemyDirection,partyAnchor:context.partyAnchor,enemyAnchor:context.enemyAnchor,
    enemySlots:active.filter(a=>a.side==='enemy').map(nativeCombatSlot),
    screenOrigin:{...context.screenOrigin},palette:context.palette?structuredClone(context.palette):undefined,
@@ -160,6 +164,18 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
  const frame=(s:BattleActionState)=>{
    const q=owner.frame(s);
    if(context.mapFrame)q.state.numeric!.rngCursor=context.mapFrame(q.state.numeric!.rngCursor);
+   // 12203 is a global render pass, not one call per GF image.
+   // Advance once after the owned world callback, including the
+   // executing slot, and mirror only numeric HP/flags to GF.
+   if(q.state.nativeHitDisplay)for(const p of q.state.numeric!.profiles){
+     if(!originalHitDisplayPending(p.actor))continue;
+     const prior=p.actor,a=advanceOriginalHitDisplay(prior,q.state.nativeHitDisplay);
+     const pose=q.state.actors.find(x=>x.slot===p.slot)!;
+     p.actor=a;pose.hp=a.hp;pose.flags=((pose.flags&~0x18)|(a.flags&0x18))>>>0;
+     (q.state.hitDisplayFrames??=[]).push({slot:p.slot,before:prior.hpDisplayWord!,after:a.hpDisplayWord!,
+       hpBefore:prior.hp,hpAfter:a.hp,previousBefore:prior.previousHp,previousAfter:a.previousHp,
+       targetHp:a.shownHp,flagsBefore:prior.flags,flagsAfter:a.flags});
+   }
    return q;
  };
  let body:BattleActionState,script:ScriptState,presentation:{frames:AnimationFrame[];sounds:AnimationSound[]},callbacks=0;
@@ -295,6 +311,8 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
  if(n.hits.some(h=>h.source!==currentSlot||!allowed.has(h.target)))
    throw new Error('Original phase15 hit escaped selected target bank');
  if(context.continuousFrames){
+   if(context.videoFillBudget!==undefined&&(done.videoFills?.length??0)>context.videoFillBudget)
+     throw new Error('Original video fill journal budget exceeded');
    if(context.soundBudget!==undefined&&presentation.sounds.length>context.soundBudget)
      throw new Error('Original GF sound journal budget exceeded');
    // Validate the next idle carrier BEFORE numerical commit.

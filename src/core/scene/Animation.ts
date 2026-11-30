@@ -12,7 +12,7 @@ export interface AnimationCursor{
 }
 export type BattleTintRegisters=[number,number,number,number,number,number];
 export interface BattleAnimationRegisters{phaseWord:number;movementWord:number;tint?:BattleTintRegisters;renderFlags?:number;
-  linkedScreen?:{axis:'x'|'y';copyTarget:boolean}[]}
+  linkedScreen?:{axis:'x'|'y';copyTarget:boolean}[];videoFills?:number[]}
 export interface AnimationStep{cursor:AnimationCursor;sounds:AnimationSound[];skippedBattleWords:number[];commands:number[];battleRegisters?:BattleAnimationRegisters}
 /** 31E42: AL reload, AH remaining, upper word battle phase. */
 export function battleAnimationGate(word:number):{word:number;ready:boolean}{
@@ -266,6 +266,9 @@ export class AnimationCatalog{
         p+=8;continue;
       }
       if(regs&&word===0xf5){regs.renderFlags=0x20000;p+=2;continue;}
+      // 1C96E..1C989: fill the entire 320x200 VGA aperture with
+      // palette index 15. The separate renderer owns the write.
+      if(regs&&word===0xf4){(regs.videoFills??=[]).push(15);p+=2;continue;}
       if(!previous.party&&word===0xf9){
         sounds.push({kind:'play',id:v.getUint16(p+2,true),parameter:v.getUint16(p+4,true)});p+=6;continue;
       }

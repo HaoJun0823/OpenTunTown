@@ -132,6 +132,14 @@ function numericSeed(){
  return s;
 }
 describe('Native phase15 callback consumers',()=>{
+ it('GF F4 emits a full VGA fill in the native presentation owner and advances the same cursor',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([0xf4,0xf4,1,0x444f,0xffff]),grid,()=>{});
+   const s=seed(),q=rt.animation(s,s.actors[0].id);
+   expect(q.kind).toBe('advanced');
+   expect(q.state.videoFills).toEqual([{slot:s.actors[0].slot,index:15,bytes:64000},{slot:s.actors[0].slot,index:15,bytes:64000}]);
+   expect(q.frames.length).toBe(1);expect(q.frames[0].frameIndex).toBe(1);
+   expect(s.videoFills).toBe(undefined);
+ });
  it('consumes real F6 tint bytes and F5 transient rendering bit only in combat GF',()=>{
    const c=catalog([0xf6,0x0201,0x0403,0x0605,0xf5,1,0x444f,2,0x444f,0xffff]);
    const a=c.battleStep(1,0,6,frame,{phaseWord:0,movementWord:1});
@@ -172,7 +180,7 @@ describe('Native phase15 callback consumers',()=>{
    expect(m.advance().kind).toBe('end');expect(m.snapshot.numeric!.hits.length).toBe(1);
    expect(m.snapshot.frameUpdates).toBe(1);expect(s.numeric!.rngCursor).toBe(0);
  });
- it('uses ordered FALL slots, skips original bit2/3/type3/bit21 and applies sequential RNG',()=>{
+ it('uses ordered FALL slots, skips original bit2/19/type3/bit21 and applies sequential RNG',()=>{
    const rt=new OriginalBattleActionRuntime(catalog([1,0x444f,0xffff]),grid,()=>{});
    const s=numericSeed(),a=stockAction(true);s.targetSlot=BATTLE_TARGET_ENEMIES;
    s.actors[0].flags=0xa0000000;
@@ -181,9 +189,14 @@ describe('Native phase15 callback consumers',()=>{
      s.numeric!.profiles.push({slot,actor:{...s.numeric!.profiles[1].actor}});
    }
    s.enemySlots=[11,7,6,8,9,10];s.actors.find(a=>a.slot===7)!.flags=0x80000004;
-   s.actors.find(a=>a.slot===8)!.flags=0x80000008;
+   s.actors.find(a=>a.slot===8)!.flags=0x80080000;
    s.actors.find(a=>a.slot===9)!.type=3;s.actors.find(a=>a.slot===10)!.flags=0x80200000;
    expect(originalBattleHitTargets(s)).toEqual([11,6]);
+   // Original 33374 checks bit19, not bit3. A pending HP
+   // target is still visited and the callback settles its prior HP.
+   s.actors.find(a=>a.slot===8)!.flags=0x80000008;
+   expect(originalBattleHitTargets(s)).toEqual([11,6,8]);
+   s.actors.find(a=>a.slot===8)!.flags=0x80080000;
    const q=new OriginalBattleActionOwner(rt,a,stream).hit(s);
    expect(q.numeric!.hits.map(h=>h.target)).toEqual([11,6]);expect(q.numeric!.rngCursor).toBe(8);
    expect(q.numeric!.profiles.find(p=>p.slot===11)!.actor.shownHp).toBe(14);

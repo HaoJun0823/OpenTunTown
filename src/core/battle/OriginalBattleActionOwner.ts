@@ -29,7 +29,8 @@ function enemySlots(s:BattleActionState){
 }
 /** @332B8: ABCD scans slots 0..4; FALL scans the encounter's
  * ordered 8ABC list, NOT all map residents or sorted enemy IDs.
- * Area excludes bit2, bit3, type3 and bit21 independently.
+ * Area excludes bit2, bit19, type3 and bit21 independently.
+ * 332EE/33374 test 0x80000, not the pending HP bit3.
  * A direct target retains the original single-row callback.
  */
 export function originalBattleHitTargets(s:BattleActionState):number[]{
@@ -38,7 +39,7 @@ export function originalBattleHitTargets(s:BattleActionState):number[]{
  const slots=allParty?s.actors.filter(a=>a.slot<5).map(a=>a.slot).sort((a,b)=>a-b):enemySlots(s);
  return slots.filter(slot=>{
    const a=actor(s,slot);
-   return a.type!==3&&!(a.flags&0x20000c);
+   return a.type!==3&&!(a.flags&0x280004);
  });
 }
 /** @33B3F bounded cleanup. Special bit27 hands off to phase21

@@ -1,5 +1,5 @@
 import {OriginalGameResources,type OriginalGameSession} from '../core/scene/OriginalGame.js';
-import {renderOriginalGameFrame} from '../core/scene/OriginalGameFrame.js';
+import {renderOriginalGameFrame,renderOriginalBattleFrame} from '../core/scene/OriginalGameFrame.js';
 import {readInstallZip} from '../core/resource/InstallZip.js';
 import {selectOriginalInstall} from '../core/resource/OriginalInstall.js';
 import {alive,type RuntimeActor} from '../core/battle/BattleRuntime.js';
@@ -7,7 +7,10 @@ import type {PathDirection} from '../core/scene/CinematicPath.js';
 
 import {OriginalAudioPlayer} from './OriginalAudioPlayer.js';
 
-const BUILD=133;
+import type {OriginalBattleVisualFrame} from '../core/battle/OriginalBattleView.js';
+import {animationAudioCue} from '../core/scene/OriginalAudio.js';
+
+const BUILD=134;
 const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const canvas=get<HTMLCanvasElement>('screen'),ctx=canvas.getContext('2d')!;
 const overlay=get('screen-dialogue'),actions=get('actions'),dialogue=get('dialogue'),board=get('battle-board'),
@@ -38,6 +41,13 @@ window.setInterval(()=>audio.pump(),50);
 let resources:OriginalGameResources|undefined,session:OriginalGameSession|undefined;
 let busy=false,manual=false,paused=false,fast=false,failed:string|undefined,previewAuto=false;
 let actionKey='',titleKey='',recentAction='';
+let battlePlayback:OriginalBattleVisualFrame[]=[],playbackIndex=0,shownBattleFrame:OriginalBattleVisualFrame|undefined;
+function clearBattlePlayback(){battlePlayback=[];playbackIndex=0;shownBattleFrame=undefined;}
+function advanceBattlePlayback(){
+ if(playbackIndex>=battlePlayback.length){clearBattlePlayback();return;}
+ shownBattleFrame=battlePlayback[playbackIndex++];
+ audio.dispatch(shownBattleFrame.sounds.map(animationAudioCue));
+}
 let installLabel='',sequence=0;
 const journal:{n:number;time:string;intent:string;before?:object;after?:object;error?:string}[]=[];
 const heldKeys=new Map<string,PathDirection>();
@@ -71,11 +81,12 @@ function showError(error:unknown){
  notice.hidden=false;
 }
 function perform(intent:string,fn:()=>void,log=true){
- if(busy||!session||paused&&!manual)return;
+ if(busy||!session||battlePlayback.length||paused&&!manual)return;
  const before=log?position():undefined;
  try{
    fn();
    audio.dispatch(session.drainAudio());
+   if(battlePlayback.length&&playbackIndex===0)advanceBattlePlayback();
    if(session.phase==='stopped')showError(session.reason??'原引擎停止');
    if(log)record(intent,before,failed);
    render();
@@ -93,7 +104,7 @@ function showGame(visible:boolean){
  developer.hidden=!visible;if(!visible)developer.open=false;
 }
 function resetSession(){
- audio.reset();clearHeld();paused=false;previewAuto=false;failed=undefined;notice.hidden=true;actionKey=titleKey='';
+ audio.reset();clearBattlePlayback();clearHeld();paused=false;previewAuto=false;failed=undefined;notice.hidden=true;actionKey=titleKey='';
  overlay.hidden=true;overlay.replaceChildren();board.hidden=true;dialogue.hidden=true;
  actions.replaceChildren();recentAction='';journal.length=0;sequence=0;
 }
@@ -140,7 +151,7 @@ function drawMovieDialogue(e:Extract<NonNullable<OriginalGameSession['event']>,{
 function renderBattleBoard(roster:RuntimeActor[],ready:string|undefined,native:boolean){
  board.hidden=false;board.replaceChildren();
  const info=document.createElement('p');
- info.textContent=(recentAction?recentAction+' · ':'')+(native?'原动作战斗':'数值兼容战斗')+' · 简化战斗操作界面';
+ info.textContent=(recentAction?recentAction+' · ':'')+(native?'原动作战斗':'数值兼容战斗')+' · 原资源战斗画面预览';
  const columns=document.createElement('div');columns.className='combatants';board.append(info,columns);
  for(const [side,label] of [['party','我方'],['enemy','敌方']] as const){
    const col=document.createElement('section');col.className='combat-side';
@@ -161,13 +172,19 @@ function renderBattleBoard(roster:RuntimeActor[],ready:string|undefined,native:b
  }
 }
 function describeAction(a:import('../core/battle/BattleRuntime.js').BattleAction){
+ if(session!.battle?.nativeFramesEnabled){
+   battlePlayback=session!.drainBattleVisuals();playbackIndex=0;shownBattleFrame=undefined;
+ }
  const v=session!.battle!.snapshot,actors=[...v.party,...v.enemies],name=(key:string)=>actors.find(x=>x.key===key)?.name||key;
  const label=a.sharedSkillUse?.name??a.partyItemUse?.name??a.stockUse?.name??(a.withdrawal?'撤退/迟滞':'攻击');
  recentAction=name(a.source)+' · '+label+(a.result.kind==='damage'?' · 伤害 '+a.result.amount:a.result.kind==='heal'?' · 恢复 '+a.result.amount:a.result.kind==='miss'?' · 未命中':'');
 }
 function render(){
  if(!session||!resources)return;
- const s=session.displayWorld,e=session.event,layers=session.screenText,frame=renderOriginalGameFrame(resources,s,session.movieFrame,layers);
+ const s=session.displayWorld,e=session.event,layers=session.screenText,view=shownBattleFrame??session.battle?.battleVisualFrame;
+ const frame=view?renderOriginalBattleFrame(resources,s,view):renderOriginalGameFrame(resources,s,session.movieFrame,layers);
+ get('player').dataset.renderMode=frame.mode;
+ get('player').dataset.playback=battlePlayback.length?'action':'idle';
  ctx.putImageData(new ImageData(new Uint8ClampedArray(frame.rgba),320,200),0,0);
  const p=s.chnaParty!.slots[4],c=s.globals.worldTime;
  const message=[session.mode==='boot'?'原启动':'独立地图诊断',
@@ -246,11 +263,11 @@ function render(){
    updateActions('choice:'+JSON.stringify(e.options),()=>e.options.forEach((o,i)=>actionButton(o.label,()=>session!.advance(i),i===0)));
  }else if(e?.kind==='battle'){
    const b=session.battle;
-   message.push('原战斗 '+e.encounterId+' · 简化战斗面板');
+   message.push('原战斗 '+e.encounterId+' · 原资源战斗画面预览');
    if(!b){
      setDialogue('准备进入战斗…');
      updateActions('battle-entry:'+manual,()=>{
-       actionButton(manual?'进入原动作战斗（连续GF）':'进入战斗',()=>session!.beginBattle().enableNativeFrames(),true);
+       actionButton(manual?'进入原动作战斗（连续GF）':'进入战斗',()=>session!.beginBattle().enableNativeFrames(true),true);
        if(manual)actionButton('进入战斗（数值兼容）',()=>{session!.beginBattle();});
      });
    }else{
@@ -264,7 +281,10 @@ function render(){
      const native=b.lastPhase15Action;
      if(native)message.push('最近原动作 '+native.actionId+' · '+native.callbacks+'次续接 / '+native.frames+'个GF帧 / '+native.hits+'次命中');
      renderBattleBoard(roster,v.ready.party??v.ready.enemy,b.nativeFramesEnabled);
-     if(v.blocked){
+     if(battlePlayback.length){
+       setDialogue('动作演出中…');updateActions('action-playback',()=>{});
+       board.hidden=true; // do not expose final HP during earlier visual frames
+     }else if(v.blocked){
        showError(v.blocked.reason);message.push(v.blocked.reason);updateActions('blocked',()=>{});
      }else if(v.outcome){
        setDialogue(v.outcome===2?'战斗胜利！':'战斗结束 · 我方败北');
@@ -422,7 +442,7 @@ get('fullscreen').onclick=()=>{
 function reportData(){
  const s=session,w=s?.displayWorld,b=s?.battle?.snapshot;
  return {format:'OpenTunTown-player-issue',build:BUILD,created:new Date().toISOString(),installation:installLabel,
-   browser:navigator.userAgent,mode:s?.mode,manual,paused,position:position(),failure:failed??s?.reason,audio:audio.snapshot(),
+   browser:navigator.userAgent,mode:s?.mode,manual,paused,position:position(),failure:failed??s?.reason,audio:audio.snapshot(),visualPlayback:{index:playbackIndex,length:battlePlayback.length,mode:get('player').dataset.renderMode},
    event:s?.event,trace:s?.trace.slice(-120),recentWorldEvents:s?.events.slice(-80),
    committedScripts:s?.completedScripts.slice(-100),inputJournal:journal.slice(),
    world:w?{scene:w.entryId,leader:w.leader,camera:w.chnaCamera,randomCursor:w.randomCursor,globals:w.globals,
@@ -467,7 +487,7 @@ function advanceInput(){
  }
  return false;
 }
-function canInput(){return !!session&&!busy&&!failed&&(!paused||manual);}
+function canInput(){return !!session&&!busy&&!failed&&!battlePlayback.length&&(!paused||manual);}
 canvas.addEventListener('click',e=>{
  if(!canInput())return;
  const {x,y}=nativePointer(e);
@@ -521,6 +541,9 @@ window.addEventListener('keyup',e=>heldKeys.delete(e.key.length===1?e.key.toLowe
 function atPhase(...phases:OriginalGameSession['phase'][]){return !!session&&phases.includes(session.phase);}
 function autoStep(){
  if(!session||busy||paused||failed||document.hidden||session.phase==='menu'||session.phase==='stopped')return;
+ if(battlePlayback.length){
+   advanceBattlePlayback();render();return;
+ }
  if(manual&&!previewAuto)return;
  const e=session.event;
  if(session.phase==='field'){
@@ -538,7 +561,7 @@ function autoStep(){
      session.advance();audio.dispatch(session.drainAudio());
    }
  }else if(e?.kind==='battle'&&!manual){
-   if(!session.battle){session.beginBattle().enableNativeFrames();record('自动进入原动作战斗');}
+   if(!session.battle){session.beginBattle().enableNativeFrames(true);record('自动进入原动作战斗');}
    else{
      const b=session.battle,v=b.snapshot;
      if(v.outcome||v.blocked||v.ready.party)return;
@@ -550,6 +573,7 @@ function autoStep(){
    }
  }else{previewAuto=false;return;}
  audio.dispatch(session.drainAudio());
+ if(battlePlayback.length&&playbackIndex===0)advanceBattlePlayback();
  if(atPhase('stopped'))showError(session.reason??'原引擎停止');
  render();
 }

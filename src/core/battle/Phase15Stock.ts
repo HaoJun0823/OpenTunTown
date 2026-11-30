@@ -52,6 +52,9 @@ export interface Phase15StockContext{
  /** Stage the already migrated battle MAPW sweep. Commit the staged
   * world only after the stock transaction is accepted. */
  mapFrame?:(cursor:number)=>number;
+ /** Optional presentation observer, runs on the staged action
+  * draft after each owned global frame. No numeric writes. */
+ captureView?:(state:BattleActionState,sounds:readonly AnimationSound[])=>void;
 }
 export interface Phase15EffectBank{
  effects:readonly BattleStatusEffect<string>[];
@@ -182,6 +185,12 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
    }
    return q;
  };
+ let capturedSounds=0;
+ const capture=(s:BattleActionState,sounds:readonly AnimationSound[])=>{
+   if(!context.captureView)return;
+   if(sounds.length<capturedSounds)throw new Error('Original visual sound cursor reversed');
+   context.captureView(s,sounds.slice(capturedSounds));capturedSounds=sounds.length;
+ };
  let body:BattleActionState,script:ScriptState,presentation:{frames:AnimationFrame[];sounds:AnimationSound[]},callbacks=0;
  let temporary:Phase15StockExecution['temporary'],physicalJournal:Phase15StockExecution['physical'];
  if(physical){
@@ -219,7 +228,7 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
      }
      const nextPhase=q.actors.find(a=>a.slot===currentSlot)!.phaseWord>>>16;
      if(phases.at(-1)!==nextPhase)phases.push(nextPhase);
-     const next=frame(q);q=next.state;record(next);
+     const next=frame(q);q=next.state;record(next);capture(q,presentation.sounds);
      if(finished){callbacks++;break;}
    }
    if(!finished||hitCursor===undefined||q.numeric!.hits.length!==1||
@@ -260,7 +269,7 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
        finished=true;callbacks++;break;
      }
      const next=frame(q);q=next.state;
-     presentation.frames.push(...next.frames);presentation.sounds.push(...next.sounds);
+     presentation.frames.push(...next.frames);presentation.sounds.push(...next.sounds);capture(q,presentation.sounds);
    }
    if(!finished)throw new Error('Original phase11 effect GF did not terminate');
    // Keep the actual source slot of each hit as explicit evidence
@@ -277,7 +286,7 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
    body=q;script=structuredClone(context.script);
  }else{
    const session=new BattleActionScriptSession(context.runtime,action,context.chapters,state,context.script,
-     context.sceneId,context.sceneChapter,context.activeChapter,{...owners,requireBoundAnimations:true,sampleInfo:context.sampleInfo,frame});
+     context.sceneId,context.sceneChapter,context.activeChapter,{...owners,requireBoundAnimations:true,sampleInfo:context.sampleInfo,frame,captureGlobalFrame:context.captureView?capture:undefined});
    let event=session.run();
    while((event.kind==='battle-action'||event.kind==='wait'&&!event.requiresWorldUpdate)&&callbacks<4096){callbacks++;event=session.advance();}
    if(event.kind!=='end'||event.returnMode)
@@ -333,6 +342,7 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
        nativeEffectLocks(n.effectPool?.effects??[],p.slot));
    }
  }
+ capture(done,presentation.sounds);
  const final=n.profiles.find(p=>p.slot===currentSlot);
  if(!final)throw new Error('Original source profile lost');
  // This bounded stock transaction owns flags/variables, but not

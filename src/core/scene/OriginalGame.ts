@@ -219,6 +219,22 @@ export class OriginalGameSession{
     const q=this.combat.nativeSoundsSince(this.battleAudioCursor);this.battleAudioCursor=q.next;
     this.audioQueue.push(...q.sounds.map(animationAudioCue));
   }
+  /** A committed action can be replayed for display without
+   * simulating its rules twice. Transfer exactly its suffix of
+   * GF sounds to the visual clock; keep any earlier idle sounds
+   * on the normal audio queue. If already consumed, do not replay. */
+  drainBattleVisuals(){
+    const b=this.combat;if(!b)return [];
+    const views=b.drainBattleVisuals();if(!views.length)return views;
+    const sounds=views.flatMap(v=>v.sounds);
+    const pending=b.nativeSoundsSince(this.battleAudioCursor);
+    const start=pending.sounds.length-sounds.length;
+    if(this.captureAudio&&start>=0&&JSON.stringify(pending.sounds.slice(start))===JSON.stringify(sounds)){
+      this.audioQueue.push(...pending.sounds.slice(0,start).map(animationAudioCue));
+      this.battleAudioCursor=pending.next;
+    }else for(const v of views)v.sounds=[];
+    return views;
+  }
   /** Host-only presentation delivery, never a save or VM mutation. */
   drainAudio(){
     this.collectBattleAudio();

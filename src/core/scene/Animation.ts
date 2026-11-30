@@ -4,6 +4,7 @@ export interface AnimationFrame{
   offsetX:number;offsetY:number;tileOffsetX:number;tileOffsetY:number;
   footprintWidth:number;footprintHeight:number;
 }
+export interface AnimationOverlay{frameIndex:number;flipX:boolean;offsetX:number;offsetY:number}
 export interface AnimationSequence{frames:AnimationFrame[];loopStart:number}
 export type AnimationSound={kind:'play';id:number;parameter:number}|{kind:'stop';id:number};
 export interface AnimationCursor{
@@ -26,7 +27,7 @@ export function battleAnimationGate(word:number):{word:number;ready:boolean}{
 
 /**
  * Graphics subset shared by @27F48 and @1C756. FD selects WSK,
- * FE low-byte records are skipped by both original drawing paths.
+ * FE low-byte records are skipped by the GF stepper but read by the field renderer.
  * EFFF jumps to an absolute MAPZ-relative address, FFFF loops to start.
  * NPC FC/FB/F9/... have runtime effects, so the graphics reader rejects them.
  * Party FC/FB are skipped by @28037. Timing and other side effects not modeled.
@@ -328,6 +329,22 @@ export class AnimationCatalog{
       return finish();
     }
     throw new Error('Explicit animation instruction budget exceeded');
+  }
+  /** 13561/13670..136D0: in non-battle mode the renderer reads
+   * consecutive FE records at the current relative PC. They select
+   * another image in the same WSK, with signed screen-base offsets.
+   * No GF step, sound, random draw or cursor write is performed. */
+  fieldOverlays(cursor:AnimationCursor):AnimationOverlay[]{
+    const out:AnimationOverlay[]=[];
+    let p=cursor.nextOffset;
+    if(!Number.isInteger(p)||p<0||p+1>=this.data.length)throw new Error('Invalid original GF overlay PC');
+    while(this.data[p]===0xfe){
+      if(out.length>=128||p+4>this.data.length)throw new Error('Truncated or excessive original GF overlays');
+      const word=this.data[p+1];
+      out.push({frameIndex:word&127,flipX:!!(word&128),offsetX:this.v.getInt8(p+2),offsetY:this.v.getInt8(p+3)});
+      p+=4;
+    }
+    return out;
   }
   walkCycle(id:number,direction:0|2|4|6,initialSprite=0):AnimationFrame[]{
     return this.sequence(id,direction,initialSprite,true).frames;

@@ -404,6 +404,10 @@ export class OriginalBattleActionRuntime{
   * relative PC0 and phase18, then directly calls 1C756 (no gate).
   * Only the verified full initial geometry / zero tile-displacement
   * subset can use the bounded anonymous register carrier. */
+ screenBase(position:number,camera:{x:number;y:number}){
+  const p=offsetToTile(this.grid,position);
+  return {x:(p.x-camera.x)*8,y:(p.y-camera.y)*8};
+ }
  seedImpact(poolBase:number,poolSlot:number,animation:number,target:OriginalImpactAnchor,tint?:BattleTintRegisters):OriginalImpactStep{
   if(!Number.isInteger(poolBase)||poolBase<5||poolBase+20>200||!Number.isInteger(poolSlot)||poolSlot<0||poolSlot>=20||
      !u16(animation)||!animation||target.screenX===undefined||target.screenY===undefined||

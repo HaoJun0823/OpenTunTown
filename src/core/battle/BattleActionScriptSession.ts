@@ -12,6 +12,10 @@ import {applyChnaPalette} from '../scene/ChnaPalette.js';
 export type BattleActionOwnerResult=BattleActionState|{state:BattleActionState;frames:AnimationFrame[];sounds:AnimationSound[]};
 export interface BattleActionOwners{
  frame?:(state:BattleActionState)=>BattleActionOwnerResult;
+ /** Read-only observer of the staged global frame BEFORE the
+  * resumed current command. The supplied audio prefix includes
+  * the global callback but not subsequent current-command sounds. */
+ captureGlobalFrame?:(state:BattleActionState,sounds:readonly AnimationSound[])=>void;
  hit?:(state:BattleActionState)=>BattleActionOwnerResult;
  cleanup?:(state:BattleActionState)=>BattleActionOwnerResult;
  timer?:(state:BattleActionState,ticks:number)=>BattleActionState;
@@ -103,7 +107,10 @@ export class BattleActionScriptSession{
    if(q.kind!=='blocked'&&'state' in owned){
      q.frames.unshift(...owned.frames);q.sounds.unshift(...owned.sounds);
    }
+   const prefix=req==='frame-required'&&this.owners.captureGlobalFrame?
+      [...this.visual.sounds,...('state' in owned?owned.sounds:[])]:undefined;
    const result=this.accept(q,p.args);
+   if(prefix)this.owners.captureGlobalFrame!(next,prefix);
    this.callbackCount++;return result;
  }
  run(){return this.machine.run();}

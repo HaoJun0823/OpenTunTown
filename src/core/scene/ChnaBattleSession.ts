@@ -6,6 +6,7 @@ import {nativeCombatSlot,rebindOriginalIdleActor,type Phase15StockContext} from 
 import type {BattleActionActor,BattleActionState,BattleExitFrame,OriginalBattleActionRuntime} from '../battle/OriginalBattleAction.js';
 import {BATTLE_TARGET_NONE} from '../battle/OriginalBattleAction.js';
 import {OriginalRandom} from '../battle/OriginalRandom.js';
+import {captureOriginalBattleView,type OriginalBattleVisualFrame} from '../battle/OriginalBattleView.js';
 import {originalImpactAnimation,type OriginalImpactSlot,type OriginalImpactEvent} from '../battle/OriginalImpact.js';
 import {applyOriginalHitReaction,type OriginalHitPoseEvent} from '../battle/OriginalHitReaction.js';
 import {planOriginalBattleReturn,type OriginalReturnPlan} from '../battle/OriginalBattleReturn.js';
@@ -76,6 +77,8 @@ export class ChnaBattleSession{
     hitPoseEvents:OriginalHitPoseEvent[];
     impacts:OriginalImpactSlot[];impactEvents:OriginalImpactEvent[];
     exitFrames:BattleExitFrame[];exitEntryDraws:number;exitReturns:{slot:number;tick:number;plan:OriginalReturnPlan}[]};
+  private captureVisuals=false;
+  private actionViews:OriginalBattleVisualFrame[]=[];
   private lastNativeAction?:{actionId:number;callbacks:number;frames:number;hits:number};
   get request(){return structuredClone(this.originalRequest);}
 
@@ -145,8 +148,9 @@ export class ChnaBattleSession{
   /** Enter one continuous native GF clock at fresh battle entry.
    * The existing numeric scheduler still owns gauge/effect timing.
    * No reseed at every ready action and no numeric fallback. */
-  enableNativeFrames(){
+  enableNativeFrames(captureVisuals=false){
     if(this.nativeFrames)return;
+    this.captureVisuals=captureVisuals;
     const s=this.snapshot,seed=this.phase15Seed;
     if(!this.phase15Available||s.ticks||s.actions||s.pending||s.outcome||s.blocked)
       throw new Error('Original continuous GF clock requires fresh native battle');
@@ -159,6 +163,33 @@ export class ChnaBattleSession{
     this.nativeFrames={runtime:g.runtime,actors,idleUpdates:0,idleDraws:0,actionUpdates:0,actionDraws:0,sounds:[],
       delayFrames:0,delayReturns:[],videoFills:[],hitPoseEvents:[],impacts:[],impactEvents:[],exitFrames:[],exitEntryDraws:0,exitReturns:[]};
   }
+  /** Read-only live presentation including noncombat map poses.
+   * Do not replace combatants with the pre-battle field leader. */
+  private visualFrame(state:BattleActionState,draft:BattleMapDraft,afterFill=0,sounds:readonly AnimationSound[]=[]):OriginalBattleVisualFrame{
+    const view=captureOriginalBattleView(state,afterFill,sounds);
+    const world=draft.state,entry=world.world.entry(world.entryId);
+    // Use the real map-owned preserved overlays; evacuated actors
+    // have a projected anchor but not their original full entry GF.
+    const runtime=this.nativeFrames!.runtime;
+    const excluded=new Set([...this.combatSlots,...view.actors.map(a=>a.slot)]);
+    const evacuated=this.entryGeometry?.evacuated??[];
+    for(const [slot,r] of entry.entities.records.entries()){
+      if(slot<5||excluded.has(slot)||!r.field00||[3,7,8,9,10,11,13,14].includes(r.field08))continue;
+      const f=world.actors[slot]?.pose;if(!f)continue;
+      const position=evacuated.find(a=>a.slot===slot)?.position??entry.entities.prefixValues[slot];
+      const origin=runtime.screenBase(position,view.camera);
+      view.actors.push({slot,type:r.field08,position,screenX:origin.x,screenY:origin.y,frame:{...f},renderFlags:0});
+    }
+    view.palette??=structuredClone(world.chnaPalette);
+    return view;
+  }
+  get battleVisualFrame(){
+    const bank=this.nativeFrames,draft=this.mapDraft;
+    if(!bank||!draft)return undefined;
+    return this.visualFrame(this.nativeScanState(bank.actors,draft.state.pathPool??{},bank.tint),draft);
+  }
+  /** Consume only after a successful native action commit. */
+  drainBattleVisuals(){const q=this.actionViews;this.actionViews=[];return q;}
   get nativeFramesEnabled(){return !!this.nativeFrames;}
   nativeSoundsSince(cursor:number){
     const sounds=this.nativeFrames?.sounds??[];
@@ -337,7 +368,8 @@ export class ChnaBattleSession{
       throw new Error('Original phase15 formal resource owner unavailable');
     const source=this.snapshot;
     let draft=this.mapDraft;
-    const summaries:BattleMapSweepSummary[]=[];
+    const summaries:BattleMapSweepSummary[]=[],visuals:OriginalBattleVisualFrame[]=[];
+    let fillCursor=0;
     const script={...structuredClone(this.phase15Script),inventory:source.inventory!.map(x=>({...x})),
       flags:draft.state.globals.flags.slice(),variables:draft.state.globals.variables.slice()};
     const geometry=this.worldRuntime.battleActionContext(draft.state,this.encounter,seed.partyGF,this.entryGeometry?.camera);
@@ -370,6 +402,10 @@ export class ChnaBattleSession{
       activeChapter:seed.world.activeChapter,script,randomStream:seed.stream,includePhase11:includePhase11||!!bank,includePhysical:includePhysical||!!bank,
       partyDirection:this.encounter.partyDirection,enemyDirection:this.encounter.enemyDirection,
       partyAnchor:this.encounter.rawHeader[4],enemyAnchor:this.encounter.rawHeader[5],
+      ...(bank&&this.captureVisuals?{captureView:(state:BattleActionState,sounds:readonly AnimationSound[])=>{
+        if(visuals.length>=4097)throw new Error('Original visual callback budget exceeded');
+        visuals.push(this.visualFrame(state,draft,fillCursor,sounds));fillCursor=state.videoFills?.length??0;
+      }}:{}),
       mapFrame:cursor=>{
         if(this.mapSweeps.length+summaries.length>=100000)throw new Error('Original battle MAPW journal budget exceeded');
         const before=draft.state.globals,q=this.worldRuntime!.battleMapSweep(draft,cursor);
@@ -406,6 +442,7 @@ export class ChnaBattleSession{
     if(bank)this.nativeFrames={...bank,actors:structuredClone(result.state.actors),tint:structuredClone(result.state.tint),
       actionUpdates:bank.actionUpdates+(result.state.frameUpdates??0),actionDraws:bank.actionDraws+result.frames.length,
       sounds:[...bank.sounds,...result.sounds],videoFills:[...bank.videoFills,...(result.state.videoFills??[])],hitPoseEvents:[...bank.hitPoseEvents,...(result.state.hitPoseEvents??[])],impacts:structuredClone(result.state.impacts??[]),impactEvents:[...bank.impactEvents,...(result.state.impactEvents??[])]};
+    this.actionViews=visuals;
     this.lastNativeAction={actionId:result.actionId,callbacks:result.callbacks,frames:result.frames.length,hits:result.state.numeric!.hits.length};
     };
     return {context,commit};

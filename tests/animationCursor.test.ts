@@ -65,3 +65,16 @@ describe('Saved animation cursor validation',()=>{
     expect(()=>catalog([253,0,2,0,1,0,79,68,255,255]).restoreSaved(1,4,4,8,pose)).toThrow();
   });
 });
+
+describe('Original 13670 field overlay projection',()=>{
+  it('reads consecutive FE frame, signed offsets and flip from the untouched current PC',()=>{
+    const c=catalog([0xfd,0,2,0,5,0,79,68,0xfe,0x87,0xf9,12,0xfe,9,20,0xfc,6,0,79,68,255,255]);
+    const a=c.begin(1,0,initial),prior=structuredClone(a.cursor);
+    expect(c.fieldOverlays(a.cursor)).toEqual([{frameIndex:7,flipX:true,offsetX:-7,offsetY:12},
+      {frameIndex:9,flipX:false,offsetX:20,offsetY:-4}]);
+    expect(a.cursor).toEqual(prior);
+    const b=c.step(a.cursor);expect(b.cursor.frame.frameIndex).toBe(6);
+    expect(c.fieldOverlays(b.cursor)).toEqual([]);
+    expect(b.sounds).toEqual([]);
+  });
+});

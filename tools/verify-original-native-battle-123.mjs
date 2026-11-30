@@ -8,9 +8,21 @@ const files=new Map(selected.files.filter(f=>!f.name.endsWith('.SAV')).map(f=>[f
 const res=new OriginalGameResources(files),initial=res.initialRegisters();
 
 import {alive} from '../.lsk-check/src/core/battle/BattleRuntime.js';
-import {renderOriginalGameFrame} from '../.lsk-check/src/core/scene/OriginalGameFrame.js';
+import {renderOriginalGameFrame,renderOriginalBattleFrame} from '../.lsk-check/src/core/scene/OriginalGameFrame.js';
 import {createHash} from 'node:crypto';
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+const visual134=process.argv.includes('--visual-134'),visualEvidence={opening:[],field:[],battle:[]};
+function overlayEvidence(list){
+ if(!visual134)return;
+ const w=b.displayWorld;
+ if(b.movieFrame||w.chnaPresentation?.mapImageArchive!==undefined&&w.chnaPresentation?.mapImageIndex!==undefined)return;
+ const v=renderOriginalGameFrame(res,w,b.movieFrame,b.screenText);
+ if(v.overlays){
+   const old=renderOriginalGameFrame(res,w,b.movieFrame,b.screenText,false);
+   list.push({scene:w.entryId,reference:b.completedScripts.at(-1)?.reference,overlays:v.overlays,changed:hash(v.rgba)!==hash(old.rgba),
+     current:hash(v.rgba),historical:hash(old.rgba)});
+ }
+}
 assert.equal(initial.script.money,500);assert.equal(initial.party.count,0);
 assert.deepEqual(initial.script.flags,[]);assert.deepEqual(initial.script.inventory,[]);
 assert.equal(initial.randomCursor,0);assert.equal(initial.clock.hour,5);
@@ -68,6 +80,7 @@ while(b.phase==='boot'&&newSteps<5000){
    if(b.movieFrame?.index===e.nextFrame)movieDigests.push([e.archive,e.nextFrame,hash(b.movieFrame.indices)]);
    continue;
  }
+ if(visual134)overlayEvidence(visualEvidence.opening);
  if(e.kind==='map-image')newImages[e.archive]=(newImages[e.archive]??0)+1;
  if(e.kind==='dialogue'){
    dialogues.push({opcode:e.instruction.opcode,offset:e.instruction.offset});
@@ -113,6 +126,7 @@ assert.equal(b.phase,'field');assert.equal(b.frameCount,frameBeforeMiss);
 assert.equal(b.committedWorld.leader.offset,beforeMiss);
 assert.equal(b.completedScripts.length,4);
 b.tick(); // first ordinary update, prepares/advances the live actor poses
+for(let i=0;i<1;i++)overlayEvidence(visualEvidence.field);
 for(const [x,y,slot,id,reference,lineCount] of [[200,80,35,69,618,1],[270,90,37,89,617,2],[310,60,32,168,614,2]]){
  const old=b.committedWorld,oldFrame=b.frameCount,oldScript=b.committedScript;
  const target=b.pointerTarget(x,y);assert.deepEqual(target,{slot,id,type:0,reference});
@@ -779,7 +793,12 @@ const frameEvidence=w=>{
 };
 const entryWorld=b.displayWorld,entryEvidence=frameEvidence(entryWorld);
 const naturalCombat=b.beginBattle(),naturalInitial=naturalCombat.snapshot,naturalActions=[],nativeJournals=[];
-if(continuous)naturalCombat.enableNativeFrames();
+if(continuous)naturalCombat.enableNativeFrames(visual134);
+if(visual134){
+ const v=naturalCombat.battleVisualFrame;
+ assert(v&&v.actors.some(a=>a.slot===2)&&v.actors.some(a=>a.slot===0));
+ visualEvidence.entry={actors:v.actors.length,camera:v.camera,hash:hash(renderOriginalBattleFrame(res,b.displayWorld,v).rgba)};
+}
 assert.equal(naturalInitial.initialCursor,0);
 assert.deepEqual(naturalInitial.party.filter(alive).filter(p=>p.active).map(p=>p.entityId),[435,1]);
 assert.deepEqual(naturalInitial.enemies.map(e=>e.entityId),[465,466]);
@@ -797,6 +816,23 @@ for(let i=0;i<500&&!naturalCombat.snapshot.outcome&&!naturalCombat.snapshot.bloc
  if(!numericDiagnostic)assert(a.phase15,'Natural combat action did not use original phase1/11/15');
  if(a.phase15)nativeJournals.push({phase:a.phase15.phase,callbacks:a.phase15.callbacks,frames:a.phase15.frames.length,
   physical:a.phase15.physical,hits:a.phase15.state.numeric.hits.length});
+ if(visual134){
+   const frames=naturalCombat.drainBattleVisuals();
+   assert(frames.length>1);
+   assert.deepEqual(frames.flatMap(v=>v.sounds),a.phase15.sounds);
+   const hashes=new Set(),effects=new Set();let moved=false,visibleEffects=0;
+   const first=frames[0].actors.find(x=>x.slot===a.phase15.state.currentSlot);
+   for(const v of frames){
+     assert.equal(new Set(v.actors.map(a=>a.slot)).size,v.actors.length);
+     for(const x of v.actors)if(x.type===20){effects.add(x.frame.spriteId);visibleEffects++;}
+     const current=v.actors.find(x=>x.slot===first?.slot);
+     if(current&&current.position!==first.position)moved=true;
+     hashes.add(hash(renderOriginalBattleFrame(res,b.displayWorld,v).rgba));
+   }
+   assert(hashes.size>1,'Native battle raster must change during a real action');
+   visualEvidence.battle.push({source:a.source,target:a.target,frames:frames.length,distinctRgba:hashes.size,
+     moved,visibleEffectRows:visibleEffects,effectSpriteIds:[...effects],sounds:frames.flatMap(v=>v.sounds).length});
+ }
  naturalCombat.complete();naturalActions.push({source:a.source,target:a.target,kind:a.result.kind,amount:a.result.amount});
 }
 const naturalSettlement=naturalCombat.result();
@@ -873,7 +909,7 @@ for(const a of preRestoreEvidence.overlays){
 const fork=res.runtime.seedChna(winWorld,undefined,undefined);
 const section=fork.world.editHeader(fork.world.entry(fork.entryId).headerOffset);
 for(const a of counterfactual){section.records[a.slot]=structuredClone(a.record);section.prefixValues[a.slot]=a.position;fork.actors[a.slot]=structuredClone(a.actor);}
-const idleOnlyDigest=hash(renderOriginalGameFrame(res,fork).rgba);
+const idleOnlyDigest=hash(renderOriginalGameFrame(res,fork,undefined,[],false).rgba);
 assert.equal(idleOnlyDigest,renderChecks[0].expected);
 const continued=[];
 for(const d of [undefined,6,6,4,undefined]){
@@ -899,6 +935,12 @@ naturalBattle.frameClock={idleSweeps:journal.filter(s=>s.clock==='idle').length,
  ...(clock?{continuous:{idleUpdates:clock.idleUpdates,idleDraws:clock.idleDraws,actionUpdates:clock.actionUpdates,actionDraws:clock.actionDraws,sounds:clock.sounds.length}}:{})};
 if(process.argv.includes('--local-frame-evidence'))fs.writeFileSync(process.argv[3]+'.local.json',
  JSON.stringify({entry:entryEvidence,preRestore:preRestoreEvidence,victory:victoryEvidence,continued:frameEvidence(b.committedWorld)}));
+if(visual134){
+  overlayEvidence(visualEvidence.field);
+  naturalBattle.visual134=visualEvidence;
+  assert(visualEvidence.battle.some(x=>x.visibleEffectRows>0));
+  assert(visualEvidence.battle.some(x=>x.moved));
+}
 naturalBattle.renderChecks=renderChecks.map(r=>({...r,matched:r.actual===r.expected}));
 fs.writeFileSync(process.argv[3],JSON.stringify({scope:'Natural pristine boot to first victory and subsequent field frames; native serial combat action route. Existing 112 exact outcome/field digest assertions retained with explicit terminal HP display drain and 558-scan historical counterfactual; not DOS differential.',naturalBattle},null,2)+'\n');
 console.log(JSON.stringify({actions:nativeJournals.length,frames:nativeJournals.reduce((n,r)=>n+r.frames,0),callbacks:nativeJournals.reduce((n,r)=>n+r.callbacks,0),settlement:naturalSettlement,continued:continued.at(-1)}));

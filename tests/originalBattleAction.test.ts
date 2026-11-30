@@ -10,6 +10,7 @@ import {BATTLE_TARGET_PARTY,BATTLE_TARGET_ENEMIES,BATTLE_TARGET_NONE} from '../s
 import {newHitActor,resolveStockHit,supportsStockHit,preparePhysicalAttack,resolvePreparedPhysicalHit,resolvePhysicalHit,type HitResult} from '../src/core/battle/PhysicalHit.js';
 import {planBattleEffectAllocation,type BattleStatusEffect} from '../src/core/battle/BattleEffectPool.js';
 import {OriginalRandom} from '../src/core/battle/OriginalRandom.js';
+import {originalImpactAnimation,firstOriginalImpactPoolSlot} from '../src/core/battle/OriginalImpact.js';
 import {applyOriginalHitReaction,originalAnimationWord} from '../src/core/battle/OriginalHitReaction.js';
 import {planOriginalBattleReturn,planOriginalPartyReaction} from '../src/core/battle/OriginalBattleReturn.js';
 import {writeOriginalPathBuffer,originalPoolBusy} from '../src/core/scene/OriginalPathPool.js';
@@ -817,5 +818,72 @@ describe('Original hit interruption 321FD / FFFF / 322F3',()=>{
    const evade={...h,status:{kind:'evade-boost' as const,selector:4 as const,repeats:250 as const}};
    expect(applyOriginalHitReaction(target(),2,action(),evade,r()).events).toEqual([]);
    expect(applyOriginalHitReaction(target(),6,action(),hit(),r()).events).toEqual([]);
+ });
+});
+
+
+describe('Original 3226D and phase18 anonymous effect rows',()=>{
+ const target={...actor(6,7,15),screenX:91,screenY:67};
+ const body=[0xfd,1,0xfc,2,1,0x0101,0,0,2,0x444f,0xfa,3,0x444f,0xffff];
+ it('allocates with an immediate ungated GF draw, copies all four target anchors, and releases only on the gated cycle',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog(body),grid,()=>{});
+   const q=rt.seedImpact(8,3,1,target),a=q.impact!;
+   expect([a.poolSlot,a.slot,a.type,a.animation,a.phaseWord]).toEqual([3,11,20,1,0x120002]);
+   expect([a.position,a.direction,a.screenX,a.screenY]).toEqual([target.position,target.direction,91,67]);
+   expect(a.frame.frameIndex).toBe(1);expect(a.draws).toBe(1);expect(a.updates).toBe(0);
+   const b=rt.advanceImpact(a);expect(b.impact!.phaseWord).toBe(0x120202);
+   expect(b.impact!.frame.frameIndex).toBe(2);expect(b.frames.length).toBe(1);
+   const c=rt.advanceImpact(b.impact!);expect(c.frames).toEqual([]);expect(c.impact!.phaseWord).toBe(0x120102);
+   const d=rt.advanceImpact(c.impact!);expect(d.frames).toEqual([]);expect(d.impact!.phaseWord).toBe(0x120002);
+   const e=rt.advanceImpact(d.impact!);expect(e.impact).toBe(undefined);expect(e.frames[0].frameIndex).toBe(3);
+   expect(e.events.map(x=>x.kind)).toEqual(['draw','release']);expect(e.events[1].phaseWord).toBe(0);
+   expect(e.events[1].flags&0x60000000).toBe(0x60000000);
+   expect(a.frame.frameIndex).toBe(1);expect(a.updates).toBe(0);
+ });
+ it('clears the allocation draw cycle flag before the first phase18 dispatch, rather than freeing early',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([0xfd,1,1,0x0101,0,0,0xffff]),grid,()=>{});
+   const a=rt.seedImpact(8,0,1,target).impact!;
+   expect(a.flags&0x40000000).toBe(0x40000000);
+   const q=rt.advanceImpact(a);expect(q.impact).toBe(undefined);
+   expect(q.events[1].draws).toBe(2);expect(q.events[1].updates).toBe(1);
+ });
+ it('does not invent initial WSK geometry or linked-screen registers',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([0xfd,1,1,0x444f,0xffff]),grid,()=>{});
+   expect(()=>rt.seedImpact(8,0,1,target)).toThrow();
+   expect(()=>rt.seedImpact(8,0,1,{...target,screenY:undefined})).toThrow();
+   const shifted=new OriginalBattleActionRuntime(catalog([0xfd,1,1,0x0101,1,0,0xffff]),grid,()=>{});
+   expect(()=>shifted.seedImpact(8,0,1,target)).toThrow();
+ });
+ it('shares first-free slots with type7 and phase12 and returns type3 without invented ID',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([0xfd,1,1,0x0101,0,0,0xffff]),grid,()=>{});
+   const s=seed(),frames:AnimationFrame[]=[],sounds:import('../src/core/scene/Animation.js').AnimationSound[]=[];
+   s.liveSlots=Array.from({length:20},(_,i)=>({slot:8+i,type:i===0?7:i===2?12:3,owner:'effect' as const,effectPoolSlot:i}));
+   s.impacts=[];
+   rt.allocateImpact(s,1,2,target,8,[0,2],frames,sounds);
+   rt.allocateImpact(s,1,2,target,8,[0,2],frames,sounds);
+   expect(s.impacts.map(x=>x.poolSlot)).toEqual([1,3]);expect(s.liveSlots[1].type).toBe(20);
+   syncOriginalEffectSlots(s.liveSlots,[{poolSlot:0}]);expect(s.liveSlots[1].type).toBe(20);
+   expect(()=>syncOriginalEffectSlots(s.liveSlots,[{poolSlot:1}])).toThrow();
+   rt.sweepImpact(s,1,frames,sounds);expect(s.impacts.map(x=>x.poolSlot)).toEqual([3]);
+   expect(s.liveSlots[1].type).toBe(3);expect(s.liveSlots[1].id).toBe(undefined);
+   rt.allocateImpact(s,1,2,target,8,[0,2],frames,sounds);
+   expect(s.impacts.map(x=>x.poolSlot)).toEqual([1,3]);expect(s.impactEvents!.map(x=>x.kind)).toEqual(['allocate','allocate','draw','release','allocate']);
+   expect(firstOriginalImpactPoolSlot([0,2])).toBe(1);
+   expect(()=>firstOriginalImpactPoolSlot([0,0])).toThrow();
+   expect(()=>firstOriginalImpactPoolSlot(Array.from({length:20},(_,i)=>i))).toThrow();
+ });
+ it('preserves F6 tint, F5 render flag and F9 sound in the immediate draw without a numeric profile',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([0xfd,1,0xf6,0x0201,0x0403,0x0605,0xf5,0xf9,2,8,1,0x0101,0,0,0xffff]),grid,()=>{});
+   const q=rt.seedImpact(8,0,1,target);
+   expect(q.tint).toEqual([1,2,3,4,5,6]);expect(q.impact!.renderFlags).toBe(0x20000);
+   expect(q.sounds).toEqual([{kind:'play',id:2,parameter:8}]);
+ });
+ it('uses ORC field0e or critical 441, including recovery/status-only and no effect for zero power',()=>{
+   const a={...action(),field0e:17},h={power:10,kind:'damage',amount:5,doubled:false} as HitResult;
+   expect(originalImpactAnimation(a,h)).toBe(17);expect(originalImpactAnimation(a,{...h,doubled:true})).toBe(0x441);
+   expect(originalImpactAnimation(a,{...h,power:0,doubled:true})).toBe(0);
+   expect(originalImpactAnimation(a,{...h,amount:0})).toBe(0);
+   for(const kind of ['miss','heal','noop'] as const)expect(originalImpactAnimation(a,{...h,kind,amount:0})).toBe(17);
+   expect(originalImpactAnimation({...a,field0e:0},h)).toBe(0);
  });
 });

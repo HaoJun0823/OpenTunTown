@@ -7,7 +7,7 @@ import type {PathDirection} from '../core/scene/CinematicPath.js';
 
 import {OriginalAudioPlayer} from './OriginalAudioPlayer.js';
 
-const BUILD=132;
+const BUILD=133;
 const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const canvas=get<HTMLCanvasElement>('screen'),ctx=canvas.getContext('2d')!;
 const overlay=get('screen-dialogue'),actions=get('actions'),dialogue=get('dialogue'),board=get('battle-board'),
@@ -259,7 +259,7 @@ function render(){
      // Large GF journals are only cloned when the developer drawer is open.
      if(developer.open&&b.nativeFramesEnabled){
        const c=b.nativeFrameSnapshot!;
-       message.push('连续GF · 等待更新 '+c.idleUpdates+' / 动作更新 '+c.actionUpdates+' / GF '+(c.idleDraws+c.actionDraws));
+       message.push('连续GF · 等待更新 '+c.idleUpdates+' / 动作更新 '+c.actionUpdates+' / GF '+(c.idleDraws+c.actionDraws)+' / 命中特效槽 '+c.impacts.length);
      }
      const native=b.lastPhase15Action;
      if(native)message.push('最近原动作 '+native.actionId+' · '+native.callbacks+'次续接 / '+native.frames+'个GF帧 / '+native.hits+'次命中');

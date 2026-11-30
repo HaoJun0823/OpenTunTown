@@ -5,6 +5,7 @@ import {planOriginalMarkedPath} from '../scene/OriginalMarkedPath.js';
 import {originalPoolFree,writeOriginalPathBuffer,freeOriginalPathBuffer,readOriginalPathStep,commitOriginalPathStep,type OriginalPathPool} from '../scene/OriginalPathPool.js';
 import type {RetreatPlan} from './EnemyWithdrawal.js';
 import type {ActionDefinition} from './BattleCatalog.js';
+import {originalImpactEvent,firstOriginalImpactPoolSlot,type OriginalImpactSlot,type OriginalImpactAnchor,type OriginalImpactEvent,type OriginalImpactStep} from './OriginalImpact.js';
 import type {OriginalHitPoseEvent} from './OriginalHitReaction.js';
 import type {HitActor,HitCounters,HitResult,PhysicalPreparation} from './PhysicalHit.js';
 import type {OriginalHitDisplayMode,HitDisplayFrame} from './OriginalHitDisplay.js';
@@ -76,6 +77,10 @@ export interface BattleActionState{
  nativeHitDisplay?:OriginalHitDisplayMode;
  nativeHitReactions?:true;
  hitPoseEvents?:OriginalHitPoseEvent[];
+ /** Anonymous CEF9=20 / D539.high=18 rows, separately from
+  * combatant numeric profiles. A released row is not a fake ID. */
+ impacts?:OriginalImpactSlot[];
+ impactEvents?:OriginalImpactEvent[];
  cancelledDelaySlots?:number[];
  hitDisplayFrames?:HitDisplayFrame[];
  /** 1C96E fills the 64000-byte VGA aperture. Ordered presentation
@@ -394,6 +399,89 @@ export class OriginalBattleActionRuntime{
   a.frame={...f};a.cursor=q.cursor;a.phaseWord=r.phaseWord;a.movementWord=r.movementWord;
   a.flags=((a.flags&0xbfffffff)|q.cursor.flags|(q.cursor.cycleEnd?0x40000000:0))>>>0;a.draws++;
   return {registers:a,frames:[{...f}],sounds:q.sounds};
+ }
+ /** 3226D copies target B5F9/BC39/BF59/C279, writes GF word,
+  * relative PC0 and phase18, then directly calls 1C756 (no gate).
+  * Only the verified full initial geometry / zero tile-displacement
+  * subset can use the bounded anonymous register carrier. */
+ seedImpact(poolBase:number,poolSlot:number,animation:number,target:OriginalImpactAnchor,tint?:BattleTintRegisters):OriginalImpactStep{
+  if(!Number.isInteger(poolBase)||poolBase<5||poolBase+20>200||!Number.isInteger(poolSlot)||poolSlot<0||poolSlot>=20||
+     !u16(animation)||!animation||target.screenX===undefined||target.screenY===undefined||
+     ![target.screenX,target.screenY].every(n=>Number.isInteger(n)&&n>= -0x80000000&&n<=0xffffffff))
+    throw new Error('Invalid original phase18 seed registers');
+  dir(target.direction);offsetToTile(this.grid,target.position);
+  const initial:AnimationFrame={spriteId:0,frameWord:0,frameIndex:0,flipX:false,offsetX:-999,offsetY:-999,
+    footprintWidth:999,footprintHeight:999,tileOffsetX:0,tileOffsetY:0};
+  const q=this.animations.battleStep(animation,0,target.direction,initial,{phaseWord:18<<16,movementWord:0,tint});
+  const f=q.cursor.frame,r=q.battleRegisters!;this.validateImpactFrame(f,r,q.commands);
+  const a:OriginalImpactSlot={poolSlot,slot:poolBase+poolSlot,type:20,animation,direction:target.direction,
+    position:target.position,screenX:target.screenX,screenY:target.screenY,phaseWord:r.phaseWord,
+    flags:(0x80080004|q.cursor.flags|(q.cursor.cycleEnd?0x40000000:0))>>>0,
+    movementWord:r.movementWord,renderFlags:r.renderFlags??0,cursor:q.cursor,frame:{...f},draws:1,updates:0};
+  return {impact:a,tint:r.tint,frames:[{...f}],sounds:q.sounds,events:[originalImpactEvent('allocate',a)],
+    fills:(r.videoFills??[]).map(index=>({slot:a.slot,index,bytes:64000}))};
+ }
+ private validateImpactFrame(f:AnimationFrame,r:import('../scene/Animation.js').BattleAnimationRegisters,commands:number[]){
+  this.validateFrame(f);
+  if(!f.spriteId||f.offsetX< -128||f.offsetX>127||f.offsetY< -128||f.offsetY>127||
+     f.footprintWidth<0||f.footprintWidth>255||f.footprintHeight<0||f.footprintHeight>255||
+     f.tileOffsetX||f.tileOffsetY||r.linkedScreen?.length||r.restoredAnimation!==undefined||commands.includes(0xfb))
+    throw new Error('Original phase18 requires unprojected inherited geometry/registers');
+ }
+ /** 33861 clears cycleEnd BEFORE the gate. Even an initial
+  * single-image cycle does not release until a later draw sets bit30.
+  * At release CEF9=3 and the entire D539 word is zero. */
+ advanceImpact(source:OriginalImpactSlot,tint?:BattleTintRegisters):OriginalImpactStep{
+  const a=structuredClone(source);
+  if(a.type!==20||(a.phaseWord>>>16)!==18||!(a.flags&0x80000000)||
+     a.updates>=4096||a.draws>=4096)throw new Error('Invalid original phase18 live row');
+  a.flags=(a.flags&0xbfffffff)>>>0;a.updates++;
+  const g=battleAnimationGate(a.phaseWord);a.phaseWord=g.word;
+  if(!g.ready)return {impact:a,tint,events:[],frames:[],sounds:[],fills:[]};
+  const q=this.animations.battleStep(a.animation,0,a.direction,a.frame,
+    {phaseWord:a.phaseWord,movementWord:a.movementWord,tint},a.cursor);
+  const r=q.battleRegisters!,f=q.cursor.frame;this.validateImpactFrame(f,r,q.commands);
+  a.cursor=q.cursor;a.frame={...f};a.phaseWord=r.phaseWord;a.movementWord=r.movementWord;
+  a.flags=(a.flags|q.cursor.flags|(q.cursor.cycleEnd?0x40000000:0))>>>0;
+  a.renderFlags=r.renderFlags??0;a.draws++;
+  const events=[originalImpactEvent('draw',a)],finished=!!(a.flags&0x40000000);
+  if(finished){a.phaseWord=0;events.push(originalImpactEvent('release',a));}
+  return {impact:finished?undefined:a,tint:r.tint,events,frames:[{...f}],sounds:q.sounds,
+    fills:(r.videoFills??[]).map(index=>({slot:a.slot,index,bytes:64000}))};
+ }
+ /** Mutates only an already cloned action/idle draft. Allocate
+  * against the same pool as type7 and the phase11 type12 row. */
+ allocateImpact(s:BattleActionState,animation:number,sourceSlot:number,target:OriginalImpactAnchor,poolBase:number,reserved:readonly number[],
+   frames:AnimationFrame[],sounds:AnimationSound[]){
+  if(!animation)return;
+  const impacts=s.impacts??(s.impacts=[]),used=[...reserved,...impacts.map(a=>a.poolSlot)];
+  const poolSlot=firstOriginalImpactPoolSlot(used);
+  const q=this.seedImpact(poolBase,poolSlot,animation,target,s.tint);
+  impacts.push(q.impact!);impacts.sort((a,b)=>a.poolSlot-b.poolSlot);
+  const row=s.liveSlots?.find(a=>a.slot===poolBase+poolSlot);
+  if(row){if(row.type!==3||row.owner!=='effect')throw new Error('Original phase18 pool identity mismatch');row.type=20;}
+  q.events[0].sourceSlot=sourceSlot;q.events[0].targetSlot=target.slot;
+  this.acceptImpactStep(s,q,frames,sounds);
+ }
+ private acceptImpactStep(s:BattleActionState,q:OriginalImpactStep,frames:AnimationFrame[],sounds:AnimationSound[]){
+  if(q.tint)s.tint=q.tint;
+  (s.impactEvents??=[]).push(...q.events);
+  (s.videoFills??=[]).push(...q.fills);
+  if(s.impactEvents.length>10000||s.videoFills.length>10000)throw new Error('Original phase18 journal budget exceeded');
+  frames.push(...q.frames);sounds.push(...q.sounds);
+ }
+ /** One actual appended-slot dispatch, allowing interleaved
+  * type7 and phase18 in ascending shared pool order. */
+ sweepImpact(s:BattleActionState,poolSlot:number,frames:AnimationFrame[],sounds:AnimationSound[]){
+  const a=s.impacts?.find(a=>a.poolSlot===poolSlot);if(!a)return;
+  const q=this.advanceImpact(a,s.tint);
+  s.impacts=s.impacts!.filter(x=>x.poolSlot!==poolSlot);
+  if(q.impact){s.impacts.push(q.impact);s.impacts.sort((a,b)=>a.poolSlot-b.poolSlot);}
+  else{
+    const row=s.liveSlots?.find(x=>x.slot===a.slot);
+    if(row){if(row.type!==20)throw new Error('Original phase18 release slot mismatch');row.type=3;}
+  }
+  this.acceptImpactStep(s,q,frames,sounds);
  }
  /** 35468 / 30DDA: mark exit, save the current map anchor,
   * reset the running GF variant before updating the saved word. */

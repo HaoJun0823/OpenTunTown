@@ -1,3 +1,4 @@
+import type {OriginalImpactSlot} from './OriginalImpact.js';
 import {BattleActionScriptSession} from './BattleActionScriptSession.js';
 import {OriginalBattleActionOwner} from './OriginalBattleActionOwner.js';
 import {BATTLE_TARGET_PARTY,BATTLE_TARGET_ENEMIES,OriginalBattleActionRuntime,type BattleActionActor,type BattleActionState} from './OriginalBattleAction.js';
@@ -39,6 +40,8 @@ export interface Phase15StockContext{
  soundBudget?:number;
  videoFillBudget?:number;
  hitPoseBudget?:number;
+ impactBudget?:number;
+ impacts?:readonly OriginalImpactSlot[];
  sampleInfo?:(id:number)=>{dataBytes:number};
  randomStream:Uint8Array;
  /** Explicit expanded native stock entry for phase11 as well. */
@@ -151,8 +154,8 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
    const t=actors.find(a=>a.slot===nativeCombatSlot(target!))!;
    t.targetLocks=(t.targetLocks??0)+1;
  }
- const liveSlots=context.records?originalCombatSlots(context.records,roster,effectBank?.effects??[]):undefined;
- const state:BattleActionState={actors,...(context.continuousFrames?{nativeEffectClock:true as const,nativeHitReactions:true as const}:{}),...(context.nativeHitDisplay?{nativeHitDisplay:context.nativeHitDisplay}:{}),...(liveSlots?{liveSlots}:{}),currentSlot,targetSlot:area?(selectedSide==='party'?BATTLE_TARGET_PARTY:BATTLE_TARGET_ENEMIES):nativeCombatSlot(target!),
+ const liveSlots=context.records?originalCombatSlots(context.records,roster,effectBank?.effects??[],context.impacts??[]):undefined;
+ const state:BattleActionState={actors,...(context.continuousFrames?{nativeEffectClock:true as const,nativeHitReactions:true as const,impacts:structuredClone([...(context.impacts??[])])}:{}),...(context.nativeHitDisplay?{nativeHitDisplay:context.nativeHitDisplay}:{}),...(liveSlots?{liveSlots}:{}),currentSlot,targetSlot:area?(selectedSide==='party'?BATTLE_TARGET_PARTY:BATTLE_TARGET_ENEMIES):nativeCombatSlot(target!),
    partyDirection:context.partyDirection,enemyDirection:context.enemyDirection,partyAnchor:context.partyAnchor,enemyAnchor:context.enemyAnchor,
    enemySlots:active.filter(a=>a.side==='enemy').map(nativeCombatSlot),
    screenOrigin:{...context.screenOrigin},palette:context.palette?structuredClone(context.palette):undefined,
@@ -204,7 +207,7 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
      if(q.actors.find(a=>a.slot===currentSlot)!.position!==before.position)movementSteps++;
      if(phase===2){
        if(q.actors.find(a=>a.slot===currentSlot)!.flags&0x20000000){
-         hitCursor=q.numeric!.rngCursor;q=owner.hit(q);
+         hitCursor=q.numeric!.rngCursor;q=owner.hit(q,presentation);
        }
        q=context.runtime.physicalAfterHit(q);
      }
@@ -250,7 +253,7 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
      if(step.kind!=='advanced')throw new Error(step.kind==='blocked'?step.reason:'Unexpected phase11 continuation');
      q=step.state;presentation.frames.push(...step.frames);presentation.sounds.push(...step.sounds);draws+=step.frames.length;
      const e=q.actors.find(a=>a.slot===proxy.slot)!;
-     if(e.flags&0x20000000){q=owner.hit(q);hitMarkers++;}
+     if(e.flags&0x20000000){q=owner.hit(q,presentation);hitMarkers++;}
      if(q.actors.find(a=>a.slot===proxy.slot)!.flags&0x40000000){
        // 33252 releases type/GF/phase before restoring caster and
        // calling 33B3F/31E85. No extra numeric hit on return.
@@ -313,6 +316,8 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
  if(n.hits.some(h=>h.source!==currentSlot||!allowed.has(h.target)))
    throw new Error('Original phase15 hit escaped selected target bank');
  if(context.continuousFrames){
+   if(context.impactBudget!==undefined&&(done.impactEvents?.length??0)>context.impactBudget)
+     throw new Error('Original impact journal budget exceeded');
    if(context.hitPoseBudget!==undefined&&(done.hitPoseEvents?.length??0)>context.hitPoseBudget)
      throw new Error('Original hit pose journal budget exceeded');
    if(context.videoFillBudget!==undefined&&(done.videoFills?.length??0)>context.videoFillBudget)

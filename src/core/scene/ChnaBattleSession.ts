@@ -6,6 +6,7 @@ import {nativeCombatSlot,rebindOriginalIdleActor,type Phase15StockContext} from 
 import type {BattleActionActor,BattleActionState,BattleExitFrame,OriginalBattleActionRuntime} from '../battle/OriginalBattleAction.js';
 import {BATTLE_TARGET_NONE} from '../battle/OriginalBattleAction.js';
 import {OriginalRandom} from '../battle/OriginalRandom.js';
+import {originalImpactAnimation,type OriginalImpactSlot,type OriginalImpactEvent} from '../battle/OriginalImpact.js';
 import {applyOriginalHitReaction,type OriginalHitPoseEvent} from '../battle/OriginalHitReaction.js';
 import {planOriginalBattleReturn,type OriginalReturnPlan} from '../battle/OriginalBattleReturn.js';
 import {nativeEffectLocks} from '../battle/BattleEffectPool.js';
@@ -73,6 +74,7 @@ export class ChnaBattleSession{
     delayFrames:number;delayReturns:{slot:number;tick:number;plan:OriginalReturnPlan}[];
     videoFills:{slot:number;index:number;bytes:number}[];
     hitPoseEvents:OriginalHitPoseEvent[];
+    impacts:OriginalImpactSlot[];impactEvents:OriginalImpactEvent[];
     exitFrames:BattleExitFrame[];exitEntryDraws:number;exitReturns:{slot:number;tick:number;plan:OriginalReturnPlan}[]};
   private lastNativeAction?:{actionId:number;callbacks:number;frames:number;hits:number};
   get request(){return structuredClone(this.originalRequest);}
@@ -155,7 +157,7 @@ export class ChnaBattleSession{
       return !!pose&&!(pose.flags&0x08000000);
     });
     this.nativeFrames={runtime:g.runtime,actors,idleUpdates:0,idleDraws:0,actionUpdates:0,actionDraws:0,sounds:[],
-      delayFrames:0,delayReturns:[],videoFills:[],hitPoseEvents:[],exitFrames:[],exitEntryDraws:0,exitReturns:[]};
+      delayFrames:0,delayReturns:[],videoFills:[],hitPoseEvents:[],impacts:[],impactEvents:[],exitFrames:[],exitEntryDraws:0,exitReturns:[]};
   }
   get nativeFramesEnabled(){return !!this.nativeFrames;}
   nativeSoundsSince(cursor:number){
@@ -171,7 +173,7 @@ export class ChnaBattleSession{
     return this.nativeFrames?structuredClone(this.mapDraft?.state.pathPool??{}):undefined;
   }
   private nativeScanState(actors:BattleActionActor[],pool:OriginalPathPool,tint?:BattleTintRegisters):BattleActionState{
-    return {actors,pathPool:pool,currentSlot:-1,targetSlot:BATTLE_TARGET_NONE,
+    return {actors,pathPool:pool,impacts:structuredClone(this.nativeFrames?.impacts??[]),currentSlot:-1,targetSlot:BATTLE_TARGET_NONE,
       partyDirection:this.encounter.partyDirection,enemyDirection:this.encounter.enemyDirection,
       partyAnchor:this.encounter.rawHeader[4],enemyAnchor:this.encounter.rawHeader[5],tint,
       screenOrigin:this.entryGeometry?.camera??{x:this.encounter.rawHeader[7],y:this.encounter.rawHeader[8]}};
@@ -251,25 +253,32 @@ export class ChnaBattleSession{
     }
     const effects=s.statusEffects??[];
     const projected=this.engine.projectNativeTickRoster(delays,exits);
+    const poolBase=this.mapDraft!.state.world.entry(this.mapDraft!.state.entryId).entities.records.length;
+    let nextImpactSlot=0;
+    const sweepBefore=(limit:number,presentation:{frames:AnimationFrame[];sounds:AnimationSound[]}=step)=>{
+      for(;nextImpactSlot<limit;nextImpactSlot++)bank.runtime.sweepImpact(state,nextImpactSlot,presentation.frames,presentation.sounds);
+    };
     const effectCommit=!effects.length||projected.terminalDrain?undefined:planOriginalEffectTick(projected.roster,effects,
       new OriginalRandom(this.phase15Seed.stream,cursor),s.counters,s.ticks+1,key=>this.engine.nativeEffectBase(key),key=>{
         const a=projected.roster.find(a=>a.key===key),p=a&&state.actors.find(p=>p.slot===nativeCombatSlot(a));
         return p?{flags:p.flags,footprintWidth:p.frame.footprintWidth,direction:p.direction}:undefined;
-      },r=>bank.runtime.advanceEffectGF(r),state.partyDirection,state.enemyDirection,(target,hit,action,e,rng)=>{
+      },r=>bank.runtime.advanceEffectGF(r),state.partyDirection,state.enemyDirection,(target,hit,action,e,rng,occupied,presentation)=>{
         const p=state.actors.find(a=>a.slot===nativeCombatSlot(target));
         if(!p)throw new Error('Original periodic hit pose not seeded');
-        const sourceSlot=this.mapDraft!.state.world.entry(this.mapDraft!.state.entryId).entities.records.length+e.poolSlot;
+        const sourceSlot=poolBase+e.poolSlot;
+        bank.runtime.allocateImpact(state,originalImpactAnimation(action,hit),sourceSlot,p,poolBase,occupied,presentation.frames,presentation.sounds);
         const pose={...p,flags:((p.flags&~0x8000001c)|(target.flags&0x8000001c))>>>0};
         const q=applyOriginalHitReaction(pose,sourceSlot,action,hit,rng);
         Object.assign(p,q.actor);if(!q.actor.cursor)delete p.cursor;
         if(q.cancelDelay)delete target.delayUpdates;
         (state.hitPoseEvents??=[]).push(...q.events);
         if(hit.lethal)(state.videoFills??=[]).push({slot:p.slot,index:15,bytes:64000});
-      });
+      },(slot,presentation)=>{sweepBefore(slot,presentation);nextImpactSlot=slot+1;});
     if(effectCommit){
       cursor=effectCommit.cursor;
       step.frames.push(...effectCommit.frames);step.sounds.push(...effectCommit.sounds);
     }
+    sweepBefore(20);
     // Same 12203 global HP pass during main scans and action frames.
     // A terminal drain keeps ordinary selection disabled until the
     // remaining pending display words clear. No forced HP copy.
@@ -282,6 +291,7 @@ export class ChnaBattleSession{
     }
     if(bank.sounds.length+step.sounds.length>=100000)throw new Error('Original GF sound journal budget exceeded');
     if(bank.exitFrames.length+(state.exitFrames?.length??0)>=100000)throw new Error('Original exit frame budget exceeded');
+    if(bank.impactEvents.length+(state.impactEvents?.length??0)>=100000)throw new Error('Original impact journal budget exceeded');
     if(bank.hitPoseEvents.length+(state.hitPoseEvents?.length??0)>=100000)throw new Error('Original hit pose journal budget exceeded');
     if(bank.videoFills.length+(state.videoFills?.length??0)>=100000)throw new Error('Original video fill journal budget exceeded');
     return {cursor,delays,exits,effectCommit,displayRoster,draft:this.worldRuntime!.withBattlePathPool(this.mapDraft!,state.pathPool!),
@@ -289,7 +299,7 @@ export class ChnaBattleSession{
       idleDraws:bank.idleDraws+step.frames.length,sounds:[...bank.sounds,...step.sounds],
       delayFrames:bank.delayFrames+delays.length,delayReturns:returns,
       exitFrames:[...bank.exitFrames,...(state.exitFrames??[])],exitEntryDraws:bank.exitEntryDraws+entryDraws,
-      videoFills:[...bank.videoFills,...(state.videoFills??[])],hitPoseEvents:[...bank.hitPoseEvents,...(state.hitPoseEvents??[])],exitReturns}};
+      videoFills:[...bank.videoFills,...(state.videoFills??[])],hitPoseEvents:[...bank.hitPoseEvents,...(state.hitPoseEvents??[])],impacts:state.impacts??[],impactEvents:[...bank.impactEvents,...(state.impactEvents??[])],exitReturns}};
   }
   private requireNumericCompatibility(){
     if(this.nativeFrames)throw new Error('Original continuous GF clock requires native action route');
@@ -335,7 +345,7 @@ export class ChnaBattleSession{
     const bank=this.nativeFrames;
     let delayed:BattleActionActor|undefined,retreated:ReturnType<ChnaBattleSession['stageNativeReturn']>|undefined;
     const context:Phase15StockContext={...geometry,
-      ...(bank?{runtime:bank.runtime,continuousFrames:true,nativeHitDisplay:this.hitDisplayMode,tint:bank.tint,soundBudget:99999-bank.sounds.length,videoFillBudget:99999-bank.videoFills.length,hitPoseBudget:99999-bank.hitPoseEvents.length,
+      ...(bank?{runtime:bank.runtime,continuousFrames:true,nativeHitDisplay:this.hitDisplayMode,tint:bank.tint,soundBudget:99999-bank.sounds.length,videoFillBudget:99999-bank.videoFills.length,hitPoseBudget:99999-bank.hitPoseEvents.length,impactBudget:99999-bank.impactEvents.length,impacts:bank.impacts,
         prepareDelay:a=>{
           const prior=bank.actors.find(p=>p.slot===nativeCombatSlot(a));
           if(!prior)throw new Error('Original continuous delay slot missing');
@@ -395,7 +405,7 @@ export class ChnaBattleSession{
     this.mapSweeps.push(...summaries);
     if(bank)this.nativeFrames={...bank,actors:structuredClone(result.state.actors),tint:structuredClone(result.state.tint),
       actionUpdates:bank.actionUpdates+(result.state.frameUpdates??0),actionDraws:bank.actionDraws+result.frames.length,
-      sounds:[...bank.sounds,...result.sounds],videoFills:[...bank.videoFills,...(result.state.videoFills??[])],hitPoseEvents:[...bank.hitPoseEvents,...(result.state.hitPoseEvents??[])]};
+      sounds:[...bank.sounds,...result.sounds],videoFills:[...bank.videoFills,...(result.state.videoFills??[])],hitPoseEvents:[...bank.hitPoseEvents,...(result.state.hitPoseEvents??[])],impacts:structuredClone(result.state.impacts??[]),impactEvents:[...bank.impactEvents,...(result.state.impactEvents??[])]};
     this.lastNativeAction={actionId:result.actionId,callbacks:result.callbacks,frames:result.frames.length,hits:result.state.numeric!.hits.length};
     };
     return {context,commit};

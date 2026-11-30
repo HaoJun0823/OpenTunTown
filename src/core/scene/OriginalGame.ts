@@ -25,6 +25,8 @@ import type {ScreenTextStyle} from '../graphics/ScreenText.js';
 import {MapImageArchive} from '../graphics/MapImageArchive.js';
 import {LskArchive} from '../resource/LskArchive.js';
 import {WaveArchive} from '../resource/WaveArchive.js';
+import {XmiArchive} from '../resource/XmiArchive.js';
+import {animationAudioCue,originalAudioCue,type OriginalAudioCue} from './OriginalAudio.js';
 import {SpriteArchive,type IndexedFrame} from '../graphics/SpriteArchive.js';
 import {loadSceneMap,type SceneMap} from './SceneGraphics.js';
 import {ChapterScripts,chapterFilename} from '../script/ChapterScripts.js';
@@ -43,6 +45,8 @@ export class OriginalGameResources{
   readonly chapters=new Map<number,ChapterScripts>();
   readonly battleResources:SharedBattleResources;
   readonly chainFont?:ChainFont;
+  readonly waves?:WaveArchive;
+  readonly music?:XmiArchive;
   readonly initialScreenTextStyle:ScreenTextStyle;
   private readonly initial:Uint8Array;
   private readonly initialLookupScratch:OriginalLookupScratch;
@@ -76,7 +80,8 @@ export class OriginalGameResources{
     this.wsk=new LskArchive(this.require('WSK.LSK'));
     const items=new ItemCatalog(mapz);
     const recruitment=new RecruitmentCatalog(this.initial,new GrowthCatalog(orc),items);
-    const waves=files.has('WAV.LSK')?new WaveArchive(this.require('WAV.LSK')):undefined;
+    const waves=this.waves=files.has('WAV.LSK')?new WaveArchive(this.require('WAV.LSK')):undefined;
+    this.music=files.has('XMI.LSK')?new XmiArchive(this.require('XMI.LSK')):undefined;
     const vm=new MapwVM(new MapwArchive(this.require('MAPW.EXE')),new MapwArchive(this.require('MAPWA.EXE'),'MAPWA'));
     this.runtime=new MapwWorldRuntime(vm,{loadGrid:e=>this.loadMap(e).grid,
       loadPalette:e=>Array.from(this.loadMap(e).tiles.palette6),animations:this.animations,
@@ -163,8 +168,8 @@ export class OriginalGameResources{
     const script={...i.script,audio:{current:[...entry.musicIds,...entry.musicParameters]}};
     return {world,script};
   }
-  boot(){return new OriginalGameSession(this,'boot',ORIGINAL_BOOT.entry);}
-  diagnosticRoom(entryId:number){return new OriginalGameSession(this,'diagnostic',entryId);}
+  boot(captureAudio=false){return new OriginalGameSession(this,'boot',ORIGINAL_BOOT.entry,captureAudio);}
+  diagnosticRoom(entryId:number,captureAudio=false){return new OriginalGameSession(this,'diagnostic',entryId,captureAudio);}
 }
 export type OriginalGamePhase='boot'|'menu'|'field'|'script'|'stopped';
 /** The host owns input, one suspended original transaction, and
@@ -184,11 +189,40 @@ export class OriginalGameSession{
   private done:{scene:number;reference:number;cause:string}[]=[];
   private frames=0;
   private immediateDepth=0;
-  constructor(readonly resources:OriginalGameResources,readonly mode:'boot'|'diagnostic',entryId:number){
+  private audioQueue:OriginalAudioCue[]=[];
+  private chnaAudioCursor=0;
+  private battleAudioCursor=0;
+  constructor(readonly resources:OriginalGameResources,readonly mode:'boot'|'diagnostic',entryId:number,private readonly captureAudio=false){
     if(mode==='boot'&&entryId!==ORIGINAL_BOOT.entry)throw new Error('Original board-init entry mismatch');
     const q=resources.seedRoom(entryId);this.state=q.world;this.script=q.script;
     this.phaseValue=mode==='boot'?'boot':'field';
+    if(this.captureAudio&&this.script.audio)this.audioQueue.push({kind:'configure',words:this.script.audio.current.slice()});
     if(mode==='boot')this.startBoot();
+  }
+  private collectAudio(events:readonly MapwWorldEvent[],field=false){
+    if(!this.captureAudio)return;
+    for(const e of events){
+      const cue=originalAudioCue(e);if(cue)this.audioQueue.push(cue);
+      if(field&&e.kind==='scene-load'&&e.music==='replace'){
+        const entry=this.resources.catalog.entry(e.to);
+        this.audioQueue.push({kind:'configure',words:[...entry.musicIds,...entry.musicParameters]});
+      }
+    }
+  }
+  private collectScriptAudio(){
+    if(!this.captureAudio||!this.chna)return;
+    const q=this.chna.presentationEventsSince(this.chnaAudioCursor);
+    this.chnaAudioCursor=q.next;this.collectAudio(q.events);
+  }
+  private collectBattleAudio(){
+    if(!this.captureAudio||!this.combat)return;
+    const q=this.combat.nativeSoundsSince(this.battleAudioCursor);this.battleAudioCursor=q.next;
+    this.audioQueue.push(...q.sounds.map(animationAudioCue));
+  }
+  /** Host-only presentation delivery, never a save or VM mutation. */
+  drainAudio(){
+    this.collectBattleAudio();
+    const q=this.audioQueue;this.audioQueue=[];return q;
   }
   get phase(){return this.phaseValue;}
   /** The player may send an interaction only after the suspended
@@ -234,11 +268,13 @@ export class OriginalGameSession{
          resetDisplayResources:()=>this.resources.resetDisplayResources(),
          ...(this.resources.chainFont?{screenTextStyle:this.resources.initialScreenTextStyle}:{}),
          ...(this.mode==='boot'&&this.startingNewGame&&this.bootIndex<4?{mediaState:this.resources.newGameMedia(),instructionLimit:20000}:{})});
+      this.chnaAudioCursor=0;
       this.phaseValue=this.mode==='boot'&&this.bootIndex<4?'boot':'script';
       this.accept(this.chna.run());
     }catch(e){this.stop(e);}finally{this.immediateDepth--;}
   }
   private accept(event:VMEvent){
+    this.collectScriptAudio();
     if(event.kind==='stopped'){this.stop(event.reason);return;}
     // 145F5 calls ref2; 14680..1477C owns the external menu.
     // The unnumbered 35 text is rendered, not a CHNA 20 choice.
@@ -259,6 +295,7 @@ export class OriginalGameSession{
     if(result.world.kind==='blocked'||!result.script){this.stop(result.world.reason??'Original transaction did not commit');return;}
     this.recent=[...((req.cause==='region'||req.cause==='interaction'||this.cursor?.beforeSweep)?this.recent:[]),...this.chna!.events,...result.world.events];
     this.done.push({scene:req.scene,reference:req.reference,cause:req.cause});
+    this.collectAudio(result.world.events,true);
     this.state=result.world.state;this.script=result.script;
     this.chna=undefined;this.combat=undefined;
     if(event.returnMode==='main-loop'){
@@ -268,6 +305,7 @@ export class OriginalGameSession{
     if(this.state.fieldRegion){
       const q=this.resources.runtime.continueFieldRegion(this.state);
       if(q.kind==='blocked'){this.stop(q.reason);return;}
+      this.collectAudio(q.events,true);
       this.state=q.state;this.recent.push(...q.events);
       if(q.events.some(e=>e.kind==='scene-load')&&q.state.chnaAudio)
         this.script=cloneScriptState({...this.script,audio:q.state.chnaAudio});
@@ -310,6 +348,7 @@ export class OriginalGameSession{
   private acceptFieldContact(q:ReturnType<MapwWorldRuntime['playerTalk']>){
     if(q.kind==='blocked'){this.stop(q.reason);return;}
     if(q.kind!=='script')return;
+    this.collectAudio(q.events,true);
     this.state=q.state;this.recent=q.events;
     this.cursor={entry:this.state.entryId,next:0,beforeSweep:true};this.openScript();
   }
@@ -336,6 +375,7 @@ export class OriginalGameSession{
       if(!this.cursor){
         const q=direction===undefined?this.resources.runtime.playerIdle(state):this.resources.runtime.playerStep(state,direction);
         if(q.kind==='blocked'){this.stop(q.reason);return;}
+        this.collectAudio(q.events,true);
         state=q.state;prior.push(...q.events);
         if(q.kind==='script'){
           this.state=state;this.recent=prior;
@@ -345,6 +385,7 @@ export class OriginalGameSession{
       }
       const q=this.resources.runtime.fieldFrame(state,this.cursor?.next??0);
       if(q.kind==='blocked'){this.stop(q.reason);return;}
+      this.collectAudio(q.events,true);
       this.state=q.state;this.script=cloneScriptState({...this.script,flags:q.state.globals.flags.slice(),variables:q.state.globals.variables.slice(),
         ...(prior.some(e=>e.kind==='scene-load')&&q.state.chnaAudio?{audio:q.state.chnaAudio}:{})});
       this.recent=[...prior,...q.events];
@@ -377,10 +418,11 @@ export class OriginalGameSession{
   }
   beginBattle(){
     if(!this.chna||this.combat||this.phaseValue==='stopped')throw new Error('No fresh battle request');
-    this.combat=this.chna.beginBattle(this.resources.battleResources);return this.combat;
+    this.combat=this.chna.beginBattle(this.resources.battleResources);this.battleAudioCursor=0;return this.combat;
   }
   resumeBattle(){
     if(!this.chna||!this.combat||this.phaseValue==='stopped')throw new Error('No owned battle');
+    this.collectBattleAudio();
     const e=this.chna.resumeBattle();this.combat=undefined;this.accept(e);
   }
 }

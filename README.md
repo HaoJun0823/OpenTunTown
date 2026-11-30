@@ -2,7 +2,7 @@
 
 大宇资讯 1998 年 DOS 游戏《阿猫阿狗》（TunTown）的现代跨平台引擎语义重实现。**原始文件驱动游戏内容，不逐个重写剧情。**
 
-> Batch 99：通用引擎接通原 MAPA bit28 足迹区域分派、原 CHNA 事务续演及普通门户；独立播放器支持本地 ZIP 和目录导入。历史84冻结为 legacy 分支；原始启动仍在标题 0x50 停止，尚不是完整可通关版本。
+> Batch 130：正常玩家入口、原WAV音效和XMI背景音乐预览、文字大小设置。载入原资源后自动进入原标题，选择开始游戏。尚未完整通关；不附商业素材。项目地址：https://github.com/HaoJun0823/OpenTunTown
 
 项目目标与验收原则见 [docs/PROJECT_GOALS.md](docs/PROJECT_GOALS.md)，协作规范见 [AGENTS.md](AGENTS.md)。
 
@@ -28,7 +28,7 @@ npm run build:core
 npm run build:player
 ```
 
-`npm run dev` 启动开发服务器，打开 `engine-player.html` 进入通用引擎，选择自备 CHS.zip 或 TunTown 安装目录。`npm run build:player` 生成离线独立 HTML（默认输出见构建工具），不内嵌原素材。`scene-demo.html` / `npm run build:standalone` 是历史兼容入口，不代表通用引擎进度。`resource-viewer.html` 查看原资源；`index.html` 为项目导航入口。
+`npm run dev` 启动开发服务器，打开 `engine-player.html` 进入通用引擎，选择自备 CHS.zip 或 TunTown 安装目录。导入后自动进入原标题；点击开始游戏。若浏览器限制自动声音，点击「开启声音」。XMI采用合成音色，WAV直接播放；CD音轨尚未迁移。`npm run build:player` 生成离线独立 HTML（默认输出见构建工具），不内嵌原素材。`scene-demo.html` / `npm run build:standalone` 是历史兼容入口，不代表通用引擎进度。`resource-viewer.html` 查看原资源；`index.html` 为项目导航入口。
 
 当前离线测试环境的 Rollup/Vitest 原生平台依赖仍不齐备；若标准测试工具链无法启动，可用 `npm run test:core` 执行本项目同步核心测试的严格 Node 断言适配器。该适配器并非完整 Vitest 实现。不要将此回退视为标准 Vite/Vitest 构建已经通过。
 

@@ -332,6 +332,12 @@ export class ChnaWorldSession{
   get event(){return this.machine.event;}
   get trace(){return this.machine.trace;}
   get events(){return structuredClone(this.history);}
+  /** Incremental presentation read: the caller owns its cursor.
+   * Reading a suspended draft or committing it never replays events. */
+  presentationEventsSince(cursor:number){
+    if(!Number.isInteger(cursor)||cursor<0||cursor>this.history.length)throw new Error('Invalid presentation event cursor');
+    return {next:this.history.length,events:structuredClone(this.history.slice(cursor))};
+  }
   get scriptDraft(){return this.machine.snapshot;}
   get worldDraft(){return this.runtime.seedChna(this.staged,undefined,undefined);}
   finish():{world:MapwWorldResult;script?:ScriptState}{

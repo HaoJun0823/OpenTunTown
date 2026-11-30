@@ -5,13 +5,36 @@ import {selectOriginalInstall} from '../core/resource/OriginalInstall.js';
 import {alive,type RuntimeActor} from '../core/battle/BattleRuntime.js';
 import type {PathDirection} from '../core/scene/CinematicPath.js';
 
-const BUILD=129;
+import {OriginalAudioPlayer} from './OriginalAudioPlayer.js';
+
+const BUILD=130;
 const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const canvas=get<HTMLCanvasElement>('screen'),ctx=canvas.getContext('2d')!;
 const overlay=get('screen-dialogue'),actions=get('actions'),dialogue=get('dialogue'),board=get('battle-board'),
  status=get('status'),notice=get('notice'),rooms=get<HTMLSelectElement>('rooms'),manualInput=get<HTMLInputElement>('manual'),
  folder=get<HTMLInputElement>('folder'),zip=get<HTMLInputElement>('zip'),boot=get<HTMLButtonElement>('boot'),
  diagnostic=get<HTMLButtonElement>('diagnostic'),developer=get<HTMLDetailsElement>('developer');
+const audio=new OriginalAudioPlayer((text,state)=>{
+ get('audio-status').textContent=text;
+ get('audio-strip').dataset.state=state;
+ get('sound').textContent=state==='muted'?'取消静音':state==='locked'?'开启声音':'静音';
+});
+let textSize=1;
+const textSizes=[{label:'小',scene:3.4375,dialogue:14},{label:'标准',scene:4.0625,dialogue:17},{label:'大',scene:4.6875,dialogue:20}];
+function applyTextSize(){
+ const q=textSizes[textSize];
+ document.documentElement.style.setProperty('--scene-font',q.scene+'cqw');
+ document.documentElement.style.setProperty('--dialogue-font',q.dialogue+'px');
+ get('text-size').textContent='文字：'+q.label;
+}
+get('text-size').onclick=()=>{textSize=(textSize+1)%textSizes.length;applyTextSize();if(session&&resources&&!busy)try{render();}catch(e){showError(e);}};
+get('sound').onclick=()=>{
+ const q=audio.snapshot();
+ if(q.muted)audio.toggleMute();else if(q.state!=='running')audio.unlock();else audio.toggleMute();
+};
+get<HTMLInputElement>('volume').oninput=e=>audio.setVolume(Number((e.target as HTMLInputElement).value)/100);
+applyTextSize();
+window.setInterval(()=>audio.pump(),50);
 let resources:OriginalGameResources|undefined,session:OriginalGameSession|undefined;
 let busy=false,manual=false,paused=false,fast=false,failed:string|undefined,previewAuto=false;
 let actionKey='',titleKey='',recentAction='';
@@ -40,10 +63,10 @@ function clearHeld(){
  canvasPointerHeld=false;
 }
 function setManual(value:boolean){
- clearHeld();manual=value;manualInput.checked=value;paused=false;previewAuto=false;actionKey='';
+ clearHeld();manual=value;manualInput.checked=value;paused=false;audio.setPaused(false);previewAuto=false;actionKey='';
 }
 function showError(error:unknown){
- failed=String(error);paused=true;previewAuto=false;clearHeld();
+ failed=String(error);paused=true;audio.setPaused(true);previewAuto=false;clearHeld();
  notice.textContent='游戏已暂停\n'+failed+'\n可以导出问题报告，或返回标题。不会自动跳过未实现的逻辑。';
  notice.hidden=false;
 }
@@ -52,6 +75,7 @@ function perform(intent:string,fn:()=>void,log=true){
  const before=log?position():undefined;
  try{
    fn();
+   audio.dispatch(session.drainAudio());
    if(session.phase==='stopped')showError(session.reason??'原引擎停止');
    if(log)record(intent,before,failed);
    render();
@@ -65,11 +89,11 @@ function renderFailure(){
 }
 function showGame(visible:boolean){
  get('loader').hidden=visible;get('player').hidden=!visible;get('toolbar').hidden=!visible;
- get('help').hidden=!visible;get('developer-toggle').hidden=!visible;
+ get('help').hidden=!visible;get('audio-strip').hidden=!visible;get('developer-toggle').hidden=!visible;
  developer.hidden=!visible;if(!visible)developer.open=false;
 }
 function resetSession(){
- clearHeld();paused=false;previewAuto=false;failed=undefined;notice.hidden=true;actionKey=titleKey='';
+ audio.reset();clearHeld();paused=false;previewAuto=false;failed=undefined;notice.hidden=true;actionKey=titleKey='';
  overlay.hidden=true;overlay.replaceChildren();board.hidden=true;dialogue.hidden=true;
  actions.replaceChildren();recentAction='';journal.length=0;sequence=0;
 }
@@ -90,12 +114,12 @@ function showTitle(){
  if(titleKey!==key||overlay.hidden){
    overlay.replaceChildren();overlay.className='title-menu';
    overlay.style.left=(99/320*100)+'%';overlay.style.top=(77/200*100)+'%';
-   overlay.style.maxWidth='none';
+   overlay.style.maxWidth='none';overlay.style.width='';overlay.style.height='';
    menu.labels.forEach((label,i)=>{
      const b=document.createElement('button');b.textContent=label;
      b.setAttribute('aria-label',i===0?'开始游戏':'继续旅程（尚未支持读档）');
      b.disabled=i!==0;b.title=i===0?'开始新的冒险':'原存档选择尚未实现';
-     b.onclick=()=>perform('开始游戏',()=>session!.selectTitle(0));overlay.append(b);
+     b.onclick=()=>{audio.unlock();perform('开始游戏',()=>session!.selectTitle(0));};overlay.append(b);
    });
    titleKey=key;
  }
@@ -104,9 +128,14 @@ function showTitle(){
 function drawMovieDialogue(e:Extract<NonNullable<OriginalGameSession['event']>,{kind:'dialogue'}>){
  const pos=e.instruction.screenPosition;if(!pos)return;
  const width=Math.min(320,e.instruction.width*16),height=Math.min(200,e.instruction.lines*16);
- overlay.className='';overlay.style.left=(Math.max(0,Math.min(320-width,pos.x-width/2))/320*100)+'%';
+ overlay.className='movie-text';overlay.style.left=(Math.max(0,Math.min(320-width,pos.x-width/2))/320*100)+'%';
  overlay.style.top=(Math.max(0,Math.min(200-height,pos.y))/200*100)+'%';
- overlay.style.maxWidth=(width/320*100)+'%';overlay.textContent=e.text;overlay.hidden=false;
+ overlay.style.maxWidth=(width/320*100)+'%';overlay.style.width=(width/320*100)+'%';
+ overlay.style.height=(height/200*100)+'%';overlay.textContent=e.text;overlay.hidden=false;
+ // The original text uses a fixed glyph box. Keep an accessible
+ // external dialogue when browser font metrics exceed that box.
+ if(overlay.scrollHeight>overlay.clientHeight+2){overlay.hidden=true;setDialogue(e.text);}
+
 }
 function renderBattleBoard(roster:RuntimeActor[],ready:string|undefined,native:boolean){
  board.hidden=false;board.replaceChildren();
@@ -198,7 +227,7 @@ function render(){
    previewAuto=false;message.push(e.text);setDialogue(e.text);
    if((frame.mode==='movie'||frame.mode==='map-image')&&e.instruction.screenPosition){
      drawMovieDialogue(e);
-     if(!manual)setDialogue(); // the original screen position carries the text
+     if(!manual&&!overlay.hidden)setDialogue(); // the original screen position carries the text
    }
    updateActions('dialogue:'+manual,()=>actionButton('继续',()=>session!.advance(),true));
  }else if(e?.kind==='wait'){
@@ -303,19 +332,21 @@ function loadStatus(text:string,value?:number,max?:number){
  * panel confirmation, branch or inject a prebuilt scene. */
 async function bootToTitle(){
  if(!resources)throw new Error('未载入游戏资源');
- resetSession();setManual(false);session=resources.boot();
+ resetSession();setManual(false);session=resources.boot(true);
  let n=0;
  while(session.phase==='boot'&&n<4096){
    const e=session.event;
    if(!(e?.kind==='movie'||e?.kind==='map-image'||e?.kind==='wait'&&!session.screenText.some(l=>l.panel)))break;
-   session.advance();n++;
+   session.advance();session.drainAudio();n++;
    if(n%12===0){loadStatus('正在启动原游戏 · '+n+' 次原始回调');await yieldUI();}
  }
  if(session.phase!=='menu')throw new Error(session.reason??'原标题启动未到达菜单：'+(session.event?.kind??session.phase));
+ session.drainAudio(); // skipped splash is not replayed on title
+ if(session.displayScript.audio)audio.configure(session.displayScript.audio.current);
  record('原标题启动完成（'+n+'次回调）');
 }
 async function loadInstallation(label:string,read:()=>Promise<{name:string;blob:Blob}[]>){
- if(busy)return;busy=true;clearHeld();session=undefined;resources=undefined;resetSession();
+ if(busy)return;audio.unlock();busy=true;clearHeld();session=undefined;resources=undefined;audio.setResources();resetSession();
  installLabel=label;showGame(false);folder.disabled=zip.disabled=boot.disabled=diagnostic.disabled=true;rooms.replaceChildren();
  ctx.clearRect(0,0,canvas.width,canvas.height);
  try{
@@ -327,7 +358,7 @@ async function loadInstallation(label:string,read:()=>Promise<{name:string;blob:
    for(const id of loaded.catalog.ids){
      const en=loaded.catalog.entry(id),o=document.createElement('option');o.value=String(id);o.textContent=id+' · '+en.name;rooms.append(o);
    }
-   resources=loaded;rooms.value='200';boot.disabled=diagnostic.disabled=false;
+   resources=loaded;audio.setResources(loaded);rooms.value='200';boot.disabled=diagnostic.disabled=false;
    await bootToTitle();showGame(true);render();canvas.focus({preventScroll:true});
  }catch(err){
    if(resources&&session){showGame(true);showError(err);renderFailure();}
@@ -356,7 +387,7 @@ async function returnTitle(){
 }
 get('return-title').onclick=()=>void returnTitle();
 get('replace-install').onclick=()=>{
- if(busy||!confirmDiscard())return;session=undefined;resources=undefined;resetSession();
+ if(busy||!confirmDiscard())return;session=undefined;resources=undefined;audio.setResources();resetSession();
  boot.disabled=diagnostic.disabled=true;rooms.replaceChildren();showGame(false);
  get('load-status').textContent='请选择新的游戏 ZIP 或安装目录。';
 };
@@ -370,16 +401,16 @@ manualInput.onchange=()=>{
 };
 boot.onclick=()=>{
  if(!resources||busy||!confirmDiscard())return;
- resetSession();setManual(true);session=resources.boot();record('开发者原启动逐帧');render();canvas.focus();
+ resetSession();setManual(true);session=resources.boot(true);audio.dispatch(session.drainAudio());record('开发者原启动逐帧');render();canvas.focus();
 };
 diagnostic.onclick=()=>{
  if(!resources||busy||!confirmDiscard())return;
- resetSession();setManual(true);session=resources.diagnosticRoom(Number(rooms.value));record('独立地图诊断 '+rooms.value);render();canvas.focus();
+ resetSession();setManual(true);session=resources.diagnosticRoom(Number(rooms.value),true);audio.dispatch(session.drainAudio());record('独立地图诊断 '+rooms.value);render();canvas.focus();
 };
 get('pause').onclick=()=>{
  if(!session||busy)return;
  if(failed){if(session.phase==='stopped')return;failed=undefined;notice.hidden=true;}
- paused=!paused;previewAuto=false;clearHeld();record(paused?'暂停':'继续游戏');render();
+ paused=!paused;audio.setPaused(paused);previewAuto=false;clearHeld();record(paused?'暂停':'继续游戏');render();
 };
 get('speed').onclick=()=>{fast=!fast;get('speed').textContent='加速演出：'+(fast?'开':'关');};
 get('fullscreen').onclick=()=>{
@@ -391,7 +422,7 @@ get('fullscreen').onclick=()=>{
 function reportData(){
  const s=session,w=s?.displayWorld,b=s?.battle?.snapshot;
  return {format:'OpenTunTown-player-issue',build:BUILD,created:new Date().toISOString(),installation:installLabel,
-   browser:navigator.userAgent,mode:s?.mode,manual,paused,position:position(),failure:failed??s?.reason,
+   browser:navigator.userAgent,mode:s?.mode,manual,paused,position:position(),failure:failed??s?.reason,audio:audio.snapshot(),
    event:s?.event,trace:s?.trace.slice(-120),recentWorldEvents:s?.events.slice(-80),
    committedScripts:s?.completedScripts.slice(-100),inputJournal:journal.slice(),
    world:w?{scene:w.entryId,leader:w.leader,camera:w.chnaCamera,randomCursor:w.randomCursor,globals:w.globals,
@@ -441,7 +472,7 @@ canvas.addEventListener('click',e=>{
  if(!canInput())return;
  const {x,y}=nativePointer(e);
  if(session!.phase==='menu'){
-   if(x>=99&&x<=212&&y>=77&&y<97)perform('开始游戏',()=>session!.selectTitle(0));
+   if(x>=99&&x<=212&&y>=77&&y<97){audio.unlock();perform('开始游戏',()=>session!.selectTitle(0));}
  }else if(session!.phase==='field'){
    if(!session!.fieldInputReady)perform('续接地图帧',()=>session!.tick(),false);
    if(session!.fieldInputReady)perform('左键 '+x+','+y,()=>session!.interact(x,y));
@@ -473,7 +504,7 @@ window.addEventListener('keydown',e=>{
  if(e.key==='Escape'){if(document.fullscreenElement)return;e.preventDefault();get('pause').click();return;}
  if(e.target instanceof HTMLSelectElement||e.target instanceof HTMLInputElement||e.target instanceof HTMLButtonElement)return;
  if(!canInput())return;
- if(session.phase==='menu'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(!e.repeat)perform('开始游戏',()=>session!.selectTitle(0));return;}
+ if(session.phase==='menu'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(!e.repeat){audio.unlock();perform('开始游戏',()=>session!.selectTitle(0));}return;}
  if((e.key==='Enter'||e.key===' ')&&session.phase!=='field'){
    if(!e.repeat&&advanceInput())e.preventDefault();return;
  }
@@ -496,7 +527,7 @@ function autoStep(){
    previewAuto=false;if(manual)return;
    const dir=Array.from(heldKeys.values()).at(-1);
    const before=dir===undefined?undefined:position();
-   session.tick(dir);
+   session.tick(dir);audio.dispatch(session.drainAudio());
    // Only keep an input journal, not millions of idle frames.
    if(dir!==undefined||session.phase!=='field')record(dir===undefined?'自动地图更新':'持续移动 '+dir,before);
  }else if(e?.kind==='movie'||e?.kind==='map-image'||e?.kind==='wait'&&!e.inputInterruptible){
@@ -504,7 +535,7 @@ function autoStep(){
    for(let i=0;i<count;i++){
      const q=session.event;
      if(atPhase('menu','stopped')||!(q?.kind==='movie'||q?.kind==='map-image'||q?.kind==='wait'&&!q.inputInterruptible))break;
-     session.advance();
+     session.advance();audio.dispatch(session.drainAudio());
    }
  }else if(e?.kind==='battle'&&!manual){
    if(!session.battle){session.beginBattle().enableNativeFrames();record('自动进入原动作战斗');}
@@ -518,6 +549,7 @@ function autoStep(){
      }else b.advance(fast?20:5);
    }
  }else{previewAuto=false;return;}
+ audio.dispatch(session.drainAudio());
  if(atPhase('stopped'))showError(session.reason??'原引擎停止');
  render();
 }

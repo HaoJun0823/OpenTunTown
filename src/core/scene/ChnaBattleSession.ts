@@ -147,6 +147,11 @@ export class ChnaBattleSession{
       delayFrames:0,delayReturns:[],exitFrames:[],exitEntryDraws:0,exitReturns:[]};
   }
   get nativeFramesEnabled(){return !!this.nativeFrames;}
+  nativeSoundsSince(cursor:number){
+    const sounds=this.nativeFrames?.sounds??[];
+    if(!Number.isInteger(cursor)||cursor<0||cursor>sounds.length)throw new Error('Invalid battle audio cursor');
+    return {next:sounds.length,sounds:structuredClone(sounds.slice(cursor))};
+  }
   get nativeFrameSnapshot(){
     if(!this.nativeFrames)return undefined;
     const {runtime,...state}=this.nativeFrames;return structuredClone(state);

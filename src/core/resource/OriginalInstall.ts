@@ -12,6 +12,7 @@ function selectedName(relative:string,options:OriginalInstallOptions):string|und
   if(REQUIRED_INSTALL_PATHS.includes(relative as typeof REQUIRED_INSTALL_PATHS[number]))
     return relative.split('/').at(-1);
   if(relative==='WAV/WAV.LSK')return 'WAV.LSK';
+  if(relative==='XMI/XMI.LSK')return 'XMI.LSK';
   if(relative==="MVE/V0003.LSK"||relative==="MVE/V0004.LSK"||options.allMovies&&/^MVE\/V\d{4}\.LSK$/.test(relative))return relative.slice(4);
   if(/^(CHNA[0-9A-Z]\.EXE|CHAIN\.DSK|MAPWA?\.EXE|ORC\.EXE|TUNTOWN\.EXE)$/.test(relative))return relative;
   if(!options.excludeSaves&&/^SAVE\/(SM|MA)\d+\.SAV$/.test(relative))return relative.slice(5);

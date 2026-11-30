@@ -6,7 +6,7 @@ import {MapwArchive} from './MapwArchive.js';
 import {MapwVM} from './MapwVM.js';
 import {MapwWorldRuntime,type MapwWorldState,type MapwWorldEvent} from './MapwWorldRuntime.js';
 import {ChnaWorldSession} from './ChnaWorldSession.js';
-import {readOrdinaryBattleRegisters,type SharedBattleResources,type ChnaBattleSession} from './ChnaBattleSession.js';
+import {readOrdinaryBattleRegisters,type SharedBattleResources,type ChnaBattleSession,type NativeBattleIntent} from './ChnaBattleSession.js';
 import {readPartyRegisters,RecruitmentCatalog} from './ChnaParty.js';
 import {readEmptyHeroSkillSlots,readRecruitmentRows} from '../battle/RecruitmentSeed.js';
 import {readRandomStream} from '../battle/OriginalRandom.js';
@@ -207,6 +207,7 @@ export class OriginalGameSession{
   private audioQueue:OriginalAudioCue[]=[];
   private chnaAudioCursor=0;
   private battleAudioCursor=0;
+  private streamedBattleAudio:import('./Animation.js').AnimationSound[]=[];
   constructor(readonly resources:OriginalGameResources,readonly mode:'boot'|'diagnostic',entryId:number,private readonly captureAudio=false){
     if(mode==='boot'&&entryId!==ORIGINAL_BOOT.entry)throw new Error('Original board-init entry mismatch');
     const q=resources.seedRoom(entryId);this.state=q.world;this.script=q.script;
@@ -249,6 +250,35 @@ export class OriginalGameSession{
       this.battleAudioCursor=pending.next;
     }else for(const v of views)v.sounds=[];
     return views;
+  }
+  /** Live action presentation, rather than replaying precomputed
+   * committed snapshots. Committed idle cues stay on their normal
+   * journal. The exact streamed action suffix is acknowledged once
+   * on terminal commit, preventing duplicate WAV playback. */
+  beginNativeBattleAction(intent:NativeBattleIntent){
+    const b=this.combat;if(!b)throw new Error('Original battle not started');
+    this.collectBattleAudio();b.beginNativeAction(intent);this.streamedBattleAudio=[];
+  }
+  stepNativeBattleAction(){
+    const b=this.combat;if(!b)throw new Error('Original battle not started');
+    let progress:ReturnType<ChnaBattleSession['stepNativeAction']>;
+    try{progress=b.stepNativeAction();}
+    catch(error){this.streamedBattleAudio=[];throw error;}
+    const sounds=progress.views.flatMap(v=>v.sounds);
+    if(this.captureAudio){
+      this.streamedBattleAudio.push(...sounds);
+      this.audioQueue.push(...sounds.map(animationAudioCue));
+    }
+    if(progress.kind==='finished'){
+      if(this.captureAudio&&progress.turn.kind==='action'&&progress.turn.action.phase15){
+        const pending=b.nativeSoundsSince(this.battleAudioCursor);
+        if(JSON.stringify(pending.sounds)!==JSON.stringify(this.streamedBattleAudio))
+          throw new Error('Original streamed battle audio journal mismatch');
+        this.battleAudioCursor=pending.next;
+      }
+      this.streamedBattleAudio=[];this.collectBattleAudio();
+    }
+    return progress;
   }
   /** Host-only presentation delivery, never a save or VM mutation. */
   drainAudio(){
@@ -449,7 +479,7 @@ export class OriginalGameSession{
   }
   beginBattle(){
     if(!this.chna||this.combat||this.phaseValue==='stopped')throw new Error('No fresh battle request');
-    this.combat=this.chna.beginBattle(this.resources.battleResources);this.battleAudioCursor=0;return this.combat;
+    this.combat=this.chna.beginBattle(this.resources.battleResources);this.battleAudioCursor=0;this.streamedBattleAudio=[];return this.combat;
   }
   resumeBattle(){
     if(!this.chna||!this.combat||this.phaseValue==='stopped')throw new Error('No owned battle');

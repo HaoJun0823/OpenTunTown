@@ -6,7 +6,7 @@
     "native_md5_reported": "6b3f44c0abdf064257c606786e427b8d",
     "audited_at_batch": 113,
     "native_sha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
-    "latest_partial_review_batch": 136
+    "latest_partial_review_batch": 137
   },
   "purpose": "Batch 113 current formal execution-route audit against actual TunTown.EXE tables and Batch112 source. No complete native closure certified.",
   "counts": {
@@ -95,7 +95,8 @@
     "Batch133 adds bounded type20 phase18 impact lifetime, shared type7/12/20 allocation and copied periodic GF selector. No full closure promotion.",
     "Batch134 consumes original field FE overlay records and captures committed action views for original-resource battle raster preview; no full native closure promotion.",
     "Batch135 consumes original battle F5/F6 and map LUT/MT blend modes, plus native hit glyph resources. No opcode or function full closure promotion.",
-    "Batch136 adds original pending HP-bar/status glyphs and shared row displacement raster preview; no native function closure promotion."
+    "Batch136 adds original pending HP-bar/status glyphs and shared row displacement raster preview; no native function closure promotion.",
+    "Batch137 moves phase1/11/15 original action execution into a single resumable staged continuation; synchronous tools drain it, standard player advances it. No native dispatcher maturity promotion."
   ],
   "entries": [
     {
@@ -1172,12 +1173,12 @@
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 319,
+          "line": 341,
           "anchor": "const typeChanges=new Map<number,number>();"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 442,
+          "line": 446,
           "anchor": "p.entityType===undefined?{}:{entityType:p.entityType}"
         },
         {
@@ -1713,7 +1714,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 240,
+          "line": 253,
           "anchor": "const plan=planOriginalBattleReturn("
         },
         {
@@ -1728,7 +1729,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 233,
+          "line": 246,
           "anchor": "private stageNativeReturn("
         },
         {
@@ -1758,7 +1759,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 337,
+          "line": 350,
           "anchor": "const displayRoster="
         },
         {
@@ -1785,6 +1786,16 @@
           "path": "src/core/battle/OriginalBattleHud.ts",
           "line": 13,
           "anchor": "export function originalHitBarInputs"
+        },
+        {
+          "path": "src/core/battle/Phase15Stock.ts",
+          "line": 125,
+          "anchor": "export function* iterateOriginalStock"
+        },
+        {
+          "path": "src/core/scene/ChnaBattleSession.ts",
+          "line": 517,
+          "anchor": "stepNativeAction():NativeBattleProgress"
         }
       ],
       "native_branches": [],
@@ -1805,7 +1816,8 @@
         "Batch133: type20 impact GF lifetime and shared pool integrated; raw stale columns, full pool overwrite, complete compositor and concurrent dispatch remain.",
         "Batch134: FE field overlay read-only render and bounded battle raster capture; exact row interleave, LUT/tint and native wall clock remain partial.",
         "Batch135: native indexed raster and hit-number subset; exact row displacement, raster order, status indicators, HUD bars and concurrent scheduler remain partial.",
-        "Batch136: pending HP bar and status glyph projection, shared row-displacement primitive. Full menu selection, native window order, concurrent dispatch and real DOS timing pending."
+        "Batch136: pending HP bar and status glyph projection, shared row-displacement primitive. Full menu selection, native window order, concurrent dispatch and real DOS timing pending.",
+        "Batch137: live host continuation over one active staged native action; multi-actor simultaneous scheduling, per-frame committed roster and exact DOS timing remain pending."
       ],
       "verification": [
         {
@@ -1828,7 +1840,8 @@
         "docs/validation/impact-133.json",
         "docs/validation/visual-134.json",
         "docs/validation/raster-135.json",
-        "docs/validation/hud-136.json"
+        "docs/validation/hud-136.json",
+        "docs/validation/resumable-137.json"
       ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
@@ -4750,22 +4763,22 @@
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 376,
+          "line": 404,
           "anchor": "export function executePhase15Stock"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 479,
+          "line": 535,
           "anchor": "scriptedStock(id:number,target:string,skill:boolean,includePhase11=false)"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 636,
+          "line": 646,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 490,
+          "line": 546,
           "anchor": "scriptedEnemy(includePhase11=false,includePhysical=false):EnemyTurn"
         },
         {
@@ -4775,7 +4788,7 @@
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 203,
+          "line": 217,
           "anchor": "const prep=preparePhysicalAttack("
         },
         {
@@ -4785,13 +4798,23 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 251,
+          "line": 264,
           "anchor": "private stageNativeIdle(cursor:number){"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
           "line": 94,
           "anchor": "export function rebindOriginalIdleActor"
+        },
+        {
+          "path": "src/core/battle/Phase15Stock.ts",
+          "line": 125,
+          "anchor": "export function* iterateOriginalStock"
+        },
+        {
+          "path": "src/core/scene/ChnaBattleSession.ts",
+          "line": 517,
+          "anchor": "stepNativeAction():NativeBattleProgress"
         }
       ],
       "native_branches": [],
@@ -4811,7 +4834,8 @@
         "Explicit positive-power supported stock phase15 path in formal ChnaBattleSession; ordinary physical/enemy action selection, continuous native GF and phase23 effect pool, full global 2FBC1/30D6F/renderer still pending",
         "Explicit formal player/enemy phase15 shares target fanout and commit; full phase1/11/15 scheduler, noncombat/effect GF, and original global timing remain pending.",
         "Ordinary phase1/2/3 uses shared movement, arrival, GF hit and return helpers; 47 fixed original CHNA requests commit in native serial action mode. Full 31C75/30D6F concurrent phase dispatch and original frame timing remain pending.",
-        "Explicit continuous GF owner carries ordinary idle actor cursors and low-HP variant reset across selected actions, with one MAPW callback per idle/action update. Full nonzero phase dispatch, concurrent timing, tile displacement, withdrawal and phase7 status actors remain partial."
+        "Explicit continuous GF owner carries ordinary idle actor cursors and low-HP variant reset across selected actions, with one MAPW callback per idle/action update. Full nonzero phase dispatch, concurrent timing, tile displacement, withdrawal and phase7 status actors remain partial.",
+        "Batch137: live host continuation over one active staged native action; multi-actor simultaneous scheduling, per-frame committed roster and exact DOS timing remain pending."
       ],
       "verification": [
         {
@@ -4844,7 +4868,8 @@
           "batch": 125,
           "evidence": "docs/MIGRATION-125.md",
           "scope": "Continuous GF mode 47 fixed requests, 66 physical actions and six diagnostic victories; exact native versus idle-only preserved actor replay."
-        }
+        },
+        "docs/validation/resumable-137.json"
       ],
       "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
       "native_diff": "not_available",
@@ -4906,12 +4931,12 @@
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 376,
+          "line": 404,
           "anchor": "export function executePhase15Stock"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 479,
+          "line": 535,
           "anchor": "scriptedStock(id:number,target:string,skill:boolean,includePhase11=false)"
         },
         {
@@ -4926,27 +4951,27 @@
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 359,
+          "line": 381,
           "anchor": "const effectCommit=n.effectPool?"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 467,
+          "line": 474,
           "anchor": "if(q.effectCommit){"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 636,
+          "line": 646,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 490,
+          "line": 546,
           "anchor": "scriptedEnemy(includePhase11=false,includePhysical=false):EnemyTurn"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 111,
+          "line": 399,
           "anchor": "export function executeOriginalStock"
         },
         {
@@ -4966,7 +4991,7 @@
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 203,
+          "line": 217,
           "anchor": "const prep=preparePhysicalAttack("
         },
         {
@@ -4976,7 +5001,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 251,
+          "line": 264,
           "anchor": "private stageNativeIdle(cursor:number){"
         },
         {
@@ -5006,7 +5031,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 337,
+          "line": 350,
           "anchor": "const displayRoster="
         },
         {
@@ -5033,6 +5058,16 @@
           "path": "src/core/battle/OriginalBattleHud.ts",
           "line": 13,
           "anchor": "export function originalHitBarInputs"
+        },
+        {
+          "path": "src/core/battle/Phase15Stock.ts",
+          "line": 125,
+          "anchor": "export function* iterateOriginalStock"
+        },
+        {
+          "path": "src/core/scene/ChnaBattleSession.ts",
+          "line": 517,
+          "anchor": "stepNativeAction():NativeBattleProgress"
         }
       ],
       "native_branches": [],
@@ -5061,7 +5096,8 @@
         "Batch133: type20 impact GF lifetime and shared pool integrated; raw stale columns, full pool overwrite, complete compositor and concurrent dispatch remain.",
         "Batch134: FE field overlay read-only render and bounded battle raster capture; exact row interleave, LUT/tint and native wall clock remain partial.",
         "Batch135: native indexed raster and hit-number subset; exact row displacement, raster order, status indicators, HUD bars and concurrent scheduler remain partial.",
-        "Batch136: pending HP bar and status glyph projection, shared row-displacement primitive. Full menu selection, native window order, concurrent dispatch and real DOS timing pending."
+        "Batch136: pending HP bar and status glyph projection, shared row-displacement primitive. Full menu selection, native window order, concurrent dispatch and real DOS timing pending.",
+        "Batch137: live host continuation over one active staged native action; multi-actor simultaneous scheduling, per-frame committed roster and exact DOS timing remain pending."
       ],
       "verification": [
         {
@@ -5115,7 +5151,8 @@
         "docs/validation/impact-133.json",
         "docs/validation/visual-134.json",
         "docs/validation/raster-135.json",
-        "docs/validation/hud-136.json"
+        "docs/validation/hud-136.json",
+        "docs/validation/resumable-137.json"
       ],
       "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
       "native_diff": "not_available",
@@ -5172,22 +5209,22 @@
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 376,
+          "line": 404,
           "anchor": "export function executePhase15Stock"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 479,
+          "line": 535,
           "anchor": "scriptedStock(id:number,target:string,skill:boolean,includePhase11=false)"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 636,
+          "line": 646,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 490,
+          "line": 546,
           "anchor": "scriptedEnemy(includePhase11=false,includePhysical=false):EnemyTurn"
         },
         {
@@ -5197,7 +5234,7 @@
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 203,
+          "line": 217,
           "anchor": "const prep=preparePhysicalAttack("
         },
         {
@@ -5207,7 +5244,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 251,
+          "line": 264,
           "anchor": "private stageNativeIdle(cursor:number){"
         },
         {
@@ -5222,7 +5259,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 240,
+          "line": 253,
           "anchor": "const plan=planOriginalBattleReturn("
         },
         {
@@ -5237,7 +5274,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 233,
+          "line": 246,
           "anchor": "private stageNativeReturn("
         },
         {
@@ -5267,7 +5304,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 337,
+          "line": 350,
           "anchor": "const displayRoster="
         },
         {
@@ -5289,6 +5326,16 @@
           "path": "src/core/battle/OriginalBattleHud.ts",
           "line": 13,
           "anchor": "export function originalHitBarInputs"
+        },
+        {
+          "path": "src/core/battle/Phase15Stock.ts",
+          "line": 125,
+          "anchor": "export function* iterateOriginalStock"
+        },
+        {
+          "path": "src/core/scene/ChnaBattleSession.ts",
+          "line": 517,
+          "anchor": "stepNativeAction():NativeBattleProgress"
         }
       ],
       "native_branches": [],
@@ -5314,7 +5361,8 @@
         "Batch132: actual GF interruption/death/revival and saved word return integrated; phase18 hit-effect allocation, active-action cancellation and full concurrent scheduler remain.",
         "Batch134: FE field overlay read-only render and bounded battle raster capture; exact row interleave, LUT/tint and native wall clock remain partial.",
         "Batch135: native indexed raster and hit-number subset; exact row displacement, raster order, status indicators, HUD bars and concurrent scheduler remain partial.",
-        "Batch136: pending HP bar and status glyph projection, shared row-displacement primitive. Full menu selection, native window order, concurrent dispatch and real DOS timing pending."
+        "Batch136: pending HP bar and status glyph projection, shared row-displacement primitive. Full menu selection, native window order, concurrent dispatch and real DOS timing pending.",
+        "Batch137: live host continuation over one active staged native action; multi-actor simultaneous scheduling, per-frame committed roster and exact DOS timing remain pending."
       ],
       "verification": [
         {
@@ -5367,7 +5415,8 @@
         "docs/validation/hit-reaction-132.json",
         "docs/validation/visual-134.json",
         "docs/validation/raster-135.json",
-        "docs/validation/hud-136.json"
+        "docs/validation/hud-136.json",
+        "docs/validation/resumable-137.json"
       ],
       "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
       "native_diff": "not_available",
@@ -5419,22 +5468,22 @@
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 376,
+          "line": 404,
           "anchor": "export function executePhase15Stock"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 479,
+          "line": 535,
           "anchor": "scriptedStock(id:number,target:string,skill:boolean,includePhase11=false)"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 636,
+          "line": 646,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 490,
+          "line": 546,
           "anchor": "scriptedEnemy(includePhase11=false,includePhysical=false):EnemyTurn"
         },
         {
@@ -5444,7 +5493,7 @@
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 203,
+          "line": 217,
           "anchor": "const prep=preparePhysicalAttack("
         },
         {
@@ -5454,13 +5503,23 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 251,
+          "line": 264,
           "anchor": "private stageNativeIdle(cursor:number){"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
           "line": 94,
           "anchor": "export function rebindOriginalIdleActor"
+        },
+        {
+          "path": "src/core/battle/Phase15Stock.ts",
+          "line": 125,
+          "anchor": "export function* iterateOriginalStock"
+        },
+        {
+          "path": "src/core/scene/ChnaBattleSession.ts",
+          "line": 517,
+          "anchor": "stepNativeAction():NativeBattleProgress"
         }
       ],
       "native_branches": [],
@@ -5479,7 +5538,8 @@
         "Explicit positive-power supported stock phase15 path in formal ChnaBattleSession; ordinary physical/enemy action selection, continuous native GF and phase23 effect pool, full global 2FBC1/30D6F/renderer still pending",
         "Explicit formal player/enemy phase15 shares target fanout and commit; full phase1/11/15 scheduler, noncombat/effect GF, and original global timing remain pending.",
         "Ordinary phase1/2/3 uses shared movement, arrival, GF hit and return helpers; 47 fixed original CHNA requests commit in native serial action mode. Full 31C75/30D6F concurrent phase dispatch and original frame timing remain pending.",
-        "Explicit continuous GF owner carries ordinary idle actor cursors and low-HP variant reset across selected actions, with one MAPW callback per idle/action update. Full nonzero phase dispatch, concurrent timing, tile displacement, withdrawal and phase7 status actors remain partial."
+        "Explicit continuous GF owner carries ordinary idle actor cursors and low-HP variant reset across selected actions, with one MAPW callback per idle/action update. Full nonzero phase dispatch, concurrent timing, tile displacement, withdrawal and phase7 status actors remain partial.",
+        "Batch137: live host continuation over one active staged native action; multi-actor simultaneous scheduling, per-frame committed roster and exact DOS timing remain pending."
       ],
       "verification": [
         {
@@ -5512,7 +5572,8 @@
           "batch": 125,
           "evidence": "docs/MIGRATION-125.md",
           "scope": "Continuous GF mode 47 fixed requests, 66 physical actions and six diagnostic victories; exact native versus idle-only preserved actor replay."
-        }
+        },
+        "docs/validation/resumable-137.json"
       ],
       "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
       "native_diff": "not_available",
@@ -5759,22 +5820,22 @@
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 376,
+          "line": 404,
           "anchor": "export function executePhase15Stock"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 479,
+          "line": 535,
           "anchor": "scriptedStock(id:number,target:string,skill:boolean,includePhase11=false)"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 636,
+          "line": 646,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 490,
+          "line": 546,
           "anchor": "scriptedEnemy(includePhase11=false,includePhysical=false):EnemyTurn"
         },
         {
@@ -5784,7 +5845,7 @@
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 203,
+          "line": 217,
           "anchor": "const prep=preparePhysicalAttack("
         }
       ],
@@ -5886,22 +5947,22 @@
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 376,
+          "line": 404,
           "anchor": "export function executePhase15Stock"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 479,
+          "line": 535,
           "anchor": "scriptedStock(id:number,target:string,skill:boolean,includePhase11=false)"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 636,
+          "line": 646,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 490,
+          "line": 546,
           "anchor": "scriptedEnemy(includePhase11=false,includePhysical=false):EnemyTurn"
         }
       ],
@@ -6467,12 +6528,12 @@
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 376,
+          "line": 404,
           "anchor": "export function executePhase15Stock"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 479,
+          "line": 535,
           "anchor": "scriptedStock(id:number,target:string,skill:boolean,includePhase11=false)"
         },
         {
@@ -6487,27 +6548,27 @@
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 359,
+          "line": 381,
           "anchor": "const effectCommit=n.effectPool?"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 467,
+          "line": 474,
           "anchor": "if(q.effectCommit){"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 636,
+          "line": 646,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 490,
+          "line": 546,
           "anchor": "scriptedEnemy(includePhase11=false,includePhysical=false):EnemyTurn"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 111,
+          "line": 399,
           "anchor": "export function executeOriginalStock"
         },
         {
@@ -6534,6 +6595,16 @@
           "path": "src/core/battle/OriginalBattleHud.ts",
           "line": 13,
           "anchor": "export function originalHitBarInputs"
+        },
+        {
+          "path": "src/core/battle/Phase15Stock.ts",
+          "line": 125,
+          "anchor": "export function* iterateOriginalStock"
+        },
+        {
+          "path": "src/core/scene/ChnaBattleSession.ts",
+          "line": 517,
+          "anchor": "stepNativeAction():NativeBattleProgress"
         }
       ],
       "native_branches": [],
@@ -6549,7 +6620,8 @@
         "Shared FA callback now also drives type12 phase11 GF; actual MP recovery registers projected for party targets. Physical stock power, full phase dispatch and persistent raw effect registers remain pending.",
         "Batch133: type20 impact GF lifetime and shared pool integrated; raw stale columns, full pool overwrite, complete compositor and concurrent dispatch remain.",
         "Batch135: native indexed raster and hit-number subset; exact row displacement, raster order, status indicators, HUD bars and concurrent scheduler remain partial.",
-        "Batch136: pending HP bar and status glyph projection, shared row-displacement primitive. Full menu selection, native window order, concurrent dispatch and real DOS timing pending."
+        "Batch136: pending HP bar and status glyph projection, shared row-displacement primitive. Full menu selection, native window order, concurrent dispatch and real DOS timing pending.",
+        "Batch137: live host continuation over one active staged native action; multi-actor simultaneous scheduling, per-frame committed roster and exact DOS timing remain pending."
       ],
       "verification": [
         {
@@ -6585,7 +6657,8 @@
         },
         "docs/validation/impact-133.json",
         "docs/validation/raster-135.json",
-        "docs/validation/hud-136.json"
+        "docs/validation/hud-136.json",
+        "docs/validation/resumable-137.json"
       ],
       "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
       "native_diff": "not_available",
@@ -6627,7 +6700,7 @@
         },
         {
           "path": "src/core/scene/OriginalGame.ts",
-          "line": 332,
+          "line": 362,
           "anchor": "if(event.returnMode==='main-loop'){"
         }
       ],

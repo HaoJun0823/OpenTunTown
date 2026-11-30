@@ -2,6 +2,7 @@ import {OriginalGameResources,type OriginalGameSession} from '../core/scene/Orig
 import {renderOriginalGameFrame,renderOriginalBattleFrame} from '../core/scene/OriginalGameFrame.js';
 import {readInstallZip} from '../core/resource/InstallZip.js';
 import {selectOriginalInstall} from '../core/resource/OriginalInstall.js';
+import type {NativeBattleIntent} from '../core/scene/ChnaBattleSession.js';
 import {alive,type RuntimeActor} from '../core/battle/BattleRuntime.js';
 import type {PathDirection} from '../core/scene/CinematicPath.js';
 
@@ -10,7 +11,7 @@ import {OriginalAudioPlayer} from './OriginalAudioPlayer.js';
 import type {OriginalBattleVisualFrame} from '../core/battle/OriginalBattleView.js';
 import {animationAudioCue} from '../core/scene/OriginalAudio.js';
 
-const BUILD=136;
+const BUILD=137;
 const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const canvas=get<HTMLCanvasElement>('screen'),ctx=canvas.getContext('2d')!;
 const overlay=get('screen-dialogue'),actions=get('actions'),dialogue=get('dialogue'),board=get('battle-board'),
@@ -92,7 +93,7 @@ function showError(error:unknown){
  notice.hidden=false;
 }
 function perform(intent:string,fn:()=>void,log=true){
- if(busy||!session||battlePlayback.length||paused&&!manual)return;
+ if(busy||!session||battlePlayback.length||session.battle?.actionRunning||paused&&!manual)return;
  const before=log?position():undefined;
  try{
    fn();
@@ -182,13 +183,33 @@ function renderBattleBoard(roster:RuntimeActor[],ready:string|undefined,native:b
    columns.append(col);
  }
 }
-function describeAction(a:import('../core/battle/BattleRuntime.js').BattleAction){
- if(session!.battle?.nativeFramesEnabled){
+function describeAction(a:import('../core/battle/BattleRuntime.js').BattleAction,streamed=false){
+ if(!streamed&&session!.battle?.nativeFramesEnabled){
    battlePlayback=session!.drainBattleVisuals();playbackIndex=0;shownBattleFrame=undefined;
  }
  const v=session!.battle!.snapshot,actors=[...v.party,...v.enemies],name=(key:string)=>actors.find(x=>x.key===key)?.name||key;
  const label=a.sharedSkillUse?.name??a.partyItemUse?.name??a.stockUse?.name??(a.withdrawal?'撤退/迟滞':'攻击');
  recentAction=name(a.source)+' · '+label+(a.result.kind==='damage'?' · 伤害 '+a.result.amount:a.result.kind==='heal'?' · 恢复 '+a.result.amount:a.result.kind==='miss'?' · 未命中':'');
+}
+/** Native action ownership stays in the engine between timer
+ * callbacks. No precomputed animation replay in normal play. */
+function beginAction(intent:NativeBattleIntent){
+ clearBattlePlayback();session!.beginNativeBattleAction(intent);
+}
+function stepAction(){
+ // A bounded batch of non-rendering continuations may precede
+ // the next owned global frame. Timers remain separate barriers.
+ for(let n=0;n<64;n++){
+   const progress=session!.stepNativeBattleAction();
+   if(progress.views.length)shownBattleFrame=progress.views.at(-1);
+   if(progress.kind==='finished'){
+     if(progress.turn.kind==='blocked'){shownBattleFrame=undefined;throw new Error(progress.turn.blocked.reason);}
+     describeAction(progress.turn.action,true);session!.battle!.complete();
+     shownBattleFrame=undefined;record('原动作续接完成');break;
+   }
+   if(progress.boundary.kind==='global-frame'||progress.boundary.kind==='timer')break;
+ }
+ audio.dispatch(session!.drainAudio());
 }
 function render(){
  if(!session||!resources)return;
@@ -196,7 +217,7 @@ function render(){
  const s=session.displayWorld,e=session.event,layers=session.screenText,view=shownBattleFrame??session.battle?.battleVisualFrame;
  const frame=view?renderOriginalBattleFrame(resources,s,view):renderOriginalGameFrame(resources,s,session.movieFrame,layers);
  get('player').dataset.renderMode=frame.mode;
- get('player').dataset.playback=battlePlayback.length?'action':'idle';
+ get('player').dataset.playback=session.battle?.actionRunning?'continuation':battlePlayback.length?'action':'idle';
  ctx.putImageData(new ImageData(new Uint8ClampedArray(frame.rgba),320,200),0,0);
  const p=s.chnaParty!.slots[4],c=s.globals.worldTime;
  const message=[session.mode==='boot'?'原启动':'独立地图诊断',
@@ -297,8 +318,8 @@ function render(){
      const native=b.lastPhase15Action;
      if(native)message.push('最近原动作 '+native.actionId+' · '+native.callbacks+'次续接 / '+native.frames+'个GF帧 / '+native.hits+'次命中');
      renderBattleBoard(roster,v.ready.party??v.ready.enemy,b.nativeFramesEnabled);
-     if(battlePlayback.length){
-       setDialogue('动作演出中…');updateActions('action-playback',()=>{});
+     if(b.actionRunning||battlePlayback.length){
+       setDialogue(b.actionRunning?'原动作执行中…':'动作演出中…');updateActions('action-playback',()=>{});
        board.hidden=true; // do not expose final HP during earlier visual frames
      }else if(v.blocked){
        showError(v.blocked.reason);message.push(v.blocked.reason);updateActions('blocked',()=>{});
@@ -312,16 +333,16 @@ function render(){
        updateActions('turn:'+v.actions+':'+v.ready.party+':'+manual+':'+b.nativeFramesEnabled+':'+JSON.stringify(choices),()=>{
          if(manual){
            for(const a of enemies){
-             if(b.phase15Available)actionButton('原动作 · 攻击 '+a.entityId,()=>{const q=b.scriptedAttack(a.key);describeAction(q);b.complete();});
+             if(b.phase15Available)actionButton('原动作 · 攻击 '+a.entityId,()=>{if(b.nativeFramesEnabled)beginAction({kind:'attack',target:a.key});else{const q=b.scriptedAttack(a.key);describeAction(q);b.complete();}});
              if(!b.nativeFramesEnabled)actionButton('攻击（数值模式） '+a.entityId,()=>{describeAction(b.attack(a.key));b.complete();});
            }
-           for(const c of choices)actionButton('原动作 '+c.name+' → '+c.target,()=>{describeAction(b.scriptedStock(c.id,c.target,c.skill,true));b.complete();});
+           for(const c of choices)actionButton('原动作 '+c.name+' → '+c.target,()=>{if(b.nativeFramesEnabled)beginAction({kind:'stock',id:c.id,target:c.target,skill:c.skill});else{describeAction(b.scriptedStock(c.id,c.target,c.skill,true));b.complete();}});
          }else{
            // Standard entry always uses the native continuous owner.
            // If a developer deliberately chose numeric mode, retain its
            // explicit manual ownership rather than silently mixing paths.
            for(const a of enemies)actionButton('攻击 '+(a.name||a.entityId),()=>{
-             describeAction(b.scriptedAttack(a.key));b.complete();},true);
+             beginAction({kind:'attack',target:a.key});},true);
            if(choices.length){
              const select=document.createElement('select');select.setAttribute('aria-label','选择技能或道具');
              const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='技能 / 道具';select.append(placeholder);
@@ -332,7 +353,7 @@ function render(){
              });
              actions.append(select);const use=actionButton('使用',()=>{
                if(select.value==='')return;const c=choices[Number(select.value)];
-               describeAction(b.scriptedStock(c.id,c.target,c.skill,true));b.complete();
+               beginAction({kind:'stock',id:c.id,target:c.target,skill:c.skill});
              },false,true);select.onchange=()=>{use.disabled=select.value==='';};
            }
          }
@@ -341,7 +362,7 @@ function render(){
        setDialogue('敌方行动中…');
        updateActions('enemy:'+v.actions+':'+manual,()=>{
          if(manual){
-           if(b.phase15Available)actionButton('原动作 · 敌方 AI',()=>{const q=b.scriptedEnemy(true,true);if(q.kind==='action'){describeAction(q.action);b.complete();}});
+           if(b.phase15Available)actionButton('原动作 · 敌方 AI',()=>{if(b.nativeFramesEnabled)beginAction({kind:'enemy'});else{const q=b.scriptedEnemy(true,true);if(q.kind==='action'){describeAction(q.action);b.complete();}}});
            if(!b.nativeFramesEnabled)actionButton('执行敌方行动（数值模式）',()=>{const q=b.enemy();if(q.kind==='action'){describeAction(q.action);b.complete();}});
          }
        });
@@ -458,7 +479,7 @@ get('fullscreen').onclick=()=>{
 function reportData(){
  const s=session,w=s?.displayWorld,b=s?.battle?.snapshot;
  return {format:'OpenTunTown-player-issue',build:BUILD,created:new Date().toISOString(),installation:installLabel,
-   browser:navigator.userAgent,mode:s?.mode,manual,paused,position:position(),failure:failed??s?.reason,audio:audio.snapshot(),visualPlayback:{index:playbackIndex,length:battlePlayback.length,mode:get('player').dataset.renderMode},
+   browser:navigator.userAgent,mode:s?.mode,manual,paused,position:position(),failure:failed??s?.reason,audio:audio.snapshot(),visualPlayback:{index:playbackIndex,length:battlePlayback.length,continuation:!!s?.battle?.actionRunning,mode:get('player').dataset.renderMode},
    event:s?.event,trace:s?.trace.slice(-120),recentWorldEvents:s?.events.slice(-80),
    committedScripts:s?.completedScripts.slice(-100),inputJournal:journal.slice(),
    world:w?{scene:w.entryId,leader:w.leader,camera:w.chnaCamera,randomCursor:w.randomCursor,globals:w.globals,
@@ -503,7 +524,7 @@ function advanceInput(){
  }
  return false;
 }
-function canInput(){return !!session&&!busy&&!failed&&!battlePlayback.length&&(!paused||manual);}
+function canInput(){return !!session&&!busy&&!failed&&!battlePlayback.length&&!session.battle?.actionRunning&&(!paused||manual);}
 canvas.addEventListener('click',e=>{
  if(!canInput())return;
  const {x,y}=nativePointer(e);
@@ -557,6 +578,9 @@ window.addEventListener('keyup',e=>heldKeys.delete(e.key.length===1?e.key.toLowe
 function atPhase(...phases:OriginalGameSession['phase'][]){return !!session&&phases.includes(session.phase);}
 function autoStep(){
  if(!session||busy||paused||failed||document.hidden||session.phase==='menu'||session.phase==='stopped')return;
+ if(session.battle?.actionRunning){
+   stepAction();render();return;
+ }
  if(battlePlayback.length){
    advanceBattlePlayback();render();return;
  }
@@ -582,9 +606,7 @@ function autoStep(){
      const b=session.battle,v=b.snapshot;
      if(v.outcome||v.blocked||v.ready.party)return;
      if(v.ready.enemy){
-       const q=b.scriptedEnemy(true,true);
-       if(q.kind==='blocked')throw new Error(q.blocked.reason);
-       describeAction(q.action);b.complete();record('敌方 AI');
+       beginAction({kind:'enemy'});record('敌方 AI 选择');
      }else b.advance(fast?20:5);
    }
  }else{previewAuto=false;return;}

@@ -130,6 +130,7 @@ export class BattleActionScriptSession{
    }
    return this.machine.advanceBattleAction();
  }
+ get globalUpdates(){return this.state.frameUpdates??0;}
  get event(){return this.machine.event;}
  get snapshot(){return structuredClone(this.state);}
  get trace(){return this.machine.trace;}

@@ -15,7 +15,7 @@ import {applyOriginalHitReaction,originalAnimationWord} from '../src/core/battle
 import {planOriginalBattleReturn,planOriginalPartyReaction} from '../src/core/battle/OriginalBattleReturn.js';
 import {writeOriginalPathBuffer,originalPoolBusy} from '../src/core/scene/OriginalPathPool.js';
 import {resolveStockHitSequence} from '../src/core/battle/StockHitSequence.js';
-import {executeOriginalStock,executePhase15Stock,nativeCombatSlot,numericHitProfile,rebindOriginalIdleActor,type Phase15StockContext} from '../src/core/battle/Phase15Stock.js';
+import {iterateOriginalStock,executeOriginalStock,executePhase15Stock,nativeCombatSlot,numericHitProfile,rebindOriginalIdleActor,type Phase15StockContext} from '../src/core/battle/Phase15Stock.js';
 import type {RuntimeActor} from '../src/core/battle/BattleRuntime.js';
 import {originalCombatSlots,combatSlotMatches,syncOriginalEffectSlots} from '../src/core/battle/OriginalCombatSlots.js';
 const frame:AnimationFrame={spriteId:1,frameIndex:0,frameWord:0,flipX:false,offsetX:0,offsetY:0,tileOffsetX:0,tileOffsetY:0,footprintWidth:1,footprintHeight:1};
@@ -442,6 +442,31 @@ describe('Original phase11 temporary effect transaction',()=>{
    expect(q.execution.state.liveSlots![8].type).toBe(3);
    expect(q.execution.state.actors.some(a=>a.slot===8)).toBe(false);
    expect(q.effectCommit!.profiles.some(a=>a.key==='')).toBe(false);expect(roster).toEqual(before);
+ });
+ it('suspends the original temporary actor at each owned frame without committing source registers',()=>{
+   const {s,r,roster,lead,enemy,ctx}=fixture(body),prior=structuredClone(roster),rng=new OriginalRandom(stream);
+   let globals=0;
+   const steps=iterateOriginalStock({...ctx,mapFrame:c=>{globals++;return c;}},r,lead,enemy,roster,rng,s.numeric!.counters,false,
+     {effects:[],tick:3,base:()=>({gaugeRate:8,attack:8,evadeWord:0})});
+   expect(globals).toBe(0);
+   const boundaries=[];
+   let q=steps.next();
+   while(!q.done){
+     boundaries.push(q.value.kind);expect(roster).toEqual(prior);expect(rng.cursor).toBe(0);
+     expect(q.value.globalUpdates).toBe(globals);q=steps.next();
+   }
+   expect(boundaries).toEqual(['global-frame','global-frame','global-frame','global-frame','release']);
+   expect(globals).toBe(4);expect(q.value.execution.temporary?.released).toBe(true);
+   expect(q.value.hits.length).toBe(1);expect(roster).toEqual(prior);
+ });
+ it('does not run future callbacks when the host abandons a suspended action',()=>{
+   const {s,r,roster,lead,enemy,ctx}=fixture(body),prior=structuredClone(roster),rng=new OriginalRandom(stream);
+   let globals=0;
+   const steps=iterateOriginalStock({...ctx,mapFrame:c=>{globals++;return c;}},r,lead,enemy,roster,rng,s.numeric!.counters,false,
+     {effects:[],tick:3,base:()=>({gaugeRate:8,attack:8,evadeWord:0})});
+   expect(steps.next().done).toBe(false);expect(globals).toBe(1);
+   steps.return(undefined as never);
+   expect(steps.next().done).toBe(true);expect(globals).toBe(1);expect(roster).toEqual(prior);expect(rng.cursor).toBe(0);
  });
  it('does not allocate a persistent effect in the transient occupied slot',()=>{
    const {s,r,roster,lead,enemy,ctx}=fixture(body);

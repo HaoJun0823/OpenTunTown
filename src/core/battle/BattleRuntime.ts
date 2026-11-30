@@ -3,7 +3,7 @@ import {resolveStockHitSequence} from './StockHitSequence.js';
 import {assertBattleEffectCapacity,planBattleEffectAllocation,type BattleStatusEffect,type BattleStatusEvent} from './BattleEffectPool.js';
 import {originalHitDisplayPending,type OriginalHitDisplayMode} from './OriginalHitDisplay.js';
 import type {NativeEffectTickCommit} from './OriginalEffectClock.js';
-import {executeOriginalStock,type Phase15EffectCommit,type Phase15StockContext,type Phase15StockExecution} from './Phase15Stock.js';
+import {iterateOriginalStock,drainOriginalAction,type OriginalActionBoundary,type OriginalStockResult,type Phase15EffectCommit,type Phase15StockContext,type Phase15StockExecution} from './Phase15Stock.js';
 import {isReviewedFieldEncounter} from './FieldEncounterScope.js';
 import {projectWithdrawal,type RetreatPlan,type WithdrawalTransition} from './EnemyWithdrawal.js';
 import {exchangeInventory,validateInventory,type ItemStack} from '../item/InventoryExchange.js';
@@ -374,11 +374,15 @@ export class BattleRuntime{
     throw new Error('No eligible party target');
   }
   attackParty(targetKey:string,context?:Phase15StockContext):BattleAction{
+    return drainOriginalAction(this.attackPartySteps(targetKey,context));
+  }
+  /** Internal continuation owned by ChnaBattleSession. */
+  *attackPartySteps(targetKey:string,context?:Phase15StockContext):Generator<OriginalActionBoundary,BattleAction,void>{
     const r=this.readyActors();
     if(!r.party)throw new Error('No ready party actor');
     const source=this.party.find(a=>a.key===r.party)!,target=this.enemies.find(a=>a.key===targetKey);
     if(!target||!alive(target))throw new Error('Invalid enemy target');
-    return this.attack(source,target,this.rng.fork(),undefined,context);
+    return yield* this.attackSteps(source,target,this.rng.fork(),undefined,context);
   }
   private prepareSharedStock(items:ItemCatalog,id:number,targetKey:string,skill:boolean,includePhase11=false){
     if(!this.sharedOrdinary)throw new Error('Shared stock action needs shared battle mode');
@@ -445,11 +449,14 @@ export class BattleRuntime{
     this.statusEffects=c.effects.map(e=>({...e}));this.statusEvents.push(...c.events);
   }
   useSharedStock(items:ItemCatalog,id:number,targetKey:string,skill:boolean,phase15?:Phase15StockContext):BattleAction{
+    return drainOriginalAction(this.useSharedStockSteps(items,id,targetKey,skill,phase15));
+  }
+  *useSharedStockSteps(items:ItemCatalog,id:number,targetKey:string,skill:boolean,phase15?:Phase15StockContext):Generator<OriginalActionBoundary,BattleAction,void>{
     const {source,item,action,area,normalized,revival,target,count,mp,cost,bag}=this.prepareSharedStock(items,id,targetKey,skill,!!phase15?.includePhase11);
     // A selected original phase15 action executes INSTEAD OF the
     // ordinary numerical shortcut. Only one source of HP/RNG writes.
-    const q=phase15?executeOriginalStock(phase15,action,source,target,[...this.party,...this.enemies],this.rng,this.counters,area,
-      {effects:this.statusEffects,tick:this.elapsed,base:key=>this.baseEffectStats(key)},targetKey==='ABCD'?'party':undefined):
+    const q=phase15?(yield* iterateOriginalStock(phase15,action,source,target,[...this.party,...this.enemies],this.rng,this.counters,area,
+      {effects:this.statusEffects,tick:this.elapsed,base:key=>this.baseEffectStats(key)},targetKey==='ABCD'?'party':undefined)):
       (()=>{
         const sequence=resolveStockHitSequence(source,area?this.enemies:[target!],normalized,this.rng,this.counters,
           t=>!area||alive(t)&&!(t.flags&0x80000),
@@ -580,6 +587,9 @@ export class BattleRuntime{
    * as a blocked decision; no stock or RNG is committed and no forced attack
    * may bypass the stop. Only resetting the experiment clears it. */
   actEnemy(items:ItemCatalog,phase15?:Phase15StockContext):EnemyTurn{
+    return drainOriginalAction(this.actEnemySteps(items,phase15));
+  }
+  *actEnemySteps(items:ItemCatalog,phase15?:Phase15StockContext):Generator<OriginalActionBoundary,EnemyTurn,void>{
     const r=this.readyActors();
     if(r.party)throw new Error('Finish the ready party action first (lab scheduling policy)');
     if(!r.enemy)throw new Error('No ready enemy');
@@ -619,7 +629,7 @@ export class BattleRuntime{
     for(const d of decision.draws)this.rngAdvance(random,d);
     if(decision.kind==='normal'){
       const selection=this.selectEnemyTarget(random);
-      try{this.attack(source,selection.target,random,selection.draw,phase15?.includePhysical?phase15:undefined);}
+      try{yield* this.attackSteps(source,selection.target,random,selection.draw,phase15?.includePhysical?phase15:undefined);}
       catch(error){return block(String(error));}
       this.fallbackCursor=selection.fallback;
       this.pending!.decision=decision;
@@ -648,9 +658,9 @@ export class BattleRuntime{
       const target=area?undefined:healing||selfBuff?source:selection!.target;
       const remaining=consumeEnemyStock(source.stocks!,decision);
       const selectedAction={...action,flags:((action.flags&0xffff0000)|0x80000)>>>0};
-      let q:ReturnType<typeof executeOriginalStock>;
+      let q:OriginalStockResult;
       try{
-        q=executeOriginalStock(phase15,selectedAction,source,target,[...this.party,...this.enemies],random,this.counters,area,
+        q=yield* iterateOriginalStock(phase15,selectedAction,source,target,[...this.party,...this.enemies],random,this.counters,area,
           {effects:this.statusEffects,tick:this.elapsed,base:key=>this.baseEffectStats(key)});
         this.commitPhase15Effects(q.effectCommit!);
       }catch(error){return block(String(error));}
@@ -726,11 +736,14 @@ export class BattleRuntime{
     return this.ordinaryContact?{sourceProtected:protectedByFront(source),targetProtected:protectedByFront(target)}:undefined;
   }
   private attack(source:RuntimeActor,target:RuntimeActor,random:OriginalRandom,targetDraw?:RandomDraw,context?:Phase15StockContext):BattleAction{
+    return drainOriginalAction(this.attackSteps(source,target,random,targetDraw,context));
+  }
+  private *attackSteps(source:RuntimeActor,target:RuntimeActor,random:OriginalRandom,targetDraw?:RandomDraw,context?:Phase15StockContext):Generator<OriginalActionBoundary,BattleAction,void>{
     if(context){
       const action=this.catalog.action(source.actionId);
       if(!this.sharedOrdinary||action.animation!==1||!context.includePhysical)
         throw new Error('Original ordinary attack phase not migrated');
-      const q=executeOriginalStock({...context,followers:this.followers},action,source,target,[...this.party,...this.enemies],random,this.counters,false,
+      const q=yield* iterateOriginalStock({...context,followers:this.followers},action,source,target,[...this.party,...this.enemies],random,this.counters,false,
         {effects:this.statusEffects,tick:this.elapsed,base:key=>this.baseEffectStats(key)});
       this.commitPhase15Effects(q.effectCommit!);source.gauge=0;
       this.rng=q.random;this.counters=q.counters;

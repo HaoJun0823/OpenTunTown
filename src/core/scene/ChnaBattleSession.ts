@@ -2,7 +2,7 @@ import type {BattleEntryGeometry,BattleEvacuationReturn,EvacuatedActor} from '..
 import {BattleRuntime,alive,type BattleAction,type EnemyTurn,type BattlePartyInput,type NativeDelayUpdate,type NativeExitUpdate} from '../battle/BattleRuntime.js';
 import type {BattleCatalog,EncounterDefinition} from '../battle/BattleCatalog.js';
 import type {ChapterScripts} from '../script/ChapterScripts.js';
-import {nativeCombatSlot,rebindOriginalIdleActor,type Phase15StockContext} from '../battle/Phase15Stock.js';
+import {nativeCombatSlot,rebindOriginalIdleActor,type OriginalActionBoundary,type Phase15StockContext} from '../battle/Phase15Stock.js';
 import type {BattleActionActor,BattleActionState,BattleExitFrame,OriginalBattleActionRuntime} from '../battle/OriginalBattleAction.js';
 import {BATTLE_TARGET_NONE} from '../battle/OriginalBattleAction.js';
 import {OriginalRandom} from '../battle/OriginalRandom.js';
@@ -28,6 +28,11 @@ import {replayOriginalBattleRetreat} from '../battle/RetreatPathRuntime.js';
 import type {MapwWorldState,BattleMapActorFrame,BattleMapDraft,BattleMapSweepSummary,MapwWorldRuntime} from './MapwWorldRuntime.js';
 
 export type BattleRequest=Extract<VMEvent,{kind:'battle'}>;
+export type NativeBattleIntent={kind:'attack';target:string}|{kind:'stock';id:number;target:string;skill:boolean}|{kind:'enemy'};
+export type NativeBattleProgress=
+ |{kind:'running';boundary:OriginalActionBoundary;views:OriginalBattleVisualFrame[]}
+ |{kind:'finished';turn:EnemyTurn;views:OriginalBattleVisualFrame[]};
+
 export interface OrdinaryBattleRegisters {
   slots:{gaugeCap:number;evadeWord:number;runtimeFlags:number;persistentFlags:number;statusGuard?:number}[];
   /** Current bounded engine only supports the observed 999 enemy cap. */
@@ -85,6 +90,14 @@ export class ChnaBattleSession{
     exitFrames:BattleExitFrame[];exitEntryDraws:number;exitReturns:{slot:number;tick:number;plan:OriginalReturnPlan}[]};
   private captureVisuals=false;
   private actionViews:OriginalBattleVisualFrame[]=[];
+  private actionContinuation?:{
+    steps:Generator<OriginalActionBoundary,EnemyTurn,void>;
+    takeViews:()=>OriginalBattleVisualFrame[];
+  };
+  get actionRunning(){return !!this.actionContinuation;}
+  private requireActionBoundary(){
+    if(this.actionContinuation)throw new Error('Original battle action continuation is still running');
+  }
   private lastNativeAction?:{actionId:number;callbacks:number;frames:number;hits:number};
   get request(){return structuredClone(this.originalRequest);}
 
@@ -159,12 +172,12 @@ export class ChnaBattleSession{
   }
   get snapshot(){return this.engine.snapshot;}
   get initialization(){return structuredClone(this.engine.initialization);}
-  advance(limit=10000){return this.engine.advance(limit);}
+  advance(limit=10000){this.requireActionBoundary();return this.engine.advance(limit);}
   /** Enter one continuous native GF clock at fresh battle entry.
    * The existing numeric scheduler still owns gauge/effect timing.
    * No reseed at every ready action and no numeric fallback. */
   enableNativeFrames(captureVisuals=false){
-    if(this.nativeFrames)return;
+    this.requireActionBoundary();if(this.nativeFrames)return;
     this.captureVisuals=captureVisuals;
     const s=this.snapshot,seed=this.phase15Seed;
     if(!this.phase15Available||s.ticks||s.actions||s.pending||s.outcome||s.blocked)
@@ -383,14 +396,15 @@ export class ChnaBattleSession{
     if(!this.worldRuntime||!this.chapters||!this.phase15Seed.partyGF||!this.mapDraft)return [];
     return this.engine.phase15StockChoices(this.items,includePhase11);
   }
-  private phase15Transaction(includePhase11=false,includePhysical=false){
+  private phase15Transaction(includePhase11=false,includePhysical=false,stream=false){
+    this.requireActionBoundary();
     const seed=this.phase15Seed;
     if(!this.worldRuntime||!this.chapters||!seed.partyGF||!this.mapDraft)
       throw new Error('Original phase15 formal resource owner unavailable');
     const source=this.snapshot;
     let draft=this.mapDraft;
     const summaries:BattleMapSweepSummary[]=[],visuals:OriginalBattleVisualFrame[]=[];
-    let fillCursor=0;
+    let fillCursor=0,visualCount=0;
     const script={...structuredClone(this.phase15Script),inventory:source.inventory!.map(x=>({...x})),
       flags:draft.state.globals.flags.slice(),variables:draft.state.globals.variables.slice()};
     const geometry=this.worldRuntime.battleActionContext(draft.state,this.encounter,seed.partyGF,this.entryGeometry?.camera);
@@ -424,14 +438,14 @@ export class ChnaBattleSession{
       activeChapter:seed.world.activeChapter,script,randomStream:seed.stream,includePhase11:includePhase11||!!bank,includePhysical:includePhysical||!!bank,
       partyDirection:this.encounter.partyDirection,enemyDirection:this.encounter.enemyDirection,
       partyAnchor:this.encounter.rawHeader[4],enemyAnchor:this.encounter.rawHeader[5],
-      ...(bank&&(this.captureVisuals||this.rowRaster)?{captureView:(state:BattleActionState,sounds:readonly AnimationSound[],globalFrame:boolean)=>{
-        if(visuals.length>=4097)throw new Error('Original visual callback budget exceeded');
+      ...(bank&&(this.captureVisuals||this.rowRaster||stream)?{captureView:(state:BattleActionState,sounds:readonly AnimationSound[],globalFrame:boolean)=>{
+        if(++visualCount>4097)throw new Error('Original visual callback budget exceeded');
         const view=this.visualFrame(state,draft,fillCursor,sounds);
         if(this.rowRaster&&rowPhase!==undefined){
           if(globalFrame){rowViewPhase=rowPhase;rowPhase=advanceBattleRowPhase(view,this.rowRaster,rowPhase);}
           view.rowPhase=rowViewPhase;
         }
-        if(this.captureVisuals)visuals.push(view);fillCursor=state.videoFills?.length??0;
+        if(this.captureVisuals||stream)visuals.push(view);fillCursor=state.videoFills?.length??0;
       }}:{}),
       mapFrame:cursor=>{
         if(this.mapSweeps.length+summaries.length>=100000)throw new Error('Original battle MAPW journal budget exceeded');
@@ -471,10 +485,52 @@ export class ChnaBattleSession{
       statusIcons:originalStatusInputs(result.state.numeric?.profiles??[]),
       actionUpdates:bank.actionUpdates+(result.state.frameUpdates??0),actionDraws:bank.actionDraws+result.frames.length,
       sounds:[...bank.sounds,...result.sounds],videoFills:[...bank.videoFills,...(result.state.videoFills??[])],hitPoseEvents:[...bank.hitPoseEvents,...(result.state.hitPoseEvents??[])],impacts:structuredClone(result.state.impacts??[]),impactEvents:[...bank.impactEvents,...(result.state.impactEvents??[])]};
-    this.actionViews=visuals;
+    this.actionViews=stream?[]:visuals;
     this.lastNativeAction={actionId:result.actionId,callbacks:result.callbacks,frames:result.frames.length,hits:result.state.numeric!.hits.length};
     };
-    return {context,commit};
+    return {context,commit,takeViews:()=>visuals.splice(0)};
+  }
+  /** Begin a single native action without resolving its body or
+   * committing HP/MP/RNG. The same original owners are retained
+   * across host frames. No competing action or idle tick may
+   * enter this isolated transaction before its terminal return. */
+  beginNativeAction(intent:NativeBattleIntent){
+    this.requireActionBoundary();
+    if(!this.nativeFrames)throw new Error('Original resumable action requires native battle clock');
+    const s=this.snapshot;
+    if(s.pending||s.outcome||s.blocked||(intent.kind==='enemy'?s.ready.party||!s.ready.enemy:!s.ready.party))
+      throw new Error('Original resumable action requires a ready actor');
+    const q=this.phase15Transaction(true,true,true),engine=this.engine,items=this.items,input=structuredClone(intent);
+    function* run():Generator<OriginalActionBoundary,EnemyTurn,void>{
+      const turn:EnemyTurn=input.kind==='enemy'?yield* engine.actEnemySteps(items,q.context):
+        {kind:'action',action:input.kind==='attack'?yield* engine.attackPartySteps(input.target,q.context):
+          yield* engine.useSharedStockSteps(items,input.id,input.target,input.skill,q.context)};
+      if(turn.kind==='action')q.commit(turn.action);
+      return turn;
+    }
+    this.actionViews=[];
+    this.actionContinuation={steps:run(),takeViews:q.takeViews};
+  }
+  /** One real phase or CHNA continuation. Views are delivered
+   * once as they become available; they do not replay simulation.
+   * A failing/cancelled staged body has no numeric or MAPW commit. */
+  stepNativeAction():NativeBattleProgress{
+    const p=this.actionContinuation;
+    if(!p)throw new Error('No original battle action continuation');
+    try{
+      const q=p.steps.next(),views=p.takeViews();
+      if(q.done){
+        this.actionContinuation=undefined;
+        return {kind:'finished',turn:q.value,views:q.value.kind==='action'?views:[]};
+      }
+      return {kind:'running',boundary:q.value,views};
+    }catch(error){this.actionContinuation=undefined;throw error;}
+  }
+  /** Explicit discard of an uncommitted continuation. Audio and
+   * images already delivered to the host cannot be undone. */
+  cancelNativeAction(){
+    const p=this.actionContinuation;this.actionContinuation=undefined;
+    p?.steps.return(undefined as never);
   }
   scriptedStock(id:number,target:string,skill:boolean,includePhase11=false){
     const q=this.phase15Transaction(includePhase11),action=this.engine.useSharedStock(this.items,id,target,skill,q.context);
@@ -494,12 +550,13 @@ export class ChnaBattleSession{
   }
   get phase15Available(){return !!(this.worldRuntime&&this.chapters&&this.phase15Seed.partyGF&&this.mapDraft);}
 
-  complete(){return this.engine.complete();}
-  result(){return this.engine.settlement();}
+  complete(){this.requireActionBoundary();return this.engine.complete();}
+  result(){this.requireActionBoundary();return this.engine.settlement();}
   /** @1F9B1 / @20F5A use original live lookup after inverse
    * battle slot swaps. Preserve explicit GF requests separately from
    * the battle-entry world. No DOS combat animation is claimed. */
   presentation(op:0x1c|0x56,args:number[],currentSlot:number,decode:(slot:number,direction:number,animation?:number,previous?:BattleMapActorFrame,evacuated?:EvacuatedActor)=>BattleMapActorFrame){
+    this.requireActionBoundary();
     // Only 1C gives FFFF the current-map-slot meaning; 56 goes
     // through ordinary ID lookup. Never select a later duplicate.
     if(op===0x1c&&args.length!==2||op===0x56&&args.length!==1)

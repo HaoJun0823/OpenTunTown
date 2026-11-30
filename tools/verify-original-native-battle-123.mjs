@@ -11,7 +11,7 @@ import {alive} from '../.lsk-check/src/core/battle/BattleRuntime.js';
 import {renderOriginalGameFrame,renderOriginalBattleFrame} from '../.lsk-check/src/core/scene/OriginalGameFrame.js';
 import {createHash} from 'node:crypto';
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
-const visual134=process.argv.includes('--visual-134'),visualEvidence={opening:[],field:[],battle:[]};
+const visual134=process.argv.includes('--visual-134'),resumable=process.argv.includes('--resumable'),visualEvidence={opening:[],field:[],battle:[]},streamEvidence=[];
 function overlayEvidence(list){
  if(!visual134)return;
  const w=b.displayWorld;
@@ -26,7 +26,7 @@ function overlayEvidence(list){
 assert.equal(initial.script.money,500);assert.equal(initial.party.count,0);
 assert.deepEqual(initial.script.flags,[]);assert.deepEqual(initial.script.inventory,[]);
 assert.equal(initial.randomCursor,0);assert.equal(initial.clock.hour,5);
-const b=res.boot(),frames=[],movieRanges=[];let advances=0;
+const b=res.boot(resumable),frames=[],movieRanges=[];let advances=0;
 for(;b.phase==='boot'&&advances<1000;advances++){
  const e=b.event;assert(e&&['movie','map-image','wait','dialogue','choice'].includes(e.kind));
  if(e.kind==='movie'){
@@ -809,15 +809,32 @@ for(let i=0;i<500&&!naturalCombat.snapshot.outcome&&!naturalCombat.snapshot.bloc
  const remaining=draining?Math.max(0,...prior.party.concat(prior.enemies).filter(a=>a.active&&(a.flags&8)).map(a=>30-(a.hpDisplayWord>>>16))):0;
  const count=naturalCombat.advance(10000);
  if(draining){assert.equal(count,remaining);terminalDisplayUpdates+=count;}
- const v=naturalCombat.snapshot;if(v.outcome||v.blocked)break;let a;
- if(v.ready.party){const e=v.enemies.filter(alive).sort((a,b)=>a.hp-b.hp)[0];assert(e);a=numericDiagnostic?naturalCombat.attack(e.key):naturalCombat.scriptedAttack(e.key);}
+ const v=naturalCombat.snapshot;if(v.outcome||v.blocked)break;let a,streamViews;
+ if(resumable){
+   assert(continuous&&visual134);
+   b.drainAudio();
+   const intent=v.ready.party?{kind:'attack',target:v.enemies.filter(alive).sort((a,b)=>a.hp-b.hp)[0].key}:{kind:'enemy'};
+   b.beginNativeBattleAction(intent);streamViews=[];
+   const boundaries=[],audio=[];
+   for(let k=0;k<4098;k++){
+     const q=b.stepNativeBattleAction();streamViews.push(...q.views);audio.push(...b.drainAudio());
+     if(q.kind==='finished'){assert.equal(q.turn.kind,'action',q.turn.blocked?.reason);a=q.turn.action;break;}
+     assert.equal(q.boundary.callback,k+1);boundaries.push(q.boundary);
+     assert.deepEqual(naturalCombat.snapshot,v);
+   }
+   assert(a);assert.equal(boundaries.length,a.phase15.callbacks);
+   const {animationAudioCue}=await import('../.lsk-check/src/core/scene/OriginalAudio.js');
+   assert.deepEqual(audio,a.phase15.sounds.map(animationAudioCue));
+   assert.deepEqual(b.drainAudio(),[]);assert.deepEqual(naturalCombat.drainBattleVisuals(),[]);
+   streamEvidence.push({callbacks:boundaries.length,views:streamViews.length,sounds:audio.length});
+ }else if(v.ready.party){const e=v.enemies.filter(alive).sort((a,b)=>a.hp-b.hp)[0];assert(e);a=numericDiagnostic?naturalCombat.attack(e.key):naturalCombat.scriptedAttack(e.key);}
  else if(v.ready.enemy){const r=numericDiagnostic?naturalCombat.enemy():naturalCombat.scriptedEnemy(true,true);assert.equal(r.kind,'action');a=r.action;}
  else throw Error('No ready actor');
  if(!numericDiagnostic)assert(a.phase15,'Natural combat action did not use original phase1/11/15');
  if(a.phase15)nativeJournals.push({phase:a.phase15.phase,callbacks:a.phase15.callbacks,frames:a.phase15.frames.length,
   physical:a.phase15.physical,hits:a.phase15.state.numeric.hits.length});
  if(visual134){
-   const frames=naturalCombat.drainBattleVisuals();
+   const frames=streamViews??naturalCombat.drainBattleVisuals();
    assert(frames.length>1);
    assert.deepEqual(frames.flatMap(v=>v.sounds),a.phase15.sounds);
    const hashes=new Set(),effects=new Set(),modes={};let moved=false,visibleEffects=0,mappedPixels=0,hitGlyphs=0,hitFrames=0,barGlyphs=0,statusGlyphs=0;const partial=new Set();
@@ -887,7 +904,7 @@ assert.equal(winWorld.chnaParty.creativePoints,3);
 assert.deepEqual([0,4].map(i=>[winWorld.chnaParty.slots[i].id,winWorld.chnaParty.slots[i].hp,winWorld.chnaParty.slots[i].experience]),[[435,12,2],[1,19,2]]);
 const nativeBattleEvents=b.events.filter(e=>e.kind==='battle-result');
 assert.deepEqual(nativeBattleEvents.map(e=>e.phase),['resolved','prepared','restored']);
-const naturalBattle={request:naturalRequest,approach:battleApproach,before:battleBefore,
+const naturalBattle={...(resumable?{streamEvidence}:{}),request:naturalRequest,approach:battleApproach,before:battleBefore,
  initial:naturalInitial,actions:naturalActions,settlement:naturalSettlement,
  after:{point:point(),kinds:naturalAfterKinds,money:b.committedScript.money,flags:b.committedScript.flags,
  records:b.committedScript.recordIds,party:winWorld.chnaParty,clock:winWorld.globals.worldTime,events:nativeBattleEvents,

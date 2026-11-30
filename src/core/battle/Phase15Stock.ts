@@ -108,9 +108,23 @@ export function rebindOriginalIdleActor(previous:BattleActionActor,a:RuntimeActo
  q.flags=((q.flags&~0x8000001c)|(a.flags&0x8000001c))>>>0;
  return q;
 }
-export function executeOriginalStock(context:Phase15StockContext,action:ActionDefinition,source:RuntimeActor,
+export interface OriginalActionBoundary{
+ actionId:number;phase:1|11|15;callback:number;
+ kind:'global-frame'|'script-continuation'|'timer'|'release';
+ globalUpdates:number;opcode?:number;ticks?:number;
+}
+export interface OriginalStockResult{
+ source:HitActor;hits:{target:string;result:HitResult}[];random:OriginalRandom;counters:HitCounters;
+ execution:Phase15StockExecution;effectCommit?:Phase15EffectCommit;
+}
+export function drainOriginalAction<T>(steps:Generator<OriginalActionBoundary,T,void>):T{
+ for(let q=steps.next();;q=steps.next())if(q.done)return q.value;
+}
+/** One owned original continuation at a time. All mutable
+ * state remains in this isolated transaction until its return. */
+export function* iterateOriginalStock(context:Phase15StockContext,action:ActionDefinition,source:RuntimeActor,
  target:RuntimeActor|undefined,roster:readonly RuntimeActor[],random:OriginalRandom,counters:HitCounters,area:boolean,effectBank?:Phase15EffectBank,areaSide?:'party'|'enemy'):
- {source:HitActor;hits:{target:string;result:HitResult}[];random:OriginalRandom;counters:HitCounters;execution:Phase15StockExecution;effectCommit?:Phase15EffectCommit}{
+ Generator<OriginalActionBoundary,OriginalStockResult,void>{
  const physical=action.animation===1;
  if(!(physical&&context.includePhysical&&!area&&effectBank||[11,15].includes(action.animation)&&action.basePower)||
     action.flags&0x00020000&&!effectBank)
@@ -235,6 +249,7 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
      const nextPhase=q.actors.find(a=>a.slot===currentSlot)!.phaseWord>>>16;
      if(phases.at(-1)!==nextPhase)phases.push(nextPhase);
      const next=frame(q);q=next.state;record(next);capture(q,presentation.sounds);
+     yield {actionId:action.id,phase:1,callback:callbacks+1,kind:'global-frame',globalUpdates:q.frameUpdates??0};
      if(finished){callbacks++;break;}
    }
    if(!finished||hitCursor===undefined||q.numeric!.hits.length!==1||
@@ -272,10 +287,12 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
      if(q.actors.find(a=>a.slot===proxy.slot)!.flags&0x40000000){
        // 33252 releases type/GF/phase before restoring caster and
        // calling 33B3F/31E85. No extra numeric hit on return.
-       finished=true;callbacks++;break;
+       finished=true;callbacks++;
+       yield {actionId:action.id,phase:11,callback:callbacks,kind:'release',globalUpdates:q.frameUpdates??0};break;
      }
      const next=frame(q);q=next.state;
      presentation.frames.push(...next.frames);presentation.sounds.push(...next.sounds);capture(q,presentation.sounds);
+     yield {actionId:action.id,phase:11,callback:callbacks+1,kind:'global-frame',globalUpdates:q.frameUpdates??0};
    }
    if(!finished)throw new Error('Original phase11 effect GF did not terminate');
    // Keep the actual source slot of each hit as explicit evidence
@@ -294,7 +311,12 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
    const session=new BattleActionScriptSession(context.runtime,action,context.chapters,state,context.script,
      context.sceneId,context.sceneChapter,context.activeChapter,{...owners,requireBoundAnimations:true,sampleInfo:context.sampleInfo,frame,captureGlobalFrame:context.captureView?capture:undefined});
    let event=session.run();
-   while((event.kind==='battle-action'||event.kind==='wait'&&!event.requiresWorldUpdate)&&callbacks<4096){callbacks++;event=session.advance();}
+   while((event.kind==='battle-action'||event.kind==='wait'&&!event.requiresWorldUpdate)&&callbacks<4096){
+     const previous=event;callbacks++;event=session.advance();
+     yield {actionId:action.id,phase:15,callback:callbacks,globalUpdates:session.globalUpdates,
+       kind:previous.kind==='wait'?'timer':previous.request==='frame-required'?'global-frame':'script-continuation',
+       ...(previous.kind==='wait'?{ticks:previous.ticks}:{opcode:previous.opcode})};
+   }
    if(event.kind!=='end'||event.returnMode)
      throw new Error('Original phase15 action body did not finish: '+(event.kind==='stopped'?event.reason:event.kind));
    body=session.snapshot;script=session.scriptSnapshot;presentation=session.presentation;
@@ -370,6 +392,12 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
    result:{...h.result,source:numericHitProfile(h.result.source),target:numericHitProfile(h.result.target)}})),
    random:random.fork(n.rngCursor),counters:n.counters,effectCommit,
    execution:{actionId:action.id,callbacks,...presentation,state:done,script,phase:action.animation as 1|11|15,...(temporary?{temporary}:{}),...(physicalJournal?{physical:physicalJournal}:{})}};
+}
+
+/** Diagnostic and historical synchronous callers use the same
+ * suspension points, merely drained without a host pause. */
+export function executeOriginalStock(...args:Parameters<typeof iterateOriginalStock>):OriginalStockResult{
+ return drainOriginalAction(iterateOriginalStock(...args));
 }
 
 /** Compatibility entry used by the original phase15-only probes. */

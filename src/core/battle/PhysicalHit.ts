@@ -1,3 +1,4 @@
+import {ORIGINAL_STANCE_MASK,applyOriginalStanceAmount} from './OriginalStance.js';
 import {supportsStatusHit,supportsPhysicalStatusHit,dispatchStatusHit,type BattleStatusApplication} from './BattleStatus.js';
 import type {ActionDefinition} from './BattleCatalog.js';
 import {normalAttackPower,physicalDefenseStage,resistanceStage} from './BattleMath.js';
@@ -51,7 +52,7 @@ function validate(a:HitActor){
   if(a.maxHp===0||a.hp>a.maxHp||a.shownHp>a.maxHp||a.previousHp>a.maxHp)throw new Error('Unsupported HP state');
   // Only clean, active ordinary actors and the flags produced by our subset.
   // Do not treat arbitrary DOS statuses as equivalent to the clean experiment.
-  if((a.flags&0x7fffffe3)!==0)throw new Error('Special actor status not migrated');
+  if((a.flags&(0x7fffffe3&~ORIGINAL_STANCE_MASK))!==0)throw new Error('Special actor status not migrated');
 }
 /** @32239: commit pending displayed HP before another hit. Does not
  * recreate animation/visual timers. The explicit finish step is a lab control. */
@@ -227,6 +228,10 @@ function resolveHit(source:HitActor,target:HitActor,action:ActionDefinition,
         if(formation.sourceProtected){amount=amount>>>1;trace.push('324CF protected source: halve');}
         if(formation.targetProtected){amount=amount>>>1;trace.push('32511 protected target: halve');}
       }
+      if(!mpRecovery&&t.flags&ORIGINAL_STANCE_MASK){
+        const stance=applyOriginalStanceAmount(amount,t.flags);
+        amount=stance.amount;t.flags=stance.flags;trace.push('32533 original stance modifier');
+      }
       if(!c.suppressRandom){
         const divisor=((s.actionParameter&65535)>>>1)+2,bonus=draw(divisor)+1;
         amount=(amount+bonus)>>>0;trace.push(`3258B random bonus ${bonus} (divisor ${divisor})`);
@@ -267,7 +272,7 @@ function resolveHit(source:HitActor,target:HitActor,action:ActionDefinition,
     }else{
       t.flags=(t.flags|8)>>>0;
       if(t.hp<=amount){
-        t.shownHp=0;t.gauge=0;t.flags=(t.flags|4)>>>0;lethal=true;
+        t.shownHp=0;t.gauge=0;t.flags=((t.flags|4)&~ORIGINAL_STANCE_MASK)>>>0;lethal=true;
         if(t.statusBits!==undefined)t.statusBits=0;
       }else{
         t.previousHp=t.hp;t.shownHp=t.hp-amount;

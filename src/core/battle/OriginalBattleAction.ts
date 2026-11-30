@@ -54,6 +54,7 @@ export interface BattleActionActor{
 export interface BattleDelayFrame{
  slot:number;before:number;after:number;
 }
+export type BattleIdlePostHook=(state:BattleActionState,slot:number)=>void;
 export type BattleDelayReturnHook=(state:BattleActionState,slot:number)=>{state:BattleActionState;frames:AnimationFrame[];sounds:AnimationSound[]};
 export interface BattleExitFrame{
  slot:number;from:number;to:number;done:boolean;
@@ -369,6 +370,14 @@ export class OriginalBattleActionRuntime{
     return {kind:'advanced',state:s,frames,sounds};
   }catch(error){return {kind:'blocked',state:source,reason:String(error),frames:[],sounds:[]};}
  }
+ /** Check the original stance GF descriptor before choice commit.
+  * Evaluate a copy; first real draw still belongs to main scan. */
+ validateIdleVariant(source:BattleActionActor){
+   const a=structuredClone(source);
+   const q=this.animations.battleStep(a.animation,a.variant,a.direction,a.frame,
+     {phaseWord:a.phaseWord,movementWord:a.movementWord},a.cursor);
+   this.validateFrame(q.cursor.frame);
+ }
  /** 2FC56: ordered live-slot sweep. It does NOT advance gauges
   * or invoke the full 31C75 phase dispatcher, and must not step the
   * currently executing actor recursively. Phase18 uses 33861.
@@ -571,15 +580,15 @@ export class OriginalBattleActionRuntime{
   * pair. Share the gated GF interpreter with 2FC56, but do not
   * mistake an unimplemented nonzero phase for idle. */
  idleFrame(source:BattleActionState,delays:readonly {slot:number;remaining:number}[]=[],
-   onDelayReturn?:BattleDelayReturnHook):BattleActionStep{
+   onDelayReturn?:BattleDelayReturnHook,afterSlot?:BattleIdlePostHook):BattleActionStep{
   if(new Set(delays.map(d=>d.slot)).size!==delays.length||
      delays.some(d=>!Number.isInteger(d.remaining)||d.remaining<1||d.remaining>50||
        !source.actors.some(a=>a.slot===d.slot&&phase(a)===16&&a.type!==3&&(a.flags&0x80000000))))
     return {kind:'blocked',state:source,reason:'Invalid original phase16 countdown bank',frames:[],sounds:[]};
-  return this.sweepAnimationBank(source,undefined,true,delays,onDelayReturn);
+  return this.sweepAnimationBank(source,undefined,true,delays,onDelayReturn,afterSlot);
  }
  private sweepAnimationBank(source:BattleActionState,excluded:number|undefined,idleOnly:boolean,
-   delays:readonly {slot:number;remaining:number}[]=[],onDelayReturn?:BattleDelayReturnHook):BattleActionStep{
+   delays:readonly {slot:number;remaining:number}[]=[],onDelayReturn?:BattleDelayReturnHook,afterSlot?:BattleIdlePostHook):BattleActionStep{
   try{
     let s=structuredClone(source);
     const frames:AnimationFrame[]=[],sounds:AnimationSound[]=[],slots=s.actors.map(a=>a.slot).sort((a,b)=>a-b);
@@ -591,7 +600,7 @@ export class OriginalBattleActionRuntime{
       this.actor(s,a.slot);
       if(idleOnly&&phase(a)===10){
         (s.exitFrames??=[]).push(this.stepExitPath(s,a,frames,sounds));
-        continue;
+        afterSlot?.(s,slot);continue;
       }
       const delayed=idleOnly&&phase(a)===16?delays.find(d=>d.slot===a.slot):undefined;
       if(idleOnly&&phase(a)!==0&&!delayed)throw new Error('Original nonzero phase requires full dispatcher');
@@ -615,6 +624,7 @@ export class OriginalBattleActionRuntime{
         }
       }
       if(phase(a)===18&&a.flags&0x40000000){a.type=3;a.phaseWord=0;}
+      if(idleOnly)afterSlot?.(s,slot);
     }
     return {kind:'advanced',state:s,frames,sounds};
   }catch(error){return {kind:'blocked',state:source,reason:String(error),frames:[],sounds:[]};}

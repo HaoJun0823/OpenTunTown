@@ -1,7 +1,9 @@
 import type {BattleEntryGeometry,BattleEvacuationReturn,EvacuatedActor} from '../battle/BattleEntryGeometry.js';
-import {BattleRuntime,alive,type BattleAction,type EnemyTurn,type BattlePartyInput,type NativeDelayUpdate,type NativeExitUpdate} from '../battle/BattleRuntime.js';
+import {BattleRuntime,alive,type BattleAction,type EnemyTurn,type BattlePartyInput,type NativeDelayUpdate,type NativeExitUpdate,type RuntimeActor} from '../battle/BattleRuntime.js';
 import type {BattleCatalog,EncounterDefinition} from '../battle/BattleCatalog.js';
 import type {ChapterScripts} from '../script/ChapterScripts.js';
+import {advanceOriginalIdleRegisters,originalMainScanClock,chooseOriginalStance,type OriginalIdleScanEvent} from '../battle/OriginalIdleRegisters.js';
+import {ORIGINAL_NUMERIC_FLAGS,type OriginalStance} from '../battle/OriginalStance.js';
 import {nativeCombatSlot,rebindOriginalIdleActor,type OriginalActionBoundary,type Phase15StockContext} from '../battle/Phase15Stock.js';
 import type {BattleActionActor,BattleActionState,BattleExitFrame,OriginalBattleActionRuntime} from '../battle/OriginalBattleAction.js';
 import {BATTLE_TARGET_NONE} from '../battle/OriginalBattleAction.js';
@@ -86,6 +88,7 @@ export class ChnaBattleSession{
     hitNumberInputs:OriginalHitNumberInput[];
     hitBarInputs:OriginalHitBarInput[];statusIcons:OriginalStatusInput[];
     rowPhase?:number;rowViewPhase?:number;
+    mainClock:number;stanceEvents:OriginalIdleScanEvent[];
     impacts:OriginalImpactSlot[];impactEvents:OriginalImpactEvent[];
     exitFrames:BattleExitFrame[];exitEntryDraws:number;exitReturns:{slot:number;tick:number;plan:OriginalReturnPlan}[]};
   private captureVisuals=false;
@@ -188,7 +191,7 @@ export class ChnaBattleSession{
       const pose=this.nativeFrames?.actors.find(p=>p.slot===nativeCombatSlot(a));
       return !!pose&&!(pose.flags&0x08000000);
     });
-    this.nativeFrames={runtime:g.runtime,actors,rowPhase:this.rowRaster?.wave.initialPhase,rowViewPhase:this.rowRaster?.wave.initialPhase,idleUpdates:0,idleDraws:0,actionUpdates:0,actionDraws:0,sounds:[],
+    this.nativeFrames={runtime:g.runtime,actors,rowPhase:this.rowRaster?.wave.initialPhase,rowViewPhase:this.rowRaster?.wave.initialPhase,mainClock:0,stanceEvents:[],idleUpdates:0,idleDraws:0,actionUpdates:0,actionDraws:0,sounds:[],
       delayFrames:0,delayReturns:[],videoFills:[],hitPoseEvents:[],hitNumberInputs:[],hitBarInputs:[],statusIcons:[],impacts:[],impactEvents:[],exitFrames:[],exitEntryDraws:0,exitReturns:[]};
   }
   /** Read-only live presentation including noncombat map poses.
@@ -271,10 +274,23 @@ export class ChnaBattleSession{
     const active=[...s.party,...s.enemies].filter(a=>a.active&&a.entityType!==3);
     const countdowns=active.filter(a=>a.delayUpdates).map(a=>({slot:nativeCombatSlot(a),remaining:a.delayUpdates!}));
     const completedReturns=new Map<number,ReturnType<ChnaBattleSession['stageNativeReturn']>>();
+    const clock=originalMainScanClock(bank.mainClock),terminalDrain=this.engine.projectNativeTickRoster([],[],false).terminalDrain,
+      postUpdates=new Map<string,RuntimeActor>(),stanceEvents:OriginalIdleScanEvent[]=[];
+
     const step=bank.runtime.idleFrame(this.nativeScanState(actors,this.mapDraft!.state.pathPool??{},bank.tint),countdowns,(state,slot)=>{
       const a=active.find(a=>nativeCombatSlot(a)===slot)!;
       const q=this.stageNativeReturn(state,slot,a.gauge,cursor);cursor=q.cursor;completedReturns.set(slot,q);
       return q;
+    },(state,slot)=>{
+      if(terminalDrain)return;
+      const prior=active.find(a=>nativeCombatSlot(a)===slot)!,pose=state.actors.find(a=>a.slot===slot)!;
+      const completed=completedReturns.get(slot);
+      const actor={...prior,gauge:completed?.gauge??prior.gauge,
+        flags:((prior.flags&~ORIGINAL_NUMERIC_FLAGS)|(pose.flags&ORIGINAL_NUMERIC_FLAGS))>>>0};
+      const q=advanceOriginalIdleRegisters(actor,pose,actor.gaugeRate,actor.gaugeCap,clock.clock);
+      postUpdates.set(actor.key,q.actor);
+      Object.assign(pose,q.pose);if(!q.pose.cursor)delete pose.cursor;
+      if(q.event&&(q.event.hpAfter!==q.event.hpBefore||q.event.stanceCleared))stanceEvents.push(q.event);
     });
     if(step.kind!=='advanced')throw new Error(step.kind==='blocked'?step.reason:'Unexpected original idle continuation');
     const state=step.state;
@@ -294,7 +310,7 @@ export class ChnaBattleSession{
         if(!q)throw new Error('Original phase16 return missing from ordered scan');
         gauge=q.gauge;
         const pose=state.actors.find(a=>a.slot===d.slot)!;
-        flags=((flags&~0x8000001c)|(pose.flags&0x8000001c))>>>0;
+        flags=((flags&~ORIGINAL_NUMERIC_FLAGS)|(pose.flags&ORIGINAL_NUMERIC_FLAGS))>>>0;
         returns.push({slot:d.slot,tick:s.ticks+1,plan:q.plans[0]});
         if(q.path)throw new Error('Original 30D6F delay cannot allocate a path');
       }
@@ -310,10 +326,15 @@ export class ChnaBattleSession{
         continue;
       }
       rebindOriginalIdleActor(pose,{...a,...(d?{gauge:d.gauge,flags:d.flags,delayUpdates:d.after||undefined}:{}),
-        ...(x?{positionOffset:x.position,nativeExit:x.kind,gauge:x.gauge}:{})},nativeEffectLocks(s.statusEffects??[],a.key));
+        ...(x?{positionOffset:x.position,nativeExit:x.kind,gauge:x.gauge}:{}),
+        ...(postUpdates.has(a.key)?{hp:postUpdates.get(a.key)!.hp,flags:postUpdates.get(a.key)!.flags}: {})},nativeEffectLocks(s.statusEffects??[],a.key));
     }
     const effects=s.statusEffects??[];
-    const projected=this.engine.projectNativeTickRoster(delays,exits);
+    const projected=this.engine.projectNativeTickRoster(delays,exits,false);
+    for(const a of projected.roster){
+      const update=postUpdates.get(a.key);
+      if(update){a.hp=update.hp;a.flags=update.flags;a.gauge=update.gauge;}
+    }
     const poolBase=this.mapDraft!.state.world.entry(this.mapDraft!.state.entryId).entities.records.length;
     let nextImpactSlot=0;
     const sweepBefore=(limit:number,presentation:{frames:AnimationFrame[];sounds:AnimationSound[]}=step)=>{
@@ -328,7 +349,7 @@ export class ChnaBattleSession{
         if(!p)throw new Error('Original periodic hit pose not seeded');
         const sourceSlot=poolBase+e.poolSlot;
         bank.runtime.allocateImpact(state,originalImpactAnimation(action,hit),sourceSlot,p,poolBase,occupied,presentation.frames,presentation.sounds);
-        const pose={...p,flags:((p.flags&~0x8000001c)|(target.flags&0x8000001c))>>>0};
+        const pose={...p,flags:((p.flags&~ORIGINAL_NUMERIC_FLAGS)|(target.flags&ORIGINAL_NUMERIC_FLAGS))>>>0};
         const q=applyOriginalHitReaction(pose,sourceSlot,action,hit,rng);
         Object.assign(p,q.actor);if(!q.actor.cursor)delete p.cursor;
         if(q.cancelDelay)delete target.delayUpdates;
@@ -352,15 +373,16 @@ export class ChnaBattleSession{
     for(const a of displayRoster){
       const p=state.actors.find(p=>p.slot===nativeCombatSlot(a));if(!p)continue;
       if(effectCommit)p.targetLocks=nativeEffectLocks(effectCommit.effects,a.key);
-      p.hp=a.hp;p.flags=((p.flags&~0x8000001c)|(a.flags&0x8000001c))>>>0;
+      p.hp=a.hp;p.flags=((p.flags&~ORIGINAL_NUMERIC_FLAGS)|(a.flags&ORIGINAL_NUMERIC_FLAGS))>>>0;
     }
+    if(bank.stanceEvents.length+stanceEvents.length>=100000)throw new Error('Original stance journal budget exceeded');
     if(bank.sounds.length+step.sounds.length>=100000)throw new Error('Original GF sound journal budget exceeded');
     if(bank.exitFrames.length+(state.exitFrames?.length??0)>=100000)throw new Error('Original exit frame budget exceeded');
     if(bank.impactEvents.length+(state.impactEvents?.length??0)>=100000)throw new Error('Original impact journal budget exceeded');
     if(bank.hitPoseEvents.length+(state.hitPoseEvents?.length??0)>=100000)throw new Error('Original hit pose journal budget exceeded');
     if(bank.videoFills.length+(state.videoFills?.length??0)>=100000)throw new Error('Original video fill journal budget exceeded');
     return {cursor,delays,exits,effectCommit,displayRoster,draft:this.worldRuntime!.withBattlePathPool(this.mapDraft!,state.pathPool!),
-      bank:{...bank,actors:state.actors,tint:state.tint,hitNumberInputs,hitBarInputs,statusIcons,idleUpdates:bank.idleUpdates+1,
+      bank:{...bank,actors:state.actors,tint:state.tint,mainClock:clock.after,stanceEvents:[...bank.stanceEvents,...stanceEvents],hitNumberInputs,hitBarInputs,statusIcons,idleUpdates:bank.idleUpdates+1,
       idleDraws:bank.idleDraws+step.frames.length,sounds:[...bank.sounds,...step.sounds],
       delayFrames:bank.delayFrames+delays.length,delayReturns:returns,
       exitFrames:[...bank.exitFrames,...(state.exitFrames??[])],exitEntryDraws:bank.exitEntryDraws+entryDraws,
@@ -531,6 +553,23 @@ export class ChnaBattleSession{
   cancelNativeAction(){
     const p=this.actionContinuation;this.actionContinuation=undefined;
     p?.steps.return(undefined as never);
+  }
+  /** Host confirmation of the original phase17 choice. */
+  chooseStance(stance:OriginalStance){
+    this.requireActionBoundary();
+    const bank=this.nativeFrames;
+    if(!bank)throw new Error('Original stance requires native battle clock');
+    let staged:BattleActionActor|undefined;
+    const action=this.engine.chooseNativeStance(stance,source=>{
+      const prior=bank.actors.find(p=>p.slot===nativeCombatSlot(source));
+      if(!prior)throw new Error('Original stance slot not bound');
+      const q=chooseOriginalStance(source,rebindOriginalIdleActor(prior,source,nativeEffectLocks(this.snapshot.statusEffects??[],source.key)),stance);
+      bank.runtime.validateIdleVariant(q.pose);
+      staged=q.pose;return q.actor;
+    });
+    this.nativeFrames={...bank,actors:bank.actors.map(a=>a.slot===staged!.slot?staged!:a)};
+    this.actionViews=[];
+    return action;
   }
   scriptedStock(id:number,target:string,skill:boolean,includePhase11=false){
     const q=this.phase15Transaction(includePhase11),action=this.engine.useSharedStock(this.items,id,target,skill,q.context);

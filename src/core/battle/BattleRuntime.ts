@@ -1,6 +1,7 @@
 import {supportsStatusClearHit,supportsPhysicalStatusHit} from './BattleStatus.js';
 import {resolveStockHitSequence} from './StockHitSequence.js';
 import {assertBattleEffectCapacity,planBattleEffectAllocation,type BattleStatusEffect,type BattleStatusEvent} from './BattleEffectPool.js';
+import {ORIGINAL_STANCE_MASK,type OriginalStance} from './OriginalStance.js';
 import {originalHitDisplayPending,type OriginalHitDisplayMode} from './OriginalHitDisplay.js';
 import type {NativeEffectTickCommit} from './OriginalEffectClock.js';
 import {iterateOriginalStock,drainOriginalAction,type OriginalActionBoundary,type OriginalStockResult,type Phase15EffectCommit,type Phase15StockContext,type Phase15StockExecution} from './Phase15Stock.js';
@@ -48,6 +49,7 @@ export interface SharedTickProjection{
 export interface BattleAction{
   source:string;target:string;targetDraw?:RandomDraw;result:HitResult;
   withdrawal?:WithdrawalTransition;
+  stance?:OriginalStance;
   nativeRetreat?:true;
   areaHits?:{target:string;result:HitResult}[];
   sharedSkillUse?:{skillId:number;name:string;actionId:number;mpBefore:number;mpAfter:number};
@@ -298,7 +300,7 @@ export class BattleRuntime{
   /** Draft the ordinary roster portion of the native main scan.
    * The appended type7 rows are scanned after these slots. Same
    * numeric owner and patch path as the committed tick. */
-  projectNativeTickRoster(delays:readonly NativeDelayUpdate[],exits:readonly NativeExitUpdate[]):{roster:RuntimeActor[];terminalDrain:boolean}{
+  projectNativeTickRoster(delays:readonly NativeDelayUpdate[],exits:readonly NativeExitUpdate[],advanceGauges=true):{roster:RuntimeActor[];terminalDrain:boolean}{
     const roster=structuredClone([...this.party,...this.enemies]);
     const terminalDrain=this.terminalDrainRequired();
     for(const d of delays){
@@ -312,7 +314,7 @@ export class BattleRuntime{
       if(x.done){a.entityType=3;a.withdrawn=true;delete a.nativeExit;}
       else a.nativeExit=x.kind;
     }
-    for(const a of roster)if(!terminalDrain&&alive(a)&&!a.delayUpdates)
+    for(const a of roster)if(advanceGauges&&!terminalDrain&&alive(a)&&!a.delayUpdates)
       a.gauge=advanceGauge(a.gauge,a.gaugeCap,a.gaugeRate);
     return {roster,terminalDrain};
   }
@@ -372,6 +374,23 @@ export class BattleRuntime{
       fall=(fall+1)%5;index=fall;
     }
     throw new Error('No eligible party target');
+  }
+  /** Phase17 confirmation: shared numerical commit of the
+   * validated GF transition, without an artificial hit or RNG draw. */
+  chooseNativeStance(stance:OriginalStance,prepare:(source:RuntimeActor)=>HitActor):BattleAction{
+    const ready=this.readyActors(),source=this.party.find(a=>a.key===ready.party);
+    if(!this.nativeHpDisplay||!source||source.flags&ORIGINAL_STANCE_MASK)
+      throw new Error('Original stance requires ready native party actor');
+    const actor=prepare(structuredClone(source));
+    const bit=stance==='defend'?0x40000:stance==='rest'?0x20000:0;
+    if(!bit||JSON.stringify(actor)!==JSON.stringify({...source,gauge:0,flags:(source.flags|bit)>>>0}))
+      throw new Error('Original stance changed unowned numeric registers');
+    Object.assign(source,actor);
+    const result:HitResult={source:{...source},target:{...source},counters:{...this.counters},random:[],
+      nextCursor:this.rng.cursor,power:0,afterDefense:0,afterResistance:0,amount:0,kind:'noop',doubled:false,lethal:false,
+      trace:['337BA phase17 stance confirmation, no hit or RNG']};
+    this.pending={source:source.key,target:source.key,result,stance};this.count++;
+    return structuredClone(this.pending);
   }
   attackParty(targetKey:string,context?:Phase15StockContext):BattleAction{
     return drainOriginalAction(this.attackPartySteps(targetKey,context));
@@ -797,7 +816,7 @@ export class BattleRuntime{
         delete a.delayUpdates;
       }
     }
-    if(source){this.counters.criticalCounter=(this.counters.criticalCounter+1)&255;this.partyCursor=(source.slot+1)%5;}
+    if(source){if(!this.pending.stance)this.counters.criticalCounter=(this.counters.criticalCounter+1)&255;this.partyCursor=(source.slot+1)%5;}
     if(!this.sharedOrdinary&&(this.sceneId===202&&this.encounterId===2||this.sceneId===222&&this.encounterId===4||this.ordinaryContact)){
       if(!source&&!this.pending.decision)this.replayable=false; // forced enemy attack is not original AI
       if(this.replayable){

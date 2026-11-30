@@ -11,7 +11,7 @@ import {OriginalAudioPlayer} from './OriginalAudioPlayer.js';
 import type {OriginalBattleVisualFrame} from '../core/battle/OriginalBattleView.js';
 import {animationAudioCue} from '../core/scene/OriginalAudio.js';
 
-const BUILD=137;
+const BUILD=138;
 const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const canvas=get<HTMLCanvasElement>('screen'),ctx=canvas.getContext('2d')!;
 const overlay=get('screen-dialogue'),actions=get('actions'),dialogue=get('dialogue'),board=get('battle-board'),
@@ -171,7 +171,7 @@ function renderBattleBoard(roster:RuntimeActor[],ready:string|undefined,native:b
    for(const a of roster.filter(a=>a.active&&a.side===side)){
      const card=document.createElement('div');card.className='combatant'+(a.key===ready?' ready':'')+(!alive(a)?' dead':'');
      const name=document.createElement('b');name.textContent=a.name||('角色 '+a.entityId);card.append(name);
-     const hp=document.createElement('small');hp.textContent='HP '+a.hp+'/'+a.maxHp+(a.flags&8&&a.shownHp!==a.hp?' → '+a.shownHp:'')+(a.mp===undefined?'':' · MP '+a.mp+'/'+a.maxMp)+(a.nativeExit?' · 退出中':a.delayUpdates?' · 迟滞':!alive(a)?' · 离场':'');
+     const hp=document.createElement('small');hp.textContent='HP '+a.hp+'/'+a.maxHp+(a.flags&8&&a.shownHp!==a.hp?' → '+a.shownHp:'')+(a.mp===undefined?'':' · MP '+a.mp+'/'+a.maxMp)+(a.nativeExit?' · 退出中':a.delayUpdates?' · 迟滞':!alive(a)?' · 离场':a.flags&0x40000?' · 防御':a.flags&0x20000?' · 休息':'');
      card.append(hp);
      for(const [value,max,cl] of [[a.hp,a.maxHp,'meter'],[a.gauge,a.gaugeCap,'meter gauge']] as const){
        const meter=document.createElement('div'),fill=document.createElement('span');
@@ -188,7 +188,7 @@ function describeAction(a:import('../core/battle/BattleRuntime.js').BattleAction
    battlePlayback=session!.drainBattleVisuals();playbackIndex=0;shownBattleFrame=undefined;
  }
  const v=session!.battle!.snapshot,actors=[...v.party,...v.enemies],name=(key:string)=>actors.find(x=>x.key===key)?.name||key;
- const label=a.sharedSkillUse?.name??a.partyItemUse?.name??a.stockUse?.name??(a.withdrawal?'撤退/迟滞':'攻击');
+ const label=a.stance?(a.stance==='defend'?'防御':'休息'):a.sharedSkillUse?.name??a.partyItemUse?.name??a.stockUse?.name??(a.withdrawal?'撤退/迟滞':'攻击');
  recentAction=name(a.source)+' · '+label+(a.result.kind==='damage'?' · 伤害 '+a.result.amount:a.result.kind==='heal'?' · 恢复 '+a.result.amount:a.result.kind==='miss'?' · 未命中':'');
 }
 /** Native action ownership stays in the engine between timer
@@ -331,6 +331,10 @@ function render(){
        setDialogue((source.name||'我方角色')+' 的回合');
        const choices=b.phase15StockChoices(true);
        updateActions('turn:'+v.actions+':'+v.ready.party+':'+manual+':'+b.nativeFramesEnabled+':'+JSON.stringify(choices),()=>{
+         if(b.nativeFramesEnabled){
+           actionButton('防御',()=>{describeAction(b.chooseStance('defend'),true);b.complete();});
+           actionButton('休息',()=>{describeAction(b.chooseStance('rest'),true);b.complete();});
+         }
          if(manual){
            for(const a of enemies){
              if(b.phase15Available)actionButton('原动作 · 攻击 '+a.entityId,()=>{if(b.nativeFramesEnabled)beginAction({kind:'attack',target:a.key});else{const q=b.scriptedAttack(a.key);describeAction(q);b.complete();}});

@@ -1,3 +1,4 @@
+import {ORIGINAL_NUMERIC_FLAGS} from './OriginalStance.js';
 import {originalHitBarInputs} from './OriginalBattleHud.js';
 import {originalHitNumberInputs} from './OriginalHitNumbers.js';
 import type {OriginalImpactSlot} from './OriginalImpact.js';
@@ -105,7 +106,7 @@ export function rebindOriginalIdleActor(previous:BattleActionActor,a:RuntimeActo
  // Numeric combat columns are authoritative; retain only the
  // animation/action register subset outside the numeric flag mask.
  q.hp=a.hp;q.maxHp=a.maxHp;q.type=a.entityType;
- q.flags=((q.flags&~0x8000001c)|(a.flags&0x8000001c))>>>0;
+ q.flags=((q.flags&~ORIGINAL_NUMERIC_FLAGS)|(a.flags&ORIGINAL_NUMERIC_FLAGS))>>>0;
  return q;
 }
 export interface OriginalActionBoundary{

@@ -9,7 +9,7 @@ import {applyOriginalHitReaction} from './OriginalHitReaction.js';
 import {originalImpactAnimation,type OriginalImpactPresentation} from './OriginalImpact.js';
 import {OriginalRandom} from './OriginalRandom.js';
 
-const NUMERIC_FLAGS=0x8000001c;
+import {ORIGINAL_NUMERIC_FLAGS as NUMERIC_FLAGS} from './OriginalStance.js';
 const HIT_MARKER=0x20000000;
 const profile=(s:BattleActionState,a:BattleActionActor)=>{
  const p=s.numeric?.profiles.find(x=>x.slot===a.slot);

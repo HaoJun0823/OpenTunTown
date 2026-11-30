@@ -2,6 +2,7 @@ import type {BattleEntryGeometry,BattleEvacuationReturn,EvacuatedActor} from '..
 import {BattleRuntime,alive,type BattleAction,type EnemyTurn,type BattlePartyInput,type NativeDelayUpdate,type NativeExitUpdate,type RuntimeActor} from '../battle/BattleRuntime.js';
 import type {BattleCatalog,EncounterDefinition} from '../battle/BattleCatalog.js';
 import type {ChapterScripts} from '../script/ChapterScripts.js';
+import {advanceOriginalStockMenu,groupOriginalStockRows,initialStockMenuCache,projectOriginalStockMenu,originalStockRowAt,originalStockTargetEligible,type StockMenuCache,type StockMenuInput,type OriginalStockMenuTables} from '../battle/OriginalStockMenu.js';
 import {openOriginalCommandMenu,advanceOriginalCommandMenu,originalCommandMenuHit,originalCommandMenuGlyphs,originalTargetAt,ORIGINAL_COMMANDS,type OriginalCommand,type OriginalCommandMenuState,type OriginalCommandMenuTables} from '../battle/OriginalCommandMenu.js';
 import {advanceOriginalIdleRegisters,originalMainScanClock,chooseOriginalStance,type OriginalIdleScanEvent} from '../battle/OriginalIdleRegisters.js';
 import {ORIGINAL_NUMERIC_FLAGS,type OriginalStance} from '../battle/OriginalStance.js';
@@ -50,7 +51,7 @@ export function readOrdinaryBattleRegisters(sm:Uint8Array):OrdinaryBattleRegiste
     runtimeFlags:w(0x5fdd9+4*i),persistentFlags:w(0x6d899+4*i),...(w(0x67499+4*i)?{statusGuard:w(0x67499+4*i)}:{})})),enemyGaugeCap:w(0x63619+5*4),hitDisplayMode:(sm[0x6ca22-SM_BASE]&0x40)?'bars':'numbers'};
 }
 export interface SharedBattleResources{catalog:BattleCatalog;items:ItemCatalog;registers:OrdinaryBattleRegisters;
-  partyBattleAnimations?:ReadonlyMap<number,number>;rowRaster?:OriginalBattleRowRaster;commandMenuTables?:OriginalCommandMenuTables}
+  partyBattleAnimations?:ReadonlyMap<number,number>;rowRaster?:OriginalBattleRowRaster;commandMenuTables?:OriginalCommandMenuTables;stockMenuTables?:OriginalStockMenuTables}
 export interface OrdinaryRestorePlan{
   sceneId:number;encounterId:number;party:ChnaPartyState;settlement:BattleSettlement;
   positions:number[];direction:number;capturedControl:number;
@@ -71,6 +72,9 @@ export class ChnaBattleSession{
   private readonly hitDisplayMode:OriginalHitDisplayMode;
   private readonly rowRaster?:OriginalBattleRowRaster;
   private readonly commandMenuTables?:OriginalCommandMenuTables;
+  private readonly stockMenuTables?:OriginalStockMenuTables;
+  private readonly stockCaches=new Map<string,StockMenuCache>();
+  private stockChoice?:{owner:string;skill:boolean;id:number};
   private commandMenu?:OriginalCommandMenuState;
   private commandChoice?:{owner:string;command:OriginalCommand};
   private readonly items:ItemCatalog;
@@ -116,7 +120,7 @@ export class ChnaBattleSession{
        state.randomCursor===undefined)throw new Error('Ordinary battle requires original scene, bound party, RNG and control registers');
     validateChnaParty(p);
     const e=state.world.entry(state.entryId),r=resources.registers;
-    this.hitDisplayMode=r.hitDisplayMode??'numbers';this.rowRaster=resources.rowRaster;this.commandMenuTables=resources.commandMenuTables;
+    this.hitDisplayMode=r.hitDisplayMode??'numbers';this.rowRaster=resources.rowRaster;this.commandMenuTables=resources.commandMenuTables;this.stockMenuTables=resources.stockMenuTables;
     if(r.slots.length!==5||r.enemyGaugeCap!==999||r.slots.some(s=>s.gaugeCap!==999||
       !Number.isSafeInteger(s.evadeWord)||s.evadeWord<0||s.evadeWord>0xffffffff||
       s.runtimeFlags!==0||s.persistentFlags!==0||s.statusGuard!==undefined&&![0,0x8000].includes(s.statusGuard)))
@@ -206,9 +210,9 @@ export class ChnaBattleSession{
   openCommandMenu(x:number,y:number){
     this.requireActionBoundary();const owner=this.snapshot.ready.party;
     if(!this.commandMenuAvailable||!owner)throw new Error('Original command menu requires ready native party');
-    this.commandMenu=openOriginalCommandMenu(owner,x,y);this.commandChoice=undefined;
+    this.commandMenu=openOriginalCommandMenu(owner,x,y);this.commandChoice=undefined;this.stockChoice=undefined;
   }
-  closeCommandMenu(){this.commandMenu=undefined;this.commandChoice=undefined;}
+  closeCommandMenu(){this.commandMenu=undefined;this.commandChoice=undefined;this.stockChoice=undefined;}
   private reconcileCommandOwner(){
     const owner=this.commandMenu?.owner??this.commandChoice?.owner;if(!owner)return;
     const s=this.snapshot;
@@ -227,18 +231,82 @@ export class ChnaBattleSession{
   selectCommandMenu(x:number,y:number){
     this.requireActionBoundary();const m=this.commandMenuSnapshot;if(!m)return undefined;
     const i=originalCommandMenuHit(m,x,y);if(i<0)return undefined;
-    this.commandChoice={owner:m.owner,command:ORIGINAL_COMMANDS[i]};this.commandMenu=undefined;
+    this.commandChoice={owner:m.owner,command:ORIGINAL_COMMANDS[i]};this.commandMenu=undefined;this.stockChoice=undefined;
     return this.commandChoice.command;
+  }
+  private stockMenuProjection(){
+    const command=this.selectedCommand,owner=this.snapshot.ready.party;
+    if(!owner||!this.stockMenuTables||!(command==='skill'||command==='item'))return undefined;
+    const skill=command==='skill',key=skill?'skill:'+owner:'item',
+      groups=groupOriginalStockRows(this.engine.originalStockMenuEntries(this.items,skill)),
+      cache=this.stockCaches.get(key)??initialStockMenuCache(skill?this.stockMenuTables.skillTab:this.stockMenuTables.itemTab);
+    const source=this.snapshot.party.find(a=>a.key===owner)!;
+    return {owner,skill,key,groups,cache,mp:source.mp};
+  }
+  get stockMenuSnapshot(){
+    const p=this.stockMenuProjection();if(!p)return undefined;
+    return structuredClone(projectOriginalStockMenu(p.owner,p.skill,p.cache,p.groups,p.mp,
+      this.stockChoice?.owner===p.owner&&this.stockChoice.skill===p.skill?this.stockChoice.id:undefined));
+  }
+  moveStockMenu(input:StockMenuInput){
+    this.requireActionBoundary();const p=this.stockMenuProjection();if(!p)return false;
+    this.stockCaches.set(p.key,advanceOriginalStockMenu(p.cache,p.groups,input));
+    this.stockChoice=undefined;return true;
+  }
+  /** Confirm a currently displayed usable row, retaining its
+   * ID, not an index into a stale browser target list. */
+  confirmStockMenu(){
+    this.requireActionBoundary();const view=this.stockMenuSnapshot;
+    if(!view)return false;
+    const e=view.rows[view.cursor.row];
+    if(!e||e.reason||!e.targets.length)return false;
+    this.stockChoice={owner:view.owner,skill:view.skill,id:e.id};return true;
+  }
+  cancelStockTarget(){this.requireActionBoundary();this.stockChoice=undefined;}
+  get stockTargetChoices(){
+    const view=this.stockMenuSnapshot,q=this.stockChoice;
+    if(!view||!q||view.owner!==q.owner||view.skill!==q.skill)return [];
+    const p=this.stockMenuProjection()!,e=p.groups.flat().find(e=>e.id===q.id);
+    return !e||e.reason?[]:e.targets.map(target=>({kind:'stock' as const,id:q.id,skill:q.skill,target}));
+  }
+  stockMenuClick(x:number,y:number){
+    this.requireActionBoundary();const view=this.stockMenuSnapshot;if(!view||view.chosenId!==undefined)return false;
+    if(y>=48&&y<64&&x>=104&&x<176)return this.moveStockMenu({kind:'tab',tab:Math.floor((x-104)/24) as 0|1|2});
+    const row=originalStockRowAt(x,y);if(row===undefined)return false;
+    if(row===view.cursor.row)return this.confirmStockMenu();
+    return this.moveStockMenu({kind:'row',row});
+  }
+  /** Revalidate ID, source and target against the shared owner
+   * at click time; no stock use is committed by the menu. */
+  stockIntent(target:string){
+    return this.stockTargetChoices.find(q=>q.target===target);
+  }
+  stockTargetAt(x:number,y:number){
+    const choices=this.stockTargetChoices,roster=[...this.snapshot.party,...this.snapshot.enemies],
+      selection=this.stockMenuSnapshot;
+    if(!selection||selection.chosenId===undefined)return undefined;
+    const entry=this.stockMenuProjection()!.groups.flat().find(e=>e.id===selection.chosenId);
+    if(!entry)return undefined;
+    const keys=new Set(choices.map(c=>c.target));
+    const candidates=roster.filter(a=>a.active&&!a.nativeExit&&originalStockTargetEligible(selection.owner,a,entry.actionFlags)&&
+      (keys.has(a.key)||keys.has(a.side==='party'?'ABCD':'FALL')));
+    const hit=this.targetAt(candidates,x,y);
+    if(!hit)return undefined;
+    const actor=roster.find(a=>a.key===hit)!;
+    return this.stockIntent(hit)??this.stockIntent(actor.side==='party'?'ABCD':'FALL');
   }
   /** Native physical selection geometry over actual GF extents.
    * Eligibility remains with the already-supported numeric action.
    * Party portrait row selection and unsupported action flags are
    * not fabricated by this path. */
   attackTargetAt(x:number,y:number){
-    if(this.selectedCommand!=='attack'||!this.rowRaster)return undefined;
-    const enemies=this.snapshot.enemies.filter(alive),view=this.battleVisualFrame;
-    if(!view)return undefined;
-    return originalTargetAt(enemies.flatMap(a=>{
+    if(this.selectedCommand!=='attack')return undefined;
+    return this.targetAt(this.snapshot.enemies.filter(alive),x,y);
+  }
+  private targetAt(actors:readonly RuntimeActor[],x:number,y:number){
+    if(!this.rowRaster)return undefined;
+    const view=this.battleVisualFrame;if(!view)return undefined;
+    return originalTargetAt(actors.flatMap(a=>{
       const p=view.actors.find(v=>v.slot===nativeCombatSlot(a));if(!p)return [];
       const f=this.rowRaster!.frameInfo(p.frame);
       return [{key:a.key,slot:p.slot,screenX:p.screenX,screenY:p.screenY,
@@ -295,6 +363,8 @@ export class ChnaBattleSession{
       if(source&&source.sourceSlot!==undefined)
         view.commandMenu=originalCommandMenuGlyphs(menu,this.commandMenuTables,this.originalParty.slots[source.sourceSlot].field6D871,this.encounter.partyDirection);
     }
+    const stock=this.stockMenuSnapshot;
+    if(stock&&stock.chosenId===undefined&&this.stockMenuTables)view.stockMenu={view:stock,tables:this.stockMenuTables};
     return view;
   }
   /** Consume only after a successful native action commit. */

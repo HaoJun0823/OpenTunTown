@@ -1,6 +1,7 @@
 import {supportsStatusClearHit,supportsPhysicalStatusHit} from './BattleStatus.js';
 import {resolveStockHitSequence} from './StockHitSequence.js';
 import {assertBattleEffectCapacity,planBattleEffectAllocation,type BattleStatusEffect,type BattleStatusEvent} from './BattleEffectPool.js';
+import {originalStockConfirmReason,originalStockTargetEligible,type StockMenuEntry} from './OriginalStockMenu.js';
 import {acquireOriginalTurns,cycleOriginalParty,initialOriginalTurnSelection,releaseOriginalTurn,NO_ORIGINAL_TURN,type OriginalTurnRow,type OriginalTurnSelection} from './OriginalTurnSelection.js';
 import {ORIGINAL_STANCE_MASK,type OriginalStance} from './OriginalStance.js';
 import {originalHitDisplayPending,type OriginalHitDisplayMode} from './OriginalHitDisplay.js';
@@ -460,6 +461,10 @@ export class BattleRuntime{
     if(!area&&(!target||!(revival?target.active&&target.entityType!==3&&!(target.flags&0x280000):alive(target))))
       throw new Error('Invalid original stock target');
     const count=this.inventory?.find(x=>x.id===id)?.count??0,mp=source.mp,cost=action.flags&65535;
+    if(this.nativeHpDisplay){
+      if(originalStockConfirmReason(action.flags,mp))throw new Error('Original stock confirmation gate rejected action');
+      if(!area&&!originalStockTargetEligible(source.key,target!,action.flags))throw new Error('Original 32BEF target rejected action');
+    }
     if(skill?(!source.skills?.includes(id)||mp===undefined||mp<cost):(!this.inventory||!count))
       throw new Error('Original skill or carried item unavailable');
     const bag=skill?undefined:exchangeInventory(this.inventory!,id,0);
@@ -479,7 +484,7 @@ export class BattleRuntime{
         let item,action;
         try{item=items.definition(id);action=this.catalog.action(item.fields[4]);}catch{continue;}
         if(!(action.animation===15||action.animation===11&&includePhase11)||!action.basePower)continue;
-        const keys=action.flags&0x10000000?[includePhase11&&action.animation===11&&action.flags&0x02000000?'ABCD':'FALL']:[...this.party,...this.enemies].filter(alive).map(a=>a.key);
+        const keys=action.flags&0x10000000?[includePhase11&&action.animation===11&&action.flags&0x02000000?'ABCD':'FALL']:[...this.party,...this.enemies].filter(a=>this.nativeHpDisplay?a.active&&a.entityType!==3:alive(a)).map(a=>a.key);
         for(const target of keys){
           try{this.prepareSharedStock(items,id,target,skill,includePhase11);}
           catch{continue;}
@@ -488,6 +493,26 @@ export class BattleRuntime{
       }
     }
     return choices;
+  }
+  /** Project the actual learned/owned row, including entries
+   * which the current bounded action owner cannot execute.
+   * No extra inventory, action or resource arithmetic owner. */
+  originalStockMenuEntries(items:ItemCatalog,skill:boolean):StockMenuEntry[]{
+    const source=this.party.find(a=>a.key===this.readyActors().party);
+    if(!source||!this.nativeHpDisplay)return [];
+    const ids=skill?source.skills??[]:(this.inventory??[]).map(x=>x.id);
+    const choices=this.phase15StockChoices(items,true).filter(c=>c.skill===skill);
+    const rows:StockMenuEntry[]=[];
+    for(const id of ids){
+      if(id===0)break;if(id===6)continue;
+      const item=items.definition(id),action=this.catalog.action(item.fields[4]),
+        count=skill?undefined:this.inventory?.find(x=>x.id===id)?.count??0;
+      const targets=choices.filter(c=>c.id===id).map(c=>c.target);
+      const reason=originalStockConfirmReason(action.flags,source.mp)??(!targets.length?'unsupported-or-no-target':undefined);
+      rows.push({id,name:item.name,rawName:item.rawName,description:item.description,itemFlags:item.fields[3],
+        actionId:action.id,actionFlags:action.flags,count,mpCost:skill?action.flags&65535:0,targets,reason});
+    }
+    return rows;
   }
   /** Shared atomic numeric/effect commit for both player and enemy
    * phase15 transactions. Validate all bindings before writing. */

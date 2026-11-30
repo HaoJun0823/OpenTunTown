@@ -1,3 +1,4 @@
+import type {StockMenuView,OriginalStockMenuTables} from './OriginalStockMenu.js';
 import type {OriginalCommandMenuGlyph} from './OriginalCommandMenu.js';
 import {originalStatusInputs,type OriginalHitBarInput,type OriginalStatusInput} from './OriginalBattleHud.js';
 import type {OriginalHitNumberInput} from './OriginalHitNumbers.js';
@@ -23,6 +24,7 @@ export interface OriginalBattleVisualFrame{
  /** Start of this preview's shared row-displacement cursor. */
  rowPhase?:number;
  commandMenu?:OriginalCommandMenuGlyph[];
+ stockMenu?:{view:StockMenuView;tables:OriginalStockMenuTables};
 }
 /** 12A86/12C37 draws ordinary rows first, and defers the
  * type12/20/17 rows. Type7, type3/8/9/13 are not sprite rows.

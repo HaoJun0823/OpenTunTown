@@ -56,6 +56,16 @@ import {insertSkillSlot} from '../.lsk-check/src/core/battle/SkillSlots.js';
 import {calculateEquipment} from '../.lsk-check/src/core/item/ItemCatalog.js';
 const bc=new BattleCatalog(read('ORC.EXE')),items=new ItemCatalog(read('MAPZ.EXE')),
  resources={catalog:bc,items,registers:readOrdinaryBattleRegisters(sm)};
+import {readOriginalCommandMenuTables} from '../.lsk-check/src/core/battle/OriginalCommandMenu.js';
+import {readOriginalStockMenuTables} from '../.lsk-check/src/core/battle/OriginalStockMenu.js';
+import {readOriginalRowDisplacement} from '../.lsk-check/src/core/graphics/OriginalRowDisplacement.js';
+const viaMenu=process.argv.includes('--menu-141');
+if(viaMenu){
+ const exe=read('TunTown.EXE');
+ resources.commandMenuTables=readOriginalCommandMenuTables(exe);
+ resources.stockMenuTables=readOriginalStockMenuTables(exe);
+ resources.rowRaster={wave:readOriginalRowDisplacement(exe),frameInfo:validateFrame};
+}
 import {readPartyBattleAnimations} from '../.lsk-check/src/core/battle/PartyBattleAnimations.js';
 resources.partyBattleAnimations=readPartyBattleAnimations(read('TunTown.EXE'));
 function session(f,party=partySeed,initial=createScriptState(1000)){
@@ -138,12 +148,29 @@ function combat(m,{weakSlot,reviveItem}={}){
     assert.throws(()=>b.scriptedStock(331,weak.key,false,true),/Invalid original stock target/);
     assert.throws(()=>b.scriptedStock(reviveItem,'P1',false,true),/Invalid original stock target/);
     assert.deepEqual(b.snapshot,original);
-    a=b.scriptedStock(reviveItem,weak.key,false,true);
+    if(viaMenu){
+     assert(b.phase15StockChoices(true).some(c=>c.id===reviveItem&&c.target===weak.key));
+     assert(!b.phase15StockChoices(true).some(c=>c.id===331&&c.target===weak.key));
+     b.openCommandMenu(148,88);for(let i=0;i<6;i++)b.advanceCommandMenu();
+     assert.equal(b.selectCommandMenu(184,100),'item');
+     b.moveStockMenu({kind:'tab',tab:0});
+     const row=b.stockMenuSnapshot.rows.findIndex(e=>e?.id===reviveItem);
+     assert(row>=0);b.moveStockMenu({kind:'row',row});assert(b.confirmStockMenu());
+     const intent=b.stockIntent(weak.key);assert(intent);
+     assert.deepEqual(b.snapshot,original);
+     b.beginNativeAction(intent);
+     for(let i=0;i<4098;i++){
+       const q=b.stepNativeAction();
+       if(q.kind==='finished'){assert.equal(q.turn.kind,'action');a=q.turn.action;break;}
+       assert.deepEqual(b.snapshot,original);
+     }
+     assert(a,'Menu revival continuation did not terminate');
+    }else a=b.scriptedStock(reviveItem,weak.key,false,true);
     assert.equal(a.result.kind,'heal');assert.equal(a.result.revived,true);
     assert.equal(a.result.target.flags&4,0);assert.equal(a.result.target.gauge,0);
     assert.equal(a.result.target.hp,Math.min(weak.maxHp,a.result.amount));
     revival={item:reviveItem,action:a.partyItemUse.actionId,source:numeric(src),before:numeric(weak),amount:a.result.amount,
-      hp:a.result.target.hp,random:a.result.random,stock:a.partyItemUse,bandageRejected:true,emptySlotRejected:true};
+      hp:a.result.target.hp,random:a.result.random,stock:a.partyItemUse,bandageRejected:true,emptySlotRejected:true,viaMenu};
    }else a=b.scriptedAttack(target.key);
   }else if(s.ready.enemy){
    const q=b.scriptedEnemy(true,true);assert.equal(q.kind,'action',q.blocked?.reason);a=q.action;

@@ -11,7 +11,7 @@ import {OriginalAudioPlayer} from './OriginalAudioPlayer.js';
 import type {OriginalBattleVisualFrame} from '../core/battle/OriginalBattleView.js';
 import {animationAudioCue} from '../core/scene/OriginalAudio.js';
 
-const BUILD=140;
+const BUILD=141;
 const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const canvas=get<HTMLCanvasElement>('screen'),ctx=canvas.getContext('2d')!;
 const overlay=get('screen-dialogue'),actions=get('actions'),dialogue=get('dialogue'),board=get('battle-board'),
@@ -333,12 +333,43 @@ function render(){
        setDialogue(v.outcome===2?'战斗胜利！':'战斗结束 · 我方败北');
        updateActions('result:'+v.outcome+':'+manual,()=>actionButton(manual?'执行原战果续演':'继续冒险',()=>session!.resumeBattle(),true));
      }else if(v.ready.party){
-       const menu=b.commandMenuSnapshot,command=b.selectedCommand;
+       const menu=b.commandMenuSnapshot,command=b.selectedCommand,stock=b.stockMenuSnapshot;
        const enemies=v.enemies.filter(alive),source=v.party.find(a=>a.key===v.ready.party)!;
-       const prompt=menu?'选择原版战斗图标（上攻击、左技能、右道具、下防御/休息）':
+       const prompt=stock?(stock.chosenId!==undefined?'选择有效目标':'原版六行列表 · 选择条目后确认'):menu?'选择原版战斗图标（上攻击、左技能、右道具、下防御/休息）':
          command==='attack'?'点击画面中的敌人，或使用下方攻击按钮':
          command==='skill'?'选择技能':command==='item'?'选择道具':command==='stance'?'选择防御或休息':'';
        setDialogue((source.name||'我方角色')+' 的回合'+(prompt?' · '+prompt:''));
+       if(stock){
+         const label=(key:string)=>key==='FALL'?'全体敌方':key==='ABCD'?'全体我方':roster.find(a=>a.key===key)?.name||key;
+         const targets=b.stockTargetChoices;
+         updateActions('stock:'+JSON.stringify(stock)+':'+JSON.stringify(targets),()=>{
+           actionButton('返回行动选择',()=>b.closeCommandMenu());
+           if(stock.chosenId!==undefined){
+             actionButton('返回列表',()=>b.cancelStockTarget());
+             if(!targets.length){const m=document.createElement('span');m.textContent='当前无有效目标，请返回列表';actions.append(m);}
+             for(const q of targets)actionButton(label(q.target),()=>{const intent=b.stockIntent(q.target);if(intent)beginAction(intent);},true);
+             return;
+           }
+           const list=document.createElement('div');list.className='stock-list';actions.append(list);
+           const tabs=document.createElement('div');tabs.className='stock-tabs';list.append(tabs);
+           for(const [tab,label] of [[0,'道具'],[1,'技能'],[2,'其他']] as const){
+             const button=document.createElement('button');button.textContent=label;button.className=stock.tab===tab?'primary':'';
+             button.onclick=()=>perform('原列表分类 '+tab,()=>b.moveStockMenu({kind:'tab',tab}));tabs.append(button);
+           }
+           const rows=document.createElement('div');rows.className='stock-rows';list.append(rows);
+           stock.rows.forEach((r,i)=>{
+             const button=document.createElement('button');button.className=stock.cursor.row===i?'primary':'';
+             const why=r?.reason==='mp-insufficient'?' · MP不足':r?.reason==='battle-disabled'?' · 战斗不可用':r?.reason?' · 未支持或无有效目标':'';
+             button.textContent=r?r.name+(stock.skill?' · MP '+r.mpCost:' ×'+(r.count??0))+why:'—';
+             button.onclick=()=>perform('原列表行 '+i,()=>b.moveStockMenu({kind:'row',row:i}));rows.append(button);
+           });
+           const selected=stock.rows[stock.cursor.row];
+           const details=document.createElement('small');details.textContent=selected?.description??'空条目';list.append(details);
+           actionButton('↑',()=>b.moveStockMenu({kind:'up'}),false,!stock.canUp);
+           actionButton('↓',()=>b.moveStockMenu({kind:'down'}),false,!stock.canDown);
+           actionButton('确认条目',()=>b.confirmStockMenu(),true,!selected||!!selected.reason||!selected.targets.length);
+         });
+       }else{
        const choices=b.phase15StockChoices(true).filter(c=>command==='skill'?c.skill:command==='item'?!c.skill:true);
        const canCycle=b.canCyclePartySelection;
        updateActions('turn:'+v.actions+':'+v.ready.party+':'+manual+':'+b.nativeFramesEnabled+':'+canCycle+':'+!!menu+':'+command+':'+JSON.stringify(enemies.map(a=>a.key))+':'+JSON.stringify(choices),()=>{
@@ -378,6 +409,7 @@ function render(){
            }
          }
        });
+       }
      }else if(v.ready.enemy){
        setDialogue('敌方行动中…');
        updateActions('enemy:'+v.actions+':'+manual,()=>{
@@ -505,7 +537,7 @@ function reportData(){
    world:w?{scene:w.entryId,leader:w.leader,camera:w.chnaCamera,randomCursor:w.randomCursor,globals:w.globals,
      pendingScript:w.pendingScript,party:w.chnaParty}:undefined,
    script:s?.displayScript,battle:b?{encounter:b.encounterId,ticks:b.ticks,actions:b.actions,outcome:b.outcome,
-     ready:b.ready,selection:b.selection,activeSelection,commandMenu:s?.battle?.commandMenuSnapshot,selectedCommand:s?.battle?.selectedCommand,blocked:b.blocked,party:b.party,enemies:b.enemies,statusEffects:b.statusEffects,rngCursor:b.rngCursor}:undefined,
+     ready:b.ready,selection:b.selection,activeSelection,commandMenu:s?.battle?.commandMenuSnapshot,selectedCommand:s?.battle?.selectedCommand,stockMenu:s?.battle?.stockMenuSnapshot,blocked:b.blocked,party:b.party,enemies:b.enemies,statusEffects:b.statusEffects,rngCursor:b.rngCursor}:undefined,
    notice:'Diagnostic report only. Not a loadable save or a copy of the original installation.'};
 }
 get('report').onclick=()=>{
@@ -555,6 +587,11 @@ canvas.addEventListener('click',e=>{
    if(session!.fieldInputReady)perform('左键 '+x+','+y,()=>session!.interact(x,y));
  }else if(session!.battle?.commandMenuSnapshot){
    perform('原菜单图标 '+x+','+y,()=>session!.battle!.selectCommandMenu(x,y));
+ }else if(session!.battle?.stockMenuSnapshot){
+   const b=session!.battle,stock=b.stockMenuSnapshot!;
+   if(stock.chosenId!==undefined){
+     const intent=b.stockTargetAt(x,y);if(intent)perform('原列表目标 '+intent.target,()=>beginAction(intent));
+   }else perform('原列表点击 '+x+','+y,()=>b.stockMenuClick(x,y));
  }else if(session!.battle?.selectedCommand==='attack'){
    const target=session!.battle.attackTargetAt(x,y);
    if(target)perform('原菜单目标 '+target,()=>beginAction({kind:'attack',target}));
@@ -565,7 +602,8 @@ canvas.addEventListener('contextmenu',e=>{
  const {x,y}=nativePointer(e),b=session!.battle;
  if(b?.commandMenuAvailable&&b.snapshot.ready.party){
    perform('战斗菜单 '+x+','+y,()=>{
-     if(b.commandMenuSnapshot||b.selectedCommand)b.closeCommandMenu();
+     if(b.stockMenuSnapshot?.chosenId!==undefined)b.cancelStockTarget();
+     else if(b.commandMenuSnapshot||b.selectedCommand)b.closeCommandMenu();
      else b.openCommandMenu(x,y);
    });
  }else if(session!.fieldInputReady)perform('右键 '+x+','+y,()=>session!.mouseMove(x,y));
@@ -602,13 +640,27 @@ window.addEventListener('keydown',e=>{
  if(!session||busy||e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.key==='Escape'){
    if(canInput()&&(session.battle?.commandMenuSnapshot||session.battle?.selectedCommand)){
-     e.preventDefault();perform('取消原菜单',()=>session!.battle!.closeCommandMenu());return;
+     e.preventDefault();perform('取消原菜单',()=>{
+       const b=session!.battle!;
+       if(b.stockMenuSnapshot?.chosenId!==undefined)b.cancelStockTarget();else b.closeCommandMenu();
+     });return;
    }
    if(document.fullscreenElement)return;e.preventDefault();get('pause').click();return;
  }
  if(e.target instanceof HTMLSelectElement||e.target instanceof HTMLInputElement||e.target instanceof HTMLButtonElement)return;
  if(!canInput())return;
  if(session.phase==='menu'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(!e.repeat){audio.unlock();perform('开始游戏',()=>session!.selectTitle(0));}return;}
+ const stock=session.battle?.stockMenuSnapshot;
+ if(stock&&stock.chosenId===undefined){
+   const b=session.battle!;
+   if(e.key==='ArrowUp'||e.key==='ArrowDown'){
+     e.preventDefault();perform('原列表方向',()=>b.moveStockMenu({kind:e.key==='ArrowUp'?'up':'down'}));return;
+   }
+   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+     e.preventDefault();perform('原列表分类',()=>b.moveStockMenu({kind:'tab',tab:Math.max(0,Math.min(2,stock.tab+(e.key==='ArrowLeft'?-1:1))) as 0|1|2}));return;
+   }
+   if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)perform('确认原列表条目',()=>b.confirmStockMenu());return;}
+ }
  if((e.key==='Enter'||e.key===' ')&&session.phase!=='field'){
    if(!e.repeat&&advanceInput())e.preventDefault();return;
  }

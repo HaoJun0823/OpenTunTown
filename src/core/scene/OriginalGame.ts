@@ -27,6 +27,7 @@ import {LskArchive} from '../resource/LskArchive.js';
 import {WaveArchive} from '../resource/WaveArchive.js';
 import {XmiArchive} from '../resource/XmiArchive.js';
 import {animationAudioCue,originalAudioCue,type OriginalAudioCue} from './OriginalAudio.js';
+import {readOriginalStockMenuTables} from '../battle/OriginalStockMenu.js';
 import {readOriginalCommandMenuTables} from '../battle/OriginalCommandMenu.js';
 import {readOriginalRowDisplacement,type OriginalRowDisplacement} from '../graphics/OriginalRowDisplacement.js';
 import {decodeOriginalMenuSprites} from '../graphics/OriginalMenuSprites.js';
@@ -104,7 +105,7 @@ export class OriginalGameResources{
       sampleInfo:id=>{if(!waves)throw new Error('Original WAV.LSK required');return waves.sample(id).info;},
       recruitment:(id,override)=>recruitment.profile(id,override)});
     this.battleResources={catalog:new BattleCatalog(orc),items,registers:readOrdinaryBattleRegisters(this.initial),partyBattleAnimations:readPartyBattleAnimations(exe),
-      rowRaster:{wave:this.rowDisplacement,frameInfo:f=>this.frame(f.spriteId,f.frameIndex)},commandMenuTables:readOriginalCommandMenuTables(exe)};
+      rowRaster:{wave:this.rowDisplacement,frameInfo:f=>this.frame(f.spriteId,f.frameIndex)},commandMenuTables:readOriginalCommandMenuTables(exe),stockMenuTables:readOriginalStockMenuTables(exe)};
     for(let i=0;i<=16;i++){const n=chapterFilename(i);if(files.has(n))this.chapters.set(i,new ChapterScripts(this.require(n)));}
     if(!this.chapters.has(1))throw new Error('Original CHNA1.EXE required');
   }

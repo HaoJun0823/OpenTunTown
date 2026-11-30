@@ -1,6 +1,8 @@
 import type {OriginalGameResources} from './OriginalGame.js';
 import type {MapwWorldState} from './MapwWorldRuntime.js';
 import {originalSpriteMode,blitOriginalSprite} from '../graphics/OriginalSpriteRaster.js';
+import {originalPanelIndex,originalStockMenuGlyphs} from '../battle/OriginalStockMenu.js';
+import {readDialogue} from '../script/ChapterScripts.js';
 import {originalHitBarGlyphs,originalStatusGlyphs} from '../battle/OriginalBattleHud.js';
 import {originalHitGlyphs} from '../battle/OriginalHitNumbers.js';
 import {orderBattleVisualActors,originalBattleSpriteOrigin,type OriginalBattleVisualFrame} from '../battle/OriginalBattleView.js';
@@ -75,7 +77,7 @@ export function renderOriginalBattleFrame(resources:OriginalGameResources,s:Mapw
   const v={x:view.camera.x*8,y:view.camera.y*8,width:320,height:200};
   const palette=Uint8Array.from(view.palette?.current??s.chnaPalette?.current??map.tiles.palette6);
   const rasterModes:Record<string,number>={},partial:string[]=[];
-  let mappedPixels=0,hitGlyphs=0,barGlyphs=0,statusGlyphs=0,commandGlyphs=0,rowPhase=view.rowPhase;
+  let mappedPixels=0,hitGlyphs=0,barGlyphs=0,statusGlyphs=0,commandGlyphs=0,stockGlyphs=0,stockNames=0,rowPhase=view.rowPhase;
   const menu=resources.menuSprites;
   const missing=(reason:string)=>{if(!partial.includes(reason))partial.push(reason);};
   const menuGlyph=(pixels:Uint8Array,g:{frameIndex:number;x:number;y:number;right?:number})=>{
@@ -122,5 +124,26 @@ export function renderOriginalBattleFrame(resources:OriginalGameResources,s:Mapw
     blitIndexedFrame(indexed,320,200,f,g.x,g.y,map.lookup.subarray(0,256),!!g.flipX&&f.format==='MT');
     commandGlyphs++;
   }
-  return {rgba:movieRgba(indexed,palette),mode:'battle' as const,drawn:view.actors.length,unprepared:0,rasterModes,mappedPixels,hitGlyphs,barGlyphs,statusGlyphs,commandGlyphs,rowPhaseAfter:rowPhase,partial};
+  if(view.stockMenu){
+    const {view:stock,tables}=view.stockMenu;
+    const upper=tables.colors[stock.tab];
+    for(let y=44;y<172;y++)for(let x=96;x<224;x++){
+      const i=y*320+x;indexed[i]=originalPanelIndex(indexed[i],palette,upper);
+    }
+    const glyphs=originalStockMenuGlyphs(stock,tables);
+    for(const g of glyphs)if(!g.foreground&&menuGlyph(indexed,g))stockGlyphs++;
+    for(let i=0;i<stock.rows.length;i++){
+      const row=stock.rows[i];if(!row||!row.rawName.length)continue;
+      if(!resources.chainFont){missing('Original stock menu CHAIN.DSK missing');break;}
+      const name=readDialogue(Uint8Array.from([...row.rawName,36,36]),0);
+      const color=row.reason==='mp-insufficient'?[67,70]:!(row.actionFlags&0x80000000)?[23,21]:[49,129];
+      // 3178C names at x104 / y68+16i. Native number draw
+      // remains in the menu bank; host-only unsupported actions
+      // are explained in the accessible list, not fake DOS flags.
+      const glyphs=projectActorCaption({dx:0,dy:0,text:name},104,68+i*16,{ink:color[0],shadow:color[1],plain:false});
+      blitActorCaption(indexed,320,200,resources.chainFont,glyphs);stockNames++;
+    }
+    for(const g of glyphs)if(g.foreground&&menuGlyph(indexed,g))stockGlyphs++;
+  }
+  return {rgba:movieRgba(indexed,palette),mode:'battle' as const,drawn:view.actors.length,unprepared:0,rasterModes,mappedPixels,hitGlyphs,barGlyphs,statusGlyphs,commandGlyphs,stockGlyphs,stockNames,rowPhaseAfter:rowPhase,partial};
 }

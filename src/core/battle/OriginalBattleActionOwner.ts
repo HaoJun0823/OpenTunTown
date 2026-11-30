@@ -5,6 +5,7 @@ import {resolveStockHitSequence} from './StockHitSequence.js';
 import {planBattleEffectAllocation,seedNativeEffect} from './BattleEffectPool.js';
 import {syncOriginalEffectSlots} from './OriginalCombatSlots.js';
 import {supportsStockHit,resolvePreparedPhysicalHit,type HitActor} from './PhysicalHit.js';
+import {applyOriginalHitReaction} from './OriginalHitReaction.js';
 import {OriginalRandom} from './OriginalRandom.js';
 
 const NUMERIC_FLAGS=0x8000001c;
@@ -134,14 +135,26 @@ export class OriginalBattleActionOwner{
    const formation=(caster:ReturnType<typeof toNumeric>,t:ReturnType<typeof toNumeric>,draft:ReturnType<typeof toNumeric>[])=>({
      sourceProtected:caster.formationBack&&liveFront(caster.slot,draft),
      targetProtected:t.formationBack&&liveFront(t.slot,draft)});
+   const poseHit=(index:number,result:import('./PhysicalHit.js').HitResult,rng:OriginalRandom)=>{
+     if(!s.nativeHitReactions)return;
+     const target=actor(s,targets[index]);
+     const pose={...target,flags:((target.flags&~NUMERIC_FLAGS)|(result.target.flags&NUMERIC_FLAGS))>>>0};
+     const q=applyOriginalHitReaction(pose,a.slot,normalized,result,rng);
+     Object.assign(target,q.actor);
+     if(!q.actor.cursor)delete target.cursor;
+     if(q.cancelDelay)(s.cancelledDelaySlots??=[]).push(target.slot);
+     (s.hitPoseEvents??=[]).push(...q.events);
+     if(result.lethal)(s.videoFills??=[]).push({slot:target.slot,index:15,bytes:64000});
+   };
    const q=physical?(()=>{
      if(area||targets.length!==1||n.hits.length)throw new Error('Original physical action requires one FA hit');
      const caster=toNumeric(a.slot),target=toNumeric(targets[0]);
      const result=resolvePreparedPhysicalHit(caster,target,normalized,rng,n.counters,physical,formation(caster,target,[target]),true);
      a.actionBits=(a.actionBits&0xefffffff)>>>0;
-     return {source:result.source,targets:[result.target],hits:[{index:0,result}],random:rng.fork(result.nextCursor),counters:result.counters};
+     const next=rng.fork(result.nextCursor);poseHit(0,result,next);
+     return {source:result.source,targets:[result.target],hits:[{index:0,result}],random:next,counters:result.counters};
    })():resolveStockHitSequence(toNumeric(a.slot),targets.map(toNumeric),normalized,rng,n.counters,()=>true,
-     (caster,t,draft)=>formation(caster,t,[...draft]));
+     (caster,t,draft)=>formation(caster,t,[...draft]),true,poseHit);
    const sync=(slot:number,value:HitActor)=>{
      const t=actor(s,slot),p=profile(s,t);
      // Preserve actual animation/phase/lock bits, update only the

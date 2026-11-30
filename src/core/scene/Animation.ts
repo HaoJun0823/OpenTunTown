@@ -12,7 +12,9 @@ export interface AnimationCursor{
 }
 export type BattleTintRegisters=[number,number,number,number,number,number];
 export interface BattleAnimationRegisters{phaseWord:number;movementWord:number;tint?:BattleTintRegisters;renderFlags?:number;
-  linkedScreen?:{axis:'x'|'y';copyTarget:boolean}[];videoFills?:number[]}
+  linkedScreen?:{axis:'x'|'y';copyTarget:boolean}[];videoFills?:number[];
+  /** 10A59 pending F159; FFFF restores it in the same draw. */
+  savedAnimation?:number;restoredAnimation?:number}
 export interface AnimationStep{cursor:AnimationCursor;sounds:AnimationSound[];skippedBattleWords:number[];commands:number[];battleRegisters?:BattleAnimationRegisters}
 /** 31E42: AL reload, AH remaining, upper word battle phase. */
 export function battleAnimationGate(word:number):{word:number;ready:boolean}{
@@ -153,7 +155,7 @@ export class AnimationCatalog{
    * The caller supplies the already-resolved health variant 2/7.
    * No guessed pending GF switch, linked screen writes or sound mixing. */
   battleStep(id:number,variant:number,direction:number,initial:AnimationFrame,registers:BattleAnimationRegisters,
-    previous?:AnimationCursor):AnimationStep{
+    previous?:AnimationCursor,normalizeRestoredVariant?:(id:number,variant:number)=>number):AnimationStep{
     if(!Number.isInteger(id)||id<1||id>65535||!(id&0x7fff)||!Number.isInteger(variant)||variant<0||variant>255||![0,2,4,6].includes(direction))
       throw new Error('Invalid native battle GF selector');
     battleAnimationGate(registers.phaseWord);
@@ -166,8 +168,9 @@ export class AnimationCatalog{
       if(p<0||p+2>v.byteLength)throw new Error('Original battle GF descriptor outside data');
       return p;
     };
-    const r={phaseWord:registers.phaseWord,movementWord:registers.movementWord,
+    const r:BattleAnimationRegisters={phaseWord:registers.phaseWord,movementWord:registers.movementWord,
       ...(registers.tint?{tint:registers.tint.slice() as BattleTintRegisters}:{})};
+    const resolve=(id:number,variant:number,r:BattleAnimationRegisters)=>{
     let p=address(id&0x7fff);
     if(v.getUint16(p,true)===0x4647){
       // Ordinary actors often have eleven entries; equipment
@@ -193,10 +196,27 @@ export class AnimationCatalog{
       throw new Error('Unreviewed original battle GF descriptor prefix');
     const start=v.getUint32(p+2*direction,true);
     if(start+2>v.byteLength)throw new Error('Original battle GF frame pointer outside data');
+    return start;
+    };
+    if(registers.savedAnimation!==undefined){
+      if(!Number.isInteger(registers.savedAnimation)||registers.savedAnimation<0||registers.savedAnimation>0xffffffff)
+        throw new Error('Invalid original saved animation word');
+      r.savedAnimation=registers.savedAnimation;
+    }
+    const start=resolve(id,variant,r);
     const relative=previous&&previous.id===id&&previous.direction===direction?((previous.nextOffset-previous.start)<<16)>>16:0;
     const cursor:AnimationCursor={id,direction,party:false,start,nextOffset:start+relative,
       frame:{...initial},steps:previous?.steps??0,flags:0,cycleEnd:false};
-    return this.step(cursor,r);
+    return this.step(cursor,r,(word,regs,prior)=>{
+      const nextId=word&65535,rawVariant=word>>>16;
+      if(!nextId||!(nextId&0x7fff)||rawVariant>255)throw new Error('Invalid restored native GF selector');
+      // 1CBD9 re-evaluates 2/7 from HP in the same draw, after
+      // FFFF changes F159 and jumps back to 1C77F.
+      const nextVariant=normalizeRestoredVariant?.(nextId,rawVariant)??rawVariant;
+      const nextStart=resolve(nextId,nextVariant,regs);
+      regs.savedAnimation=0;regs.restoredAnimation=(nextId|(nextVariant<<16))>>>0;
+      return {...prior,id:nextId,start:nextStart,nextOffset:nextStart};
+    });
   }
   begin(id:number,direction:number,initial:AnimationFrame,party=false):AnimationStep{
     return this.step(this.startCursor(id,direction,initial,party));
@@ -232,7 +252,7 @@ export class AnimationCatalog{
     }
     throw new Error('Saved animation cursor is not a supported image boundary');
   }
-  step(previous:AnimationCursor,battle?:BattleAnimationRegisters):AnimationStep{
+  step(previous:AnimationCursor,battle?:BattleAnimationRegisters,restart?:(word:number,regs:BattleAnimationRegisters,prior:AnimationCursor)=>AnimationCursor):AnimationStep{
     const v=this.v,frame={...previous.frame};
     const sounds:AnimationSound[]=[],skippedBattleWords:number[]=[],commands:number[]=[];
     let p=previous.nextOffset,flags=previous.flags,cycleEnd=false;const regs=battle?{...battle}:undefined;
@@ -255,7 +275,13 @@ export class AnimationCatalog{
         }else skippedBattleWords.push(word,value);
         p+=4;continue;
       }
-      if(word===0xffff){p=previous.start;continue;}
+      if(word===0xffff){
+        if(regs?.savedAnimation){
+          if(!restart)throw new Error('Original FFFF saved animation needs descriptor owner');
+          previous=restart(regs.savedAnimation,regs,previous);
+        }
+        p=previous.start;continue;
+      }
       if(word===0xefff){p=v.getUint32(p+2,true);continue;}
       if(!previous.party&&word===0xfa){flags=(flags|0x20000000)>>>0;p+=2;continue;}
       if(regs&&word===0xf6){

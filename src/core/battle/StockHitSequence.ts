@@ -9,7 +9,7 @@ import {OriginalRandom} from './OriginalRandom.js';
 export function resolveStockHitSequence<T extends HitActor>(
  source:T,targets:readonly T[],action:ActionDefinition,random:OriginalRandom,counters:HitCounters,
  eligible:(target:T)=>boolean,formation:(source:T,target:T,targets:readonly T[])=>HitFormation|undefined,
- sharedRules=true
+ sharedRules=true,afterHit?:(index:number,result:HitResult,rng:OriginalRandom)=>void
 ):{source:T;targets:T[];hits:{index:number;result:HitResult}[];random:OriginalRandom;counters:HitCounters}{
  const caster={...source},draft=targets.map(t=>({...t})),rng=random.fork();
  let c={...counters};
@@ -24,7 +24,7 @@ export function resolveStockHitSequence<T extends HitActor>(
    }
    if(rng.cursor!==result.nextCursor)throw new Error('Original stock hit cursor mismatch');
    c={...result.counters};Object.assign(caster,result.source);Object.assign(target,result.target);
-   hits.push({index,result});
+   hits.push({index,result});afterHit?.(index,result,rng);
  }
  return {source:caster,targets:draft,hits,random:rng,counters:c};
 }

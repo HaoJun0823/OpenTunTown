@@ -1,5 +1,5 @@
 import {nativeEffectPhase,type BattleStatusEffect,type BattleStatusEvent,type EffectStats,type NativeEffectRegisters} from './BattleEffectPool.js';
-import {newHitActor,resolveStockHit,settleHit,type HitCounters} from './PhysicalHit.js';
+import {newHitActor,resolveStockHit,settleHit,type HitCounters,type HitResult} from './PhysicalHit.js';
 import type {ActionDefinition} from './BattleCatalog.js';
 import type {OriginalRandom} from './OriginalRandom.js';
 import type {RuntimeActor} from './BattleRuntime.js';
@@ -27,7 +27,8 @@ export function planOriginalEffectTick(source:readonly RuntimeActor[],existing:r
  random:OriginalRandom,counters:HitCounters,tick:number,base:(key:string)=>EffectStats,
  pose:(key:string)=>NativeEffectTargetPose|undefined,
  draw:(registers:NativeEffectRegisters)=>{registers:NativeEffectRegisters;frames:AnimationFrame[];sounds:AnimationSound[]},
- partyDirection:number,enemyDirection:number):NativeEffectTickResult{
+ partyDirection:number,enemyDirection:number,
+ onPulse?:(target:RuntimeActor,result:HitResult,action:ActionDefinition,effect:BattleStatusEffect<string>,rng:OriginalRandom)=>void):NativeEffectTickResult{
  const roster=structuredClone([...source]),effects=structuredClone([...existing]).sort((a,b)=>a.poolSlot-b.poolSlot);
  const events:BattleStatusEvent<string>[]=[],frames:AnimationFrame[]=[],sounds:AnimationSound[]=[];
  let rng=random.fork(),counts={...counters};
@@ -90,6 +91,7 @@ export function planOriginalEffectTick(source:readonly RuntimeActor[],existing:r
      if(target.hpDisplayWord!==undefined)Object.assign(target,result.target);
      else{Object.assign(target,settleHit(result.target));target.flags=(target.flags&~0x10)>>>0;}
      rng=rng.fork(result.nextCursor);counts={...result.counters};
+     onPulse?.(target,result,action,e,rng);
      events.push({kind:'pulse',tick,poolSlot:e.poolSlot,target:e.target,effectKind:e.kind,remaining:e.remaining,result});
      e.elapsed=0;
    }

@@ -38,6 +38,7 @@ export interface Phase15StockContext{
  prepareRetreat?:(actor:RuntimeActor,cursor:number)=>{plan:import('./EnemyWithdrawal.js').RetreatPlan;nextCursor:number};
  soundBudget?:number;
  videoFillBudget?:number;
+ hitPoseBudget?:number;
  sampleInfo?:(id:number)=>{dataBytes:number};
  randomStream:Uint8Array;
  /** Explicit expanded native stock entry for phase11 as well. */
@@ -57,7 +58,7 @@ export interface Phase15EffectBank{
 export interface Phase15EffectCommit{
  effects:BattleStatusEffect<string>[];
  events:BattleStatusEvent<string>[];
- profiles:{key:string;actor:HitActor;gaugeRate:number;entityType?:number}[];
+ profiles:{key:string;actor:HitActor;gaugeRate:number;entityType?:number;cancelDelay?:true}[];
 }
 export interface Phase15StockExecution{
  actionId:number;callbacks:number;frames:AnimationFrame[];sounds:AnimationSound[];
@@ -151,7 +152,7 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
    t.targetLocks=(t.targetLocks??0)+1;
  }
  const liveSlots=context.records?originalCombatSlots(context.records,roster,effectBank?.effects??[]):undefined;
- const state:BattleActionState={actors,...(context.continuousFrames?{nativeEffectClock:true as const}:{}),...(context.nativeHitDisplay?{nativeHitDisplay:context.nativeHitDisplay}:{}),...(liveSlots?{liveSlots}:{}),currentSlot,targetSlot:area?(selectedSide==='party'?BATTLE_TARGET_PARTY:BATTLE_TARGET_ENEMIES):nativeCombatSlot(target!),
+ const state:BattleActionState={actors,...(context.continuousFrames?{nativeEffectClock:true as const,nativeHitReactions:true as const}:{}),...(context.nativeHitDisplay?{nativeHitDisplay:context.nativeHitDisplay}:{}),...(liveSlots?{liveSlots}:{}),currentSlot,targetSlot:area?(selectedSide==='party'?BATTLE_TARGET_PARTY:BATTLE_TARGET_ENEMIES):nativeCombatSlot(target!),
    partyDirection:context.partyDirection,enemyDirection:context.enemyDirection,partyAnchor:context.partyAnchor,enemyAnchor:context.enemyAnchor,
    enemySlots:active.filter(a=>a.side==='enemy').map(nativeCombatSlot),
    screenOrigin:{...context.screenOrigin},palette:context.palette?structuredClone(context.palette):undefined,
@@ -281,13 +282,14 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
    body=session.snapshot;script=session.scriptSnapshot;presentation=session.presentation;
  }
  // 335B6 saves BF59/C279 across the script call and restores
- // them before 33B3F and 31E85. The final outer 30D6F scheduler
- // has not yet been installed; the host retains its explicit complete().
+ // them before 33B3F and 31E85. 30D6F updates only a nonzero
+ // saved GF word (no gauge/RNG side effect).
  const done=physical?body:owner.cleanup(body),finished=done.actors.find(a=>a.slot===currentSlot)!;
  if(!physical){
    if(savedScreen.x===undefined)delete finished.screenX;else finished.screenX=savedScreen.x;
    if(savedScreen.y===undefined)delete finished.screenY;else finished.screenY=savedScreen.y;
    finished.variant=2;finished.phaseWord=(finished.phaseWord&0xffff00ff)>>>0;delete finished.cursor;
+   if(finished.savedAnimation)finished.savedAnimation=(finished.animation|0x20000)>>>0;
  }
  // A temporary explicit type edit must be restored before this
  // bounded outer return. Do not discard an unowned permanent edit.
@@ -311,6 +313,8 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
  if(n.hits.some(h=>h.source!==currentSlot||!allowed.has(h.target)))
    throw new Error('Original phase15 hit escaped selected target bank');
  if(context.continuousFrames){
+   if(context.hitPoseBudget!==undefined&&(done.hitPoseEvents?.length??0)>context.hitPoseBudget)
+     throw new Error('Original hit pose journal budget exceeded');
    if(context.videoFillBudget!==undefined&&(done.videoFills?.length??0)>context.videoFillBudget)
      throw new Error('Original video fill journal budget exceeded');
    if(context.soundBudget!==undefined&&presentation.sounds.length>context.soundBudget)
@@ -320,7 +324,7 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
    for(const p of n.profiles){
      const a=ids.get(p.slot)!,pose=done.actors.find(x=>x.slot===p.slot);
      if(!pose)throw new Error('Original continuous GF actor lost at action return');
-     rebindOriginalIdleActor(pose,{...a,...p.actor,entityType:typeChanges.get(p.slot)??a.entityType},
+     rebindOriginalIdleActor(pose,{...a,...p.actor,entityType:typeChanges.get(p.slot)??a.entityType,...(done.cancelledDelaySlots?.includes(p.slot)?{delayUpdates:undefined}:{})},
        nativeEffectLocks(n.effectPool?.effects??[],p.slot));
    }
  }
@@ -338,7 +342,8 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
      return {...e,effect:{...e.effect,target:ids.get(e.effect.target)!.key}};
    }),
    profiles:n.profiles.map(p=>({key:ids.get(p.slot)!.key,actor:numericHitProfile(p.actor),gaugeRate:p.gaugeRate!,
-     ...(typeChanges.has(p.slot)?{entityType:typeChanges.get(p.slot)!}:{})}))
+     ...(typeChanges.has(p.slot)?{entityType:typeChanges.get(p.slot)!}:{}),
+     ...(done.cancelledDelaySlots?.includes(p.slot)?{cancelDelay:true as const}:{})}))
  }:undefined;
  return {source:numericHitProfile(final.actor),hits:n.hits.map(h=>({target:ids.get(h.target)!.key,
    result:{...h.result,source:numericHitProfile(h.result.source),target:numericHitProfile(h.result.target)}})),

@@ -24,7 +24,7 @@ export interface RuntimeActor extends HitActor{
   entityId:number;entityType:number;gaugeRate:number;gaugeCap:number;
   active:boolean;positionOffset:number;sceneEntityIndex?:number;stocks?:EnemyStock[];
   mp?:number;maxMp?:number;skills?:number[];formationBack?:true;withdrawn?:true;rewardMoney?:number;withdrawalRate?:number;delayUpdates?:number;
-  nativeExit?:'retreat'|'reaction';withdrawalKind?:'reaction';
+  nativeExit?:'retreat';
 }
 /** Original 20 type7 slots. The remaining count belongs to the
  * effect actor, not the target. Continuous mode carries the native
@@ -40,7 +40,7 @@ export interface NativeDelayUpdate{
  key:string;before:number;after:number;gauge:number;flags:number;
 }
 export interface NativeExitUpdate{
- key:string;kind:'retreat'|'reaction';position:number;done:boolean;gauge:number;
+ key:string;kind:'retreat';position:number;done:boolean;gauge:number;
 }
 export interface SharedTickProjection{
  cursor:number;delays:NativeDelayUpdate[];exits?:NativeExitUpdate[];effectCommit?:NativeEffectTickCommit;displayRoster?:RuntimeActor[];
@@ -156,6 +156,7 @@ export class BattleRuntime{
   private replayable=true;
   private code:OutcomeCode=0;
   private nativeHpDisplay?:OriginalHitDisplayMode;
+  private nativeCanAct?:(a:RuntimeActor)=>boolean;
   readonly initialization:InitializationDraw[];
   readonly sceneId:number;
   readonly encounterId:number;
@@ -211,10 +212,10 @@ export class BattleRuntime{
       ...(this.sharedOrdinary?{statusEffects:structuredClone(this.statusEffects),statusEvents:structuredClone(this.statusEvents)}:{}),
       pending:this.pending?structuredClone(this.pending):undefined,blocked:this.blocked?structuredClone(this.blocked):undefined,ready:this.readyActors()};
   }
-  enableNativeHitDisplay(mode:OriginalHitDisplayMode){
+  enableNativeHitDisplay(mode:OriginalHitDisplayMode,canAct?:(a:RuntimeActor)=>boolean){
     if(!this.sharedOrdinary||this.elapsed||this.count||this.pending||!this.beforeSharedTick)
       throw new Error('Original HP display requires fresh continuous battle');
-    this.nativeHpDisplay=mode;
+    this.nativeHpDisplay=mode;this.nativeCanAct=canAct;
     for(const a of [...this.party,...this.enemies])if(a.active)a.hpDisplayWord=0;
   }
   private terminalDrainRequired(){
@@ -224,8 +225,8 @@ export class BattleRuntime{
   readyActors():ReadyState{
     if(this.pending||this.code||this.blocked||this.terminalDrainRequired())return {};
     let party:RuntimeActor|undefined;
-    for(let j=0;j<5;j++){const a=this.party[(this.partyCursor+j)%5];if(ready(a)){party=a;break;}}
-    const enemy=this.enemies.find(ready);
+    for(let j=0;j<5;j++){const a=this.party[(this.partyCursor+j)%5];if(ready(a)&&(!this.nativeCanAct||this.nativeCanAct(a))){party=a;break;}}
+    const enemy=this.enemies.find(a=>ready(a)&&(!this.nativeCanAct||this.nativeCanAct(a)));
     return {party:party?.key,enemy:enemy?.key};
   }
   private assertStatusCapacity(hits:readonly {target:string;result:HitResult}[]){
@@ -308,10 +309,6 @@ export class BattleRuntime{
     for(const x of exits){
       const a=roster.find(a=>a.key===x.key&&a.side==='enemy')!;
       a.positionOffset=x.position;a.gauge=x.gauge;
-      if(x.kind==='reaction'&&!a.nativeExit){
-        a.withdrawalKind='reaction';a.withdrawalRate=(a.evadeWord>>>16)&255;
-        a.rewardMoney=this.catalog.encounter(this.encounterId).bindings[a.slot].definition.field38&4095;
-      }
       if(x.done){a.entityType=3;a.withdrawn=true;delete a.nativeExit;}
       else a.nativeExit=x.kind;
     }
@@ -440,7 +437,11 @@ export class BattleRuntime{
     if(c.profiles.some(p=>!actors.some(a=>a.key===p.key))||
        c.effects.some(e=>!actors.some(a=>a.key===e.target)))
       throw new Error('Original phase15 effect commit identity mismatch');
-    for(const p of c.profiles)Object.assign(actors.find(a=>a.key===p.key)!,p.actor,{gaugeRate:p.gaugeRate},p.entityType===undefined?{}:{entityType:p.entityType});
+    for(const p of c.profiles){
+      const a=actors.find(a=>a.key===p.key)!;
+      Object.assign(a,p.actor,{gaugeRate:p.gaugeRate},p.entityType===undefined?{}:{entityType:p.entityType});
+      if(p.cancelDelay)delete a.delayUpdates;
+    }
     this.statusEffects=c.effects.map(e=>({...e}));this.statusEvents.push(...c.events);
   }
   useSharedStock(items:ItemCatalog,id:number,targetKey:string,skill:boolean,phase15?:Phase15StockContext):BattleAction{

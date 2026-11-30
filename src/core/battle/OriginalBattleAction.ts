@@ -5,6 +5,7 @@ import {planOriginalMarkedPath} from '../scene/OriginalMarkedPath.js';
 import {originalPoolFree,writeOriginalPathBuffer,freeOriginalPathBuffer,readOriginalPathStep,commitOriginalPathStep,type OriginalPathPool} from '../scene/OriginalPathPool.js';
 import type {RetreatPlan} from './EnemyWithdrawal.js';
 import type {ActionDefinition} from './BattleCatalog.js';
+import type {OriginalHitPoseEvent} from './OriginalHitReaction.js';
 import type {HitActor,HitCounters,HitResult,PhysicalPreparation} from './PhysicalHit.js';
 import type {OriginalHitDisplayMode,HitDisplayFrame} from './OriginalHitDisplay.js';
 import type {BattleStatusEffect,BattleStatusEvent,EffectStats,NativeEffectRegisters} from './BattleEffectPool.js';
@@ -73,6 +74,9 @@ export interface BattleActionState{
  numeric?:BattleActionNumericState;
  nativeEffectClock?:true;
  nativeHitDisplay?:OriginalHitDisplayMode;
+ nativeHitReactions?:true;
+ hitPoseEvents?:OriginalHitPoseEvent[];
+ cancelledDelaySlots?:number[];
  hitDisplayFrames?:HitDisplayFrame[];
  /** 1C96E fills the 64000-byte VGA aperture. Ordered presentation
   * requests; no fabricated image composition or frame time. */
@@ -106,7 +110,7 @@ const signed=(v:number)=>(v<<16)>>16;
 const dir=(v:number)=>{if(![0,2,4,6].includes(v))throw new Error('Invalid original combat direction');return v;};
 const phase=(a:BattleActionActor)=>a.phaseWord>>>16;
 function setPhase(a:BattleActionActor,n:number){a.phaseWord=((a.phaseWord&65535)|(n<<16))>>>0;}
-function setVariant(a:BattleActionActor,n:number){
+export function setOriginalBattleVariant(a:BattleActionActor,n:number){
  a.variant=n;a.phaseWord=(a.phaseWord&0xffff00ff)>>>0;delete a.cursor;
 }
 /** 33B5D ordinary cleanup write set; target release is separate. */
@@ -156,7 +160,9 @@ export class OriginalBattleActionRuntime{
     }
   }
   const q=this.animations.battleStep(a.animation,a.variant,a.direction,a.frame,
-    {phaseWord:a.phaseWord,movementWord:a.movementWord,tint:s.tint},a.cursor);
+    {phaseWord:a.phaseWord,movementWord:a.movementWord,tint:s.tint,
+      ...(a.savedAnimation?{savedAnimation:a.savedAnimation}:{})},a.cursor,(id,variant)=>
+        (variant===2||variant===7)&&this.animations.isBattleRemap(id)?a.hp<=(a.maxHp>>>2)?7:2:variant);
   const f=q.cursor.frame;
   this.validateFrame(f);
   // 1CA79 replaces the old GF tile displacement, not accumulates
@@ -167,6 +173,13 @@ export class OriginalBattleActionRuntime{
   a.position=this.grid.dataOffset+4*(y*this.grid.width+x);
   a.frame={...f};a.cursor=q.cursor;a.phaseWord=q.battleRegisters!.phaseWord;a.movementWord=q.battleRegisters!.movementWord;
   if(q.battleRegisters!.tint)s.tint=q.battleRegisters!.tint.slice() as BattleTintRegisters;
+  const restored=q.battleRegisters!.restoredAnimation;
+  if(restored!==undefined){
+    const prior=(a.animation|(a.variant<<16))>>>0,savedBefore=a.savedAnimation!;
+    a.animation=restored&65535;a.variant=restored>>>16;
+    a.savedAnimation=0;a.flags=(a.flags&~0x08000000)>>>0;
+    (s.hitPoseEvents??=[]).push({kind:'restore',slot:a.slot,before:prior,after:restored,saved:0,savedBefore,flags:a.flags});
+  }
   a.renderFlags=q.battleRegisters!.renderFlags??0;
   for(const index of q.battleRegisters!.videoFills??[]){
     if((s.videoFills?.length??0)>=10000)throw new Error('Original VGA fill journal budget exceeded');
@@ -233,10 +246,10 @@ export class OriginalBattleActionRuntime{
    // Unseeded actionKind0 is retained only for the historical
    // bounded script carrier; actual equipped action1 uses 3/9.
    const variant=a.actionKind===0||a.actionKind===1?(alt?9:3):(alt?(a.actionWord>>>8)&255:a.actionWord&255);
-   setVariant(a,variant);setPhase(a,2);a.type=20;this.draw(s,a,frames,sounds);
+   setOriginalBattleVariant(a,variant);setPhase(a,2);a.type=20;this.draw(s,a,frames,sounds);
  }
  private beginReturn(s:BattleActionState,a:BattleActionActor,mirrorType=false){
-   setVariant(a,4);setPhase(a,3);a.target=a.home;a.type=0;
+   setOriginalBattleVariant(a,4);setPhase(a,3);a.target=a.home;a.type=0;
    const slot=mirrorType?s.liveSlots?.find(t=>t.slot===a.slot):undefined;if(slot)slot.type=0;
  }
  /** 310CB..31132: target-facing approach, measured in native
@@ -253,7 +266,7 @@ export class OriginalBattleActionRuntime{
    const p=offsetToTile(this.grid,t.position),x=p.x+offset/4;
    if(x<0||x>=this.grid.width)throw new Error('Original physical approach crosses map row');
    a.target=(t.position+offset)>>>0;offsetToTile(this.grid,a.target);
-   a.home=a.position;setVariant(a,4);
+   a.home=a.position;setOriginalBattleVariant(a,4);
    if(s.numeric.physical.doubled)a.actionBits=(a.actionBits|0x10000000)>>>0;
    return s;
  }
@@ -282,7 +295,7 @@ export class OriginalBattleActionRuntime{
          if(!gate())return out();
          if(a.position!==a.target){this.movement(s,a,frames,sounds);return out();}
          // 326E9 calls cleanup before the last formation-facing draw.
-         setVariant(a,2);return {kind:'cleanup-required',state:s,frames,sounds};
+         setOriginalBattleVariant(a,2);return {kind:'cleanup-required',state:s,frames,sounds};
        default:throw new Error('Original physical phase not migrated');
      }
    }catch(error){return {kind:'blocked',state:source,reason:String(error),frames:[],sounds:[]};}
@@ -383,17 +396,16 @@ export class OriginalBattleActionRuntime{
   return {registers:a,frames:[{...f}],sounds:q.sounds};
  }
  /** 35468 / 30DDA: mark exit, save the current map anchor,
-  * reset the running GF variant before the recursive return. */
+  * reset the running GF variant before updating the saved word. */
  prepareExitActor(source:BattleActionActor):BattleActionActor{
   const a=structuredClone(source);
   if(phase(a)!==0||a.targetLocks||a.flags&0x10000000||a.actionBits&0x08000000||a.slot<5||a.type===3||
      a.frame.tileOffsetX||a.frame.tileOffsetY)
     throw new Error('Original exit entry requires unowned enemy at an ordinary anchor');
-  a.flags=(a.flags|0x200000)>>>0;a.home=a.position;setVariant(a,4);return a;
+  a.flags=(a.flags|0x200000)>>>0;a.home=a.position;setOriginalBattleVariant(a,4);return a;
  }
  /** 1C756 then 33D0B/1DCF6/1DCCC/1CD03, using the raw
-  * byte-row remainder of the selected ORC anchor. Multiple
-  * recursive return searches overwrite F479, not old busy bytes. */
+  * byte-row remainder of the selected ORC anchor. Repeated explicit path installs overwrite F479, not old busy bytes. */
  installExitPath(source:BattleActionState,slot:number,anchor:number):{state:BattleActionState;plan:RetreatPlan;frames:AnimationFrame[];sounds:AnimationSound[]}{
   const s=structuredClone(source),a=this.actor(s,slot),frames:AnimationFrame[]=[],sounds:AnimationSound[]=[];
   if(!s.pathPool||!(a.flags&0x200000)||a.slot<5||![0,10].includes(phase(a)))
@@ -447,7 +459,7 @@ export class OriginalBattleActionRuntime{
   const a=structuredClone(source);
   if(phase(a)!==0||a.flags&0x10000000||a.targetLocks||a.actionBits&0x08000000)
     throw new Error('Original delay entry requires unowned idle actor');
-  setVariant(a,4);setPhase(a,16);return a;
+  setOriginalBattleVariant(a,4);setPhase(a,16);return a;
  }
  /** 3362A calls 33B3F then 31E85 after the final draw. The
   * numeric owner handles the 30D6F return at the same scan. */
@@ -456,7 +468,7 @@ export class OriginalBattleActionRuntime{
   if(phase(a)!==16||a.flags&0x10000000||a.targetLocks||a.actionBits&0x08000000)
     throw new Error('Original delay cleanup requires unowned phase16 actor');
   clearOrdinaryReturnRegisters(a);
-  a.direction=dir(enemyDirection);setVariant(a,2);return a;
+  a.direction=dir(enemyDirection);setOriginalBattleVariant(a,2);return a;
  }
  /** 31C75 phase-zero branch calls 31E71 before the global frame
   * pair. Share the gated GF interpreter with 2FC56, but do not
@@ -544,7 +556,7 @@ export class OriginalBattleActionRuntime{
     if(op===0x5a&&!continuation){a.target=relative(a.target,args[0],a.direction);offsetToTile(this.grid,a.target);}
     if(op===0x62&&!continuation){
       a.direction=this.formationDirection(s,a);a.target=relative(a.position,args[0],a.direction);offsetToTile(this.grid,a.target);
-      setVariant(a,1);
+      setOriginalBattleVariant(a,1);
     }
     if(op===0x5b){
       if(continuation?.stage!=='after-hit'){
@@ -573,7 +585,7 @@ export class OriginalBattleActionRuntime{
         }else{
           // 326E9 -> 33B3F: ordinary cleanup only. The native
           // special marker selects phase21 and other side effects.
-          setVariant(a,2);
+          setOriginalBattleVariant(a,2);
           if(a.actionBits&0x08000000||a.flags&0x10000000)
             return request('cleanup-required','after-cleanup');
           // The no-target-lock/no-special branch exits 33B3F

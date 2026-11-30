@@ -46,7 +46,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 378,
+          "line": 447,
           "anchor": "const displayRoster="
         }
       ],
@@ -91,7 +91,7 @@
         },
         {
           "path": "src/core/scene/OriginalGame.ts",
-          "line": 362,
+          "line": 363,
           "anchor": "if(event.returnMode==='main-loop'){"
         }
       ],
@@ -110,7 +110,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleView.ts",
-          "line": 29,
+          "line": 31,
           "anchor": "export function orderBattleVisualActors"
         }
       ],
@@ -130,7 +130,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleView.ts",
-          "line": 29,
+          "line": 31,
           "anchor": "export function orderBattleVisualActors"
         },
         {
@@ -161,7 +161,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleView.ts",
-          "line": 32,
+          "line": 34,
           "anchor": "const front=visible.filter"
         }
       ],
@@ -181,7 +181,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleView.ts",
-          "line": 55,
+          "line": 57,
           "anchor": "export function originalBattleSpriteOrigin"
         },
         {
@@ -325,7 +325,7 @@
         },
         {
           "path": "src/core/scene/OriginalGame.ts",
-          "line": 81,
+          "line": 82,
           "anchor": "const digitOffsets="
         }
       ],
@@ -365,7 +365,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/OriginalBattleView.ts",
-          "line": 55,
+          "line": 57,
           "anchor": "export function originalBattleSpriteOrigin"
         },
         {
@@ -4995,7 +4995,7 @@
         },
         {
           "path": "src/core/scene/OriginalGame.ts",
-          "line": 362,
+          "line": 363,
           "anchor": "if(event.returnMode==='main-loop'){"
         }
       ],
@@ -5260,6 +5260,26 @@
       "meaning": "Recalculate equipment-derived stats"
     },
     {
+      "entry_address": "0x28363",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalCommandMenu.ts",
+          "line": 67,
+          "anchor": "export function originalTargetBoxOrigin"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-140.md"
+      ],
+      "meaning": "Clamp unsigned values FFFFFFEB..FFFFFFFF to zero, used by original target rectangle origin projection. Other callers remain unreviewed.",
+      "last_review_batch": 140
+    },
+    {
       "entry_address": "0x2B23C",
       "entry_kind": "documented-native-entry",
       "ida_function_start": null,
@@ -5278,6 +5298,20 @@
       ],
       "meaning": "Native row-mode dispatch sets 5370=0Ch; MT dispatch 2B97E, raw 2B52E. Real table preview shared with future menu consumers.",
       "last_review_batch": 136
+    },
+    {
+      "entry_address": "0x2B24C",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [],
+      "evidence": [
+        "docs/MIGRATION-140.md"
+      ],
+      "meaning": "Raw native call target verified; complete semantics not reviewed.",
+      "last_review_batch": 140
     },
     {
       "entry_address": "0x2B28C",
@@ -5344,7 +5378,7 @@
         },
         {
           "path": "src/core/battle/OriginalBattleView.ts",
-          "line": 67,
+          "line": 69,
           "anchor": "export function advanceBattleRowPhase"
         }
       ],
@@ -5414,6 +5448,20 @@
       ],
       "meaning": "Three E0..F7 tint bands, VGA palette background luminance R+2G+B, original F6 offsets and unsigned byte clamp.",
       "last_review_batch": 135
+    },
+    {
+      "entry_address": "0x2D8CF",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [],
+      "evidence": [
+        "docs/MIGRATION-140.md"
+      ],
+      "meaning": "Raw native call target verified; complete semantics not reviewed.",
+      "last_review_batch": 140
     },
     {
       "entry_address": "0x2DB6A",
@@ -5538,12 +5586,12 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 479,
+          "line": 548,
           "anchor": "mapFrame:cursor=>{"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 274,
+          "line": 343,
           "anchor": "private stageNativeIdle(cursor:number){"
         },
         {
@@ -5577,7 +5625,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 168,
+          "line": 172,
           "anchor": "this.mapDraft=q.draft;this.mapSweeps.push({...q.summary,clock:"
         }
       ],
@@ -5632,7 +5680,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 581,
+          "line": 650,
           "anchor": "scriptedStock(id:number,target:string,skill:boolean,includePhase11=false)"
         },
         {
@@ -5733,7 +5781,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 179,
+          "line": 185,
           "anchor": "advanceWhileSelecting(limit=1)"
         }
       ],
@@ -5753,7 +5801,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 189,
+          "line": 251,
           "anchor": "enableNativeFrames(captureVisuals=false)"
         }
       ],
@@ -5849,6 +5897,51 @@
       "last_review_batch": 139
     },
     {
+      "entry_address": "0x3077A",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalCommandMenu.ts",
+          "line": 28,
+          "anchor": "export function openOriginalCommandMenu"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-140.md"
+      ],
+      "meaning": "Native command menu anchor setup, clamp, four directional icon bases and center. Host bounded projection, not full 8B26/7699 input state machine.",
+      "last_review_batch": 140
+    },
+    {
+      "entry_address": "0x30864",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalCommandMenu.ts",
+          "line": 42,
+          "anchor": "export function originalCommandMenuHit"
+        },
+        {
+          "path": "src/core/scene/ChnaBattleSession.ts",
+          "line": 227,
+          "anchor": "selectCommandMenu(x:number,y:number)"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-140.md"
+      ],
+      "meaning": "Native command click gate and ordered inclusive four-icon hit rectangles; host pointer preview and direct command selection without claiming phase8 modal owner.",
+      "last_review_batch": 140
+    },
+    {
       "entry_address": "0x30A4C",
       "entry_kind": "documented-native-entry",
       "ida_function_start": null,
@@ -5902,7 +5995,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 263,
+          "line": 332,
           "anchor": "const plan=planOriginalBattleReturn("
         },
         {
@@ -5983,13 +6076,24 @@
           "path": "src/core/battle/Phase15Stock.ts",
           "line": 218,
           "anchor": "const prep=preparePhysicalAttack("
+        },
+        {
+          "path": "src/core/battle/OriginalCommandMenu.ts",
+          "line": 3,
+          "anchor": "ORIGINAL_COMMANDS:"
+        },
+        {
+          "path": "src/core/scene/ChnaBattleSession.ts",
+          "line": 237,
+          "anchor": "attackTargetAt(x:number,y:number)"
         }
       ],
       "evidence": [
-        "docs/MIGRATION-123.md"
+        "docs/MIGRATION-123.md",
+        "docs/MIGRATION-140.md"
       ],
-      "meaning": "Party physical preparation and mod10 critical choice before movement",
-      "last_review_batch": 123
+      "meaning": "Original physical preparation and mod10 critical choice before movement; command icon routes to existing native physical owner, not a new hit rule. Original phase8/4 command input still partial.",
+      "last_review_batch": 140
     },
     {
       "entry_address": "0x310CB",
@@ -6058,6 +6162,66 @@
       "last_review_batch": 133
     },
     {
+      "entry_address": "0x31271",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalCommandMenu.ts",
+          "line": 3,
+          "anchor": "ORIGINAL_COMMANDS:"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-140.md"
+      ],
+      "meaning": "Second command-table entry selects original phase13 via phase8; host opens the existing learned-skill choices. Complete original skill menu and one-time CHNA tutorial call pending.",
+      "last_review_batch": 140
+    },
+    {
+      "entry_address": "0x312C6",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalCommandMenu.ts",
+          "line": 3,
+          "anchor": "ORIGINAL_COMMANDS:"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-140.md"
+      ],
+      "meaning": "Third command-table entry selects original phase14 via phase8; host opens supported inventory choices. Complete original item menu and one-time CHNA tutorial call pending.",
+      "last_review_batch": 140
+    },
+    {
+      "entry_address": "0x3131B",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalCommandMenu.ts",
+          "line": 3,
+          "anchor": "ORIGINAL_COMMANDS:"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-140.md"
+      ],
+      "meaning": "Fourth command-table entry selects phase17 via phase8; existing original stance confirmation reused. Modal original submenu and tutorial call pending.",
+      "last_review_batch": 140
+    },
+    {
       "entry_address": "0x31878",
       "entry_kind": "documented-native-entry",
       "ida_function_start": null,
@@ -6102,7 +6266,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 274,
+          "line": 343,
           "anchor": "private stageNativeIdle(cursor:number){"
         },
         {
@@ -6112,7 +6276,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 274,
+          "line": 343,
           "anchor": "private stageNativeIdle(cursor:number){"
         },
         {
@@ -6122,7 +6286,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 274,
+          "line": 343,
           "anchor": "private stageNativeIdle(cursor:number){"
         },
         {
@@ -6137,12 +6301,12 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 350,
+          "line": 419,
           "anchor": "const effectCommit="
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 378,
+          "line": 447,
           "anchor": "const displayRoster="
         },
         {
@@ -6152,12 +6316,12 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 199,
+          "line": 261,
           "anchor": "return !!pose&&!(pose.flags&0x08000000)"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 347,
+          "line": 416,
           "anchor": "const sweepBefore="
         },
         {
@@ -6167,7 +6331,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 284,
+          "line": 353,
           "anchor": "const clock=originalMainScanClock"
         }
       ],
@@ -6516,12 +6680,12 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 360,
+          "line": 429,
           "anchor": "const q=applyOriginalHitReaction(pose,sourceSlot"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 358,
+          "line": 427,
           "anchor": "bank.runtime.allocateImpact"
         },
         {
@@ -6851,6 +7015,46 @@
       "last_review_batch": 117
     },
     {
+      "entry_address": "0x32852",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaBattleSession.ts",
+          "line": 237,
+          "anchor": "attackTargetAt(x:number,y:number)"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-140.md"
+      ],
+      "meaning": "Native target selection initializes 9023 owner then calls 3285E; ordinary enemy rectangle targeting projected using actual GF frame extents. Full portrait/area/input and phase4 stack not migrated.",
+      "last_review_batch": 140
+    },
+    {
+      "entry_address": "0x3285E",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalCommandMenu.ts",
+          "line": 76,
+          "anchor": "export function originalTargetAt"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-140.md"
+      ],
+      "meaning": "Native target cursor adjustments, top portrait hit pass, physical slot rectangle scan with 32BEF predicate; host ordinary attack uses physical slot order and native rectangle subset, supplied pointer center.",
+      "last_review_batch": 140
+    },
+    {
       "entry_address": "0x32B9F",
       "entry_kind": "documented-native-entry",
       "ida_function_start": null,
@@ -6885,6 +7089,26 @@
       ],
       "meaning": "Consumes selected party gauge, advances 8B19 by four modulo 20, writes 8B15 FF, sets 7684=22h. Actual latch and cursor now retained; numerical gauge consumption remains original action owner; menu word and input lifecycle partial.",
       "last_review_batch": 139
+    },
+    {
+      "entry_address": "0x32BEF",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/scene/ChnaBattleSession.ts",
+          "line": 239,
+          "anchor": "const enemies=this.snapshot.enemies.filter(alive)"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-140.md"
+      ],
+      "meaning": "Original action-aware target eligibility (active, type3, 80000h, defeat/revive and self flags). Host ordinary attack retains existing numeric alive/target guards; full predicate not migrated.",
+      "last_review_batch": 140
     },
     {
       "entry_address": "0x32C6F",
@@ -7231,7 +7455,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 592,
+          "line": 661,
           "anchor": "scriptedEnemy(includePhase11=false,includePhysical=false):EnemyTurn"
         },
         {
@@ -7274,12 +7498,12 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 263,
+          "line": 332,
           "anchor": "const plan=planOriginalBattleReturn("
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 283,
+          "line": 352,
           "anchor": "const completedReturns=new Map<number,ReturnType"
         },
         {
@@ -7289,7 +7513,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 322,
+          "line": 391,
           "anchor": "Original 30D6F delay cannot allocate a path"
         }
       ],
@@ -7356,7 +7580,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 565,
+          "line": 634,
           "anchor": "chooseStance(stance:OriginalStance)"
         }
       ],
@@ -7990,6 +8214,56 @@
       "last_review_batch": 117
     },
     {
+      "entry_address": "0x34EC9",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalCommandMenu.ts",
+          "line": 16,
+          "anchor": "export function readOriginalCommandMenuTables"
+        },
+        {
+          "path": "src/core/battle/OriginalCommandMenu.ts",
+          "line": 49,
+          "anchor": "export function originalCommandMenuGlyphs"
+        },
+        {
+          "path": "src/core/scene/OriginalGameFrame.ts",
+          "line": 119,
+          "anchor": "for(const g of view.commandMenu??[])"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-140.md"
+      ],
+      "meaning": "Native five-row command bank draw, selected portrait, opening deltas and periodic jitter from initialized EXE data; highlighted icon redrawn last. Host presentation clock is separate from actual native 2FC27 cadence.",
+      "last_review_batch": 140
+    },
+    {
+      "entry_address": "0x35096",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalCommandMenu.ts",
+          "line": 37,
+          "anchor": "export function advanceOriginalCommandMenu"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-140.md"
+      ],
+      "meaning": "Increment 90B3 per command menu paint; wrap 12 to 6. Explicit preview advancement, repaint pure.",
+      "last_review_batch": 140
+    },
+    {
       "entry_address": "0x352F7",
       "entry_kind": "documented-native-entry",
       "ida_function_start": null,
@@ -8035,7 +8309,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 446,
+          "line": 515,
           "anchor": "prepareDelay:a=>{"
         },
         {
@@ -8060,7 +8334,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 450,
+          "line": 519,
           "anchor": "prepareRetreat:(a,cursor)=>{"
         },
         {
@@ -8075,7 +8349,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 269,
+          "line": 338,
           "anchor": "runtime.installExitPath(state,slot,state.enemyAnchor)"
         }
       ],
@@ -9224,8 +9498,71 @@
       "kind": "native direct call verified in local LE pages",
       "callsite": "0x3236F",
       "evidence": "docs/MIGRATION-139.md"
+    },
+    {
+      "from_entry": "0x3077A",
+      "to_entry": "0x2D8CF",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x3077B",
+      "evidence": "docs/MIGRATION-140.md"
+    },
+    {
+      "from_entry": "0x34EC9",
+      "to_entry": "0x2B24C",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x34F3B",
+      "evidence": "docs/MIGRATION-140.md"
+    },
+    {
+      "from_entry": "0x34EC9",
+      "to_entry": "0x2B24C",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x35053",
+      "evidence": "docs/MIGRATION-140.md"
+    },
+    {
+      "from_entry": "0x34EC9",
+      "to_entry": "0x2B24C",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x35091",
+      "evidence": "docs/MIGRATION-140.md"
+    },
+    {
+      "from_entry": "0x32852",
+      "to_entry": "0x3285E",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x32858",
+      "evidence": "docs/MIGRATION-140.md"
+    },
+    {
+      "from_entry": "0x3285E",
+      "to_entry": "0x32BEF",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x32958",
+      "evidence": "docs/MIGRATION-140.md"
+    },
+    {
+      "from_entry": "0x3285E",
+      "to_entry": "0x28363",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x329A8",
+      "evidence": "docs/MIGRATION-140.md"
+    },
+    {
+      "from_entry": "0x3285E",
+      "to_entry": "0x28363",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x329F9",
+      "evidence": "docs/MIGRATION-140.md"
+    },
+    {
+      "from_entry": "0x3285E",
+      "to_entry": "0x32BEF",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x32A54",
+      "evidence": "docs/MIGRATION-140.md"
     }
   ],
   "full_registry": null,
-  "last_partial_review_batch": 139
+  "last_partial_review_batch": 140
 }

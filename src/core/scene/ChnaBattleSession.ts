@@ -2,6 +2,7 @@ import type {BattleEntryGeometry,BattleEvacuationReturn,EvacuatedActor} from '..
 import {BattleRuntime,alive,type BattleAction,type EnemyTurn,type BattlePartyInput,type NativeDelayUpdate,type NativeExitUpdate,type RuntimeActor} from '../battle/BattleRuntime.js';
 import type {BattleCatalog,EncounterDefinition} from '../battle/BattleCatalog.js';
 import type {ChapterScripts} from '../script/ChapterScripts.js';
+import {openOriginalCommandMenu,advanceOriginalCommandMenu,originalCommandMenuHit,originalCommandMenuGlyphs,originalTargetAt,ORIGINAL_COMMANDS,type OriginalCommand,type OriginalCommandMenuState,type OriginalCommandMenuTables} from '../battle/OriginalCommandMenu.js';
 import {advanceOriginalIdleRegisters,originalMainScanClock,chooseOriginalStance,type OriginalIdleScanEvent} from '../battle/OriginalIdleRegisters.js';
 import {ORIGINAL_NUMERIC_FLAGS,type OriginalStance} from '../battle/OriginalStance.js';
 import {nativeCombatSlot,rebindOriginalIdleActor,type OriginalActionBoundary,type Phase15StockContext} from '../battle/Phase15Stock.js';
@@ -49,7 +50,7 @@ export function readOrdinaryBattleRegisters(sm:Uint8Array):OrdinaryBattleRegiste
     runtimeFlags:w(0x5fdd9+4*i),persistentFlags:w(0x6d899+4*i),...(w(0x67499+4*i)?{statusGuard:w(0x67499+4*i)}:{})})),enemyGaugeCap:w(0x63619+5*4),hitDisplayMode:(sm[0x6ca22-SM_BASE]&0x40)?'bars':'numbers'};
 }
 export interface SharedBattleResources{catalog:BattleCatalog;items:ItemCatalog;registers:OrdinaryBattleRegisters;
-  partyBattleAnimations?:ReadonlyMap<number,number>;rowRaster?:OriginalBattleRowRaster}
+  partyBattleAnimations?:ReadonlyMap<number,number>;rowRaster?:OriginalBattleRowRaster;commandMenuTables?:OriginalCommandMenuTables}
 export interface OrdinaryRestorePlan{
   sceneId:number;encounterId:number;party:ChnaPartyState;settlement:BattleSettlement;
   positions:number[];direction:number;capturedControl:number;
@@ -69,6 +70,9 @@ export class ChnaBattleSession{
   private readonly capturedControl:number;
   private readonly hitDisplayMode:OriginalHitDisplayMode;
   private readonly rowRaster?:OriginalBattleRowRaster;
+  private readonly commandMenuTables?:OriginalCommandMenuTables;
+  private commandMenu?:OriginalCommandMenuState;
+  private commandChoice?:{owner:string;command:OriginalCommand};
   private readonly items:ItemCatalog;
   private readonly slotIds:number[];
   private readonly combatSlots:Set<number>;
@@ -112,7 +116,7 @@ export class ChnaBattleSession{
        state.randomCursor===undefined)throw new Error('Ordinary battle requires original scene, bound party, RNG and control registers');
     validateChnaParty(p);
     const e=state.world.entry(state.entryId),r=resources.registers;
-    this.hitDisplayMode=r.hitDisplayMode??'numbers';this.rowRaster=resources.rowRaster;
+    this.hitDisplayMode=r.hitDisplayMode??'numbers';this.rowRaster=resources.rowRaster;this.commandMenuTables=resources.commandMenuTables;
     if(r.slots.length!==5||r.enemyGaugeCap!==999||r.slots.some(s=>s.gaugeCap!==999||
       !Number.isSafeInteger(s.evadeWord)||s.evadeWord<0||s.evadeWord>0xffffffff||
       s.runtimeFlags!==0||s.persistentFlags!==0||s.statusGuard!==undefined&&![0,0x8000].includes(s.statusGuard)))
@@ -175,14 +179,72 @@ export class ChnaBattleSession{
   }
   get snapshot(){return this.engine.snapshot;}
   get initialization(){return structuredClone(this.engine.initialization);}
-  advance(limit=10000){this.requireActionBoundary();return this.engine.advance(limit);}
+  advance(limit=10000){
+    this.requireActionBoundary();const n=this.engine.advance(limit);this.reconcileCommandOwner();return n;
+  }
   advanceWhileSelecting(limit=1){
     this.requireActionBoundary();
     if(!this.nativeFrames)throw new Error('Original active selection requires native clock');
-    return this.engine.advance(limit,true);
+    const n=this.engine.advance(limit,true);this.reconcileCommandOwner();return n;
   }
   get canCyclePartySelection(){return !this.actionRunning&&this.engine.canCycleNativeParty;}
-  cyclePartySelection(){this.requireActionBoundary();return this.engine.cycleNativeParty();}
+  cyclePartySelection(){
+    this.requireActionBoundary();const result=this.engine.cycleNativeParty();this.closeCommandMenu();return result;
+  }
+  /** A bounded command-selection front end, not the original
+   * modal phase4/13/14/17 stack. Numeric ownership is unchanged. */
+  get commandMenuAvailable(){return !!this.commandMenuTables&&!!this.nativeFrames&&!!this.rowRaster;}
+  get commandMenuSnapshot(){
+    const owner=this.snapshot.ready.party;
+    if(this.actionRunning||!owner)return undefined;
+    return this.commandMenu?.owner===owner?structuredClone(this.commandMenu):undefined;
+  }
+  get selectedCommand(){
+    const owner=this.snapshot.ready.party;
+    return !this.actionRunning&&owner&&this.commandChoice?.owner===owner?this.commandChoice.command:undefined;
+  }
+  openCommandMenu(x:number,y:number){
+    this.requireActionBoundary();const owner=this.snapshot.ready.party;
+    if(!this.commandMenuAvailable||!owner)throw new Error('Original command menu requires ready native party');
+    this.commandMenu=openOriginalCommandMenu(owner,x,y);this.commandChoice=undefined;
+  }
+  closeCommandMenu(){this.commandMenu=undefined;this.commandChoice=undefined;}
+  private reconcileCommandOwner(){
+    const owner=this.commandMenu?.owner??this.commandChoice?.owner;if(!owner)return;
+    const s=this.snapshot;
+    if(s.outcome||s.party.find(a=>a.key===owner)?.slot!==((s.selection?.party??255)/4))this.closeCommandMenu();
+  }
+  advanceCommandMenu(){
+    const m=this.commandMenuSnapshot;if(!m)return false;
+    this.commandMenu=advanceOriginalCommandMenu(m);return true;
+  }
+  pointCommandMenu(x:number,y:number){
+    const m=this.commandMenuSnapshot;if(!m)return false;
+    const highlight=originalCommandMenuHit(m,x,y);
+    if(highlight===m.highlight)return false;
+    this.commandMenu={...m,highlight};return true;
+  }
+  selectCommandMenu(x:number,y:number){
+    this.requireActionBoundary();const m=this.commandMenuSnapshot;if(!m)return undefined;
+    const i=originalCommandMenuHit(m,x,y);if(i<0)return undefined;
+    this.commandChoice={owner:m.owner,command:ORIGINAL_COMMANDS[i]};this.commandMenu=undefined;
+    return this.commandChoice.command;
+  }
+  /** Native physical selection geometry over actual GF extents.
+   * Eligibility remains with the already-supported numeric action.
+   * Party portrait row selection and unsupported action flags are
+   * not fabricated by this path. */
+  attackTargetAt(x:number,y:number){
+    if(this.selectedCommand!=='attack'||!this.rowRaster)return undefined;
+    const enemies=this.snapshot.enemies.filter(alive),view=this.battleVisualFrame;
+    if(!view)return undefined;
+    return originalTargetAt(enemies.flatMap(a=>{
+      const p=view.actors.find(v=>v.slot===nativeCombatSlot(a));if(!p)return [];
+      const f=this.rowRaster!.frameInfo(p.frame);
+      return [{key:a.key,slot:p.slot,screenX:p.screenX,screenY:p.screenY,
+        offsetX:p.frame.offsetX,offsetY:p.frame.offsetY,frameWord:p.frame.frameWord,width:f.width,height:f.height}];
+    }),x,y);
+  }
   /** Enter one continuous native GF clock at fresh battle entry.
    * The existing numeric scheduler still owns gauge/effect timing.
    * No reseed at every ready action and no numeric fallback. */
@@ -226,7 +288,14 @@ export class ChnaBattleSession{
     if(!bank||!draft)return undefined;
     const view=this.visualFrame({...this.nativeScanState(bank.actors,draft.state.pathPool??{},bank.tint),hitNumberInputs:bank.hitNumberInputs,
       hitBarInputs:bank.hitBarInputs},draft);
-    view.statusIcons=structuredClone(bank.statusIcons);view.rowPhase=bank.rowViewPhase;return view;
+    view.statusIcons=structuredClone(bank.statusIcons);view.rowPhase=bank.rowViewPhase;
+    const menu=this.commandMenuSnapshot;
+    if(menu&&this.commandMenuTables){
+      const source=this.snapshot.party.find(a=>a.key===menu.owner);
+      if(source&&source.sourceSlot!==undefined)
+        view.commandMenu=originalCommandMenuGlyphs(menu,this.commandMenuTables,this.originalParty.slots[source.sourceSlot].field6D871,this.encounter.partyDirection);
+    }
+    return view;
   }
   /** Consume only after a successful native action commit. */
   drainBattleVisuals(){const q=this.actionViews;this.actionViews=[];return q;}
@@ -596,7 +665,14 @@ export class ChnaBattleSession{
   }
   get phase15Available(){return !!(this.worldRuntime&&this.chapters&&this.phase15Seed.partyGF&&this.mapDraft);}
 
-  complete(){this.requireActionBoundary();return this.engine.complete();}
+  complete(){
+    this.requireActionBoundary();const pending=this.snapshot.pending;
+    const result=this.engine.complete();
+    const owner=this.commandMenu?.owner??this.commandChoice?.owner;
+    if(result||owner&&pending?.source===owner)this.closeCommandMenu();
+    else this.reconcileCommandOwner();
+    return result;
+  }
   result(){this.requireActionBoundary();return this.engine.settlement();}
   /** @1F9B1 / @20F5A use original live lookup after inverse
    * battle slot swaps. Preserve explicit GF requests separately from

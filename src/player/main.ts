@@ -11,7 +11,7 @@ import {OriginalAudioPlayer} from './OriginalAudioPlayer.js';
 import type {OriginalBattleVisualFrame} from '../core/battle/OriginalBattleView.js';
 import {animationAudioCue} from '../core/scene/OriginalAudio.js';
 
-const BUILD=139;
+const BUILD=140;
 const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const canvas=get<HTMLCanvasElement>('screen'),ctx=canvas.getContext('2d')!;
 const overlay=get('screen-dialogue'),actions=get('actions'),dialogue=get('dialogue'),board=get('battle-board'),
@@ -333,11 +333,19 @@ function render(){
        setDialogue(v.outcome===2?'战斗胜利！':'战斗结束 · 我方败北');
        updateActions('result:'+v.outcome+':'+manual,()=>actionButton(manual?'执行原战果续演':'继续冒险',()=>session!.resumeBattle(),true));
      }else if(v.ready.party){
+       const menu=b.commandMenuSnapshot,command=b.selectedCommand;
        const enemies=v.enemies.filter(alive),source=v.party.find(a=>a.key===v.ready.party)!;
-       setDialogue((source.name||'我方角色')+' 的回合');
-       const choices=b.phase15StockChoices(true);
+       const prompt=menu?'选择原版战斗图标（上攻击、左技能、右道具、下防御/休息）':
+         command==='attack'?'点击画面中的敌人，或使用下方攻击按钮':
+         command==='skill'?'选择技能':command==='item'?'选择道具':command==='stance'?'选择防御或休息':'';
+       setDialogue((source.name||'我方角色')+' 的回合'+(prompt?' · '+prompt:''));
+       const choices=b.phase15StockChoices(true).filter(c=>command==='skill'?c.skill:command==='item'?!c.skill:true);
        const canCycle=b.canCyclePartySelection;
-       updateActions('turn:'+v.actions+':'+v.ready.party+':'+manual+':'+b.nativeFramesEnabled+':'+canCycle+':'+JSON.stringify(enemies.map(a=>a.key))+':'+JSON.stringify(choices),()=>{
+       updateActions('turn:'+v.actions+':'+v.ready.party+':'+manual+':'+b.nativeFramesEnabled+':'+canCycle+':'+!!menu+':'+command+':'+JSON.stringify(enemies.map(a=>a.key))+':'+JSON.stringify(choices),()=>{
+         if(b.commandMenuAvailable){
+           if(menu||command)actionButton('返回行动选择',()=>b.closeCommandMenu());
+           else actionButton('原版战斗菜单',()=>b.openCommandMenu(148,88),true);
+         }
          if(b.nativeFramesEnabled){
            if(canCycle)actionButton('下一位队员',()=>{b.cyclePartySelection();});
            actionButton('防御',()=>{describeAction(b.chooseStance('defend'),true);b.complete();});
@@ -497,7 +505,7 @@ function reportData(){
    world:w?{scene:w.entryId,leader:w.leader,camera:w.chnaCamera,randomCursor:w.randomCursor,globals:w.globals,
      pendingScript:w.pendingScript,party:w.chnaParty}:undefined,
    script:s?.displayScript,battle:b?{encounter:b.encounterId,ticks:b.ticks,actions:b.actions,outcome:b.outcome,
-     ready:b.ready,selection:b.selection,activeSelection,blocked:b.blocked,party:b.party,enemies:b.enemies,statusEffects:b.statusEffects,rngCursor:b.rngCursor}:undefined,
+     ready:b.ready,selection:b.selection,activeSelection,commandMenu:s?.battle?.commandMenuSnapshot,selectedCommand:s?.battle?.selectedCommand,blocked:b.blocked,party:b.party,enemies:b.enemies,statusEffects:b.statusEffects,rngCursor:b.rngCursor}:undefined,
    notice:'Diagnostic report only. Not a loadable save or a copy of the original installation.'};
 }
 get('report').onclick=()=>{
@@ -545,11 +553,33 @@ canvas.addEventListener('click',e=>{
  }else if(session!.phase==='field'){
    if(!session!.fieldInputReady)perform('续接地图帧',()=>session!.tick(),false);
    if(session!.fieldInputReady)perform('左键 '+x+','+y,()=>session!.interact(x,y));
+ }else if(session!.battle?.commandMenuSnapshot){
+   perform('原菜单图标 '+x+','+y,()=>session!.battle!.selectCommandMenu(x,y));
+ }else if(session!.battle?.selectedCommand==='attack'){
+   const target=session!.battle.attackTargetAt(x,y);
+   if(target)perform('原菜单目标 '+target,()=>beginAction({kind:'attack',target}));
  }else advanceInput();
 });
 canvas.addEventListener('contextmenu',e=>{
- e.preventDefault();if(!canInput()||!session!.fieldInputReady)return;
- const {x,y}=nativePointer(e);perform('右键 '+x+','+y,()=>session!.mouseMove(x,y));
+ e.preventDefault();if(!canInput())return;
+ const {x,y}=nativePointer(e),b=session!.battle;
+ if(b?.commandMenuAvailable&&b.snapshot.ready.party){
+   perform('战斗菜单 '+x+','+y,()=>{
+     if(b.commandMenuSnapshot||b.selectedCommand)b.closeCommandMenu();
+     else b.openCommandMenu(x,y);
+   });
+ }else if(session!.fieldInputReady)perform('右键 '+x+','+y,()=>session!.mouseMove(x,y));
+});
+canvas.addEventListener('pointermove',e=>{
+ const b=session?.battle;
+ if(!canInput()||!b?.commandMenuSnapshot)return;
+ const {x,y}=nativePointer(e);
+ if(b.pointCommandMenu(x,y))try{render();}catch(error){showError(error);renderFailure();}
+});
+canvas.addEventListener('pointerleave',()=>{
+ const b=session?.battle;
+ if(canInput()&&b?.commandMenuSnapshot&&b.pointCommandMenu(-1,-1))
+   try{render();}catch(error){showError(error);renderFailure();}
 });
 function move(dir:PathDirection){
  if(canInput()&&session!.phase==='field'){
@@ -570,7 +600,12 @@ for(const b of Array.from(document.querySelectorAll<HTMLButtonElement>('[data-di
 const directions:Record<string,PathDirection>={ArrowUp:0,ArrowDown:2,ArrowLeft:4,ArrowRight:6,w:0,s:2,a:4,d:6};
 window.addEventListener('keydown',e=>{
  if(!session||busy||e.ctrlKey||e.metaKey||e.altKey)return;
- if(e.key==='Escape'){if(document.fullscreenElement)return;e.preventDefault();get('pause').click();return;}
+ if(e.key==='Escape'){
+   if(canInput()&&(session.battle?.commandMenuSnapshot||session.battle?.selectedCommand)){
+     e.preventDefault();perform('取消原菜单',()=>session!.battle!.closeCommandMenu());return;
+   }
+   if(document.fullscreenElement)return;e.preventDefault();get('pause').click();return;
+ }
  if(e.target instanceof HTMLSelectElement||e.target instanceof HTMLInputElement||e.target instanceof HTMLButtonElement)return;
  if(!canInput())return;
  if(session.phase==='menu'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(!e.repeat){audio.unlock();perform('开始游戏',()=>session!.selectTitle(0));}return;}
@@ -596,7 +631,10 @@ function autoStep(){
  if(battlePlayback.length){
    advanceBattlePlayback();render();return;
  }
- if(manual&&!previewAuto)return;
+ // Menu presentation has its own callback; waiting mode animates
+ // it without advancing battle gauges, RNG, or MAPW.
+ const menuChanged=session.battle?.advanceCommandMenu()??false;
+ if(manual&&!previewAuto){if(menuChanged)render();return;}
  const e=session.event;
  if(session.phase==='field'){
    previewAuto=false;if(manual)return;
@@ -616,7 +654,7 @@ function autoStep(){
    if(!session.battle){session.beginBattle().enableNativeFrames(true);record('自动进入原动作战斗');}
    else{
      const b=session.battle,v=b.snapshot;
-     if(v.outcome||v.blocked||v.ready.party&&!activeSelection)return;
+     if(v.outcome||v.blocked||v.ready.party&&!activeSelection){if(menuChanged)render();return;}
      if(v.ready.enemy){
        beginAction({kind:'enemy',whilePartySelecting:activeSelection});record('敌方 AI 选择');
      }else if(activeSelection)b.advanceWhileSelecting(1);

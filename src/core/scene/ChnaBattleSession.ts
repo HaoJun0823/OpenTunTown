@@ -7,6 +7,8 @@ import type {BattleActionActor,BattleActionState,BattleExitFrame,OriginalBattleA
 import {BATTLE_TARGET_NONE} from '../battle/OriginalBattleAction.js';
 import {OriginalRandom} from '../battle/OriginalRandom.js';
 import {planOriginalBattleReturn,type OriginalReturnPlan} from '../battle/OriginalBattleReturn.js';
+import {nativeEffectLocks} from '../battle/BattleEffectPool.js';
+import {planOriginalEffectTick} from '../battle/OriginalEffectClock.js';
 import type {BattleTintRegisters,AnimationSound,AnimationFrame} from './Animation.js';
 import type {BattleSettlement} from '../battle/BattleSettlement.js';
 import type {OriginalPathPool} from './OriginalPathPool.js';
@@ -123,7 +125,7 @@ export class ChnaBattleSession{
       this.mapDraft=q.draft;this.mapSweeps.push({...q.summary,clock:'idle'});
       if(staged){
         this.nativeFrames=staged.bank;
-        return {cursor:q.draft.state.randomCursor!,delays:staged.delays,exits:staged.exits};
+        return {cursor:q.draft.state.randomCursor!,delays:staged.delays,exits:staged.exits,effectCommit:staged.effectCommit};
       }
       return q.draft.state.randomCursor!;
     }:undefined);
@@ -193,7 +195,7 @@ export class ChnaBattleSession{
     const s=this.snapshot,actors=[...s.party,...s.enemies].filter(a=>a.active&&a.entityType!==3).map(a=>{
       const prior=bank.actors.find(p=>p.slot===nativeCombatSlot(a));
       if(!prior)throw new Error('Original continuous GF slot missing');
-      return rebindOriginalIdleActor(prior,a);
+      return rebindOriginalIdleActor(prior,a,nativeEffectLocks(s.statusEffects??[],a.key));
     });
     const active=[...s.party,...s.enemies].filter(a=>a.active&&a.entityType!==3);
     const countdowns=active.filter(a=>a.delayUpdates).map(a=>({slot:nativeCombatSlot(a),remaining:a.delayUpdates!}));
@@ -241,11 +243,27 @@ export class ChnaBattleSession{
         continue;
       }
       rebindOriginalIdleActor(pose,{...a,...(d?{gauge:d.gauge,flags:d.flags,delayUpdates:d.after||undefined}:{}),
-        ...(x?{positionOffset:x.position,nativeExit:x.kind,gauge:x.gauge}:{})});
+        ...(x?{positionOffset:x.position,nativeExit:x.kind,gauge:x.gauge}:{})},nativeEffectLocks(s.statusEffects??[],a.key));
+    }
+    const effects=s.statusEffects??[];
+    const projected=effects.length?this.engine.projectNativeTickRoster(delays,exits):undefined;
+    const effectCommit=!projected||projected.terminalDrain?undefined:planOriginalEffectTick(projected.roster,effects,
+      new OriginalRandom(this.phase15Seed.stream,cursor),s.counters,s.ticks+1,key=>this.engine.nativeEffectBase(key),key=>{
+        const a=projected.roster.find(a=>a.key===key),p=a&&state.actors.find(p=>p.slot===nativeCombatSlot(a));
+        return p?{flags:p.flags,footprintWidth:p.frame.footprintWidth,direction:p.direction}:undefined;
+      },r=>bank.runtime.advanceEffectGF(r),state.partyDirection,state.enemyDirection);
+    if(effectCommit){
+      cursor=effectCommit.cursor;
+      for(const a of effectCommit.roster){
+        const p=state.actors.find(p=>p.slot===nativeCombatSlot(a));if(!p)continue;
+        p.targetLocks=nativeEffectLocks(effectCommit.effects,a.key);
+        p.hp=a.hp;p.flags=((p.flags&~0x8000001c)|(a.flags&0x8000001c))>>>0;
+      }
+      step.frames.push(...effectCommit.frames);step.sounds.push(...effectCommit.sounds);
     }
     if(bank.sounds.length+step.sounds.length>=100000)throw new Error('Original GF sound journal budget exceeded');
     if(bank.exitFrames.length+(state.exitFrames?.length??0)>=100000)throw new Error('Original exit frame budget exceeded');
-    return {cursor,delays,exits,draft:this.worldRuntime!.withBattlePathPool(this.mapDraft!,state.pathPool!),
+    return {cursor,delays,exits,effectCommit,draft:this.worldRuntime!.withBattlePathPool(this.mapDraft!,state.pathPool!),
       bank:{...bank,actors:state.actors,tint:state.tint,idleUpdates:bank.idleUpdates+1,
       idleDraws:bank.idleDraws+step.frames.length,sounds:[...bank.sounds,...step.sounds],
       delayFrames:bank.delayFrames+delays.length,delayReturns:returns,
@@ -300,12 +318,12 @@ export class ChnaBattleSession{
         prepareDelay:a=>{
           const prior=bank.actors.find(p=>p.slot===nativeCombatSlot(a));
           if(!prior)throw new Error('Original continuous delay slot missing');
-          delayed=bank.runtime.beginDelay(rebindOriginalIdleActor(prior,a));
+          delayed=bank.runtime.beginDelay(rebindOriginalIdleActor(prior,a,nativeEffectLocks(source.statusEffects??[],a.key)));
         },prepareRetreat:(a,cursor)=>{
           const actors=[...source.party,...source.enemies].filter(x=>x.active&&x.entityType!==3).map(x=>{
             const prior=bank.actors.find(p=>p.slot===nativeCombatSlot(x));
             if(!prior)throw new Error('Original exit slot missing');
-            return rebindOriginalIdleActor(prior,x);
+            return rebindOriginalIdleActor(prior,x,nativeEffectLocks(source.statusEffects??[],x.key));
           });
           const q=this.stageNativeReturn(this.nativeScanState(actors,draft.state.pathPool??{},bank.tint),
             nativeCombatSlot(a),0,cursor,true);
@@ -316,7 +334,7 @@ export class ChnaBattleSession{
         },seed:a=>{
         const prior=bank.actors.find(p=>p.slot===nativeCombatSlot(a));
         if(!prior)throw new Error('Original continuous GF slot missing');
-        return rebindOriginalIdleActor(prior,a);
+        return rebindOriginalIdleActor(prior,a,nativeEffectLocks(source.statusEffects??[],a.key));
       }}:{}),chapters:this.chapters,sceneId:entry.id,sceneChapter:entry.headerByte14,
       activeChapter:seed.world.activeChapter,script,randomStream:seed.stream,includePhase11:includePhase11||!!bank,includePhysical:includePhysical||!!bank,
       partyDirection:this.encounter.partyDirection,enemyDirection:this.encounter.enemyDirection,

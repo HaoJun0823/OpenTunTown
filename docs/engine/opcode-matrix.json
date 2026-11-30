@@ -6,7 +6,7 @@
     "native_md5_reported": "6b3f44c0abdf064257c606786e427b8d",
     "audited_at_batch": 113,
     "native_sha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
-    "latest_partial_review_batch": 127
+    "latest_partial_review_batch": 128
   },
   "purpose": "Batch 113 current formal execution-route audit against actual TunTown.EXE tables and Batch112 source. No complete native closure certified.",
   "counts": {
@@ -88,7 +88,8 @@
     "Batch124 removes the unsupported allocated-path guard only after native 1F774/1CBC9 read/write review. CHNA15 and live MAPW11 use shared placement preserving F479/FAB9/E4D9 and raw path pool. Maturity counts unchanged.",
     "Batch125 continuous ordinary combat GF clock in explicit native mode; phase0 idle gate, persistent cursor bank, HP remap PC reset, idle/action MAPW RNG boundary witness. No I/V/R closure promoted.",
     "Batch126 connects 3362A phase16 with one numeric countdown owner and actual 30D6F guard/gauge/RNG prefix; special phase10 remains blocked. No full closure promoted.",
-    "Batch127 connects 33091, 33D0B, 35468 and recursive 30D6F mod63 path reaction to the same native map path pool, ordered main scan. No full closure promoted."
+    "Batch127 connects 33091, 33D0B, 35468 and recursive 30D6F mod63 path reaction to the same native map path pool, ordered main scan. No full closure promoted.",
+    "Batch128 connects type7 GF404, 32C6F phase5 and 22..26 native effect phases in explicit continuous mode; legacy collapsed numeric route retained. No full closure promoted."
   ],
   "entries": [
     {
@@ -1086,7 +1087,7 @@
         },
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 171,
+          "line": 186,
           "anchor": "timer(source:BattleActionState,ticks:number)"
         },
         {
@@ -1160,7 +1161,7 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 320,
+          "line": 321,
           "anchor": "typeEdit(source:BattleActionState"
         },
         {
@@ -1170,7 +1171,7 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 412,
+          "line": 432,
           "anchor": "p.entityType===undefined?{}:{entityType:p.entityType}"
         },
         {
@@ -1694,12 +1695,12 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 459,
+          "line": 486,
           "anchor": "if(delayed){"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 175,
+          "line": 177,
           "anchor": "const plan=planOriginalBattleReturn("
         },
         {
@@ -1709,18 +1710,33 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 385,
+          "line": 412,
           "anchor": "private stepExitPath("
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 165,
+          "line": 167,
           "anchor": "private stageNativeReturn("
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
           "line": 1390,
           "anchor": "withBattlePathPool(draft:BattleMapDraft,pool:OriginalPathPool)"
+        },
+        {
+          "path": "src/core/battle/OriginalEffectClock.ts",
+          "line": 26,
+          "anchor": "export function planOriginalEffectTick"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 354,
+          "anchor": "advanceEffectGF(source:NativeEffectRegisters)"
+        },
+        {
+          "path": "src/core/battle/BattleEffectPool.ts",
+          "line": 22,
+          "anchor": "export function nativeEffectLocks"
         }
       ],
       "native_branches": [],
@@ -1734,7 +1750,8 @@
       "known_gaps": [
         "special TS battle not supported by ordinary ChnaBattleSession",
         "Phase16 now has a continuous main-scan countdown and GF carry across other actions. 30D6F ordinary return is connected at 3362A; phase10 reaction/retreat and remaining return callsites are explicitly incomplete.",
-        "Phase10 shared path buffer movement/exit and recursive 30D6F reactions now execute in the continuous phase0/10/16 subset. Other return callsites, full concurrent nonzero phases, 32B9F selected-party global side effects and exact terminal frame timing remain partial."
+        "Phase10 shared path buffer movement/exit and recursive 30D6F reactions now execute in the continuous phase0/10/16 subset. Other return callsites, full concurrent nonzero phases, 32B9F selected-party global side effects and exact terminal frame timing remain partial.",
+        "Continuous type7 pool now carries GF404 and phase5/22..26 countdown, lock and cleanup through the same numeric owner; full original phase5 ordinary preparation, HP display/reaction timing, stale-slot reuse, pool-full overwrite and all concurrency remain partial."
       ],
       "verification": [
         {
@@ -1746,6 +1763,11 @@
           "batch": 127,
           "evidence": "docs/MIGRATION-127.md",
           "scope": "All 48 prior ORC108 trials reach intended phase boundary; 21 phase10 exits, 402 path updates; three full original withdrawal victory commits."
+        },
+        {
+          "batch": 128,
+          "evidence": "docs/MIGRATION-128.md",
+          "scope": "Nine actual MAPZ skill selectors across 27 original ORC108 trials; 25 allocated effects complete, 5 legal no-allocation outcomes; main scans and action-only GF clock distinguished."
         }
       ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
@@ -1755,7 +1777,7 @@
       "static_address_observations": 172,
       "shared_fixed_trace_observations": 0,
       "execution_route": "shared-service-or-host-event",
-      "last_review_batch": 127
+      "last_review_batch": 128
     },
     {
       "key": "CHNA:0x20",
@@ -4641,7 +4663,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 507,
+          "line": 534,
           "anchor": "if(op===0x5a&&!continuation){"
         },
         {
@@ -4656,32 +4678,32 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 342,
+          "line": 343,
           "anchor": "sweepOtherActors(source:BattleActionState)"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 331,
+          "line": 332,
           "anchor": "export function executePhase15Stock"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 362,
+          "line": 380,
           "anchor": "scriptedStock(id:number,target:string,skill:boolean,includePhase11=false)"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 604,
+          "line": 624,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 373,
+          "line": 391,
           "anchor": "scriptedEnemy(includePhase11=false,includePhysical=false):EnemyTurn"
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 252,
+          "line": 253,
           "anchor": "physicalFrame(source:BattleActionState)"
         },
         {
@@ -4691,12 +4713,12 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 427,
+          "line": 454,
           "anchor": "idleFrame(source:BattleActionState,delays:"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 191,
+          "line": 193,
           "anchor": "private stageNativeIdle(cursor:number){"
         },
         {
@@ -4787,7 +4809,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 512,
+          "line": 539,
           "anchor": "if(op===0x5b){"
         },
         {
@@ -4807,7 +4829,7 @@
         },
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 89,
+          "line": 96,
           "anchor": "hit(source:BattleActionState):BattleActionState{"
         },
         {
@@ -4817,42 +4839,42 @@
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 331,
+          "line": 332,
           "anchor": "export function executePhase15Stock"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 362,
+          "line": 380,
           "anchor": "scriptedStock(id:number,target:string,skill:boolean,includePhase11=false)"
         },
         {
           "path": "src/core/battle/BattleEffectPool.ts",
-          "line": 33,
+          "line": 56,
           "anchor": "export function planBattleEffectAllocation"
         },
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 156,
+          "line": 163,
           "anchor": "const plan=planBattleEffectAllocation"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 315,
+          "line": 316,
           "anchor": "const effectCommit=n.effectPool?"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 435,
+          "line": 455,
           "anchor": "if(q.effectCommit){"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 604,
+          "line": 624,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 373,
+          "line": 391,
           "anchor": "scriptedEnemy(includePhase11=false,includePhysical=false):EnemyTurn"
         },
         {
@@ -4862,7 +4884,7 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 296,
+          "line": 297,
           "anchor": "phase11Frame(source:BattleActionState)"
         },
         {
@@ -4872,7 +4894,7 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 252,
+          "line": 253,
           "anchor": "physicalFrame(source:BattleActionState)"
         },
         {
@@ -4882,18 +4904,33 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 427,
+          "line": 454,
           "anchor": "idleFrame(source:BattleActionState,delays:"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 191,
+          "line": 193,
           "anchor": "private stageNativeIdle(cursor:number){"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
           "line": 81,
           "anchor": "export function rebindOriginalIdleActor"
+        },
+        {
+          "path": "src/core/battle/OriginalEffectClock.ts",
+          "line": 26,
+          "anchor": "export function planOriginalEffectTick"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 354,
+          "anchor": "advanceEffectGF(source:NativeEffectRegisters)"
+        },
+        {
+          "path": "src/core/battle/BattleEffectPool.ts",
+          "line": 22,
+          "anchor": "export function nativeEffectLocks"
         }
       ],
       "native_branches": [],
@@ -4915,7 +4952,8 @@
         "Explicit formal player/enemy phase15 shares target fanout and commit; full phase1/11/15 scheduler, noncombat/effect GF, and original global timing remain pending.",
         "Shared FA callback now also drives type12 phase11 GF; actual MP recovery registers projected for party targets. Physical stock power, full phase dispatch and persistent raw effect registers remain pending.",
         "Ordinary phase1/2/3 uses shared movement, arrival, GF hit and return helpers; 47 fixed original CHNA requests commit in native serial action mode. Full 31C75/30D6F concurrent phase dispatch and original frame timing remain pending.",
-        "Explicit continuous GF owner carries ordinary idle actor cursors and low-HP variant reset across selected actions, with one MAPW callback per idle/action update. Full nonzero phase dispatch, concurrent timing, tile displacement, withdrawal and phase7 status actors remain partial."
+        "Explicit continuous GF owner carries ordinary idle actor cursors and low-HP variant reset across selected actions, with one MAPW callback per idle/action update. Full nonzero phase dispatch, concurrent timing, tile displacement, withdrawal and phase7 status actors remain partial.",
+        "Continuous type7 pool now carries GF404 and phase5/22..26 countdown, lock and cleanup through the same numeric owner; full original phase5 ordinary preparation, HP display/reaction timing, stale-slot reuse, pool-full overwrite and all concurrency remain partial."
       ],
       "verification": [
         {
@@ -4958,6 +4996,11 @@
           "batch": 125,
           "evidence": "docs/MIGRATION-125.md",
           "scope": "Continuous GF mode 47 fixed requests, 66 physical actions and six diagnostic victories; exact native versus idle-only preserved actor replay."
+        },
+        {
+          "batch": 128,
+          "evidence": "docs/MIGRATION-128.md",
+          "scope": "Nine actual MAPZ skill selectors across 27 original ORC108 trials; 25 allocated effects complete, 5 legal no-allocation outcomes; main scans and action-only GF clock distinguished."
         }
       ],
       "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
@@ -4967,7 +5010,7 @@
       "static_address_observations": 69,
       "shared_fixed_trace_observations": 0,
       "execution_route": "formal-bounded-phase15-stock",
-      "last_review_batch": 125
+      "last_review_batch": 128
     },
     {
       "key": "CHNA:0x5C",
@@ -4990,7 +5033,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 501,
+          "line": 528,
           "anchor": "if(op===0x5c)return continuation?"
         },
         {
@@ -5010,32 +5053,32 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 342,
+          "line": 343,
           "anchor": "sweepOtherActors(source:BattleActionState)"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 331,
+          "line": 332,
           "anchor": "export function executePhase15Stock"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 362,
+          "line": 380,
           "anchor": "scriptedStock(id:number,target:string,skill:boolean,includePhase11=false)"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 604,
+          "line": 624,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 373,
+          "line": 391,
           "anchor": "scriptedEnemy(includePhase11=false,includePhysical=false):EnemyTurn"
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 252,
+          "line": 253,
           "anchor": "physicalFrame(source:BattleActionState)"
         },
         {
@@ -5045,12 +5088,12 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 427,
+          "line": 454,
           "anchor": "idleFrame(source:BattleActionState,delays:"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 191,
+          "line": 193,
           "anchor": "private stageNativeIdle(cursor:number){"
         },
         {
@@ -5060,12 +5103,12 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 459,
+          "line": 486,
           "anchor": "if(delayed){"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 175,
+          "line": 177,
           "anchor": "const plan=planOriginalBattleReturn("
         },
         {
@@ -5075,18 +5118,33 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 385,
+          "line": 412,
           "anchor": "private stepExitPath("
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 165,
+          "line": 167,
           "anchor": "private stageNativeReturn("
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
           "line": 1390,
           "anchor": "withBattlePathPool(draft:BattleMapDraft,pool:OriginalPathPool)"
+        },
+        {
+          "path": "src/core/battle/OriginalEffectClock.ts",
+          "line": 26,
+          "anchor": "export function planOriginalEffectTick"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 354,
+          "anchor": "advanceEffectGF(source:NativeEffectRegisters)"
+        },
+        {
+          "path": "src/core/battle/BattleEffectPool.ts",
+          "line": 22,
+          "anchor": "export function nativeEffectLocks"
         }
       ],
       "native_branches": [],
@@ -5106,7 +5164,8 @@
         "Ordinary phase1/2/3 uses shared movement, arrival, GF hit and return helpers; 47 fixed original CHNA requests commit in native serial action mode. Full 31C75/30D6F concurrent phase dispatch and original frame timing remain pending.",
         "Explicit continuous GF owner carries ordinary idle actor cursors and low-HP variant reset across selected actions, with one MAPW callback per idle/action update. Full nonzero phase dispatch, concurrent timing, tile displacement, withdrawal and phase7 status actors remain partial.",
         "Phase16 now has a continuous main-scan countdown and GF carry across other actions. 30D6F ordinary return is connected at 3362A; phase10 reaction/retreat and remaining return callsites are explicitly incomplete.",
-        "Phase10 shared path buffer movement/exit and recursive 30D6F reactions now execute in the continuous phase0/10/16 subset. Other return callsites, full concurrent nonzero phases, 32B9F selected-party global side effects and exact terminal frame timing remain partial."
+        "Phase10 shared path buffer movement/exit and recursive 30D6F reactions now execute in the continuous phase0/10/16 subset. Other return callsites, full concurrent nonzero phases, 32B9F selected-party global side effects and exact terminal frame timing remain partial.",
+        "Continuous type7 pool now carries GF404 and phase5/22..26 countdown, lock and cleanup through the same numeric owner; full original phase5 ordinary preparation, HP display/reaction timing, stale-slot reuse, pool-full overwrite and all concurrency remain partial."
       ],
       "verification": [
         {
@@ -5149,6 +5208,11 @@
           "batch": 127,
           "evidence": "docs/MIGRATION-127.md",
           "scope": "All 48 prior ORC108 trials reach intended phase boundary; 21 phase10 exits, 402 path updates; three full original withdrawal victory commits."
+        },
+        {
+          "batch": 128,
+          "evidence": "docs/MIGRATION-128.md",
+          "scope": "Nine actual MAPZ skill selectors across 27 original ORC108 trials; 25 allocated effects complete, 5 legal no-allocation outcomes; main scans and action-only GF clock distinguished."
         }
       ],
       "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
@@ -5158,7 +5222,7 @@
       "static_address_observations": 142,
       "shared_fixed_trace_observations": 0,
       "execution_route": "formal-bounded-phase15-stock",
-      "last_review_batch": 127
+      "last_review_batch": 128
     },
     {
       "key": "CHNA:0x5D",
@@ -5181,7 +5245,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 502,
+          "line": 529,
           "anchor": "if(continuation?.stage==='after-cleanup'){"
         },
         {
@@ -5201,27 +5265,27 @@
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 331,
+          "line": 332,
           "anchor": "export function executePhase15Stock"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 362,
+          "line": 380,
           "anchor": "scriptedStock(id:number,target:string,skill:boolean,includePhase11=false)"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 604,
+          "line": 624,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 373,
+          "line": 391,
           "anchor": "scriptedEnemy(includePhase11=false,includePhysical=false):EnemyTurn"
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 252,
+          "line": 253,
           "anchor": "physicalFrame(source:BattleActionState)"
         },
         {
@@ -5231,12 +5295,12 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 427,
+          "line": 454,
           "anchor": "idleFrame(source:BattleActionState,delays:"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 191,
+          "line": 193,
           "anchor": "private stageNativeIdle(cursor:number){"
         },
         {
@@ -5521,7 +5585,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 508,
+          "line": 535,
           "anchor": "if(op===0x62&&!continuation){"
         },
         {
@@ -5541,27 +5605,27 @@
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 331,
+          "line": 332,
           "anchor": "export function executePhase15Stock"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 362,
+          "line": 380,
           "anchor": "scriptedStock(id:number,target:string,skill:boolean,includePhase11=false)"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 604,
+          "line": 624,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 373,
+          "line": 391,
           "anchor": "scriptedEnemy(includePhase11=false,includePhysical=false):EnemyTurn"
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 252,
+          "line": 253,
           "anchor": "physicalFrame(source:BattleActionState)"
         },
         {
@@ -5648,7 +5712,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 490,
+          "line": 517,
           "anchor": "if(op===0x63){"
         },
         {
@@ -5663,27 +5727,27 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 496,
+          "line": 523,
           "anchor": "a.screenX=((p.x-s.screenOrigin.x)*8)|0;"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 331,
+          "line": 332,
           "anchor": "export function executePhase15Stock"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 362,
+          "line": 380,
           "anchor": "scriptedStock(id:number,target:string,skill:boolean,includePhase11=false)"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 604,
+          "line": 624,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 373,
+          "line": 391,
           "anchor": "scriptedEnemy(includePhase11=false,includePhysical=false):EnemyTurn"
         }
       ],
@@ -6229,7 +6293,7 @@
       "current_ts_implementation": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 489,
+          "line": 516,
           "anchor": "if(op===0x6d){"
         },
         {
@@ -6244,47 +6308,47 @@
         },
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 93,
+          "line": 100,
           "anchor": "if(!(a.flags&HIT_MARKER))"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 331,
+          "line": 332,
           "anchor": "export function executePhase15Stock"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 362,
+          "line": 380,
           "anchor": "scriptedStock(id:number,target:string,skill:boolean,includePhase11=false)"
         },
         {
           "path": "src/core/battle/BattleEffectPool.ts",
-          "line": 33,
+          "line": 56,
           "anchor": "export function planBattleEffectAllocation"
         },
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 156,
+          "line": 163,
           "anchor": "const plan=planBattleEffectAllocation"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 315,
+          "line": 316,
           "anchor": "const effectCommit=n.effectPool?"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 435,
+          "line": 455,
           "anchor": "if(q.effectCommit){"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 604,
+          "line": 624,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 373,
+          "line": 391,
           "anchor": "scriptedEnemy(includePhase11=false,includePhysical=false):EnemyTurn"
         },
         {
@@ -6294,7 +6358,7 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 296,
+          "line": 297,
           "anchor": "phase11Frame(source:BattleActionState)"
         },
         {

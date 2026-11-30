@@ -1,6 +1,7 @@
 import {supportsStatusClearHit,supportsPhysicalStatusHit} from './BattleStatus.js';
 import {resolveStockHitSequence} from './StockHitSequence.js';
 import {assertBattleEffectCapacity,planBattleEffectAllocation,type BattleStatusEffect,type BattleStatusEvent} from './BattleEffectPool.js';
+import type {NativeEffectTickCommit} from './OriginalEffectClock.js';
 import {executeOriginalStock,type Phase15EffectCommit,type Phase15StockContext,type Phase15StockExecution} from './Phase15Stock.js';
 import {isReviewedFieldEncounter} from './FieldEncounterScope.js';
 import {projectWithdrawal,type RetreatPlan,type WithdrawalTransition} from './EnemyWithdrawal.js';
@@ -24,10 +25,10 @@ export interface RuntimeActor extends HitActor{
   mp?:number;maxMp?:number;skills?:number[];formationBack?:true;withdrawn?:true;rewardMoney?:number;withdrawalRate?:number;delayUpdates?:number;
   nativeExit?:'retreat'|'reaction';withdrawalKind?:'reaction';
 }
-/** Numeric effect-pool projection of the original 20 type7 slots.
- * The count is stored in the EFFECT actor's 63619, not target cap.
- * The frame scheduler collapses action GF presentation to its
- * completion callback, just as ordinary hits already do. */
+/** Original 20 type7 slots. The remaining count belongs to the
+ * effect actor, not the target. Continuous mode carries the native
+ * phase/GF/lock projection in the same allocation record; the
+ * compatibility mode retains the earlier collapsed countdown. */
 export type RuntimeStatusEffect=BattleStatusEffect<string>;
 export type StatusEvent=BattleStatusEvent<string>;
 export interface InitializationDraw{
@@ -41,7 +42,7 @@ export interface NativeExitUpdate{
  key:string;kind:'retreat'|'reaction';position:number;done:boolean;gauge:number;
 }
 export interface SharedTickProjection{
- cursor:number;delays:NativeDelayUpdate[];exits?:NativeExitUpdate[];
+ cursor:number;delays:NativeDelayUpdate[];exits?:NativeExitUpdate[];effectCommit?:NativeEffectTickCommit;
 }
 export interface BattleAction{
   source:string;target:string;targetDraw?:RandomDraw;result:HitResult;
@@ -282,6 +283,32 @@ export class BattleRuntime{
       }
     }
   }
+  /** Draft the ordinary roster portion of the native main scan.
+   * The appended type7 rows are scanned after these slots. Same
+   * numeric owner and patch path as the committed tick. */
+  projectNativeTickRoster(delays:readonly NativeDelayUpdate[],exits:readonly NativeExitUpdate[]):{roster:RuntimeActor[];terminalDrain:boolean}{
+    const roster=structuredClone([...this.party,...this.enemies]);
+    const terminalDrain=this.enemies.some(a=>a.nativeExit)&&!!checkOutcome(this.party,this.enemies);
+    for(const d of delays){
+      const a=roster.find(a=>a.key===d.key)!;
+      a.gauge=d.gauge;a.flags=d.flags;
+      if(d.after)a.delayUpdates=d.after;else delete a.delayUpdates;
+    }
+    for(const x of exits){
+      const a=roster.find(a=>a.key===x.key&&a.side==='enemy')!;
+      a.positionOffset=x.position;a.gauge=x.gauge;
+      if(x.kind==='reaction'&&!a.nativeExit){
+        a.withdrawalKind='reaction';a.withdrawalRate=(a.evadeWord>>>16)&255;
+        a.rewardMoney=this.catalog.encounter(this.encounterId).bindings[a.slot].definition.field38&4095;
+      }
+      if(x.done){a.entityType=3;a.withdrawn=true;delete a.nativeExit;}
+      else a.nativeExit=x.kind;
+    }
+    for(const a of roster)if(!terminalDrain&&alive(a)&&!a.delayUpdates)
+      a.gauge=advanceGauge(a.gauge,a.gaugeCap,a.gaugeRate);
+    return {roster,terminalDrain};
+  }
+  nativeEffectBase(key:string){return this.baseEffectStats(key);}
   /** Advance only until a ready actor appears, so UI cannot skip turns.
    * @31C75 idle gauge arithmetic; scheduling is explicit in this host. */
   advance(limit=1):number{
@@ -294,40 +321,33 @@ export class BattleRuntime{
       // The owned isolated map service returns its actual RNG cursor.
       // A failed sweep leaves this tick's gauges/effects untouched.
       const terminalDrain=this.enemies.some(a=>a.nativeExit)&&!!checkOutcome(this.party,this.enemies);
-      let delays:NativeDelayUpdate[]|undefined,exits:NativeExitUpdate[]|undefined;
+      let projection:SharedTickProjection|undefined;
       if(this.beforeSharedTick){
         const q=this.beforeSharedTick(this.rng.cursor);
         if(typeof q==='number')this.rng=this.rng.fork(q);
-        else{this.rng=this.rng.fork(q.cursor);delays=q.delays;exits=q.exits;}
+        else{this.rng=this.rng.fork(q.cursor);projection=q;}
       }
-      // The native dispatcher returns the actual post-3362A
-      // state. Do not decrement the same phase a second time.
-      if(delays)for(const d of delays){
-        const a=[...this.party,...this.enemies].find(a=>a.key===d.key)!;
-        a.gauge=d.gauge;a.flags=d.flags;
-        if(d.after)a.delayUpdates=d.after;else delete a.delayUpdates;
-      }
-      if(exits)for(const x of exits){
-        const a=this.enemies.find(a=>a.key===x.key)!;
-        a.positionOffset=x.position;a.gauge=x.gauge;
-        if(x.kind==='reaction'&&!a.nativeExit){
-          a.withdrawalKind='reaction';a.withdrawalRate=(a.evadeWord>>>16)&255;
-          a.rewardMoney=this.catalog.encounter(this.encounterId).bindings[a.slot].definition.field38&4095;
+      const commit=projection?.effectCommit;
+      if(projection){
+        const roster=commit?.roster??this.projectNativeTickRoster(projection.delays,projection.exits??[]).roster;
+        for(const a of roster){
+          const dest=[...this.party,...this.enemies].find(x=>x.key===a.key)!;
+          // structuredClone of the full draft is authoritative,
+          // including deletion of finished delay/exit registers.
+          if(a.delayUpdates===undefined)delete dest.delayUpdates;
+          if(a.nativeExit===undefined)delete dest.nativeExit;
+          Object.assign(dest,a);
         }
-        if(x.done){a.entityType=3;a.withdrawn=true;delete a.nativeExit;}
-        else a.nativeExit=x.kind;
-      }
-      for(const a of [...this.party,...this.enemies])if(!terminalDrain&&alive(a)){
-        // @31C75: phase16 freezes gauge until the last @3362A
-        // update clears it, then normal idle gain resumes.
-        if(a.delayUpdates){
-          if(delays)continue;
-          if(--a.delayUpdates)continue;delete a.delayUpdates;
+        if(commit){this.statusEffects=structuredClone(commit.effects);this.statusEvents.push(...commit.events);
+          this.counters={...commit.counters};}
+      }else{
+        for(const a of [...this.party,...this.enemies])if(!terminalDrain&&alive(a)){
+          if(a.delayUpdates){if(--a.delayUpdates)continue;delete a.delayUpdates;}
+          a.gauge=advanceGauge(a.gauge,a.gaugeCap,a.gaugeRate);
         }
-        a.gauge=advanceGauge(a.gauge,a.gaugeCap,a.gaugeRate);
       }
       this.elapsed++;n++;
-      if(this.sharedOrdinary&&!terminalDrain)this.advanceStatusEffects();
+      if(this.sharedOrdinary&&!terminalDrain&&!commit)this.advanceStatusEffects();
       this.refreshOutcome();
       if(this.code)break;
     }

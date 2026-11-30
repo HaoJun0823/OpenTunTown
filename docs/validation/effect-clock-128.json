@@ -1,0 +1,3946 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "a8d52a7834b59d75da4d7f9cded0993d94e23181",
+  "native_sha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+  "scope": "Continuous type7 GF404 and direct zero-cost phase5/22..26 lifecycle, same original reserved twenty-slot pool. Not full phase5 or complete scheduler.",
+  "effects": {
+    "trials": 27,
+    "allocated_trials": 22,
+    "legal_no_allocation": 5,
+    "completed_effects": 25,
+    "selectors": 9,
+    "totals": {
+      "mainScans": 14748,
+      "transitions": 3438,
+      "executions": 3413,
+      "pulses": 24,
+      "actionDraws": 11912,
+      "idleDraws": 11310,
+      "actions": 376,
+      "allocated": 25,
+      "expired": 25
+    },
+    "results": [
+      {
+        "skill": 192,
+        "selector": 4,
+        "kind": "evade-boost",
+        "cursor": 5052,
+        "encounter": 108,
+        "complete": true,
+        "selectorResults": [
+          {
+            "kind": "evade-boost",
+            "selector": 4,
+            "repeats": 250
+          }
+        ],
+        "allocations": [
+          {
+            "kind": "allocated",
+            "tick": 18,
+            "effect": {
+              "poolSlot": 1,
+              "target": "P2",
+              "kind": "evade-boost",
+              "remaining": 250,
+              "interval": 0,
+              "elapsed": 0,
+              "power": 0,
+              "actionParameter": 0,
+              "native": {
+                "phaseWord": 327680,
+                "variant": 0,
+                "flags": 2148007940,
+                "position": 86360,
+                "home": 86360,
+                "movementWord": 1,
+                "locked": false,
+                "scans": 0,
+                "draws": 0
+              }
+            }
+          }
+        ],
+        "expired": [
+          {
+            "kind": "expired",
+            "tick": 520,
+            "poolSlot": 1,
+            "target": "P2",
+            "effectKind": "evade-boost",
+            "reason": "finished"
+          }
+        ],
+        "mainScans": 502,
+        "transitions": 251,
+        "executions": 250,
+        "actionDraws": 420,
+        "idleDraws": 251,
+        "pulses": 0,
+        "phaseCounts": {
+          "5": 251,
+          "24": 251
+        },
+        "actions": 13,
+        "ticks": 520,
+        "outcome": 0,
+        "finalEffects": [],
+        "finalActors": [
+          {
+            "key": "P0",
+            "hp": 19,
+            "rate": 20,
+            "attack": 6,
+            "evade": 16777216,
+            "gauge": 569
+          },
+          {
+            "key": "P1",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 511
+          },
+          {
+            "key": "P2",
+            "hp": 10000,
+            "rate": 80,
+            "attack": 1,
+            "evade": 16777216,
+            "status": 0,
+            "gauge": 40
+          },
+          {
+            "key": "P3",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 666
+          },
+          {
+            "key": "P4",
+            "hp": 99,
+            "rate": 25,
+            "attack": 9,
+            "evade": 16777216,
+            "gauge": 763
+          },
+          {
+            "key": "E0",
+            "hp": 100,
+            "rate": 19,
+            "attack": 30,
+            "evade": 33685509,
+            "gauge": 86
+          },
+          {
+            "key": "E1",
+            "hp": 82,
+            "rate": 20,
+            "attack": 25,
+            "evade": 50528256,
+            "gauge": 76
+          },
+          {
+            "key": "E2",
+            "hp": 100,
+            "rate": 15,
+            "attack": 25,
+            "evade": 16908288,
+            "gauge": 27
+          }
+        ]
+      },
+      {
+        "skill": 192,
+        "selector": 4,
+        "kind": "evade-boost",
+        "cursor": 5056,
+        "encounter": 108,
+        "complete": true,
+        "selectorResults": [
+          {
+            "kind": "evade-boost",
+            "selector": 4,
+            "repeats": 250
+          }
+        ],
+        "allocations": [
+          {
+            "kind": "allocated",
+            "tick": 20,
+            "effect": {
+              "poolSlot": 1,
+              "target": "P2",
+              "kind": "evade-boost",
+              "remaining": 250,
+              "interval": 0,
+              "elapsed": 0,
+              "power": 0,
+              "actionParameter": 0,
+              "native": {
+                "phaseWord": 327680,
+                "variant": 0,
+                "flags": 2148007940,
+                "position": 86360,
+                "home": 86360,
+                "movementWord": 1,
+                "locked": false,
+                "scans": 0,
+                "draws": 0
+              }
+            }
+          }
+        ],
+        "expired": [
+          {
+            "kind": "expired",
+            "tick": 522,
+            "poolSlot": 1,
+            "target": "P2",
+            "effectKind": "evade-boost",
+            "reason": "finished"
+          }
+        ],
+        "mainScans": 502,
+        "transitions": 251,
+        "executions": 250,
+        "actionDraws": 400,
+        "idleDraws": 251,
+        "pulses": 0,
+        "phaseCounts": {
+          "5": 251,
+          "24": 251
+        },
+        "actions": 13,
+        "ticks": 522,
+        "outcome": 0,
+        "finalEffects": [],
+        "finalActors": [
+          {
+            "key": "P0",
+            "hp": 19,
+            "rate": 20,
+            "attack": 6,
+            "evade": 16777216,
+            "gauge": 511
+          },
+          {
+            "key": "P1",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 666
+          },
+          {
+            "key": "P2",
+            "hp": 9999,
+            "rate": 80,
+            "attack": 1,
+            "evade": 16777216,
+            "status": 0,
+            "gauge": 40
+          },
+          {
+            "key": "P3",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 763
+          },
+          {
+            "key": "P4",
+            "hp": 99,
+            "rate": 25,
+            "attack": 9,
+            "evade": 16777216,
+            "gauge": 651
+          },
+          {
+            "key": "E0",
+            "hp": 100,
+            "rate": 19,
+            "attack": 30,
+            "evade": 33685509,
+            "gauge": 61
+          },
+          {
+            "key": "E1",
+            "hp": 82,
+            "rate": 20,
+            "attack": 25,
+            "evade": 50528256,
+            "gauge": 45
+          },
+          {
+            "key": "E2",
+            "hp": 100,
+            "rate": 15,
+            "attack": 25,
+            "evade": 16908288,
+            "gauge": 32
+          }
+        ]
+      },
+      {
+        "skill": 192,
+        "selector": 4,
+        "kind": "evade-boost",
+        "cursor": 5060,
+        "encounter": 108,
+        "complete": true,
+        "selectorResults": [
+          {
+            "kind": "evade-boost",
+            "selector": 4,
+            "repeats": 250
+          }
+        ],
+        "allocations": [
+          {
+            "kind": "allocated",
+            "tick": 13,
+            "effect": {
+              "poolSlot": 1,
+              "target": "P2",
+              "kind": "evade-boost",
+              "remaining": 250,
+              "interval": 0,
+              "elapsed": 0,
+              "power": 0,
+              "actionParameter": 0,
+              "native": {
+                "phaseWord": 327680,
+                "variant": 0,
+                "flags": 2148007940,
+                "position": 86360,
+                "home": 86360,
+                "movementWord": 1,
+                "locked": false,
+                "scans": 0,
+                "draws": 0
+              }
+            }
+          }
+        ],
+        "expired": [
+          {
+            "kind": "expired",
+            "tick": 515,
+            "poolSlot": 1,
+            "target": "P2",
+            "effectKind": "evade-boost",
+            "reason": "finished"
+          }
+        ],
+        "mainScans": 502,
+        "transitions": 251,
+        "executions": 250,
+        "actionDraws": 400,
+        "idleDraws": 251,
+        "pulses": 0,
+        "phaseCounts": {
+          "5": 251,
+          "24": 251
+        },
+        "actions": 13,
+        "ticks": 515,
+        "outcome": 0,
+        "finalEffects": [],
+        "finalActors": [
+          {
+            "key": "P0",
+            "hp": 19,
+            "rate": 20,
+            "attack": 6,
+            "evade": 16777216,
+            "gauge": 666
+          },
+          {
+            "key": "P1",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 763
+          },
+          {
+            "key": "P2",
+            "hp": 9999,
+            "rate": 80,
+            "attack": 1,
+            "evade": 16777216,
+            "status": 0,
+            "gauge": 40
+          },
+          {
+            "key": "P3",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 651
+          },
+          {
+            "key": "P4",
+            "hp": 99,
+            "rate": 25,
+            "attack": 9,
+            "evade": 16777216,
+            "gauge": 617
+          },
+          {
+            "key": "E0",
+            "hp": 100,
+            "rate": 19,
+            "attack": 30,
+            "evade": 33685509,
+            "gauge": 61
+          },
+          {
+            "key": "E1",
+            "hp": 82,
+            "rate": 20,
+            "attack": 25,
+            "evade": 50528256,
+            "gauge": 45
+          },
+          {
+            "key": "E2",
+            "hp": 100,
+            "rate": 15,
+            "attack": 25,
+            "evade": 16908288,
+            "gauge": 32
+          }
+        ]
+      },
+      {
+        "skill": 206,
+        "selector": 11,
+        "kind": "haste",
+        "cursor": 5052,
+        "encounter": 108,
+        "complete": true,
+        "selectorResults": [
+          {
+            "kind": "haste",
+            "selector": 11,
+            "repeats": 300
+          }
+        ],
+        "allocations": [
+          {
+            "kind": "allocated",
+            "tick": 18,
+            "effect": {
+              "poolSlot": 1,
+              "target": "P2",
+              "kind": "haste",
+              "remaining": 300,
+              "interval": 0,
+              "elapsed": 0,
+              "power": 0,
+              "actionParameter": 0,
+              "native": {
+                "phaseWord": 327680,
+                "variant": 0,
+                "flags": 2148007940,
+                "position": 86360,
+                "home": 86360,
+                "movementWord": 1,
+                "locked": false,
+                "scans": 0,
+                "draws": 0
+              }
+            }
+          }
+        ],
+        "expired": [
+          {
+            "kind": "expired",
+            "tick": 620,
+            "poolSlot": 1,
+            "target": "P2",
+            "effectKind": "haste",
+            "reason": "finished"
+          }
+        ],
+        "mainScans": 602,
+        "transitions": 301,
+        "executions": 300,
+        "actionDraws": 888,
+        "idleDraws": 301,
+        "pulses": 0,
+        "phaseCounts": {
+          "5": 301,
+          "26": 301
+        },
+        "actions": 25,
+        "ticks": 620,
+        "outcome": 0,
+        "finalEffects": [],
+        "finalActors": [
+          {
+            "key": "P0",
+            "hp": 19,
+            "rate": 20,
+            "attack": 6,
+            "evade": 16777216,
+            "gauge": 569
+          },
+          {
+            "key": "P1",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 511
+          },
+          {
+            "key": "P2",
+            "hp": 10000,
+            "rate": 80,
+            "attack": 1,
+            "evade": 16777216,
+            "status": 0,
+            "gauge": 80
+          },
+          {
+            "key": "P3",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 666
+          },
+          {
+            "key": "P4",
+            "hp": 99,
+            "rate": 25,
+            "attack": 9,
+            "evade": 16777216,
+            "gauge": 763
+          },
+          {
+            "key": "E0",
+            "hp": 100,
+            "rate": 19,
+            "attack": 30,
+            "evade": 33685509,
+            "gauge": 34
+          },
+          {
+            "key": "E1",
+            "hp": 82,
+            "rate": 20,
+            "attack": 25,
+            "evade": 50528256,
+            "gauge": 280
+          },
+          {
+            "key": "E2",
+            "hp": 100,
+            "rate": 15,
+            "attack": 25,
+            "evade": 16908288,
+            "gauge": 16
+          }
+        ]
+      },
+      {
+        "skill": 206,
+        "selector": 11,
+        "kind": "haste",
+        "cursor": 5056,
+        "encounter": 108,
+        "complete": true,
+        "selectorResults": [
+          {
+            "kind": "haste",
+            "selector": 11,
+            "repeats": 300
+          }
+        ],
+        "allocations": [
+          {
+            "kind": "allocated",
+            "tick": 20,
+            "effect": {
+              "poolSlot": 1,
+              "target": "P2",
+              "kind": "haste",
+              "remaining": 300,
+              "interval": 0,
+              "elapsed": 0,
+              "power": 0,
+              "actionParameter": 0,
+              "native": {
+                "phaseWord": 327680,
+                "variant": 0,
+                "flags": 2148007940,
+                "position": 86360,
+                "home": 86360,
+                "movementWord": 1,
+                "locked": false,
+                "scans": 0,
+                "draws": 0
+              }
+            }
+          }
+        ],
+        "expired": [
+          {
+            "kind": "expired",
+            "tick": 622,
+            "poolSlot": 1,
+            "target": "P2",
+            "effectKind": "haste",
+            "reason": "finished"
+          }
+        ],
+        "mainScans": 602,
+        "transitions": 301,
+        "executions": 300,
+        "actionDraws": 908,
+        "idleDraws": 301,
+        "pulses": 0,
+        "phaseCounts": {
+          "5": 301,
+          "26": 301
+        },
+        "actions": 27,
+        "ticks": 622,
+        "outcome": 0,
+        "finalEffects": [
+          {
+            "poolSlot": 2,
+            "target": "P2",
+            "kind": "periodic-hit",
+            "remaining": 0,
+            "interval": 227,
+            "elapsed": 103,
+            "power": 10,
+            "actionParameter": 15,
+            "native": {
+              "phaseWord": 327680,
+              "variant": 4,
+              "flags": 3221749764,
+              "position": 85000,
+              "home": 85000,
+              "movementWord": 1,
+              "locked": false,
+              "scans": 559,
+              "draws": 1428,
+              "frame": {
+                "spriteId": 1,
+                "frameWord": 41,
+                "frameIndex": 41,
+                "flipX": false,
+                "offsetX": 0,
+                "offsetY": 0,
+                "footprintWidth": 1,
+                "footprintHeight": 1,
+                "tileOffsetX": 0,
+                "tileOffsetY": 0
+              },
+              "targetPosition": 86344,
+              "cursor": {
+                "id": 404,
+                "direction": 0,
+                "party": false,
+                "start": 112822,
+                "nextOffset": 112834,
+                "frame": {
+                  "spriteId": 1,
+                  "frameWord": 41,
+                  "frameIndex": 41,
+                  "flipX": false,
+                  "offsetX": 0,
+                  "offsetY": 0,
+                  "footprintWidth": 1,
+                  "footprintHeight": 1,
+                  "tileOffsetX": 0,
+                  "tileOffsetY": 0
+                },
+                "steps": 288,
+                "flags": 0,
+                "cycleEnd": true
+              }
+            }
+          }
+        ],
+        "finalActors": [
+          {
+            "key": "P0",
+            "hp": 19,
+            "rate": 20,
+            "attack": 6,
+            "evade": 16777216,
+            "gauge": 511
+          },
+          {
+            "key": "P1",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 666
+          },
+          {
+            "key": "P2",
+            "hp": 9948,
+            "rate": 80,
+            "attack": 1,
+            "evade": 16777216,
+            "status": 0,
+            "gauge": 80
+          },
+          {
+            "key": "P3",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 763
+          },
+          {
+            "key": "P4",
+            "hp": 99,
+            "rate": 25,
+            "attack": 9,
+            "evade": 16777216,
+            "gauge": 651
+          },
+          {
+            "key": "E0",
+            "hp": 100,
+            "rate": 19,
+            "attack": 30,
+            "evade": 33685509,
+            "gauge": 35
+          },
+          {
+            "key": "E1",
+            "hp": 82,
+            "rate": 20,
+            "attack": 25,
+            "evade": 50528256,
+            "gauge": 30
+          },
+          {
+            "key": "E2",
+            "hp": 100,
+            "rate": 15,
+            "attack": 25,
+            "evade": 16908288,
+            "gauge": 16
+          }
+        ]
+      },
+      {
+        "skill": 206,
+        "selector": 11,
+        "kind": "haste",
+        "cursor": 5060,
+        "encounter": 108,
+        "complete": true,
+        "selectorResults": [
+          {
+            "kind": "haste",
+            "selector": 11,
+            "repeats": 300
+          }
+        ],
+        "allocations": [
+          {
+            "kind": "allocated",
+            "tick": 13,
+            "effect": {
+              "poolSlot": 1,
+              "target": "P2",
+              "kind": "haste",
+              "remaining": 300,
+              "interval": 0,
+              "elapsed": 0,
+              "power": 0,
+              "actionParameter": 0,
+              "native": {
+                "phaseWord": 327680,
+                "variant": 0,
+                "flags": 2148007940,
+                "position": 86360,
+                "home": 86360,
+                "movementWord": 1,
+                "locked": false,
+                "scans": 0,
+                "draws": 0
+              }
+            }
+          }
+        ],
+        "expired": [
+          {
+            "kind": "expired",
+            "tick": 615,
+            "poolSlot": 1,
+            "target": "P2",
+            "effectKind": "haste",
+            "reason": "finished"
+          }
+        ],
+        "mainScans": 602,
+        "transitions": 301,
+        "executions": 300,
+        "actionDraws": 888,
+        "idleDraws": 301,
+        "pulses": 0,
+        "phaseCounts": {
+          "5": 301,
+          "26": 301
+        },
+        "actions": 26,
+        "ticks": 615,
+        "outcome": 0,
+        "finalEffects": [],
+        "finalActors": [
+          {
+            "key": "P0",
+            "hp": 19,
+            "rate": 20,
+            "attack": 6,
+            "evade": 16777216,
+            "gauge": 666
+          },
+          {
+            "key": "P1",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 763
+          },
+          {
+            "key": "P2",
+            "hp": 9999,
+            "rate": 80,
+            "attack": 1,
+            "evade": 16777216,
+            "status": 0,
+            "gauge": 80
+          },
+          {
+            "key": "P3",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 651
+          },
+          {
+            "key": "P4",
+            "hp": 99,
+            "rate": 25,
+            "attack": 9,
+            "evade": 16777216,
+            "gauge": 617
+          },
+          {
+            "key": "E0",
+            "hp": 100,
+            "rate": 19,
+            "attack": 30,
+            "evade": 33685509,
+            "gauge": 23
+          },
+          {
+            "key": "E1",
+            "hp": 82,
+            "rate": 20,
+            "attack": 25,
+            "evade": 50528256,
+            "gauge": 59
+          },
+          {
+            "key": "E2",
+            "hp": 100,
+            "rate": 15,
+            "attack": 25,
+            "evade": 16908288,
+            "gauge": 91
+          }
+        ]
+      },
+      {
+        "skill": 196,
+        "selector": 2,
+        "kind": "gauge-lock",
+        "cursor": 5052,
+        "encounter": 108,
+        "complete": false,
+        "reason": "original selector did not allocate",
+        "selectorResults": [
+          {
+            "kind": "gauge-lock",
+            "selector": 2,
+            "immune": false,
+            "roll": 0,
+            "applied": false
+          }
+        ],
+        "allocations": [],
+        "expired": [],
+        "mainScans": 0,
+        "transitions": 0,
+        "executions": 0,
+        "actionDraws": 0,
+        "idleDraws": 0,
+        "pulses": 0,
+        "phaseCounts": {},
+        "actions": 1,
+        "ticks": 18,
+        "outcome": 0,
+        "finalEffects": [],
+        "finalActors": [
+          {
+            "key": "P0",
+            "hp": 19,
+            "rate": 20,
+            "attack": 6,
+            "evade": 16777216,
+            "gauge": 569
+          },
+          {
+            "key": "P1",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 511
+          },
+          {
+            "key": "P2",
+            "hp": 10000,
+            "rate": 80,
+            "attack": 1,
+            "evade": 16777216,
+            "gauge": 0
+          },
+          {
+            "key": "P3",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 666
+          },
+          {
+            "key": "P4",
+            "hp": 99,
+            "rate": 25,
+            "attack": 9,
+            "evade": 16777216,
+            "gauge": 763
+          },
+          {
+            "key": "E0",
+            "hp": 100,
+            "rate": 19,
+            "attack": 30,
+            "evade": 33685509,
+            "gauge": 689
+          },
+          {
+            "key": "E1",
+            "hp": 82,
+            "rate": 20,
+            "attack": 25,
+            "evade": 50528256,
+            "gauge": 840
+          },
+          {
+            "key": "E2",
+            "hp": 100,
+            "rate": 15,
+            "attack": 25,
+            "evade": 16908288,
+            "gauge": 594
+          }
+        ]
+      },
+      {
+        "skill": 196,
+        "selector": 2,
+        "kind": "gauge-lock",
+        "cursor": 5056,
+        "encounter": 108,
+        "complete": true,
+        "selectorResults": [
+          {
+            "kind": "gauge-lock",
+            "selector": 2,
+            "immune": false,
+            "roll": 2,
+            "applied": true,
+            "repeats": 127
+          }
+        ],
+        "allocations": [
+          {
+            "kind": "allocated",
+            "tick": 20,
+            "effect": {
+              "poolSlot": 1,
+              "target": "E0",
+              "kind": "gauge-lock",
+              "remaining": 127,
+              "interval": 0,
+              "elapsed": 0,
+              "power": 0,
+              "actionParameter": 0,
+              "native": {
+                "phaseWord": 327680,
+                "variant": 0,
+                "flags": 2148007940,
+                "position": 86360,
+                "home": 86360,
+                "movementWord": 1,
+                "locked": false,
+                "scans": 0,
+                "draws": 0
+              }
+            }
+          }
+        ],
+        "expired": [
+          {
+            "kind": "expired",
+            "tick": 276,
+            "poolSlot": 1,
+            "target": "E0",
+            "effectKind": "gauge-lock",
+            "reason": "finished"
+          }
+        ],
+        "mainScans": 256,
+        "transitions": 128,
+        "executions": 127,
+        "actionDraws": 160,
+        "idleDraws": 128,
+        "pulses": 0,
+        "phaseCounts": {
+          "5": 128,
+          "23": 128
+        },
+        "actions": 7,
+        "ticks": 276,
+        "outcome": 0,
+        "finalEffects": [],
+        "finalActors": [
+          {
+            "key": "P0",
+            "hp": 19,
+            "rate": 20,
+            "attack": 6,
+            "evade": 16777216,
+            "gauge": 511
+          },
+          {
+            "key": "P1",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 666
+          },
+          {
+            "key": "P2",
+            "hp": 9999,
+            "rate": 80,
+            "attack": 1,
+            "evade": 16777216,
+            "gauge": 120
+          },
+          {
+            "key": "P3",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 763
+          },
+          {
+            "key": "P4",
+            "hp": 99,
+            "rate": 25,
+            "attack": 9,
+            "evade": 16777216,
+            "gauge": 651
+          },
+          {
+            "key": "E0",
+            "hp": 100,
+            "rate": 19,
+            "attack": 30,
+            "evade": 33685509,
+            "status": 0,
+            "gauge": 8
+          },
+          {
+            "key": "E1",
+            "hp": 82,
+            "rate": 20,
+            "attack": 25,
+            "evade": 50528256,
+            "gauge": 97
+          },
+          {
+            "key": "E2",
+            "hp": 100,
+            "rate": 15,
+            "attack": 25,
+            "evade": 16908288,
+            "gauge": 510
+          }
+        ]
+      },
+      {
+        "skill": 196,
+        "selector": 2,
+        "kind": "gauge-lock",
+        "cursor": 5060,
+        "encounter": 108,
+        "complete": true,
+        "selectorResults": [
+          {
+            "kind": "gauge-lock",
+            "selector": 2,
+            "immune": false,
+            "roll": 2,
+            "applied": true,
+            "repeats": 127
+          }
+        ],
+        "allocations": [
+          {
+            "kind": "allocated",
+            "tick": 13,
+            "effect": {
+              "poolSlot": 1,
+              "target": "E0",
+              "kind": "gauge-lock",
+              "remaining": 127,
+              "interval": 0,
+              "elapsed": 0,
+              "power": 0,
+              "actionParameter": 0,
+              "native": {
+                "phaseWord": 327680,
+                "variant": 0,
+                "flags": 2148007940,
+                "position": 86360,
+                "home": 86360,
+                "movementWord": 1,
+                "locked": false,
+                "scans": 0,
+                "draws": 0
+              }
+            }
+          }
+        ],
+        "expired": [
+          {
+            "kind": "expired",
+            "tick": 269,
+            "poolSlot": 1,
+            "target": "E0",
+            "effectKind": "gauge-lock",
+            "reason": "finished"
+          }
+        ],
+        "mainScans": 256,
+        "transitions": 128,
+        "executions": 127,
+        "actionDraws": 160,
+        "idleDraws": 128,
+        "pulses": 0,
+        "phaseCounts": {
+          "5": 128,
+          "23": 128
+        },
+        "actions": 7,
+        "ticks": 269,
+        "outcome": 0,
+        "finalEffects": [],
+        "finalActors": [
+          {
+            "key": "P0",
+            "hp": 19,
+            "rate": 20,
+            "attack": 6,
+            "evade": 16777216,
+            "gauge": 666
+          },
+          {
+            "key": "P1",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 763
+          },
+          {
+            "key": "P2",
+            "hp": 9999,
+            "rate": 80,
+            "attack": 1,
+            "evade": 16777216,
+            "gauge": 120
+          },
+          {
+            "key": "P3",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 651
+          },
+          {
+            "key": "P4",
+            "hp": 99,
+            "rate": 25,
+            "attack": 9,
+            "evade": 16777216,
+            "gauge": 617
+          },
+          {
+            "key": "E0",
+            "hp": 100,
+            "rate": 19,
+            "attack": 30,
+            "evade": 33685509,
+            "status": 0,
+            "gauge": 8
+          },
+          {
+            "key": "E1",
+            "hp": 82,
+            "rate": 20,
+            "attack": 25,
+            "evade": 50528256,
+            "gauge": 96
+          },
+          {
+            "key": "E2",
+            "hp": 100,
+            "rate": 15,
+            "attack": 25,
+            "evade": 16908288,
+            "gauge": 572
+          }
+        ]
+      },
+      {
+        "skill": 253,
+        "selector": 12,
+        "kind": "slow",
+        "cursor": 5052,
+        "encounter": 108,
+        "complete": true,
+        "selectorResults": [
+          {
+            "kind": "slow",
+            "selector": 12,
+            "discardedRoll": 0,
+            "repeats": 200
+          }
+        ],
+        "allocations": [
+          {
+            "kind": "allocated",
+            "tick": 18,
+            "effect": {
+              "poolSlot": 1,
+              "target": "E0",
+              "kind": "slow",
+              "remaining": 200,
+              "interval": 0,
+              "elapsed": 0,
+              "power": 0,
+              "actionParameter": 0,
+              "native": {
+                "phaseWord": 327680,
+                "variant": 0,
+                "flags": 2148007940,
+                "position": 86360,
+                "home": 86360,
+                "movementWord": 1,
+                "locked": false,
+                "scans": 0,
+                "draws": 0
+              }
+            }
+          }
+        ],
+        "expired": [
+          {
+            "kind": "expired",
+            "tick": 420,
+            "poolSlot": 1,
+            "target": "E0",
+            "effectKind": "slow",
+            "reason": "finished"
+          }
+        ],
+        "mainScans": 402,
+        "transitions": 201,
+        "executions": 200,
+        "actionDraws": 296,
+        "idleDraws": 201,
+        "pulses": 0,
+        "phaseCounts": {
+          "5": 201,
+          "26": 201
+        },
+        "actions": 10,
+        "ticks": 420,
+        "outcome": 0,
+        "finalEffects": [],
+        "finalActors": [
+          {
+            "key": "P0",
+            "hp": 19,
+            "rate": 20,
+            "attack": 6,
+            "evade": 16777216,
+            "gauge": 569
+          },
+          {
+            "key": "P1",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 511
+          },
+          {
+            "key": "P2",
+            "hp": 9999,
+            "rate": 80,
+            "attack": 1,
+            "evade": 16777216,
+            "gauge": 40
+          },
+          {
+            "key": "P3",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 666
+          },
+          {
+            "key": "P4",
+            "hp": 99,
+            "rate": 25,
+            "attack": 9,
+            "evade": 16777216,
+            "gauge": 763
+          },
+          {
+            "key": "E0",
+            "hp": 100,
+            "rate": 19,
+            "attack": 30,
+            "evade": 33685509,
+            "status": 0,
+            "gauge": 18
+          },
+          {
+            "key": "E1",
+            "hp": 82,
+            "rate": 20,
+            "attack": 25,
+            "evade": 50528256,
+            "gauge": 295
+          },
+          {
+            "key": "E2",
+            "hp": 100,
+            "rate": 15,
+            "attack": 25,
+            "evade": 16908288,
+            "gauge": 27
+          }
+        ]
+      },
+      {
+        "skill": 253,
+        "selector": 12,
+        "kind": "slow",
+        "cursor": 5056,
+        "encounter": 108,
+        "complete": true,
+        "selectorResults": [
+          {
+            "kind": "slow",
+            "selector": 12,
+            "discardedRoll": 98,
+            "repeats": 200
+          }
+        ],
+        "allocations": [
+          {
+            "kind": "allocated",
+            "tick": 20,
+            "effect": {
+              "poolSlot": 1,
+              "target": "E0",
+              "kind": "slow",
+              "remaining": 200,
+              "interval": 0,
+              "elapsed": 0,
+              "power": 0,
+              "actionParameter": 0,
+              "native": {
+                "phaseWord": 327680,
+                "variant": 0,
+                "flags": 2148007940,
+                "position": 86360,
+                "home": 86360,
+                "movementWord": 1,
+                "locked": false,
+                "scans": 0,
+                "draws": 0
+              }
+            }
+          }
+        ],
+        "expired": [
+          {
+            "kind": "expired",
+            "tick": 422,
+            "poolSlot": 1,
+            "target": "E0",
+            "effectKind": "slow",
+            "reason": "finished"
+          }
+        ],
+        "mainScans": 402,
+        "transitions": 201,
+        "executions": 200,
+        "actionDraws": 256,
+        "idleDraws": 201,
+        "pulses": 0,
+        "phaseCounts": {
+          "5": 201,
+          "26": 201
+        },
+        "actions": 10,
+        "ticks": 422,
+        "outcome": 0,
+        "finalEffects": [],
+        "finalActors": [
+          {
+            "key": "P0",
+            "hp": 19,
+            "rate": 20,
+            "attack": 6,
+            "evade": 16777216,
+            "gauge": 511
+          },
+          {
+            "key": "P1",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 666
+          },
+          {
+            "key": "P2",
+            "hp": 9999,
+            "rate": 80,
+            "attack": 1,
+            "evade": 16777216,
+            "gauge": 40
+          },
+          {
+            "key": "P3",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 763
+          },
+          {
+            "key": "P4",
+            "hp": 99,
+            "rate": 25,
+            "attack": 9,
+            "evade": 16777216,
+            "gauge": 651
+          },
+          {
+            "key": "E0",
+            "hp": 100,
+            "rate": 19,
+            "attack": 30,
+            "evade": 33685509,
+            "status": 0,
+            "gauge": 118
+          },
+          {
+            "key": "E1",
+            "hp": 82,
+            "rate": 20,
+            "attack": 25,
+            "evade": 50528256,
+            "gauge": 45
+          },
+          {
+            "key": "E2",
+            "hp": 100,
+            "rate": 15,
+            "attack": 25,
+            "evade": 16908288,
+            "gauge": 27
+          }
+        ]
+      },
+      {
+        "skill": 253,
+        "selector": 12,
+        "kind": "slow",
+        "cursor": 5060,
+        "encounter": 108,
+        "complete": true,
+        "selectorResults": [
+          {
+            "kind": "slow",
+            "selector": 12,
+            "discardedRoll": 98,
+            "repeats": 200
+          }
+        ],
+        "allocations": [
+          {
+            "kind": "allocated",
+            "tick": 13,
+            "effect": {
+              "poolSlot": 1,
+              "target": "E0",
+              "kind": "slow",
+              "remaining": 200,
+              "interval": 0,
+              "elapsed": 0,
+              "power": 0,
+              "actionParameter": 0,
+              "native": {
+                "phaseWord": 327680,
+                "variant": 0,
+                "flags": 2148007940,
+                "position": 86360,
+                "home": 86360,
+                "movementWord": 1,
+                "locked": false,
+                "scans": 0,
+                "draws": 0
+              }
+            }
+          }
+        ],
+        "expired": [
+          {
+            "kind": "expired",
+            "tick": 415,
+            "poolSlot": 1,
+            "target": "E0",
+            "effectKind": "slow",
+            "reason": "finished"
+          }
+        ],
+        "mainScans": 402,
+        "transitions": 201,
+        "executions": 200,
+        "actionDraws": 256,
+        "idleDraws": 201,
+        "pulses": 0,
+        "phaseCounts": {
+          "5": 201,
+          "26": 201
+        },
+        "actions": 10,
+        "ticks": 415,
+        "outcome": 0,
+        "finalEffects": [],
+        "finalActors": [
+          {
+            "key": "P0",
+            "hp": 19,
+            "rate": 20,
+            "attack": 6,
+            "evade": 16777216,
+            "gauge": 666
+          },
+          {
+            "key": "P1",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 763
+          },
+          {
+            "key": "P2",
+            "hp": 9999,
+            "rate": 80,
+            "attack": 1,
+            "evade": 16777216,
+            "gauge": 40
+          },
+          {
+            "key": "P3",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 651
+          },
+          {
+            "key": "P4",
+            "hp": 99,
+            "rate": 25,
+            "attack": 9,
+            "evade": 16777216,
+            "gauge": 617
+          },
+          {
+            "key": "E0",
+            "hp": 100,
+            "rate": 19,
+            "attack": 30,
+            "evade": 33685509,
+            "status": 0,
+            "gauge": 118
+          },
+          {
+            "key": "E1",
+            "hp": 82,
+            "rate": 20,
+            "attack": 25,
+            "evade": 50528256,
+            "gauge": 45
+          },
+          {
+            "key": "E2",
+            "hp": 100,
+            "rate": 15,
+            "attack": 25,
+            "evade": 16908288,
+            "gauge": 27
+          }
+        ]
+      },
+      {
+        "skill": 293,
+        "selector": 5,
+        "kind": "attack-reduce",
+        "cursor": 5052,
+        "encounter": 108,
+        "complete": true,
+        "selectorResults": [
+          {
+            "kind": "attack-reduce",
+            "selector": 5,
+            "roll": 0,
+            "applied": false
+          },
+          {
+            "kind": "attack-reduce",
+            "selector": 5,
+            "roll": 2,
+            "applied": true,
+            "repeats": 105
+          },
+          {
+            "kind": "attack-reduce",
+            "selector": 5,
+            "roll": 2,
+            "applied": true,
+            "repeats": 198
+          }
+        ],
+        "allocations": [
+          {
+            "kind": "allocated",
+            "tick": 18,
+            "effect": {
+              "poolSlot": 1,
+              "target": "E1",
+              "kind": "attack-reduce",
+              "remaining": 105,
+              "interval": 0,
+              "elapsed": 0,
+              "power": 0,
+              "actionParameter": 0,
+              "native": {
+                "phaseWord": 327680,
+                "variant": 0,
+                "flags": 2148007940,
+                "position": 86360,
+                "home": 86360,
+                "movementWord": 1,
+                "locked": false,
+                "scans": 0,
+                "draws": 0
+              }
+            }
+          },
+          {
+            "kind": "allocated",
+            "tick": 18,
+            "effect": {
+              "poolSlot": 2,
+              "target": "E2",
+              "kind": "attack-reduce",
+              "remaining": 198,
+              "interval": 0,
+              "elapsed": 0,
+              "power": 0,
+              "actionParameter": 0,
+              "native": {
+                "phaseWord": 327680,
+                "variant": 0,
+                "flags": 2148007940,
+                "position": 86360,
+                "home": 86360,
+                "movementWord": 1,
+                "locked": false,
+                "scans": 0,
+                "draws": 0
+              }
+            }
+          }
+        ],
+        "expired": [
+          {
+            "kind": "expired",
+            "tick": 230,
+            "poolSlot": 1,
+            "target": "E1",
+            "effectKind": "attack-reduce",
+            "reason": "finished"
+          },
+          {
+            "kind": "expired",
+            "tick": 416,
+            "poolSlot": 2,
+            "target": "E2",
+            "effectKind": "attack-reduce",
+            "reason": "finished"
+          }
+        ],
+        "mainScans": 610,
+        "transitions": 305,
+        "executions": 303,
+        "actionDraws": 432,
+        "idleDraws": 305,
+        "pulses": 0,
+        "phaseCounts": {
+          "5": 305,
+          "25": 305
+        },
+        "actions": 9,
+        "ticks": 416,
+        "outcome": 0,
+        "finalEffects": [],
+        "finalActors": [
+          {
+            "key": "P0",
+            "hp": 19,
+            "rate": 20,
+            "attack": 6,
+            "evade": 16777216,
+            "gauge": 569
+          },
+          {
+            "key": "P1",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 511
+          },
+          {
+            "key": "P2",
+            "hp": 9999,
+            "rate": 80,
+            "attack": 1,
+            "evade": 16777216,
+            "gauge": 960
+          },
+          {
+            "key": "P3",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 666
+          },
+          {
+            "key": "P4",
+            "hp": 99,
+            "rate": 25,
+            "attack": 9,
+            "evade": 16777216,
+            "gauge": 763
+          },
+          {
+            "key": "E0",
+            "hp": 100,
+            "rate": 19,
+            "attack": 30,
+            "evade": 33685509,
+            "gauge": 220
+          },
+          {
+            "key": "E1",
+            "hp": 82,
+            "rate": 20,
+            "attack": 25,
+            "evade": 50528256,
+            "status": 0,
+            "gauge": 525
+          },
+          {
+            "key": "E2",
+            "hp": 100,
+            "rate": 15,
+            "attack": 25,
+            "evade": 16908288,
+            "status": 0,
+            "gauge": 165
+          }
+        ]
+      },
+      {
+        "skill": 293,
+        "selector": 5,
+        "kind": "attack-reduce",
+        "cursor": 5056,
+        "encounter": 108,
+        "complete": true,
+        "selectorResults": [
+          {
+            "kind": "attack-reduce",
+            "selector": 5,
+            "roll": 2,
+            "applied": true,
+            "repeats": 127
+          },
+          {
+            "kind": "attack-reduce",
+            "selector": 5,
+            "roll": 0,
+            "applied": false
+          },
+          {
+            "kind": "attack-reduce",
+            "selector": 5,
+            "roll": 2,
+            "applied": true,
+            "repeats": 164
+          }
+        ],
+        "allocations": [
+          {
+            "kind": "allocated",
+            "tick": 20,
+            "effect": {
+              "poolSlot": 1,
+              "target": "E0",
+              "kind": "attack-reduce",
+              "remaining": 127,
+              "interval": 0,
+              "elapsed": 0,
+              "power": 0,
+              "actionParameter": 0,
+              "native": {
+                "phaseWord": 327680,
+                "variant": 0,
+                "flags": 2148007940,
+                "position": 86360,
+                "home": 86360,
+                "movementWord": 1,
+                "locked": false,
+                "scans": 0,
+                "draws": 0
+              }
+            }
+          },
+          {
+            "kind": "allocated",
+            "tick": 20,
+            "effect": {
+              "poolSlot": 2,
+              "target": "E2",
+              "kind": "attack-reduce",
+              "remaining": 164,
+              "interval": 0,
+              "elapsed": 0,
+              "power": 0,
+              "actionParameter": 0,
+              "native": {
+                "phaseWord": 327680,
+                "variant": 0,
+                "flags": 2148007940,
+                "position": 86360,
+                "home": 86360,
+                "movementWord": 1,
+                "locked": false,
+                "scans": 0,
+                "draws": 0
+              }
+            }
+          }
+        ],
+        "expired": [
+          {
+            "kind": "expired",
+            "tick": 276,
+            "poolSlot": 1,
+            "target": "E0",
+            "effectKind": "attack-reduce",
+            "reason": "finished"
+          },
+          {
+            "kind": "expired",
+            "tick": 350,
+            "poolSlot": 2,
+            "target": "E2",
+            "effectKind": "attack-reduce",
+            "reason": "finished"
+          }
+        ],
+        "mainScans": 586,
+        "transitions": 293,
+        "executions": 291,
+        "actionDraws": 512,
+        "idleDraws": 293,
+        "pulses": 0,
+        "phaseCounts": {
+          "5": 293,
+          "25": 293
+        },
+        "actions": 9,
+        "ticks": 350,
+        "outcome": 0,
+        "finalEffects": [],
+        "finalActors": [
+          {
+            "key": "P0",
+            "hp": 19,
+            "rate": 20,
+            "attack": 6,
+            "evade": 16777216,
+            "gauge": 511
+          },
+          {
+            "key": "P1",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 666
+          },
+          {
+            "key": "P2",
+            "hp": 9995,
+            "rate": 80,
+            "attack": 1,
+            "evade": 16777216,
+            "gauge": 600
+          },
+          {
+            "key": "P3",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 763
+          },
+          {
+            "key": "P4",
+            "hp": 99,
+            "rate": 25,
+            "attack": 9,
+            "evade": 16777216,
+            "gauge": 651
+          },
+          {
+            "key": "E0",
+            "hp": 100,
+            "rate": 19,
+            "attack": 30,
+            "evade": 33685509,
+            "status": 0,
+            "gauge": 148
+          },
+          {
+            "key": "E1",
+            "hp": 82,
+            "rate": 20,
+            "attack": 25,
+            "evade": 50528256,
+            "gauge": 435
+          },
+          {
+            "key": "E2",
+            "hp": 100,
+            "rate": 15,
+            "attack": 25,
+            "evade": 16908288,
+            "status": 0,
+            "gauge": 111
+          }
+        ]
+      },
+      {
+        "skill": 293,
+        "selector": 5,
+        "kind": "attack-reduce",
+        "cursor": 5060,
+        "encounter": 108,
+        "complete": true,
+        "selectorResults": [
+          {
+            "kind": "attack-reduce",
+            "selector": 5,
+            "roll": 2,
+            "applied": true,
+            "repeats": 127
+          },
+          {
+            "kind": "attack-reduce",
+            "selector": 5,
+            "roll": 0,
+            "applied": false
+          },
+          {
+            "kind": "attack-reduce",
+            "selector": 5,
+            "roll": 2,
+            "applied": true,
+            "repeats": 164
+          }
+        ],
+        "allocations": [
+          {
+            "kind": "allocated",
+            "tick": 13,
+            "effect": {
+              "poolSlot": 1,
+              "target": "E0",
+              "kind": "attack-reduce",
+              "remaining": 127,
+              "interval": 0,
+              "elapsed": 0,
+              "power": 0,
+              "actionParameter": 0,
+              "native": {
+                "phaseWord": 327680,
+                "variant": 0,
+                "flags": 2148007940,
+                "position": 86360,
+                "home": 86360,
+                "movementWord": 1,
+                "locked": false,
+                "scans": 0,
+                "draws": 0
+              }
+            }
+          },
+          {
+            "kind": "allocated",
+            "tick": 13,
+            "effect": {
+              "poolSlot": 2,
+              "target": "E2",
+              "kind": "attack-reduce",
+              "remaining": 164,
+              "interval": 0,
+              "elapsed": 0,
+              "power": 0,
+              "actionParameter": 0,
+              "native": {
+                "phaseWord": 327680,
+                "variant": 0,
+                "flags": 2148007940,
+                "position": 86360,
+                "home": 86360,
+                "movementWord": 1,
+                "locked": false,
+                "scans": 0,
+                "draws": 0
+              }
+            }
+          }
+        ],
+        "expired": [
+          {
+            "kind": "expired",
+            "tick": 269,
+            "poolSlot": 1,
+            "target": "E0",
+            "effectKind": "attack-reduce",
+            "reason": "finished"
+          },
+          {
+            "kind": "expired",
+            "tick": 343,
+            "poolSlot": 2,
+            "target": "E2",
+            "effectKind": "attack-reduce",
+            "reason": "finished"
+          }
+        ],
+        "mainScans": 586,
+        "transitions": 293,
+        "executions": 291,
+        "actionDraws": 352,
+        "idleDraws": 293,
+        "pulses": 0,
+        "phaseCounts": {
+          "5": 293,
+          "25": 293
+        },
+        "actions": 8,
+        "ticks": 343,
+        "outcome": 0,
+        "finalEffects": [],
+        "finalActors": [
+          {
+            "key": "P0",
+            "hp": 19,
+            "rate": 20,
+            "attack": 6,
+            "evade": 16777216,
+            "gauge": 666
+          },
+          {
+            "key": "P1",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 763
+          },
+          {
+            "key": "P2",
+            "hp": 9999,
+            "rate": 80,
+            "attack": 1,
+            "evade": 16777216,
+            "gauge": 600
+          },
+          {
+            "key": "P3",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 651
+          },
+          {
+            "key": "P4",
+            "hp": 99,
+            "rate": 25,
+            "attack": 9,
+            "evade": 16777216,
+            "gauge": 617
+          },
+          {
+            "key": "E0",
+            "hp": 100,
+            "rate": 19,
+            "attack": 30,
+            "evade": 33685509,
+            "status": 0,
+            "gauge": 148
+          },
+          {
+            "key": "E1",
+            "hp": 82,
+            "rate": 20,
+            "attack": 25,
+            "evade": 50528256,
+            "gauge": 186
+          },
+          {
+            "key": "E2",
+            "hp": 100,
+            "rate": 15,
+            "attack": 25,
+            "evade": 16908288,
+            "status": 0,
+            "gauge": 111
+          }
+        ]
+      },
+      {
+        "skill": 304,
+        "selector": 1,
+        "kind": "periodic-hit",
+        "cursor": 5052,
+        "encounter": 108,
+        "complete": false,
+        "reason": "original selector did not allocate",
+        "selectorResults": [
+          {
+            "kind": "periodic-hit",
+            "selector": 1,
+            "roll": 0,
+            "applied": false,
+            "power": 3,
+            "actionParameter": 1
+          }
+        ],
+        "allocations": [],
+        "expired": [],
+        "mainScans": 0,
+        "transitions": 0,
+        "executions": 0,
+        "actionDraws": 0,
+        "idleDraws": 0,
+        "pulses": 0,
+        "phaseCounts": {},
+        "actions": 1,
+        "ticks": 18,
+        "outcome": 0,
+        "finalEffects": [],
+        "finalActors": [
+          {
+            "key": "P0",
+            "hp": 19,
+            "rate": 20,
+            "attack": 6,
+            "evade": 16777216,
+            "gauge": 569
+          },
+          {
+            "key": "P1",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 511
+          },
+          {
+            "key": "P2",
+            "hp": 10000,
+            "rate": 80,
+            "attack": 1,
+            "evade": 16777216,
+            "gauge": 0
+          },
+          {
+            "key": "P3",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 666
+          },
+          {
+            "key": "P4",
+            "hp": 99,
+            "rate": 25,
+            "attack": 9,
+            "evade": 16777216,
+            "gauge": 763
+          },
+          {
+            "key": "E0",
+            "hp": 95,
+            "rate": 19,
+            "attack": 30,
+            "evade": 33685509,
+            "gauge": 689
+          },
+          {
+            "key": "E1",
+            "hp": 82,
+            "rate": 20,
+            "attack": 25,
+            "evade": 50528256,
+            "gauge": 840
+          },
+          {
+            "key": "E2",
+            "hp": 100,
+            "rate": 15,
+            "attack": 25,
+            "evade": 16908288,
+            "gauge": 594
+          }
+        ]
+      },
+      {
+        "skill": 304,
+        "selector": 1,
+        "kind": "periodic-hit",
+        "cursor": 5056,
+        "encounter": 108,
+        "complete": true,
+        "selectorResults": [
+          {
+            "kind": "periodic-hit",
+            "selector": 1,
+            "roll": 2,
+            "applied": true,
+            "power": 3,
+            "actionParameter": 1,
+            "repeats": 3,
+            "interval": 247
+          }
+        ],
+        "allocations": [
+          {
+            "kind": "allocated",
+            "tick": 20,
+            "effect": {
+              "poolSlot": 1,
+              "target": "E0",
+              "kind": "periodic-hit",
+              "remaining": 3,
+              "interval": 247,
+              "elapsed": 0,
+              "power": 3,
+              "actionParameter": 1,
+              "native": {
+                "phaseWord": 327680,
+                "variant": 0,
+                "flags": 2148007940,
+                "position": 86360,
+                "home": 86360,
+                "movementWord": 1,
+                "locked": false,
+                "scans": 0,
+                "draws": 0
+              }
+            }
+          }
+        ],
+        "expired": [
+          {
+            "kind": "expired",
+            "tick": 1012,
+            "poolSlot": 1,
+            "target": "E0",
+            "effectKind": "periodic-hit",
+            "reason": "finished"
+          }
+        ],
+        "mainScans": 992,
+        "transitions": 4,
+        "executions": 3,
+        "actionDraws": 768,
+        "idleDraws": 988,
+        "pulses": 3,
+        "phaseCounts": {
+          "5": 988,
+          "22": 4
+        },
+        "actions": 24,
+        "ticks": 1012,
+        "outcome": 0,
+        "finalEffects": [],
+        "finalActors": [
+          {
+            "key": "P0",
+            "hp": 19,
+            "rate": 20,
+            "attack": 6,
+            "evade": 16777216,
+            "gauge": 511
+          },
+          {
+            "key": "P1",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 666
+          },
+          {
+            "key": "P2",
+            "hp": 9988,
+            "rate": 80,
+            "attack": 1,
+            "evade": 16777216,
+            "gauge": 840
+          },
+          {
+            "key": "P3",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 763
+          },
+          {
+            "key": "P4",
+            "hp": 99,
+            "rate": 25,
+            "attack": 9,
+            "evade": 16777216,
+            "gauge": 651
+          },
+          {
+            "key": "E0",
+            "hp": 83,
+            "rate": 19,
+            "attack": 30,
+            "evade": 33685509,
+            "status": 0,
+            "gauge": 396
+          },
+          {
+            "key": "E1",
+            "hp": 82,
+            "rate": 20,
+            "attack": 25,
+            "evade": 50528256,
+            "gauge": 245
+          },
+          {
+            "key": "E2",
+            "hp": 100,
+            "rate": 15,
+            "attack": 25,
+            "evade": 16908288,
+            "gauge": 184
+          }
+        ]
+      },
+      {
+        "skill": 304,
+        "selector": 1,
+        "kind": "periodic-hit",
+        "cursor": 5060,
+        "encounter": 108,
+        "complete": true,
+        "selectorResults": [
+          {
+            "kind": "periodic-hit",
+            "selector": 1,
+            "roll": 2,
+            "applied": true,
+            "power": 3,
+            "actionParameter": 1,
+            "repeats": 3,
+            "interval": 247
+          }
+        ],
+        "allocations": [
+          {
+            "kind": "allocated",
+            "tick": 13,
+            "effect": {
+              "poolSlot": 1,
+              "target": "E0",
+              "kind": "periodic-hit",
+              "remaining": 3,
+              "interval": 247,
+              "elapsed": 0,
+              "power": 3,
+              "actionParameter": 1,
+              "native": {
+                "phaseWord": 327680,
+                "variant": 0,
+                "flags": 2148007940,
+                "position": 86360,
+                "home": 86360,
+                "movementWord": 1,
+                "locked": false,
+                "scans": 0,
+                "draws": 0
+              }
+            }
+          }
+        ],
+        "expired": [
+          {
+            "kind": "expired",
+            "tick": 1005,
+            "poolSlot": 1,
+            "target": "E0",
+            "effectKind": "periodic-hit",
+            "reason": "finished"
+          }
+        ],
+        "mainScans": 992,
+        "transitions": 4,
+        "executions": 3,
+        "actionDraws": 628,
+        "idleDraws": 988,
+        "pulses": 3,
+        "phaseCounts": {
+          "5": 988,
+          "22": 4
+        },
+        "actions": 22,
+        "ticks": 1005,
+        "outcome": 0,
+        "finalEffects": [],
+        "finalActors": [
+          {
+            "key": "P0",
+            "hp": 19,
+            "rate": 20,
+            "attack": 6,
+            "evade": 16777216,
+            "gauge": 666
+          },
+          {
+            "key": "P1",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 763
+          },
+          {
+            "key": "P2",
+            "hp": 9981,
+            "rate": 80,
+            "attack": 1,
+            "evade": 16777216,
+            "gauge": 840
+          },
+          {
+            "key": "P3",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 651
+          },
+          {
+            "key": "P4",
+            "hp": 99,
+            "rate": 25,
+            "attack": 9,
+            "evade": 16777216,
+            "gauge": 617
+          },
+          {
+            "key": "E0",
+            "hp": 83,
+            "rate": 19,
+            "attack": 30,
+            "evade": 33685509,
+            "status": 0,
+            "gauge": 196
+          },
+          {
+            "key": "E1",
+            "hp": 82,
+            "rate": 20,
+            "attack": 25,
+            "evade": 50528256,
+            "gauge": 246
+          },
+          {
+            "key": "E2",
+            "hp": 100,
+            "rate": 15,
+            "attack": 25,
+            "evade": 16908288,
+            "gauge": 448
+          }
+        ]
+      },
+      {
+        "skill": 187,
+        "selector": 8,
+        "kind": "periodic-hit",
+        "cursor": 5052,
+        "encounter": 108,
+        "complete": false,
+        "reason": "original selector did not allocate",
+        "selectorResults": [
+          {
+            "kind": "periodic-hit",
+            "selector": 8,
+            "roll": 0,
+            "applied": false,
+            "power": 10,
+            "actionParameter": 1
+          }
+        ],
+        "allocations": [],
+        "expired": [],
+        "mainScans": 0,
+        "transitions": 0,
+        "executions": 0,
+        "actionDraws": 0,
+        "idleDraws": 0,
+        "pulses": 0,
+        "phaseCounts": {},
+        "actions": 1,
+        "ticks": 18,
+        "outcome": 0,
+        "finalEffects": [],
+        "finalActors": [
+          {
+            "key": "P0",
+            "hp": 19,
+            "rate": 20,
+            "attack": 6,
+            "evade": 16777216,
+            "gauge": 569
+          },
+          {
+            "key": "P1",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 511
+          },
+          {
+            "key": "P2",
+            "hp": 10000,
+            "rate": 80,
+            "attack": 1,
+            "evade": 16777216,
+            "gauge": 0
+          },
+          {
+            "key": "P3",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 666
+          },
+          {
+            "key": "P4",
+            "hp": 99,
+            "rate": 25,
+            "attack": 9,
+            "evade": 16777216,
+            "gauge": 763
+          },
+          {
+            "key": "E0",
+            "hp": 68,
+            "rate": 19,
+            "attack": 30,
+            "evade": 33685509,
+            "gauge": 689
+          },
+          {
+            "key": "E1",
+            "hp": 82,
+            "rate": 20,
+            "attack": 25,
+            "evade": 50528256,
+            "gauge": 840
+          },
+          {
+            "key": "E2",
+            "hp": 100,
+            "rate": 15,
+            "attack": 25,
+            "evade": 16908288,
+            "gauge": 594
+          }
+        ]
+      },
+      {
+        "skill": 187,
+        "selector": 8,
+        "kind": "periodic-hit",
+        "cursor": 5056,
+        "encounter": 108,
+        "complete": true,
+        "selectorResults": [
+          {
+            "kind": "periodic-hit",
+            "selector": 8,
+            "roll": 2,
+            "applied": true,
+            "power": 10,
+            "actionParameter": 1,
+            "repeats": 3,
+            "interval": 247
+          }
+        ],
+        "allocations": [
+          {
+            "kind": "allocated",
+            "tick": 20,
+            "effect": {
+              "poolSlot": 1,
+              "target": "E0",
+              "kind": "periodic-hit",
+              "remaining": 3,
+              "interval": 247,
+              "elapsed": 0,
+              "power": 10,
+              "actionParameter": 1,
+              "native": {
+                "phaseWord": 327680,
+                "variant": 0,
+                "flags": 2148007940,
+                "position": 86360,
+                "home": 86360,
+                "movementWord": 1,
+                "locked": false,
+                "scans": 0,
+                "draws": 0
+              }
+            }
+          }
+        ],
+        "expired": [
+          {
+            "kind": "expired",
+            "tick": 1012,
+            "poolSlot": 1,
+            "target": "E0",
+            "effectKind": "periodic-hit",
+            "reason": "finished"
+          }
+        ],
+        "mainScans": 992,
+        "transitions": 4,
+        "executions": 3,
+        "actionDraws": 768,
+        "idleDraws": 988,
+        "pulses": 3,
+        "phaseCounts": {
+          "5": 988,
+          "22": 4
+        },
+        "actions": 24,
+        "ticks": 1012,
+        "outcome": 0,
+        "finalEffects": [],
+        "finalActors": [
+          {
+            "key": "P0",
+            "hp": 19,
+            "rate": 20,
+            "attack": 6,
+            "evade": 16777216,
+            "gauge": 511
+          },
+          {
+            "key": "P1",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 666
+          },
+          {
+            "key": "P2",
+            "hp": 9988,
+            "rate": 80,
+            "attack": 1,
+            "evade": 16777216,
+            "gauge": 840
+          },
+          {
+            "key": "P3",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 763
+          },
+          {
+            "key": "P4",
+            "hp": 99,
+            "rate": 25,
+            "attack": 9,
+            "evade": 16777216,
+            "gauge": 651
+          },
+          {
+            "key": "E0",
+            "hp": 35,
+            "rate": 19,
+            "attack": 30,
+            "evade": 33685509,
+            "status": 0,
+            "gauge": 396
+          },
+          {
+            "key": "E1",
+            "hp": 82,
+            "rate": 20,
+            "attack": 25,
+            "evade": 50528256,
+            "gauge": 245
+          },
+          {
+            "key": "E2",
+            "hp": 100,
+            "rate": 15,
+            "attack": 25,
+            "evade": 16908288,
+            "gauge": 184
+          }
+        ]
+      },
+      {
+        "skill": 187,
+        "selector": 8,
+        "kind": "periodic-hit",
+        "cursor": 5060,
+        "encounter": 108,
+        "complete": true,
+        "selectorResults": [
+          {
+            "kind": "periodic-hit",
+            "selector": 8,
+            "roll": 2,
+            "applied": true,
+            "power": 10,
+            "actionParameter": 1,
+            "repeats": 3,
+            "interval": 247
+          }
+        ],
+        "allocations": [
+          {
+            "kind": "allocated",
+            "tick": 13,
+            "effect": {
+              "poolSlot": 1,
+              "target": "E0",
+              "kind": "periodic-hit",
+              "remaining": 3,
+              "interval": 247,
+              "elapsed": 0,
+              "power": 10,
+              "actionParameter": 1,
+              "native": {
+                "phaseWord": 327680,
+                "variant": 0,
+                "flags": 2148007940,
+                "position": 86360,
+                "home": 86360,
+                "movementWord": 1,
+                "locked": false,
+                "scans": 0,
+                "draws": 0
+              }
+            }
+          }
+        ],
+        "expired": [
+          {
+            "kind": "expired",
+            "tick": 1005,
+            "poolSlot": 1,
+            "target": "E0",
+            "effectKind": "periodic-hit",
+            "reason": "finished"
+          }
+        ],
+        "mainScans": 992,
+        "transitions": 4,
+        "executions": 3,
+        "actionDraws": 628,
+        "idleDraws": 988,
+        "pulses": 3,
+        "phaseCounts": {
+          "5": 988,
+          "22": 4
+        },
+        "actions": 22,
+        "ticks": 1005,
+        "outcome": 0,
+        "finalEffects": [],
+        "finalActors": [
+          {
+            "key": "P0",
+            "hp": 19,
+            "rate": 20,
+            "attack": 6,
+            "evade": 16777216,
+            "gauge": 666
+          },
+          {
+            "key": "P1",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 763
+          },
+          {
+            "key": "P2",
+            "hp": 9981,
+            "rate": 80,
+            "attack": 1,
+            "evade": 16777216,
+            "gauge": 840
+          },
+          {
+            "key": "P3",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 651
+          },
+          {
+            "key": "P4",
+            "hp": 99,
+            "rate": 25,
+            "attack": 9,
+            "evade": 16777216,
+            "gauge": 617
+          },
+          {
+            "key": "E0",
+            "hp": 35,
+            "rate": 19,
+            "attack": 30,
+            "evade": 33685509,
+            "status": 0,
+            "gauge": 196
+          },
+          {
+            "key": "E1",
+            "hp": 82,
+            "rate": 20,
+            "attack": 25,
+            "evade": 50528256,
+            "gauge": 246
+          },
+          {
+            "key": "E2",
+            "hp": 100,
+            "rate": 15,
+            "attack": 25,
+            "evade": 16908288,
+            "gauge": 448
+          }
+        ]
+      },
+      {
+        "skill": 267,
+        "selector": 9,
+        "kind": "periodic-hit",
+        "cursor": 5052,
+        "encounter": 108,
+        "complete": false,
+        "reason": "original selector did not allocate",
+        "selectorResults": [
+          {
+            "kind": "periodic-hit",
+            "selector": 9,
+            "roll": 0,
+            "applied": false,
+            "power": 10,
+            "actionParameter": 1
+          }
+        ],
+        "allocations": [],
+        "expired": [],
+        "mainScans": 0,
+        "transitions": 0,
+        "executions": 0,
+        "actionDraws": 0,
+        "idleDraws": 0,
+        "pulses": 0,
+        "phaseCounts": {},
+        "actions": 1,
+        "ticks": 18,
+        "outcome": 0,
+        "finalEffects": [],
+        "finalActors": [
+          {
+            "key": "P0",
+            "hp": 19,
+            "rate": 20,
+            "attack": 6,
+            "evade": 16777216,
+            "gauge": 569
+          },
+          {
+            "key": "P1",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 511
+          },
+          {
+            "key": "P2",
+            "hp": 10000,
+            "rate": 80,
+            "attack": 1,
+            "evade": 16777216,
+            "gauge": 0
+          },
+          {
+            "key": "P3",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 666
+          },
+          {
+            "key": "P4",
+            "hp": 99,
+            "rate": 25,
+            "attack": 9,
+            "evade": 16777216,
+            "gauge": 763
+          },
+          {
+            "key": "E0",
+            "hp": 100,
+            "rate": 19,
+            "attack": 30,
+            "evade": 33685509,
+            "gauge": 689
+          },
+          {
+            "key": "E1",
+            "hp": 82,
+            "rate": 20,
+            "attack": 25,
+            "evade": 50528256,
+            "gauge": 840
+          },
+          {
+            "key": "E2",
+            "hp": 100,
+            "rate": 15,
+            "attack": 25,
+            "evade": 16908288,
+            "gauge": 594
+          }
+        ]
+      },
+      {
+        "skill": 267,
+        "selector": 9,
+        "kind": "periodic-hit",
+        "cursor": 5056,
+        "encounter": 108,
+        "complete": true,
+        "selectorResults": [
+          {
+            "kind": "periodic-hit",
+            "selector": 9,
+            "roll": 2,
+            "applied": true,
+            "power": 10,
+            "actionParameter": 1,
+            "repeats": 3,
+            "interval": 247
+          }
+        ],
+        "allocations": [
+          {
+            "kind": "allocated",
+            "tick": 20,
+            "effect": {
+              "poolSlot": 1,
+              "target": "E0",
+              "kind": "periodic-hit",
+              "remaining": 3,
+              "interval": 247,
+              "elapsed": 0,
+              "power": 10,
+              "actionParameter": 1,
+              "native": {
+                "phaseWord": 327680,
+                "variant": 0,
+                "flags": 2148007940,
+                "position": 86360,
+                "home": 86360,
+                "movementWord": 1,
+                "locked": false,
+                "scans": 0,
+                "draws": 0
+              }
+            }
+          }
+        ],
+        "expired": [
+          {
+            "kind": "expired",
+            "tick": 1012,
+            "poolSlot": 1,
+            "target": "E0",
+            "effectKind": "periodic-hit",
+            "reason": "finished"
+          }
+        ],
+        "mainScans": 992,
+        "transitions": 4,
+        "executions": 3,
+        "actionDraws": 768,
+        "idleDraws": 988,
+        "pulses": 3,
+        "phaseCounts": {
+          "5": 988,
+          "22": 4
+        },
+        "actions": 24,
+        "ticks": 1012,
+        "outcome": 0,
+        "finalEffects": [],
+        "finalActors": [
+          {
+            "key": "P0",
+            "hp": 19,
+            "rate": 20,
+            "attack": 6,
+            "evade": 16777216,
+            "gauge": 511
+          },
+          {
+            "key": "P1",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 666
+          },
+          {
+            "key": "P2",
+            "hp": 9988,
+            "rate": 80,
+            "attack": 1,
+            "evade": 16777216,
+            "gauge": 840
+          },
+          {
+            "key": "P3",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 763
+          },
+          {
+            "key": "P4",
+            "hp": 99,
+            "rate": 25,
+            "attack": 9,
+            "evade": 16777216,
+            "gauge": 651
+          },
+          {
+            "key": "E0",
+            "hp": 66,
+            "rate": 19,
+            "attack": 30,
+            "evade": 33685509,
+            "status": 0,
+            "gauge": 396
+          },
+          {
+            "key": "E1",
+            "hp": 82,
+            "rate": 20,
+            "attack": 25,
+            "evade": 50528256,
+            "gauge": 245
+          },
+          {
+            "key": "E2",
+            "hp": 100,
+            "rate": 15,
+            "attack": 25,
+            "evade": 16908288,
+            "gauge": 184
+          }
+        ]
+      },
+      {
+        "skill": 267,
+        "selector": 9,
+        "kind": "periodic-hit",
+        "cursor": 5060,
+        "encounter": 108,
+        "complete": true,
+        "selectorResults": [
+          {
+            "kind": "periodic-hit",
+            "selector": 9,
+            "roll": 2,
+            "applied": true,
+            "power": 10,
+            "actionParameter": 1,
+            "repeats": 3,
+            "interval": 247
+          }
+        ],
+        "allocations": [
+          {
+            "kind": "allocated",
+            "tick": 13,
+            "effect": {
+              "poolSlot": 1,
+              "target": "E0",
+              "kind": "periodic-hit",
+              "remaining": 3,
+              "interval": 247,
+              "elapsed": 0,
+              "power": 10,
+              "actionParameter": 1,
+              "native": {
+                "phaseWord": 327680,
+                "variant": 0,
+                "flags": 2148007940,
+                "position": 86360,
+                "home": 86360,
+                "movementWord": 1,
+                "locked": false,
+                "scans": 0,
+                "draws": 0
+              }
+            }
+          }
+        ],
+        "expired": [
+          {
+            "kind": "expired",
+            "tick": 1005,
+            "poolSlot": 1,
+            "target": "E0",
+            "effectKind": "periodic-hit",
+            "reason": "finished"
+          }
+        ],
+        "mainScans": 992,
+        "transitions": 4,
+        "executions": 3,
+        "actionDraws": 628,
+        "idleDraws": 988,
+        "pulses": 3,
+        "phaseCounts": {
+          "5": 988,
+          "22": 4
+        },
+        "actions": 22,
+        "ticks": 1005,
+        "outcome": 0,
+        "finalEffects": [],
+        "finalActors": [
+          {
+            "key": "P0",
+            "hp": 19,
+            "rate": 20,
+            "attack": 6,
+            "evade": 16777216,
+            "gauge": 666
+          },
+          {
+            "key": "P1",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 763
+          },
+          {
+            "key": "P2",
+            "hp": 9981,
+            "rate": 80,
+            "attack": 1,
+            "evade": 16777216,
+            "gauge": 840
+          },
+          {
+            "key": "P3",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 651
+          },
+          {
+            "key": "P4",
+            "hp": 99,
+            "rate": 25,
+            "attack": 9,
+            "evade": 16777216,
+            "gauge": 617
+          },
+          {
+            "key": "E0",
+            "hp": 66,
+            "rate": 19,
+            "attack": 30,
+            "evade": 33685509,
+            "status": 0,
+            "gauge": 196
+          },
+          {
+            "key": "E1",
+            "hp": 82,
+            "rate": 20,
+            "attack": 25,
+            "evade": 50528256,
+            "gauge": 246
+          },
+          {
+            "key": "E2",
+            "hp": 100,
+            "rate": 15,
+            "attack": 25,
+            "evade": 16908288,
+            "gauge": 448
+          }
+        ]
+      },
+      {
+        "skill": 273,
+        "selector": 10,
+        "kind": "periodic-hit",
+        "cursor": 5052,
+        "encounter": 108,
+        "complete": false,
+        "reason": "original selector did not allocate",
+        "selectorResults": [
+          {
+            "kind": "periodic-hit",
+            "selector": 10,
+            "roll": 0,
+            "applied": false,
+            "power": 10,
+            "actionParameter": 1
+          }
+        ],
+        "allocations": [],
+        "expired": [],
+        "mainScans": 0,
+        "transitions": 0,
+        "executions": 0,
+        "actionDraws": 0,
+        "idleDraws": 0,
+        "pulses": 0,
+        "phaseCounts": {},
+        "actions": 1,
+        "ticks": 18,
+        "outcome": 0,
+        "finalEffects": [],
+        "finalActors": [
+          {
+            "key": "P0",
+            "hp": 19,
+            "rate": 20,
+            "attack": 6,
+            "evade": 16777216,
+            "gauge": 569
+          },
+          {
+            "key": "P1",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 511
+          },
+          {
+            "key": "P2",
+            "hp": 10000,
+            "rate": 80,
+            "attack": 1,
+            "evade": 16777216,
+            "gauge": 0
+          },
+          {
+            "key": "P3",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 666
+          },
+          {
+            "key": "P4",
+            "hp": 99,
+            "rate": 25,
+            "attack": 9,
+            "evade": 16777216,
+            "gauge": 763
+          },
+          {
+            "key": "E0",
+            "hp": 88,
+            "rate": 19,
+            "attack": 30,
+            "evade": 33685509,
+            "gauge": 689
+          },
+          {
+            "key": "E1",
+            "hp": 82,
+            "rate": 20,
+            "attack": 25,
+            "evade": 50528256,
+            "gauge": 840
+          },
+          {
+            "key": "E2",
+            "hp": 100,
+            "rate": 15,
+            "attack": 25,
+            "evade": 16908288,
+            "gauge": 594
+          }
+        ]
+      },
+      {
+        "skill": 273,
+        "selector": 10,
+        "kind": "periodic-hit",
+        "cursor": 5056,
+        "encounter": 108,
+        "complete": true,
+        "selectorResults": [
+          {
+            "kind": "periodic-hit",
+            "selector": 10,
+            "roll": 2,
+            "applied": true,
+            "power": 10,
+            "actionParameter": 1,
+            "repeats": 3,
+            "interval": 247
+          }
+        ],
+        "allocations": [
+          {
+            "kind": "allocated",
+            "tick": 20,
+            "effect": {
+              "poolSlot": 1,
+              "target": "E0",
+              "kind": "periodic-hit",
+              "remaining": 3,
+              "interval": 247,
+              "elapsed": 0,
+              "power": 10,
+              "actionParameter": 1,
+              "native": {
+                "phaseWord": 327680,
+                "variant": 0,
+                "flags": 2148007940,
+                "position": 86360,
+                "home": 86360,
+                "movementWord": 1,
+                "locked": false,
+                "scans": 0,
+                "draws": 0
+              }
+            }
+          }
+        ],
+        "expired": [
+          {
+            "kind": "expired",
+            "tick": 1012,
+            "poolSlot": 1,
+            "target": "E0",
+            "effectKind": "periodic-hit",
+            "reason": "finished"
+          }
+        ],
+        "mainScans": 992,
+        "transitions": 4,
+        "executions": 3,
+        "actionDraws": 768,
+        "idleDraws": 988,
+        "pulses": 3,
+        "phaseCounts": {
+          "5": 988,
+          "22": 4
+        },
+        "actions": 24,
+        "ticks": 1012,
+        "outcome": 0,
+        "finalEffects": [],
+        "finalActors": [
+          {
+            "key": "P0",
+            "hp": 19,
+            "rate": 20,
+            "attack": 6,
+            "evade": 16777216,
+            "gauge": 511
+          },
+          {
+            "key": "P1",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 666
+          },
+          {
+            "key": "P2",
+            "hp": 9988,
+            "rate": 80,
+            "attack": 1,
+            "evade": 16777216,
+            "gauge": 840
+          },
+          {
+            "key": "P3",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 763
+          },
+          {
+            "key": "P4",
+            "hp": 99,
+            "rate": 25,
+            "attack": 9,
+            "evade": 16777216,
+            "gauge": 651
+          },
+          {
+            "key": "E0",
+            "hp": 55,
+            "rate": 19,
+            "attack": 30,
+            "evade": 33685509,
+            "status": 0,
+            "gauge": 396
+          },
+          {
+            "key": "E1",
+            "hp": 82,
+            "rate": 20,
+            "attack": 25,
+            "evade": 50528256,
+            "gauge": 245
+          },
+          {
+            "key": "E2",
+            "hp": 100,
+            "rate": 15,
+            "attack": 25,
+            "evade": 16908288,
+            "gauge": 184
+          }
+        ]
+      },
+      {
+        "skill": 273,
+        "selector": 10,
+        "kind": "periodic-hit",
+        "cursor": 5060,
+        "encounter": 108,
+        "complete": true,
+        "selectorResults": [
+          {
+            "kind": "periodic-hit",
+            "selector": 10,
+            "roll": 2,
+            "applied": true,
+            "power": 10,
+            "actionParameter": 1,
+            "repeats": 3,
+            "interval": 247
+          }
+        ],
+        "allocations": [
+          {
+            "kind": "allocated",
+            "tick": 13,
+            "effect": {
+              "poolSlot": 1,
+              "target": "E0",
+              "kind": "periodic-hit",
+              "remaining": 3,
+              "interval": 247,
+              "elapsed": 0,
+              "power": 10,
+              "actionParameter": 1,
+              "native": {
+                "phaseWord": 327680,
+                "variant": 0,
+                "flags": 2148007940,
+                "position": 86360,
+                "home": 86360,
+                "movementWord": 1,
+                "locked": false,
+                "scans": 0,
+                "draws": 0
+              }
+            }
+          }
+        ],
+        "expired": [
+          {
+            "kind": "expired",
+            "tick": 1005,
+            "poolSlot": 1,
+            "target": "E0",
+            "effectKind": "periodic-hit",
+            "reason": "finished"
+          }
+        ],
+        "mainScans": 992,
+        "transitions": 4,
+        "executions": 3,
+        "actionDraws": 628,
+        "idleDraws": 988,
+        "pulses": 3,
+        "phaseCounts": {
+          "5": 988,
+          "22": 4
+        },
+        "actions": 22,
+        "ticks": 1005,
+        "outcome": 0,
+        "finalEffects": [],
+        "finalActors": [
+          {
+            "key": "P0",
+            "hp": 19,
+            "rate": 20,
+            "attack": 6,
+            "evade": 16777216,
+            "gauge": 666
+          },
+          {
+            "key": "P1",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 763
+          },
+          {
+            "key": "P2",
+            "hp": 9981,
+            "rate": 80,
+            "attack": 1,
+            "evade": 16777216,
+            "gauge": 840
+          },
+          {
+            "key": "P3",
+            "hp": 21,
+            "rate": 0,
+            "attack": 0,
+            "evade": 16777216,
+            "gauge": 651
+          },
+          {
+            "key": "P4",
+            "hp": 99,
+            "rate": 25,
+            "attack": 9,
+            "evade": 16777216,
+            "gauge": 617
+          },
+          {
+            "key": "E0",
+            "hp": 55,
+            "rate": 19,
+            "attack": 30,
+            "evade": 33685509,
+            "status": 0,
+            "gauge": 196
+          },
+          {
+            "key": "E1",
+            "hp": 82,
+            "rate": 20,
+            "attack": 25,
+            "evade": 50528256,
+            "gauge": 246
+          },
+          {
+            "key": "E2",
+            "hp": 100,
+            "rate": 15,
+            "attack": 25,
+            "evade": 16908288,
+            "gauge": 448
+          }
+        ]
+      }
+    ]
+  },
+  "continuous_fixed": {
+    "requests": 47,
+    "committed": 47,
+    "phase1": 131,
+    "phase11": 16,
+    "phase15": 5,
+    "other": 0
+  },
+  "continuous_physical": {
+    "totals": {
+      "actions": 31,
+      "party": 23,
+      "enemy": 8,
+      "frames": 2501,
+      "callbacks": 961
+    },
+    "battles": [
+      {
+        "offset": 14410,
+        "encounter": 1,
+        "outcome": 2,
+        "commit": true,
+        "physical": 7,
+        "ordinary": 0,
+        "clock": {
+          "idleUpdates": 392,
+          "idleDraws": 261,
+          "actionUpdates": 179,
+          "actionDraws": 457,
+          "delayFrames": 0,
+          "delayReturns": [],
+          "exitFrames": [],
+          "exitEntryDraws": 0,
+          "exitReturns": []
+        }
+      },
+      {
+        "offset": 19553,
+        "encounter": 2,
+        "outcome": 2,
+        "commit": true,
+        "physical": 12,
+        "ordinary": 0,
+        "clock": {
+          "idleUpdates": 726,
+          "idleDraws": 599,
+          "actionUpdates": 391,
+          "actionDraws": 1022,
+          "delayFrames": 0,
+          "delayReturns": [],
+          "exitFrames": [],
+          "exitEntryDraws": 0,
+          "exitReturns": []
+        }
+      },
+      {
+        "offset": 21029,
+        "encounter": 2,
+        "outcome": 2,
+        "commit": true,
+        "physical": 12,
+        "ordinary": 0,
+        "clock": {
+          "idleUpdates": 726,
+          "idleDraws": 599,
+          "actionUpdates": 391,
+          "actionDraws": 1022,
+          "delayFrames": 0,
+          "delayReturns": [],
+          "exitFrames": [],
+          "exitEntryDraws": 0,
+          "exitReturns": []
+        }
+      }
+    ]
+  },
+  "continuous_equipment": {
+    "totals": {
+      "actions": 35,
+      "party": 26,
+      "enemy": 9,
+      "frames": 2907,
+      "callbacks": 1144
+    },
+    "battles": [
+      {
+        "offset": 21029,
+        "item": 150,
+        "encounter": 2,
+        "outcome": 2,
+        "commit": true,
+        "physical": 13,
+        "ordinary": 1,
+        "clock": {
+          "idleUpdates": 765,
+          "idleDraws": 628,
+          "actionUpdates": 432,
+          "actionDraws": 1047,
+          "delayFrames": 0,
+          "delayReturns": [],
+          "exitFrames": [],
+          "exitEntryDraws": 0,
+          "exitReturns": [],
+          "tint": [
+            55,
+            55,
+            71,
+            128,
+            128,
+            128
+          ]
+        }
+      },
+      {
+        "offset": 21029,
+        "item": 151,
+        "encounter": 2,
+        "outcome": 2,
+        "commit": true,
+        "physical": 12,
+        "ordinary": 0,
+        "clock": {
+          "idleUpdates": 726,
+          "idleDraws": 599,
+          "actionUpdates": 391,
+          "actionDraws": 1022,
+          "delayFrames": 0,
+          "delayReturns": [],
+          "exitFrames": [],
+          "exitEntryDraws": 0,
+          "exitReturns": []
+        }
+      },
+      {
+        "offset": 21029,
+        "item": 268,
+        "encounter": 2,
+        "outcome": 2,
+        "commit": true,
+        "physical": 10,
+        "ordinary": 0,
+        "clock": {
+          "idleUpdates": 559,
+          "idleDraws": 464,
+          "actionUpdates": 337,
+          "actionDraws": 868,
+          "delayFrames": 0,
+          "delayReturns": [],
+          "exitFrames": [],
+          "exitEntryDraws": 0,
+          "exitReturns": []
+        }
+      }
+    ]
+  },
+  "prior_path_regression": {
+    "completed": 48,
+    "trials": 48
+  },
+  "prior_withdrawal_regression": {
+    "committed": 3,
+    "trials": 3
+  },
+  "phase15_formal": {
+    "actions": 11,
+    "battles": [
+      {
+        "offset": 14410,
+        "encounter": 1,
+        "attempted": 3,
+        "executed": 3,
+        "ordinary": 1,
+        "outcome": 2,
+        "commit": true,
+        "errors": []
+      },
+      {
+        "offset": 19553,
+        "encounter": 2,
+        "attempted": 4,
+        "executed": 4,
+        "ordinary": 3,
+        "outcome": 2,
+        "commit": true,
+        "errors": []
+      },
+      {
+        "offset": 21029,
+        "encounter": 2,
+        "attempted": 4,
+        "executed": 4,
+        "ordinary": 3,
+        "outcome": 2,
+        "commit": true,
+        "errors": []
+      }
+    ]
+  },
+  "phase11": {
+    "counts": {
+      "selection-blocked": 1,
+      "unreferenced": 4,
+      "end": 67
+    },
+    "totals": {
+      "actions": 72,
+      "frames": 2606,
+      "callbacks": 1635,
+      "hits": 81,
+      "mp": 6,
+      "allocated": 15
+    }
+  },
+  "legacy_fixed": {
+    "requests": 47,
+    "committed": 47
+  },
+  "legacy_status": {
+    "cases": 2,
+    "scope": "Previous explicit compatibility clock"
+  },
+  "core_tests": 804,
+  "architecture": {
+    "imports": 1042,
+    "violations": 0
+  },
+  "opcode_routes": {
+    "CHNA": {
+      "partial": 113,
+      "decoded": 6
+    },
+    "MAPW_LIVE": {
+      "partial": 33
+    },
+    "MAPW_PACKED": {
+      "partial": 33
+    }
+  },
+  "native_registry": {
+    "known_entry_addresses": 273,
+    "documented_dependencies": 102,
+    "full_ida_function_registry": "not_available"
+  },
+  "player_build": true,
+  "browser_retested": false,
+  "natural_campaign_retested": false,
+  "regression_scope": "Final core, fixed native, effect lifetime, phase11/15, legacy status and fixed probes rerun after final source change; physical/equipment/path/full withdrawal probes earlier in same batch before target-order correction and no-effect tick optimization.",
+  "remaining": [
+    "Type7 direct zero-cost phase5 only; full ordinary phase5 preparation, all phase concurrency, phase18 and HP display/saved animation/death/revival remain partial.",
+    "Full pool overwrite, stale slot registers, retarget/death interactions, native occupancy, terminal timing and actual browser battle renderer remain partial. Target loss branches have synthetic but not real full battle witnesses.",
+    "No full campaign, full IDA registry, DOSBox differential or CD audio; standard Vite/Vitest blocked. Six decoded-only CHNA entries unchanged."
+  ]
+}

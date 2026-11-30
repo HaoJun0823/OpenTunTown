@@ -6,7 +6,7 @@ import {originalPoolFree,writeOriginalPathBuffer,freeOriginalPathBuffer,readOrig
 import type {RetreatPlan} from './EnemyWithdrawal.js';
 import type {ActionDefinition} from './BattleCatalog.js';
 import type {HitActor,HitCounters,HitResult,PhysicalPreparation} from './PhysicalHit.js';
-import type {BattleStatusEffect,BattleStatusEvent,EffectStats} from './BattleEffectPool.js';
+import type {BattleStatusEffect,BattleStatusEvent,EffectStats,NativeEffectRegisters} from './BattleEffectPool.js';
 import {combatSlotMatches,type OriginalCombatSlot} from './OriginalCombatSlots.js';
 import type {ChnaPaletteState} from '../scene/ChnaPalette.js';
 export const BATTLE_TARGET_PARTY=0x41424344,BATTLE_TARGET_ENEMIES=0x46414c4c;
@@ -70,6 +70,7 @@ export interface BattleActionState{
  dispatchSlot?:number;
  tint?:BattleTintRegisters;
  numeric?:BattleActionNumericState;
+ nativeEffectClock?:true;
  frameUpdates?:number;
  /** Per-main-scan phase16 countdown input/output. Other-actor
   * 2FC56 sweeps never own or advance these 11099 words. */
@@ -344,6 +345,32 @@ export class OriginalBattleActionRuntime{
   if(!source.actors.some(a=>a.slot===excluded))
     return {kind:'blocked',state:source,reason:'Native 8B2A dispatch slot not bound',frames:[],sounds:[]};
   return this.sweepAnimationBank(source,excluded,false);
+ }
+ /** 31E71 for anonymous reserved type7 slots. 35CBE writes
+  * GF404, PC0 and phase5, but not an entity ID or B5F9.
+  * The original GF404 stream is identical for every direction;
+  * validate that independence instead of inventing direction data.
+  * Neither this callback nor 2FC56 advances the effect timer. */
+ advanceEffectGF(source:NativeEffectRegisters):{registers:NativeEffectRegisters;frames:AnimationFrame[];sounds:AnimationSound[]}{
+  const a=structuredClone(source);
+  offsetToTile(this.grid,a.position);
+  const gate=battleAnimationGate(a.phaseWord);a.phaseWord=gate.word;
+  if(!gate.ready)return {registers:a,frames:[],sounds:[]};
+  const initial=a.frame??{spriteId:0,frameWord:0,frameIndex:0,flipX:false,offsetX:-999,offsetY:-999,
+    footprintWidth:999,footprintHeight:999,tileOffsetX:0,tileOffsetY:0};
+  const evaluate=(direction:number)=>this.animations.battleStep(404,a.variant,direction,initial,
+    {phaseWord:a.phaseWord,movementWord:a.movementWord},a.cursor?{...a.cursor,direction}:undefined);
+  const q=evaluate(0),signature=(x:ReturnType<typeof evaluate>)=>JSON.stringify({...x,cursor:{...x.cursor,direction:0}});
+  if([2,4,6].some(d=>signature(evaluate(d))!==signature(q)))
+    throw new Error('Original GF404 requires unseeded effect direction');
+  const f=q.cursor.frame,r=q.battleRegisters!;
+  this.validateFrame(f);
+  if(f.spriteId===0||f.offsetX===-999||f.offsetY===-999||f.footprintWidth===999||f.footprintHeight===999||
+     f.tileOffsetX||f.tileOffsetY||r.tint||r.linkedScreen?.length)
+    throw new Error('Original GF404 unowned inherited geometry');
+  a.frame={...f};a.cursor=q.cursor;a.phaseWord=r.phaseWord;a.movementWord=r.movementWord;
+  a.flags=((a.flags&0xbfffffff)|q.cursor.flags|(q.cursor.cycleEnd?0x40000000:0))>>>0;a.draws++;
+  return {registers:a,frames:[{...f}],sounds:q.sounds};
  }
  /** 35468 / 30DDA: mark exit, save the current map anchor,
   * reset the running GF variant before the recursive return. */

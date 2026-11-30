@@ -539,7 +539,7 @@
     "295 hidden-lead header seeds are not applicable to field-input probes, not failures or successes.",
     "Full IDA function inventory, DOS differential, complete semantic contracts and browser battle verification pending."
   ],
-  "latest_partial_review_batch": 127,
+  "latest_partial_review_batch": 128,
   "batch114": {
     "scope": "Batch114 entity lifecycle cluster. Fixed original-resource diagnostics and synthetic boundary cases; no native DOS differential or new campaign progress.",
     "baseline_commit": "aa44faf016afd242189fb89a60e55ff1a9b306ea",
@@ -4764,6 +4764,282 @@
       "Full 31C75 concurrency, other 30D6F callsites, selected-party 32B9F, HP/death and effect actors, native occupancy and terminal frame loop remain partial.",
       "Bounded ordinary enemy exit only; terminal drain is host policy, no exact DOS timing claim. No all-state reward or path proof.",
       "No full campaign, full IDA registry, DOSBox differential, CD audio or browser battle E2E. Standard Vite/Vitest blocked. Six decoded-only CHNA entries unchanged."
+    ]
+  },
+  "batch128": {
+    "schema_version": 1,
+    "baseline_commit": "a8d52a7834b59d75da4d7f9cded0993d94e23181",
+    "native_sha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+    "scope": "Continuous type7 GF404 and direct zero-cost phase5/22..26 lifecycle, same original reserved twenty-slot pool. Not full phase5 or complete scheduler.",
+    "effects": {
+      "trials": 27,
+      "allocated_trials": 22,
+      "legal_no_allocation": 5,
+      "completed_effects": 25,
+      "selectors": 9,
+      "totals": {
+        "mainScans": 14748,
+        "transitions": 3438,
+        "executions": 3413,
+        "pulses": 24,
+        "actionDraws": 11912,
+        "idleDraws": 11310,
+        "actions": 376,
+        "allocated": 25,
+        "expired": 25
+      }
+    },
+    "continuous_fixed": {
+      "requests": 47,
+      "committed": 47,
+      "phase1": 131,
+      "phase11": 16,
+      "phase15": 5,
+      "other": 0
+    },
+    "continuous_physical": {
+      "totals": {
+        "actions": 31,
+        "party": 23,
+        "enemy": 8,
+        "frames": 2501,
+        "callbacks": 961
+      },
+      "battles": [
+        {
+          "offset": 14410,
+          "encounter": 1,
+          "outcome": 2,
+          "commit": true,
+          "physical": 7,
+          "ordinary": 0,
+          "clock": {
+            "idleUpdates": 392,
+            "idleDraws": 261,
+            "actionUpdates": 179,
+            "actionDraws": 457,
+            "delayFrames": 0,
+            "delayReturns": [],
+            "exitFrames": [],
+            "exitEntryDraws": 0,
+            "exitReturns": []
+          }
+        },
+        {
+          "offset": 19553,
+          "encounter": 2,
+          "outcome": 2,
+          "commit": true,
+          "physical": 12,
+          "ordinary": 0,
+          "clock": {
+            "idleUpdates": 726,
+            "idleDraws": 599,
+            "actionUpdates": 391,
+            "actionDraws": 1022,
+            "delayFrames": 0,
+            "delayReturns": [],
+            "exitFrames": [],
+            "exitEntryDraws": 0,
+            "exitReturns": []
+          }
+        },
+        {
+          "offset": 21029,
+          "encounter": 2,
+          "outcome": 2,
+          "commit": true,
+          "physical": 12,
+          "ordinary": 0,
+          "clock": {
+            "idleUpdates": 726,
+            "idleDraws": 599,
+            "actionUpdates": 391,
+            "actionDraws": 1022,
+            "delayFrames": 0,
+            "delayReturns": [],
+            "exitFrames": [],
+            "exitEntryDraws": 0,
+            "exitReturns": []
+          }
+        }
+      ]
+    },
+    "continuous_equipment": {
+      "totals": {
+        "actions": 35,
+        "party": 26,
+        "enemy": 9,
+        "frames": 2907,
+        "callbacks": 1144
+      },
+      "battles": [
+        {
+          "offset": 21029,
+          "item": 150,
+          "encounter": 2,
+          "outcome": 2,
+          "commit": true,
+          "physical": 13,
+          "ordinary": 1,
+          "clock": {
+            "idleUpdates": 765,
+            "idleDraws": 628,
+            "actionUpdates": 432,
+            "actionDraws": 1047,
+            "delayFrames": 0,
+            "delayReturns": [],
+            "exitFrames": [],
+            "exitEntryDraws": 0,
+            "exitReturns": [],
+            "tint": [
+              55,
+              55,
+              71,
+              128,
+              128,
+              128
+            ]
+          }
+        },
+        {
+          "offset": 21029,
+          "item": 151,
+          "encounter": 2,
+          "outcome": 2,
+          "commit": true,
+          "physical": 12,
+          "ordinary": 0,
+          "clock": {
+            "idleUpdates": 726,
+            "idleDraws": 599,
+            "actionUpdates": 391,
+            "actionDraws": 1022,
+            "delayFrames": 0,
+            "delayReturns": [],
+            "exitFrames": [],
+            "exitEntryDraws": 0,
+            "exitReturns": []
+          }
+        },
+        {
+          "offset": 21029,
+          "item": 268,
+          "encounter": 2,
+          "outcome": 2,
+          "commit": true,
+          "physical": 10,
+          "ordinary": 0,
+          "clock": {
+            "idleUpdates": 559,
+            "idleDraws": 464,
+            "actionUpdates": 337,
+            "actionDraws": 868,
+            "delayFrames": 0,
+            "delayReturns": [],
+            "exitFrames": [],
+            "exitEntryDraws": 0,
+            "exitReturns": []
+          }
+        }
+      ]
+    },
+    "prior_path_regression": {
+      "completed": 48,
+      "trials": 48
+    },
+    "prior_withdrawal_regression": {
+      "committed": 3,
+      "trials": 3
+    },
+    "phase15_formal": {
+      "actions": 11,
+      "battles": [
+        {
+          "offset": 14410,
+          "encounter": 1,
+          "attempted": 3,
+          "executed": 3,
+          "ordinary": 1,
+          "outcome": 2,
+          "commit": true,
+          "errors": []
+        },
+        {
+          "offset": 19553,
+          "encounter": 2,
+          "attempted": 4,
+          "executed": 4,
+          "ordinary": 3,
+          "outcome": 2,
+          "commit": true,
+          "errors": []
+        },
+        {
+          "offset": 21029,
+          "encounter": 2,
+          "attempted": 4,
+          "executed": 4,
+          "ordinary": 3,
+          "outcome": 2,
+          "commit": true,
+          "errors": []
+        }
+      ]
+    },
+    "phase11": {
+      "counts": {
+        "selection-blocked": 1,
+        "unreferenced": 4,
+        "end": 67
+      },
+      "totals": {
+        "actions": 72,
+        "frames": 2606,
+        "callbacks": 1635,
+        "hits": 81,
+        "mp": 6,
+        "allocated": 15
+      }
+    },
+    "legacy_fixed": {
+      "requests": 47,
+      "committed": 47
+    },
+    "legacy_status": {
+      "cases": 2,
+      "scope": "Previous explicit compatibility clock"
+    },
+    "core_tests": 804,
+    "architecture": {
+      "imports": 1042,
+      "violations": 0
+    },
+    "opcode_routes": {
+      "CHNA": {
+        "partial": 113,
+        "decoded": 6
+      },
+      "MAPW_LIVE": {
+        "partial": 33
+      },
+      "MAPW_PACKED": {
+        "partial": 33
+      }
+    },
+    "native_registry": {
+      "known_entry_addresses": 273,
+      "documented_dependencies": 102,
+      "full_ida_function_registry": "not_available"
+    },
+    "player_build": true,
+    "browser_retested": false,
+    "natural_campaign_retested": false,
+    "regression_scope": "Final core, fixed native, effect lifetime, phase11/15, legacy status and fixed probes rerun after final source change; physical/equipment/path/full withdrawal probes earlier in same batch before target-order correction and no-effect tick optimization.",
+    "remaining": [
+      "Type7 direct zero-cost phase5 only; full ordinary phase5 preparation, all phase concurrency, phase18 and HP display/saved animation/death/revival remain partial.",
+      "Full pool overwrite, stale slot registers, retarget/death interactions, native occupancy, terminal timing and actual browser battle renderer remain partial. Target loss branches have synthetic but not real full battle witnesses.",
+      "No full campaign, full IDA registry, DOSBox differential or CD audio; standard Vite/Vitest blocked. Six decoded-only CHNA entries unchanged."
     ]
   }
 }

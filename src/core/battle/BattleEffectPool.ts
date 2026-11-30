@@ -1,9 +1,32 @@
 import type {BattleStatusApplication} from './BattleStatus.js';
 import type {HitResult} from './PhysicalHit.js';
+import type {AnimationCursor,AnimationFrame} from '../scene/Animation.js';
+
+export type NativeEffectPhase=5|22|23|24|25|26;
+export interface NativeEffectRegisters{
+ /** Actual 35CBE seed and 31E85/31EB2 writes. GF 404 is a
+  * direction-independent stream; no invented entity ID. */
+ phaseWord:number;variant:number;flags:number;
+ position:number;home:number;targetPosition?:number;
+ cursor?:AnimationCursor;frame?:AnimationFrame;
+ movementWord:number;
+ locked:boolean;scans:number;draws:number;
+}
+export const nativeEffectPhase=(kind:BattleStatusEffect['kind']):Exclude<NativeEffectPhase,5>=>
+ kind==='periodic-hit'?22:kind==='gauge-lock'?23:kind==='evade-boost'?24:kind==='attack-reduce'?25:26;
+export function seedNativeEffect(position:number):NativeEffectRegisters{
+ if(!Number.isInteger(position)||position<0||position>0xffffffff)throw new Error('Invalid original effect anchor');
+ return {phaseWord:5<<16,variant:0,flags:0x80080004,position,home:position,movementWord:1,
+   locked:false,scans:0,draws:0};
+}
+export function nativeEffectLocks<K extends number|string>(effects:readonly BattleStatusEffect<K>[],target:K):number{
+ return effects.filter(e=>e.target===target&&e.native?.locked).length;
+}
 
 export interface BattleStatusEffect<K extends string|number=string>{
  poolSlot:number;target:K;kind:'periodic-hit'|'slow'|'attack-reduce'|'gauge-lock'|'evade-boost'|'haste';
  remaining:number;interval:number;elapsed:number;power:number;actionParameter:number;
+ native?:NativeEffectRegisters;
 }
 export type BattleStatusEvent<K extends string|number=string>=
  |{kind:'allocated';tick:number;effect:BattleStatusEffect<K>}

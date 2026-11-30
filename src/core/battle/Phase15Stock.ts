@@ -6,7 +6,7 @@ import type {RuntimeActor} from './BattleRuntime.js';
 import {OriginalRandom} from './OriginalRandom.js';
 import {preparePhysicalAttack,type PhysicalPreparation,type HitActor,type HitCounters,type HitResult} from './PhysicalHit.js';
 import {originalCombatSlots,acquireOriginalTransientSlot} from './OriginalCombatSlots.js';
-import type {BattleStatusEffect,BattleStatusEvent,EffectStats} from './BattleEffectPool.js';
+import {nativeEffectLocks,type BattleStatusEffect,type BattleStatusEvent,type EffectStats} from './BattleEffectPool.js';
 import type {ChapterScripts} from '../script/ChapterScripts.js';
 import type {ScriptState} from '../script/ScriptVM.js';
 import type {AnimationFrame,AnimationSound,BattleTintRegisters} from '../scene/Animation.js';
@@ -78,10 +78,10 @@ export function numericHitProfile(a:HitActor):HitActor{
  * across transactions. Numeric HP/flags/type have one owner.
  * Position-changing persistent scripts and nonzero phases need the
  * full scheduler instead of being silently reset to an idle seed. */
-export function rebindOriginalIdleActor(previous:BattleActionActor,a:RuntimeActor):BattleActionActor{
+export function rebindOriginalIdleActor(previous:BattleActionActor,a:RuntimeActor,effectLocks=0):BattleActionActor{
  if(previous.slot!==nativeCombatSlot(a)||previous.id!==a.entityId||
     (!a.nativeExit&&previous.home!==a.positionOffset)||previous.position!==a.positionOffset||
-    (previous.phaseWord>>>16)!==(a.nativeExit?10:a.delayUpdates?16:0)||previous.targetLocks||
+    (previous.phaseWord>>>16)!==(a.nativeExit?10:a.delayUpdates?16:0)||(previous.targetLocks??0)!==effectLocks||
     !!(previous.flags&0x200000)!==!!a.nativeExit||
     previous.flags&0x14000000||
     previous.type!==a.entityType&&(![0,17].includes(previous.type)||![0,17].includes(a.entityType)))
@@ -147,7 +147,7 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
    t.targetLocks=(t.targetLocks??0)+1;
  }
  const liveSlots=context.records?originalCombatSlots(context.records,roster,effectBank?.effects??[]):undefined;
- const state:BattleActionState={actors,...(liveSlots?{liveSlots}:{}),currentSlot,targetSlot:area?(selectedSide==='party'?BATTLE_TARGET_PARTY:BATTLE_TARGET_ENEMIES):nativeCombatSlot(target!),
+ const state:BattleActionState={actors,...(context.continuousFrames?{nativeEffectClock:true as const}:{}),...(liveSlots?{liveSlots}:{}),currentSlot,targetSlot:area?(selectedSide==='party'?BATTLE_TARGET_PARTY:BATTLE_TARGET_ENEMIES):nativeCombatSlot(target!),
    partyDirection:context.partyDirection,enemyDirection:context.enemyDirection,partyAnchor:context.partyAnchor,enemyAnchor:context.enemyAnchor,
    enemySlots:active.filter(a=>a.side==='enemy').map(nativeCombatSlot),
    screenOrigin:{...context.screenOrigin},palette:context.palette?structuredClone(context.palette):undefined,
@@ -302,7 +302,8 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
    for(const p of n.profiles){
      const a=ids.get(p.slot)!,pose=done.actors.find(x=>x.slot===p.slot);
      if(!pose)throw new Error('Original continuous GF actor lost at action return');
-     rebindOriginalIdleActor(pose,{...a,...p.actor,entityType:typeChanges.get(p.slot)??a.entityType});
+     rebindOriginalIdleActor(pose,{...a,...p.actor,entityType:typeChanges.get(p.slot)??a.entityType},
+       nativeEffectLocks(n.effectPool?.effects??[],p.slot));
    }
  }
  const final=n.profiles.find(p=>p.slot===currentSlot);

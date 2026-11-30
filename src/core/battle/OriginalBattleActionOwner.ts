@@ -2,7 +2,7 @@ import {BATTLE_TARGET_PARTY,BATTLE_TARGET_ENEMIES,BATTLE_TARGET_NONE,OriginalBat
 import type {BattleActionOwners} from './BattleActionScriptSession.js';
 import type {ActionDefinition} from './BattleCatalog.js';
 import {resolveStockHitSequence} from './StockHitSequence.js';
-import {planBattleEffectAllocation} from './BattleEffectPool.js';
+import {planBattleEffectAllocation,seedNativeEffect} from './BattleEffectPool.js';
 import {syncOriginalEffectSlots} from './OriginalCombatSlots.js';
 import {supportsStockHit,resolvePreparedPhysicalHit,type HitActor} from './PhysicalHit.js';
 import {OriginalRandom} from './OriginalRandom.js';
@@ -81,6 +81,13 @@ export class OriginalBattleActionOwner{
  frame(source:BattleActionState){
    const q=this.runtime.sweepOtherActors(source);
    if(q.kind!=='advanced')throw new Error(q.kind==='blocked'?q.reason:'Unexpected native actor sweep continuation');
+   if(q.state.nativeEffectClock){
+     for(const e of q.state.numeric!.effectPool!.effects.slice().sort((a,b)=>a.poolSlot-b.poolSlot)){
+       if(!e.native)throw new Error('Original type7 effect GF registers missing');
+       const next=this.runtime.advanceEffectGF(e.native);e.native=next.registers;
+       q.frames.push(...next.frames);q.sounds.push(...next.sounds);
+     }
+   }
    const count=q.state.frameUpdates??0;
    if(!Number.isSafeInteger(count)||count<0||count>=10000)throw new Error('Original action frame budget exceeded');
    q.state.frameUpdates=count+1;
@@ -158,6 +165,14 @@ export class OriginalBattleActionOwner{
        if(p.gaugeRate===undefined||!p.effectBase)throw new Error('Original effect target base registers not seeded');
        return {current:{gaugeRate:p.gaugeRate,attack:p.actor.attack,evadeWord:p.actor.evadeWord},base:p.effectBase};
      },n.effectPool.tick,s.transientEffect?[s.transientEffect.poolSlot]:[]);
+     if(s.nativeEffectClock){
+       // 35CBE copies the actual callback source anchor, including
+       // the anonymous phase11 caster proxy. No synthetic ID.
+       for(const event of plan.events)if(event.kind==='allocated'){
+         const e=plan.effects.find(e=>e.poolSlot===event.effect.poolSlot)!;
+         e.native=seedNativeEffect(a.position);event.effect.native=structuredClone(e.native);
+       }
+     }
      n.effectPool.effects=plan.effects;n.effectPool.events.push(...plan.events);
      if(s.liveSlots)syncOriginalEffectSlots(s.liveSlots,n.effectPool.effects);
      for(const u of plan.updates){

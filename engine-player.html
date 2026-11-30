@@ -1,22 +1,69 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OpenTunTown · 通用引擎入口</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><title>OpenTunTown · 阿猫阿狗</title>
 <style>
-:root{color-scheme:dark;font:15px/1.6 system-ui,sans-serif;background:#101716;color:#e4ede8}
-body{margin:0}main{max-width:1000px;margin:32px auto;padding:0 20px}h1{font-size:clamp(26px,4vw,40px);margin:.2em 0}
-small{letter-spacing:.12em;color:#90b6a6}p{color:#aac0b5}a{color:#a3d3b9}
-.panel{border:1px solid #344b41;border-radius:12px;background:#16221d;padding:16px;margin:18px 0}
-.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}button,select,input{font:inherit}button,select{background:#253c30;color:inherit;border:1px solid #587465;border-radius:6px;padding:8px 12px}button:not(:disabled){cursor:pointer}button:disabled{opacity:.45}
-canvas{display:block;width:100%;max-width:960px;aspect-ratio:8/5;height:auto;background:#000;image-rendering:pixelated;border-radius:6px}
-.screen-wrap{position:relative;max-width:960px;container-type:inline-size}#screen-dialogue{position:absolute;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.0;font-size:5cqw;color:#fff;text-shadow:1px 1px #111;pointer-events:none}
-#status{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0;min-height:4em}footer{color:#91a69b;font-size:13px}
+:root{color-scheme:dark;--bg:#141a1a;--surface:#202827;--line:#394642;--ink:#f3eee1;--dim:#aab9b0;--accent:#e6b976;--green:#83b5a0;font:15px/1.55 system-ui,-apple-system,"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
+*{box-sizing:border-box}body{margin:0}button,select,input{font:inherit}button,select,.file-button{color:var(--ink);background:#2c3935;border:1px solid #52635b;border-radius:7px;padding:9px 15px}
+button:not(:disabled),.file-button{cursor:pointer}button:hover:not(:disabled),.file-button:hover{background:#394c43;border-color:#8bb39e}button:disabled{opacity:.43;cursor:not-allowed}button:focus-visible,summary:focus-visible,.file-button:focus-within,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}main{width:min(100%,1024px);margin:auto;padding:18px clamp(12px,3vw,32px) 32px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px}
+.brand{display:flex;align-items:center;gap:12px}.brandmark{width:35px;height:35px;display:grid;place-items:center;border:1px solid #829e8e;color:var(--accent);font-weight:800;letter-spacing:-.09em;border-radius:9px;background:#25352d}.brand strong{display:block;font-size:16px;letter-spacing:.02em}.version{font-size:11px;color:var(--dim);letter-spacing:.1em}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.spacer{flex:1}.primary{background:var(--accent);border-color:var(--accent);color:#292218;font-weight:700}.primary:hover:not(:disabled){background:#f1cc96;border-color:#f1cc96}.quiet{background:transparent;color:var(--dim)}
+#loader{padding:clamp(26px,7vw,72px);min-height:clamp(300px,52vw,540px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;border:1px solid var(--line);border-radius:12px;background:radial-gradient(ellipse at 90% 15%,#37453a 0,transparent 55%),linear-gradient(145deg,#27332e,#1d2523 70%);overflow:hidden}
+.kicker{color:var(--accent);font-size:12px;letter-spacing:.14em;font-weight:650}h1{font-size:clamp(38px,7vw,68px);line-height:1.2;letter-spacing:.07em;margin:15px 0 10px}h2{font-size:19px;margin:0 0 12px}p{margin:0 0 14px;color:var(--dim)}.lede{max-width:580px;font-size:clamp(15px,2.2vw,18px);line-height:1.8}
+.import-buttons{margin-top:18px;gap:12px}.file-button{position:relative;display:inline-flex;align-items:center;gap:9px;padding:12px 18px;overflow:hidden}.file-button input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}.file-button:has(input:disabled){opacity:.45;pointer-events:none}
+#load-status{margin-top:18px;font-size:13px;line-height:1.6;color:var(--dim);overflow-wrap:anywhere}#load-progress{width:min(100%,420px);height:6px;accent-color:var(--accent);margin-top:9px}
+#player{background:#101514;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+#display{background:#060807}.screen-wrap{position:relative;width:100%;container-type:inline-size;line-height:0}
+canvas{display:block;width:100%;height:auto;aspect-ratio:8/5;background:#000;image-rendering:pixelated;touch-action:manipulation}
+#screen-dialogue{position:absolute;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.15;font-size:5cqw;color:#fff;text-shadow:1px 1px 2px #111;pointer-events:none}
+#screen-dialogue.title-menu{display:grid;gap:0;pointer-events:auto}
+.title-menu button{border:0;background:rgba(0,0,0,.15);color:#fff4d0;padding:0;border-radius:0;font-size:5cqw;line-height:1.25;white-space:nowrap;text-align:left;text-shadow:1px 2px 2px #281907;font-weight:650}
+.title-menu button:hover:not(:disabled),.title-menu button:focus-visible{background:#fff2bd25;color:#fff}.title-menu button:disabled{color:#b8aaa2;opacity:.8}
+#game-strip{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--dim);line-height:1.4}
+#game-context{overflow-wrap:anywhere}#clock-label{white-space:nowrap;color:#a8c9b5}#play-controls{padding:15px 17px;background:var(--surface);border-top:1px solid var(--line)}
+#dialogue{white-space:pre-wrap;font-size:clamp(15px,2.4vw,19px);line-height:1.65;color:var(--ink);padding:1px 0 13px;overflow-wrap:anywhere}
+#actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#battle-board{margin-bottom:13px}#battle-board p{font-size:13px;margin:0 0 10px}
+.combatants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.combat-side{display:grid;gap:7px}.combat-side h3{font-size:12px;color:var(--dim);margin:0}
+.combatant{background:#18201d;border:1px solid #3a4b43;border-radius:7px;padding:8px 10px;display:grid;gap:5px}.combatant b{font-size:14px;overflow-wrap:anywhere}.combatant.ready{border-color:var(--accent)}.combatant.dead{opacity:.5}
+.meter{height:5px;background:#424b44;border-radius:5px;overflow:hidden}.meter span{display:block;height:100%;background:var(--green)}.meter.gauge span{background:var(--accent)}.combatant small{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+#field-controls{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.dpad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,37px);gap:4px;touch-action:none}.dpad button{padding:0;font-size:17px}.dpad .up{grid-column:2}.dpad .left{grid-row:2;grid-column:1}.dpad .down{grid-row:2;grid-column:2}.dpad .right{grid-row:2;grid-column:3}
+#notice{margin:12px 0 0;padding:13px 15px;white-space:pre-wrap;background:#302920;border:1px solid #796144;border-radius:8px;color:#f6d8aa;overflow-wrap:anywhere}
+#toolbar{margin:12px 0;gap:7px}#toolbar button{font-size:13px;padding:7px 11px}
+#help{font-size:13px;color:var(--dim);margin:13px 0;line-height:1.7}
+details{border-top:1px solid var(--line);padding:13px 0;margin-top:16px}summary{cursor:pointer;color:var(--dim);font-size:13px}#developer-panel{padding:12px 0}#developer-panel .row{margin-bottom:10px}#status{font:12px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;background:#101614;padding:12px;border-radius:6px;margin:12px 0;color:#b9cbbf}#rooms{max-width:min(100%,380px)}footer{font-size:11px;color:#82948a;margin-top:18px}
+#player:fullscreen{display:flex;flex-direction:column;align-items:stretch;background:#101514;overflow-y:auto;border:0;border-radius:0}#player:fullscreen #display{display:flex;align-items:center;justify-content:center;flex:1;min-height:0;background:#000}#player:fullscreen .screen-wrap{width:min(100vw,112vh)}#player:fullscreen #play-controls{flex-shrink:0}
+@media(max-width:520px){main{padding:12px 10px 24px}.brandmark{width:29px;height:29px}.brand strong{font-size:14px}.version{font-size:10px}.combatants{gap:8px}#play-controls{padding:11px}#game-strip{padding:8px 10px}.import-buttons{flex-direction:column;align-items:stretch;width:100%}.file-button{justify-content:center}#toolbar{gap:5px}#toolbar button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style></head><body><main>
-<small>ENGINE MAINLINE · BATCH 112</small><h1>OpenTunTown</h1>
-<p>原资源驱动的通用运行入口。原启动和独立地图诊断严格分开；不读取存档或注入剧情进度。</p>
-<div class="panel"><label>选择自行提供的 CHS.zip / CHT.zip <input type="file" id="zip" accept=".zip,application/zip"></label><br>
-<label>或选择原 TunTown 安装目录 <input type="file" id="folder" webkitdirectory multiple></label>
-<div class="row" style="margin-top:12px"><button id="boot" disabled>原始启动</button><select id="rooms" aria-label="诊断场景"></select><button id="diagnostic" disabled>独立地图诊断</button></div></div>
-<div class="screen-wrap"><canvas id="screen" width="320" height="200"></canvas><div id="screen-dialogue" hidden></div></div>
-<div class="panel"><div id="status" role="status">尚未载入资源。</div><div class="row" id="actions"></div></div>
-<footer>方向键移动，左键交谈、右键单轴方向移动；诊断入口不是自然战役。影片/等待采用预览节拍，音效请求尚未播放，未迁移服务明确停止。项目不附带原版商业素材。</footer>
+<header><div class="brand"><div class="brandmark" aria-hidden="true">OT</div><div><strong>OpenTunTown</strong><div class="version">ENGINE ALPHA · BUILD 129</div></div></div><button id="developer-toggle" class="quiet" hidden>调试工具</button></header>
+<section id="loader" aria-label="载入游戏">
+ <div class="kicker">本地游戏 · 原版资源</div><h1>阿猫阿狗</h1><p class="lede">载入你自己的原版游戏文件，即可进入原标题界面，开始木桶镇的冒险。</p>
+ <div class="row import-buttons"><label class="file-button primary">载入游戏 ZIP<input type="file" id="zip" aria-label="载入游戏 ZIP" accept=".zip,application/zip"></label><label class="file-button">选择游戏目录<input type="file" id="folder" aria-label="选择游戏目录" webkitdirectory multiple></label></div>
+ <div id="load-status" role="status">支持 CHS.zip、CHT.zip 或完整 TunTown 安装目录。文件仅在本地读取。</div><progress id="load-progress" hidden></progress>
+</section>
+<section id="player" hidden aria-label="游戏">
+ <div id="display"><div class="screen-wrap"><canvas id="screen" width="320" height="200" tabindex="0" aria-label="游戏画面"></canvas><div id="screen-dialogue" hidden></div></div></div>
+ <div id="game-strip"><span id="game-context">正在启动</span><span id="clock-label"></span></div>
+ <div id="play-controls">
+  <div id="battle-board" hidden></div>
+  <div id="dialogue" hidden></div>
+  <div id="actions"></div>
+  <div id="field-controls" hidden><div class="dpad" aria-label="移动方向"><button class="up" data-dir="0" aria-label="向上">↑</button><button class="left" data-dir="4" aria-label="向左">←</button><button class="down" data-dir="2" aria-label="向下">↓</button><button class="right" data-dir="6" aria-label="向右">→</button></div><button id="talk" class="primary">交谈 · 空格</button></div>
+ </div>
+</section>
+<div id="notice" role="alert" hidden></div>
+<nav class="row" id="toolbar" hidden aria-label="游戏选项">
+ <button id="pause">暂停</button><button id="speed">加速演出：关</button><button id="fullscreen">全屏</button><span class="spacer"></span><button id="report">导出问题报告</button><button id="return-title">返回标题</button><button id="replace-install" class="quiet">更换资源</button>
+</nav>
+<p id="help" hidden>方向键 / WASD 移动，空格交谈，左键点击人物，右键单轴移动。Enter / 空格推进对话，Esc 暂停。动画及等待自动推进。</p>
+<details id="developer" hidden><summary>开发者工具 · 不影响当前游戏</summary><div id="developer-panel">
+ <div class="row"><label><input id="manual" type="checkbox"> 手动帧模式</label><button id="boot" disabled>原启动逐帧</button></div>
+ <div class="row"><select id="rooms" aria-label="诊断场景"></select><button id="diagnostic" disabled>独立地图诊断</button></div>
+ <p>独立地图诊断会新建测试会话，不继承主线进度。切换手动帧模式不会修改游戏数据。</p><div id="status" role="status">尚未载入资源。</div>
+</div></details>
+<footer>OpenTunTown 是原游戏引擎的开放语义重实现。当前未支持原存档选择、完整战斗画面及音效播放；不附带商业素材。问题报告不是存档。</footer>
 </main><script type="module" src="/src/player/main.ts"></script></body></html>

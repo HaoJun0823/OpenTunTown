@@ -5041,5 +5041,59 @@
       "Full pool overwrite, stale slot registers, retarget/death interactions, native occupancy, terminal timing and actual browser battle renderer remain partial. Target loss branches have synthetic but not real full battle witnesses.",
       "No full campaign, full IDA registry, DOSBox differential or CD audio; standard Vite/Vitest blocked. Six decoded-only CHNA entries unchanged."
     ]
+  },
+  "batch129": {
+    "schema_version": 1,
+    "baseline_commit": "8421e508f4f254f0bd1c45572776882045e023d8",
+    "scope": "Normal local game launcher and automatic player host. No new native combat opcode semantics.",
+    "browser": {
+      "scope": "Browser-visible local file import, original boot title, new game, normal input/auto clock, diagnostics separation and issue report. Original assets external.",
+      "title": {
+        "auto": true,
+        "hash": "164b5c241d6e2358ff9ee04c072636f1994eb91e54ef525bbf93d1b85ec63362",
+        "seconds": 4.53,
+        "debugHidden": true
+      },
+      "newGame": {
+        "originalPanel": "084916bd2831a5962c595ac0abfbce96314544648db961d1011bacf323cf13d4",
+        "dialogueConfirmations": 60,
+        "autoMoviesAndWaits": true
+      },
+      "field": {
+        "scene": 8,
+        "automaticUpdates": true,
+        "pauseStable": true,
+        "frames": 13,
+        "issueReport": true
+      },
+      "diagnostics": {
+        "separate": true,
+        "manualMode": true,
+        "originalRegionRoute": "202 -> 264 -> 201"
+      },
+      "returnTitle": {
+        "hash": "164b5c241d6e2358ff9ee04c072636f1994eb91e54ef525bbf93d1b85ec63362",
+        "mobileNoHorizontalOverflow": true
+      },
+      "pageErrors": [],
+      "networkRequests": []
+    },
+    "browser_environment": "Managed Chromium blocks file:// navigation; exact standalone HTML loaded by set_content as in prior harness. No HTTP(S) requests.",
+    "core_tests": 804,
+    "architecture": {
+      "imports": 1043,
+      "violations": 0
+    },
+    "native_registry": {
+      "known_entry_addresses": 273,
+      "documented_dependencies": 102
+    },
+    "remaining": [
+      "Original save selection and persistent save/load not implemented. Imported installation is held in memory and must be reselected after reload.",
+      "Battle starts automatically using continuous native action mode; the battle control panel is still simplified, not the full DOS battle renderer. No browser full-battle E2E in this batch; natural first victory was tested through core.",
+      "Preview pacing and fast-forward are host policies; initial boot consumes splash waits to reach title, not actual DOS wall-clock/audio timing.",
+      "CHS ZIP is the actual browser witness. Directory/CHT input uses the existing selection path, not a separately verified CHT installation.",
+      "Vite/client missing and Vitest permission denied; offline core and standalone TypeScript compiler used."
+    ]
   }
 }

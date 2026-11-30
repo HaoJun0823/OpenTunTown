@@ -191,6 +191,9 @@ export class OriginalGameSession{
     if(mode==='boot')this.startBoot();
   }
   get phase(){return this.phaseValue;}
+  /** The player may send an interaction only after the suspended
+   * remainder of a field scan has been completed. */
+  get fieldInputReady(){return this.phaseValue==='field'&&!this.cursor;}
   get reason(){return this.failure;}
   get event(){return this.chna?.event;}
   get battle(){return this.combat;}

@@ -1,3 +1,4 @@
+import {originalHitBarInputs} from './OriginalBattleHud.js';
 import {originalHitNumberInputs} from './OriginalHitNumbers.js';
 import type {OriginalImpactSlot} from './OriginalImpact.js';
 import {BattleActionScriptSession} from './BattleActionScriptSession.js';
@@ -55,7 +56,7 @@ export interface Phase15StockContext{
  mapFrame?:(cursor:number)=>number;
  /** Optional presentation observer, runs on the staged action
   * draft after each owned global frame. No numeric writes. */
- captureView?:(state:BattleActionState,sounds:readonly AnimationSound[])=>void;
+ captureView?:(state:BattleActionState,sounds:readonly AnimationSound[],globalFrame:boolean)=>void;
 }
 export interface Phase15EffectBank{
  effects:readonly BattleStatusEffect<string>[];
@@ -175,7 +176,10 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
    // 12203 is a global render pass, not one call per GF image.
    // Advance once after the owned world callback, including the
    // executing slot, and mirror only numeric HP/flags to GF.
-   if(q.state.nativeHitDisplay)q.state.hitNumberInputs=originalHitNumberInputs(q.state.actors,q.state.numeric!.profiles,q.state.nativeHitDisplay);
+   if(q.state.nativeHitDisplay){
+     q.state.hitNumberInputs=originalHitNumberInputs(q.state.actors,q.state.numeric!.profiles,q.state.nativeHitDisplay);
+     q.state.hitBarInputs=originalHitBarInputs(q.state.actors,q.state.numeric!.profiles,q.state.nativeHitDisplay);
+   }
    if(q.state.nativeHitDisplay)for(const p of q.state.numeric!.profiles){
      if(!originalHitDisplayPending(p.actor))continue;
      const prior=p.actor,a=advanceOriginalHitDisplay(prior,q.state.nativeHitDisplay);
@@ -188,10 +192,10 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
    return q;
  };
  let capturedSounds=0;
- const capture=(s:BattleActionState,sounds:readonly AnimationSound[])=>{
+ const capture=(s:BattleActionState,sounds:readonly AnimationSound[],globalFrame=true)=>{
    if(!context.captureView)return;
    if(sounds.length<capturedSounds)throw new Error('Original visual sound cursor reversed');
-   context.captureView(s,sounds.slice(capturedSounds));capturedSounds=sounds.length;
+   context.captureView(s,sounds.slice(capturedSounds),globalFrame);capturedSounds=sounds.length;
  };
  let body:BattleActionState,script:ScriptState,presentation:{frames:AnimationFrame[];sounds:AnimationSound[]},callbacks=0;
  let temporary:Phase15StockExecution['temporary'],physicalJournal:Phase15StockExecution['physical'];
@@ -344,7 +348,7 @@ export function executeOriginalStock(context:Phase15StockContext,action:ActionDe
        nativeEffectLocks(n.effectPool?.effects??[],p.slot));
    }
  }
- capture(done,presentation.sounds);
+ capture(done,presentation.sounds,false);
  const final=n.profiles.find(p=>p.slot===currentSlot);
  if(!final)throw new Error('Original source profile lost');
  // This bounded stock transaction owns flags/variables, but not

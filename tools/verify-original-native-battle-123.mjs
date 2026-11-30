@@ -820,7 +820,7 @@ for(let i=0;i<500&&!naturalCombat.snapshot.outcome&&!naturalCombat.snapshot.bloc
    const frames=naturalCombat.drainBattleVisuals();
    assert(frames.length>1);
    assert.deepEqual(frames.flatMap(v=>v.sounds),a.phase15.sounds);
-   const hashes=new Set(),effects=new Set(),modes={};let moved=false,visibleEffects=0,mappedPixels=0,hitGlyphs=0,hitFrames=0;const partial=new Set();
+   const hashes=new Set(),effects=new Set(),modes={};let moved=false,visibleEffects=0,mappedPixels=0,hitGlyphs=0,hitFrames=0,barGlyphs=0,statusGlyphs=0;const partial=new Set();
    const first=frames[0].actors.find(x=>x.slot===a.phase15.state.currentSlot);
    for(const v of frames){
      assert.equal(new Set(v.actors.map(a=>a.slot)).size,v.actors.length);
@@ -828,14 +828,14 @@ for(let i=0;i<500&&!naturalCombat.snapshot.outcome&&!naturalCombat.snapshot.bloc
      const current=v.actors.find(x=>x.slot===first?.slot);
      if(current&&current.position!==first.position)moved=true;
      const rendered=renderOriginalBattleFrame(res,b.displayWorld,v);
-     hashes.add(hash(rendered.rgba));mappedPixels+=rendered.mappedPixels;hitGlyphs+=rendered.hitGlyphs;
+     hashes.add(hash(rendered.rgba));mappedPixels+=rendered.mappedPixels;hitGlyphs+=rendered.hitGlyphs;barGlyphs+=rendered.barGlyphs;statusGlyphs+=rendered.statusGlyphs;
      if(rendered.hitGlyphs)hitFrames++;
      for(const [mode,n] of Object.entries(rendered.rasterModes))modes[mode]=(modes[mode]??0)+n;
      rendered.partial.forEach(x=>partial.add(x));
    }
    assert(hashes.size>1,'Native battle raster must change during a real action');
    visualEvidence.battle.push({source:a.source,target:a.target,frames:frames.length,distinctRgba:hashes.size,
-     moved,visibleEffectRows:visibleEffects,effectSpriteIds:[...effects],sounds:frames.flatMap(v=>v.sounds).length,modes,mappedPixels,hitGlyphs,hitFrames,partial:[...partial]});
+     moved,visibleEffectRows:visibleEffects,effectSpriteIds:[...effects],sounds:frames.flatMap(v=>v.sounds).length,modes,mappedPixels,hitGlyphs,hitFrames,barGlyphs,statusGlyphs,partial:[...partial]});
  }
  naturalCombat.complete();naturalActions.push({source:a.source,target:a.target,kind:a.result.kind,amount:a.result.amount});
 }

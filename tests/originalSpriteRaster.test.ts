@@ -21,7 +21,7 @@ describe('Native indexed raster dispatch and color transforms',()=>{
    expect(originalSpriteMode({...reg,frameWord:0x8000,renderFlags:0x20000},grid,camera)).toEqual({kind:'tint',flipX:true});
    expect(originalSpriteMode({...reg,renderFlags:0x10000},grid,camera)).toEqual({kind:'remap',flipX:false,table:5});
    expect(originalSpriteMode({...reg,screenY:-1},grid,camera)).toEqual({kind:'normal',flipX:false});
-   expect(originalSpriteMode({...reg,frameWord:0x4000},grid,camera).kind).toBe('unprojected');
+   expect(originalSpriteMode({...reg,frameWord:0x4000},grid,camera)).toEqual({kind:'row-displacement',flipX:false});
  });
  it('normal and remap preserve literal FE/FD and transform only repeat FD as background',()=>{
    const dst=new Uint8Array(5).fill(10);

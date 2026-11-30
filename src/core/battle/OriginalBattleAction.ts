@@ -6,6 +6,7 @@ import {originalPoolFree,writeOriginalPathBuffer,freeOriginalPathBuffer,readOrig
 import type {RetreatPlan} from './EnemyWithdrawal.js';
 import type {ActionDefinition} from './BattleCatalog.js';
 import {originalImpactEvent,firstOriginalImpactPoolSlot,type OriginalImpactSlot,type OriginalImpactAnchor,type OriginalImpactEvent,type OriginalImpactStep} from './OriginalImpact.js';
+import type {OriginalHitBarInput} from './OriginalBattleHud.js';
 import type {OriginalHitNumberInput} from './OriginalHitNumbers.js';
 import type {OriginalHitPoseEvent} from './OriginalHitReaction.js';
 import type {HitActor,HitCounters,HitResult,PhysicalPreparation} from './PhysicalHit.js';
@@ -80,6 +81,7 @@ export interface BattleActionState{
  hitPoseEvents?:OriginalHitPoseEvent[];
  /** Read-only projection at the last actual HP display pass. */
  hitNumberInputs?:OriginalHitNumberInput[];
+ hitBarInputs?:OriginalHitBarInput[];
  /** Anonymous CEF9=20 / D539.high=18 rows, separately from
   * combatant numeric profiles. A released row is not a fake ID. */
  impacts?:OriginalImpactSlot[];

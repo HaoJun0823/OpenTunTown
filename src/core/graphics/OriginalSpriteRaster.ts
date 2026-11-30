@@ -1,8 +1,9 @@
 import {PixelKind,type IndexedFrame} from './SpriteArchive.js';
 import type {TileGrid} from './MapGraphics.js';
+import {planOriginalRowDisplacement,type OriginalRowDisplacement} from './OriginalRowDisplacement.js';
 import type {BattleTintRegisters} from '../scene/Animation.js';
 
-export type OriginalSpriteMode={kind:'normal'|'blend'|'tint'|'remap';flipX:boolean;table?:number}|{kind:'unprojected';reason:string};
+export type OriginalSpriteMode={kind:'normal'|'blend'|'tint'|'remap'|'row-displacement';flipX:boolean;table?:number}|{kind:'unprojected';reason:string};
 export interface OriginalSpriteRegisters{screenX:number;screenY:number;footprintWidth:number;frameWord:number;renderFlags:number}
 /** 12D55..12E82 priority, independent of the signed sprite
  * placement. 12DD5 probes the map cell under the center of the
@@ -10,7 +11,7 @@ export interface OriginalSpriteRegisters{screenX:number;screenY:number;footprint
 export function originalSpriteMode(a:OriginalSpriteRegisters,grid:TileGrid,camera:{x:number;y:number}):OriginalSpriteMode{
  const word=(a.frameWord|a.renderFlags)>>>0,flipX=!!(word&0x8000);
  if(word&0x400)return {kind:'remap',flipX,table:1};
- if(word&0x4000)return {kind:'unprojected',reason:'Native per-row displacement table (2B97E) not seeded'};
+ if(word&0x4000)return {kind:'row-displacement',flipX:false};
  if(word&0x2000)return {kind:'blend',flipX:false};
  if(word&0x20000)return {kind:'tint',flipX};
  if(word&0x10000)return {kind:'remap',flipX,table:5};
@@ -38,14 +39,15 @@ export function originalTintIndex(color:number,background:number,palette:Uint8Ar
  if(index<lower)index=lower;
  return index;
 }
-export interface OriginalRasterResult{mode:OriginalSpriteMode;colored:number;lookupPixels:number;changed:number;partial?:string}
+export interface OriginalRasterResult{mode:OriginalSpriteMode;colored:number;lookupPixels:number;changed:number;partial?:string;nextRowPhase?:number}
 /** Original raw normal dispatch is transparent FE, no mirrored
  * raw routine at 2B26C. MT remaps source colors and retains FD
  * background XLAT; 2BE2D instead treats repeat FD as a source
  * index into the two-input lookup. The caller explicitly reports
  * unsupported stale table/raw combinations, never pretends exact. */
 export function blitOriginalSprite(dst:Uint8Array,width:number,height:number,frame:IndexedFrame,left:number,top:number,
- mode:OriginalSpriteMode,lookup:Uint8Array,palette:Uint8Array,tint?:BattleTintRegisters):OriginalRasterResult{
+ mode:OriginalSpriteMode,lookup:Uint8Array,palette:Uint8Array,tint?:BattleTintRegisters,
+ rowWave?:OriginalRowDisplacement,rowPhase?:number):OriginalRasterResult{
  if(![width,height,left,top].every(Number.isSafeInteger)||width<1||height<1||dst.length!==width*height||
     palette.length!==768||frame.indices.length!==frame.width*frame.height||frame.kinds.length!==frame.indices.length||
     lookup.length<65536)throw new Error('Invalid original raster input');
@@ -55,6 +57,14 @@ export function blitOriginalSprite(dst:Uint8Array,width:number,height:number,fra
  if(mode.kind==='remap'){
    table=65536+256*mode.table!;
    if(frame.format==='MT'&&table+256>lookup.length){result.partial='Original source remap table unavailable in map block';kind='normal';}
+ }
+ let displacement:ReturnType<typeof planOriginalRowDisplacement>|undefined;
+ // Row mode raw dispatch (2B52E) is opaque; MT repeat FD is
+ // a literal fill in this mode, unlike the ordinary shadow path.
+ const rawOpaque=kind==='row-displacement'&&frame.format==='raw';
+ if(kind==='row-displacement'&&frame.format==='MT'){
+   if(!rowWave||rowPhase===undefined){result.partial='Original row displacement cursor unavailable';kind='normal';}
+   else{displacement=planOriginalRowDisplacement(frame,left,top,width,height,rowWave,rowPhase);result.nextRowPhase=displacement.nextPhase;}
  }
  if(frame.format==='raw'){
    if(kind==='blend'||kind==='tint'){result.partial='Original special mode requires MT stream';kind='normal';}
@@ -68,11 +78,15 @@ export function blitOriginalSprite(dst:Uint8Array,width:number,height:number,fra
    const dy=top+y;if(dy<0||dy>=height)continue;
    for(let x=0;x<frame.width;x++){
      const dx=left+x;if(dx<0||dx>=width)continue;
-     const i=y*frame.width+(flipX?frame.width-1-x:x),j=dy*width+dx,k=frame.kinds[i],before=dst[j];
-     if(k===PixelKind.Transparent)continue;
+     const i=y*frame.width+(flipX?frame.width-1-x:x),j=dy*width+dx+(displacement?.shifts[y-displacement.firstY]??0),k=frame.kinds[i];
+     // The native shifted write uses a linear VGA offset after
+     // unshifted clipping. Bound writes to this host framebuffer.
+     if(k===PixelKind.Transparent&&!rawOpaque)continue;
+     if(j<0||j>=dst.length){result.partial='Native displaced pixel outside bounded framebuffer';continue;}
+     const before=dst[j];
      let c=k===PixelKind.BackgroundLookup?0xfd:frame.indices[i];
      if(kind==='blend'){c=lookup[c*256+before];result.lookupPixels++;}
-     else if(k===PixelKind.BackgroundLookup){c=lookup[before];result.lookupPixels++;}
+     else if(k===PixelKind.BackgroundLookup&&kind!=='row-displacement'){c=lookup[before];result.lookupPixels++;}
      else{
        result.colored++;
        if(kind==='remap'){c=lookup[table+c];result.lookupPixels++;}

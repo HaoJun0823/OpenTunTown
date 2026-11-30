@@ -1,6 +1,7 @@
 import type {OriginalGameResources} from './OriginalGame.js';
 import type {MapwWorldState} from './MapwWorldRuntime.js';
 import {originalSpriteMode,blitOriginalSprite} from '../graphics/OriginalSpriteRaster.js';
+import {originalHitBarGlyphs,originalStatusGlyphs} from '../battle/OriginalBattleHud.js';
 import {originalHitGlyphs} from '../battle/OriginalHitNumbers.js';
 import {orderBattleVisualActors,originalBattleSpriteOrigin,type OriginalBattleVisualFrame} from '../battle/OriginalBattleView.js';
 import type {AnimationCursor,AnimationFrame} from './Animation.js';
@@ -74,21 +75,38 @@ export function renderOriginalBattleFrame(resources:OriginalGameResources,s:Mapw
   const v={x:view.camera.x*8,y:view.camera.y*8,width:320,height:200};
   const palette=Uint8Array.from(view.palette?.current??s.chnaPalette?.current??map.tiles.palette6);
   const rasterModes:Record<string,number>={},partial:string[]=[];
-  let mappedPixels=0,hitGlyphs=0;
+  let mappedPixels=0,hitGlyphs=0,barGlyphs=0,statusGlyphs=0,rowPhase=view.rowPhase;
+  const menu=resources.menuSprites;
+  const missing=(reason:string)=>{if(!partial.includes(reason))partial.push(reason);};
+  const menuGlyph=(pixels:Uint8Array,g:{frameIndex:number;x:number;y:number;right?:number})=>{
+    if(!menu){missing('Original MENU.WSK missing');return false;}
+    if(g.frameIndex>=menu.count){missing('Original status glyph outside MENU.WSK directory');return false;}
+    blitIndexedFrame(pixels,320,200,menu.frame(g.frameIndex),g.x,g.y,map.lookup.subarray(0,256),false,g.right??320);return true;
+  };
   const indexed=composeScene(map,v,pixels=>{
     for(const a of orderBattleVisualActors(view.actors)){
       const origin=originalBattleSpriteOrigin(a),f=a.frame;
       const mode=originalSpriteMode({screenX:a.screenX,screenY:a.screenY,footprintWidth:f.footprintWidth,
         frameWord:f.frameWord,renderFlags:a.renderFlags},map.grid,view.camera);
       const q=blitOriginalSprite(pixels,320,200,resources.frame(f.spriteId,f.frameIndex),origin.x,origin.y,
-        mode,map.lookup,palette,view.tint??resources.initialBattleTint);
+        mode,map.lookup,palette,view.tint??resources.initialBattleTint,resources.rowDisplacement,rowPhase);
+      rowPhase=q.nextRowPhase??rowPhase;
       rasterModes[mode.kind]=(rasterModes[mode.kind]??0)+1;mappedPixels+=q.lookupPixels;
-      if(q.partial&&!partial.includes(q.partial))partial.push(q.partial);
+      if(q.partial)missing(q.partial);
+      // 12B34: only ordinary actor scan emits status icons.
+      const bits=view.statusIcons?.find(p=>p.slot===a.slot)?.bits??0;
+      if(bits&&![12,17,20,21].includes(a.type))
+        for(const g of originalStatusGlyphs(bits,a.screenX+f.offsetX,a.screenY+f.offsetY))
+          if(menuGlyph(pixels,g))statusGlyphs++;
     }
   });
   // 12F27 is a later global presentation pass, after map/actor
   // composition. The pre-increment projection owns the glyph list.
-  for(const n of view.hitNumbers??[]){
+  // The actual 12203 pass visits physical slots in order; its
+  // two exclusive display branches cannot draw on the same slot.
+  for(const row of [...(view.hitBars??[]).map(bar=>({slot:bar.slot,bar})),...(view.hitNumbers??[]).map(number=>({slot:number.slot,number}))].sort((a,b)=>a.slot-b.slot)){
+    if('bar' in row){for(const g of originalHitBarGlyphs(row.bar))if(menuGlyph(indexed,g))barGlyphs++;continue;}
+    const n=row.number;
     if(!resources.menuSprites||!resources.hitNumberOffsets){if(!partial.includes('Original MENU.WSK/number table missing'))partial.push('Original MENU.WSK/number table missing');continue;}
     if(n.amount>999){if(!partial.includes('Original hit number above bounded three-digit subset'))partial.push('Original hit number above bounded three-digit subset');continue;}
     for(const glyph of originalHitGlyphs(n,resources.hitNumberOffsets)){
@@ -96,5 +114,5 @@ export function renderOriginalBattleFrame(resources:OriginalGameResources,s:Mapw
       if(glyph.frameIndex!==0x23)hitGlyphs++;
     }
   }
-  return {rgba:movieRgba(indexed,palette),mode:'battle' as const,drawn:view.actors.length,unprepared:0,rasterModes,mappedPixels,hitGlyphs,partial};
+  return {rgba:movieRgba(indexed,palette),mode:'battle' as const,drawn:view.actors.length,unprepared:0,rasterModes,mappedPixels,hitGlyphs,barGlyphs,statusGlyphs,rowPhaseAfter:rowPhase,partial};
 }

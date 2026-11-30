@@ -10,7 +10,7 @@ import {OriginalAudioPlayer} from './OriginalAudioPlayer.js';
 import type {OriginalBattleVisualFrame} from '../core/battle/OriginalBattleView.js';
 import {animationAudioCue} from '../core/scene/OriginalAudio.js';
 
-const BUILD=135;
+const BUILD=136;
 const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const canvas=get<HTMLCanvasElement>('screen'),ctx=canvas.getContext('2d')!;
 const overlay=get('screen-dialogue'),actions=get('actions'),dialogue=get('dialogue'),board=get('battle-board'),
@@ -39,6 +39,17 @@ get<HTMLInputElement>('volume').oninput=e=>audio.setVolume(Number((e.target as H
 applyTextSize();
 window.setInterval(()=>audio.pump(),50);
 let resources:OriginalGameResources|undefined,session:OriginalGameSession|undefined;
+function syncHitDisplay(){
+ const button=get<HTMLButtonElement>('hit-display');
+ button.disabled=!resources||!!session?.battle||busy;
+ button.textContent='命中：'+(resources?.battleResources.registers.hitDisplayMode==='bars'?'血条':'数字');
+}
+get('hit-display').onclick=()=>{
+ if(!resources||session?.battle||busy)return;
+ const r=resources.battleResources.registers;
+ r.hitDisplayMode=r.hitDisplayMode==='bars'?'numbers':'bars';
+ syncHitDisplay();record('切换下场战斗命中显示：'+r.hitDisplayMode);
+};
 let busy=false,manual=false,paused=false,fast=false,failed:string|undefined,previewAuto=false;
 let actionKey='',titleKey='',recentAction='';
 let battlePlayback:OriginalBattleVisualFrame[]=[],playbackIndex=0,shownBattleFrame:OriginalBattleVisualFrame|undefined;
@@ -181,6 +192,7 @@ function describeAction(a:import('../core/battle/BattleRuntime.js').BattleAction
 }
 function render(){
  if(!session||!resources)return;
+ syncHitDisplay();
  const s=session.displayWorld,e=session.event,layers=session.screenText,view=shownBattleFrame??session.battle?.battleVisualFrame;
  const frame=view?renderOriginalBattleFrame(resources,s,view):renderOriginalGameFrame(resources,s,session.movieFrame,layers);
  get('player').dataset.renderMode=frame.mode;
@@ -192,7 +204,7 @@ function render(){
    'HP '+p.hp+'/'+p.maxHp+' · MP '+p.mp+'/'+p.maxMp+' · 金钱 '+session.displayScript.money,
    '已提交脚本 '+session.completedScripts.length+' · 普通帧 '+session.frameCount];
  if(frame.mode==='battle'){
-   message.push('原索引色绘制 '+JSON.stringify(frame.rasterModes)+' · 查表像素 '+frame.mappedPixels+' · 数字图元 '+frame.hitGlyphs);
+   message.push('原索引色绘制 '+JSON.stringify(frame.rasterModes)+' · 查表像素 '+frame.mappedPixels+' · 数字图元 '+frame.hitGlyphs+' · 血条图元 '+frame.barGlyphs+' · 状态图元 '+frame.statusGlyphs);
    for(const reason of frame.partial)message.push('绘制预览缺口：'+reason);
  }
  for(const l of layers)message.push(l.text);

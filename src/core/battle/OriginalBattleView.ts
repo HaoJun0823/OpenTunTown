@@ -1,6 +1,8 @@
+import {originalStatusInputs,type OriginalHitBarInput,type OriginalStatusInput} from './OriginalBattleHud.js';
 import type {OriginalHitNumberInput} from './OriginalHitNumbers.js';
 import type {BattleActionActor,BattleActionState} from './OriginalBattleAction.js';
 import type {AnimationFrame,AnimationSound,BattleTintRegisters} from '../scene/Animation.js';
+import {planOriginalRowDisplacement,type OriginalRowDisplacement,type RowRasterExtent} from '../graphics/OriginalRowDisplacement.js';
 import type {ChnaPaletteState} from '../scene/ChnaPalette.js';
 
 export interface OriginalBattleVisualActor{
@@ -15,6 +17,10 @@ export interface OriginalBattleVisualFrame{
  fills:{slot:number;index:number;bytes:number}[];
  sounds:AnimationSound[];
  hitNumbers?:OriginalHitNumberInput[];
+ hitBars?:OriginalHitBarInput[];
+ statusIcons?:OriginalStatusInput[];
+ /** Start of this preview's shared row-displacement cursor. */
+ rowPhase?:number;
 }
 /** 12A86/12C37 draws ordinary rows first, and defers the
  * type12/20/17 rows. Type7, type3/8/9/13 are not sprite rows.
@@ -40,7 +46,8 @@ export function captureOriginalBattleView(state:BattleActionState,afterFill=0,so
  for(const a of state.impacts??[])actors.push(visual(a));
  return {actors,camera:{...state.screenOrigin},palette:structuredClone(state.palette),tint:structuredClone(state.tint),
    fills:(state.videoFills??[]).slice(afterFill).map(x=>({...x})),sounds:structuredClone([...sounds]),
-   hitNumbers:structuredClone(state.hitNumberInputs??[])};
+   hitNumbers:structuredClone(state.hitNumberInputs??[]),hitBars:structuredClone(state.hitBarInputs??[]),
+   statusIcons:originalStatusInputs(state.numeric?.profiles??[])};
 }
 /** 13577/13588 uses BF59/C279 plus the signed GF pixel
  * offsets. 12D29/12D3F apply the packed frame-word -128 bits.
@@ -48,4 +55,21 @@ export function captureOriginalBattleView(state:BattleActionState,afterFill=0,so
 export function originalBattleSpriteOrigin(a:OriginalBattleVisualActor){
  const f=a.frame;return {x:(a.screenX|0)+f.offsetX-(f.frameWord&0x800?128:0),
    y:(a.screenY|0)+f.offsetY-(f.frameWord&0x1000?128:0)};
+}
+
+export interface OriginalBattleRowRaster{
+ wave:OriginalRowDisplacement;
+ frameInfo:(frame:AnimationFrame)=>RowRasterExtent;
+}
+/** Plan the row cursor at the existing staged global display
+ * boundary. Same bounded draw order as renderOriginalBattleFrame.
+ * Does not allocate pixels or mutate any gameplay state. */
+export function advanceBattleRowPhase(view:OriginalBattleVisualFrame,raster:OriginalBattleRowRaster,phase:number){
+ for(const a of orderBattleVisualActors(view.actors)){
+   const word=a.frame.frameWord|a.renderFlags;
+   if(word&0x400||!(word&0x4000))continue;
+   const f=raster.frameInfo(a.frame),origin=originalBattleSpriteOrigin(a);
+   phase=planOriginalRowDisplacement(f,origin.x,origin.y,320,200,raster.wave,phase).nextPhase;
+ }
+ return phase;
 }

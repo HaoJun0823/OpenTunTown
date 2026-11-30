@@ -6,8 +6,9 @@ import {nativeCombatSlot,rebindOriginalIdleActor,type Phase15StockContext} from 
 import type {BattleActionActor,BattleActionState,BattleExitFrame,OriginalBattleActionRuntime} from '../battle/OriginalBattleAction.js';
 import {BATTLE_TARGET_NONE} from '../battle/OriginalBattleAction.js';
 import {OriginalRandom} from '../battle/OriginalRandom.js';
+import {originalHitBarInputs,originalStatusInputs,type OriginalHitBarInput,type OriginalStatusInput} from '../battle/OriginalBattleHud.js';
 import {originalHitNumberInputs,type OriginalHitNumberInput} from '../battle/OriginalHitNumbers.js';
-import {captureOriginalBattleView,type OriginalBattleVisualFrame} from '../battle/OriginalBattleView.js';
+import {advanceBattleRowPhase,captureOriginalBattleView,type OriginalBattleRowRaster,type OriginalBattleVisualFrame} from '../battle/OriginalBattleView.js';
 import {originalImpactAnimation,type OriginalImpactSlot,type OriginalImpactEvent} from '../battle/OriginalImpact.js';
 import {applyOriginalHitReaction,type OriginalHitPoseEvent} from '../battle/OriginalHitReaction.js';
 import {planOriginalBattleReturn,type OriginalReturnPlan} from '../battle/OriginalBattleReturn.js';
@@ -41,7 +42,7 @@ export function readOrdinaryBattleRegisters(sm:Uint8Array):OrdinaryBattleRegiste
     runtimeFlags:w(0x5fdd9+4*i),persistentFlags:w(0x6d899+4*i),...(w(0x67499+4*i)?{statusGuard:w(0x67499+4*i)}:{})})),enemyGaugeCap:w(0x63619+5*4),hitDisplayMode:(sm[0x6ca22-SM_BASE]&0x40)?'bars':'numbers'};
 }
 export interface SharedBattleResources{catalog:BattleCatalog;items:ItemCatalog;registers:OrdinaryBattleRegisters;
-  partyBattleAnimations?:ReadonlyMap<number,number>}
+  partyBattleAnimations?:ReadonlyMap<number,number>;rowRaster?:OriginalBattleRowRaster}
 export interface OrdinaryRestorePlan{
   sceneId:number;encounterId:number;party:ChnaPartyState;settlement:BattleSettlement;
   positions:number[];direction:number;capturedControl:number;
@@ -60,6 +61,7 @@ export class ChnaBattleSession{
   private readonly encounter:EncounterDefinition;
   private readonly capturedControl:number;
   private readonly hitDisplayMode:OriginalHitDisplayMode;
+  private readonly rowRaster?:OriginalBattleRowRaster;
   private readonly items:ItemCatalog;
   private readonly slotIds:number[];
   private readonly combatSlots:Set<number>;
@@ -77,6 +79,8 @@ export class ChnaBattleSession{
     videoFills:{slot:number;index:number;bytes:number}[];
     hitPoseEvents:OriginalHitPoseEvent[];
     hitNumberInputs:OriginalHitNumberInput[];
+    hitBarInputs:OriginalHitBarInput[];statusIcons:OriginalStatusInput[];
+    rowPhase?:number;rowViewPhase?:number;
     impacts:OriginalImpactSlot[];impactEvents:OriginalImpactEvent[];
     exitFrames:BattleExitFrame[];exitEntryDraws:number;exitReturns:{slot:number;tick:number;plan:OriginalReturnPlan}[]};
   private captureVisuals=false;
@@ -92,7 +96,7 @@ export class ChnaBattleSession{
        state.randomCursor===undefined)throw new Error('Ordinary battle requires original scene, bound party, RNG and control registers');
     validateChnaParty(p);
     const e=state.world.entry(state.entryId),r=resources.registers;
-    this.hitDisplayMode=r.hitDisplayMode??'numbers';
+    this.hitDisplayMode=r.hitDisplayMode??'numbers';this.rowRaster=resources.rowRaster;
     if(r.slots.length!==5||r.enemyGaugeCap!==999||r.slots.some(s=>s.gaugeCap!==999||
       !Number.isSafeInteger(s.evadeWord)||s.evadeWord<0||s.evadeWord>0xffffffff||
       s.runtimeFlags!==0||s.persistentFlags!==0||s.statusGuard!==undefined&&![0,0x8000].includes(s.statusGuard)))
@@ -136,11 +140,20 @@ export class ChnaBattleSession{
       // bound original dispatch loops. Do not skip callbacks at cap.
       if(this.mapSweeps.length>=100000)throw new Error('Original battle MAPW journal budget exceeded');
       const q=this.worldRuntime!.battleMapSweep(staged?.draft??this.mapDraft!,staged?.cursor??cursor);
-      this.mapDraft=q.draft;this.mapSweeps.push({...q.summary,clock:'idle'});
       if(staged){
+        // One owned global view, using the staged map after the
+        // actual sweep. Repeated browser paints do not advance it.
+        if(this.rowRaster&&staged.bank.rowPhase!==undefined){
+          const phase=staged.bank.rowPhase;
+          const v=this.visualFrame({...this.nativeScanState(staged.bank.actors,q.draft.state.pathPool??{},staged.bank.tint),
+            impacts:staged.bank.impacts},q.draft);
+          staged.bank.rowViewPhase=phase;staged.bank.rowPhase=advanceBattleRowPhase(v,this.rowRaster,phase);
+        }
+        this.mapDraft=q.draft;this.mapSweeps.push({...q.summary,clock:'idle'});
         this.nativeFrames=staged.bank;
         return {cursor:q.draft.state.randomCursor!,delays:staged.delays,exits:staged.exits,effectCommit:staged.effectCommit,displayRoster:staged.displayRoster};
       }
+      this.mapDraft=q.draft;this.mapSweeps.push({...q.summary,clock:'idle'});
       return q.draft.state.randomCursor!;
     }:undefined);
   }
@@ -162,8 +175,8 @@ export class ChnaBattleSession{
       const pose=this.nativeFrames?.actors.find(p=>p.slot===nativeCombatSlot(a));
       return !!pose&&!(pose.flags&0x08000000);
     });
-    this.nativeFrames={runtime:g.runtime,actors,idleUpdates:0,idleDraws:0,actionUpdates:0,actionDraws:0,sounds:[],
-      delayFrames:0,delayReturns:[],videoFills:[],hitPoseEvents:[],hitNumberInputs:[],impacts:[],impactEvents:[],exitFrames:[],exitEntryDraws:0,exitReturns:[]};
+    this.nativeFrames={runtime:g.runtime,actors,rowPhase:this.rowRaster?.wave.initialPhase,rowViewPhase:this.rowRaster?.wave.initialPhase,idleUpdates:0,idleDraws:0,actionUpdates:0,actionDraws:0,sounds:[],
+      delayFrames:0,delayReturns:[],videoFills:[],hitPoseEvents:[],hitNumberInputs:[],hitBarInputs:[],statusIcons:[],impacts:[],impactEvents:[],exitFrames:[],exitEntryDraws:0,exitReturns:[]};
   }
   /** Read-only live presentation including noncombat map poses.
    * Do not replace combatants with the pre-battle field leader. */
@@ -188,7 +201,9 @@ export class ChnaBattleSession{
   get battleVisualFrame(){
     const bank=this.nativeFrames,draft=this.mapDraft;
     if(!bank||!draft)return undefined;
-    return this.visualFrame({...this.nativeScanState(bank.actors,draft.state.pathPool??{},bank.tint),hitNumberInputs:bank.hitNumberInputs},draft);
+    const view=this.visualFrame({...this.nativeScanState(bank.actors,draft.state.pathPool??{},bank.tint),hitNumberInputs:bank.hitNumberInputs,
+      hitBarInputs:bank.hitBarInputs},draft);
+    view.statusIcons=structuredClone(bank.statusIcons);view.rowPhase=bank.rowViewPhase;return view;
   }
   /** Consume only after a successful native action commit. */
   drainBattleVisuals(){const q=this.actionViews;this.actionViews=[];return q;}
@@ -316,7 +331,9 @@ export class ChnaBattleSession{
     // A terminal drain keeps ordinary selection disabled until the
     // remaining pending display words clear. No forced HP copy.
     const preDisplay=effectCommit?.roster??projected.roster;
-    const hitNumberInputs=originalHitNumberInputs(state.actors,preDisplay.filter(a=>a.active).map(a=>({slot:nativeCombatSlot(a),actor:a})),this.hitDisplayMode);
+    const profiles=preDisplay.filter(a=>a.active).map(a=>({slot:nativeCombatSlot(a),actor:a}));
+    const hitNumberInputs=originalHitNumberInputs(state.actors,profiles,this.hitDisplayMode),
+      hitBarInputs=originalHitBarInputs(state.actors,profiles,this.hitDisplayMode),statusIcons=originalStatusInputs(profiles);
     const displayRoster=preDisplay.map(a=>advanceOriginalHitDisplay(a,this.hitDisplayMode));
     if(effectCommit)effectCommit.roster=displayRoster;
     for(const a of displayRoster){
@@ -330,7 +347,7 @@ export class ChnaBattleSession{
     if(bank.hitPoseEvents.length+(state.hitPoseEvents?.length??0)>=100000)throw new Error('Original hit pose journal budget exceeded');
     if(bank.videoFills.length+(state.videoFills?.length??0)>=100000)throw new Error('Original video fill journal budget exceeded');
     return {cursor,delays,exits,effectCommit,displayRoster,draft:this.worldRuntime!.withBattlePathPool(this.mapDraft!,state.pathPool!),
-      bank:{...bank,actors:state.actors,tint:state.tint,hitNumberInputs,idleUpdates:bank.idleUpdates+1,
+      bank:{...bank,actors:state.actors,tint:state.tint,hitNumberInputs,hitBarInputs,statusIcons,idleUpdates:bank.idleUpdates+1,
       idleDraws:bank.idleDraws+step.frames.length,sounds:[...bank.sounds,...step.sounds],
       delayFrames:bank.delayFrames+delays.length,delayReturns:returns,
       exitFrames:[...bank.exitFrames,...(state.exitFrames??[])],exitEntryDraws:bank.exitEntryDraws+entryDraws,
@@ -379,6 +396,7 @@ export class ChnaBattleSession{
     const geometry=this.worldRuntime.battleActionContext(draft.state,this.encounter,seed.partyGF,this.entryGeometry?.camera);
     const entry=seed.world.world.entry(seed.world.entryId);
     const bank=this.nativeFrames;
+    let rowPhase=bank?.rowPhase,rowViewPhase=bank?.rowViewPhase;
     let delayed:BattleActionActor|undefined,retreated:ReturnType<ChnaBattleSession['stageNativeReturn']>|undefined;
     const context:Phase15StockContext={...geometry,
       ...(bank?{runtime:bank.runtime,continuousFrames:true,nativeHitDisplay:this.hitDisplayMode,tint:bank.tint,soundBudget:99999-bank.sounds.length,videoFillBudget:99999-bank.videoFills.length,hitPoseBudget:99999-bank.hitPoseEvents.length,impactBudget:99999-bank.impactEvents.length,impacts:bank.impacts,
@@ -406,9 +424,14 @@ export class ChnaBattleSession{
       activeChapter:seed.world.activeChapter,script,randomStream:seed.stream,includePhase11:includePhase11||!!bank,includePhysical:includePhysical||!!bank,
       partyDirection:this.encounter.partyDirection,enemyDirection:this.encounter.enemyDirection,
       partyAnchor:this.encounter.rawHeader[4],enemyAnchor:this.encounter.rawHeader[5],
-      ...(bank&&this.captureVisuals?{captureView:(state:BattleActionState,sounds:readonly AnimationSound[])=>{
+      ...(bank&&(this.captureVisuals||this.rowRaster)?{captureView:(state:BattleActionState,sounds:readonly AnimationSound[],globalFrame:boolean)=>{
         if(visuals.length>=4097)throw new Error('Original visual callback budget exceeded');
-        visuals.push(this.visualFrame(state,draft,fillCursor,sounds));fillCursor=state.videoFills?.length??0;
+        const view=this.visualFrame(state,draft,fillCursor,sounds);
+        if(this.rowRaster&&rowPhase!==undefined){
+          if(globalFrame){rowViewPhase=rowPhase;rowPhase=advanceBattleRowPhase(view,this.rowRaster,rowPhase);}
+          view.rowPhase=rowViewPhase;
+        }
+        if(this.captureVisuals)visuals.push(view);fillCursor=state.videoFills?.length??0;
       }}:{}),
       mapFrame:cursor=>{
         if(this.mapSweeps.length+summaries.length>=100000)throw new Error('Original battle MAPW journal budget exceeded');
@@ -443,8 +466,9 @@ export class ChnaBattleSession{
       globals:{...draft.state.globals,flags:result.script.flags.slice(),variables:result.script.variables.slice()},
       ...(result.state.palette?{chnaPalette:structuredClone(result.state.palette)}:{})}};
     this.mapSweeps.push(...summaries);
-    if(bank)this.nativeFrames={...bank,actors:structuredClone(result.state.actors),tint:structuredClone(result.state.tint),
-      hitNumberInputs:structuredClone(result.state.hitNumberInputs??[]),
+    if(bank)this.nativeFrames={...bank,rowPhase,rowViewPhase,actors:structuredClone(result.state.actors),tint:structuredClone(result.state.tint),
+      hitNumberInputs:structuredClone(result.state.hitNumberInputs??[]),hitBarInputs:structuredClone(result.state.hitBarInputs??[]),
+      statusIcons:originalStatusInputs(result.state.numeric?.profiles??[]),
       actionUpdates:bank.actionUpdates+(result.state.frameUpdates??0),actionDraws:bank.actionDraws+result.frames.length,
       sounds:[...bank.sounds,...result.sounds],videoFills:[...bank.videoFills,...(result.state.videoFills??[])],hitPoseEvents:[...bank.hitPoseEvents,...(result.state.hitPoseEvents??[])],impacts:structuredClone(result.state.impacts??[]),impactEvents:[...bank.impactEvents,...(result.state.impactEvents??[])]};
     this.actionViews=visuals;

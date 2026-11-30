@@ -27,6 +27,7 @@ import {LskArchive} from '../resource/LskArchive.js';
 import {WaveArchive} from '../resource/WaveArchive.js';
 import {XmiArchive} from '../resource/XmiArchive.js';
 import {animationAudioCue,originalAudioCue,type OriginalAudioCue} from './OriginalAudio.js';
+import {readOriginalRowDisplacement,type OriginalRowDisplacement} from '../graphics/OriginalRowDisplacement.js';
 import {decodeOriginalMenuSprites} from '../graphics/OriginalMenuSprites.js';
 import {SpriteArchive,type IndexedFrame} from '../graphics/SpriteArchive.js';
 import {loadSceneMap,type SceneMap} from './SceneGraphics.js';
@@ -51,6 +52,7 @@ export class OriginalGameResources{
   readonly initialScreenTextStyle:ScreenTextStyle;
   readonly initialBattleTint:BattleTintRegisters;
   readonly hitNumberOffsets:number[];
+  readonly rowDisplacement:OriginalRowDisplacement;
   readonly menuSprites?:SpriteArchive;
   private readonly initial:Uint8Array;
   private readonly initialLookupScratch:OriginalLookupScratch;
@@ -75,6 +77,7 @@ export class OriginalGameResources{
     const tint=readOriginalLeData(exe,0x55bb8,15),tv=new DataView(tint.buffer,tint.byteOffset,tint.byteLength);
     this.initialBattleTint=[tint[0],tint[1],tint[2],tv.getUint32(3,true),tv.getUint32(7,true),tv.getUint32(11,true)];
     if(this.initialBattleTint.some(n=>n>255))throw new Error('Unsupported initial original tint factors');
+    this.rowDisplacement=readOriginalRowDisplacement(exe);
     const digitOffsets=readOriginalLeData(exe,0x5211f,30),dv=new DataView(digitOffsets.buffer,digitOffsets.byteOffset,digitOffsets.byteLength);
     this.hitNumberOffsets=Array.from({length:15},(_,i)=>dv.getInt16(2*i,true));
     if(files.has('MENU.WSK'))this.menuSprites=decodeOriginalMenuSprites(this.require('MENU.WSK'));
@@ -99,7 +102,8 @@ export class OriginalGameResources{
       validateFrame:f=>this.frame(f.spriteId,f.frameIndex),frameSize:f=>this.frame(f.spriteId,f.frameIndex),randomStream:readRandomStream(exe),
       sampleInfo:id=>{if(!waves)throw new Error('Original WAV.LSK required');return waves.sample(id).info;},
       recruitment:(id,override)=>recruitment.profile(id,override)});
-    this.battleResources={catalog:new BattleCatalog(orc),items,registers:readOrdinaryBattleRegisters(this.initial),partyBattleAnimations:readPartyBattleAnimations(exe)};
+    this.battleResources={catalog:new BattleCatalog(orc),items,registers:readOrdinaryBattleRegisters(this.initial),partyBattleAnimations:readPartyBattleAnimations(exe),
+      rowRaster:{wave:this.rowDisplacement,frameInfo:f=>this.frame(f.spriteId,f.frameIndex)}};
     for(let i=0;i<=16;i++){const n=chapterFilename(i);if(files.has(n))this.chapters.set(i,new ChapterScripts(this.require(n)));}
     if(!this.chapters.has(1))throw new Error('Original CHNA1.EXE required');
   }

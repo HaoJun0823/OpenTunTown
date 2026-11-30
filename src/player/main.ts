@@ -11,7 +11,7 @@ import {OriginalAudioPlayer} from './OriginalAudioPlayer.js';
 import type {OriginalBattleVisualFrame} from '../core/battle/OriginalBattleView.js';
 import {animationAudioCue} from '../core/scene/OriginalAudio.js';
 
-const BUILD=138;
+const BUILD=139;
 const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const canvas=get<HTMLCanvasElement>('screen'),ctx=canvas.getContext('2d')!;
 const overlay=get('screen-dialogue'),actions=get('actions'),dialogue=get('dialogue'),board=get('battle-board'),
@@ -52,6 +52,12 @@ get('hit-display').onclick=()=>{
  syncHitDisplay();record('切换下场战斗命中显示：'+r.hitDisplayMode);
 };
 let busy=false,manual=false,paused=false,fast=false,failed:string|undefined,previewAuto=false;
+let activeSelection=false;
+get('battle-clock').onclick=()=>{
+ activeSelection=!activeSelection;
+ get('battle-clock').textContent=activeSelection?'战斗：持续':'战斗：等待';
+ record('战斗选择时钟：'+(activeSelection?'持续':'等待'));
+};
 let actionKey='',titleKey='',recentAction='';
 let battlePlayback:OriginalBattleVisualFrame[]=[],playbackIndex=0,shownBattleFrame:OriginalBattleVisualFrame|undefined;
 function clearBattlePlayback(){battlePlayback=[];playbackIndex=0;shownBattleFrame=undefined;}
@@ -330,8 +336,10 @@ function render(){
        const enemies=v.enemies.filter(alive),source=v.party.find(a=>a.key===v.ready.party)!;
        setDialogue((source.name||'我方角色')+' 的回合');
        const choices=b.phase15StockChoices(true);
-       updateActions('turn:'+v.actions+':'+v.ready.party+':'+manual+':'+b.nativeFramesEnabled+':'+JSON.stringify(choices),()=>{
+       const canCycle=b.canCyclePartySelection;
+       updateActions('turn:'+v.actions+':'+v.ready.party+':'+manual+':'+b.nativeFramesEnabled+':'+canCycle+':'+JSON.stringify(enemies.map(a=>a.key))+':'+JSON.stringify(choices),()=>{
          if(b.nativeFramesEnabled){
+           if(canCycle)actionButton('下一位队员',()=>{b.cyclePartySelection();});
            actionButton('防御',()=>{describeAction(b.chooseStance('defend'),true);b.complete();});
            actionButton('休息',()=>{describeAction(b.chooseStance('rest'),true);b.complete();});
          }
@@ -489,7 +497,7 @@ function reportData(){
    world:w?{scene:w.entryId,leader:w.leader,camera:w.chnaCamera,randomCursor:w.randomCursor,globals:w.globals,
      pendingScript:w.pendingScript,party:w.chnaParty}:undefined,
    script:s?.displayScript,battle:b?{encounter:b.encounterId,ticks:b.ticks,actions:b.actions,outcome:b.outcome,
-     ready:b.ready,blocked:b.blocked,party:b.party,enemies:b.enemies,statusEffects:b.statusEffects,rngCursor:b.rngCursor}:undefined,
+     ready:b.ready,selection:b.selection,activeSelection,blocked:b.blocked,party:b.party,enemies:b.enemies,statusEffects:b.statusEffects,rngCursor:b.rngCursor}:undefined,
    notice:'Diagnostic report only. Not a loadable save or a copy of the original installation.'};
 }
 get('report').onclick=()=>{
@@ -608,10 +616,11 @@ function autoStep(){
    if(!session.battle){session.beginBattle().enableNativeFrames(true);record('自动进入原动作战斗');}
    else{
      const b=session.battle,v=b.snapshot;
-     if(v.outcome||v.blocked||v.ready.party)return;
+     if(v.outcome||v.blocked||v.ready.party&&!activeSelection)return;
      if(v.ready.enemy){
-       beginAction({kind:'enemy'});record('敌方 AI 选择');
-     }else b.advance(fast?20:5);
+       beginAction({kind:'enemy',whilePartySelecting:activeSelection});record('敌方 AI 选择');
+     }else if(activeSelection)b.advanceWhileSelecting(1);
+     else b.advance(fast?20:5);
    }
  }else{previewAuto=false;return;}
  audio.dispatch(session.drainAudio());

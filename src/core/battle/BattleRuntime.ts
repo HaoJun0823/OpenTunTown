@@ -1,6 +1,7 @@
 import {supportsStatusClearHit,supportsPhysicalStatusHit} from './BattleStatus.js';
 import {resolveStockHitSequence} from './StockHitSequence.js';
 import {assertBattleEffectCapacity,planBattleEffectAllocation,type BattleStatusEffect,type BattleStatusEvent} from './BattleEffectPool.js';
+import {acquireOriginalTurns,cycleOriginalParty,initialOriginalTurnSelection,releaseOriginalTurn,NO_ORIGINAL_TURN,type OriginalTurnRow,type OriginalTurnSelection} from './OriginalTurnSelection.js';
 import {ORIGINAL_STANCE_MASK,type OriginalStance} from './OriginalStance.js';
 import {originalHitDisplayPending,type OriginalHitDisplayMode} from './OriginalHitDisplay.js';
 import type {NativeEffectTickCommit} from './OriginalEffectClock.js';
@@ -159,6 +160,7 @@ export class BattleRuntime{
   private code:OutcomeCode=0;
   private nativeHpDisplay?:OriginalHitDisplayMode;
   private nativeCanAct?:(a:RuntimeActor)=>boolean;
+  private nativeSelection?:OriginalTurnSelection;
   readonly initialization:InitializationDraw[];
   readonly sceneId:number;
   readonly encounterId:number;
@@ -212,13 +214,40 @@ export class BattleRuntime{
     return {sceneId:this.sceneId,encounterId:this.encounterId,initialCursor:this.initialCursor,party:this.party.map(a=>({...a,...(a.skills?{skills:a.skills.slice()}: {})})),enemies:this.enemies.map(a=>({...a,stocks:a.stocks?.map(s=>({...s}))})),
       ...(this.inventory?{inventory:this.inventory.map(x=>({...x}))}:{}),rngCursor:this.rng.cursor,counters:{...this.counters},ticks:this.elapsed,actions:this.count,outcome:this.code,
       ...(this.sharedOrdinary?{statusEffects:structuredClone(this.statusEffects),statusEvents:structuredClone(this.statusEvents)}:{}),
-      pending:this.pending?structuredClone(this.pending):undefined,blocked:this.blocked?structuredClone(this.blocked):undefined,ready:this.readyActors()};
+      pending:this.pending?structuredClone(this.pending):undefined,blocked:this.blocked?structuredClone(this.blocked):undefined,ready:this.readyActors(),
+      ...(this.nativeSelection?{selection:{...this.nativeSelection}}:{})};
   }
   enableNativeHitDisplay(mode:OriginalHitDisplayMode,canAct?:(a:RuntimeActor)=>boolean){
     if(!this.sharedOrdinary||this.elapsed||this.count||this.pending||!this.beforeSharedTick)
       throw new Error('Original HP display requires fresh continuous battle');
     this.nativeHpDisplay=mode;this.nativeCanAct=canAct;
     for(const a of [...this.party,...this.enemies])if(a.active)a.hpDisplayWord=0;
+    this.nativeSelection=initialOriginalTurnSelection();this.acquireNativeSelection();
+  }
+  private selectionRows(rows:readonly RuntimeActor[]):OriginalTurnRow[]{
+    return rows.map(a=>({key:a.key,offset:4*(a.side==='party'?a.slot:a.sceneEntityIndex!),type:a.entityType,
+      flags:a.flags>>>0,gauge:a.gauge,bound:a.active&&!a.nativeExit}));
+  }
+  private acquireNativeSelection(){
+    if(!this.nativeSelection)return;
+    if(this.code){this.nativeSelection={...this.nativeSelection,party:NO_ORIGINAL_TURN,enemy:NO_ORIGINAL_TURN};return;}
+    this.nativeSelection=acquireOriginalTurns(this.nativeSelection,this.selectionRows(this.party),this.selectionRows(this.enemies));
+  }
+  /** A different ready party slot, without gauge/RNG/time writes.
+   * A busy GF slot is not exposed as a usable menu choice. */
+  private nextNativeParty(){
+    if(!this.nativeSelection||!this.readyActors().party)return undefined;
+    const rows=this.selectionRows(this.party.filter(a=>ready(a)&&(!this.nativeCanAct||this.nativeCanAct(a))));
+    return cycleOriginalParty(this.nativeSelection,rows);
+  }
+  get canCycleNativeParty(){
+    const next=this.nextNativeParty();return !!next&&next.party!==this.nativeSelection!.party;
+  }
+  cycleNativeParty(){
+    const next=this.nextNativeParty();
+    if(!next)throw new Error('Original party cycling requires ready selected party');
+    this.nativeSelection=next;
+    return this.readyActors().party!;
   }
   private terminalDrainRequired(){
     return !!checkOutcome(this.party,this.enemies)&&(this.enemies.some(a=>a.nativeExit)||
@@ -226,6 +255,12 @@ export class BattleRuntime{
   }
   readyActors():ReadyState{
     if(this.pending||this.code||this.blocked||this.terminalDrainRequired())return {};
+    if(this.nativeSelection){
+      const canAct=(a:RuntimeActor|undefined)=>a&&ready(a)&&(!this.nativeCanAct||this.nativeCanAct(a))?a.key:undefined;
+      const party=this.party.find(a=>a.slot*4===this.nativeSelection!.party),
+        enemy=this.enemies.find(a=>a.sceneEntityIndex!*4===this.nativeSelection!.enemy);
+      return {party:canAct(party),enemy:canAct(enemy)};
+    }
     let party:RuntimeActor|undefined;
     for(let j=0;j<5;j++){const a=this.party[(this.partyCursor+j)%5];if(ready(a)&&(!this.nativeCanAct||this.nativeCanAct(a))){party=a;break;}}
     const enemy=this.enemies.find(a=>ready(a)&&(!this.nativeCanAct||this.nativeCanAct(a)));
@@ -321,12 +356,13 @@ export class BattleRuntime{
   nativeEffectBase(key:string){return this.baseEffectStats(key);}
   /** Advance only until a ready actor appears, so UI cannot skip turns.
    * @31C75 idle gauge arithmetic; scheduling is explicit in this host. */
-  advance(limit=1):number{
+  advance(limit=1,whilePartySelecting=false):number{
     if(!Number.isSafeInteger(limit)||limit<1||limit>10000)throw new Error('Invalid tick budget');
+    if(whilePartySelecting&&!this.nativeSelection)throw new Error('Original active selection requires native clock');
     if(this.code||this.pending||this.blocked)return 0;
     let n=0;
     while(n<limit){
-      const r=this.readyActors();if(r.party||r.enemy)break;
+      const r=this.readyActors();if(r.enemy||r.party&&!whilePartySelecting)break;
       // 2FC27 calls 2FBCC before the next numeric combat update.
       // The owned isolated map service returns its actual RNG cursor.
       // A failed sweep leaves this tick's gauges/effects untouched.
@@ -358,7 +394,7 @@ export class BattleRuntime{
       }
       this.elapsed++;n++;
       if(this.sharedOrdinary&&!terminalDrain&&!commit)this.advanceStatusEffects();
-      this.refreshOutcome();
+      this.refreshOutcome();this.acquireNativeSelection();
       if(this.code)break;
     }
     return n;
@@ -608,9 +644,9 @@ export class BattleRuntime{
   actEnemy(items:ItemCatalog,phase15?:Phase15StockContext):EnemyTurn{
     return drainOriginalAction(this.actEnemySteps(items,phase15));
   }
-  *actEnemySteps(items:ItemCatalog,phase15?:Phase15StockContext):Generator<OriginalActionBoundary,EnemyTurn,void>{
+  *actEnemySteps(items:ItemCatalog,phase15?:Phase15StockContext,whilePartySelecting=false):Generator<OriginalActionBoundary,EnemyTurn,void>{
     const r=this.readyActors();
-    if(r.party)throw new Error('Finish the ready party action first (lab scheduling policy)');
+    if(r.party&&!(whilePartySelecting&&this.nativeSelection&&phase15?.continuousFrames))throw new Error('Finish the ready party action first (lab scheduling policy)');
     if(!r.enemy)throw new Error('No ready enemy');
     const source=this.enemies.find(a=>a.key===r.enemy)!;
     const random=this.rng.fork(),decision=planEnemyAction({hp:source.hp,maxHp:source.maxHp,
@@ -825,7 +861,8 @@ export class BattleRuntime{
           {kind:source?(this.pending.partyItemUse?'bandage':'party'):'enemy',source:actor,target});
       }
     }
-    this.pending=undefined;this.refreshOutcome();
+    if(this.nativeSelection)this.nativeSelection=releaseOriginalTurn(this.nativeSelection,source?'party':'enemy');
+    this.pending=undefined;this.refreshOutcome();this.acquireNativeSelection();
     return this.code;
   }
 }

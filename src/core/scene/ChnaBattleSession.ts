@@ -30,7 +30,7 @@ import {replayOriginalBattleRetreat} from '../battle/RetreatPathRuntime.js';
 import type {MapwWorldState,BattleMapActorFrame,BattleMapDraft,BattleMapSweepSummary,MapwWorldRuntime} from './MapwWorldRuntime.js';
 
 export type BattleRequest=Extract<VMEvent,{kind:'battle'}>;
-export type NativeBattleIntent={kind:'attack';target:string}|{kind:'stock';id:number;target:string;skill:boolean}|{kind:'enemy'};
+export type NativeBattleIntent={kind:'attack';target:string}|{kind:'stock';id:number;target:string;skill:boolean}|{kind:'enemy';whilePartySelecting?:boolean};
 export type NativeBattleProgress=
  |{kind:'running';boundary:OriginalActionBoundary;views:OriginalBattleVisualFrame[]}
  |{kind:'finished';turn:EnemyTurn;views:OriginalBattleVisualFrame[]};
@@ -176,6 +176,13 @@ export class ChnaBattleSession{
   get snapshot(){return this.engine.snapshot;}
   get initialization(){return structuredClone(this.engine.initialization);}
   advance(limit=10000){this.requireActionBoundary();return this.engine.advance(limit);}
+  advanceWhileSelecting(limit=1){
+    this.requireActionBoundary();
+    if(!this.nativeFrames)throw new Error('Original active selection requires native clock');
+    return this.engine.advance(limit,true);
+  }
+  get canCyclePartySelection(){return !this.actionRunning&&this.engine.canCycleNativeParty;}
+  cyclePartySelection(){this.requireActionBoundary();return this.engine.cycleNativeParty();}
   /** Enter one continuous native GF clock at fresh battle entry.
    * The existing numeric scheduler still owns gauge/effect timing.
    * No reseed at every ready action and no numeric fallback. */
@@ -189,7 +196,7 @@ export class ChnaBattleSession{
     const actors=[...s.party,...s.enemies].filter(a=>a.active&&a.entityType!==3).map(g.seed).sort((a,b)=>a.slot-b.slot);
     this.engine.enableNativeHitDisplay(this.hitDisplayMode,a=>{
       const pose=this.nativeFrames?.actors.find(p=>p.slot===nativeCombatSlot(a));
-      return !!pose&&!(pose.flags&0x08000000);
+      return !!pose&&!(pose.flags&0x08000000)&&!(pose.phaseWord>>>16);
     });
     this.nativeFrames={runtime:g.runtime,actors,rowPhase:this.rowRaster?.wave.initialPhase,rowViewPhase:this.rowRaster?.wave.initialPhase,mainClock:0,stanceEvents:[],idleUpdates:0,idleDraws:0,actionUpdates:0,actionDraws:0,sounds:[],
       delayFrames:0,delayReturns:[],videoFills:[],hitPoseEvents:[],hitNumberInputs:[],hitBarInputs:[],statusIcons:[],impacts:[],impactEvents:[],exitFrames:[],exitEntryDraws:0,exitReturns:[]};
@@ -520,11 +527,11 @@ export class ChnaBattleSession{
     this.requireActionBoundary();
     if(!this.nativeFrames)throw new Error('Original resumable action requires native battle clock');
     const s=this.snapshot;
-    if(s.pending||s.outcome||s.blocked||(intent.kind==='enemy'?s.ready.party||!s.ready.enemy:!s.ready.party))
+    if(s.pending||s.outcome||s.blocked||(intent.kind==='enemy'?(!intent.whilePartySelecting&&s.ready.party)||!s.ready.enemy:!s.ready.party))
       throw new Error('Original resumable action requires a ready actor');
     const q=this.phase15Transaction(true,true,true),engine=this.engine,items=this.items,input=structuredClone(intent);
     function* run():Generator<OriginalActionBoundary,EnemyTurn,void>{
-      const turn:EnemyTurn=input.kind==='enemy'?yield* engine.actEnemySteps(items,q.context):
+      const turn:EnemyTurn=input.kind==='enemy'?yield* engine.actEnemySteps(items,q.context,!!input.whilePartySelecting):
         {kind:'action',action:input.kind==='attack'?yield* engine.attackPartySteps(input.target,q.context):
           yield* engine.useSharedStockSteps(items,input.id,input.target,input.skill,q.context)};
       if(turn.kind==='action')q.commit(turn.action);

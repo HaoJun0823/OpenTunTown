@@ -46,7 +46,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 371,
+          "line": 378,
           "anchor": "const displayRoster="
         }
       ],
@@ -2831,7 +2831,7 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 465,
+          "line": 501,
           "anchor": "p.entityType===undefined?{}:{entityType:p.entityType}"
         }
       ],
@@ -5538,12 +5538,12 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 472,
+          "line": 479,
           "anchor": "mapFrame:cursor=>{"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 267,
+          "line": 274,
           "anchor": "private stageNativeIdle(cursor:number){"
         },
         {
@@ -5632,7 +5632,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 574,
+          "line": 581,
           "anchor": "scriptedStock(id:number,target:string,skill:boolean,includePhase11=false)"
         },
         {
@@ -5719,6 +5719,31 @@
       "last_review_batch": 121
     },
     {
+      "entry_address": "0x3013F",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/BattleRuntime.ts",
+          "line": 231,
+          "anchor": "private acquireNativeSelection"
+        },
+        {
+          "path": "src/core/scene/ChnaBattleSession.ts",
+          "line": 179,
+          "anchor": "advanceWhileSelecting(limit=1)"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-139.md"
+      ],
+      "meaning": "Outer battle loop calls party selection, enemy selection, 31C75 scan and 2FBC1 global frame in order. Batch139 retains independent selection registers at bounded host boundaries, not exact outer loop interleave.",
+      "last_review_batch": 139
+    },
+    {
       "entry_address": "0x30149",
       "entry_kind": "documented-native-entry",
       "ida_function_start": null,
@@ -5728,7 +5753,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 182,
+          "line": 189,
           "anchor": "enableNativeFrames(captureVisuals=false)"
         }
       ],
@@ -5779,6 +5804,76 @@
       "last_review_batch": 128
     },
     {
+      "entry_address": "0x30460",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalTurnSelection.ts",
+          "line": 43,
+          "anchor": "export function acquireOriginalTurns"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-139.md"
+      ],
+      "meaning": "Party input dispatcher gates special input modes before the ordinary 304CF latch path. Only ordinary selection projection migrated; original cursor and input menu loop pending.",
+      "last_review_batch": 139
+    },
+    {
+      "entry_address": "0x304CF",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalTurnSelection.ts",
+          "line": 43,
+          "anchor": "export function acquireOriginalTurns"
+        },
+        {
+          "path": "src/core/battle/BattleRuntime.ts",
+          "line": 256,
+          "anchor": "readyActors():ReadyState"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-139.md"
+      ],
+      "meaning": "8B15 FF means acquire first eligible party row from 8B19 modulo five; selection uses type/defeat/exit and gauge>=999, not phase. Subsequent 30583 dispatch tests phase. Host bounds unbound rows.",
+      "last_review_batch": 139
+    },
+    {
+      "entry_address": "0x30A4C",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalTurnSelection.ts",
+          "line": 66,
+          "anchor": "export function cycleOriginalParty"
+        },
+        {
+          "path": "src/core/battle/BattleRuntime.ts",
+          "line": 246,
+          "anchor": "cycleNativeParty()"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-139.md"
+      ],
+      "meaning": "Forward ready-party cycle with wrap, updates 8B15 without consuming gauge or advancing 8B19. Host restricts to bound and dispatchable rows; full original direction/input loop not migrated.",
+      "last_review_batch": 139
+    },
+    {
       "entry_address": "0x30BFB",
       "entry_kind": "documented-native-entry",
       "ida_function_start": null,
@@ -5807,7 +5902,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 256,
+          "line": 263,
           "anchor": "const plan=planOriginalBattleReturn("
         },
         {
@@ -5992,13 +6087,13 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 258,
+          "line": 293,
           "anchor": "private advanceStatusEffects(){"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 324,
-          "anchor": "advance(limit=1):number{"
+          "line": 359,
+          "anchor": "advance(limit=1,whilePartySelecting=false):number{"
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
@@ -6007,7 +6102,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 267,
+          "line": 274,
           "anchor": "private stageNativeIdle(cursor:number){"
         },
         {
@@ -6017,7 +6112,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 267,
+          "line": 274,
           "anchor": "private stageNativeIdle(cursor:number){"
         },
         {
@@ -6027,7 +6122,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 267,
+          "line": 274,
           "anchor": "private stageNativeIdle(cursor:number){"
         },
         {
@@ -6037,32 +6132,32 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 303,
+          "line": 338,
           "anchor": "projectNativeTickRoster(delays:"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 343,
+          "line": 350,
           "anchor": "const effectCommit="
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 371,
+          "line": 378,
           "anchor": "const displayRoster="
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 223,
+          "line": 252,
           "anchor": "private terminalDrainRequired"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 192,
+          "line": 199,
           "anchor": "return !!pose&&!(pose.flags&0x08000000)"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 340,
+          "line": 347,
           "anchor": "const sweepBefore="
         },
         {
@@ -6072,7 +6167,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 277,
+          "line": 284,
           "anchor": "const clock=originalMainScanClock"
         }
       ],
@@ -6421,12 +6516,12 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 353,
+          "line": 360,
           "anchor": "const q=applyOriginalHitReaction(pose,sourceSlot"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 351,
+          "line": 358,
           "anchor": "bank.runtime.allocateImpact"
         },
         {
@@ -6592,6 +6687,26 @@
       "last_review_batch": 132
     },
     {
+      "entry_address": "0x32359",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalTurnSelection.ts",
+          "line": 46,
+          "anchor": "if(q.party!==NO_ORIGINAL_TURN&&!originalTurnEligible"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-139.md"
+      ],
+      "meaning": "If lethal damage target is selected party row, clear menu byte and call 32B9F. Bounded selected-party invalidation and round-robin cursor update after committed hit.",
+      "last_review_batch": 139
+    },
+    {
       "entry_address": "0x3238A",
       "entry_kind": "documented-native-entry",
       "ida_function_start": null,
@@ -6606,7 +6721,7 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 480,
+          "line": 516,
           "anchor": "const sequence=resolveStockHitSequence(source,area?this.enemies:[target!]"
         },
         {
@@ -6745,20 +6860,31 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 380,
+          "line": 416,
           "anchor": "chooseNativeStance(stance:OriginalStance"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 819,
+          "line": 855,
           "anchor": "this.partyCursor=(source.slot+1)%5"
+        },
+        {
+          "path": "src/core/battle/OriginalTurnSelection.ts",
+          "line": 35,
+          "anchor": "export function releaseOriginalTurn"
+        },
+        {
+          "path": "src/core/battle/BattleRuntime.ts",
+          "line": 864,
+          "anchor": "this.nativeSelection=releaseOriginalTurn"
         }
       ],
       "evidence": [
-        "docs/MIGRATION-138.md"
+        "docs/MIGRATION-138.md",
+        "docs/MIGRATION-139.md"
       ],
-      "meaning": "Selected-party slot gauge reset, round-robin cursor advance, clear 8B15 latch to FF and menu flag write. Only numerical gauge/cursor subset projected; original menu latch not yet persistent.",
-      "last_review_batch": 138
+      "meaning": "Consumes selected party gauge, advances 8B19 by four modulo 20, writes 8B15 FF, sets 7684=22h. Actual latch and cursor now retained; numerical gauge consumption remains original action owner; menu word and input lifecycle partial.",
+      "last_review_batch": 139
     },
     {
       "entry_address": "0x32C6F",
@@ -7044,7 +7170,7 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 665,
+          "line": 701,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {
@@ -7054,7 +7180,7 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 415,
+          "line": 451,
           "anchor": "const areaRecovery=area&&healing"
         },
         {
@@ -7105,12 +7231,12 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 585,
+          "line": 592,
           "anchor": "scriptedEnemy(includePhase11=false,includePhysical=false):EnemyTurn"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 458,
+          "line": 494,
           "anchor": "private commitPhase15Effects("
         },
         {
@@ -7148,12 +7274,12 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 256,
+          "line": 263,
           "anchor": "const plan=planOriginalBattleReturn("
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 276,
+          "line": 283,
           "anchor": "const completedReturns=new Map<number,ReturnType"
         },
         {
@@ -7163,7 +7289,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 315,
+          "line": 322,
           "anchor": "Original 30D6F delay cannot allocate a path"
         }
       ],
@@ -7230,7 +7356,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 558,
+          "line": 565,
           "anchor": "chooseStance(stance:OriginalStance)"
         }
       ],
@@ -7321,7 +7447,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 258,
+          "line": 293,
           "anchor": "private advanceStatusEffects(){"
         },
         {
@@ -7353,7 +7479,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 267,
+          "line": 302,
           "anchor": "target.gaugeRate=this.baseRates.get(target.key)!;"
         },
         {
@@ -7379,7 +7505,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 278,
+          "line": 313,
           "anchor": "if(e.kind==='gauge-lock')target.gauge=0;"
         },
         {
@@ -7873,15 +7999,26 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 608,
+          "line": 644,
           "anchor": "actEnemy(items:ItemCatalog,phase15?"
+        },
+        {
+          "path": "src/core/battle/OriginalTurnSelection.ts",
+          "line": 43,
+          "anchor": "export function acquireOriginalTurns"
+        },
+        {
+          "path": "src/core/battle/BattleRuntime.ts",
+          "line": 647,
+          "anchor": "*actEnemySteps("
         }
       ],
       "evidence": [
-        "docs/MIGRATION-121.md"
+        "docs/MIGRATION-121.md",
+        "docs/MIGRATION-139.md"
       ],
-      "meaning": "Original enemy decision cluster; reuse prior stock choice and draw trace with explicit phase15 execution",
-      "last_review_batch": 121
+      "meaning": "Enemy latch 8B1E FF acquires first eligible row in original encounter binding order (8ABC table), retains nonzero-phase selection until dispatchable. Existing enemy decision cluster reused, explicit active selection host mode permits enemy action while party awaits input.",
+      "last_review_batch": 139
     },
     {
       "entry_address": "0x35449",
@@ -7898,12 +8035,12 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 439,
+          "line": 446,
           "anchor": "prepareDelay:a=>{"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 634,
+          "line": 670,
           "anchor": "phase15.prepareDelay!(source)"
         }
       ],
@@ -7923,12 +8060,12 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 443,
+          "line": 450,
           "anchor": "prepareRetreat:(a,cursor)=>{"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 811,
+          "line": 847,
           "anchor": "if(this.pending.nativeRetreat)a.nativeExit='retreat';"
         },
         {
@@ -7938,7 +8075,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 262,
+          "line": 269,
           "anchor": "runtime.installExitPath(state,slot,state.enemyAnchor)"
         }
       ],
@@ -7959,7 +8096,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 679,
+          "line": 715,
           "anchor": "const selectedAction={...action,flags:"
         }
       ],
@@ -7968,6 +8105,26 @@
       ],
       "meaning": "Original enemy stock debit, ORC action selection, flag normalization and target service; bounded phase15 commit",
       "last_review_batch": 121
+    },
+    {
+      "entry_address": "0x355F2",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalTurnSelection.ts",
+          "line": 35,
+          "anchor": "export function releaseOriginalTurn"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-139.md"
+      ],
+      "meaning": "Enemy action consumes gauge and clears 8B1E on stock selection. Host releases latch on the corresponding completed action transaction; no additional RNG or stock consumption.",
+      "last_review_batch": 139
     },
     {
       "entry_address": "0x356AB",
@@ -7984,7 +8141,7 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 757,
+          "line": 793,
           "anchor": "private attack(source:RuntimeActor,target:RuntimeActor"
         }
       ],
@@ -8004,7 +8161,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 676,
+          "line": 712,
           "anchor": "const selection=area?undefined:this.selectEnemyTarget(random);"
         },
         {
@@ -9046,8 +9203,29 @@
       "kind": "native direct call verified in local LE pages",
       "callsite": "0x31DF2",
       "evidence": "docs/MIGRATION-138.md"
+    },
+    {
+      "from_entry": "0x3013F",
+      "to_entry": "0x30460",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x3013F",
+      "evidence": "docs/MIGRATION-139.md"
+    },
+    {
+      "from_entry": "0x3013F",
+      "to_entry": "0x352F7",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x30144",
+      "evidence": "docs/MIGRATION-139.md"
+    },
+    {
+      "from_entry": "0x32359",
+      "to_entry": "0x32B9F",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x3236F",
+      "evidence": "docs/MIGRATION-139.md"
     }
   ],
   "full_registry": null,
-  "last_partial_review_batch": 138
+  "last_partial_review_batch": 139
 }

@@ -41,7 +41,7 @@ details{border-top:1px solid var(--line);padding:13px 0;margin-top:16px}summary{
 @media(max-width:520px){main{padding:12px 10px 24px}.brandmark{width:29px;height:29px}.brand strong{font-size:14px}.version{font-size:10px}.combatants{gap:8px}#play-controls{padding:11px}#game-strip{padding:8px 10px}.import-buttons{flex-direction:column;align-items:stretch;width:100%}.file-button{justify-content:center}#toolbar{gap:5px}#toolbar button{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style></head><body><main>
-<header><div class="brand"><div class="brandmark" aria-hidden="true">OT</div><div><strong>OpenTunTown</strong><div class="version">ENGINE ALPHA · BUILD 138</div></div></div><div class="row"><a id="header-project" href="https://github.com/HaoJun0823/OpenTunTown" target="_blank" rel="noopener noreferrer">GitHub</a><button id="developer-toggle" class="quiet" hidden>调试工具</button></div></header>
+<header><div class="brand"><div class="brandmark" aria-hidden="true">OT</div><div><strong>OpenTunTown</strong><div class="version">ENGINE ALPHA · BUILD 139</div></div></div><div class="row"><a id="header-project" href="https://github.com/HaoJun0823/OpenTunTown" target="_blank" rel="noopener noreferrer">GitHub</a><button id="developer-toggle" class="quiet" hidden>调试工具</button></div></header>
 <section id="loader" aria-label="载入游戏">
  <div class="kicker">本地游戏 · 原版资源</div><h1>阿猫阿狗</h1><p class="lede">载入你自己的原版游戏文件，即可进入原标题界面，开始木桶镇的冒险。</p>
  <div class="row import-buttons"><label class="file-button primary">载入游戏 ZIP<input type="file" id="zip" aria-label="载入游戏 ZIP" accept=".zip,application/zip"></label><label class="file-button">选择游戏目录<input type="file" id="folder" aria-label="选择游戏目录" webkitdirectory multiple></label></div>
@@ -62,7 +62,7 @@ details{border-top:1px solid var(--line);padding:13px 0;margin-top:16px}summary{
 <nav class="row" id="toolbar" hidden aria-label="游戏选项">
  <button id="pause">暂停</button><button id="speed">加速演出：关</button><button id="fullscreen">全屏</button><span class="spacer"></span><button id="report">导出问题报告</button><button id="return-title">返回标题</button><button id="replace-install" class="quiet">更换资源</button>
 </nav>
-<section id="audio-strip" hidden aria-label="声音及文字设置"><button id="sound">开启声音</button><label>音量<input id="volume" aria-label="音量" type="range" min="0" max="100" value="62"></label><button id="text-size">文字：标准</button><button id="hit-display" title="选择下一场战斗的原版命中显示方式" disabled>命中：数字</button><span id="audio-status" role="status">等待导入音频</span></section>
+<section id="audio-strip" hidden aria-label="声音及文字设置"><button id="sound">开启声音</button><label>音量<input id="volume" aria-label="音量" type="range" min="0" max="100" value="62"></label><button id="text-size">文字：标准</button><button id="hit-display" title="选择下一场战斗的原版命中显示方式" disabled>命中：数字</button><button id="battle-clock" title="等待：选人时暂停；持续：选人时继续原主扫描与敌方行动（实验）">战斗：等待</button><span id="audio-status" role="status">等待导入音频</span></section>
 <p id="help" hidden>方向键 / WASD 移动，空格交谈，左键点击人物，右键单轴移动。Enter / 空格推进对话，Esc 暂停。动画及等待自动推进。</p>
 <details id="developer" hidden><summary>开发者工具 · 不影响当前游戏</summary><div id="developer-panel">
  <div class="row"><label><input id="manual" type="checkbox"> 手动帧模式</label><button id="boot" disabled>原启动逐帧</button></div>

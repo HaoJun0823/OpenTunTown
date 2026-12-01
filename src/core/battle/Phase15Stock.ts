@@ -154,7 +154,7 @@ export function* iterateOriginalStock(context:Phase15StockContext,action:ActionD
  const currentSlot=nativeCombatSlot(source),caster=actors.find(a=>a.slot===currentSlot);
  if(!caster)throw new Error('Original current combat slot not bound');
  const selectedSide=areaSide??(source.side==='party'?'enemy':'party');
- if(areaSide&&(!area||action.animation!==11||source.side!=='party'||areaSide!=='party'||!(action.flags&0x02000000)))
+ if(areaSide&&(!area||!context.continuousFrames&&(action.animation!==11||source.side!=='party'||areaSide!=='party'||!(action.flags&0x02000000))))
    throw new Error('Original explicit area recovery selector not migrated');
  const targets=area?active.filter(a=>a.side===selectedSide&&!a.nativeExit&&!(a.flags&0x280004)): [target!];
  if(!targets.length)throw new Error('No original phase15 targets');

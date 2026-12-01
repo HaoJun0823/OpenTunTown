@@ -2831,7 +2831,7 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 526,
+          "line": 539,
           "anchor": "p.entityType===undefined?{}:{entityType:p.entityType}"
         }
       ],
@@ -3377,6 +3377,20 @@
       "evidence": [
         "docs/formats/CHNA_OPCODES.md"
       ]
+    },
+    {
+      "entry_address": "0x2006A",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [],
+      "evidence": [
+        "docs/MIGRATION-142.md"
+      ],
+      "meaning": "Raw native call target verified; complete semantics not reviewed.",
+      "last_review_batch": 142
     },
     {
       "entry_address": "0x20154",
@@ -5875,7 +5889,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 232,
+          "line": 233,
           "anchor": "private acquireNativeSelection"
         },
         {
@@ -5985,7 +5999,7 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 257,
+          "line": 258,
           "anchor": "readyActors():ReadyState"
         }
       ],
@@ -6055,7 +6069,7 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 247,
+          "line": 248,
           "anchor": "cycleNativeParty()"
         }
       ],
@@ -6335,15 +6349,26 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 500,
+          "line": 512,
           "anchor": "originalStockMenuEntries(items:ItemCatalog"
+        },
+        {
+          "path": "src/core/battle/OriginalStockPreparation.ts",
+          "line": 27,
+          "anchor": "export function originalStockSourceIds"
+        },
+        {
+          "path": "src/core/battle/OriginalStockPreparation.ts",
+          "line": 17,
+          "anchor": "export function prepareOriginalStockAction"
         }
       ],
       "evidence": [
-        "docs/MIGRATION-141.md"
+        "docs/MIGRATION-141.md",
+        "docs/MIGRATION-142.md"
       ],
-      "meaning": "Shared native stock browser: zero-terminated source IDs, three 50-dword banks initialized to sentinel6; bit80/40 priority, exclude 2000/100/8000 only from remaining entries. Bounded host list projection and six-row panel, modal original input loop partial.",
-      "last_review_batch": 141
+      "meaning": "Shared native classification follows source-list order terminated by 0, free sentinel6, category bits80/40 before excluded bits. Category is distinct from phase13 learned or phase14 carried source mode; bounded host projection retains valid category without exact flag equality.",
+      "last_review_batch": 142
     },
     {
       "entry_address": "0x31878",
@@ -6405,15 +6430,21 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 465,
-          "anchor": "if(originalStockConfirmReason(action.flags,mp))"
+          "line": 450,
+          "anchor": "prepared=native?prepareOriginalStockAction"
+        },
+        {
+          "path": "src/core/battle/OriginalStockPreparation.ts",
+          "line": 17,
+          "anchor": "export function prepareOriginalStockAction"
         }
       ],
       "evidence": [
-        "docs/MIGRATION-141.md"
+        "docs/MIGRATION-141.md",
+        "docs/MIGRATION-142.md"
       ],
-      "meaning": "Confirm original selected ID, prepare ORC action, compare low flags word with MP then require bit31. Menu confirmation and native executor both check same gate; existing bounded numeric/animation owner performs actual consumption.",
-      "last_review_batch": 141
+      "meaning": "319F3..31A18 confirmation uses raw ORC low-word MP threshold and bit31 for either learned or carried row. Prepare action copy only after gate; UI and native executor share predicate.",
+      "last_review_batch": 142
     },
     {
       "entry_address": "0x31AFE",
@@ -6515,12 +6546,12 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 294,
+          "line": 295,
           "anchor": "private advanceStatusEffects(){"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 360,
+          "line": 361,
           "anchor": "advance(limit=1,whilePartySelecting=false):number{"
         },
         {
@@ -6560,7 +6591,7 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 339,
+          "line": 340,
           "anchor": "projectNativeTickRoster(delays:"
         },
         {
@@ -6575,7 +6606,7 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 253,
+          "line": 254,
           "anchor": "private terminalDrainRequired"
         },
         {
@@ -7149,7 +7180,7 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 541,
+          "line": 562,
           "anchor": "const sequence=resolveStockHitSequence(source,area?this.enemies:[target!]"
         },
         {
@@ -7279,6 +7310,40 @@
       "last_review_batch": 117
     },
     {
+      "entry_address": "0x32743",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [],
+      "evidence": [
+        "docs/MIGRATION-142.md"
+      ],
+      "meaning": "Raw native call target verified; complete semantics not reviewed.",
+      "last_review_batch": 142
+    },
+    {
+      "entry_address": "0x32846",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/BattleRuntime.ts",
+          "line": 482,
+          "anchor": "const bag=skill?undefined:debitItem"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-142.md"
+      ],
+      "meaning": "Actual ordinary phase4 target confirmation calls 2006A for marked consumables. Bounded host stages same single debit and commits only after complete action; cancellation has no inventory side effect. Exact earlier original debit timing not migrated.",
+      "last_review_batch": 142
+    },
+    {
       "entry_address": "0x32852",
       "entry_kind": "documented-native-entry",
       "ida_function_start": null,
@@ -7319,6 +7384,51 @@
       "last_review_batch": 140
     },
     {
+      "entry_address": "0x32ABD",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalStockPreparation.ts",
+          "line": 36,
+          "anchor": "export function originalStockGroupAnchor"
+        },
+        {
+          "path": "src/core/battle/Phase15Stock.ts",
+          "line": 156,
+          "anchor": "const selectedSide=areaSide??"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-142.md"
+      ],
+      "meaning": "8B10/8B14 selection marker and action bit28 branch: physical party anchor chooses ABCD; enemy anchor chooses FALL. Host stock group choice projects both sides using native anchor predicate and separate bounded FA row eligibility; full highlight and original mouse state pending.",
+      "last_review_batch": 142
+    },
+    {
+      "entry_address": "0x32B3A",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalStockPreparation.ts",
+          "line": 36,
+          "anchor": "export function originalStockGroupAnchor"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-142.md"
+      ],
+      "meaning": "Original group selection marker pass excludes exit bit21/type3 and, unless action revival bit20, defeated bit2. This is distinct from 332B8 actual hit fanout. Batch142 bounded group selection requires qualified anchor and eligible FA target; full mark/highlight/area revival not migrated.",
+      "last_review_batch": 142
+    },
+    {
       "entry_address": "0x32B9F",
       "entry_kind": "documented-native-entry",
       "ida_function_start": null,
@@ -7328,12 +7438,12 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 417,
+          "line": 418,
           "anchor": "chooseNativeStance(stance:OriginalStance"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 880,
+          "line": 901,
           "anchor": "this.partyCursor=(source.slot+1)%5"
         },
         {
@@ -7343,7 +7453,7 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 889,
+          "line": 910,
           "anchor": "this.nativeSelection=releaseOriginalTurn"
         }
       ],
@@ -7374,16 +7484,22 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 466,
-          "anchor": "if(!area&&!originalStockTargetEligible"
+          "line": 478,
+          "anchor": "if(native&&!area&&!originalStockTargetEligible"
+        },
+        {
+          "path": "src/core/battle/BattleRuntime.ts",
+          "line": 472,
+          "anchor": "const target=(native||statusTarget?roster"
         }
       ],
       "evidence": [
         "docs/MIGRATION-140.md",
-        "docs/MIGRATION-141.md"
+        "docs/MIGRATION-141.md",
+        "docs/MIGRATION-142.md"
       ],
-      "meaning": "Exact local predicate: bit31 required, bit19 forbidden, type3 rejected; defeat bit2 requires action bit20; living self requires action bit29. Native shared stock selection/executor intersect predicate with existing action-support and side restrictions. Dead revival rows now discoverable; GF-only flags and complete target/area modal path partial.",
-      "last_review_batch": 141
+      "meaning": "32BEF local predicate is side-independent: active flag31, exclude bit19 and type3, defeat needs action bit20, living self needs bit29. Batch142 native stock owner permits either side for direct supported shapes, retains existing bound/exit/MP-column checks; raw GF-only eligibility and full phase4 remain partial.",
+      "last_review_batch": 142
     },
     {
       "entry_address": "0x32C6F",
@@ -7466,6 +7582,65 @@
       ],
       "meaning": "Direct target lock ownership and next-phase transition at interval; represented as actual aggregate 10419 count on combat actor bank.",
       "last_review_batch": 128
+    },
+    {
+      "entry_address": "0x32EB1",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/BattleRuntime.ts",
+          "line": 556,
+          "anchor": "const stagedSource=native&&skill?"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-142.md"
+      ],
+      "meaning": "Unmarked phase5 action compares MP with prepared low word, then 32ED6 subtracts before native action body. Host stages debit in numeric profile before FA, preserving subsequent self MP restoration. Native wait/failure/animation boundaries still partial.",
+      "last_review_batch": 142
+    },
+    {
+      "entry_address": "0x32ED6",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/BattleRuntime.ts",
+          "line": 556,
+          "anchor": "const stagedSource=native&&skill?"
+        },
+        {
+          "path": "src/core/battle/BattleRuntime.ts",
+          "line": 588,
+          "anchor": "mpBefore:mp!,mpAfter:source.mp!"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-142.md"
+      ],
+      "meaning": "Subtract selected prepared low-word MP at action preparation, before entering actual action body. Host staged source profile implements debit exactly once; no post-hit overwrite of current MP.",
+      "last_review_batch": 142
+    },
+    {
+      "entry_address": "0x32EDC",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [],
+      "evidence": [
+        "docs/MIGRATION-142.md"
+      ],
+      "meaning": "Raw native call target verified; complete semantics not reviewed.",
+      "last_review_batch": 142
     },
     {
       "entry_address": "0x33091",
@@ -7669,7 +7844,7 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 726,
+          "line": 747,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {
@@ -7679,7 +7854,7 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 452,
+          "line": 457,
           "anchor": "const areaRecovery=area&&healing"
         },
         {
@@ -7740,15 +7915,71 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 500,
+          "line": 512,
           "anchor": "originalStockMenuEntries(items:ItemCatalog"
+        },
+        {
+          "path": "src/core/battle/OriginalStockPreparation.ts",
+          "line": 17,
+          "anchor": "export function prepareOriginalStockAction"
+        },
+        {
+          "path": "src/core/battle/BattleRuntime.ts",
+          "line": 482,
+          "anchor": "const bag=skill?undefined:debitItem"
         }
       ],
       "evidence": [
-        "docs/MIGRATION-141.md"
+        "docs/MIGRATION-141.md",
+        "docs/MIGRATION-142.md"
       ],
-      "meaning": "Original phase14 uses common inventory row and common six-dword cache, clears low action word after confirmation, tracks consumable unless item bit4000. Host shared bag list and existing stock executor; full item flags/phase14 consumption variants partial.",
-      "last_review_batch": 141
+      "meaning": "Phase14 loads common inventory selection cache, reads action via 31133, clears action low word and marks consumable unless item bit4000. Batch142 supports carried rows regardless of tab and retained-item counts; complete modal/phase19/20 animation and real debit timing remain partial.",
+      "last_review_batch": 142
+    },
+    {
+      "entry_address": "0x3356A",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalStockPreparation.ts",
+          "line": 22,
+          "anchor": "flags:skill?action.flags:(action.flags&0xffff0000)"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-142.md"
+      ],
+      "meaning": "After phase14 raw confirmation, clear low action word before execution. Prepared ORC copy has zero MP debit for carried rows; original catalog stays immutable.",
+      "last_review_batch": 142
+    },
+    {
+      "entry_address": "0x33574",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/battle/OriginalStockPreparation.ts",
+          "line": 23,
+          "anchor": "debitItem:!skill&&!(itemFlags&0x4000)"
+        },
+        {
+          "path": "src/core/battle/BattleRuntime.ts",
+          "line": 589,
+          "anchor": "after:count-debitItem"
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-142.md"
+      ],
+      "meaning": "MAPZ bit4000 bypasses 93AA/17179 consumable marker. Native stock owner now retains carried item count when set; actual marker lifecycle and complete animation not implemented.",
+      "last_review_batch": 142
     },
     {
       "entry_address": "0x335B6",
@@ -7780,7 +8011,7 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 519,
+          "line": 532,
           "anchor": "private commitPhase15Effects("
         },
         {
@@ -7991,7 +8222,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 294,
+          "line": 295,
           "anchor": "private advanceStatusEffects(){"
         },
         {
@@ -8023,7 +8254,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 303,
+          "line": 304,
           "anchor": "target.gaugeRate=this.baseRates.get(target.key)!;"
         },
         {
@@ -8049,7 +8280,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 314,
+          "line": 315,
           "anchor": "if(e.kind==='gauge-lock')target.gauge=0;"
         },
         {
@@ -8593,7 +8824,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 669,
+          "line": 690,
           "anchor": "actEnemy(items:ItemCatalog,phase15?"
         },
         {
@@ -8603,7 +8834,7 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 672,
+          "line": 693,
           "anchor": "*actEnemySteps("
         }
       ],
@@ -8634,7 +8865,7 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 695,
+          "line": 716,
           "anchor": "phase15.prepareDelay!(source)"
         }
       ],
@@ -8659,7 +8890,7 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 872,
+          "line": 893,
           "anchor": "if(this.pending.nativeRetreat)a.nativeExit='retreat';"
         },
         {
@@ -8690,7 +8921,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 740,
+          "line": 761,
           "anchor": "const selectedAction={...action,flags:"
         }
       ],
@@ -8735,7 +8966,7 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 818,
+          "line": 839,
           "anchor": "private attack(source:RuntimeActor,target:RuntimeActor"
         }
       ],
@@ -8755,7 +8986,7 @@
       "implementation_refs": [
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 737,
+          "line": 758,
           "anchor": "const selection=area?undefined:this.selectEnemyTarget(random);"
         },
         {
@@ -10006,8 +10237,50 @@
       "kind": "native direct call verified in local LE pages",
       "callsite": "0x33507",
       "evidence": "docs/MIGRATION-141.md"
+    },
+    {
+      "from_entry": "0x334D6",
+      "to_entry": "0x31133",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x33564",
+      "evidence": "docs/MIGRATION-142.md"
+    },
+    {
+      "from_entry": "0x32743",
+      "to_entry": "0x2006A",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x32846",
+      "evidence": "docs/MIGRATION-142.md"
+    },
+    {
+      "from_entry": "0x3285E",
+      "to_entry": "0x32ABD",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x32A62",
+      "evidence": "docs/MIGRATION-142.md"
+    },
+    {
+      "from_entry": "0x32ABD",
+      "to_entry": "0x32B3A",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x32B09",
+      "evidence": "docs/MIGRATION-142.md"
+    },
+    {
+      "from_entry": "0x32ABD",
+      "to_entry": "0x32B3A",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x32B2A",
+      "evidence": "docs/MIGRATION-142.md"
+    },
+    {
+      "from_entry": "0x32E5A",
+      "to_entry": "0x32EDC",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x32E9D",
+      "evidence": "docs/MIGRATION-142.md"
     }
   ],
   "full_registry": null,
-  "last_partial_review_batch": 141
+  "last_partial_review_batch": 142
 }

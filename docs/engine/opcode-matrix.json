@@ -6,7 +6,7 @@
     "native_md5_reported": "6b3f44c0abdf064257c606786e427b8d",
     "audited_at_batch": 113,
     "native_sha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
-    "latest_partial_review_batch": 141
+    "latest_partial_review_batch": 142
   },
   "purpose": "Batch 113 current formal execution-route audit against actual TunTown.EXE tables and Batch112 source. No complete native closure certified.",
   "counts": {
@@ -100,7 +100,8 @@
     "Batch138 adds native post-dispatch phase0 gauge/stance registers, main-scan clock and bounded phase17 confirmation. No full native function or opcode maturity promotion.",
     "Batch139 adds separate original party/enemy selection latches, forward ready-party cycle and opt-in active menu clock over serialized native actions. No full native dispatcher maturity promotion.",
     "Batch140 adds original EXE-driven command menu art/layout, independent menu presentation cursor and physical target rectangle projection over the existing action owner. No full native dispatcher maturity promotion.",
-    "Batch141 native stock classification, six-row cursor caches, indexed list panel, confirm/target predicates and revival discovery. Bounded host menu; original modal phase13/14 stack still partial. No full dispatcher maturity promotion."
+    "Batch141 native stock classification, six-row cursor caches, indexed list panel, confirm/target predicates and revival discovery. Bounded host menu; original modal phase13/14 stack still partial. No full dispatcher maturity promotion.",
+    "Batch142 separates native source list mode, raw MP gate, prepared low word, bit4000 carried retention and staged pre-hit skill debit; both original stock target sides use actual selected anchor/group. Phase4/5/13/14/19/20 complete modal and native timing remain partial; no dispatcher maturity promotion."
   ],
   "entries": [
     {
@@ -1182,7 +1183,7 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 526,
+          "line": 539,
           "anchor": "p.entityType===undefined?{}:{entityType:p.entityType}"
         },
         {
@@ -1845,6 +1846,16 @@
           "path": "src/core/scene/ChnaBattleSession.ts",
           "line": 258,
           "anchor": "confirmStockMenu()"
+        },
+        {
+          "path": "src/core/battle/OriginalStockPreparation.ts",
+          "line": 17,
+          "anchor": "export function prepareOriginalStockAction"
+        },
+        {
+          "path": "src/core/battle/OriginalStockPreparation.ts",
+          "line": 36,
+          "anchor": "export function originalStockGroupAnchor"
         }
       ],
       "native_branches": [],
@@ -1870,7 +1881,8 @@
         "Batch138: post-slot gauge/stance and main-scan clock projected; selected-party latch/menu, full phase17, concurrent actor dispatch and exact DOS clock still partial.",
         "Batch139: persistent selection and bounded menu waiting/active choice modes. Exact outer-loop command scheduling, raw menu cache/selection input, concurrent phase bodies and original timing still partial.",
         "Batch140: original command icon art/layout and bounded ordinary attack pointer picking. Full 8B26/phase4/8/13/14/17 menu lifecycle, original input latches, portrait/area target paths and concurrent phase bodies remain partial.",
-        "Batch141: native stock menu projection and target/confirm predicates; original modal loop, 25ABD drag, raw menu registers, full side/area/revival predicates, bit4000 consume exceptions and original clock remain partial."
+        "Batch141: native stock menu projection and target/confirm predicates; original modal loop, 25ABD drag, raw menu registers, full side/area/revival predicates, bit4000 consume exceptions and original clock remain partial.",
+        "Batch142: native prepared cost/retention and both selected stock sides now tested; complete original phase5 delayed acquisition, phase19/20 carrying choreography, 93AA/17179 markers, exact debit timing, original portrait/hover, raw GF flags and concurrency remain partial."
       ],
       "verification": [
         {
@@ -1898,7 +1910,8 @@
         "docs/validation/stance-138.json",
         "docs/validation/turn-selection-139.json",
         "docs/validation/command-menu-140.json",
-        "docs/validation/stock-menu-141.json"
+        "docs/validation/stock-menu-141.json",
+        "docs/validation/stock-preparation-142.json"
       ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
@@ -4830,7 +4843,7 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 726,
+          "line": 747,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {
@@ -5013,12 +5026,12 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 554,
+          "line": 575,
           "anchor": "if(q.effectCommit){"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 726,
+          "line": 747,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {
@@ -5276,7 +5289,7 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 726,
+          "line": 747,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {
@@ -5535,7 +5548,7 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 726,
+          "line": 747,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {
@@ -5887,7 +5900,7 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 726,
+          "line": 747,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {
@@ -6014,7 +6027,7 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 726,
+          "line": 747,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {
@@ -6610,12 +6623,12 @@
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 554,
+          "line": 575,
           "anchor": "if(q.effectCommit){"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 726,
+          "line": 747,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {

@@ -11,7 +11,7 @@ import {OriginalAudioPlayer} from './OriginalAudioPlayer.js';
 import type {OriginalBattleVisualFrame} from '../core/battle/OriginalBattleView.js';
 import {animationAudioCue} from '../core/scene/OriginalAudio.js';
 
-const BUILD=141;
+const BUILD=142;
 const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const canvas=get<HTMLCanvasElement>('screen'),ctx=canvas.getContext('2d')!;
 const overlay=get('screen-dialogue'),actions=get('actions'),dialogue=get('dialogue'),board=get('battle-board'),
@@ -360,7 +360,7 @@ function render(){
            stock.rows.forEach((r,i)=>{
              const button=document.createElement('button');button.className=stock.cursor.row===i?'primary':'';
              const why=r?.reason==='mp-insufficient'?' · MP不足':r?.reason==='battle-disabled'?' · 战斗不可用':r?.reason?' · 未支持或无有效目标':'';
-             button.textContent=r?r.name+(stock.skill?' · MP '+r.mpCost:' ×'+(r.count??0))+why:'—';
+             button.textContent=r?r.name+(stock.skill?' · MP '+r.mpCost:' ×'+(r.count??0)+(r.itemDebit===0?' · 不消耗':'')+(r.requiredMp?' · 需MP '+r.requiredMp:''))+why:'—';
              button.onclick=()=>perform('原列表行 '+i,()=>b.moveStockMenu({kind:'row',row:i}));rows.append(button);
            });
            const selected=stock.rows[stock.cursor.row];

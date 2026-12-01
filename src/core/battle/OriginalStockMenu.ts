@@ -3,7 +3,7 @@ export type StockTab=0|1|2;
 export const STOCK_MENU_ROWS=6,STOCK_MENU_CAPACITY=50;
 export interface StockMenuEntry{
  id:number;name:string;rawName:number[];description:string;itemFlags:number;
- actionId:number;actionFlags:number;count?:number;mpCost:number;targets:string[];
+ actionId:number;actionFlags:number;count?:number;mpCost:number;requiredMp?:number;itemDebit?:0|1;targets:string[];
  reason?:string;
 }
 export interface StockCursor{offsetBytes:number;row:number}

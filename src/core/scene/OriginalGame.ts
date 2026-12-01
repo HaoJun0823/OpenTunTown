@@ -22,6 +22,7 @@ import {readOriginalScriptRegisters,SM_BASE,SM_LENGTH} from '../save/DosSave.js'
 import {readWorldRecoveryClock} from '../time/WorldRecoveryClock.js';
 import {ChainFont} from '../graphics/ChainFont.js';
 import type {ScreenTextStyle} from '../graphics/ScreenText.js';
+import {originalPcxPath,readOriginalDemoImages,decodeOriginalPcx} from '../graphics/OriginalPcx.js';
 import {MapImageArchive} from '../graphics/MapImageArchive.js';
 import {LskArchive} from '../resource/LskArchive.js';
 import {WaveArchive} from '../resource/WaveArchive.js';
@@ -57,6 +58,7 @@ export class OriginalGameResources{
   readonly rowDisplacement:OriginalRowDisplacement;
   readonly menuSprites?:SpriteArchive;
   private readonly initial:Uint8Array;
+  private readonly demoImages:ReturnType<typeof readOriginalDemoImages>;
   private readonly initialLookupScratch:OriginalLookupScratch;
   private readonly initialInput:OriginalInputRegisters;
   private readonly initialSavedDirection:number;
@@ -72,6 +74,7 @@ export class OriginalGameResources{
     this.files=new Map(files);
     const exe=this.require('TUNTOWN.EXE'),mapz=this.require('MAPZ.EXE'),orc=this.require('ORC.EXE');
     this.initial=readOriginalLeData(exe,SM_BASE,SM_LENGTH);
+    this.demoImages=readOriginalDemoImages(exe);
     this.initialLookupScratch=readOriginalLookupScratch(exe);
     this.initialInput=readOriginalInputRegisters(exe);
     this.initialSavedDirection=new DataView(readOriginalLeData(exe,0x52303,4).buffer).getUint32(0,true);
@@ -117,6 +120,10 @@ export class OriginalGameResources{
   }
   resetDisplayResources(){
     this.mapCache.clear();this.spriteCache.clear();this.frameCache.clear();this.imageCache.clear();
+  }
+  loadPcx(id:number){return decodeOriginalPcx(this.require(originalPcxPath(id)),id);}
+  loadDemoImages(){
+    return this.demoImages.map((e,i)=>({frame:decodeOriginalPcx(this.require(e.path),i),delayTicks:e.delayTicks}));
   }
   loadMovie(id:number){return this.require('V'+String(id).padStart(4,'0')+'.LSK');}
   loadMapImages(id:number){
@@ -328,6 +335,7 @@ export class OriginalGameSession{
     try{
       this.chna=new ChnaWorldSession(this.resources.runtime,this.state,this.resources.chapters,this.script,
         {loadMovie:id=>this.resources.loadMovie(id),loadMapImages:id=>this.resources.loadMapImages(id),
+         loadPcx:id=>this.resources.loadPcx(id),loadDemoImages:()=>this.resources.loadDemoImages(),
          resetDisplayResources:()=>this.resources.resetDisplayResources(),
          ...(this.resources.chainFont?{screenTextStyle:this.resources.initialScreenTextStyle}:{}),
          ...(this.mode==='boot'&&this.startingNewGame&&this.bootIndex<4?{mediaState:this.resources.newGameMedia(),instructionLimit:20000}:{})});

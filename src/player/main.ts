@@ -11,7 +11,7 @@ import {OriginalAudioPlayer} from './OriginalAudioPlayer.js';
 import type {OriginalBattleVisualFrame} from '../core/battle/OriginalBattleView.js';
 import {animationAudioCue} from '../core/scene/OriginalAudio.js';
 
-const BUILD=143;
+const BUILD=144;
 const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const canvas=get<HTMLCanvasElement>('screen'),ctx=canvas.getContext('2d')!;
 const overlay=get('screen-dialogue'),actions=get('actions'),dialogue=get('dialogue'),board=get('battle-board'),
@@ -293,7 +293,7 @@ function render(){
  }else if(e?.kind==='wait'){
    const confirmPanel=!!e.inputInterruptible;
    const panel=layers.some(l=>l.panel);
-   message.push(e.requiresWorldUpdate?'原脚本地图更新':'原计时等待 '+e.ticks+'（逻辑预览节拍）');
+   message.push(e.demo?'原版展示图 '+(e.demo.index+1)+' / '+e.demo.count+' · '+e.ticks+' 原计时单位':e.requiresWorldUpdate?'原脚本地图更新':'原计时等待 '+e.ticks+'（逻辑预览节拍）');
    if(confirmPanel)previewAuto=false;
    updateActions('wait:'+manual+':'+confirmPanel+':'+previewAuto,()=>{
      if(confirmPanel)actionButton(panel?'确认面板':'继续',()=>session!.advance(),true);
@@ -675,6 +675,7 @@ window.addEventListener('keydown',e=>{
 });
 window.addEventListener('keyup',e=>heldKeys.delete(e.key.length===1?e.key.toLowerCase():e.key));
 function atPhase(...phases:OriginalGameSession['phase'][]){return !!session&&phases.includes(session.phase);}
+let demoWaitEvent:object|undefined,demoWaitSteps=0;
 function autoStep(){
  if(!session||busy||paused||failed||document.hidden||session.phase==='menu'||session.phase==='stopped')return;
  if(session.battle?.actionRunning){
@@ -700,6 +701,10 @@ function autoStep(){
    for(let i=0;i<count;i++){
      const q=session.event;
      if(atPhase('menu','stopped')||!(q?.kind==='movie'||q?.kind==='map-image'||q?.kind==='wait'&&!q.inputInterruptible))break;
+     if(q.kind==='wait'&&q.demo){
+       if(demoWaitEvent!==q){demoWaitEvent=q;demoWaitSteps=0;}
+       if(!fast&&++demoWaitSteps<Math.ceil(q.ticks/512*500/60))break;
+     }
      session.advance();audio.dispatch(session.drainAudio());
    }
  }else if(e?.kind==='battle'&&!manual){

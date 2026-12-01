@@ -20,10 +20,11 @@ export class ChnaWorldSession{
   private defeat?:OrdinaryDefeatPlan;
   private movie?:{id:number;decoder:MovieArchive;next:number;end:number;black:boolean};
   private movieImage?:IndexedMovieFrame;
+  private demo?:{images:{frame:IndexedMovieFrame;delayTicks:number}[];next:number};
   private screenLayers:ScreenTextLayer[]=[];
 
   constructor(private readonly runtime:MapwWorldRuntime,private readonly source:MapwWorldState,
-    private readonly chapters:ReadonlyMap<number,ChapterScripts>,script:ScriptState,seed:{player?:ChnaLeadPose;camera?:{x:number;y:number};sweepPhase?:number;packedSweeps?:true;controls?:MapwWorldState['chnaControls'];elapsedSubtick?:number;worldSubtick?:number;paletteEffects?:true;party?:MapwWorldState['chnaParty'];presentation?:MapwWorldState['chnaPresentation'];mediaState?:{mode:number;currentCode:number;acceptedCode:number};loadMovie?:(id:number)=>Uint8Array;loadMapImages?:(id:number)=>MapImageArchive;resetDisplayResources?:()=>void;screenTextStyle?:ScreenTextStyle;instructionLimit?:number}={}){
+    private readonly chapters:ReadonlyMap<number,ChapterScripts>,script:ScriptState,seed:{player?:ChnaLeadPose;camera?:{x:number;y:number};sweepPhase?:number;packedSweeps?:true;controls?:MapwWorldState['chnaControls'];elapsedSubtick?:number;worldSubtick?:number;paletteEffects?:true;party?:MapwWorldState['chnaParty'];presentation?:MapwWorldState['chnaPresentation'];mediaState?:{mode:number;currentCode:number;acceptedCode:number};loadMovie?:(id:number)=>Uint8Array;loadPcx?:(id:number)=>IndexedMovieFrame;loadDemoImages?:()=>{frame:IndexedMovieFrame;delayTicks:number}[];loadMapImages?:(id:number)=>MapImageArchive;resetDisplayResources?:()=>void;screenTextStyle?:ScreenTextStyle;instructionLimit?:number}={}){
     const request=source.pendingScript;if(!request||request.scene!==source.entryId||request.slot<5&&request.cause!=='system'&&request.cause!=='region')
       throw new Error('Original CHNA request required');
     const initial=cloneScriptState(script);
@@ -42,6 +43,21 @@ export class ChnaWorldSession{
       if(this.combatPhase)throw new Error('Original battle restoration must finish before world services');
     };
     const current=()=>this.staged.world.entry(this.staged.entryId);
+    const stillImage=(frame:IndexedMovieFrame,demo=false)=>{
+      requireRestored();
+      const p=this.staged.chnaPalette,present=this.staged.chnaPresentation;
+      if(!p||!present)throw new Error('Original still image palette/presentation seed required');
+      if(present.mapImageIndex!==undefined&&!present.mapImageReleased)throw new Error('Original still image needs map image release');
+      if(frame.indices.length!==64000||frame.palette6.length!==768||frame.palette6.some(v=>v>63))
+        throw new Error('Invalid original still image frame');
+      const colors=Array.from(frame.palette6);
+      // 15EA8 loads 69AE and DAC. Only 6F copies to 6CAE.
+      // Do not overwrite the numbered PCX's unrelated fade reference.
+      this.staged={...this.staged,chnaPalette:{...p,current:colors.slice(),...(demo?{reference:colors.slice()}: {})},
+        chnaPresentation:{...present,mapImageArchive:undefined,mapImageNext:undefined,mapImageIndex:undefined,mapImageReleased:undefined,
+          ...(demo?{frameDelay:5,fadeStep:1}:{})}};
+      this.movie=undefined;this.movieImage=structuredClone(frame);this.screenLayers=[];
+    };
     const service:ChnaWorldService={
       chapterChanged:()=>{this.staged={...this.staged,chnaCaptions:undefined};},
       ...(seed.screenTextStyle?{
@@ -60,6 +76,31 @@ export class ChnaWorldSession{
           const q=projectScreenText(request,p.screenTextStyle??seed.screenTextStyle!);
           this.screenLayers.push(q.layer);
           this.staged={...this.staged,chnaPresentation:{...p,screenTextStyle:q.style}};
+        }
+      }:{}),
+      ...(seed.loadDemoImages?{
+        beginDemoImages:()=>{
+          requireRestored();
+          const images=seed.loadDemoImages!();
+          if(images.length!==21||images.some(i=>!Number.isInteger(i.delayTicks)||i.delayTicks<1||i.delayTicks>65535))
+            throw new Error('Invalid original demo sequence');
+          this.demo={images,next:0};return images.length;
+        },
+        demoImage:index=>{
+          const d=this.demo;
+          if(!d||d.next!==index||index>=d.images.length)throw new Error('Original demo image ownership mismatch');
+          const q=d.images[index];stillImage(q.frame,true);d.next++;
+          return q.delayTicks;
+        },
+        finishDemoImages:()=>{
+          const d=this.demo,p=this.staged.chnaPresentation;
+          if(!d||d.next!==d.images.length||!p||!this.movieImage)throw new Error('Original demo completion mismatch');
+          // 2DAAD clears visible framebuffer then restores saved
+          // palette. This host projects the endpoints of the fade;
+          // intermediate DOS DAC ticks are not yet reproduced.
+          this.movieImage={...this.movieImage,indices:new Uint8Array(64000)};
+          this.staged={...this.staged,chnaPresentation:{...p,fadeStep:5}};
+          this.demo=undefined;
         }
       }:{}),
       ...(seed.loadMovie?{
@@ -149,6 +190,11 @@ export class ChnaWorldSession{
         return {audio};
       },
       command:(op,args,s,rng)=>{
+        if(op===0x72&&seed.loadPcx){
+          stillImage(seed.loadPcx(args[0]));
+          this.history.push({kind:'control',opcode:op,words:args.slice()});
+          return 'Original numbered PCX '+args[0];
+        }
         if(seed.loadMapImages&&[0x50,0x51,0x4a,0x4c].includes(op)){
           requireRestored();
           const p=this.staged.chnaPresentation,palette=this.staged.chnaPalette;

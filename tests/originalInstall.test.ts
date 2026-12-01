@@ -42,6 +42,11 @@ describe('Original installation root isolation',()=>{
     const r=selectOriginalInstall([...entries('a/'),{path:'a/wsk/menu.wsk',value:8},{path:'other/wsk/menu.wsk',value:9}]);
     expect(r.files.filter(f=>f.name==='MENU.WSK').map(f=>f.value)).toEqual([8]);
   });
+  it('selects numbered PCX and demo paths without mixing other roots',()=>{
+    const r=selectOriginalInstall([...entries('a/'),{path:'a/mve/s0012.pcx',value:1},
+      {path:'a/demo/h01.pcx',value:2},{path:'other/mve/s0001.pcx',value:3},{path:'a/mve/wrong.pcx',value:4}]);
+    expect(r.files.filter(f=>f.name.endsWith('.PCX')).map(f=>f.name)).toEqual(['DEMO/H01.PCX','MVE/S0012.PCX']);
+  });
   it('accepts a rootless archive and normalizes case and separators',()=>{
     expect(selectOriginalInstall(entries('')).root).toBe('');
     expect(normalizedInstallPath('chs\\map\\smmap.lsk')).toBe('CHS/MAP/SMMAP.LSK');

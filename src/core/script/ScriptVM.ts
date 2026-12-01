@@ -57,7 +57,7 @@ export type BattleActionRequest='frame-required'|'hit-required'|'cleanup-require
 export type VMEvent =
   | {kind:'dialogue';instruction:DialogueInstruction;text:string;presentation?:{timer?:number;skipPause?:boolean}}
   | {kind:'choice';options:{label:string;target:number}[]}
-  | {kind:'wait';ticks:number;frame?:'draw'|'update';requiresWorldUpdate?:true;inputInterruptible?:true}
+  | {kind:'wait';ticks:number;frame?:'draw'|'update';requiresWorldUpdate?:true;inputInterruptible?:true;demo?:{index:number;count:number}}
   | {kind:'movie';archive:number;start:number;count:number;nextFrame:number;remaining:number}
   | {kind:'map-image';archive:number;start:number;count:number;nextFrame:number;remaining:number}
   | {kind:'battle-action';opcode:number;request:BattleActionRequest}
@@ -71,6 +71,11 @@ export interface ChnaWorldService{
   battleAction?(opcode:number,args:number[]):BattleActionRequest|'advanced';
   resumeBattleAction?(request:BattleActionRequest):BattleActionRequest|'advanced';
   beginMovie?(args:number[]):void;
+  /** 6F owns a finite original EXE-derived image sequence.
+   * A wait is acknowledged by the host, not a field update. */
+  beginDemoImages?():number;
+  demoImage?(index:number):number;
+  finishDemoImages?():void;
   movieFrame?(archive:number,index:number):void;
   movieDialogue?(instruction:DialogueInstruction):boolean;
   drawScreenText?(request:ScreenTextRequest):void;
@@ -418,6 +423,13 @@ export class ScriptVM {
           if(!i.caption)throw new Error('Missing original positioned glyphs');
           this.options.worldService.drawScreenText({opcode:0x5e,x:a,y:b,dialogue:i.caption.text});
           record('Original raw positioned glyphs');continue;
+        }
+        if(opcode===0x6f&&this.options.worldService?.beginDemoImages&&this.options.worldService.demoImage){
+          const count=this.options.worldService.beginDemoImages();
+          integer(count,1,256,'original demo count');
+          const ticks=integer(this.options.worldService.demoImage(0),1,65535,'original demo ticks');
+          record('Original demo sequence '+count+' images');
+          return this.pending={kind:'wait',ticks,demo:{index:0,count}};
         }
         if(opcode===0x57&&this.options.worldService?.beginMovie){
           this.options.worldService.beginMovie(i.operands);
@@ -843,6 +855,15 @@ export class ScriptVM {
     if(this.pending?.kind!=='dialogue'&&this.pending?.kind!=='wait')throw new Error('Not waiting for dialogue or timer advance');
     if(this.pending.kind==='wait'&&this.pending.requiresWorldUpdate)throw new Error('Original live world update continuation not integrated');
     if(this.pending.kind==='dialogue')this.options.worldService?.dialogueAcknowledged?.(this.pending.instruction);
+    if(this.pending.kind==='wait'&&this.pending.demo){
+      const {index,count}=this.pending.demo,service=this.options.worldService;
+      if(!service?.demoImage||!service.finishDemoImages)throw new Error('Original demo owner missing');
+      if(index+1<count){
+        const ticks=integer(service.demoImage(index+1),1,65535,'original demo ticks');
+        return this.pending={kind:'wait',ticks,demo:{index:index+1,count}};
+      }
+      service.finishDemoImages();
+    }
     this.pending=undefined;return this.run();
   }
   /** Only the installed shared service can acknowledge a frame. A

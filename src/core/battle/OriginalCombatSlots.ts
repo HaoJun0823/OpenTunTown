@@ -1,5 +1,6 @@
 import type {BattleActionActor} from './OriginalBattleAction.js';
 import type {RuntimeActor} from './BattleRuntime.js';
+import type {OriginalImpactSlot} from './OriginalImpact.js';
 import type {BattleStatusEffect} from './BattleEffectPool.js';
 
 export interface OriginalCombatSlot{
@@ -11,7 +12,7 @@ export interface OriginalCombatSlot{
  * Registry is identity/type coverage, NOT a full GF/HP/occupancy
  * seed. The appended IDs are unknown; never fabricate an ID. */
 export function originalCombatSlots(records:readonly {field00:number;field08:number}[],
- roster:readonly RuntimeActor[],effects:readonly BattleStatusEffect<string>[]):OriginalCombatSlot[]{
+ roster:readonly RuntimeActor[],effects:readonly BattleStatusEffect<string>[],impacts:readonly OriginalImpactSlot[]=[]):OriginalCombatSlot[]{
  if(records.length<5||records.length+20>200)throw new Error('Original combat live slot capacity exceeded');
  const bank:OriginalCombatSlot[]=records.map((r,slot)=>({slot,id:r.field00,type:r.field08,owner:slot<5?'party':'map'}));
  const bound=new Set<number>();
@@ -30,7 +31,13 @@ export function originalCombatSlots(records:readonly {field00:number;field08:num
       !roster.some(a=>a.key===e.target))throw new Error('Original effect slot registry mismatch');
    used.add(e.poolSlot);
  }
- for(let i=0;i<20;i++)bank.push({slot:records.length+i,type:used.has(i)?7:3,entryFlags:0x80080004,owner:'effect',effectPoolSlot:i});
+ const impactSlots=new Set<number>();
+ for(const a of impacts){
+   if(!Number.isInteger(a.poolSlot)||a.poolSlot<0||a.poolSlot>=20||a.slot!==records.length+a.poolSlot||a.type!==20||
+      used.has(a.poolSlot)||impactSlots.has(a.poolSlot))throw new Error('Original impact slot registry mismatch');
+   impactSlots.add(a.poolSlot);
+ }
+ for(let i=0;i<20;i++)bank.push({slot:records.length+i,type:used.has(i)?7:impactSlots.has(i)?20:3,entryFlags:0x80080004,owner:'effect',effectPoolSlot:i});
  return bank;
 }
 /** Resolve the native first/all ID matches in ascending slot order.
@@ -53,7 +60,7 @@ export function syncOriginalEffectSlots(bank:OriginalCombatSlot[],effects:readon
    throw new Error('Original effect reservation mismatch');
  for(const slot of reserved){
    const used=effects.some(e=>e.poolSlot===slot.effectPoolSlot);
-   if(slot.type===12){if(used)throw new Error('Original effect allocation overlaps active phase12 slot');continue;}
+   if(slot.type===12||slot.type===20){if(used)throw new Error('Original effect allocation overlaps active temporary/impact slot');continue;}
    slot.type=used?7:3;
  }
 }

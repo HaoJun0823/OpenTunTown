@@ -800,7 +800,7 @@ describe('Native CHNA 27 packed map lifecycle',()=>{
    }))};
    const world=rt.seedChna(s,player,{x:0,y:0},3,{packedSweeps:true,controls:{control:4},worldSubtick:0,elapsedSubtick:0,party});
    const chapters=new Map([[1,chapter78([scriptWords??[0x15,0x8000,0x8008,7,returnType,0x27,raw,0x4040]])]]);
-   const resources={runtime:rt,chapters,seedRoom:()=>({world,script:createScriptState()})} as unknown as OriginalGameResources;
+   const resources={runtime:rt,chapters,seedRoom:()=>({world,script:createScriptState()}),newGameMedia:()=>({mode:0,currentCode:0,acceptedCode:55})} as unknown as OriginalGameResources;
    return new OriginalGameSession(resources,'diagnostic',4);
  }
  it('resumes the original next slot after a same-header MAPW instruction reload, without replaying movement or time',()=>{

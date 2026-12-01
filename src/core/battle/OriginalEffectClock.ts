@@ -1,5 +1,5 @@
 import {nativeEffectPhase,type BattleStatusEffect,type BattleStatusEvent,type EffectStats,type NativeEffectRegisters} from './BattleEffectPool.js';
-import {newHitActor,resolveStockHit,settleHit,type HitCounters} from './PhysicalHit.js';
+import {newHitActor,resolveStockHit,settleHit,type HitCounters,type HitResult} from './PhysicalHit.js';
 import type {ActionDefinition} from './BattleCatalog.js';
 import type {OriginalRandom} from './OriginalRandom.js';
 import type {RuntimeActor} from './BattleRuntime.js';
@@ -21,13 +21,15 @@ const order=(a:RuntimeActor)=>a.slot;
  * 13939. It arms a distinct next-phase callback and acquires a
  * target reference, rather than consuming a repeat on this scan.
  * The appended type7 rows follow ordinary combatants in slot order.
- * 2FC56 uses only the shared GF gate, not this timer. Numeric HP
- * display settling remains the bounded existing hit service. */
+ * 2FC56 uses only the shared GF gate, not this timer. The shared
+ * global render pass owns pending HP in continuous mode. */
 export function planOriginalEffectTick(source:readonly RuntimeActor[],existing:readonly BattleStatusEffect<string>[],
  random:OriginalRandom,counters:HitCounters,tick:number,base:(key:string)=>EffectStats,
  pose:(key:string)=>NativeEffectTargetPose|undefined,
  draw:(registers:NativeEffectRegisters)=>{registers:NativeEffectRegisters;frames:AnimationFrame[];sounds:AnimationSound[]},
- partyDirection:number,enemyDirection:number):NativeEffectTickResult{
+ partyDirection:number,enemyDirection:number,
+ onPulse?:(target:RuntimeActor,result:HitResult,action:ActionDefinition,effect:BattleStatusEffect<string>,rng:OriginalRandom,occupied:readonly number[],presentation:{frames:AnimationFrame[];sounds:AnimationSound[]})=>void,
+ beforeSlot?:(poolSlot:number,presentation:{frames:AnimationFrame[];sounds:AnimationSound[]})=>void):NativeEffectTickResult{
  const roster=structuredClone([...source]),effects=structuredClone([...existing]).sort((a,b)=>a.poolSlot-b.poolSlot);
  const events:BattleStatusEvent<string>[]=[],frames:AnimationFrame[]=[],sounds:AnimationSound[]=[];
  let rng=random.fork(),counts={...counters};
@@ -36,6 +38,7 @@ export function planOriginalEffectTick(source:readonly RuntimeActor[],existing:r
    throw new Error('Invalid original type7 pool');
  const expired=new Set<number>();
  for(const e of effects){
+   beforeSlot?.(e.poolSlot,{frames,sounds});
    let r=e.native;if(!r)throw new Error('Original type7 main-scan registers missing');
    const phase=r.phaseWord>>>16,next=nativeEffectPhase(e.kind);
    if(![5,next].includes(phase)||r.locked!==(phase!==5)||!!(r.flags&0x10000000)!==r.locked||!(r.flags&0x80000000)||
@@ -84,11 +87,13 @@ export function planOriginalEffectTick(source:readonly RuntimeActor[],existing:r
      const effectSource=newHitActor({name:'original effect slot',hp:1,maxHp:1,attack:0,defense:0,
        actionId:0,actionParameter:e.actionParameter,effectMask:0,evadeWord:0,gauge:0});
      const action:ActionDefinition={id:1,offset:0,animation:0,basePower:e.power,field04:0,field06:0,
-       flags:0x80000000,field0e:0,field10:0,field14:0};
+       flags:0x80000000,field0e:e.impactAnimation??0,field10:0,field14:0};
      const result=resolveStockHit(effectSource,target,action,rng,counts,{sourceProtected:false,
        targetProtected:!!target.formationBack&&roster.some(a=>a.side===target.side&&eligible(a)&&!a.formationBack)});
-     Object.assign(target,settleHit(result.target));target.flags=(target.flags&~0x10)>>>0;
+     if(target.hpDisplayWord!==undefined)Object.assign(target,result.target);
+     else{Object.assign(target,settleHit(result.target));target.flags=(target.flags&~0x10)>>>0;}
      rng=rng.fork(result.nextCursor);counts={...result.counters};
+     onPulse?.(target,result,action,e,rng,effects.filter(x=>!expired.has(x.poolSlot)).map(x=>x.poolSlot),{frames,sounds});
      events.push({kind:'pulse',tick,poolSlot:e.poolSlot,target:e.target,effectKind:e.kind,remaining:e.remaining,result});
      e.elapsed=0;
    }

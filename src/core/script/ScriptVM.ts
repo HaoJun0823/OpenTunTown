@@ -1,3 +1,5 @@
+import {createOriginalBattleInterlude,type OriginalBattleInterlude} from '../battle/OriginalBattleInterlude.js';
+import {checkOriginalCd,originalMediaBranch,validateOriginalMediaState,type OriginalCdProbe,type OriginalMediaState} from './OriginalCdMedia.js';
 import {OriginalRandom,type RandomDraw} from '../battle/OriginalRandom.js';
 import {insertSkillSlot} from '../battle/SkillSlots.js';
 import {removeEquippedUmbrella} from '../item/ScriptEquipment.js';
@@ -57,11 +59,11 @@ export type BattleActionRequest='frame-required'|'hit-required'|'cleanup-require
 export type VMEvent =
   | {kind:'dialogue';instruction:DialogueInstruction;text:string;presentation?:{timer?:number;skipPause?:boolean}}
   | {kind:'choice';options:{label:string;target:number}[]}
-  | {kind:'wait';ticks:number;frame?:'draw'|'update';requiresWorldUpdate?:true;inputInterruptible?:true}
+  | {kind:'wait';ticks:number;frame?:'draw'|'update';requiresWorldUpdate?:true;inputInterruptible?:true;demo?:{index:number;count:number}}
   | {kind:'movie';archive:number;start:number;count:number;nextFrame:number;remaining:number}
   | {kind:'map-image';archive:number;start:number;count:number;nextFrame:number;remaining:number}
   | {kind:'battle-action';opcode:number;request:BattleActionRequest}
-  | {kind:'battle';encounterId:number;returnScript:number;special:boolean;sceneId?:number}
+  | {kind:'battle';encounterId:number;returnScript:number;special:boolean;sceneId?:number;interlude?:OriginalBattleInterlude}
   | {kind:'end';state:ScriptState;previewOnly?:true;returnMode?:'main-loop'}
   | {kind:'stopped';reason:string};
 export interface ChnaWorldService{
@@ -71,6 +73,11 @@ export interface ChnaWorldService{
   battleAction?(opcode:number,args:number[]):BattleActionRequest|'advanced';
   resumeBattleAction?(request:BattleActionRequest):BattleActionRequest|'advanced';
   beginMovie?(args:number[]):void;
+  /** 6F owns a finite original EXE-derived image sequence.
+   * A wait is acknowledged by the host, not a field update. */
+  beginDemoImages?():number;
+  demoImage?(index:number):number;
+  finishDemoImages?():void;
   movieFrame?(archive:number,index:number):void;
   movieDialogue?(instruction:DialogueInstruction):boolean;
   drawScreenText?(request:ScreenTextRequest):void;
@@ -102,7 +109,8 @@ export interface VMOptions{
   sceneChapter:number;
   instructionLimit?:number;
   worldTime?:{hour:number;minute:number};
-  mediaState?:{mode:number;currentCode:number;acceptedCode:number};
+  mediaState?:OriginalMediaState;
+  cdProbe?:()=>OriginalCdProbe;
   requestWorldUpdates?:true;
   worldService?:ChnaWorldService;
   random?:{stream:Uint8Array;cursor:number};
@@ -123,6 +131,8 @@ export interface VMOptions{
  */
 export class ScriptVM {
   private draft:ScriptState;
+  private media?:OriginalMediaState;
+  get mediaSnapshot(){return this.media?{...this.media}:undefined;}
   private random?:OriginalRandom;
   private readonly randomHistory:RandomDraw[]=[];
   get randomCursor(){return this.random?.cursor;}
@@ -153,6 +163,7 @@ export class ScriptVM {
     start:{chapter:number;kind:'index'|'offset';value:number},
     state:ScriptState,private readonly options:VMOptions){
     this.draft=cloneScriptState(state);this.preview=!!options.previewOnly;
+    if(options.mediaState){validateOriginalMediaState(options.mediaState);this.media={...options.mediaState};}
     if(options.worldTime){integer(options.worldTime.hour,0,0xffffffff,'world hour');integer(options.worldTime.minute,0,0xffffffff,'world minute');}
     if(options.random)this.random=new OriginalRandom(options.random.stream,options.random.cursor);
     if(options.elapsedTaskClock!==undefined){
@@ -419,6 +430,13 @@ export class ScriptVM {
           this.options.worldService.drawScreenText({opcode:0x5e,x:a,y:b,dialogue:i.caption.text});
           record('Original raw positioned glyphs');continue;
         }
+        if(opcode===0x6f&&this.options.worldService?.beginDemoImages&&this.options.worldService.demoImage){
+          const count=this.options.worldService.beginDemoImages();
+          integer(count,1,256,'original demo count');
+          const ticks=integer(this.options.worldService.demoImage(0),1,65535,'original demo ticks');
+          record('Original demo sequence '+count+' images');
+          return this.pending={kind:'wait',ticks,demo:{index:0,count}};
+        }
         if(opcode===0x57&&this.options.worldService?.beginMovie){
           this.options.worldService.beginMovie(i.operands);
           record('Original movie range '+a+'/'+b+'+'+d);
@@ -456,6 +474,14 @@ export class ScriptVM {
             if(!this.sceneDraft){record('Scene context required');return this.stop('Scene context required for opcode 0x'+opcode.toString(16));}
             try{record(this.sceneDraft.execute(opcode,i.operands));}
             catch(e){record(String(e));return this.stop(String(e));}break;
+          }
+          case 0x70:{
+            if(!this.options.worldService||this.verifiedVictoryCommit||this.rehearsalArmed)
+              return this.stop('Original timed battle needs a formal shared world owner');
+            const interlude=createOriginalBattleInterlude(a,b);
+            const encounterId=d,special=i.operands[3]===0x5354,returnScript=i.operands[special?4:3];
+            record('Original timed battle '+encounterId+' · outer countdown '+a+' · callback '+b+' (suspended)');
+            return this.pending={kind:'battle',encounterId,returnScript,special,sceneId:this.options.worldService.sceneId,interlude};
           }
           case 0x1f:{
             const special=b===0x5354,returnScript=special?d:b;
@@ -530,13 +556,21 @@ export class ScriptVM {
             }
             record('Original map/runtime restore not migrated');return this.stop('Opcode 0x25 restoration not migrated');
           }
+          case 0x74:{
+            if(!this.media||!this.options.cdProbe){
+              record('Original CD TOC query requires explicit host owner');return this.stop('Original CD TOC query unavailable');
+            }
+            const q=checkOriginalCd(this.media,a,b,this.options.cdProbe());
+            this.media=q.state;
+            record(q.accepted?'Original CD track count accepted '+a:'Original CD query fallback '+b);
+            if(q.fallback!==undefined)this.jump(q.fallback);
+            break;
+          }
           case 0x75:case 0x76:{
-            const m=this.options.mediaState;
-            if(!m){record('Original media state seed required');return this.stop('Original media state seed required for 0x'+opcode.toString(16));}
-            integer(m.mode,0,255,'media mode');integer(m.currentCode,0,0xffffffff,'media probe code');integer(m.acceptedCode,0,0xffffffff,'accepted media code');
-            if(opcode===0x75){record('Original media mode branch '+m.mode);if(m.mode!==1)this.jump(a);break;}
-            if(m.mode===1&&m.currentCode!==m.acceptedCode){const target=m.acceptedCode===0x37?a:b;record('Original disc mismatch branch '+target);this.jump(target);}
-            else record('Original disc condition fallthrough');
+            if(!this.media){record('Original media state seed required');return this.stop('Original media state seed required for 0x'+opcode.toString(16));}
+            const target=originalMediaBranch(this.media,opcode,i.operands);
+            record(opcode===0x75?'Original media mode branch '+this.media.mode:target===undefined?'Original disc condition fallthrough':'Original disc mismatch branch '+target);
+            if(target!==undefined)this.jump(target);
             break;
           }
           case 0x27:{
@@ -843,6 +877,15 @@ export class ScriptVM {
     if(this.pending?.kind!=='dialogue'&&this.pending?.kind!=='wait')throw new Error('Not waiting for dialogue or timer advance');
     if(this.pending.kind==='wait'&&this.pending.requiresWorldUpdate)throw new Error('Original live world update continuation not integrated');
     if(this.pending.kind==='dialogue')this.options.worldService?.dialogueAcknowledged?.(this.pending.instruction);
+    if(this.pending.kind==='wait'&&this.pending.demo){
+      const {index,count}=this.pending.demo,service=this.options.worldService;
+      if(!service?.demoImage||!service.finishDemoImages)throw new Error('Original demo owner missing');
+      if(index+1<count){
+        const ticks=integer(service.demoImage(index+1),1,65535,'original demo ticks');
+        return this.pending={kind:'wait',ticks,demo:{index:index+1,count}};
+      }
+      service.finishDemoImages();
+    }
     this.pending=undefined;return this.run();
   }
   /** Only the installed shared service can acknowledge a frame. A

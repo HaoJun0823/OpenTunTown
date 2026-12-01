@@ -1,0 +1,912 @@
+{
+  "batch": 134,
+  "baseline": "d57e384410c9e423672f4142070c3ebb0a60ce86",
+  "scope": "Read-only field FE overlays and bounded original-resource battle visual capture/playback. No new numeric battle semantics or full DOS raster equivalence.",
+  "core_tests": 833,
+  "architecture": {
+    "imports": 1084,
+    "violations": 0
+  },
+  "native_registry": {
+    "known_entries": 294,
+    "verified_direct_relations": 115
+  },
+  "opening": {
+    "scope": "Actual pristine new-game opening, FE overlay comparison on six callback boundaries, not DOS differential.",
+    "steps": 3159,
+    "results": [
+      {
+        "step": 3105,
+        "scene": 8,
+        "event": "dialogue",
+        "trace": [
+          {
+            "offset": 10280,
+            "opcode": 28
+          },
+          {
+            "offset": 10286,
+            "opcode": 29
+          }
+        ],
+        "rows": [
+          {
+            "slot": 6,
+            "id": 26,
+            "animation": 32878,
+            "sprite": 745,
+            "base": 13,
+            "layers": [
+              {
+                "frameIndex": 14,
+                "flipX": false,
+                "offsetX": -8,
+                "offsetY": -53
+              }
+            ]
+          }
+        ],
+        "changedPixels": 330
+      },
+      {
+        "step": 3109,
+        "scene": 8,
+        "event": "dialogue",
+        "trace": [
+          {
+            "offset": 10450,
+            "opcode": 28
+          },
+          {
+            "offset": 10456,
+            "opcode": 29
+          }
+        ],
+        "rows": [
+          {
+            "slot": 6,
+            "id": 26,
+            "animation": 32879,
+            "sprite": 745,
+            "base": 13,
+            "layers": [
+              {
+                "frameIndex": 19,
+                "flipX": false,
+                "offsetX": -8,
+                "offsetY": -53
+              }
+            ]
+          }
+        ],
+        "changedPixels": 327
+      },
+      {
+        "step": 3118,
+        "scene": 8,
+        "event": "dialogue",
+        "trace": [
+          {
+            "offset": 10605,
+            "opcode": 86
+          },
+          {
+            "offset": 10609,
+            "opcode": 29
+          }
+        ],
+        "rows": [
+          {
+            "slot": 6,
+            "id": 26,
+            "animation": 110,
+            "sprite": 745,
+            "base": 13,
+            "layers": [
+              {
+                "frameIndex": 15,
+                "flipX": false,
+                "offsetX": -8,
+                "offsetY": -53
+              }
+            ]
+          }
+        ],
+        "changedPixels": 335
+      },
+      {
+        "step": 3119,
+        "scene": 8,
+        "event": "dialogue",
+        "trace": [
+          {
+            "offset": 10671,
+            "opcode": 28
+          },
+          {
+            "offset": 10677,
+            "opcode": 29
+          }
+        ],
+        "rows": [
+          {
+            "slot": 6,
+            "id": 26,
+            "animation": 110,
+            "sprite": 745,
+            "base": 13,
+            "layers": [
+              {
+                "frameIndex": 17,
+                "flipX": false,
+                "offsetX": -8,
+                "offsetY": -53
+              }
+            ]
+          }
+        ],
+        "changedPixels": 330
+      },
+      {
+        "step": 3120,
+        "scene": 8,
+        "event": "dialogue",
+        "trace": [
+          {
+            "offset": 10725,
+            "opcode": 86
+          },
+          {
+            "offset": 10729,
+            "opcode": 53
+          }
+        ],
+        "rows": [
+          {
+            "slot": 6,
+            "id": 26,
+            "animation": 110,
+            "sprite": 745,
+            "base": 13,
+            "layers": [
+              {
+                "frameIndex": 18,
+                "flipX": false,
+                "offsetX": -8,
+                "offsetY": -53
+              }
+            ]
+          }
+        ],
+        "changedPixels": 330
+      },
+      {
+        "step": 3121,
+        "scene": 8,
+        "event": "dialogue",
+        "trace": [
+          {
+            "offset": 10791,
+            "opcode": 86
+          },
+          {
+            "offset": 10795,
+            "opcode": 29
+          }
+        ],
+        "rows": [
+          {
+            "slot": 6,
+            "id": 26,
+            "animation": 110,
+            "sprite": 745,
+            "base": 13,
+            "layers": [
+              {
+                "frameIndex": 17,
+                "flipX": false,
+                "offsetX": -8,
+                "offsetY": -53
+              }
+            ]
+          }
+        ],
+        "changedPixels": 330
+      }
+    ]
+  },
+  "field_overlay_scan": {
+    "scope": "Original bound MAPA GF directions and WSK frame validation; up to 128 unique cursor positions per binding; unsupported prior GF streams explicitly counted. Not an exhaustive runtime or DOS frame differential.",
+    "totals": {
+      "bindings": 381,
+      "overlayRecords": 12,
+      "uniqueOverlayFrames": 7,
+      "blocked": 0,
+      "scenes": 2,
+      "animationIds": 2
+    },
+    "found": [
+      {
+        "scene": 7,
+        "slot": 5,
+        "id": 21,
+        "direction": 6,
+        "spriteId": 8,
+        "frameIndex": 19,
+        "overlay": {
+          "frameIndex": 16,
+          "flipX": true,
+          "offsetX": -12,
+          "offsetY": -55
+        }
+      },
+      {
+        "scene": 7,
+        "slot": 5,
+        "id": 21,
+        "direction": 6,
+        "spriteId": 8,
+        "frameIndex": 19,
+        "overlay": {
+          "frameIndex": 17,
+          "flipX": true,
+          "offsetX": -12,
+          "offsetY": -55
+        }
+      },
+      {
+        "scene": 200,
+        "slot": 32,
+        "id": 234,
+        "direction": 0,
+        "spriteId": 415,
+        "frameIndex": 0,
+        "overlay": {
+          "frameIndex": 6,
+          "flipX": false,
+          "offsetX": -4,
+          "offsetY": -45
+        }
+      },
+      {
+        "scene": 200,
+        "slot": 32,
+        "id": 234,
+        "direction": 0,
+        "spriteId": 415,
+        "frameIndex": 0,
+        "overlay": {
+          "frameIndex": 8,
+          "flipX": false,
+          "offsetX": -4,
+          "offsetY": -45
+        }
+      },
+      {
+        "scene": 200,
+        "slot": 32,
+        "id": 234,
+        "direction": 0,
+        "spriteId": 415,
+        "frameIndex": 1,
+        "overlay": {
+          "frameIndex": 7,
+          "flipX": false,
+          "offsetX": -4,
+          "offsetY": -45
+        }
+      },
+      {
+        "scene": 200,
+        "slot": 32,
+        "id": 234,
+        "direction": 0,
+        "spriteId": 415,
+        "frameIndex": 1,
+        "overlay": {
+          "frameIndex": 9,
+          "flipX": false,
+          "offsetX": -4,
+          "offsetY": -45
+        }
+      },
+      {
+        "scene": 200,
+        "slot": 32,
+        "id": 234,
+        "direction": 0,
+        "spriteId": 415,
+        "frameIndex": 2,
+        "overlay": {
+          "frameIndex": 10,
+          "flipX": false,
+          "offsetX": -4,
+          "offsetY": -45
+        }
+      },
+      {
+        "scene": 200,
+        "slot": 32,
+        "id": 234,
+        "direction": 0,
+        "spriteId": 415,
+        "frameIndex": 2,
+        "overlay": {
+          "frameIndex": 6,
+          "flipX": false,
+          "offsetX": -4,
+          "offsetY": -45
+        }
+      },
+      {
+        "scene": 200,
+        "slot": 32,
+        "id": 234,
+        "direction": 0,
+        "spriteId": 415,
+        "frameIndex": 3,
+        "overlay": {
+          "frameIndex": 7,
+          "flipX": false,
+          "offsetX": -4,
+          "offsetY": -45
+        }
+      },
+      {
+        "scene": 200,
+        "slot": 32,
+        "id": 234,
+        "direction": 0,
+        "spriteId": 415,
+        "frameIndex": 3,
+        "overlay": {
+          "frameIndex": 8,
+          "flipX": false,
+          "offsetX": -4,
+          "offsetY": -45
+        }
+      },
+      {
+        "scene": 200,
+        "slot": 32,
+        "id": 234,
+        "direction": 0,
+        "spriteId": 415,
+        "frameIndex": 4,
+        "overlay": {
+          "frameIndex": 9,
+          "flipX": false,
+          "offsetX": -4,
+          "offsetY": -45
+        }
+      },
+      {
+        "scene": 200,
+        "slot": 32,
+        "id": 234,
+        "direction": 0,
+        "spriteId": 415,
+        "frameIndex": 4,
+        "overlay": {
+          "frameIndex": 10,
+          "flipX": false,
+          "offsetX": -4,
+          "offsetY": -45
+        }
+      }
+    ],
+    "blocked": []
+  },
+  "field_pixel_probes": {
+    "scope": "Original resource, explicit render-probe camera and actual bound GF pose; not natural campaign/DOS reference.",
+    "results": [
+      {
+        "scene": 7,
+        "slot": 5,
+        "animation": 21,
+        "overlays": 1,
+        "changedPixels": 314,
+        "before": "5ef5256373c218b963193f6e5465516e08d997a38e39a344397b251244b460e6",
+        "after": "9fb0e5280b3ee810ee35ee370749b3d5af52343349621ebdd419e6a40dfd33a1"
+      },
+      {
+        "scene": 200,
+        "slot": 32,
+        "animation": 234,
+        "overlays": 2,
+        "changedPixels": 97,
+        "before": "72ba0022267ec68e33853de8fbe346e91815cb54e0a9867093aca44e407b8d4f",
+        "after": "bdd9943b08524385e137c13f5b52cef4ec98529f5aafb56f26d7e52b0172a61e"
+      }
+    ]
+  },
+  "battle": {
+    "entry": {
+      "actors": 25,
+      "camera": {
+        "x": 174,
+        "y": 5
+      },
+      "hash": "71d9370c4d0ad9ad9a649a032bb0cc9cfe75d10a4b13058e5f312ab4bd8fd82b"
+    },
+    "actions": [
+      {
+        "source": "P0",
+        "target": "E1",
+        "frames": 29,
+        "distinctRgba": 25,
+        "moved": true,
+        "visibleEffectRows": 21,
+        "effectSpriteIds": [
+          676,
+          25
+        ],
+        "sounds": 2
+      },
+      {
+        "source": "E1",
+        "target": "P2",
+        "frames": 26,
+        "distinctRgba": 21,
+        "moved": true,
+        "visibleEffectRows": 19,
+        "effectSpriteIds": [
+          691,
+          25
+        ],
+        "sounds": 2
+      },
+      {
+        "source": "P2",
+        "target": "E1",
+        "frames": 25,
+        "distinctRgba": 23,
+        "moved": true,
+        "visibleEffectRows": 19,
+        "effectSpriteIds": [
+          722,
+          25
+        ],
+        "sounds": 2
+      },
+      {
+        "source": "E0",
+        "target": "P0",
+        "frames": 31,
+        "distinctRgba": 29,
+        "moved": true,
+        "visibleEffectRows": 23,
+        "effectSpriteIds": [
+          657,
+          25
+        ],
+        "sounds": 2
+      },
+      {
+        "source": "P0",
+        "target": "E1",
+        "frames": 28,
+        "distinctRgba": 25,
+        "moved": true,
+        "visibleEffectRows": 21,
+        "effectSpriteIds": [
+          676,
+          25
+        ],
+        "sounds": 2
+      },
+      {
+        "source": "P2",
+        "target": "E0",
+        "frames": 24,
+        "distinctRgba": 22,
+        "moved": true,
+        "visibleEffectRows": 19,
+        "effectSpriteIds": [
+          722,
+          25
+        ],
+        "sounds": 2
+      },
+      {
+        "source": "P2",
+        "target": "E0",
+        "frames": 24,
+        "distinctRgba": 22,
+        "moved": true,
+        "visibleEffectRows": 19,
+        "effectSpriteIds": [
+          722,
+          25
+        ],
+        "sounds": 2
+      },
+      {
+        "source": "P0",
+        "target": "E0",
+        "frames": 28,
+        "distinctRgba": 26,
+        "moved": true,
+        "visibleEffectRows": 21,
+        "effectSpriteIds": [
+          676,
+          25
+        ],
+        "sounds": 2
+      },
+      {
+        "source": "E0",
+        "target": "P0",
+        "frames": 30,
+        "distinctRgba": 26,
+        "moved": true,
+        "visibleEffectRows": 23,
+        "effectSpriteIds": [
+          657,
+          25
+        ],
+        "sounds": 2
+      },
+      {
+        "source": "P2",
+        "target": "E0",
+        "frames": 24,
+        "distinctRgba": 21,
+        "moved": true,
+        "visibleEffectRows": 19,
+        "effectSpriteIds": [
+          722,
+          25
+        ],
+        "sounds": 2
+      }
+    ],
+    "frames": 269,
+    "impact_row_occurrences": 204,
+    "sound_events": 20,
+    "stock": {
+      "scope": "Original ORC108 diagnostic skill actions with and without view capture; exact numeric/pose/MAPW state equality. RGBA preview not a DOS oracle.",
+      "results": [
+        {
+          "skill": 192,
+          "target": "P2",
+          "phase": 11,
+          "frames": 17,
+          "distinctRgba": 16,
+          "types": [
+            0,
+            12,
+            20
+          ],
+          "sounds": 1,
+          "fills": 0,
+          "identicalCore": true
+        },
+        {
+          "skill": 293,
+          "target": "FALL",
+          "phase": 11,
+          "frames": 29,
+          "distinctRgba": 29,
+          "types": [
+            0,
+            12,
+            20
+          ],
+          "sounds": 0,
+          "fills": 0,
+          "identicalCore": true
+        },
+        {
+          "skill": 304,
+          "target": "E0",
+          "phase": 11,
+          "frames": 17,
+          "distinctRgba": 16,
+          "types": [
+            0,
+            12,
+            20
+          ],
+          "sounds": 3,
+          "fills": 0,
+          "identicalCore": true
+        },
+        {
+          "skill": 201,
+          "target": "FALL",
+          "phase": 15,
+          "frames": 33,
+          "distinctRgba": 22,
+          "types": [
+            0
+          ],
+          "sounds": 3,
+          "fills": 0,
+          "identicalCore": true
+        }
+      ]
+    }
+  },
+  "natural": {
+    "settlement": {
+      "sceneId": 202,
+      "encounterId": 1,
+      "initialCursor": 0,
+      "outcome": 2,
+      "actions": 10,
+      "rngCursor": 164,
+      "party": [
+        {
+          "sourceSlot": 0,
+          "entityId": 435,
+          "eligible": true,
+          "hp": 12,
+          "maxHp": 19,
+          "growth": {
+            "levelBefore": 1,
+            "levelAfter": 1,
+            "experienceBefore": 0,
+            "experienceAfter": 2,
+            "hpIncrease": 0,
+            "mpIncrease": 0,
+            "attackIncrease": 0,
+            "defenseIncrease": 0,
+            "rateIncrease": 0,
+            "learning": [],
+            "complete": true
+          }
+        },
+        {
+          "sourceSlot": 1,
+          "entityId": 0,
+          "eligible": false,
+          "hp": 21,
+          "maxHp": 21
+        },
+        {
+          "sourceSlot": 2,
+          "entityId": 0,
+          "eligible": false,
+          "hp": 21,
+          "maxHp": 21
+        },
+        {
+          "sourceSlot": 3,
+          "entityId": 0,
+          "eligible": false,
+          "hp": 21,
+          "maxHp": 21
+        },
+        {
+          "sourceSlot": 4,
+          "entityId": 1,
+          "eligible": true,
+          "hp": 19,
+          "maxHp": 21,
+          "growth": {
+            "levelBefore": 1,
+            "levelAfter": 1,
+            "experienceBefore": 0,
+            "experienceAfter": 2,
+            "hpIncrease": 0,
+            "mpIncrease": 0,
+            "attackIncrease": 0,
+            "defenseIncrease": 0,
+            "rateIncrease": 0,
+            "learning": [],
+            "complete": true
+          }
+        }
+      ],
+      "enemyReset": [
+        {
+          "entityId": 465,
+          "sceneEntityIndex": 48,
+          "hpBefore": 0,
+          "hpAfter": 20,
+          "type3OnVictory": true
+        },
+        {
+          "entityId": 466,
+          "sceneEntityIndex": 49,
+          "hpBefore": 0,
+          "hpAfter": 15,
+          "type3OnVictory": true
+        }
+      ],
+      "reward": {
+        "money": 20,
+        "totalExperience": 4,
+        "experiencePerSurvivor": 2,
+        "creativePoints": 3,
+        "survivors": 2
+      },
+      "inventoryAfter": []
+    },
+    "frameClock": {
+      "idleSweeps": 577,
+      "actionSweeps": 259,
+      "preservedSlots": [
+        17,
+        18,
+        19,
+        28,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "exactReplay": true,
+      "restoreMatches": true,
+      "idleOnlyDigest": "227089b824434b85fc2a77aab7989a04be478dcde297a4b826f17e7b848e47a2",
+      "terminalDisplayUpdates": 19,
+      "legacyIdleReferenceSweeps": 558,
+      "continuous": {
+        "idleUpdates": 577,
+        "idleDraws": 469,
+        "actionUpdates": 259,
+        "actionDraws": 828,
+        "sounds": 20
+      }
+    },
+    "continued": {
+      "point": {
+        "scene": 202,
+        "p": {
+          "x": 184,
+          "y": 25
+        },
+        "offset": 24156,
+        "dir": 4,
+        "frame": 1532,
+        "phase": "field"
+      },
+      "party": 1,
+      "follower": {
+        "id": 435,
+        "type": 17,
+        "offset": 20400,
+        "behavior": 381
+      },
+      "enemies": [
+        {
+          "slot": 48,
+          "id": 465,
+          "type": 3
+        },
+        {
+          "slot": 49,
+          "id": 466,
+          "type": 3
+        }
+      ],
+      "money": 520,
+      "clock": {
+        "hour": 11,
+        "minute": 56
+      },
+      "completed": 187,
+      "random": 164
+    },
+    "legacyRenderChecks": [
+      {
+        "stage": "post-victory",
+        "actual": "80a1b3a81f6cd169958fd616bdd6d76e711179a63b4a6ace3690364c330589cb",
+        "expected": "227089b824434b85fc2a77aab7989a04be478dcde297a4b826f17e7b848e47a2",
+        "matched": false
+      },
+      {
+        "stage": "continued-field",
+        "actual": "f8898419a65702b17a3ad3d2dbe59e07ccd0453bd63afdd889cc14fc752c7327",
+        "expected": "6de39ace2685062a2b51a61a68ee4093a1ae4e090372668e1023b3a337beea1c",
+        "matched": false
+      }
+    ]
+  },
+  "browser": {
+    "scope": "Browser-visible local file import, original boot title, new game, normal input/auto clock, diagnostics separation and issue report. Original assets external.",
+    "audioTitle": {
+      "oscillators": 25,
+      "analysers": 1,
+      "nonzeroOutput": true,
+      "originalTrack": 8
+    },
+    "text": {
+      "nativePixelFontSizes": [
+        {
+          "width": 113.99791231732777,
+          "height": 40,
+          "font": 13.000016701461377,
+          "fits": true
+        },
+        {
+          "width": 113.99791231732777,
+          "height": 40,
+          "font": 14.999983298538622,
+          "fits": true
+        },
+        {
+          "width": 113.99791231732777,
+          "height": 40,
+          "font": 11.000016701461377,
+          "fits": true
+        }
+      ],
+      "repoLink": true
+    },
+    "title": {
+      "auto": true,
+      "hash": "164b5c241d6e2358ff9ee04c072636f1994eb91e54ef525bbf93d1b85ec63362",
+      "seconds": 4.31,
+      "debugHidden": true
+    },
+    "newGame": {
+      "originalPanel": "084916bd2831a5962c595ac0abfbce96314544648db961d1011bacf323cf13d4",
+      "dialogueConfirmations": 60,
+      "autoMoviesAndWaits": true
+    },
+    "audioOpening": {
+      "snapshot": {
+        "state": "suspended",
+        "muted": false,
+        "paused": true,
+        "volume": 0.62,
+        "archive": {
+          "wav": 580,
+          "xmi": 99
+        },
+        "track": 2,
+        "playlist": [
+          {
+            "id": 2,
+            "repeats": 255
+          }
+        ],
+        "channels": [],
+        "activeVoices": 19,
+        "counters": {
+          "musicTracks": 10,
+          "notes": 361,
+          "samples": 29,
+          "stops": 8,
+          "dropped": 0
+        },
+        "warnings": []
+      },
+      "webAudioEvidence": {
+        "oscillators": 316,
+        "buffers": 74,
+        "pcmNonzero": 74
+      }
+    },
+    "field": {
+      "scene": 8,
+      "automaticUpdates": true,
+      "pauseStable": true,
+      "frames": 14,
+      "issueReport": true
+    },
+    "diagnostics": {
+      "separate": true,
+      "manualMode": true,
+      "originalRegionRoute": "202 -> 264 -> 201"
+    },
+    "returnTitle": {
+      "hash": "164b5c241d6e2358ff9ee04c072636f1994eb91e54ef525bbf93d1b85ec63362",
+      "mobileNoHorizontalOverflow": true
+    },
+    "pageErrors": [],
+    "networkRequests": []
+  },
+  "limitations": [
+    "Battle visual playback is staged after numeric commit, not a live concurrent native dispatcher. The UI withholds next-action choices until playback completes.",
+    "Actual phase1/11/15 frames rasterized in core probes; browser acceptance covers title/opening/field/audio and not full browser battle playback.",
+    "Native row interleave, full sprite LUT/tint/F5 effects, VGA fill duration, status indicators, native HP HUD and exact DOS timing remain incomplete.",
+    "Opening FE omission verified for scene8 slot6/entity26 and WSK745; identity as user-reported red-haired partner and full DOS visual equivalence not independently confirmed.",
+    "No new DOS differential or full IDA function registry. Vite/client missing and Vitest permission denied; offline core and standalone compilation pass."
+  ]
+}

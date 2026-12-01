@@ -42,6 +42,10 @@ export function scanChna(chapters:ReadonlyMap<number,ChapterScripts>,start:ChnaC
       else if(i.opcode===0x6e){} // original nonreturning stack reset
       else if(i.opcode===0x1f||i.opcode===0x70){
         fall();jump(i.operands.at(-1)!); // victory continuation / loss reference
+        // 30285: 901B=0/1 cannot reach the DEC-to-1 trigger.
+        // A larger countdown may call 901F during combat. This
+        // edge is an over-approximation, not a simulated result.
+        if(i.opcode===0x70&&i.operands[0]>=2)jump(i.operands[1]);
       }else if(i.opcode===0x27){
         if(!sceneChapterForRaw)throw new Error('Scene transition needs original map chapter lookup');
         const scene=sceneChapterForRaw(i.operands[0]);

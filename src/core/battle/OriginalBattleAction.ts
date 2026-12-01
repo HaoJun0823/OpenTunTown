@@ -5,7 +5,12 @@ import {planOriginalMarkedPath} from '../scene/OriginalMarkedPath.js';
 import {originalPoolFree,writeOriginalPathBuffer,freeOriginalPathBuffer,readOriginalPathStep,commitOriginalPathStep,type OriginalPathPool} from '../scene/OriginalPathPool.js';
 import type {RetreatPlan} from './EnemyWithdrawal.js';
 import type {ActionDefinition} from './BattleCatalog.js';
+import {originalImpactEvent,firstOriginalImpactPoolSlot,type OriginalImpactSlot,type OriginalImpactAnchor,type OriginalImpactEvent,type OriginalImpactStep} from './OriginalImpact.js';
+import type {OriginalHitBarInput} from './OriginalBattleHud.js';
+import type {OriginalHitNumberInput} from './OriginalHitNumbers.js';
+import type {OriginalHitPoseEvent} from './OriginalHitReaction.js';
 import type {HitActor,HitCounters,HitResult,PhysicalPreparation} from './PhysicalHit.js';
+import type {OriginalHitDisplayMode,HitDisplayFrame} from './OriginalHitDisplay.js';
 import type {BattleStatusEffect,BattleStatusEvent,EffectStats,NativeEffectRegisters} from './BattleEffectPool.js';
 import {combatSlotMatches,type OriginalCombatSlot} from './OriginalCombatSlots.js';
 import type {ChnaPaletteState} from '../scene/ChnaPalette.js';
@@ -49,12 +54,22 @@ export interface BattleActionActor{
 export interface BattleDelayFrame{
  slot:number;before:number;after:number;
 }
+export type BattleIdlePostHook=(state:BattleActionState,slot:number)=>void;
 export type BattleDelayReturnHook=(state:BattleActionState,slot:number)=>{state:BattleActionState;frames:AnimationFrame[];sounds:AnimationSound[]};
 export interface BattleExitFrame{
  slot:number;from:number;to:number;done:boolean;
  pathSlot?:number;released:boolean;cells:number[];
 }
+/** Original 113B9 home, FAB9 approach/return, and 17179
+ * bit26/27 lifecycle. Only the selected party consumable route
+ * is seeded; enemy item name panels are a separate dependency. */
+export interface OriginalPartyCarry{
+ itemId:number;slot:number;origin:number;approach?:number;bodyPhase:11|15;
+ stage:'approach'|'body'|'return'|'done';
+ frames:{phase:19|20|21;from:number;to:number;nextPhase:number;draws:number}[];
+}
 export interface BattleActionState{
+ partyCarry?:OriginalPartyCarry;
  actors:BattleActionActor[];currentSlot:number;targetSlot:number;
  /** Actual map + five swapped slots + reserved type7 identities.
   * Only the explicitly projected actors own GF and numeric state. */
@@ -71,6 +86,21 @@ export interface BattleActionState{
  tint?:BattleTintRegisters;
  numeric?:BattleActionNumericState;
  nativeEffectClock?:true;
+ nativeHitDisplay?:OriginalHitDisplayMode;
+ nativeHitReactions?:true;
+ hitPoseEvents?:OriginalHitPoseEvent[];
+ /** Read-only projection at the last actual HP display pass. */
+ hitNumberInputs?:OriginalHitNumberInput[];
+ hitBarInputs?:OriginalHitBarInput[];
+ /** Anonymous CEF9=20 / D539.high=18 rows, separately from
+  * combatant numeric profiles. A released row is not a fake ID. */
+ impacts?:OriginalImpactSlot[];
+ impactEvents?:OriginalImpactEvent[];
+ cancelledDelaySlots?:number[];
+ hitDisplayFrames?:HitDisplayFrame[];
+ /** 1C96E fills the 64000-byte VGA aperture. Ordered presentation
+  * requests; no fabricated image composition or frame time. */
+ videoFills?:{slot:number;index:number;bytes:number}[];
  frameUpdates?:number;
  /** Per-main-scan phase16 countdown input/output. Other-actor
   * 2FC56 sweeps never own or advance these 11099 words. */
@@ -100,7 +130,7 @@ const signed=(v:number)=>(v<<16)>>16;
 const dir=(v:number)=>{if(![0,2,4,6].includes(v))throw new Error('Invalid original combat direction');return v;};
 const phase=(a:BattleActionActor)=>a.phaseWord>>>16;
 function setPhase(a:BattleActionActor,n:number){a.phaseWord=((a.phaseWord&65535)|(n<<16))>>>0;}
-function setVariant(a:BattleActionActor,n:number){
+export function setOriginalBattleVariant(a:BattleActionActor,n:number){
  a.variant=n;a.phaseWord=(a.phaseWord&0xffff00ff)>>>0;delete a.cursor;
 }
 /** 33B5D ordinary cleanup write set; target release is separate. */
@@ -150,7 +180,9 @@ export class OriginalBattleActionRuntime{
     }
   }
   const q=this.animations.battleStep(a.animation,a.variant,a.direction,a.frame,
-    {phaseWord:a.phaseWord,movementWord:a.movementWord,tint:s.tint},a.cursor);
+    {phaseWord:a.phaseWord,movementWord:a.movementWord,tint:s.tint,
+      ...(a.savedAnimation?{savedAnimation:a.savedAnimation}:{})},a.cursor,(id,variant)=>
+        (variant===2||variant===7)&&this.animations.isBattleRemap(id)?a.hp<=(a.maxHp>>>2)?7:2:variant);
   const f=q.cursor.frame;
   this.validateFrame(f);
   // 1CA79 replaces the old GF tile displacement, not accumulates
@@ -161,7 +193,18 @@ export class OriginalBattleActionRuntime{
   a.position=this.grid.dataOffset+4*(y*this.grid.width+x);
   a.frame={...f};a.cursor=q.cursor;a.phaseWord=q.battleRegisters!.phaseWord;a.movementWord=q.battleRegisters!.movementWord;
   if(q.battleRegisters!.tint)s.tint=q.battleRegisters!.tint.slice() as BattleTintRegisters;
+  const restored=q.battleRegisters!.restoredAnimation;
+  if(restored!==undefined){
+    const prior=(a.animation|(a.variant<<16))>>>0,savedBefore=a.savedAnimation!;
+    a.animation=restored&65535;a.variant=restored>>>16;
+    a.savedAnimation=0;a.flags=(a.flags&~0x08000000)>>>0;
+    (s.hitPoseEvents??=[]).push({kind:'restore',slot:a.slot,before:prior,after:restored,saved:0,savedBefore,flags:a.flags});
+  }
   a.renderFlags=q.battleRegisters!.renderFlags??0;
+  for(const index of q.battleRegisters!.videoFills??[]){
+    if((s.videoFills?.length??0)>=10000)throw new Error('Original VGA fill journal budget exceeded');
+    (s.videoFills??=[]).push({slot:a.slot,index,bytes:64000});
+  }
   for(const link of q.battleRegisters!.linkedScreen??[]){
     const key=link.axis==='x'?'screenX':'screenY';
     if(!link.copyTarget){a[key]=0;continue;}
@@ -198,6 +241,63 @@ export class OriginalBattleActionRuntime{
   else delete a.cursor;
   this.draw(s,a,frames,sounds);
  }
+ /** 32E7A..32F02: marked party consumable enters phase19,
+  * retains original home 113B9, and resets to movement variant4.
+  * The actual item is debited by the enclosing atomic owner;
+  * 93AA is already cleared for the native party branch. */
+ beginPartyCarry(source:BattleActionState,itemId:number,bodyPhase:11|15):BattleActionState{
+   const s=structuredClone(source),a=this.actor(s);
+   if(s.partyCarry||a.slot>=5||phase(a)!==bodyPhase||!(a.flags&0x10000000)||
+      a.actionBits&0x0c000000||!u16(itemId)||!itemId||itemId===6)
+     throw new Error('Invalid original party consumable preparation');
+   s.partyCarry={itemId,slot:a.slot,origin:a.position,bodyPhase,stage:'approach',frames:[]};
+   a.actionBits=(a.actionBits|0x04000000)>>>0;
+   setPhase(a,19);setOriginalBattleVariant(a,4);
+   return s;
+ }
+ /** One invocation of 33896, 338CE or 33941. Unlike phase1,
+  * these native handlers do not call the 31E42 animation gate.
+  * Reuse 31F61's movement + GF writes rather than teleporting. */
+ partyCarryFrame(source:BattleActionState):PhysicalFrameStep{
+   try{
+     const s=structuredClone(source),a=this.actor(s),c=s.partyCarry;
+     if(!c||c.slot!==a.slot||!(a.actionBits&0x04000000)||
+       !(c.stage==='approach'||c.stage==='return'))
+       throw new Error('Original party consumable carrier not owned');
+     const from=a.position,entry=phase(a),frames:AnimationFrame[]=[],sounds:AnimationSound[]=[];
+     let cleanup=false;
+     if(entry===19&&c.stage==='approach'){
+       // 338AB uses BC39 +/- 0x14 (five tile columns).
+       const x=offsetToTile(this.grid,a.position).x+(a.direction===4?-5:5);
+       if(x<0||x>=this.grid.width)throw new Error('Original consumable approach crosses map row');
+       a.target=relative(a.position,20,a.direction);offsetToTile(this.grid,a.target);
+       c.approach=a.target;setPhase(a,20);
+     }else if(entry===20&&c.stage==='approach'){
+       if(c.approach!==a.target)throw new Error('Original consumable approach target lost');
+       if(a.position!==a.target)this.movement(s,a,frames,sounds);
+       else{
+         // 338E6 draws the idle pose once before the real action.
+         // Player slots skip the enemy 12-frame item name panel.
+         setOriginalBattleVariant(a,2);this.draw(s,a,frames,sounds);
+         setPhase(a,c.bodyPhase);
+         a.actionBits=(a.actionBits|0x08000000)>>>0;c.stage='body';
+       }
+     }else if(entry===21&&c.stage==='return'){
+       a.target=c.origin;
+       if(a.position!==a.target)this.movement(s,a,frames,sounds);
+       else{
+         // 3395F clears special return and consumable bits, writes
+         // ordinary type0, restores formation facing, then 33B3F.
+         a.actionBits=(a.actionBits&0xf3fffffe)>>>0;a.type=0;
+         const row=s.liveSlots?.find(t=>t.slot===a.slot);if(row)row.type=0;
+         a.direction=this.formationDirection(s,a);c.stage='done';cleanup=true;
+       }
+     }else throw new Error('Original party consumable phase mismatch');
+     if(c.frames.length>=4096)throw new Error('Original consumable callback budget exceeded');
+     c.frames.push({phase:entry as 19|20|21,from,to:a.position,nextPhase:cleanup?0:phase(a),draws:frames.length});
+     return {kind:cleanup?'cleanup-required':'advanced',state:s,frames,sounds};
+   }catch(error){return {kind:'blocked',state:source,reason:String(error),frames:[],sounds:[]};}
+ }
  /** The two simple CHNA GF instructions used by action scripts.
   * Selector FFFF is current slot only for 1C; other selectors are
   * first matching map IDs. Unbound row returns the native skip. */
@@ -223,10 +323,10 @@ export class OriginalBattleActionRuntime{
    // Unseeded actionKind0 is retained only for the historical
    // bounded script carrier; actual equipped action1 uses 3/9.
    const variant=a.actionKind===0||a.actionKind===1?(alt?9:3):(alt?(a.actionWord>>>8)&255:a.actionWord&255);
-   setVariant(a,variant);setPhase(a,2);a.type=20;this.draw(s,a,frames,sounds);
+   setOriginalBattleVariant(a,variant);setPhase(a,2);a.type=20;this.draw(s,a,frames,sounds);
  }
  private beginReturn(s:BattleActionState,a:BattleActionActor,mirrorType=false){
-   setVariant(a,4);setPhase(a,3);a.target=a.home;a.type=0;
+   setOriginalBattleVariant(a,4);setPhase(a,3);a.target=a.home;a.type=0;
    const slot=mirrorType?s.liveSlots?.find(t=>t.slot===a.slot):undefined;if(slot)slot.type=0;
  }
  /** 310CB..31132: target-facing approach, measured in native
@@ -243,7 +343,7 @@ export class OriginalBattleActionRuntime{
    const p=offsetToTile(this.grid,t.position),x=p.x+offset/4;
    if(x<0||x>=this.grid.width)throw new Error('Original physical approach crosses map row');
    a.target=(t.position+offset)>>>0;offsetToTile(this.grid,a.target);
-   a.home=a.position;setVariant(a,4);
+   a.home=a.position;setOriginalBattleVariant(a,4);
    if(s.numeric.physical.doubled)a.actionBits=(a.actionBits|0x10000000)>>>0;
    return s;
  }
@@ -272,7 +372,7 @@ export class OriginalBattleActionRuntime{
          if(!gate())return out();
          if(a.position!==a.target){this.movement(s,a,frames,sounds);return out();}
          // 326E9 calls cleanup before the last formation-facing draw.
-         setVariant(a,2);return {kind:'cleanup-required',state:s,frames,sounds};
+         setOriginalBattleVariant(a,2);return {kind:'cleanup-required',state:s,frames,sounds};
        default:throw new Error('Original physical phase not migrated');
      }
    }catch(error){return {kind:'blocked',state:source,reason:String(error),frames:[],sounds:[]};}
@@ -336,6 +436,14 @@ export class OriginalBattleActionRuntime{
     return {kind:'advanced',state:s,frames,sounds};
   }catch(error){return {kind:'blocked',state:source,reason:String(error),frames:[],sounds:[]};}
  }
+ /** Check the original stance GF descriptor before choice commit.
+  * Evaluate a copy; first real draw still belongs to main scan. */
+ validateIdleVariant(source:BattleActionActor){
+   const a=structuredClone(source);
+   const q=this.animations.battleStep(a.animation,a.variant,a.direction,a.frame,
+     {phaseWord:a.phaseWord,movementWord:a.movementWord},a.cursor);
+   this.validateFrame(q.cursor.frame);
+ }
  /** 2FC56: ordered live-slot sweep. It does NOT advance gauges
   * or invoke the full 31C75 phase dispatcher, and must not step the
   * currently executing actor recursively. Phase18 uses 33861.
@@ -366,24 +474,110 @@ export class OriginalBattleActionRuntime{
   const f=q.cursor.frame,r=q.battleRegisters!;
   this.validateFrame(f);
   if(f.spriteId===0||f.offsetX===-999||f.offsetY===-999||f.footprintWidth===999||f.footprintHeight===999||
-     f.tileOffsetX||f.tileOffsetY||r.tint||r.linkedScreen?.length)
+     f.tileOffsetX||f.tileOffsetY||r.tint||r.linkedScreen?.length||r.videoFills?.length)
     throw new Error('Original GF404 unowned inherited geometry');
   a.frame={...f};a.cursor=q.cursor;a.phaseWord=r.phaseWord;a.movementWord=r.movementWord;
   a.flags=((a.flags&0xbfffffff)|q.cursor.flags|(q.cursor.cycleEnd?0x40000000:0))>>>0;a.draws++;
   return {registers:a,frames:[{...f}],sounds:q.sounds};
  }
+ /** 3226D copies target B5F9/BC39/BF59/C279, writes GF word,
+  * relative PC0 and phase18, then directly calls 1C756 (no gate).
+  * Only the verified full initial geometry / zero tile-displacement
+  * subset can use the bounded anonymous register carrier. */
+ screenBase(position:number,camera:{x:number;y:number}){
+  const p=offsetToTile(this.grid,position);
+  return {x:(p.x-camera.x)*8,y:(p.y-camera.y)*8};
+ }
+ seedImpact(poolBase:number,poolSlot:number,animation:number,target:OriginalImpactAnchor,tint?:BattleTintRegisters):OriginalImpactStep{
+  if(!Number.isInteger(poolBase)||poolBase<5||poolBase+20>200||!Number.isInteger(poolSlot)||poolSlot<0||poolSlot>=20||
+     !u16(animation)||!animation||target.screenX===undefined||target.screenY===undefined||
+     ![target.screenX,target.screenY].every(n=>Number.isInteger(n)&&n>= -0x80000000&&n<=0xffffffff))
+    throw new Error('Invalid original phase18 seed registers');
+  dir(target.direction);offsetToTile(this.grid,target.position);
+  const initial:AnimationFrame={spriteId:0,frameWord:0,frameIndex:0,flipX:false,offsetX:-999,offsetY:-999,
+    footprintWidth:999,footprintHeight:999,tileOffsetX:0,tileOffsetY:0};
+  const q=this.animations.battleStep(animation,0,target.direction,initial,{phaseWord:18<<16,movementWord:0,tint});
+  const f=q.cursor.frame,r=q.battleRegisters!;this.validateImpactFrame(f,r,q.commands);
+  const a:OriginalImpactSlot={poolSlot,slot:poolBase+poolSlot,type:20,animation,direction:target.direction,
+    position:target.position,screenX:target.screenX,screenY:target.screenY,phaseWord:r.phaseWord,
+    flags:(0x80080004|q.cursor.flags|(q.cursor.cycleEnd?0x40000000:0))>>>0,
+    movementWord:r.movementWord,renderFlags:r.renderFlags??0,cursor:q.cursor,frame:{...f},draws:1,updates:0};
+  return {impact:a,tint:r.tint,frames:[{...f}],sounds:q.sounds,events:[originalImpactEvent('allocate',a)],
+    fills:(r.videoFills??[]).map(index=>({slot:a.slot,index,bytes:64000}))};
+ }
+ private validateImpactFrame(f:AnimationFrame,r:import('../scene/Animation.js').BattleAnimationRegisters,commands:number[]){
+  this.validateFrame(f);
+  if(!f.spriteId||f.offsetX< -128||f.offsetX>127||f.offsetY< -128||f.offsetY>127||
+     f.footprintWidth<0||f.footprintWidth>255||f.footprintHeight<0||f.footprintHeight>255||
+     f.tileOffsetX||f.tileOffsetY||r.linkedScreen?.length||r.restoredAnimation!==undefined||commands.includes(0xfb))
+    throw new Error('Original phase18 requires unprojected inherited geometry/registers');
+ }
+ /** 33861 clears cycleEnd BEFORE the gate. Even an initial
+  * single-image cycle does not release until a later draw sets bit30.
+  * At release CEF9=3 and the entire D539 word is zero. */
+ advanceImpact(source:OriginalImpactSlot,tint?:BattleTintRegisters):OriginalImpactStep{
+  const a=structuredClone(source);
+  if(a.type!==20||(a.phaseWord>>>16)!==18||!(a.flags&0x80000000)||
+     a.updates>=4096||a.draws>=4096)throw new Error('Invalid original phase18 live row');
+  a.flags=(a.flags&0xbfffffff)>>>0;a.updates++;
+  const g=battleAnimationGate(a.phaseWord);a.phaseWord=g.word;
+  if(!g.ready)return {impact:a,tint,events:[],frames:[],sounds:[],fills:[]};
+  const q=this.animations.battleStep(a.animation,0,a.direction,a.frame,
+    {phaseWord:a.phaseWord,movementWord:a.movementWord,tint},a.cursor);
+  const r=q.battleRegisters!,f=q.cursor.frame;this.validateImpactFrame(f,r,q.commands);
+  a.cursor=q.cursor;a.frame={...f};a.phaseWord=r.phaseWord;a.movementWord=r.movementWord;
+  a.flags=(a.flags|q.cursor.flags|(q.cursor.cycleEnd?0x40000000:0))>>>0;
+  a.renderFlags=r.renderFlags??0;a.draws++;
+  const events=[originalImpactEvent('draw',a)],finished=!!(a.flags&0x40000000);
+  if(finished){a.phaseWord=0;events.push(originalImpactEvent('release',a));}
+  return {impact:finished?undefined:a,tint:r.tint,events,frames:[{...f}],sounds:q.sounds,
+    fills:(r.videoFills??[]).map(index=>({slot:a.slot,index,bytes:64000}))};
+ }
+ /** Mutates only an already cloned action/idle draft. Allocate
+  * against the same pool as type7 and the phase11 type12 row. */
+ allocateImpact(s:BattleActionState,animation:number,sourceSlot:number,target:OriginalImpactAnchor,poolBase:number,reserved:readonly number[],
+   frames:AnimationFrame[],sounds:AnimationSound[]){
+  if(!animation)return;
+  const impacts=s.impacts??(s.impacts=[]),used=[...reserved,...impacts.map(a=>a.poolSlot)];
+  const poolSlot=firstOriginalImpactPoolSlot(used);
+  const q=this.seedImpact(poolBase,poolSlot,animation,target,s.tint);
+  impacts.push(q.impact!);impacts.sort((a,b)=>a.poolSlot-b.poolSlot);
+  const row=s.liveSlots?.find(a=>a.slot===poolBase+poolSlot);
+  if(row){if(row.type!==3||row.owner!=='effect')throw new Error('Original phase18 pool identity mismatch');row.type=20;}
+  q.events[0].sourceSlot=sourceSlot;q.events[0].targetSlot=target.slot;
+  this.acceptImpactStep(s,q,frames,sounds);
+ }
+ private acceptImpactStep(s:BattleActionState,q:OriginalImpactStep,frames:AnimationFrame[],sounds:AnimationSound[]){
+  if(q.tint)s.tint=q.tint;
+  (s.impactEvents??=[]).push(...q.events);
+  (s.videoFills??=[]).push(...q.fills);
+  if(s.impactEvents.length>10000||s.videoFills.length>10000)throw new Error('Original phase18 journal budget exceeded');
+  frames.push(...q.frames);sounds.push(...q.sounds);
+ }
+ /** One actual appended-slot dispatch, allowing interleaved
+  * type7 and phase18 in ascending shared pool order. */
+ sweepImpact(s:BattleActionState,poolSlot:number,frames:AnimationFrame[],sounds:AnimationSound[]){
+  const a=s.impacts?.find(a=>a.poolSlot===poolSlot);if(!a)return;
+  const q=this.advanceImpact(a,s.tint);
+  s.impacts=s.impacts!.filter(x=>x.poolSlot!==poolSlot);
+  if(q.impact){s.impacts.push(q.impact);s.impacts.sort((a,b)=>a.poolSlot-b.poolSlot);}
+  else{
+    const row=s.liveSlots?.find(x=>x.slot===a.slot);
+    if(row){if(row.type!==20)throw new Error('Original phase18 release slot mismatch');row.type=3;}
+  }
+  this.acceptImpactStep(s,q,frames,sounds);
+ }
  /** 35468 / 30DDA: mark exit, save the current map anchor,
-  * reset the running GF variant before the recursive return. */
+  * reset the running GF variant before updating the saved word. */
  prepareExitActor(source:BattleActionActor):BattleActionActor{
   const a=structuredClone(source);
   if(phase(a)!==0||a.targetLocks||a.flags&0x10000000||a.actionBits&0x08000000||a.slot<5||a.type===3||
      a.frame.tileOffsetX||a.frame.tileOffsetY)
     throw new Error('Original exit entry requires unowned enemy at an ordinary anchor');
-  a.flags=(a.flags|0x200000)>>>0;a.home=a.position;setVariant(a,4);return a;
+  a.flags=(a.flags|0x200000)>>>0;a.home=a.position;setOriginalBattleVariant(a,4);return a;
  }
  /** 1C756 then 33D0B/1DCF6/1DCCC/1CD03, using the raw
-  * byte-row remainder of the selected ORC anchor. Multiple
-  * recursive return searches overwrite F479, not old busy bytes. */
+  * byte-row remainder of the selected ORC anchor. Repeated explicit path installs overwrite F479, not old busy bytes. */
  installExitPath(source:BattleActionState,slot:number,anchor:number):{state:BattleActionState;plan:RetreatPlan;frames:AnimationFrame[];sounds:AnimationSound[]}{
   const s=structuredClone(source),a=this.actor(s,slot),frames:AnimationFrame[]=[],sounds:AnimationSound[]=[];
   if(!s.pathPool||!(a.flags&0x200000)||a.slot<5||![0,10].includes(phase(a)))
@@ -437,7 +631,7 @@ export class OriginalBattleActionRuntime{
   const a=structuredClone(source);
   if(phase(a)!==0||a.flags&0x10000000||a.targetLocks||a.actionBits&0x08000000)
     throw new Error('Original delay entry requires unowned idle actor');
-  setVariant(a,4);setPhase(a,16);return a;
+  setOriginalBattleVariant(a,4);setPhase(a,16);return a;
  }
  /** 3362A calls 33B3F then 31E85 after the final draw. The
   * numeric owner handles the 30D6F return at the same scan. */
@@ -446,21 +640,21 @@ export class OriginalBattleActionRuntime{
   if(phase(a)!==16||a.flags&0x10000000||a.targetLocks||a.actionBits&0x08000000)
     throw new Error('Original delay cleanup requires unowned phase16 actor');
   clearOrdinaryReturnRegisters(a);
-  a.direction=dir(enemyDirection);setVariant(a,2);return a;
+  a.direction=dir(enemyDirection);setOriginalBattleVariant(a,2);return a;
  }
  /** 31C75 phase-zero branch calls 31E71 before the global frame
   * pair. Share the gated GF interpreter with 2FC56, but do not
   * mistake an unimplemented nonzero phase for idle. */
  idleFrame(source:BattleActionState,delays:readonly {slot:number;remaining:number}[]=[],
-   onDelayReturn?:BattleDelayReturnHook):BattleActionStep{
+   onDelayReturn?:BattleDelayReturnHook,afterSlot?:BattleIdlePostHook):BattleActionStep{
   if(new Set(delays.map(d=>d.slot)).size!==delays.length||
      delays.some(d=>!Number.isInteger(d.remaining)||d.remaining<1||d.remaining>50||
        !source.actors.some(a=>a.slot===d.slot&&phase(a)===16&&a.type!==3&&(a.flags&0x80000000))))
     return {kind:'blocked',state:source,reason:'Invalid original phase16 countdown bank',frames:[],sounds:[]};
-  return this.sweepAnimationBank(source,undefined,true,delays,onDelayReturn);
+  return this.sweepAnimationBank(source,undefined,true,delays,onDelayReturn,afterSlot);
  }
  private sweepAnimationBank(source:BattleActionState,excluded:number|undefined,idleOnly:boolean,
-   delays:readonly {slot:number;remaining:number}[]=[],onDelayReturn?:BattleDelayReturnHook):BattleActionStep{
+   delays:readonly {slot:number;remaining:number}[]=[],onDelayReturn?:BattleDelayReturnHook,afterSlot?:BattleIdlePostHook):BattleActionStep{
   try{
     let s=structuredClone(source);
     const frames:AnimationFrame[]=[],sounds:AnimationSound[]=[],slots=s.actors.map(a=>a.slot).sort((a,b)=>a-b);
@@ -472,7 +666,7 @@ export class OriginalBattleActionRuntime{
       this.actor(s,a.slot);
       if(idleOnly&&phase(a)===10){
         (s.exitFrames??=[]).push(this.stepExitPath(s,a,frames,sounds));
-        continue;
+        afterSlot?.(s,slot);continue;
       }
       const delayed=idleOnly&&phase(a)===16?delays.find(d=>d.slot===a.slot):undefined;
       if(idleOnly&&phase(a)!==0&&!delayed)throw new Error('Original nonzero phase requires full dispatcher');
@@ -496,6 +690,7 @@ export class OriginalBattleActionRuntime{
         }
       }
       if(phase(a)===18&&a.flags&0x40000000){a.type=3;a.phaseWord=0;}
+      if(idleOnly)afterSlot?.(s,slot);
     }
     return {kind:'advanced',state:s,frames,sounds};
   }catch(error){return {kind:'blocked',state:source,reason:String(error),frames:[],sounds:[]};}
@@ -534,7 +729,7 @@ export class OriginalBattleActionRuntime{
     if(op===0x5a&&!continuation){a.target=relative(a.target,args[0],a.direction);offsetToTile(this.grid,a.target);}
     if(op===0x62&&!continuation){
       a.direction=this.formationDirection(s,a);a.target=relative(a.position,args[0],a.direction);offsetToTile(this.grid,a.target);
-      setVariant(a,1);
+      setOriginalBattleVariant(a,1);
     }
     if(op===0x5b){
       if(continuation?.stage!=='after-hit'){
@@ -563,7 +758,7 @@ export class OriginalBattleActionRuntime{
         }else{
           // 326E9 -> 33B3F: ordinary cleanup only. The native
           // special marker selects phase21 and other side effects.
-          setVariant(a,2);
+          setOriginalBattleVariant(a,2);
           if(a.actionBits&0x08000000||a.flags&0x10000000)
             return request('cleanup-required','after-cleanup');
           // The no-target-lock/no-special branch exits 33B3F

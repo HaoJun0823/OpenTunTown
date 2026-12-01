@@ -149,3 +149,47 @@ ORC108技能/RNG组合，22组分配25效果全释放，
 完整普通phase5、HP显示/死亡/复活、并发调度、
 满槽/占地/终局等仍待迁移；未重跑自然及浏览器。
 详见 MIGRATION-128.md。
+
+
+## Batch 144
+
+转向通关Alpha公共缺口。6F原21项PCX展示及72编号图
+接通既有VM/呈现owner；38原图独立RLE哈希一致、
+原CHNA15真实结尾片段12图/384减色/408等待及6E返回、
+原6F+6E真实21图回归。900核心、1146依赖无违规。
+181P/4D，385原入口/208核验调用；非完整函数数。
+415固定344提交/48战斗/21停止/2预算，621地图头
+322field/295非适用/3停止/1战斗；47固定战斗通过。
+仍未迁移71完整buffer、70特殊战斗、74存档、09屏幕
+寄存器、6F内部渐变及原机时序；自然完整通关未验收。
+详见MIGRATION-144.md。
+
+
+## Batch 145
+
+正式engine field checkpoint JSON v1：完整已提交world/
+script/party/GF/MAPW/path/scratch/camera/RNG/clock/
+header edits/music及host历史。原resource fingerprint、
+checksum、字段/资源校验；无seedRoom或剧情重跑。
+浏览器保存/读取及原标题继续旅程选本地JSON。
+904核心、1158依赖无违规，11实际地图往返、
+52操作对照、23拒绝，47固定战斗通过。
+纠正原74：实际MSCDEX audio TOC轨数检查而非保存
+选择。181P/4D不变，390入口/216核验关系。
+现代仅稳定普通地图边界，非DOS SM/MA、非活动
+脚本/战斗续接。详见MIGRATION-145.md。
+
+
+## Batch 146
+
+74原CD音轨TOC条件的显式no-drive及completed-count
+有界分支，75/76扩展到所有资源-only正式脚本。
+4原74×3条件通过。70保留真实倒计时+callback typed
+request；30285纯DEC/restore2、302AB继承EBX与
+冻结前缀、30343清理契约，graph补nested edge；
+唯一实际600计数ORC9仍blocked，零count两组实际
+各5native扫描对照一致。71尾3byte与persistent buffer
+依赖未闭合。915核心、1161依赖无违规，47固定战斗、
+145存档回归通过。182P/3D，399入口/223核验调用。
+无真实CD、完整70/09/71、DOS差分或完整自然通关。
+详见MIGRATION-146.md。

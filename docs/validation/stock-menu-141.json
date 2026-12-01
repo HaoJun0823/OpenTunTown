@@ -1,0 +1,1250 @@
+{
+  "batch": 141,
+  "baseline": "18161f15c34c2212fe3527a449d44e55bb0fdc89",
+  "scope": "Original stock classification, six-row scroll caches, indexed panel, confirmation and stock target qualification; bounded existing native action owner.",
+  "core_tests": 882,
+  "architecture": {
+    "imports": 1136,
+    "violations": 0
+  },
+  "native_registry": {
+    "entries": 350,
+    "relations": 159
+  },
+  "stockMenu": {
+    "scope": "Original three-category stock cache, six-row scroll, actual EXE/menu/font/GF and explicit supported action consumption; diagnostic learned skills and bag, not natural gameplay or DOS differential.",
+    "results": [
+      {
+        "kind": "skill",
+        "cursor": 5052,
+        "encounter": 108,
+        "rows": 10,
+        "disabled": 4,
+        "frames": 10,
+        "distinct": 10,
+        "scroll": 16,
+        "cacheRetained": true,
+        "target": "E0",
+        "pointer": true,
+        "callbacks": 17,
+        "consumption": 0
+      },
+      {
+        "kind": "skill",
+        "cursor": 5056,
+        "encounter": 108,
+        "rows": 10,
+        "disabled": 4,
+        "frames": 10,
+        "distinct": 10,
+        "scroll": 16,
+        "cacheRetained": true,
+        "target": "E0",
+        "pointer": true,
+        "callbacks": 17,
+        "consumption": 0
+      },
+      {
+        "kind": "skill",
+        "cursor": 5060,
+        "encounter": 108,
+        "rows": 10,
+        "disabled": 4,
+        "frames": 10,
+        "distinct": 10,
+        "scroll": 16,
+        "cacheRetained": true,
+        "target": "E0",
+        "pointer": true,
+        "callbacks": 17,
+        "consumption": 0
+      },
+      {
+        "kind": "skill",
+        "cursor": 5064,
+        "encounter": 108,
+        "rows": 10,
+        "disabled": 4,
+        "frames": 10,
+        "distinct": 10,
+        "scroll": 16,
+        "cacheRetained": true,
+        "target": "E0",
+        "pointer": true,
+        "callbacks": 17,
+        "consumption": 0
+      },
+      {
+        "kind": "item",
+        "cursor": 5052,
+        "encounter": 108,
+        "rows": 7,
+        "disabled": 0,
+        "frames": 7,
+        "distinct": 7,
+        "scroll": 4,
+        "cacheRetained": true,
+        "target": "P2",
+        "pointer": true,
+        "callbacks": 17,
+        "consumption": 1
+      },
+      {
+        "kind": "item",
+        "cursor": 5056,
+        "encounter": 108,
+        "rows": 7,
+        "disabled": 0,
+        "frames": 7,
+        "distinct": 7,
+        "scroll": 4,
+        "cacheRetained": true,
+        "target": "P2",
+        "pointer": true,
+        "callbacks": 17,
+        "consumption": 1
+      },
+      {
+        "kind": "item",
+        "cursor": 5060,
+        "encounter": 108,
+        "rows": 7,
+        "disabled": 0,
+        "frames": 7,
+        "distinct": 7,
+        "scroll": 4,
+        "cacheRetained": true,
+        "target": "P2",
+        "pointer": true,
+        "callbacks": 17,
+        "consumption": 1
+      },
+      {
+        "kind": "item",
+        "cursor": 5064,
+        "encounter": 108,
+        "rows": 7,
+        "disabled": 0,
+        "frames": 7,
+        "distinct": 7,
+        "scroll": 4,
+        "cacheRetained": true,
+        "target": "P2",
+        "pointer": true,
+        "callbacks": 17,
+        "consumption": 1
+      }
+    ],
+    "nonBattleEquipmentRejected": true,
+    "caches": [
+      {
+        "cursor": 5052,
+        "skillSeparate": true,
+        "bagShared": true,
+        "enemyPreserved": true,
+        "callbacks": 51
+      },
+      {
+        "cursor": 5056,
+        "skillSeparate": true,
+        "bagShared": true,
+        "enemyPreserved": true,
+        "callbacks": 17
+      }
+    ],
+    "costCases": [
+      {
+        "id": 8,
+        "actor": "P0",
+        "mp": 10,
+        "callbacks": 39
+      }
+    ],
+    "totals": {
+      "frames": 68,
+      "rows": 68,
+      "disabled": 16,
+      "callbacks": 136,
+      "consumption": 4,
+      "cases": 8,
+      "separateCaches": 2,
+      "costCases": 1,
+      "revivalCases": 6
+    }
+  },
+  "revivals": [
+    {
+      "item": 263,
+      "weakSlot": 0,
+      "encounter": 2,
+      "actions": 16,
+      "ticks": 1077,
+      "outcome": 2,
+      "revival": {
+        "item": 263,
+        "action": 142,
+        "source": {
+          "key": "P2",
+          "id": 1,
+          "sourceSlot": 4,
+          "hp": 54,
+          "maxHp": 65,
+          "flags": 2147483648,
+          "gauge": 999,
+          "eligible": true
+        },
+        "before": {
+          "key": "P0",
+          "id": 435,
+          "sourceSlot": 0,
+          "hp": 0,
+          "maxHp": 19,
+          "flags": 2147483652,
+          "gauge": 0,
+          "eligible": false
+        },
+        "amount": 305,
+        "hp": 19,
+        "random": [
+          {
+            "cursor": 5128,
+            "word": 2341507216,
+            "divisor": 6,
+            "remainder": 4,
+            "nextCursor": 5132
+          }
+        ],
+        "stock": {
+          "itemId": 263,
+          "name": "萬用急救箱",
+          "actionId": 142,
+          "before": 1,
+          "after": 0
+        },
+        "bandageRejected": true,
+        "emptySlotRejected": true,
+        "viaMenu": true
+      }
+    },
+    {
+      "item": 323,
+      "weakSlot": 0,
+      "encounter": 2,
+      "actions": 16,
+      "ticks": 1077,
+      "outcome": 2,
+      "revival": {
+        "item": 323,
+        "action": 45,
+        "source": {
+          "key": "P2",
+          "id": 1,
+          "sourceSlot": 4,
+          "hp": 54,
+          "maxHp": 65,
+          "flags": 2147483648,
+          "gauge": 999,
+          "eligible": true
+        },
+        "before": {
+          "key": "P0",
+          "id": 435,
+          "sourceSlot": 0,
+          "hp": 0,
+          "maxHp": 19,
+          "flags": 2147483652,
+          "gauge": 0,
+          "eligible": false
+        },
+        "amount": 35,
+        "hp": 19,
+        "random": [
+          {
+            "cursor": 5128,
+            "word": 2341507216,
+            "divisor": 6,
+            "remainder": 4,
+            "nextCursor": 5132
+          }
+        ],
+        "stock": {
+          "itemId": 323,
+          "name": "蘋果",
+          "actionId": 45,
+          "before": 1,
+          "after": 0
+        },
+        "bandageRejected": true,
+        "emptySlotRejected": true,
+        "viaMenu": true
+      }
+    },
+    {
+      "item": 325,
+      "weakSlot": 4,
+      "encounter": 2,
+      "actions": 29,
+      "ticks": 1900,
+      "outcome": 2,
+      "revival": {
+        "item": 325,
+        "action": 42,
+        "source": {
+          "key": "P0",
+          "id": 435,
+          "sourceSlot": 0,
+          "hp": 54,
+          "maxHp": 55,
+          "flags": 2147483648,
+          "gauge": 999,
+          "eligible": true
+        },
+        "before": {
+          "key": "P2",
+          "id": 1,
+          "sourceSlot": 4,
+          "hp": 0,
+          "maxHp": 21,
+          "flags": 2147483652,
+          "gauge": 0,
+          "eligible": false
+        },
+        "amount": 105,
+        "hp": 21,
+        "random": [
+          {
+            "cursor": 5136,
+            "word": 80184064,
+            "divisor": 6,
+            "remainder": 4,
+            "nextCursor": 5140
+          }
+        ],
+        "stock": {
+          "itemId": 325,
+          "name": "蛋糕",
+          "actionId": 42,
+          "before": 1,
+          "after": 0
+        },
+        "bandageRejected": true,
+        "emptySlotRejected": true,
+        "viaMenu": true
+      }
+    },
+    {
+      "item": 351,
+      "weakSlot": 0,
+      "encounter": 2,
+      "actions": 16,
+      "ticks": 1077,
+      "outcome": 2,
+      "revival": {
+        "item": 351,
+        "action": 45,
+        "source": {
+          "key": "P2",
+          "id": 1,
+          "sourceSlot": 4,
+          "hp": 54,
+          "maxHp": 65,
+          "flags": 2147483648,
+          "gauge": 999,
+          "eligible": true
+        },
+        "before": {
+          "key": "P0",
+          "id": 435,
+          "sourceSlot": 0,
+          "hp": 0,
+          "maxHp": 19,
+          "flags": 2147483652,
+          "gauge": 0,
+          "eligible": false
+        },
+        "amount": 35,
+        "hp": 19,
+        "random": [
+          {
+            "cursor": 5128,
+            "word": 2341507216,
+            "divisor": 6,
+            "remainder": 4,
+            "nextCursor": 5132
+          }
+        ],
+        "stock": {
+          "itemId": 351,
+          "name": "急救箱",
+          "actionId": 45,
+          "before": 1,
+          "after": 0
+        },
+        "bandageRejected": true,
+        "emptySlotRejected": true,
+        "viaMenu": true
+      }
+    },
+    {
+      "item": 355,
+      "weakSlot": 0,
+      "encounter": 2,
+      "actions": 16,
+      "ticks": 1077,
+      "outcome": 2,
+      "revival": {
+        "item": 355,
+        "action": 45,
+        "source": {
+          "key": "P2",
+          "id": 1,
+          "sourceSlot": 4,
+          "hp": 54,
+          "maxHp": 65,
+          "flags": 2147483648,
+          "gauge": 999,
+          "eligible": true
+        },
+        "before": {
+          "key": "P0",
+          "id": 435,
+          "sourceSlot": 0,
+          "hp": 0,
+          "maxHp": 19,
+          "flags": 2147483652,
+          "gauge": 0,
+          "eligible": false
+        },
+        "amount": 35,
+        "hp": 19,
+        "random": [
+          {
+            "cursor": 5128,
+            "word": 2341507216,
+            "divisor": 6,
+            "remainder": 4,
+            "nextCursor": 5132
+          }
+        ],
+        "stock": {
+          "itemId": 355,
+          "name": "回天聖水",
+          "actionId": 45,
+          "before": 1,
+          "after": 0
+        },
+        "bandageRejected": true,
+        "emptySlotRejected": true,
+        "viaMenu": true
+      }
+    },
+    {
+      "item": 381,
+      "weakSlot": 0,
+      "encounter": 2,
+      "actions": 16,
+      "ticks": 1077,
+      "outcome": 2,
+      "revival": {
+        "item": 381,
+        "action": 45,
+        "source": {
+          "key": "P2",
+          "id": 1,
+          "sourceSlot": 4,
+          "hp": 54,
+          "maxHp": 65,
+          "flags": 2147483648,
+          "gauge": 999,
+          "eligible": true
+        },
+        "before": {
+          "key": "P0",
+          "id": 435,
+          "sourceSlot": 0,
+          "hp": 0,
+          "maxHp": 19,
+          "flags": 2147483652,
+          "gauge": 0,
+          "eligible": false
+        },
+        "amount": 35,
+        "hp": 19,
+        "random": [
+          {
+            "cursor": 5128,
+            "word": 2341507216,
+            "divisor": 6,
+            "remainder": 4,
+            "nextCursor": 5132
+          }
+        ],
+        "stock": {
+          "itemId": 381,
+          "name": "牛奶",
+          "actionId": 45,
+          "before": 1,
+          "after": 0
+        },
+        "bandageRejected": true,
+        "emptySlotRejected": true,
+        "viaMenu": true
+      }
+    }
+  ],
+  "fixed_battles": {
+    "requests": 47,
+    "committed": 47,
+    "phase1": 134,
+    "phase11": 18,
+    "phase15": 5,
+    "other": 0
+  },
+  "resumable": {
+    "scope": "Actual ORC108 staged continuation, sync drain vs one step at a time, full state and all view equality; not concurrent battle scheduler or DOS differential.",
+    "results": [
+      {
+        "intent": {
+          "kind": "attack",
+          "target": "E0"
+        },
+        "mode": "numbers",
+        "phase": 1,
+        "callbacks": 26,
+        "globals": 26,
+        "views": 27,
+        "sounds": 2,
+        "hitCount": 1,
+        "kinds": {
+          "global-frame": 26
+        },
+        "identical": true
+      },
+      {
+        "intent": {
+          "kind": "stock",
+          "id": 192,
+          "target": "P2",
+          "skill": true
+        },
+        "mode": "numbers",
+        "phase": 11,
+        "callbacks": 17,
+        "globals": 16,
+        "views": 17,
+        "sounds": 1,
+        "hitCount": 1,
+        "kinds": {
+          "global-frame": 16,
+          "release": 1
+        },
+        "identical": true
+      },
+      {
+        "intent": {
+          "kind": "stock",
+          "id": 293,
+          "target": "FALL",
+          "skill": true
+        },
+        "mode": "numbers",
+        "phase": 11,
+        "callbacks": 29,
+        "globals": 28,
+        "views": 29,
+        "sounds": 0,
+        "hitCount": 3,
+        "kinds": {
+          "global-frame": 28,
+          "release": 1
+        },
+        "identical": true
+      },
+      {
+        "intent": {
+          "kind": "stock",
+          "id": 304,
+          "target": "E0",
+          "skill": true
+        },
+        "mode": "numbers",
+        "phase": 11,
+        "callbacks": 17,
+        "globals": 16,
+        "views": 17,
+        "sounds": 3,
+        "hitCount": 1,
+        "kinds": {
+          "global-frame": 16,
+          "release": 1
+        },
+        "identical": true
+      },
+      {
+        "intent": {
+          "kind": "stock",
+          "id": 201,
+          "target": "FALL",
+          "skill": true
+        },
+        "mode": "numbers",
+        "phase": 15,
+        "callbacks": 34,
+        "globals": 32,
+        "views": 33,
+        "sounds": 3,
+        "hitCount": 3,
+        "kinds": {
+          "global-frame": 32,
+          "script-continuation": 1,
+          "timer": 1
+        },
+        "identical": true
+      },
+      {
+        "intent": {
+          "kind": "stock",
+          "id": 304,
+          "target": "E0",
+          "skill": true
+        },
+        "mode": "bars",
+        "phase": 11,
+        "callbacks": 17,
+        "globals": 16,
+        "views": 17,
+        "sounds": 3,
+        "hitCount": 1,
+        "kinds": {
+          "global-frame": 16,
+          "release": 1
+        },
+        "identical": true
+      }
+    ],
+    "encounterPrefix": {
+      "actions": 20,
+      "enemyActions": 8,
+      "suspensions": 693,
+      "outcome": 0
+    },
+    "cancelAfterStagedHit": true,
+    "cancelRestart": true,
+    "invalidTargetRollback": true,
+    "lateCallbackRollback": true
+  },
+  "status_effects": {
+    "cases": 27,
+    "completed": 22,
+    "periodic_hits": 24,
+    "impact_allocations": 101,
+    "impact_releases": 96
+  },
+  "browser": {
+    "scope": "Browser-visible local file import, original boot title, new game, normal input/auto clock, diagnostics separation and issue report. Original assets external.",
+    "audioTitle": {
+      "oscillators": 25,
+      "analysers": 1,
+      "nonzeroOutput": true,
+      "originalTrack": 8
+    },
+    "text": {
+      "nativePixelFontSizes": [
+        {
+          "width": 113.99791231732777,
+          "height": 40,
+          "font": 13.000016701461377,
+          "fits": true
+        },
+        {
+          "width": 113.99791231732777,
+          "height": 40,
+          "font": 14.999983298538622,
+          "fits": true
+        },
+        {
+          "width": 113.99791231732777,
+          "height": 40,
+          "font": 11.000016701461377,
+          "fits": true
+        }
+      ],
+      "repoLink": true
+    },
+    "title": {
+      "auto": true,
+      "hash": "164b5c241d6e2358ff9ee04c072636f1994eb91e54ef525bbf93d1b85ec63362",
+      "seconds": 4.61,
+      "debugHidden": true
+    },
+    "newGame": {
+      "originalPanel": "084916bd2831a5962c595ac0abfbce96314544648db961d1011bacf323cf13d4",
+      "dialogueConfirmations": 60,
+      "autoMoviesAndWaits": true
+    },
+    "audioOpening": {
+      "snapshot": {
+        "state": "suspended",
+        "muted": false,
+        "paused": true,
+        "volume": 0.62,
+        "archive": {
+          "wav": 580,
+          "xmi": 99
+        },
+        "track": 2,
+        "playlist": [
+          {
+            "id": 2,
+            "repeats": 255
+          }
+        ],
+        "channels": [],
+        "activeVoices": 6,
+        "counters": {
+          "musicTracks": 10,
+          "notes": 357,
+          "samples": 29,
+          "stops": 8,
+          "dropped": 0
+        },
+        "warnings": []
+      },
+      "webAudioEvidence": {
+        "oscillators": 313,
+        "buffers": 73,
+        "pcmNonzero": 73
+      }
+    },
+    "field": {
+      "scene": 8,
+      "automaticUpdates": true,
+      "pauseStable": true,
+      "frames": 21,
+      "issueReport": true
+    },
+    "hitDisplaySetting": {
+      "default": "numbers",
+      "toggle": "bars",
+      "restored": "numbers"
+    },
+    "battleClock": {
+      "default": "wait",
+      "toggle": "active",
+      "restored": "wait"
+    },
+    "diagnostics": {
+      "separate": true,
+      "manualMode": true,
+      "originalRegionRoute": "202 -> 264 -> 201"
+    },
+    "returnTitle": {
+      "hash": "164b5c241d6e2358ff9ee04c072636f1994eb91e54ef525bbf93d1b85ec63362",
+      "mobileNoHorizontalOverflow": true
+    },
+    "pageErrors": [],
+    "networkRequests": []
+  },
+  "catalog_probe": {
+    "definitions": 531,
+    "nonempty_item_names_and_actions_parse_without_error": true,
+    "blank_names_skipped_by_renderer": true
+  },
+  "test_build_scope": "Numerical fixed/resumable/revival/status/natural runs began before final presentation-only blank-name guard and foreground order fixes. Final core, stock cache/cost probe, exact standalone build and final browser used the final source.",
+  "initial_probe_gap": "An intentionally borrowed skill8 on hero in ORC108 caused explicit GF target-not-bound stop. Replaced fixture with known phase11 stock for scrolling/target comparison, independently verified actual skill8 on follower P0 in ORC2 with positive MP cost. The unsupported borrowed skill case is not claimed fixed.",
+  "limitations": [
+    "Host menu has the original category/scroll/cache subset and palette panel, not a complete native modal phase13/14/4 stack. Cache resets per battle; native cross-battle raw cache persistence, all mouse drag and tutorial calls remain pending.",
+    "Original 32BEF local predicate intersects existing bounded numeric stock support and side restrictions; complete raw GF-only flags, target portrait pass and all area/consumption variants (including item bit4000) remain partial.",
+    "Disabled labels show native MP/battle flags or existing numeric unsupported/no-target; a numerically qualified action can still stop on unimplemented GF/script dependencies. Native item descriptions are shown in accessible host controls, not the complete original bottom-panel font renderer. Empty rows displayed blank, not sentinel6 art.",
+    "Actual menu probes use altered diagnostic party stats/learned skills/bag. Original follower skill8 costs 10 MP; six actual revival item menus complete to victory. Full browser battle UI end-to-end and DOS device/pixel/timing differential are not completed.",
+    "Original active clock remains serialized, no multi-action-body concurrency. Vite/client absent and Vitest permission denied; offline core, standalone build and architecture audit passed. No full IDA export."
+  ],
+  "natural": {
+    "settlement": {
+      "sceneId": 202,
+      "encounterId": 1,
+      "initialCursor": 0,
+      "outcome": 2,
+      "actions": 10,
+      "rngCursor": 164,
+      "party": [
+        {
+          "sourceSlot": 0,
+          "entityId": 435,
+          "eligible": true,
+          "hp": 12,
+          "maxHp": 19,
+          "growth": {
+            "levelBefore": 1,
+            "levelAfter": 1,
+            "experienceBefore": 0,
+            "experienceAfter": 2,
+            "hpIncrease": 0,
+            "mpIncrease": 0,
+            "attackIncrease": 0,
+            "defenseIncrease": 0,
+            "rateIncrease": 0,
+            "learning": [],
+            "complete": true
+          }
+        },
+        {
+          "sourceSlot": 1,
+          "entityId": 0,
+          "eligible": false,
+          "hp": 21,
+          "maxHp": 21
+        },
+        {
+          "sourceSlot": 2,
+          "entityId": 0,
+          "eligible": false,
+          "hp": 21,
+          "maxHp": 21
+        },
+        {
+          "sourceSlot": 3,
+          "entityId": 0,
+          "eligible": false,
+          "hp": 21,
+          "maxHp": 21
+        },
+        {
+          "sourceSlot": 4,
+          "entityId": 1,
+          "eligible": true,
+          "hp": 19,
+          "maxHp": 21,
+          "growth": {
+            "levelBefore": 1,
+            "levelAfter": 1,
+            "experienceBefore": 0,
+            "experienceAfter": 2,
+            "hpIncrease": 0,
+            "mpIncrease": 0,
+            "attackIncrease": 0,
+            "defenseIncrease": 0,
+            "rateIncrease": 0,
+            "learning": [],
+            "complete": true
+          }
+        }
+      ],
+      "enemyReset": [
+        {
+          "entityId": 465,
+          "sceneEntityIndex": 48,
+          "hpBefore": 0,
+          "hpAfter": 20,
+          "type3OnVictory": true
+        },
+        {
+          "entityId": 466,
+          "sceneEntityIndex": 49,
+          "hpBefore": 0,
+          "hpAfter": 15,
+          "type3OnVictory": true
+        }
+      ],
+      "reward": {
+        "money": 20,
+        "totalExperience": 4,
+        "experiencePerSurvivor": 2,
+        "creativePoints": 3,
+        "survivors": 2
+      },
+      "inventoryAfter": []
+    },
+    "continued": {
+      "point": {
+        "scene": 202,
+        "p": {
+          "x": 184,
+          "y": 25
+        },
+        "offset": 24156,
+        "dir": 4,
+        "frame": 1532,
+        "phase": "field"
+      },
+      "party": 1,
+      "follower": {
+        "id": 435,
+        "type": 17,
+        "offset": 20400,
+        "behavior": 381
+      },
+      "enemies": [
+        {
+          "slot": 48,
+          "id": 465,
+          "type": 3
+        },
+        {
+          "slot": 49,
+          "id": 466,
+          "type": 3
+        }
+      ],
+      "money": 520,
+      "clock": {
+        "hour": 11,
+        "minute": 56
+      },
+      "completed": 187,
+      "random": 164
+    },
+    "frameClock": {
+      "idleSweeps": 577,
+      "actionSweeps": 259,
+      "preservedSlots": [
+        17,
+        18,
+        19,
+        28,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "exactReplay": true,
+      "restoreMatches": true,
+      "idleOnlyDigest": "227089b824434b85fc2a77aab7989a04be478dcde297a4b826f17e7b848e47a2",
+      "terminalDisplayUpdates": 19,
+      "legacyIdleReferenceSweeps": 558,
+      "continuous": {
+        "idleUpdates": 577,
+        "idleDraws": 469,
+        "actionUpdates": 259,
+        "actionDraws": 828,
+        "sounds": 20
+      }
+    },
+    "streamActions": [
+      {
+        "callbacks": 28,
+        "views": 29,
+        "sounds": 2
+      },
+      {
+        "callbacks": 25,
+        "views": 26,
+        "sounds": 2
+      },
+      {
+        "callbacks": 24,
+        "views": 25,
+        "sounds": 2
+      },
+      {
+        "callbacks": 30,
+        "views": 31,
+        "sounds": 2
+      },
+      {
+        "callbacks": 27,
+        "views": 28,
+        "sounds": 2
+      },
+      {
+        "callbacks": 23,
+        "views": 24,
+        "sounds": 2
+      },
+      {
+        "callbacks": 23,
+        "views": 24,
+        "sounds": 2
+      },
+      {
+        "callbacks": 27,
+        "views": 28,
+        "sounds": 2
+      },
+      {
+        "callbacks": 29,
+        "views": 30,
+        "sounds": 2
+      },
+      {
+        "callbacks": 23,
+        "views": 24,
+        "sounds": 2
+      }
+    ],
+    "streamTotals": {
+      "callbacks": 259,
+      "views": 269,
+      "sounds": 20
+    },
+    "visualActions": [
+      {
+        "source": "P0",
+        "target": "E1",
+        "frames": 29,
+        "distinctRgba": 25,
+        "moved": true,
+        "visibleEffectRows": 21,
+        "effectSpriteIds": [
+          676,
+          25
+        ],
+        "sounds": 2,
+        "modes": {
+          "normal": 692,
+          "blend": 29,
+          "remap": 4,
+          "tint": 8
+        },
+        "mappedPixels": 33482,
+        "hitGlyphs": 13,
+        "hitFrames": 13,
+        "barGlyphs": 0,
+        "statusGlyphs": 0,
+        "partial": []
+      },
+      {
+        "source": "E1",
+        "target": "P2",
+        "frames": 26,
+        "distinctRgba": 21,
+        "moved": true,
+        "visibleEffectRows": 19,
+        "effectSpriteIds": [
+          691,
+          25
+        ],
+        "sounds": 2,
+        "modes": {
+          "normal": 620,
+          "blend": 26,
+          "tint": 8,
+          "remap": 4
+        },
+        "mappedPixels": 34382,
+        "hitGlyphs": 9,
+        "hitFrames": 9,
+        "barGlyphs": 0,
+        "statusGlyphs": 0,
+        "partial": []
+      },
+      {
+        "source": "P2",
+        "target": "E1",
+        "frames": 25,
+        "distinctRgba": 23,
+        "moved": true,
+        "visibleEffectRows": 19,
+        "effectSpriteIds": [
+          722,
+          25
+        ],
+        "sounds": 2,
+        "modes": {
+          "normal": 596,
+          "blend": 25,
+          "tint": 8,
+          "remap": 4
+        },
+        "mappedPixels": 31409,
+        "hitGlyphs": 8,
+        "hitFrames": 8,
+        "barGlyphs": 0,
+        "statusGlyphs": 0,
+        "partial": []
+      },
+      {
+        "source": "E0",
+        "target": "P0",
+        "frames": 31,
+        "distinctRgba": 29,
+        "moved": true,
+        "visibleEffectRows": 23,
+        "effectSpriteIds": [
+          657,
+          25
+        ],
+        "sounds": 2,
+        "modes": {
+          "normal": 738,
+          "blend": 31,
+          "tint": 8,
+          "remap": 6
+        },
+        "mappedPixels": 37028,
+        "hitGlyphs": 11,
+        "hitFrames": 11,
+        "barGlyphs": 0,
+        "statusGlyphs": 0,
+        "partial": []
+      },
+      {
+        "source": "P0",
+        "target": "E1",
+        "frames": 28,
+        "distinctRgba": 25,
+        "moved": true,
+        "visibleEffectRows": 21,
+        "effectSpriteIds": [
+          676,
+          25
+        ],
+        "sounds": 2,
+        "modes": {
+          "normal": 669,
+          "blend": 28,
+          "tint": 8,
+          "remap": 3
+        },
+        "mappedPixels": 31601,
+        "hitGlyphs": 13,
+        "hitFrames": 13,
+        "barGlyphs": 0,
+        "statusGlyphs": 0,
+        "partial": []
+      },
+      {
+        "source": "P2",
+        "target": "E0",
+        "frames": 24,
+        "distinctRgba": 22,
+        "moved": true,
+        "visibleEffectRows": 19,
+        "effectSpriteIds": [
+          722,
+          25
+        ],
+        "sounds": 2,
+        "modes": {
+          "normal": 564,
+          "blend": 24,
+          "remap": 12,
+          "tint": 8
+        },
+        "mappedPixels": 30874,
+        "hitGlyphs": 8,
+        "hitFrames": 8,
+        "barGlyphs": 0,
+        "statusGlyphs": 0,
+        "partial": []
+      },
+      {
+        "source": "P2",
+        "target": "E0",
+        "frames": 24,
+        "distinctRgba": 22,
+        "moved": true,
+        "visibleEffectRows": 19,
+        "effectSpriteIds": [
+          722,
+          25
+        ],
+        "sounds": 2,
+        "modes": {
+          "normal": 572,
+          "blend": 24,
+          "tint": 8,
+          "remap": 4
+        },
+        "mappedPixels": 29969,
+        "hitGlyphs": 8,
+        "hitFrames": 8,
+        "barGlyphs": 0,
+        "statusGlyphs": 0,
+        "partial": []
+      },
+      {
+        "source": "P0",
+        "target": "E0",
+        "frames": 28,
+        "distinctRgba": 26,
+        "moved": true,
+        "visibleEffectRows": 21,
+        "effectSpriteIds": [
+          676,
+          25
+        ],
+        "sounds": 2,
+        "modes": {
+          "normal": 669,
+          "blend": 28,
+          "tint": 8,
+          "remap": 3
+        },
+        "mappedPixels": 31816,
+        "hitGlyphs": 20,
+        "hitFrames": 20,
+        "barGlyphs": 0,
+        "statusGlyphs": 0,
+        "partial": []
+      },
+      {
+        "source": "E0",
+        "target": "P0",
+        "frames": 30,
+        "distinctRgba": 26,
+        "moved": true,
+        "visibleEffectRows": 23,
+        "effectSpriteIds": [
+          657,
+          25
+        ],
+        "sounds": 2,
+        "modes": {
+          "normal": 714,
+          "blend": 30,
+          "tint": 8,
+          "remap": 6
+        },
+        "mappedPixels": 35695,
+        "hitGlyphs": 11,
+        "hitFrames": 11,
+        "barGlyphs": 0,
+        "statusGlyphs": 0,
+        "partial": []
+      },
+      {
+        "source": "P2",
+        "target": "E0",
+        "frames": 24,
+        "distinctRgba": 21,
+        "moved": true,
+        "visibleEffectRows": 19,
+        "effectSpriteIds": [
+          722,
+          25
+        ],
+        "sounds": 2,
+        "modes": {
+          "normal": 572,
+          "blend": 24,
+          "tint": 8,
+          "remap": 4
+        },
+        "mappedPixels": 30091,
+        "hitGlyphs": 8,
+        "hitFrames": 8,
+        "barGlyphs": 0,
+        "statusGlyphs": 0,
+        "partial": []
+      }
+    ],
+    "legacyRenderChecks": [
+      {
+        "stage": "post-victory",
+        "actual": "80a1b3a81f6cd169958fd616bdd6d76e711179a63b4a6ace3690364c330589cb",
+        "expected": "227089b824434b85fc2a77aab7989a04be478dcde297a4b826f17e7b848e47a2",
+        "matched": false
+      },
+      {
+        "stage": "continued-field",
+        "actual": "f8898419a65702b17a3ad3d2dbe59e07ccd0453bd63afdd889cc14fc752c7327",
+        "expected": "6de39ace2685062a2b51a61a68ee4093a1ae4e090372668e1023b3a337beea1c",
+        "matched": false
+      }
+    ]
+  }
+}

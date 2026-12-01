@@ -114,3 +114,11 @@ npm run audit:architecture
 python tools/audit-native-registry.py "$T/TunTown.EXE"
 npm run build:player -- "$R/player127.html"
 ```
+
+## Batch132 勘误（后续原字节复核）
+
+30D6F在30D88 RET结束，只更新非零暂存GF字；
+30D89为独立五队伍槽反应入口。本文中30D6F
+随机退行/递归描述及对应敌人反应奖励推断已被
+Batch132纠正。原历史验证数据保留，不再作为该
+返回函数的语义裁判；参见 MIGRATION-132.md。

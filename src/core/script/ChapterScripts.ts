@@ -320,7 +320,7 @@ export function inspectScript(chapter:ChapterScripts,start:number,maxInstruction
       case 0x71:count=0;name='Copy framebuffer and load palette';break;
       case 0x72:count=1;name='Load numbered movie image';break;
       case 0x73:count=2;name='Remove actor skill';break;
-      case 0x74:count=2;name='Validate original save selection or jump';break;
+      case 0x74:count=2;name='Validate original CD track count or jump';break;
       case 0x75:count=1;name='Jump on original mode byte';break;
       case 0x76:count=2;name='Conditional original mode return selection';break;
       case 0x70:count=chapter.word(p+6)===0x5354?5:4;name='Enter battle with two extra registers';break;

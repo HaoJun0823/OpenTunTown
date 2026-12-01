@@ -155,7 +155,10 @@ for(const [skill,selector,kind,target] of cases)for(const cursor of [5052,5056,5
           const ev=s.statusEvents.slice(prev.statusEvents.length).find(e=>e.kind==='pulse'&&e.poolSlot===old.poolSlot);
           assert(ev);assert(ev.result);pulses++;
           const a=s.party.concat(s.enemies).find(a=>a.key===next.target);
-          assert.equal(a.hp,ev.result.target.shownHp);
+          assert.equal(a.hp,ev.result.target.hp);
+          assert.equal(a.shownHp,ev.result.target.shownHp);
+          assert.equal(a.hpDisplayWord,1<<16);
+          assert(a.flags&8);
           const draws=ev.result.random;for(const d of draws)assert.deepEqual(d,new OriginalRandom(randomStream,d.cursor).draw(d.divisor));
         }
         if(phase===23)assert.equal(s.party.concat(s.enemies).find(a=>a.key===next.target).gauge,0);

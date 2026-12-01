@@ -26,6 +26,8 @@ export function nativeEffectLocks<K extends number|string>(effects:readonly Batt
 export interface BattleStatusEffect<K extends string|number=string>{
  poolSlot:number;target:K;kind:'periodic-hit'|'slow'|'attack-reduce'|'gauge-lock'|'evade-boost'|'haste';
  remaining:number;interval:number;elapsed:number;power:number;actionParameter:number;
+ /** 35CBE copies 14F19.high for later phase22 impacts. */
+ impactAnimation?:number;
  native?:NativeEffectRegisters;
 }
 export type BattleStatusEvent<K extends string|number=string>=

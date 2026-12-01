@@ -1,13 +1,24 @@
 import type {BattleEntryGeometry,BattleEvacuationReturn,EvacuatedActor} from '../battle/BattleEntryGeometry.js';
-import {BattleRuntime,alive,type BattleAction,type EnemyTurn,type BattlePartyInput,type NativeDelayUpdate,type NativeExitUpdate} from '../battle/BattleRuntime.js';
+import {BattleRuntime,alive,type BattleAction,type EnemyTurn,type BattlePartyInput,type NativeDelayUpdate,type NativeExitUpdate,type RuntimeActor} from '../battle/BattleRuntime.js';
 import type {BattleCatalog,EncounterDefinition} from '../battle/BattleCatalog.js';
 import type {ChapterScripts} from '../script/ChapterScripts.js';
-import {nativeCombatSlot,rebindOriginalIdleActor,type Phase15StockContext} from '../battle/Phase15Stock.js';
+import {advanceOriginalStockMenu,groupOriginalStockRows,initialStockMenuCache,projectOriginalStockMenu,originalStockRowAt,originalStockTargetEligible,type StockMenuCache,type StockMenuInput,type OriginalStockMenuTables} from '../battle/OriginalStockMenu.js';
+import {openOriginalCommandMenu,advanceOriginalCommandMenu,originalCommandMenuHit,originalCommandMenuGlyphs,originalTargetAt,ORIGINAL_COMMANDS,type OriginalCommand,type OriginalCommandMenuState,type OriginalCommandMenuTables} from '../battle/OriginalCommandMenu.js';
+import {initialOriginalTargetPreview,advanceOriginalTargetPreview,originalTargetMarkerSlots,originalTargetMarkerGlyphs,originalTargetRemapFlags} from '../battle/OriginalTargetPreview.js';
+import {advanceOriginalIdleRegisters,originalMainScanClock,chooseOriginalStance,type OriginalIdleScanEvent} from '../battle/OriginalIdleRegisters.js';
+import {ORIGINAL_NUMERIC_FLAGS,type OriginalStance} from '../battle/OriginalStance.js';
+import {nativeCombatSlot,rebindOriginalIdleActor,type OriginalActionBoundary,type Phase15StockContext} from '../battle/Phase15Stock.js';
 import type {BattleActionActor,BattleActionState,BattleExitFrame,OriginalBattleActionRuntime} from '../battle/OriginalBattleAction.js';
 import {BATTLE_TARGET_NONE} from '../battle/OriginalBattleAction.js';
 import {OriginalRandom} from '../battle/OriginalRandom.js';
+import {originalHitBarInputs,originalStatusInputs,type OriginalHitBarInput,type OriginalStatusInput} from '../battle/OriginalBattleHud.js';
+import {originalHitNumberInputs,type OriginalHitNumberInput} from '../battle/OriginalHitNumbers.js';
+import {advanceBattleRowPhase,captureOriginalBattleView,type OriginalBattleRowRaster,type OriginalBattleVisualFrame} from '../battle/OriginalBattleView.js';
+import {originalImpactAnimation,type OriginalImpactSlot,type OriginalImpactEvent} from '../battle/OriginalImpact.js';
+import {applyOriginalHitReaction,type OriginalHitPoseEvent} from '../battle/OriginalHitReaction.js';
 import {planOriginalBattleReturn,type OriginalReturnPlan} from '../battle/OriginalBattleReturn.js';
 import {nativeEffectLocks} from '../battle/BattleEffectPool.js';
+import {advanceOriginalHitDisplay,type OriginalHitDisplayMode} from '../battle/OriginalHitDisplay.js';
 import {planOriginalEffectTick} from '../battle/OriginalEffectClock.js';
 import type {BattleTintRegisters,AnimationSound,AnimationFrame} from './Animation.js';
 import type {BattleSettlement} from '../battle/BattleSettlement.js';
@@ -22,20 +33,26 @@ import {replayOriginalBattleRetreat} from '../battle/RetreatPathRuntime.js';
 import type {MapwWorldState,BattleMapActorFrame,BattleMapDraft,BattleMapSweepSummary,MapwWorldRuntime} from './MapwWorldRuntime.js';
 
 export type BattleRequest=Extract<VMEvent,{kind:'battle'}>;
+export type NativeBattleIntent={kind:'attack';target:string}|{kind:'stock';id:number;target:string;skill:boolean}|{kind:'enemy';whilePartySelecting?:boolean};
+export type NativeBattleProgress=
+ |{kind:'running';boundary:OriginalActionBoundary;views:OriginalBattleVisualFrame[]}
+ |{kind:'finished';turn:EnemyTurn;views:OriginalBattleVisualFrame[]};
+
 export interface OrdinaryBattleRegisters {
   slots:{gaugeCap:number;evadeWord:number;runtimeFlags:number;persistentFlags:number;statusGuard?:number}[];
   /** Current bounded engine only supports the observed 999 enemy cap. */
   enemyGaugeCap:number;
+  hitDisplayMode?:OriginalHitDisplayMode;
 }
 export function readOrdinaryBattleRegisters(sm:Uint8Array):OrdinaryBattleRegisters{
   if(sm.length!==SM_LENGTH)throw new Error('Invalid original SM battle register span');
   const v=new DataView(sm.buffer,sm.byteOffset,sm.byteLength),w=(a:number)=>v.getUint32(a-SM_BASE,true);
   if(w(0x6e141)!==0x24242424)throw new Error('Invalid original SM terminator');
   return {slots:Array.from({length:5},(_,i)=>({gaugeCap:w(0x63619+4*i),evadeWord:w(0x65879+4*i),
-    runtimeFlags:w(0x5fdd9+4*i),persistentFlags:w(0x6d899+4*i),...(w(0x67499+4*i)?{statusGuard:w(0x67499+4*i)}:{})})),enemyGaugeCap:w(0x63619+5*4)};
+    runtimeFlags:w(0x5fdd9+4*i),persistentFlags:w(0x6d899+4*i),...(w(0x67499+4*i)?{statusGuard:w(0x67499+4*i)}:{})})),enemyGaugeCap:w(0x63619+5*4),hitDisplayMode:(sm[0x6ca22-SM_BASE]&0x40)?'bars':'numbers'};
 }
 export interface SharedBattleResources{catalog:BattleCatalog;items:ItemCatalog;registers:OrdinaryBattleRegisters;
-  partyBattleAnimations?:ReadonlyMap<number,number>}
+  partyBattleAnimations?:ReadonlyMap<number,number>;rowRaster?:OriginalBattleRowRaster;commandMenuTables?:OriginalCommandMenuTables;stockMenuTables?:OriginalStockMenuTables}
 export interface OrdinaryRestorePlan{
   sceneId:number;encounterId:number;party:ChnaPartyState;settlement:BattleSettlement;
   positions:number[];direction:number;capturedControl:number;
@@ -53,6 +70,16 @@ export class ChnaBattleSession{
   private readonly originalParty:ChnaPartyState;
   private readonly encounter:EncounterDefinition;
   private readonly capturedControl:number;
+  private readonly hitDisplayMode:OriginalHitDisplayMode;
+  private readonly rowRaster?:OriginalBattleRowRaster;
+  private readonly commandMenuTables?:OriginalCommandMenuTables;
+  private readonly stockMenuTables?:OriginalStockMenuTables;
+  private readonly stockCaches=new Map<string,StockMenuCache>();
+  private stockChoice?:{owner:string;skill:boolean;id:number};
+  private commandMenu?:OriginalCommandMenuState;
+  private commandChoice?:{owner:string;command:OriginalCommand};
+  private targetPointer?:{x:number;y:number;owner:string};
+  private targetPreviewClock=initialOriginalTargetPreview();
   private readonly items:ItemCatalog;
   private readonly slotIds:number[];
   private readonly combatSlots:Set<number>;
@@ -67,18 +94,42 @@ export class ChnaBattleSession{
   private nativeFrames?:{runtime:OriginalBattleActionRuntime;actors:BattleActionActor[];
     tint?:BattleTintRegisters;idleUpdates:number;idleDraws:number;actionUpdates:number;actionDraws:number;sounds:AnimationSound[];
     delayFrames:number;delayReturns:{slot:number;tick:number;plan:OriginalReturnPlan}[];
+    videoFills:{slot:number;index:number;bytes:number}[];
+    hitPoseEvents:OriginalHitPoseEvent[];
+    hitNumberInputs:OriginalHitNumberInput[];
+    hitBarInputs:OriginalHitBarInput[];statusIcons:OriginalStatusInput[];
+    rowPhase?:number;rowViewPhase?:number;
+    mainClock:number;stanceEvents:OriginalIdleScanEvent[];
+    impacts:OriginalImpactSlot[];impactEvents:OriginalImpactEvent[];
     exitFrames:BattleExitFrame[];exitEntryDraws:number;exitReturns:{slot:number;tick:number;plan:OriginalReturnPlan}[]};
+  private captureVisuals=false;
+  private actionViews:OriginalBattleVisualFrame[]=[];
+  private actionContinuation?:{
+    steps:Generator<OriginalActionBoundary,EnemyTurn,void>;
+    takeViews:()=>OriginalBattleVisualFrame[];
+  };
+  get actionRunning(){return !!this.actionContinuation;}
+  private requireActionBoundary(){
+    if(this.actionContinuation)throw new Error('Original battle action continuation is still running');
+  }
   private lastNativeAction?:{actionId:number;callbacks:number;frames:number;hits:number};
   get request(){return structuredClone(this.originalRequest);}
 
   constructor(request:BattleRequest,state:MapwWorldState,script:ScriptState,stream:Uint8Array,resources:SharedBattleResources,private readonly worldRuntime?:MapwWorldRuntime,
     private readonly chapters?:ReadonlyMap<number,ChapterScripts>){
+    // @30285 belongs to the outer battle loop; existing action
+    // continuations do not reproduce that interleave. Only a zero
+    // countdown is equivalent to ordinary 1F. Never silently skip
+    // a live interlude or substitute a numeric victory.
+    if(request.interlude?.counter)
+      throw new Error('Original timed battle outer interlude owner not migrated: '+request.interlude.counter+' / '+request.interlude.reference);
     const p=state.chnaParty,c=state.chnaControls;
     if(request.special||request.sceneId!==state.entryId||!state.pendingScript||!p||!c||
        !state.chnaLead||!state.leader||state.chnaTemporaryLead||state.chnaLeadHidden||
        state.randomCursor===undefined)throw new Error('Ordinary battle requires original scene, bound party, RNG and control registers');
     validateChnaParty(p);
     const e=state.world.entry(state.entryId),r=resources.registers;
+    this.hitDisplayMode=r.hitDisplayMode??'numbers';this.rowRaster=resources.rowRaster;this.commandMenuTables=resources.commandMenuTables;this.stockMenuTables=resources.stockMenuTables;
     if(r.slots.length!==5||r.enemyGaugeCap!==999||r.slots.some(s=>s.gaugeCap!==999||
       !Number.isSafeInteger(s.evadeWord)||s.evadeWord<0||s.evadeWord>0xffffffff||
       s.runtimeFlags!==0||s.persistentFlags!==0||s.statusGuard!==undefined&&![0,0x8000].includes(s.statusGuard)))
@@ -122,30 +173,257 @@ export class ChnaBattleSession{
       // bound original dispatch loops. Do not skip callbacks at cap.
       if(this.mapSweeps.length>=100000)throw new Error('Original battle MAPW journal budget exceeded');
       const q=this.worldRuntime!.battleMapSweep(staged?.draft??this.mapDraft!,staged?.cursor??cursor);
-      this.mapDraft=q.draft;this.mapSweeps.push({...q.summary,clock:'idle'});
       if(staged){
+        // One owned global view, using the staged map after the
+        // actual sweep. Repeated browser paints do not advance it.
+        if(this.rowRaster&&staged.bank.rowPhase!==undefined){
+          const phase=staged.bank.rowPhase;
+          const v=this.visualFrame({...this.nativeScanState(staged.bank.actors,q.draft.state.pathPool??{},staged.bank.tint),
+            impacts:staged.bank.impacts},q.draft);
+          staged.bank.rowViewPhase=phase;staged.bank.rowPhase=advanceBattleRowPhase(v,this.rowRaster,phase);
+        }
+        this.mapDraft=q.draft;this.mapSweeps.push({...q.summary,clock:'idle'});
         this.nativeFrames=staged.bank;
-        return {cursor:q.draft.state.randomCursor!,delays:staged.delays,exits:staged.exits,effectCommit:staged.effectCommit};
+        return {cursor:q.draft.state.randomCursor!,delays:staged.delays,exits:staged.exits,effectCommit:staged.effectCommit,displayRoster:staged.displayRoster};
       }
+      this.mapDraft=q.draft;this.mapSweeps.push({...q.summary,clock:'idle'});
       return q.draft.state.randomCursor!;
     }:undefined);
   }
   get snapshot(){return this.engine.snapshot;}
   get initialization(){return structuredClone(this.engine.initialization);}
-  advance(limit=10000){return this.engine.advance(limit);}
+  advance(limit=10000){
+    this.requireActionBoundary();const n=this.engine.advance(limit);this.reconcileCommandOwner();return n;
+  }
+  advanceWhileSelecting(limit=1){
+    this.requireActionBoundary();
+    if(!this.nativeFrames)throw new Error('Original active selection requires native clock');
+    const n=this.engine.advance(limit,true);this.reconcileCommandOwner();return n;
+  }
+  get canCyclePartySelection(){return !this.actionRunning&&this.engine.canCycleNativeParty;}
+  cyclePartySelection(){
+    this.requireActionBoundary();const result=this.engine.cycleNativeParty();this.closeCommandMenu();return result;
+  }
+  /** A bounded command-selection front end, not the original
+   * modal phase4/13/14/17 stack. Numeric ownership is unchanged. */
+  get commandMenuAvailable(){return !!this.commandMenuTables&&!!this.nativeFrames&&!!this.rowRaster;}
+  get commandMenuSnapshot(){
+    const owner=this.snapshot.ready.party;
+    if(this.actionRunning||!owner)return undefined;
+    return this.commandMenu?.owner===owner?structuredClone(this.commandMenu):undefined;
+  }
+  get selectedCommand(){
+    const owner=this.snapshot.ready.party;
+    return !this.actionRunning&&owner&&this.commandChoice?.owner===owner?this.commandChoice.command:undefined;
+  }
+  openCommandMenu(x:number,y:number){
+    this.requireActionBoundary();const owner=this.snapshot.ready.party;
+    if(!this.commandMenuAvailable||!owner)throw new Error('Original command menu requires ready native party');
+    this.commandMenu=openOriginalCommandMenu(owner,x,y);this.commandChoice=undefined;this.stockChoice=undefined;this.targetPointer=undefined;
+  }
+  closeCommandMenu(){this.commandMenu=undefined;this.commandChoice=undefined;this.stockChoice=undefined;this.targetPointer=undefined;}
+  private reconcileCommandOwner(){
+    const owner=this.commandMenu?.owner??this.commandChoice?.owner;if(!owner)return;
+    const s=this.snapshot;
+    if(s.outcome||s.party.find(a=>a.key===owner)?.slot!==((s.selection?.party??255)/4))this.closeCommandMenu();
+  }
+  advanceCommandMenu(){
+    const m=this.commandMenuSnapshot;if(!m)return false;
+    this.commandMenu=advanceOriginalCommandMenu(m);return true;
+  }
+  pointCommandMenu(x:number,y:number){
+    const m=this.commandMenuSnapshot;if(!m)return false;
+    const highlight=originalCommandMenuHit(m,x,y);
+    if(highlight===m.highlight)return false;
+    this.commandMenu={...m,highlight};return true;
+  }
+  selectCommandMenu(x:number,y:number){
+    this.requireActionBoundary();const m=this.commandMenuSnapshot;if(!m)return undefined;
+    const i=originalCommandMenuHit(m,x,y);if(i<0)return undefined;
+    this.commandChoice={owner:m.owner,command:ORIGINAL_COMMANDS[i]};this.commandMenu=undefined;this.stockChoice=undefined;this.targetPointer=undefined;
+    return this.commandChoice.command;
+  }
+  private stockMenuProjection(){
+    const command=this.selectedCommand,owner=this.snapshot.ready.party;
+    if(!owner||!this.stockMenuTables||!(command==='skill'||command==='item'))return undefined;
+    const skill=command==='skill',key=skill?'skill:'+owner:'item',
+      groups=groupOriginalStockRows(this.engine.originalStockMenuEntries(this.items,skill)),
+      cache=this.stockCaches.get(key)??initialStockMenuCache(skill?this.stockMenuTables.skillTab:this.stockMenuTables.itemTab);
+    const source=this.snapshot.party.find(a=>a.key===owner)!;
+    return {owner,skill,key,groups,cache,mp:source.mp};
+  }
+  get stockMenuSnapshot(){
+    const p=this.stockMenuProjection();if(!p)return undefined;
+    return structuredClone(projectOriginalStockMenu(p.owner,p.skill,p.cache,p.groups,p.mp,
+      this.stockChoice?.owner===p.owner&&this.stockChoice.skill===p.skill?this.stockChoice.id:undefined));
+  }
+  moveStockMenu(input:StockMenuInput){
+    this.requireActionBoundary();const p=this.stockMenuProjection();if(!p)return false;
+    this.stockCaches.set(p.key,advanceOriginalStockMenu(p.cache,p.groups,input));
+    this.stockChoice=undefined;this.targetPointer=undefined;return true;
+  }
+  /** Confirm a currently displayed usable row, retaining its
+   * ID, not an index into a stale browser target list. */
+  confirmStockMenu(){
+    this.requireActionBoundary();const view=this.stockMenuSnapshot;
+    if(!view)return false;
+    const e=view.rows[view.cursor.row];
+    if(!e||e.reason||!e.targets.length)return false;
+    this.stockChoice={owner:view.owner,skill:view.skill,id:e.id};this.targetPointer=undefined;return true;
+  }
+  cancelStockTarget(){this.requireActionBoundary();this.stockChoice=undefined;this.targetPointer=undefined;}
+  get stockTargetChoices(){
+    const view=this.stockMenuSnapshot,q=this.stockChoice;
+    if(!view||!q||view.owner!==q.owner||view.skill!==q.skill)return [];
+    const p=this.stockMenuProjection()!,e=p.groups.flat().find(e=>e.id===q.id);
+    return !e||e.reason?[]:e.targets.map(target=>({kind:'stock' as const,id:q.id,skill:q.skill,target}));
+  }
+  stockMenuClick(x:number,y:number){
+    this.requireActionBoundary();const view=this.stockMenuSnapshot;if(!view||view.chosenId!==undefined)return false;
+    if(y>=48&&y<64&&x>=104&&x<176)return this.moveStockMenu({kind:'tab',tab:Math.floor((x-104)/24) as 0|1|2});
+    const row=originalStockRowAt(x,y);if(row===undefined)return false;
+    if(row===view.cursor.row)return this.confirmStockMenu();
+    return this.moveStockMenu({kind:'row',row});
+  }
+  /** Revalidate ID, source and target against the shared owner
+   * at click time; no stock use is committed by the menu. */
+  stockIntent(target:string){
+    return this.stockTargetChoices.find(q=>q.target===target);
+  }
+  stockTargetAt(x:number,y:number){
+    const choices=this.stockTargetChoices,roster=[...this.snapshot.party,...this.snapshot.enemies],
+      selection=this.stockMenuSnapshot;
+    if(!selection||selection.chosenId===undefined)return undefined;
+    const entry=this.stockMenuProjection()!.groups.flat().find(e=>e.id===selection.chosenId);
+    if(!entry)return undefined;
+    const keys=new Set(choices.map(c=>c.target));
+    const candidates=roster.filter(a=>a.active&&!a.nativeExit&&originalStockTargetEligible(selection.owner,a,entry.actionFlags)&&
+      (keys.has(a.key)||keys.has(a.side==='party'?'ABCD':'FALL')));
+    const hit=this.targetAt(candidates,x,y);
+    if(!hit)return undefined;
+    const actor=roster.find(a=>a.key===hit)!;
+    return this.stockIntent(hit)??this.stockIntent(actor.side==='party'?'ABCD':'FALL');
+  }
+  /** Native physical selection geometry over actual GF extents.
+   * Eligibility remains with the already-supported numeric action.
+   * Party portrait row selection and unsupported action flags are
+   * not fabricated by this path. */
+  attackTargetAt(x:number,y:number){
+    if(this.selectedCommand!=='attack')return undefined;
+    return this.targetAt(this.snapshot.enemies.filter(alive),x,y);
+  }
+  private targetAt(actors:readonly RuntimeActor[],x:number,y:number){
+    if(!this.rowRaster)return undefined;
+    const bank=this.nativeFrames;if(!bank)return undefined;
+    return originalTargetAt(actors.flatMap(a=>{
+      const p=bank.actors.find(v=>v.slot===nativeCombatSlot(a));if(!p||p.type===3||!p.frame.spriteId||p.screenX===undefined||p.screenY===undefined)return [];
+      const f=this.rowRaster!.frameInfo(p.frame);
+      return [{key:a.key,slot:p.slot,screenX:p.screenX,screenY:p.screenY,
+        offsetX:p.frame.offsetX,offsetY:p.frame.offsetY,frameWord:p.frame.frameWord,width:f.width,height:f.height}];
+    }),x,y);
+  }
+  get targetPreviewAvailable(){
+    return !!this.rowRaster&&!this.actionRunning&&!!this.snapshot.ready.party&&
+      (this.selectedCommand==='attack'||!!this.stockChoice&&this.stockChoice.owner===this.snapshot.ready.party&&
+       (this.selectedCommand==='skill'||this.selectedCommand==='item'));
+  }
+  private targetPreviewIntent(){
+    const point=this.targetPointer;
+    if(!point||!this.targetPreviewAvailable||point.owner!==this.snapshot.ready.party)return undefined;
+    if(this.selectedCommand==='attack'){
+      const target=this.attackTargetAt(point.x,point.y);
+      return target?{target,flags:0}:undefined;
+    }
+    const q=this.stockTargetAt(point.x,point.y);
+    const row=q?this.stockMenuProjection()?.groups.flat().find(e=>e.id===q.id):undefined;
+    return q&&row?{target:q.target,flags:row.actionFlags}:undefined;
+  }
+  get targetPreviewSnapshot(){
+    const q=this.targetPreviewIntent();if(!q)return undefined;
+    const roster=[...this.snapshot.party,...this.snapshot.enemies];
+    const slots=originalTargetMarkerSlots(q.target,roster.filter(a=>a.active&&a.entityType!==3)
+      .map(a=>({...a,slot:nativeCombatSlot(a)})),q.flags);
+    return {target:q.target,slots,...this.targetPreviewClock};
+  }
+  pointTargetPreview(x:number,y:number){
+    if(!this.targetPreviewAvailable)return false;
+    const before=this.targetPreviewSnapshot;
+    const owner=this.snapshot.ready.party!;
+    this.targetPointer=Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&x<320&&y>=0&&y<200?{x,y,owner}:undefined;
+    const after=this.targetPreviewSnapshot;
+    return JSON.stringify(before)!==JSON.stringify(after);
+  }
+  advanceTargetPreview(){
+    if(!this.targetPreviewAvailable)return false;
+    const valid=!!this.targetPreviewIntent();
+    this.targetPreviewClock=advanceOriginalTargetPreview(this.targetPreviewClock,valid);return valid;
+  }
   /** Enter one continuous native GF clock at fresh battle entry.
    * The existing numeric scheduler still owns gauge/effect timing.
    * No reseed at every ready action and no numeric fallback. */
-  enableNativeFrames(){
-    if(this.nativeFrames)return;
+  enableNativeFrames(captureVisuals=false){
+    this.requireActionBoundary();if(this.nativeFrames)return;
+    this.captureVisuals=captureVisuals;
     const s=this.snapshot,seed=this.phase15Seed;
     if(!this.phase15Available||s.ticks||s.actions||s.pending||s.outcome||s.blocked)
       throw new Error('Original continuous GF clock requires fresh native battle');
     const g=this.worldRuntime!.battleActionContext(this.mapDraft!.state,this.encounter,seed.partyGF!,this.entryGeometry?.camera);
     const actors=[...s.party,...s.enemies].filter(a=>a.active&&a.entityType!==3).map(g.seed).sort((a,b)=>a.slot-b.slot);
-    this.nativeFrames={runtime:g.runtime,actors,idleUpdates:0,idleDraws:0,actionUpdates:0,actionDraws:0,sounds:[],
-      delayFrames:0,delayReturns:[],exitFrames:[],exitEntryDraws:0,exitReturns:[]};
+    this.engine.enableNativeHitDisplay(this.hitDisplayMode,a=>{
+      const pose=this.nativeFrames?.actors.find(p=>p.slot===nativeCombatSlot(a));
+      return !!pose&&!(pose.flags&0x08000000)&&!(pose.phaseWord>>>16);
+    });
+    this.nativeFrames={runtime:g.runtime,actors,rowPhase:this.rowRaster?.wave.initialPhase,rowViewPhase:this.rowRaster?.wave.initialPhase,mainClock:0,stanceEvents:[],idleUpdates:0,idleDraws:0,actionUpdates:0,actionDraws:0,sounds:[],
+      delayFrames:0,delayReturns:[],videoFills:[],hitPoseEvents:[],hitNumberInputs:[],hitBarInputs:[],statusIcons:[],impacts:[],impactEvents:[],exitFrames:[],exitEntryDraws:0,exitReturns:[]};
   }
+  /** Read-only live presentation including noncombat map poses.
+   * Do not replace combatants with the pre-battle field leader. */
+  private visualFrame(state:BattleActionState,draft:BattleMapDraft,afterFill=0,sounds:readonly AnimationSound[]=[]):OriginalBattleVisualFrame{
+    const view=captureOriginalBattleView(state,afterFill,sounds);
+    const world=draft.state,entry=world.world.entry(world.entryId);
+    // Use the real map-owned preserved overlays; evacuated actors
+    // have a projected anchor but not their original full entry GF.
+    const runtime=this.nativeFrames!.runtime;
+    const excluded=new Set([...this.combatSlots,...view.actors.map(a=>a.slot)]);
+    const evacuated=this.entryGeometry?.evacuated??[];
+    for(const [slot,r] of entry.entities.records.entries()){
+      if(slot<5||excluded.has(slot)||!r.field00||[3,7,8,9,10,11,13,14].includes(r.field08))continue;
+      const f=world.actors[slot]?.pose;if(!f)continue;
+      const position=evacuated.find(a=>a.slot===slot)?.position??entry.entities.prefixValues[slot];
+      const origin=runtime.screenBase(position,view.camera);
+      view.actors.push({slot,type:r.field08,position,screenX:origin.x,screenY:origin.y,frame:{...f},renderFlags:0});
+    }
+    view.palette??=structuredClone(world.chnaPalette);
+    return view;
+  }
+  get battleVisualFrame(){
+    const bank=this.nativeFrames,draft=this.mapDraft;
+    if(!bank||!draft)return undefined;
+    const view=this.visualFrame({...this.nativeScanState(bank.actors,draft.state.pathPool??{},bank.tint),hitNumberInputs:bank.hitNumberInputs,
+      hitBarInputs:bank.hitBarInputs},draft);
+    view.statusIcons=structuredClone(bank.statusIcons);view.rowPhase=bank.rowViewPhase;
+    const menu=this.commandMenuSnapshot;
+    if(menu&&this.commandMenuTables){
+      const source=this.snapshot.party.find(a=>a.key===menu.owner);
+      if(source&&source.sourceSlot!==undefined)
+        view.commandMenu=originalCommandMenuGlyphs(menu,this.commandMenuTables,this.originalParty.slots[source.sourceSlot].field6D871,this.encounter.partyDirection);
+    }
+    const stock=this.stockMenuSnapshot;
+    if(stock&&stock.chosenId===undefined&&this.stockMenuTables)view.stockMenu={view:stock,tables:this.stockMenuTables};
+    const target=this.targetPreviewSnapshot;
+    if(target&&this.rowRaster){
+      view.targetMarkers=[];
+      for(const a of view.actors.filter(a=>target.slots.includes(a.slot))){
+        const f=this.rowRaster.frameInfo(a.frame);
+        a.renderFlags=originalTargetRemapFlags(a.renderFlags,target.counter);
+        view.targetMarkers.push(...originalTargetMarkerGlyphs({key:'',slot:a.slot,screenX:a.screenX,screenY:a.screenY,
+          offsetX:a.frame.offsetX,offsetY:a.frame.offsetY,frameWord:a.frame.frameWord,width:f.width,height:f.height},target.cornerPhase));
+      }
+    }
+    return view;
+  }
+  /** Consume only after a successful native action commit. */
+  drainBattleVisuals(){const q=this.actionViews;this.actionViews=[];return q;}
   get nativeFramesEnabled(){return !!this.nativeFrames;}
   nativeSoundsSince(cursor:number){
     const sounds=this.nativeFrames?.sounds??[];
@@ -160,40 +438,32 @@ export class ChnaBattleSession{
     return this.nativeFrames?structuredClone(this.mapDraft?.state.pathPool??{}):undefined;
   }
   private nativeScanState(actors:BattleActionActor[],pool:OriginalPathPool,tint?:BattleTintRegisters):BattleActionState{
-    return {actors,pathPool:pool,currentSlot:-1,targetSlot:BATTLE_TARGET_NONE,
+    return {actors,pathPool:pool,impacts:structuredClone(this.nativeFrames?.impacts??[]),currentSlot:-1,targetSlot:BATTLE_TARGET_NONE,
       partyDirection:this.encounter.partyDirection,enemyDirection:this.encounter.enemyDirection,
       partyAnchor:this.encounter.rawHeader[4],enemyAnchor:this.encounter.rawHeader[5],tint,
       screenOrigin:this.entryGeometry?.camera??{x:this.encounter.rawHeader[7],y:this.encounter.rawHeader[8]}};
   }
-  /** 30D6F can recurse after bit21/variant4 are set. The
-   * nested 30DDA path install returns before its caller installs
-   * the outer path. Keep all actual draws and allocations.
-   * AI 35468 uses enemyAnchor; random 30DDA uses partyAnchor. */
+  /** 30D6F ends at 30D88. The old recursive mod63 branch was
+   * actually the separate party-reaction function at 30D89.
+   * 35468 installs one direct enemy-anchor exit path; delay
+   * completion only updates a pending saved animation word. */
   private stageNativeReturn(source:BattleActionState,slot:number,gauge:number,cursor:number,directRetreat=false){
     const runtime=this.nativeFrames!.runtime;
     let state=structuredClone(source),pose=state.actors.find(a=>a.slot===slot)!;
-    const plans:OriginalReturnPlan[]=[],frames:AnimationFrame[]=[],sounds:AnimationSound[]=[];
-    const anchors:number[]=[];
-    if(directRetreat){Object.assign(pose,runtime.prepareExitActor(pose));delete pose.cursor;anchors.push(state.enemyAnchor);}
-    for(let depth=0;;depth++){
-      if(depth>=32)throw new Error('Original recursive 30D6F return budget exceeded');
-      if(pose.savedAnimation===undefined||pose.targetLocks===undefined)
-        throw new Error('Original return registers not seeded');
-      const plan=planOriginalBattleReturn({savedAnimation:pose.savedAnimation,
-        animationWord:(pose.animation|(pose.variant<<16))>>>0,targetLocks:pose.targetLocks,flags:pose.flags,gauge},
-        new OriginalRandom(this.phase15Seed.stream,cursor));
-      plans.push(plan);pose.flags=plan.registers.flags;gauge=plan.registers.gauge;cursor=plan.nextCursor;
-      if(plan.kind==='saved-animation')throw new Error('Original 30D6F saved animation owner not migrated');
-      if(plan.kind!=='path-reaction')break;
-      Object.assign(pose,runtime.prepareExitActor(pose));delete pose.cursor;
-      anchors.push(state.partyAnchor);
-    }
+    const frames:AnimationFrame[]=[],sounds:AnimationSound[]=[];
+    if(directRetreat){Object.assign(pose,runtime.prepareExitActor(pose));delete pose.cursor;}
+    if(pose.savedAnimation===undefined||pose.targetLocks===undefined)
+      throw new Error('Original return registers not seeded');
+    const plan=planOriginalBattleReturn({savedAnimation:pose.savedAnimation,
+      animationWord:(pose.animation|(pose.variant<<16))>>>0,targetLocks:pose.targetLocks,flags:pose.flags,gauge},
+      new OriginalRandom(this.phase15Seed.stream,cursor));
+    pose.savedAnimation=plan.registers.savedAnimation;
     let path:ReturnType<OriginalBattleActionRuntime['installExitPath']>['plan']|undefined;
-    for(const anchor of anchors.reverse()){
-      const q=runtime.installExitPath(state,slot,anchor);
+    if(directRetreat){
+      const q=runtime.installExitPath(state,slot,state.enemyAnchor);
       state=q.state;path=q.plan;frames.push(...q.frames);sounds.push(...q.sounds);
     }
-    return {state,gauge,cursor,plans,path,frames,sounds};
+    return {state,gauge,cursor,plans:[plan],path,frames,sounds};
   }
   private stageNativeIdle(cursor:number){
     const bank=this.nativeFrames;if(!bank)return undefined;
@@ -205,10 +475,23 @@ export class ChnaBattleSession{
     const active=[...s.party,...s.enemies].filter(a=>a.active&&a.entityType!==3);
     const countdowns=active.filter(a=>a.delayUpdates).map(a=>({slot:nativeCombatSlot(a),remaining:a.delayUpdates!}));
     const completedReturns=new Map<number,ReturnType<ChnaBattleSession['stageNativeReturn']>>();
+    const clock=originalMainScanClock(bank.mainClock),terminalDrain=this.engine.projectNativeTickRoster([],[],false).terminalDrain,
+      postUpdates=new Map<string,RuntimeActor>(),stanceEvents:OriginalIdleScanEvent[]=[];
+
     const step=bank.runtime.idleFrame(this.nativeScanState(actors,this.mapDraft!.state.pathPool??{},bank.tint),countdowns,(state,slot)=>{
       const a=active.find(a=>nativeCombatSlot(a)===slot)!;
       const q=this.stageNativeReturn(state,slot,a.gauge,cursor);cursor=q.cursor;completedReturns.set(slot,q);
       return q;
+    },(state,slot)=>{
+      if(terminalDrain)return;
+      const prior=active.find(a=>nativeCombatSlot(a)===slot)!,pose=state.actors.find(a=>a.slot===slot)!;
+      const completed=completedReturns.get(slot);
+      const actor={...prior,gauge:completed?.gauge??prior.gauge,
+        flags:((prior.flags&~ORIGINAL_NUMERIC_FLAGS)|(pose.flags&ORIGINAL_NUMERIC_FLAGS))>>>0};
+      const q=advanceOriginalIdleRegisters(actor,pose,actor.gaugeRate,actor.gaugeCap,clock.clock);
+      postUpdates.set(actor.key,q.actor);
+      Object.assign(pose,q.pose);if(!q.pose.cursor)delete pose.cursor;
+      if(q.event&&(q.event.hpAfter!==q.event.hpBefore||q.event.stanceCleared))stanceEvents.push(q.event);
     });
     if(step.kind!=='advanced')throw new Error(step.kind==='blocked'?step.reason:'Unexpected original idle continuation');
     const state=step.state;
@@ -228,13 +511,9 @@ export class ChnaBattleSession{
         if(!q)throw new Error('Original phase16 return missing from ordered scan');
         gauge=q.gauge;
         const pose=state.actors.find(a=>a.slot===d.slot)!;
-        flags=((flags&~0x8000001c)|(pose.flags&0x8000001c))>>>0;
+        flags=((flags&~ORIGINAL_NUMERIC_FLAGS)|(pose.flags&ORIGINAL_NUMERIC_FLAGS))>>>0;
         returns.push({slot:d.slot,tick:s.ticks+1,plan:q.plans[0]});
-        if(q.path){
-          exits.push({key:a.key,kind:'reaction',position:pose.position,done:false,gauge});
-          exitReturns.push(...q.plans.slice(1).map(plan=>({slot:d.slot,tick:s.ticks+1,plan})));
-          entryDraws+=q.frames.length;
-        }
+        if(q.path)throw new Error('Original 30D6F delay cannot allocate a path');
       }
       delays.push({key:a.key,before:d.before,after:d.after,gauge,flags});
     }
@@ -248,32 +527,67 @@ export class ChnaBattleSession{
         continue;
       }
       rebindOriginalIdleActor(pose,{...a,...(d?{gauge:d.gauge,flags:d.flags,delayUpdates:d.after||undefined}:{}),
-        ...(x?{positionOffset:x.position,nativeExit:x.kind,gauge:x.gauge}:{})},nativeEffectLocks(s.statusEffects??[],a.key));
+        ...(x?{positionOffset:x.position,nativeExit:x.kind,gauge:x.gauge}:{}),
+        ...(postUpdates.has(a.key)?{hp:postUpdates.get(a.key)!.hp,flags:postUpdates.get(a.key)!.flags}: {})},nativeEffectLocks(s.statusEffects??[],a.key));
     }
     const effects=s.statusEffects??[];
-    const projected=effects.length?this.engine.projectNativeTickRoster(delays,exits):undefined;
-    const effectCommit=!projected||projected.terminalDrain?undefined:planOriginalEffectTick(projected.roster,effects,
+    const projected=this.engine.projectNativeTickRoster(delays,exits,false);
+    for(const a of projected.roster){
+      const update=postUpdates.get(a.key);
+      if(update){a.hp=update.hp;a.flags=update.flags;a.gauge=update.gauge;}
+    }
+    const poolBase=this.mapDraft!.state.world.entry(this.mapDraft!.state.entryId).entities.records.length;
+    let nextImpactSlot=0;
+    const sweepBefore=(limit:number,presentation:{frames:AnimationFrame[];sounds:AnimationSound[]}=step)=>{
+      for(;nextImpactSlot<limit;nextImpactSlot++)bank.runtime.sweepImpact(state,nextImpactSlot,presentation.frames,presentation.sounds);
+    };
+    const effectCommit=!effects.length||projected.terminalDrain?undefined:planOriginalEffectTick(projected.roster,effects,
       new OriginalRandom(this.phase15Seed.stream,cursor),s.counters,s.ticks+1,key=>this.engine.nativeEffectBase(key),key=>{
         const a=projected.roster.find(a=>a.key===key),p=a&&state.actors.find(p=>p.slot===nativeCombatSlot(a));
         return p?{flags:p.flags,footprintWidth:p.frame.footprintWidth,direction:p.direction}:undefined;
-      },r=>bank.runtime.advanceEffectGF(r),state.partyDirection,state.enemyDirection);
+      },r=>bank.runtime.advanceEffectGF(r),state.partyDirection,state.enemyDirection,(target,hit,action,e,rng,occupied,presentation)=>{
+        const p=state.actors.find(a=>a.slot===nativeCombatSlot(target));
+        if(!p)throw new Error('Original periodic hit pose not seeded');
+        const sourceSlot=poolBase+e.poolSlot;
+        bank.runtime.allocateImpact(state,originalImpactAnimation(action,hit),sourceSlot,p,poolBase,occupied,presentation.frames,presentation.sounds);
+        const pose={...p,flags:((p.flags&~ORIGINAL_NUMERIC_FLAGS)|(target.flags&ORIGINAL_NUMERIC_FLAGS))>>>0};
+        const q=applyOriginalHitReaction(pose,sourceSlot,action,hit,rng);
+        Object.assign(p,q.actor);if(!q.actor.cursor)delete p.cursor;
+        if(q.cancelDelay)delete target.delayUpdates;
+        (state.hitPoseEvents??=[]).push(...q.events);
+        if(hit.lethal)(state.videoFills??=[]).push({slot:p.slot,index:15,bytes:64000});
+      },(slot,presentation)=>{sweepBefore(slot,presentation);nextImpactSlot=slot+1;});
     if(effectCommit){
       cursor=effectCommit.cursor;
-      for(const a of effectCommit.roster){
-        const p=state.actors.find(p=>p.slot===nativeCombatSlot(a));if(!p)continue;
-        p.targetLocks=nativeEffectLocks(effectCommit.effects,a.key);
-        p.hp=a.hp;p.flags=((p.flags&~0x8000001c)|(a.flags&0x8000001c))>>>0;
-      }
       step.frames.push(...effectCommit.frames);step.sounds.push(...effectCommit.sounds);
     }
+    sweepBefore(20);
+    // Same 12203 global HP pass during main scans and action frames.
+    // A terminal drain keeps ordinary selection disabled until the
+    // remaining pending display words clear. No forced HP copy.
+    const preDisplay=effectCommit?.roster??projected.roster;
+    const profiles=preDisplay.filter(a=>a.active).map(a=>({slot:nativeCombatSlot(a),actor:a}));
+    const hitNumberInputs=originalHitNumberInputs(state.actors,profiles,this.hitDisplayMode),
+      hitBarInputs=originalHitBarInputs(state.actors,profiles,this.hitDisplayMode),statusIcons=originalStatusInputs(profiles);
+    const displayRoster=preDisplay.map(a=>advanceOriginalHitDisplay(a,this.hitDisplayMode));
+    if(effectCommit)effectCommit.roster=displayRoster;
+    for(const a of displayRoster){
+      const p=state.actors.find(p=>p.slot===nativeCombatSlot(a));if(!p)continue;
+      if(effectCommit)p.targetLocks=nativeEffectLocks(effectCommit.effects,a.key);
+      p.hp=a.hp;p.flags=((p.flags&~ORIGINAL_NUMERIC_FLAGS)|(a.flags&ORIGINAL_NUMERIC_FLAGS))>>>0;
+    }
+    if(bank.stanceEvents.length+stanceEvents.length>=100000)throw new Error('Original stance journal budget exceeded');
     if(bank.sounds.length+step.sounds.length>=100000)throw new Error('Original GF sound journal budget exceeded');
     if(bank.exitFrames.length+(state.exitFrames?.length??0)>=100000)throw new Error('Original exit frame budget exceeded');
-    return {cursor,delays,exits,effectCommit,draft:this.worldRuntime!.withBattlePathPool(this.mapDraft!,state.pathPool!),
-      bank:{...bank,actors:state.actors,tint:state.tint,idleUpdates:bank.idleUpdates+1,
+    if(bank.impactEvents.length+(state.impactEvents?.length??0)>=100000)throw new Error('Original impact journal budget exceeded');
+    if(bank.hitPoseEvents.length+(state.hitPoseEvents?.length??0)>=100000)throw new Error('Original hit pose journal budget exceeded');
+    if(bank.videoFills.length+(state.videoFills?.length??0)>=100000)throw new Error('Original video fill journal budget exceeded');
+    return {cursor,delays,exits,effectCommit,displayRoster,draft:this.worldRuntime!.withBattlePathPool(this.mapDraft!,state.pathPool!),
+      bank:{...bank,actors:state.actors,tint:state.tint,mainClock:clock.after,stanceEvents:[...bank.stanceEvents,...stanceEvents],hitNumberInputs,hitBarInputs,statusIcons,idleUpdates:bank.idleUpdates+1,
       idleDraws:bank.idleDraws+step.frames.length,sounds:[...bank.sounds,...step.sounds],
       delayFrames:bank.delayFrames+delays.length,delayReturns:returns,
       exitFrames:[...bank.exitFrames,...(state.exitFrames??[])],exitEntryDraws:bank.exitEntryDraws+entryDraws,
-      exitReturns}};
+      videoFills:[...bank.videoFills,...(state.videoFills??[])],hitPoseEvents:[...bank.hitPoseEvents,...(state.hitPoseEvents??[])],impacts:state.impacts??[],impactEvents:[...bank.impactEvents,...(state.impactEvents??[])],exitReturns}};
   }
   private requireNumericCompatibility(){
     if(this.nativeFrames)throw new Error('Original continuous GF clock requires native action route');
@@ -305,21 +619,24 @@ export class ChnaBattleSession{
     if(!this.worldRuntime||!this.chapters||!this.phase15Seed.partyGF||!this.mapDraft)return [];
     return this.engine.phase15StockChoices(this.items,includePhase11);
   }
-  private phase15Transaction(includePhase11=false,includePhysical=false){
+  private phase15Transaction(includePhase11=false,includePhysical=false,stream=false){
+    this.requireActionBoundary();
     const seed=this.phase15Seed;
     if(!this.worldRuntime||!this.chapters||!seed.partyGF||!this.mapDraft)
       throw new Error('Original phase15 formal resource owner unavailable');
     const source=this.snapshot;
     let draft=this.mapDraft;
-    const summaries:BattleMapSweepSummary[]=[];
+    const summaries:BattleMapSweepSummary[]=[],visuals:OriginalBattleVisualFrame[]=[];
+    let fillCursor=0,visualCount=0;
     const script={...structuredClone(this.phase15Script),inventory:source.inventory!.map(x=>({...x})),
       flags:draft.state.globals.flags.slice(),variables:draft.state.globals.variables.slice()};
     const geometry=this.worldRuntime.battleActionContext(draft.state,this.encounter,seed.partyGF,this.entryGeometry?.camera);
     const entry=seed.world.world.entry(seed.world.entryId);
     const bank=this.nativeFrames;
+    let rowPhase=bank?.rowPhase,rowViewPhase=bank?.rowViewPhase;
     let delayed:BattleActionActor|undefined,retreated:ReturnType<ChnaBattleSession['stageNativeReturn']>|undefined;
     const context:Phase15StockContext={...geometry,
-      ...(bank?{runtime:bank.runtime,continuousFrames:true,tint:bank.tint,soundBudget:99999-bank.sounds.length,
+      ...(bank?{runtime:bank.runtime,continuousFrames:true,nativeHitDisplay:this.hitDisplayMode,tint:bank.tint,soundBudget:99999-bank.sounds.length,videoFillBudget:99999-bank.videoFills.length,hitPoseBudget:99999-bank.hitPoseEvents.length,impactBudget:99999-bank.impactEvents.length,impacts:bank.impacts,
         prepareDelay:a=>{
           const prior=bank.actors.find(p=>p.slot===nativeCombatSlot(a));
           if(!prior)throw new Error('Original continuous delay slot missing');
@@ -332,7 +649,7 @@ export class ChnaBattleSession{
           });
           const q=this.stageNativeReturn(this.nativeScanState(actors,draft.state.pathPool??{},bank.tint),
             nativeCombatSlot(a),0,cursor,true);
-          if(!q.path||bank.sounds.length+q.sounds.length>=100000)
+          if(!q.path||bank.sounds.length+q.sounds.length>=100000||bank.videoFills.length+(q.state.videoFills?.length??0)>=100000)
             throw new Error('Original exit entry failed to stage');
           retreated=q;draft=this.worldRuntime!.withBattlePathPool(draft,q.state.pathPool!);
           return {plan:q.path,nextCursor:q.cursor};
@@ -344,6 +661,15 @@ export class ChnaBattleSession{
       activeChapter:seed.world.activeChapter,script,randomStream:seed.stream,includePhase11:includePhase11||!!bank,includePhysical:includePhysical||!!bank,
       partyDirection:this.encounter.partyDirection,enemyDirection:this.encounter.enemyDirection,
       partyAnchor:this.encounter.rawHeader[4],enemyAnchor:this.encounter.rawHeader[5],
+      ...(bank&&(this.captureVisuals||this.rowRaster||stream)?{captureView:(state:BattleActionState,sounds:readonly AnimationSound[],globalFrame:boolean)=>{
+        if(++visualCount>4097)throw new Error('Original visual callback budget exceeded');
+        const view=this.visualFrame(state,draft,fillCursor,sounds);
+        if(this.rowRaster&&rowPhase!==undefined){
+          if(globalFrame){rowViewPhase=rowPhase;rowPhase=advanceBattleRowPhase(view,this.rowRaster,rowPhase);}
+          view.rowPhase=rowViewPhase;
+        }
+        if(this.captureVisuals||stream)visuals.push(view);fillCursor=state.videoFills?.length??0;
+      }}:{}),
       mapFrame:cursor=>{
         if(this.mapSweeps.length+summaries.length>=100000)throw new Error('Original battle MAPW journal budget exceeded');
         const before=draft.state.globals,q=this.worldRuntime!.battleMapSweep(draft,cursor);
@@ -360,6 +686,8 @@ export class ChnaBattleSession{
         this.mapDraft={...draft,state:{...draft.state,randomCursor:this.snapshot.rngCursor}};
         this.nativeFrames={...bank,actors:retreated.state.actors,tint:retreated.state.tint,
           exitEntryDraws:bank.exitEntryDraws+retreated.frames.length,sounds:[...bank.sounds,...retreated.sounds],
+          videoFills:[...bank.videoFills,...(retreated.state.videoFills??[])],
+          hitPoseEvents:[...bank.hitPoseEvents,...(retreated.state.hitPoseEvents??[])],
           exitReturns:[...bank.exitReturns,...retreated.plans.map(plan=>({slot:nativeCombatSlot(source.enemies.find(a=>a.key===action.source)!),
             tick:source.ticks,plan}))]};
       }
@@ -375,12 +703,74 @@ export class ChnaBattleSession{
       globals:{...draft.state.globals,flags:result.script.flags.slice(),variables:result.script.variables.slice()},
       ...(result.state.palette?{chnaPalette:structuredClone(result.state.palette)}:{})}};
     this.mapSweeps.push(...summaries);
-    if(bank)this.nativeFrames={...bank,actors:structuredClone(result.state.actors),tint:structuredClone(result.state.tint),
+    if(bank)this.nativeFrames={...bank,rowPhase,rowViewPhase,actors:structuredClone(result.state.actors),tint:structuredClone(result.state.tint),
+      hitNumberInputs:structuredClone(result.state.hitNumberInputs??[]),hitBarInputs:structuredClone(result.state.hitBarInputs??[]),
+      statusIcons:originalStatusInputs(result.state.numeric?.profiles??[]),
       actionUpdates:bank.actionUpdates+(result.state.frameUpdates??0),actionDraws:bank.actionDraws+result.frames.length,
-      sounds:[...bank.sounds,...result.sounds]};
+      sounds:[...bank.sounds,...result.sounds],videoFills:[...bank.videoFills,...(result.state.videoFills??[])],hitPoseEvents:[...bank.hitPoseEvents,...(result.state.hitPoseEvents??[])],impacts:structuredClone(result.state.impacts??[]),impactEvents:[...bank.impactEvents,...(result.state.impactEvents??[])]};
+    this.actionViews=stream?[]:visuals;
     this.lastNativeAction={actionId:result.actionId,callbacks:result.callbacks,frames:result.frames.length,hits:result.state.numeric!.hits.length};
     };
-    return {context,commit};
+    return {context,commit,takeViews:()=>visuals.splice(0)};
+  }
+  /** Begin a single native action without resolving its body or
+   * committing HP/MP/RNG. The same original owners are retained
+   * across host frames. No competing action or idle tick may
+   * enter this isolated transaction before its terminal return. */
+  beginNativeAction(intent:NativeBattleIntent){
+    this.requireActionBoundary();
+    if(!this.nativeFrames)throw new Error('Original resumable action requires native battle clock');
+    const s=this.snapshot;
+    if(s.pending||s.outcome||s.blocked||(intent.kind==='enemy'?(!intent.whilePartySelecting&&s.ready.party)||!s.ready.enemy:!s.ready.party))
+      throw new Error('Original resumable action requires a ready actor');
+    const q=this.phase15Transaction(true,true,true),engine=this.engine,items=this.items,input=structuredClone(intent);
+    function* run():Generator<OriginalActionBoundary,EnemyTurn,void>{
+      const turn:EnemyTurn=input.kind==='enemy'?yield* engine.actEnemySteps(items,q.context,!!input.whilePartySelecting):
+        {kind:'action',action:input.kind==='attack'?yield* engine.attackPartySteps(input.target,q.context):
+          yield* engine.useSharedStockSteps(items,input.id,input.target,input.skill,q.context)};
+      if(turn.kind==='action')q.commit(turn.action);
+      return turn;
+    }
+    this.actionViews=[];
+    this.actionContinuation={steps:run(),takeViews:q.takeViews};
+  }
+  /** One real phase or CHNA continuation. Views are delivered
+   * once as they become available; they do not replay simulation.
+   * A failing/cancelled staged body has no numeric or MAPW commit. */
+  stepNativeAction():NativeBattleProgress{
+    const p=this.actionContinuation;
+    if(!p)throw new Error('No original battle action continuation');
+    try{
+      const q=p.steps.next(),views=p.takeViews();
+      if(q.done){
+        this.actionContinuation=undefined;
+        return {kind:'finished',turn:q.value,views:q.value.kind==='action'?views:[]};
+      }
+      return {kind:'running',boundary:q.value,views};
+    }catch(error){this.actionContinuation=undefined;throw error;}
+  }
+  /** Explicit discard of an uncommitted continuation. Audio and
+   * images already delivered to the host cannot be undone. */
+  cancelNativeAction(){
+    const p=this.actionContinuation;this.actionContinuation=undefined;
+    p?.steps.return(undefined as never);
+  }
+  /** Host confirmation of the original phase17 choice. */
+  chooseStance(stance:OriginalStance){
+    this.requireActionBoundary();
+    const bank=this.nativeFrames;
+    if(!bank)throw new Error('Original stance requires native battle clock');
+    let staged:BattleActionActor|undefined;
+    const action=this.engine.chooseNativeStance(stance,source=>{
+      const prior=bank.actors.find(p=>p.slot===nativeCombatSlot(source));
+      if(!prior)throw new Error('Original stance slot not bound');
+      const q=chooseOriginalStance(source,rebindOriginalIdleActor(prior,source,nativeEffectLocks(this.snapshot.statusEffects??[],source.key)),stance);
+      bank.runtime.validateIdleVariant(q.pose);
+      staged=q.pose;return q.actor;
+    });
+    this.nativeFrames={...bank,actors:bank.actors.map(a=>a.slot===staged!.slot?staged!:a)};
+    this.actionViews=[];
+    return action;
   }
   scriptedStock(id:number,target:string,skill:boolean,includePhase11=false){
     const q=this.phase15Transaction(includePhase11),action=this.engine.useSharedStock(this.items,id,target,skill,q.context);
@@ -400,12 +790,20 @@ export class ChnaBattleSession{
   }
   get phase15Available(){return !!(this.worldRuntime&&this.chapters&&this.phase15Seed.partyGF&&this.mapDraft);}
 
-  complete(){return this.engine.complete();}
-  result(){return this.engine.settlement();}
+  complete(){
+    this.requireActionBoundary();const pending=this.snapshot.pending;
+    const result=this.engine.complete();
+    const owner=this.commandMenu?.owner??this.commandChoice?.owner;
+    if(result||owner&&pending?.source===owner)this.closeCommandMenu();
+    else this.reconcileCommandOwner();
+    return result;
+  }
+  result(){this.requireActionBoundary();return this.engine.settlement();}
   /** @1F9B1 / @20F5A use original live lookup after inverse
    * battle slot swaps. Preserve explicit GF requests separately from
    * the battle-entry world. No DOS combat animation is claimed. */
   presentation(op:0x1c|0x56,args:number[],currentSlot:number,decode:(slot:number,direction:number,animation?:number,previous?:BattleMapActorFrame,evacuated?:EvacuatedActor)=>BattleMapActorFrame){
+    this.requireActionBoundary();
     // Only 1C gives FFFF the current-map-slot meaning; 56 goes
     // through ordinary ID lookup. Never select a later duplicate.
     if(op===0x1c&&args.length!==2||op===0x56&&args.length!==1)

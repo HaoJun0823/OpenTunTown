@@ -5,9 +5,11 @@ import {resolveStockHitSequence} from './StockHitSequence.js';
 import {planBattleEffectAllocation,seedNativeEffect} from './BattleEffectPool.js';
 import {syncOriginalEffectSlots} from './OriginalCombatSlots.js';
 import {supportsStockHit,resolvePreparedPhysicalHit,type HitActor} from './PhysicalHit.js';
+import {applyOriginalHitReaction} from './OriginalHitReaction.js';
+import {originalImpactAnimation,type OriginalImpactPresentation} from './OriginalImpact.js';
 import {OriginalRandom} from './OriginalRandom.js';
 
-const NUMERIC_FLAGS=0x8000001c;
+import {ORIGINAL_NUMERIC_FLAGS as NUMERIC_FLAGS} from './OriginalStance.js';
 const HIT_MARKER=0x20000000;
 const profile=(s:BattleActionState,a:BattleActionActor)=>{
  const p=s.numeric?.profiles.find(x=>x.slot===a.slot);
@@ -29,7 +31,8 @@ function enemySlots(s:BattleActionState){
 }
 /** @332B8: ABCD scans slots 0..4; FALL scans the encounter's
  * ordered 8ABC list, NOT all map residents or sorted enemy IDs.
- * Area excludes bit2, bit3, type3 and bit21 independently.
+ * Area excludes bit2, bit19, type3 and bit21 independently.
+ * 332EE/33374 test 0x80000, not the pending HP bit3.
  * A direct target retains the original single-row callback.
  */
 export function originalBattleHitTargets(s:BattleActionState):number[]{
@@ -38,7 +41,7 @@ export function originalBattleHitTargets(s:BattleActionState):number[]{
  const slots=allParty?s.actors.filter(a=>a.slot<5).map(a=>a.slot).sort((a,b)=>a-b):enemySlots(s);
  return slots.filter(slot=>{
    const a=actor(s,slot);
-   return a.type!==3&&!(a.flags&0x20000c);
+   return a.type!==3&&!(a.flags&0x280004);
  });
 }
 /** @33B3F bounded cleanup. Special bit27 hands off to phase21
@@ -50,7 +53,16 @@ export function originalBattleHitTargets(s:BattleActionState):number[]{
  */
 export function originalBattleReturnCleanup(source:BattleActionState,action:ActionDefinition):BattleActionState{
  const s=structuredClone(source),a=actor(s,s.currentSlot);
- if(a.actionBits&0x08000000)throw new Error('Original special phase21 cleanup not migrated');
+ if(a.actionBits&0x08000000){
+   // 33B3F returns before any lock release while 17179 bit27
+   // is set. Only the explicitly owned native carry can resume
+   // phase21. Other special returns remain unsupported.
+   const c=s.partyCarry;
+   if(!c||c.slot!==a.slot||c.stage!=='body'||!(a.actionBits&0x04000000))
+     throw new Error('Original special phase21 cleanup not migrated');
+   a.phaseWord=((a.phaseWord&65535)|(21<<16))>>>0;c.stage='return';
+   return s;
+ }
  clearOrdinaryReturnRegisters(a);
  if(s.targetSlot===BATTLE_TARGET_NONE||s.targetSlot===65535||!(a.flags&0x10000000))return s;
  a.flags=(a.flags&0xefffffff)>>>0;
@@ -82,10 +94,16 @@ export class OriginalBattleActionOwner{
    const q=this.runtime.sweepOtherActors(source);
    if(q.kind!=='advanced')throw new Error(q.kind==='blocked'?q.reason:'Unexpected native actor sweep continuation');
    if(q.state.nativeEffectClock){
-     for(const e of q.state.numeric!.effectPool!.effects.slice().sort((a,b)=>a.poolSlot-b.poolSlot)){
-       if(!e.native)throw new Error('Original type7 effect GF registers missing');
-       const next=this.runtime.advanceEffectGF(e.native);e.native=next.registers;
-       q.frames.push(...next.frames);q.sounds.push(...next.sounds);
+     const effects=q.state.numeric!.effectPool!.effects;
+     // 2FC56 visits one shared appended slot bank, in physical
+     // slot order, with a phase18 dispatch rather than a bare GF draw.
+     for(let i=0;i<20;i++){
+       const e=effects.find(e=>e.poolSlot===i);
+       if(e){
+         if(!e.native||q.state.impacts?.some(a=>a.poolSlot===i))throw new Error('Original type7/20 effect GF bank mismatch');
+         const next=this.runtime.advanceEffectGF(e.native);e.native=next.registers;
+         q.frames.push(...next.frames);q.sounds.push(...next.sounds);
+       }else this.runtime.sweepImpact(q.state,i,q.frames,q.sounds);
      }
    }
    const count=q.state.frameUpdates??0;
@@ -93,7 +111,7 @@ export class OriginalBattleActionOwner{
    q.state.frameUpdates=count+1;
    return {state:q.state,frames:q.frames,sounds:q.sounds};
  }
- hit(source:BattleActionState):BattleActionState{
+ hit(source:BattleActionState,presentation:OriginalImpactPresentation={frames:[],sounds:[]}):BattleActionState{
    const s=structuredClone(source),a=actor(s,s.currentSlot),n=s.numeric;
    if(!n||new Set(n.profiles.map(p=>p.slot)).size!==n.profiles.length||
      !Array.isArray(n.hits)||n.hits.length>=10000)throw new Error('Original action numeric bank required');
@@ -133,14 +151,56 @@ export class OriginalBattleActionOwner{
    const formation=(caster:ReturnType<typeof toNumeric>,t:ReturnType<typeof toNumeric>,draft:ReturnType<typeof toNumeric>[])=>({
      sourceProtected:caster.formationBack&&liveFront(caster.slot,draft),
      targetProtected:t.formationBack&&liveFront(t.slot,draft)});
+   const impactPresentation:OriginalImpactPresentation={frames:[],sounds:[]};
+   const updates=new Map<number,import('./BattleEffectPool.js').EffectStats>();
+   const reserved=()=>[...(s.transientEffect?[s.transientEffect.poolSlot]:[]),...(s.impacts??[]).map(a=>a.poolSlot)];
+   const allocateStatus=(hits:{target:number;result:import('./PhysicalHit.js').HitResult}[])=>{
+     if(!n.effectPool)return;
+     const plan=planBattleEffectAllocation(n.effectPool.effects,hits,slot=>{
+       const p=profile(s,actor(s,slot));
+       if(p.gaugeRate===undefined||!p.effectBase)throw new Error('Original effect target base registers not seeded');
+       return {current:updates.get(slot)??{gaugeRate:p.gaugeRate,attack:p.actor.attack,evadeWord:p.actor.evadeWord},base:p.effectBase};
+     },n.effectPool.tick,reserved());
+     if(s.nativeEffectClock)for(const event of plan.events)if(event.kind==='allocated'){
+       const e=plan.effects.find(e=>e.poolSlot===event.effect.poolSlot)!;
+       e.native=seedNativeEffect(a.position);
+       e.impactAnimation=hits.find(h=>h.target===e.target)?.result.doubled?0x441:normalized.field0e;
+       event.effect.native=structuredClone(e.native);event.effect.impactAnimation=e.impactAnimation;
+     }
+     n.effectPool.effects=plan.effects;n.effectPool.events.push(...plan.events);
+     if(s.liveSlots)syncOriginalEffectSlots(s.liveSlots,n.effectPool.effects);
+     for(const u of plan.updates)updates.set(u.target,u.stats);
+   };
+   const poseHit=(index:number,result:import('./PhysicalHit.js').HitResult,rng:OriginalRandom)=>{
+     if(!s.nativeHitReactions)return;
+     const target=actor(s,targets[index]);
+     if(s.impacts!==undefined){
+       // 35929's type7 allocation precedes 3226D, per target;
+       // do not batch all status allocations before all impacts.
+       allocateStatus([{target:target.slot,result}]);
+       const poolBase=s.liveSlots?.find(x=>x.effectPoolSlot===0)?.slot;
+       if(poolBase===undefined||!n.effectPool)throw new Error('Original hit effect bank not bound');
+       this.runtime.allocateImpact(s,originalImpactAnimation(normalized,result),a.slot,target,poolBase,
+         [...n.effectPool.effects.map(e=>e.poolSlot),...(s.transientEffect?[s.transientEffect.poolSlot]:[])],
+         impactPresentation.frames,impactPresentation.sounds);
+     }
+     const pose={...target,flags:((target.flags&~NUMERIC_FLAGS)|(result.target.flags&NUMERIC_FLAGS))>>>0};
+     const q=applyOriginalHitReaction(pose,a.slot,normalized,result,rng);
+     Object.assign(target,q.actor);
+     if(!q.actor.cursor)delete target.cursor;
+     if(q.cancelDelay)(s.cancelledDelaySlots??=[]).push(target.slot);
+     (s.hitPoseEvents??=[]).push(...q.events);
+     if(result.lethal)(s.videoFills??=[]).push({slot:target.slot,index:15,bytes:64000});
+   };
    const q=physical?(()=>{
      if(area||targets.length!==1||n.hits.length)throw new Error('Original physical action requires one FA hit');
      const caster=toNumeric(a.slot),target=toNumeric(targets[0]);
      const result=resolvePreparedPhysicalHit(caster,target,normalized,rng,n.counters,physical,formation(caster,target,[target]),true);
      a.actionBits=(a.actionBits&0xefffffff)>>>0;
-     return {source:result.source,targets:[result.target],hits:[{index:0,result}],random:rng.fork(result.nextCursor),counters:result.counters};
+     const next=rng.fork(result.nextCursor);poseHit(0,result,next);
+     return {source:result.source,targets:[result.target],hits:[{index:0,result}],random:next,counters:result.counters};
    })():resolveStockHitSequence(toNumeric(a.slot),targets.map(toNumeric),normalized,rng,n.counters,()=>true,
-     (caster,t,draft)=>formation(caster,t,[...draft]));
+     (caster,t,draft)=>formation(caster,t,[...draft]),true,poseHit);
    const sync=(slot:number,value:HitActor)=>{
      const t=actor(s,slot),p=profile(s,t);
      // Preserve actual animation/phase/lock bits, update only the
@@ -159,27 +219,12 @@ export class OriginalBattleActionOwner{
      if(hit.result.status?.kind==='gauge-reduce'&&hit.result.status.roll)a.phaseWord&=65535;
      n.hits.push({source:a.slot,target,result:hit.result});
    }
-   if(n.effectPool){
-     const plan=planBattleEffectAllocation(n.effectPool.effects,q.hits.map(h=>({target:targets[h.index],result:h.result})),slot=>{
-       const p=profile(s,actor(s,slot));
-       if(p.gaugeRate===undefined||!p.effectBase)throw new Error('Original effect target base registers not seeded');
-       return {current:{gaugeRate:p.gaugeRate,attack:p.actor.attack,evadeWord:p.actor.evadeWord},base:p.effectBase};
-     },n.effectPool.tick,s.transientEffect?[s.transientEffect.poolSlot]:[]);
-     if(s.nativeEffectClock){
-       // 35CBE copies the actual callback source anchor, including
-       // the anonymous phase11 caster proxy. No synthetic ID.
-       for(const event of plan.events)if(event.kind==='allocated'){
-         const e=plan.effects.find(e=>e.poolSlot===event.effect.poolSlot)!;
-         e.native=seedNativeEffect(a.position);event.effect.native=structuredClone(e.native);
-       }
-     }
-     n.effectPool.effects=plan.effects;n.effectPool.events.push(...plan.events);
-     if(s.liveSlots)syncOriginalEffectSlots(s.liveSlots,n.effectPool.effects);
-     for(const u of plan.updates){
-       const p=profile(s,actor(s,u.target));
-       p.gaugeRate=u.stats.gaugeRate;p.actor.attack=u.stats.attack;p.actor.evadeWord=u.stats.evadeWord;
-     }
+   if(s.impacts===undefined)allocateStatus(q.hits.map(h=>({target:targets[h.index],result:h.result})));
+   for(const [slot,stats] of updates){
+     const p=profile(s,actor(s,slot));
+     p.gaugeRate=stats.gaugeRate;p.actor.attack=stats.attack;p.actor.evadeWord=stats.evadeWord;
    }
+   presentation.frames.push(...impactPresentation.frames);presentation.sounds.push(...impactPresentation.sounds);
    n.rngCursor=q.random.cursor;n.counters={...q.counters};
    return s;
  }
@@ -192,5 +237,8 @@ export class OriginalBattleActionOwner{
    s.timerTicks=prior+ticks;return s;
  }
  cleanup(source:BattleActionState){return originalBattleReturnCleanup(source,this.action);}
- owners():BattleActionOwners{return {frame:s=>this.frame(s),hit:s=>this.hit(s),cleanup:s=>this.cleanup(s),timer:(s,ticks)=>this.timer(s,ticks)};}
+ owners():BattleActionOwners{return {frame:s=>this.frame(s),hit:s=>{
+   const presentation:OriginalImpactPresentation={frames:[],sounds:[]};
+   return {state:this.hit(s,presentation),...presentation};
+ },cleanup:s=>this.cleanup(s),timer:(s,ticks)=>this.timer(s,ticks)};}
 }

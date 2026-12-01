@@ -1,0 +1,583 @@
+{
+  "batch": 145,
+  "baseline": "ac67c28b10bd09dab2b1902694ccb626ed0968c3",
+  "scope": "Formal stable-field checkpoint writer/reader and local player export/Continue import; exact live world state persistence, not DOS SM/MA or native CD TOC implementation.",
+  "core_tests": 904,
+  "architecture": {
+    "imports": 1158,
+    "violations": 0
+  },
+  "native_registry": {
+    "entries": 390,
+    "relations": 216
+  },
+  "dispatch_status": {
+    "partial": 181,
+    "decoded": 4
+  },
+  "diagnostic": {
+    "scope": "Formal engine JSON field checkpoints using actual resources; independent diagnostic room input replay, portal transfer, resource fingerprint and rejection tests. No DOS save-format compatibility or mid-script/battle serialization.",
+    "results": [
+      {
+        "id": 8,
+        "result": "roundtrip",
+        "bytes": 28239,
+        "steps": 6,
+        "compared": 6,
+        "finalPhase": "field",
+        "finalScene": 8,
+        "sceneEdits": 1,
+        "activePaths": 0,
+        "frame": 2,
+        "identical": true
+      },
+      {
+        "id": 202,
+        "result": "roundtrip",
+        "bytes": 44747,
+        "steps": 6,
+        "compared": 4,
+        "finalPhase": "field",
+        "finalScene": 202,
+        "sceneEdits": 1,
+        "activePaths": 1,
+        "frame": 2,
+        "identical": true
+      },
+      {
+        "id": 201,
+        "result": "roundtrip",
+        "bytes": 22571,
+        "steps": 6,
+        "compared": 4,
+        "finalPhase": "field",
+        "finalScene": 201,
+        "sceneEdits": 1,
+        "activePaths": 0,
+        "frame": 2,
+        "identical": true
+      },
+      {
+        "id": 477,
+        "result": "roundtrip",
+        "bytes": 22574,
+        "steps": 6,
+        "compared": 5,
+        "finalPhase": "field",
+        "finalScene": 477,
+        "sceneEdits": 1,
+        "activePaths": 0,
+        "frame": 2,
+        "identical": true
+      },
+      {
+        "id": 500,
+        "result": "roundtrip",
+        "bytes": 22575,
+        "steps": 6,
+        "compared": 4,
+        "finalPhase": "field",
+        "finalScene": 500,
+        "sceneEdits": 1,
+        "activePaths": 0,
+        "frame": 2,
+        "identical": true
+      },
+      {
+        "id": 702,
+        "result": "roundtrip",
+        "bytes": 17726,
+        "steps": 2,
+        "compared": 1,
+        "finalPhase": "stopped",
+        "finalScene": 702,
+        "finalReason": "Error: Error: Original slot190 raw search origin outside decoded map",
+        "sceneEdits": 1,
+        "activePaths": 0,
+        "frame": 2,
+        "identical": true
+      },
+      {
+        "id": 738,
+        "result": "roundtrip",
+        "bytes": 18417,
+        "steps": 2,
+        "compared": 1,
+        "finalPhase": "stopped",
+        "finalScene": 738,
+        "finalReason": "Error: Error: Original slot190 raw search origin outside decoded map",
+        "sceneEdits": 1,
+        "activePaths": 0,
+        "frame": 2,
+        "identical": true
+      },
+      {
+        "id": 1132,
+        "result": "roundtrip",
+        "bytes": 15593,
+        "steps": 4,
+        "compared": 3,
+        "finalPhase": "stopped",
+        "finalScene": 1132,
+        "finalReason": "Error: Original bit28 contact has no matched MAPA region at 3548",
+        "sceneEdits": 1,
+        "activePaths": 0,
+        "frame": 2,
+        "identical": true
+      },
+      {
+        "id": 200,
+        "result": "roundtrip",
+        "bytes": 44742,
+        "steps": 6,
+        "compared": 6,
+        "finalPhase": "field",
+        "finalScene": 200,
+        "sceneEdits": 1,
+        "activePaths": 1,
+        "frame": 2,
+        "identical": true
+      },
+      {
+        "id": 56,
+        "result": "roundtrip",
+        "bytes": 42224,
+        "steps": 6,
+        "compared": 4,
+        "finalPhase": "field",
+        "finalScene": 56,
+        "sceneEdits": 1,
+        "activePaths": 0,
+        "frame": 2,
+        "identical": true
+      },
+      {
+        "id": 672,
+        "result": "roundtrip",
+        "bytes": 17067,
+        "steps": 2,
+        "compared": 1,
+        "finalPhase": "script",
+        "finalScene": 672,
+        "sceneEdits": 1,
+        "activePaths": 0,
+        "frame": 2,
+        "identical": true
+      }
+    ],
+    "rejects": [
+      "bad-json",
+      "old-format",
+      "checksum",
+      "version",
+      "different-resource",
+      "unknown-world-key",
+      "actor-count",
+      "rng",
+      "camera",
+      "leader-position",
+      "global-flags",
+      "invalid-palette",
+      "invalid-party",
+      "invalid-path-buffer",
+      "invalid-frame",
+      "invalid-cursor",
+      "duplicate-edits",
+      "duplicate-music",
+      "suspended",
+      "held-input",
+      "legacy-progress",
+      "held-live-input",
+      "boot-live-owner"
+    ],
+    "portal": {
+      "from": 202,
+      "to": 201,
+      "identical": true
+    },
+    "totals": {
+      "rooms": 11,
+      "replay_inputs": 52,
+      "compared_checkpoints": 39,
+      "rejections": 23
+    }
+  },
+  "fixed_battles": {
+    "requests": 47,
+    "committed": 47,
+    "phase1": 134,
+    "phase11": 18,
+    "phase15": 5,
+    "other": 0
+  },
+  "limitations": [
+    "Modern JSON version1 checkpoint format; original DOS SM/MA import/write, legacy V1/V2/V4 import, cross-schema migration and original menu/device semantics not implemented.",
+    "Only a completed ordinary visible field frame without suspended script, battle, region, field sweep, temporary lead, active full-screen image or held mouse sample is saveable. No serialized active VM/battle continuation or partial callback.",
+    "Restore reconnects immutable resources and preserves exact current owned registers, cursor offsets and scene edits; validates resource fingerprints, schema, register shapes, packed field widths, actor/resource bounds, path buffer structure and consistency checks. FNV-length fingerprints are accidental mismatch detection, not cryptographic security or proof of native reachability.",
+    "Old samples, transient UI/input journal, presentation queues and WebAudio/music playback phase are not serialized. Resume reconfigures current music and starts paused in browser. Diagnostic sessions remain diagnostic.",
+    "Actual CD TOC semantics at 74 corrected from earlier save-selection label; still decoded-only. Other pending 09/70/71 remain unchanged. No dispatcher maturity promotion.",
+    "Core diagnostic replay includes existing runtime stops (702,738,1132) and legal battle pause (672); restored and uninterrupted states match, not a claim those blockers are fixed.",
+    "No IDA full export or original DOS runtime differential. Standard Vite/client missing, Vitest permission denied; offline core, standalone build, and architecture audit passed."
+  ],
+  "natural": {
+    "settlement": {
+      "sceneId": 202,
+      "encounterId": 1,
+      "initialCursor": 0,
+      "outcome": 2,
+      "actions": 10,
+      "rngCursor": 164,
+      "party": [
+        {
+          "sourceSlot": 0,
+          "entityId": 435,
+          "eligible": true,
+          "hp": 12,
+          "maxHp": 19,
+          "growth": {
+            "levelBefore": 1,
+            "levelAfter": 1,
+            "experienceBefore": 0,
+            "experienceAfter": 2,
+            "hpIncrease": 0,
+            "mpIncrease": 0,
+            "attackIncrease": 0,
+            "defenseIncrease": 0,
+            "rateIncrease": 0,
+            "learning": [],
+            "complete": true
+          }
+        },
+        {
+          "sourceSlot": 1,
+          "entityId": 0,
+          "eligible": false,
+          "hp": 21,
+          "maxHp": 21
+        },
+        {
+          "sourceSlot": 2,
+          "entityId": 0,
+          "eligible": false,
+          "hp": 21,
+          "maxHp": 21
+        },
+        {
+          "sourceSlot": 3,
+          "entityId": 0,
+          "eligible": false,
+          "hp": 21,
+          "maxHp": 21
+        },
+        {
+          "sourceSlot": 4,
+          "entityId": 1,
+          "eligible": true,
+          "hp": 19,
+          "maxHp": 21,
+          "growth": {
+            "levelBefore": 1,
+            "levelAfter": 1,
+            "experienceBefore": 0,
+            "experienceAfter": 2,
+            "hpIncrease": 0,
+            "mpIncrease": 0,
+            "attackIncrease": 0,
+            "defenseIncrease": 0,
+            "rateIncrease": 0,
+            "learning": [],
+            "complete": true
+          }
+        }
+      ],
+      "enemyReset": [
+        {
+          "entityId": 465,
+          "sceneEntityIndex": 48,
+          "hpBefore": 0,
+          "hpAfter": 20,
+          "type3OnVictory": true
+        },
+        {
+          "entityId": 466,
+          "sceneEntityIndex": 49,
+          "hpBefore": 0,
+          "hpAfter": 15,
+          "type3OnVictory": true
+        }
+      ],
+      "reward": {
+        "money": 20,
+        "totalExperience": 4,
+        "experiencePerSurvivor": 2,
+        "creativePoints": 3,
+        "survivors": 2
+      },
+      "inventoryAfter": []
+    },
+    "continued": {
+      "point": {
+        "scene": 202,
+        "p": {
+          "x": 184,
+          "y": 25
+        },
+        "offset": 24156,
+        "dir": 4,
+        "frame": 1532,
+        "phase": "field"
+      },
+      "party": 1,
+      "follower": {
+        "id": 435,
+        "type": 17,
+        "offset": 20400,
+        "behavior": 381
+      },
+      "enemies": [
+        {
+          "slot": 48,
+          "id": 465,
+          "type": 3
+        },
+        {
+          "slot": 49,
+          "id": 466,
+          "type": 3
+        }
+      ],
+      "money": 520,
+      "clock": {
+        "hour": 11,
+        "minute": 56
+      },
+      "completed": 187,
+      "random": 164
+    },
+    "frameClock": {
+      "idleSweeps": 577,
+      "actionSweeps": 259,
+      "preservedSlots": [
+        17,
+        18,
+        19,
+        28,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "exactReplay": true,
+      "restoreMatches": true,
+      "idleOnlyDigest": "227089b824434b85fc2a77aab7989a04be478dcde297a4b826f17e7b848e47a2",
+      "terminalDisplayUpdates": 19,
+      "legacyIdleReferenceSweeps": 558,
+      "continuous": {
+        "idleUpdates": 577,
+        "idleDraws": 469,
+        "actionUpdates": 259,
+        "actionDraws": 828,
+        "sounds": 20
+      }
+    },
+    "streamTotals": {
+      "callbacks": 259,
+      "views": 269,
+      "sounds": 20
+    },
+    "legacyRenderChecks": [
+      {
+        "stage": "post-victory",
+        "actual": "80a1b3a81f6cd169958fd616bdd6d76e711179a63b4a6ace3690364c330589cb",
+        "expected": "227089b824434b85fc2a77aab7989a04be478dcde297a4b826f17e7b848e47a2",
+        "matched": false
+      },
+      {
+        "stage": "continued-field",
+        "actual": "f8898419a65702b17a3ad3d2dbe59e07ccd0453bd63afdd889cc14fc752c7327",
+        "expected": "6de39ace2685062a2b51a61a68ee4093a1ae4e090372668e1023b3a337beea1c",
+        "matched": false
+      }
+    ],
+    "checkpoint": {
+      "checkpoints": [
+        {
+          "label": "opening complete",
+          "scene": 8,
+          "frames": 0,
+          "completed": 4,
+          "bytes": 954562,
+          "rng": 0,
+          "party": 0,
+          "edits": 273,
+          "activePaths": 3,
+          "digest": "5e67e611dc71ccfe8574c0b03c83a8738db93cc7f48e6e1211c5f5bb889db3a7",
+          "identical": true,
+          "replaced": true
+        },
+        {
+          "label": "cross-map field",
+          "scene": 477,
+          "frames": 700,
+          "completed": 79,
+          "bytes": 966276,
+          "rng": 0,
+          "party": 0,
+          "edits": 277,
+          "activePaths": 0,
+          "digest": "9e9f2db911dd05d02241e4fdf58ec73a54f476227c34f268e06b650800bc148b",
+          "identical": true,
+          "replaced": true
+        },
+        {
+          "label": "recruited party",
+          "scene": 202,
+          "frames": 1446,
+          "completed": 171,
+          "bytes": 994069,
+          "rng": 0,
+          "party": 0,
+          "edits": 279,
+          "activePaths": 2,
+          "digest": "afb3906be71fdf1dbe95af14e8a328f6ff1e63329ac8f7edfa94505153022db2",
+          "identical": true,
+          "replaced": true
+        },
+        {
+          "label": "victory continued field",
+          "scene": 202,
+          "frames": 1532,
+          "completed": 187,
+          "bytes": 996799,
+          "rng": 164,
+          "party": 1,
+          "edits": 279,
+          "activePaths": 3,
+          "digest": "f8898419a65702b17a3ad3d2dbe59e07ccd0453bd63afdd889cc14fc752c7327",
+          "identical": true,
+          "replaced": true
+        }
+      ],
+      "additionalReplay": 4,
+      "battleSaveRejected": true
+    }
+  },
+  "browser": {
+    "scope": "Browser-visible local file import, original boot title, new game, normal input/auto clock, diagnostics separation and issue report. Original assets external.",
+    "audioTitle": {
+      "oscillators": 47,
+      "analysers": 1,
+      "nonzeroOutput": true,
+      "originalTrack": 8
+    },
+    "text": {
+      "nativePixelFontSizes": [
+        {
+          "width": 113.99791231732777,
+          "height": 40,
+          "font": 13.000016701461377,
+          "fits": true
+        },
+        {
+          "width": 113.99791231732777,
+          "height": 40,
+          "font": 14.999983298538622,
+          "fits": true
+        },
+        {
+          "width": 113.99791231732777,
+          "height": 40,
+          "font": 11.000016701461377,
+          "fits": true
+        }
+      ],
+      "repoLink": true
+    },
+    "title": {
+      "auto": true,
+      "hash": "164b5c241d6e2358ff9ee04c072636f1994eb91e54ef525bbf93d1b85ec63362",
+      "seconds": 8.51,
+      "debugHidden": true
+    },
+    "newGame": {
+      "originalPanel": "084916bd2831a5962c595ac0abfbce96314544648db961d1011bacf323cf13d4",
+      "dialogueConfirmations": 60,
+      "autoMoviesAndWaits": true
+    },
+    "audioOpening": {
+      "snapshot": {
+        "state": "suspended",
+        "muted": false,
+        "paused": true,
+        "volume": 0.62,
+        "archive": {
+          "wav": 580,
+          "xmi": 99
+        },
+        "track": 2,
+        "playlist": [
+          {
+            "id": 2,
+            "repeats": 255
+          }
+        ],
+        "channels": [],
+        "activeVoices": 12,
+        "counters": {
+          "musicTracks": 10,
+          "notes": 409,
+          "samples": 29,
+          "stops": 8,
+          "dropped": 0
+        },
+        "warnings": []
+      },
+      "webAudioEvidence": {
+        "oscillators": 362,
+        "buffers": 76,
+        "pcmNonzero": 76
+      }
+    },
+    "field": {
+      "scene": 8,
+      "automaticUpdates": true,
+      "pauseStable": true,
+      "frames": 20,
+      "issueReport": true
+    },
+    "checkpoint": {
+      "savedBytes": 954596,
+      "frame": 20,
+      "scene": 8,
+      "pixelHash": "347b6dfc68001cae7708c4fd1be6db0c717d334aafbca75aace59dfc84b1f545",
+      "invalidImportPreserved": true,
+      "titleContinue": true,
+      "sameExport": true,
+      "pausedAfterLoad": true
+    },
+    "hitDisplaySetting": {
+      "default": "numbers",
+      "toggle": "bars",
+      "restored": "numbers"
+    },
+    "battleClock": {
+      "default": "wait",
+      "toggle": "active",
+      "restored": "wait"
+    },
+    "diagnostics": {
+      "separate": true,
+      "manualMode": true,
+      "originalRegionRoute": "202 -> 264 -> 201"
+    },
+    "returnTitle": {
+      "hash": "164b5c241d6e2358ff9ee04c072636f1994eb91e54ef525bbf93d1b85ec63362",
+      "mobileNoHorizontalOverflow": true
+    },
+    "pageErrors": [],
+    "networkRequests": []
+  }
+}

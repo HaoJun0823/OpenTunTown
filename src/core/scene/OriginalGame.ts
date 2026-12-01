@@ -1,12 +1,12 @@
 import {SceneCatalog,offsetToTile} from './SceneCatalog.js';
 import type {SceneEntry} from './SceneCatalog.js';
 import {SceneWorld} from './SceneWorld.js';
-import {AnimationCatalog} from './Animation.js';
+import {AnimationCatalog,type BattleTintRegisters} from './Animation.js';
 import {MapwArchive} from './MapwArchive.js';
 import {MapwVM} from './MapwVM.js';
 import {MapwWorldRuntime,type MapwWorldState,type MapwWorldEvent} from './MapwWorldRuntime.js';
 import {ChnaWorldSession} from './ChnaWorldSession.js';
-import {readOrdinaryBattleRegisters,type SharedBattleResources,type ChnaBattleSession} from './ChnaBattleSession.js';
+import {readOrdinaryBattleRegisters,type SharedBattleResources,type ChnaBattleSession,type NativeBattleIntent} from './ChnaBattleSession.js';
 import {readPartyRegisters,RecruitmentCatalog} from './ChnaParty.js';
 import {readEmptyHeroSkillSlots,readRecruitmentRows} from '../battle/RecruitmentSeed.js';
 import {readRandomStream} from '../battle/OriginalRandom.js';
@@ -18,15 +18,21 @@ import {readOriginalLookupScratch} from './OriginalLookupScratch.js';
 import {readPartyBattleAnimations} from '../battle/PartyBattleAnimations.js';
 import {readOriginalInputRegisters,type OriginalInputRegisters} from './OriginalInputRegisters.js';
 import type {OriginalLookupScratch} from './OriginalEntityLookup.js';
+import {engineResourceIdentity,restoreEngineCheckpoint,saveEngineCheckpoint,type EngineCheckpointState} from '../save/EngineCheckpoint.js';
 import {readOriginalScriptRegisters,SM_BASE,SM_LENGTH} from '../save/DosSave.js';
 import {readWorldRecoveryClock} from '../time/WorldRecoveryClock.js';
 import {ChainFont} from '../graphics/ChainFont.js';
 import type {ScreenTextStyle} from '../graphics/ScreenText.js';
+import {originalPcxPath,readOriginalDemoImages,decodeOriginalPcx} from '../graphics/OriginalPcx.js';
 import {MapImageArchive} from '../graphics/MapImageArchive.js';
 import {LskArchive} from '../resource/LskArchive.js';
 import {WaveArchive} from '../resource/WaveArchive.js';
 import {XmiArchive} from '../resource/XmiArchive.js';
 import {animationAudioCue,originalAudioCue,type OriginalAudioCue} from './OriginalAudio.js';
+import {readOriginalStockMenuTables} from '../battle/OriginalStockMenu.js';
+import {readOriginalCommandMenuTables} from '../battle/OriginalCommandMenu.js';
+import {readOriginalRowDisplacement,type OriginalRowDisplacement} from '../graphics/OriginalRowDisplacement.js';
+import {decodeOriginalMenuSprites} from '../graphics/OriginalMenuSprites.js';
 import {SpriteArchive,type IndexedFrame} from '../graphics/SpriteArchive.js';
 import {loadSceneMap,type SceneMap} from './SceneGraphics.js';
 import {ChapterScripts,chapterFilename} from '../script/ChapterScripts.js';
@@ -48,7 +54,12 @@ export class OriginalGameResources{
   readonly waves?:WaveArchive;
   readonly music?:XmiArchive;
   readonly initialScreenTextStyle:ScreenTextStyle;
+  readonly initialBattleTint:BattleTintRegisters;
+  readonly hitNumberOffsets:number[];
+  readonly rowDisplacement:OriginalRowDisplacement;
+  readonly menuSprites?:SpriteArchive;
   private readonly initial:Uint8Array;
+  private readonly demoImages:ReturnType<typeof readOriginalDemoImages>;
   private readonly initialLookupScratch:OriginalLookupScratch;
   private readonly initialInput:OriginalInputRegisters;
   private readonly initialSavedDirection:number;
@@ -60,13 +71,23 @@ export class OriginalGameResources{
   private readonly spriteCache=new Map<number,SpriteArchive>();
   private readonly frameCache=new Map<string,IndexedFrame>();
   private readonly files:ReadonlyMap<string,Uint8Array>;
+  private checkpointIdentity?:string;
   constructor(files:ReadonlyMap<string,Uint8Array>){
     this.files=new Map(files);
     const exe=this.require('TUNTOWN.EXE'),mapz=this.require('MAPZ.EXE'),orc=this.require('ORC.EXE');
     this.initial=readOriginalLeData(exe,SM_BASE,SM_LENGTH);
+    this.demoImages=readOriginalDemoImages(exe);
     this.initialLookupScratch=readOriginalLookupScratch(exe);
     this.initialInput=readOriginalInputRegisters(exe);
     this.initialSavedDirection=new DataView(readOriginalLeData(exe,0x52303,4).buffer).getUint32(0,true);
+    // Original 2C17F/F6: three byte maxima and three dword factors.
+    const tint=readOriginalLeData(exe,0x55bb8,15),tv=new DataView(tint.buffer,tint.byteOffset,tint.byteLength);
+    this.initialBattleTint=[tint[0],tint[1],tint[2],tv.getUint32(3,true),tv.getUint32(7,true),tv.getUint32(11,true)];
+    if(this.initialBattleTint.some(n=>n>255))throw new Error('Unsupported initial original tint factors');
+    this.rowDisplacement=readOriginalRowDisplacement(exe);
+    const digitOffsets=readOriginalLeData(exe,0x5211f,30),dv=new DataView(digitOffsets.buffer,digitOffsets.byteOffset,digitOffsets.byteLength);
+    this.hitNumberOffsets=Array.from({length:15},(_,i)=>dv.getInt16(2*i,true));
+    if(files.has('MENU.WSK'))this.menuSprites=decodeOriginalMenuSprites(this.require('MENU.WSK'));
     const textStyle=readOriginalLeData(exe,0x58120,3);
     this.initialScreenTextStyle={ink:textStyle[0],shadow:textStyle[1],plain:!!(textStyle[2]&1)};
     if(files.has('CHAIN.DSK'))this.chainFont=new ChainFont(this.require('CHAIN.DSK'));
@@ -88,7 +109,8 @@ export class OriginalGameResources{
       validateFrame:f=>this.frame(f.spriteId,f.frameIndex),frameSize:f=>this.frame(f.spriteId,f.frameIndex),randomStream:readRandomStream(exe),
       sampleInfo:id=>{if(!waves)throw new Error('Original WAV.LSK required');return waves.sample(id).info;},
       recruitment:(id,override)=>recruitment.profile(id,override)});
-    this.battleResources={catalog:new BattleCatalog(orc),items,registers:readOrdinaryBattleRegisters(this.initial),partyBattleAnimations:readPartyBattleAnimations(exe)};
+    this.battleResources={catalog:new BattleCatalog(orc),items,registers:readOrdinaryBattleRegisters(this.initial),partyBattleAnimations:readPartyBattleAnimations(exe),
+      rowRaster:{wave:this.rowDisplacement,frameInfo:f=>this.frame(f.spriteId,f.frameIndex)},commandMenuTables:readOriginalCommandMenuTables(exe),stockMenuTables:readOriginalStockMenuTables(exe)};
     for(let i=0;i<=16;i++){const n=chapterFilename(i);if(files.has(n))this.chapters.set(i,new ChapterScripts(this.require(n)));}
     if(!this.chapters.has(1))throw new Error('Original CHNA1.EXE required');
   }
@@ -100,6 +122,10 @@ export class OriginalGameResources{
   }
   resetDisplayResources(){
     this.mapCache.clear();this.spriteCache.clear();this.frameCache.clear();this.imageCache.clear();
+  }
+  loadPcx(id:number){return decodeOriginalPcx(this.require(originalPcxPath(id)),id);}
+  loadDemoImages(){
+    return this.demoImages.map((e,i)=>({frame:decodeOriginalPcx(this.require(e.path),i),delayTicks:e.delayTicks}));
   }
   loadMovie(id:number){return this.require('V'+String(id).padStart(4,'0')+'.LSK');}
   loadMapImages(id:number){
@@ -168,6 +194,11 @@ export class OriginalGameResources{
     const script={...i.script,audio:{current:[...entry.musicIds,...entry.musicParameters]}};
     return {world,script};
   }
+  get engineCheckpointIdentity(){return this.checkpointIdentity??=engineResourceIdentity(this.files);}
+  restoreCheckpoint(text:string,captureAudio=false){
+    const restored=restoreEngineCheckpoint(text,this.engineCheckpointIdentity,this);
+    return new OriginalGameSession(this,restored.mode,restored.world.entryId,captureAudio,restored);
+  }
   boot(captureAudio=false){return new OriginalGameSession(this,'boot',ORIGINAL_BOOT.entry,captureAudio);}
   diagnosticRoom(entryId:number,captureAudio=false){return new OriginalGameSession(this,'diagnostic',entryId,captureAudio);}
 }
@@ -192,7 +223,14 @@ export class OriginalGameSession{
   private audioQueue:OriginalAudioCue[]=[];
   private chnaAudioCursor=0;
   private battleAudioCursor=0;
-  constructor(readonly resources:OriginalGameResources,readonly mode:'boot'|'diagnostic',entryId:number,private readonly captureAudio=false){
+  private streamedBattleAudio:import('./Animation.js').AnimationSound[]=[];
+  constructor(readonly resources:OriginalGameResources,readonly mode:'boot'|'diagnostic',entryId:number,private readonly captureAudio=false,restored?:EngineCheckpointState){
+    if(restored){
+      this.state=restored.world;this.script=restored.script;this.done=restored.completed;this.frames=restored.frames;
+      this.phaseValue='field';this.bootIndex=4;this.startingNewGame=mode==='boot';
+      if(captureAudio&&this.script.audio)this.audioQueue.push({kind:'configure',words:this.script.audio.current.slice()});
+      return;
+    }
     if(mode==='boot'&&entryId!==ORIGINAL_BOOT.entry)throw new Error('Original board-init entry mismatch');
     const q=resources.seedRoom(entryId);this.state=q.world;this.script=q.script;
     this.phaseValue=mode==='boot'?'boot':'field';
@@ -219,6 +257,51 @@ export class OriginalGameSession{
     const q=this.combat.nativeSoundsSince(this.battleAudioCursor);this.battleAudioCursor=q.next;
     this.audioQueue.push(...q.sounds.map(animationAudioCue));
   }
+  /** A committed action can be replayed for display without
+   * simulating its rules twice. Transfer exactly its suffix of
+   * GF sounds to the visual clock; keep any earlier idle sounds
+   * on the normal audio queue. If already consumed, do not replay. */
+  drainBattleVisuals(){
+    const b=this.combat;if(!b)return [];
+    const views=b.drainBattleVisuals();if(!views.length)return views;
+    const sounds=views.flatMap(v=>v.sounds);
+    const pending=b.nativeSoundsSince(this.battleAudioCursor);
+    const start=pending.sounds.length-sounds.length;
+    if(this.captureAudio&&start>=0&&JSON.stringify(pending.sounds.slice(start))===JSON.stringify(sounds)){
+      this.audioQueue.push(...pending.sounds.slice(0,start).map(animationAudioCue));
+      this.battleAudioCursor=pending.next;
+    }else for(const v of views)v.sounds=[];
+    return views;
+  }
+  /** Live action presentation, rather than replaying precomputed
+   * committed snapshots. Committed idle cues stay on their normal
+   * journal. The exact streamed action suffix is acknowledged once
+   * on terminal commit, preventing duplicate WAV playback. */
+  beginNativeBattleAction(intent:NativeBattleIntent){
+    const b=this.combat;if(!b)throw new Error('Original battle not started');
+    this.collectBattleAudio();b.beginNativeAction(intent);this.streamedBattleAudio=[];
+  }
+  stepNativeBattleAction(){
+    const b=this.combat;if(!b)throw new Error('Original battle not started');
+    let progress:ReturnType<ChnaBattleSession['stepNativeAction']>;
+    try{progress=b.stepNativeAction();}
+    catch(error){this.streamedBattleAudio=[];throw error;}
+    const sounds=progress.views.flatMap(v=>v.sounds);
+    if(this.captureAudio){
+      this.streamedBattleAudio.push(...sounds);
+      this.audioQueue.push(...sounds.map(animationAudioCue));
+    }
+    if(progress.kind==='finished'){
+      if(this.captureAudio&&progress.turn.kind==='action'&&progress.turn.action.phase15){
+        const pending=b.nativeSoundsSince(this.battleAudioCursor);
+        if(JSON.stringify(pending.sounds)!==JSON.stringify(this.streamedBattleAudio))
+          throw new Error('Original streamed battle audio journal mismatch');
+        this.battleAudioCursor=pending.next;
+      }
+      this.streamedBattleAudio=[];this.collectBattleAudio();
+    }
+    return progress;
+  }
   /** Host-only presentation delivery, never a save or VM mutation. */
   drainAudio(){
     this.collectBattleAudio();
@@ -228,6 +311,19 @@ export class OriginalGameSession{
   /** The player may send an interaction only after the suspended
    * remainder of a field scan has been completed. */
   get fieldInputReady(){return this.phaseValue==='field'&&!this.cursor;}
+  /** Host-only modern checkpoint, never an original SM/MA file.
+   * No active interpreter, battle or suspended field callback may
+   * be serialized as if it had already committed. */
+  get checkpointAvailable(){
+    const s=this.state;
+    return this.fieldInputReady&&!this.chna&&!this.combat&&!s.pendingScript&&!s.fieldRegion&&!s.resumeProximity&&!s.interactionFacing&&!s.chnaLoads&&
+      !s.chnaTemporaryLead&&!s.chnaLeadHidden&&!!s.leader&&!!s.chnaLead&&!s.chnaInput?.mouseButtons&&s.chnaPresentation?.mapImageIndex===undefined;
+  }
+  exportCheckpoint(){
+    if(!this.checkpointAvailable)throw new Error('Engine checkpoint requires a completed ordinary field frame');
+    return saveEngineCheckpoint({mode:this.mode,world:this.state,script:this.script,frames:this.frames,completed:this.done},
+      this.resources.engineCheckpointIdentity,this.resources);
+  }
   get reason(){return this.failure;}
   get event(){return this.chna?.event;}
   get battle(){return this.combat;}
@@ -265,9 +361,14 @@ export class OriginalGameSession{
     try{
       this.chna=new ChnaWorldSession(this.resources.runtime,this.state,this.resources.chapters,this.script,
         {loadMovie:id=>this.resources.loadMovie(id),loadMapImages:id=>this.resources.loadMapImages(id),
+         loadPcx:id=>this.resources.loadPcx(id),loadDemoImages:()=>this.resources.loadDemoImages(),
          resetDisplayResources:()=>this.resources.resetDisplayResources(),
          ...(this.resources.chainFont?{screenTextStyle:this.resources.initialScreenTextStyle}:{}),
-         ...(this.mode==='boot'&&this.startingNewGame&&this.bootIndex<4?{mediaState:this.resources.newGameMedia(),instructionLimit:20000}:{})});
+         // This resource-only host has no MSCDEX drive. Original
+         // mode0 is explicit across every formal script, not just
+         // the new-game prefix. Never fake a successful disc probe.
+         mediaState:this.resources.newGameMedia(),cdProbe:()=>({kind:'no-drive'}),
+         ...(this.mode==='boot'&&this.startingNewGame&&this.bootIndex<4?{instructionLimit:20000}:{})});
       this.chnaAudioCursor=0;
       this.phaseValue=this.mode==='boot'&&this.bootIndex<4?'boot':'script';
       this.accept(this.chna.run());
@@ -418,7 +519,7 @@ export class OriginalGameSession{
   }
   beginBattle(){
     if(!this.chna||this.combat||this.phaseValue==='stopped')throw new Error('No fresh battle request');
-    this.combat=this.chna.beginBattle(this.resources.battleResources);this.battleAudioCursor=0;return this.combat;
+    this.combat=this.chna.beginBattle(this.resources.battleResources);this.battleAudioCursor=0;this.streamedBattleAudio=[];return this.combat;
   }
   resumeBattle(){
     if(!this.chna||!this.combat||this.phaseValue==='stopped')throw new Error('No owned battle');

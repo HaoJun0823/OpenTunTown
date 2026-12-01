@@ -4,6 +4,7 @@ export interface AnimationFrame{
   offsetX:number;offsetY:number;tileOffsetX:number;tileOffsetY:number;
   footprintWidth:number;footprintHeight:number;
 }
+export interface AnimationOverlay{frameIndex:number;flipX:boolean;offsetX:number;offsetY:number}
 export interface AnimationSequence{frames:AnimationFrame[];loopStart:number}
 export type AnimationSound={kind:'play';id:number;parameter:number}|{kind:'stop';id:number};
 export interface AnimationCursor{
@@ -12,7 +13,9 @@ export interface AnimationCursor{
 }
 export type BattleTintRegisters=[number,number,number,number,number,number];
 export interface BattleAnimationRegisters{phaseWord:number;movementWord:number;tint?:BattleTintRegisters;renderFlags?:number;
-  linkedScreen?:{axis:'x'|'y';copyTarget:boolean}[]}
+  linkedScreen?:{axis:'x'|'y';copyTarget:boolean}[];videoFills?:number[];
+  /** 10A59 pending F159; FFFF restores it in the same draw. */
+  savedAnimation?:number;restoredAnimation?:number}
 export interface AnimationStep{cursor:AnimationCursor;sounds:AnimationSound[];skippedBattleWords:number[];commands:number[];battleRegisters?:BattleAnimationRegisters}
 /** 31E42: AL reload, AH remaining, upper word battle phase. */
 export function battleAnimationGate(word:number):{word:number;ready:boolean}{
@@ -24,7 +27,7 @@ export function battleAnimationGate(word:number):{word:number;ready:boolean}{
 
 /**
  * Graphics subset shared by @27F48 and @1C756. FD selects WSK,
- * FE low-byte records are skipped by both original drawing paths.
+ * FE low-byte records are skipped by the GF stepper but read by the field renderer.
  * EFFF jumps to an absolute MAPZ-relative address, FFFF loops to start.
  * NPC FC/FB/F9/... have runtime effects, so the graphics reader rejects them.
  * Party FC/FB are skipped by @28037. Timing and other side effects not modeled.
@@ -153,7 +156,7 @@ export class AnimationCatalog{
    * The caller supplies the already-resolved health variant 2/7.
    * No guessed pending GF switch, linked screen writes or sound mixing. */
   battleStep(id:number,variant:number,direction:number,initial:AnimationFrame,registers:BattleAnimationRegisters,
-    previous?:AnimationCursor):AnimationStep{
+    previous?:AnimationCursor,normalizeRestoredVariant?:(id:number,variant:number)=>number):AnimationStep{
     if(!Number.isInteger(id)||id<1||id>65535||!(id&0x7fff)||!Number.isInteger(variant)||variant<0||variant>255||![0,2,4,6].includes(direction))
       throw new Error('Invalid native battle GF selector');
     battleAnimationGate(registers.phaseWord);
@@ -166,8 +169,9 @@ export class AnimationCatalog{
       if(p<0||p+2>v.byteLength)throw new Error('Original battle GF descriptor outside data');
       return p;
     };
-    const r={phaseWord:registers.phaseWord,movementWord:registers.movementWord,
+    const r:BattleAnimationRegisters={phaseWord:registers.phaseWord,movementWord:registers.movementWord,
       ...(registers.tint?{tint:registers.tint.slice() as BattleTintRegisters}:{})};
+    const resolve=(id:number,variant:number,r:BattleAnimationRegisters)=>{
     let p=address(id&0x7fff);
     if(v.getUint16(p,true)===0x4647){
       // Ordinary actors often have eleven entries; equipment
@@ -193,10 +197,27 @@ export class AnimationCatalog{
       throw new Error('Unreviewed original battle GF descriptor prefix');
     const start=v.getUint32(p+2*direction,true);
     if(start+2>v.byteLength)throw new Error('Original battle GF frame pointer outside data');
+    return start;
+    };
+    if(registers.savedAnimation!==undefined){
+      if(!Number.isInteger(registers.savedAnimation)||registers.savedAnimation<0||registers.savedAnimation>0xffffffff)
+        throw new Error('Invalid original saved animation word');
+      r.savedAnimation=registers.savedAnimation;
+    }
+    const start=resolve(id,variant,r);
     const relative=previous&&previous.id===id&&previous.direction===direction?((previous.nextOffset-previous.start)<<16)>>16:0;
     const cursor:AnimationCursor={id,direction,party:false,start,nextOffset:start+relative,
       frame:{...initial},steps:previous?.steps??0,flags:0,cycleEnd:false};
-    return this.step(cursor,r);
+    return this.step(cursor,r,(word,regs,prior)=>{
+      const nextId=word&65535,rawVariant=word>>>16;
+      if(!nextId||!(nextId&0x7fff)||rawVariant>255)throw new Error('Invalid restored native GF selector');
+      // 1CBD9 re-evaluates 2/7 from HP in the same draw, after
+      // FFFF changes F159 and jumps back to 1C77F.
+      const nextVariant=normalizeRestoredVariant?.(nextId,rawVariant)??rawVariant;
+      const nextStart=resolve(nextId,nextVariant,regs);
+      regs.savedAnimation=0;regs.restoredAnimation=(nextId|(nextVariant<<16))>>>0;
+      return {...prior,id:nextId,start:nextStart,nextOffset:nextStart};
+    });
   }
   begin(id:number,direction:number,initial:AnimationFrame,party=false):AnimationStep{
     return this.step(this.startCursor(id,direction,initial,party));
@@ -232,7 +253,14 @@ export class AnimationCatalog{
     }
     throw new Error('Saved animation cursor is not a supported image boundary');
   }
-  step(previous:AnimationCursor,battle?:BattleAnimationRegisters):AnimationStep{
+  /** Check address bounds without advancing GF or replaying audio.
+   * Engine checkpoints retain exact live cursors, not reconstructed
+   * DOS saved offsets. This is a bounds check, not proof of reachability. */
+  validateCheckpointCursor(cursor:AnimationCursor){
+    for(const p of [cursor.start,cursor.nextOffset])
+      if(!Number.isSafeInteger(p)||p<0||p+2>this.v.byteLength)throw new Error('Engine checkpoint GF cursor outside MAPZ');
+  }
+  step(previous:AnimationCursor,battle?:BattleAnimationRegisters,restart?:(word:number,regs:BattleAnimationRegisters,prior:AnimationCursor)=>AnimationCursor):AnimationStep{
     const v=this.v,frame={...previous.frame};
     const sounds:AnimationSound[]=[],skippedBattleWords:number[]=[],commands:number[]=[];
     let p=previous.nextOffset,flags=previous.flags,cycleEnd=false;const regs=battle?{...battle}:undefined;
@@ -255,7 +283,13 @@ export class AnimationCatalog{
         }else skippedBattleWords.push(word,value);
         p+=4;continue;
       }
-      if(word===0xffff){p=previous.start;continue;}
+      if(word===0xffff){
+        if(regs?.savedAnimation){
+          if(!restart)throw new Error('Original FFFF saved animation needs descriptor owner');
+          previous=restart(regs.savedAnimation,regs,previous);
+        }
+        p=previous.start;continue;
+      }
       if(word===0xefff){p=v.getUint32(p+2,true);continue;}
       if(!previous.party&&word===0xfa){flags=(flags|0x20000000)>>>0;p+=2;continue;}
       if(regs&&word===0xf6){
@@ -266,6 +300,9 @@ export class AnimationCatalog{
         p+=8;continue;
       }
       if(regs&&word===0xf5){regs.renderFlags=0x20000;p+=2;continue;}
+      // 1C96E..1C989: fill the entire 320x200 VGA aperture with
+      // palette index 15. The separate renderer owns the write.
+      if(regs&&word===0xf4){(regs.videoFills??=[]).push(15);p+=2;continue;}
       if(!previous.party&&word===0xf9){
         sounds.push({kind:'play',id:v.getUint16(p+2,true),parameter:v.getUint16(p+4,true)});p+=6;continue;
       }
@@ -299,6 +336,22 @@ export class AnimationCatalog{
       return finish();
     }
     throw new Error('Explicit animation instruction budget exceeded');
+  }
+  /** 13561/13670..136D0: in non-battle mode the renderer reads
+   * consecutive FE records at the current relative PC. They select
+   * another image in the same WSK, with signed screen-base offsets.
+   * No GF step, sound, random draw or cursor write is performed. */
+  fieldOverlays(cursor:AnimationCursor):AnimationOverlay[]{
+    const out:AnimationOverlay[]=[];
+    let p=cursor.nextOffset;
+    if(!Number.isInteger(p)||p<0||p+1>=this.data.length)throw new Error('Invalid original GF overlay PC');
+    while(this.data[p]===0xfe){
+      if(out.length>=128||p+4>this.data.length)throw new Error('Truncated or excessive original GF overlays');
+      const word=this.data[p+1];
+      out.push({frameIndex:word&127,flipX:!!(word&128),offsetX:this.v.getInt8(p+2),offsetY:this.v.getInt8(p+3)});
+      p+=4;
+    }
+    return out;
   }
   walkCycle(id:number,direction:0|2|4|6,initialSprite=0):AnimationFrame[]{
     return this.sequence(id,direction,initialSprite,true).frames;

@@ -539,7 +539,7 @@
     "295 hidden-lead header seeds are not applicable to field-input probes, not failures or successes.",
     "Full IDA function inventory, DOS differential, complete semantic contracts and browser battle verification pending."
   ],
-  "latest_partial_review_batch": 128,
+  "latest_partial_review_batch": 146,
   "batch114": {
     "scope": "Batch114 entity lifecycle cluster. Fixed original-resource diagnostics and synthetic boundary cases; no native DOS differential or new campaign progress.",
     "baseline_commit": "aa44faf016afd242189fb89a60e55ff1a9b306ea",
@@ -5208,5 +5208,1566 @@
       "External/digital flagged music, CD audio, original AIL buffer aliases/release/driver timing, complete battle sound timing remain partial. Boot splash cues are not replayed after fast title startup.",
       "Browser title/new game/field/return/issue report checked; full natural first battle and all battle audio not rerun this batch. Standard Vite/client and Vitest environment still blocked."
     ]
+  },
+  "batch131": {
+    "batch": 131,
+    "scope": "Original HP display register service in continuous battle; area mask correction; explicit VGA fill request. No complete native animation/timing closure.",
+    "core_tests": 817,
+    "architecture": {
+      "imports": 1057,
+      "violations": 0
+    },
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47,
+      "phase1": 134,
+      "phase11": 18,
+      "phase15": 5,
+      "other": 0
+    },
+    "effect_clock": {
+      "cases": 27,
+      "completed": 22,
+      "no_allocation": 5,
+      "effect_slots_completed": 25,
+      "main_scans": 14748,
+      "periodic_pulses": 24,
+      "actions": 376
+    },
+    "physical": {
+      "totals": {
+        "actions": 31,
+        "party": 23,
+        "enemy": 8,
+        "frames": 2505,
+        "callbacks": 961
+      },
+      "victories": 3
+    },
+    "equipment": {
+      "totals": {
+        "actions": 35,
+        "party": 26,
+        "enemy": 9,
+        "frames": 2908,
+        "callbacks": 1144
+      },
+      "victories": 3
+    },
+    "exit_delay": {
+      "cases": 48,
+      "path_updates": 402,
+      "delay_updates": 1500,
+      "full_victory_cases": 3
+    },
+    "test_scope_note": "Physical/equipment/exit-delay/withdrawal probes earlier in Batch131, before final area mask and F4 correction. Final fixed/revival/effect/natural/core completed. No new browser/audio listening test or DOS timing reference.",
+    "limitations": [
+      "Full saved-animation and death phase ownership pending",
+      "VGA fill journal not yet rendered",
+      "Two historical postbattle pixel hashes differ; independent replay and restoration pass",
+      "Standard Vite/Vitest environment unavailable; core fallback and standalone build pass",
+      "User reports Batch130 music normal and Web/DOS playback speed mismatch; audio unchanged"
+    ],
+    "natural": {
+      "outcome": 2,
+      "actions": 10,
+      "rng_cursor": 164,
+      "money": 520,
+      "frame": 1532,
+      "scripts": 187,
+      "terminal_display_updates": 19
+    },
+    "revival": {
+      "battle_count": 10,
+      "victories": 9,
+      "defeats": 1,
+      "actions": 163,
+      "display_updates": 4878,
+      "video_fill_requests": 9
+    }
+  },
+  "batch132": {
+    "scope": "Bounded continuous GF hit reaction/restore, revival/death and 30D6F boundary correction. No complete concurrent DOS scheduler or pixel oracle.",
+    "core_tests": 823,
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47,
+      "phase1": 134,
+      "phase11": 18,
+      "phase15": 5,
+      "other": 0
+    },
+    "pose_events": {
+      "reaction": 143,
+      "restore": 143,
+      "death": 30,
+      "revival": 6
+    },
+    "revival_battles": 10,
+    "revival_actions": 163,
+    "paths": {
+      "cases": 48,
+      "completed": 48,
+      "terminal_kinds": {
+        "delay": 28,
+        "retreat": 20
+      }
+    },
+    "full_withdrawal_commits": 3,
+    "status_effects": {
+      "cases": 27,
+      "completed": 22,
+      "no_allocation": 5,
+      "allocated": 25,
+      "expired": 25,
+      "periodic_pulses": 24,
+      "main_scans": 14748
+    },
+    "natural": {
+      "outcome": 2,
+      "actions": 10,
+      "rng_cursor": 164,
+      "money": 520,
+      "frame": 1532,
+      "scripts": 187
+    },
+    "known_issues": [
+      "OPENING-EXPRESSION-001",
+      "AUDIO-CLOCK-001"
+    ],
+    "limitations": [
+      "30D89 full party scan/path callback pending; pure planner only",
+      "3226D/phase18 hit-effect allocation/rendering pending",
+      "Concurrent active-action death cancellation and selected-party cleanup pending",
+      "VGA fills journaled, not rendered",
+      "Historical postbattle pixel hashes differ, independent MAPW replay/restore pass",
+      "Standard Vite typecheck/build lacks vite/client, Vitest permission denied; fallback core and standalone pass",
+      "Opening expression issue not localized; no DOS frame differential or new audio listening/browser test"
+    ]
+  },
+  "batch133": {
+    "batch": 133,
+    "baseline": "17afd9aac189c7033748a754b94c717dd3e75d38",
+    "scope": "Actual type20/phase18 effect lifetime and GF/SFX validation, shared pool with type7 and12. Bounded continuous owner, not DOS raster or full concurrent clock.",
+    "core_tests": 829,
+    "architecture": {
+      "imports": 1077,
+      "violations": 0
+    },
+    "revival": {
+      "battles": 10,
+      "actions": 163,
+      "impacts": {
+        "allocations": 163,
+        "releases": 163,
+        "draws": 1845,
+        "active": 0
+      },
+      "revival_items": [
+        263,
+        323,
+        325,
+        351,
+        355,
+        381
+      ],
+      "completed": 10
+    },
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47,
+      "phase1": 134,
+      "phase11": 18,
+      "phase15": 5,
+      "other": 0
+    },
+    "physical": {
+      "actions": 31,
+      "party": 23,
+      "enemy": 8,
+      "frames": 3047,
+      "callbacks": 961
+    },
+    "equipment": {
+      "actions": 35,
+      "party": 26,
+      "enemy": 9,
+      "frames": 3563,
+      "callbacks": 1144
+    },
+    "withdrawal": {
+      "cases": 48,
+      "terminal_checks": 48,
+      "full_battles": 3
+    },
+    "test_scope_note": "Full isolated effect, shared pool, revival and final core tests after presentation-order correction. Other integration regressions preceded that ordering-only correction; natural first-battle output retained.",
+    "limitations": [
+      "Bounded initial explicit geometry and zero tile displacement; stale raw row fields not fully modeled",
+      "Full pool overwrite rejects rather than corrupts existing rows",
+      "No DOS battle raster compositor or full concurrent scheduler; tint/render flags recorded, not final pixels",
+      "Critical separate 32058 sample call remains partial",
+      "Opening red-haired expression issue not fixed; audio clock discrepancy remains",
+      "Existing Vite/vite-client/Vitest environment limitations; core fallback works",
+      "No new browser end-to-end or DOS differential"
+    ],
+    "isolated": {
+      "selectors": 39,
+      "zeroSelectors": 5,
+      "cases": 156,
+      "released": 156,
+      "frames": 4164,
+      "updates": 4540,
+      "gated": 532,
+      "sounds": 170,
+      "uniqueValidatedFrames": 941,
+      "uniqueSamples": 34
+    },
+    "shared_pool": {
+      "allocations": 101,
+      "releases": 96,
+      "draws": 1836,
+      "reused": 46,
+      "active": 5,
+      "maxPool": 5,
+      "periodicImpacts": 24,
+      "areaOrderingChecks": 25
+    },
+    "natural": {
+      "actions": 10,
+      "outcome": 2,
+      "rng_cursor": 164,
+      "money": 520,
+      "frame": 1532,
+      "scripts": 187
+    }
+  },
+  "batch134": {
+    "scope": "Read-only field FE overlays and bounded original-resource battle visual capture/playback. No new numeric battle semantics or full DOS raster equivalence.",
+    "core_tests": 833,
+    "architecture": {
+      "imports": 1084,
+      "violations": 0
+    },
+    "opening_overlay_boundaries": 6,
+    "field_overlay_scan": {
+      "bindings": 381,
+      "overlayRecords": 12,
+      "uniqueOverlayFrames": 7,
+      "blocked": 0,
+      "scenes": 2,
+      "animationIds": 2
+    },
+    "battle_action_snapshots": 269,
+    "stock_snapshots": 96,
+    "natural": {
+      "outcome": 2,
+      "actions": 10,
+      "rng_cursor": 164,
+      "money": 520,
+      "frame": 1532,
+      "scripts": 187
+    },
+    "browser": {
+      "normal_launch": true,
+      "opening_samples": 29,
+      "page_errors": 0,
+      "network_requests": 0,
+      "battle_e2e": false
+    },
+    "limitations": [
+      "Battle visual playback is staged after numeric commit, not a live concurrent native dispatcher. The UI withholds next-action choices until playback completes.",
+      "Actual phase1/11/15 frames rasterized in core probes; browser acceptance covers title/opening/field/audio and not full browser battle playback.",
+      "Native row interleave, full sprite LUT/tint/F5 effects, VGA fill duration, status indicators, native HP HUD and exact DOS timing remain incomplete.",
+      "Opening FE omission verified for scene8 slot6/entity26 and WSK745; identity as user-reported red-haired partner and full DOS visual equivalence not independently confirmed.",
+      "No new DOS differential or full IDA function registry. Vite/client missing and Vitest permission denied; offline core and standalone compilation pass."
+    ]
+  },
+  "batch135": {
+    "scope": "Bounded native indexed sprite raster and original hit-number glyph presentation; no new numeric damage formula or complete DOS renderer.",
+    "core_tests": 842,
+    "architecture": {
+      "imports": 1100,
+      "violations": 0
+    },
+    "raster": {
+      "selectors": 39,
+      "cases": 156,
+      "frames": 4160,
+      "tintFrames": 4112,
+      "ordinaryFrames": 48,
+      "changedFrames": 3780,
+      "lookupPixels": 10966680,
+      "remapChecks": 156,
+      "blendChecks": 156
+    },
+    "lookup_sizes": {
+      "65536": 3,
+      "69632": 324
+    },
+    "glyph": {
+      "menuFrames": 400,
+      "glyphChecks": 1680,
+      "uniqueGlyphs": 23,
+      "offsets": [
+        0,
+        -10,
+        -16,
+        -18,
+        -14,
+        4,
+        -5,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47,
+      "phase1": 134,
+      "phase11": 18,
+      "phase15": 5,
+      "other": 0
+    },
+    "revival": {
+      "battles": 10,
+      "commits": 10,
+      "actions": 163
+    },
+    "status_effects": {
+      "cases": 27,
+      "completed": 22,
+      "pulses": 24,
+      "impact_allocations": 101,
+      "impact_releases": 96
+    },
+    "natural": {
+      "outcome": 2,
+      "actions": 10,
+      "rng_cursor": 164,
+      "money": 520,
+      "frame": 1532,
+      "scripts": 187,
+      "visual": {
+        "frames": 269,
+        "mappedPixels": 326347,
+        "hitGlyphs": 109,
+        "hitFrames": 109,
+        "visibleEffectRows": 204,
+        "sounds": 20
+      },
+      "modes": {
+        "normal": 6406,
+        "blend": 269,
+        "remap": 50,
+        "tint": 80
+      }
+    },
+    "browser": {
+      "normal_launch": true,
+      "opening_samples": 29,
+      "page_errors": 0,
+      "network_requests": 0,
+      "battle_e2e": false
+    },
+    "limitations": [
+      "Native indexed rendering is a bounded preview: per-row displacement, exact native scan/window interleaving, VGA fill timing, raw special blitters and unavailable remap suffixes are not closed.",
+      "Hit numbers are projected before the existing display timer increment. Three-digit subset only; original bar raster, status icons, exact DOS HUD, and complete status-only magnitude/marker writes remain pending.",
+      "Action presentation is replay after numeric commit; full concurrent DOS battle scheduler and original timing remain pending.",
+      "No DOS frame or real sound-device differential; natural battle raster exercised in core only, browser test covers title/opening/field/audio and diagnostics.",
+      "Standard Vite typecheck/build missing vite/client; Vitest execution permission denied; standalone build and fallback core pass.",
+      "Opening FE fix retained; player confirmation pending. Original Web/DOS audio clock discrepancy retained."
+    ]
+  },
+  "batch136": {
+    "scope": "Read-only native pending HP bars, battle status icon projection, actual row displacement seed/raster and staged preview row cursor. No new numeric combat rules.",
+    "core_tests": 851,
+    "architecture": {
+      "imports": 1112,
+      "violations": 0
+    },
+    "hud": {
+      "frames": 192,
+      "barGlyphs": 36,
+      "statusGlyphs": 72,
+      "barFrames": 12,
+      "statusFrames": 70,
+      "changedHud": 70
+    },
+    "rowRaster": {
+      "cases": 544,
+      "comparedPixels": 34816000,
+      "changedFrames": 340,
+      "edgeGuards": 0,
+      "menuGlyphs": 16
+    },
+    "rowScan": {
+      "bindings": 381,
+      "uniqueFrames": 1480
+    },
+    "natural": {
+      "outcome": 2,
+      "rng_cursor": 164,
+      "money": 520,
+      "frame": 1532,
+      "scripts": 187,
+      "visual": {
+        "frames": 269,
+        "hitGlyphs": 109,
+        "barGlyphs": 0,
+        "statusGlyphs": 0,
+        "mappedPixels": 326347,
+        "sounds": 20
+      }
+    },
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47,
+      "phase1": 134,
+      "phase11": 18,
+      "phase15": 5,
+      "other": 0
+    },
+    "status_effects": {
+      "cases": 27,
+      "completed": 22,
+      "periodic_hits": 24
+    },
+    "browser": {
+      "normal_launch": true,
+      "hitDisplayToggle": true,
+      "opening_samples": 29,
+      "page_errors": 0,
+      "network_requests": 0,
+      "battle_e2e": false
+    },
+    "limitations": [
+      "Original row raster uses the actual executable table. Shared preview cursor is seeded at battle entry and advanced at existing bounded visual boundaries; exact field/menu lifecycle, native scan window interleave and concurrent dispatcher remain partial.",
+      "381 actual MAPA GF bindings / 1480 unique frames contained no row-mode witness. Real MENU frame 47 native menu references and WSK237 diagnostic raster verify the primitive, not a naturally reached distortion or a full menu implementation.",
+      "HP bars are pending-hit bars, not a permanently visible full HUD. Original resource glyphs and status bits 0..11 supported; other indices are diagnosed when outside MENU.WSK. Host option affects next battle only.",
+      "Natural first battle uses default numbers; bar and status rendering witnessed in actual ORC108 diagnostic skill transactions. Browser validates setting/title/opening/audio/field, not full browser battle.",
+      "No DOS per-frame differential or complete IDA export. Historical post-battle RGBA mismatches remain recorded. Vite/client absent and Vitest permission denied; offline core and standalone build pass."
+    ]
+  },
+  "batch137": {
+    "scope": "Single resumable staged native action, phase1/11/15, identical synchronous drain and host steps; no new numeric formula, full concurrent battle dispatcher, or DOS differential.",
+    "core_tests": 853,
+    "architecture": {
+      "imports": 1114,
+      "violations": 0
+    },
+    "paired": {
+      "callbacks": 140,
+      "globals": 134,
+      "views": 140,
+      "sounds": 12,
+      "hitCount": 10
+    },
+    "encounterPrefix": {
+      "actions": 20,
+      "enemyActions": 8,
+      "suspensions": 693,
+      "outcome": 0
+    },
+    "cancelAfterStagedHit": true,
+    "lateCallbackRollback": true,
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47,
+      "phase1": 134,
+      "phase11": 18,
+      "phase15": 5,
+      "other": 0
+    },
+    "status_effects": {
+      "cases": 27,
+      "completed": 22,
+      "periodic_hits": 24
+    },
+    "natural": {
+      "outcome": 2,
+      "rng_cursor": 164,
+      "money": 520,
+      "frame": 1532,
+      "scripts": 187,
+      "stream": {
+        "callbacks": 259,
+        "views": 269,
+        "sounds": 20
+      }
+    },
+    "browser": {
+      "normal_launch": true,
+      "opening_samples": 29,
+      "page_errors": 0,
+      "network_requests": 0,
+      "battle_e2e": false
+    },
+    "limitations": [
+      "One staged active action at a time. Gauge/status main scan and final numeric commit still bounded/serialized; no concurrent ready-action dispatch or per-frame committed HP/MP writes.",
+      "Host yields on native global frame/timer barriers, with at most 64 non-rendering continuations per tick. Timer values are retained but original wall-clock durations not yet matched.",
+      "Staged visuals and cues already emitted cannot be undone on failure/cancel; committed numeric/RNG/map/GF journals remain unchanged. Enemy errors retain existing blocked decision contract.",
+      "Browser normal startup/opening/field/audio and settings regressions pass, not full browser battle. Natural battle and exactly-once streamed sound bridge tested in core.",
+      "No DOS frame/device differential or full IDA export. Historical post-victory RGBA differences retained. Vite/client absent, Vitest permission denied; offline core and standalone build pass."
+    ]
+  },
+  "batch138": {
+    "scope": "Original post-dispatch phase0 gauge, main scan byte, phase17 stance confirmation and 32533 stance amount arithmetic; bounded serial native action owner.",
+    "core_tests": 861,
+    "architecture": {
+      "imports": 1124,
+      "violations": 0
+    },
+    "stance": {
+      "scans": 1066,
+      "actions": 16,
+      "hits": 16,
+      "modified": 16,
+      "stanceFrames": 502,
+      "clearByHit": 6,
+      "cases": 16,
+      "regen": 12,
+      "gaugeReturns": 10
+    },
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47,
+      "phase1": 134,
+      "phase11": 18,
+      "phase15": 5,
+      "other": 0
+    },
+    "resumable": {
+      "callbacks": 140,
+      "globals": 134,
+      "views": 140,
+      "sounds": 12,
+      "hitCount": 10
+    },
+    "status_effects": {
+      "cases": 27,
+      "completed": 22,
+      "periodic_hits": 24,
+      "impact_allocations": 101,
+      "impact_releases": 96
+    },
+    "browser": {
+      "normal_launch": true,
+      "page_errors": 0,
+      "network_requests": 0,
+      "battle_e2e": false
+    },
+    "limitations": [
+      "Only bounded completed main scan clock is advanced, initialized to zero at battle entry. Native early abort, global cross-battle counter lifecycle, full queued multi-actor dispatcher and original wall-clock timing are not closed.",
+      "Host confirms two phase17 stance choices; full interactive DOS menu, selected-party persistent latch and other phase branches remain partial.",
+      "No complete browser battle end-to-end; actual stance and native action paths are validated in core on altered diagnostic party stats. Browser title/opening/field/audio/settings regression passed.",
+      "No DOS pixel/timing/device differential or full IDA export. Standard Vite/client absent and Vitest permission denied; offline core, standalone player and architecture checks passed."
+    ],
+    "natural": {
+      "outcome": 2,
+      "rng_cursor": 164,
+      "money": 520,
+      "frame": 1532,
+      "scripts": 187,
+      "stream": {
+        "callbacks": 259,
+        "views": 269,
+        "sounds": 20
+      }
+    }
+  },
+  "batch139": {
+    "scope": "Persistent party/enemy native selection registers, forward ready-party cycle and opt-in active-selection main scan and serialized enemy dispatch.",
+    "core_tests": 868,
+    "architecture": {
+      "imports": 1125,
+      "violations": 0
+    },
+    "selection": {
+      "scans": 1362,
+      "heldScans": 1334,
+      "heldEnemy": 16,
+      "concurrentReady": 16,
+      "actions": 16,
+      "cycles": 24,
+      "continuations": 478,
+      "cases": 8,
+      "lethal_cases": 8,
+      "lethal_witnesses": 6
+    },
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47,
+      "phase1": 134,
+      "phase11": 18,
+      "phase15": 5,
+      "other": 0
+    },
+    "resumable": {
+      "actions": 20,
+      "enemyActions": 8,
+      "suspensions": 693,
+      "outcome": 0
+    },
+    "stance": {
+      "scans": 1066,
+      "actions": 16,
+      "modified": 16,
+      "clearByHit": 6,
+      "cases": 16,
+      "regen": 12,
+      "gaugeReturns": 10
+    },
+    "status_effects": {
+      "cases": 27,
+      "completed": 22,
+      "periodic_hits": 24,
+      "impact_allocations": 101,
+      "impact_releases": 96
+    },
+    "browser": {
+      "normal_launch": true,
+      "clock_toggle": true,
+      "page_errors": 0,
+      "network_requests": 0,
+      "battle_e2e": false
+    },
+    "limitations": [
+      "Native selections are retained at completed host boundaries. Original 30460/352F7/31C75/2FBC1 interleave, early exits and all raw menu cache/input registers are not fully implemented.",
+      "Both sides may be selected simultaneously, and enemy actions execute while the party menu is waiting. Only one staged action body can run at a time. No simultaneous independent commits or claim of full native concurrency.",
+      "Host retains gauge>=999 and bound-row checks for dispatch after selection. Forward cycle is bounded to executable rows. Invalid selected party is released at commit; vanished enemies are discarded as a host guard. Native backwards/menu mouse paths remain unimplemented.",
+      "Experimental active clock is opt-in, one main scan per host tick when no enemy action is ready; no exact DOS timing. Normal wait mode remains default.",
+      "Actual selection tests use altered diagnostic party statistics. Browser validates startup/opening/audio/field/settings, not the full active-selection battle UI. Two of eight fragile-target probes did not encounter selected lethal within their bounded budget.",
+      "No DOS per-frame/device differential or full IDA export. Standard Vite/client absent and Vitest permission denied; offline core, standalone build and architecture audit passed."
+    ],
+    "natural": {
+      "outcome": 2,
+      "rng_cursor": 164,
+      "money": 520,
+      "frame": 1532,
+      "scripts": 187,
+      "stream": {
+        "callbacks": 259,
+        "views": 269,
+        "sounds": 20
+      }
+    }
+  },
+  "batch140": {
+    "scope": "Original command icon bank, EXE-driven expansion/jitter, bounded menu owner and physical target rectangles. Existing serialized action owner retained.",
+    "core_tests": 874,
+    "architecture": {
+      "imports": 1129,
+      "violations": 0
+    },
+    "menu": {
+      "frames": 288,
+      "changed": 288,
+      "edgeCases": 24,
+      "commands": 32,
+      "callbacks": 209,
+      "cases": 8,
+      "targetAttacks": 8,
+      "waitingPreserved": 4
+    },
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47,
+      "phase1": 134,
+      "phase11": 18,
+      "phase15": 5,
+      "other": 0
+    },
+    "selection": {
+      "scans": 1362,
+      "heldScans": 1334,
+      "heldEnemy": 16,
+      "concurrentReady": 16,
+      "actions": 16,
+      "cycles": 24,
+      "continuations": 478
+    },
+    "browser": {
+      "normal_launch": true,
+      "page_errors": 0,
+      "network_requests": 0,
+      "battle_menu_e2e": false
+    },
+    "limitations": [
+      "The four-command menu is an optional host presentation of original art, not a complete execution of native phase8/4/13/14/17 input loops. Modern buttons remain available. Skill/item submenu selection and stance confirmation use existing host controls.",
+      "Original 8B26/7699 and one-time tutorial CHNA calls are not migrated. Hover highlighting, menu open/cancel and preview clock are host adaptations; actual 90B3 opening/jitter data and layout are read from EXE.",
+      "Pointer targeting uses ordinary live enemy sprite rectangles, physical slot order, unsigned origin clipping and existing numeric eligibility. Full native action-aware target eligibility, area/portrait selection and original cursor registers remain partial.",
+      "Eight actual two-member encounter fixtures have altered diagnostic stats. Four enemy action tests preserve the menu owner; no simultaneous action-body execution.",
+      "Browser title/opening/field/audio/settings tested, not full battle menu UI end-to-end. Core actual resource rendering and hit selection tested. No DOS frame-by-frame differential or full IDA export. Standard Vite/client absent and Vitest permission denied; offline core, standalone build and architecture audit passed."
+    ],
+    "natural": {
+      "outcome": 2,
+      "rng_cursor": 164,
+      "money": 520,
+      "frame": 1532,
+      "scripts": 187,
+      "stream": {
+        "callbacks": 259,
+        "views": 269,
+        "sounds": 20
+      }
+    }
+  },
+  "batch141": {
+    "scope": "Original stock classification, six-row scroll caches, indexed panel, confirmation and stock target qualification; bounded existing native action owner.",
+    "core_tests": 882,
+    "architecture": {
+      "imports": 1136,
+      "violations": 0
+    },
+    "stock_menu": {
+      "frames": 68,
+      "rows": 68,
+      "disabled": 16,
+      "callbacks": 136,
+      "consumption": 4,
+      "cases": 8,
+      "separateCaches": 2,
+      "costCases": 1,
+      "revivalCases": 6
+    },
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47,
+      "phase1": 134,
+      "phase11": 18,
+      "phase15": 5,
+      "other": 0
+    },
+    "resumable": {
+      "actions": 20,
+      "enemyActions": 8,
+      "suspensions": 693,
+      "outcome": 0
+    },
+    "status_effects": {
+      "cases": 27,
+      "completed": 22,
+      "periodic_hits": 24,
+      "impact_allocations": 101,
+      "impact_releases": 96
+    },
+    "revival_items": 6,
+    "positive_mp_skill": [
+      {
+        "id": 8,
+        "actor": "P0",
+        "mp": 10,
+        "callbacks": 39
+      }
+    ],
+    "browser": {
+      "normal_launch": true,
+      "page_errors": 0,
+      "network_requests": 0,
+      "battle_menu_e2e": false
+    },
+    "limitations": [
+      "Host menu has the original category/scroll/cache subset and palette panel, not a complete native modal phase13/14/4 stack. Cache resets per battle; native cross-battle raw cache persistence, all mouse drag and tutorial calls remain pending.",
+      "Original 32BEF local predicate intersects existing bounded numeric stock support and side restrictions; complete raw GF-only flags, target portrait pass and all area/consumption variants (including item bit4000) remain partial.",
+      "Disabled labels show native MP/battle flags or existing numeric unsupported/no-target; a numerically qualified action can still stop on unimplemented GF/script dependencies. Native item descriptions are shown in accessible host controls, not the complete original bottom-panel font renderer. Empty rows displayed blank, not sentinel6 art.",
+      "Actual menu probes use altered diagnostic party stats/learned skills/bag. Original follower skill8 costs 10 MP; six actual revival item menus complete to victory. Full browser battle UI end-to-end and DOS device/pixel/timing differential are not completed.",
+      "Original active clock remains serialized, no multi-action-body concurrency. Vite/client absent and Vitest permission denied; offline core, standalone build and architecture audit passed. No full IDA export."
+    ],
+    "natural": {
+      "outcome": 2,
+      "rng_cursor": 164,
+      "money": 520,
+      "frame": 1532,
+      "scripts": 187,
+      "stream": {
+        "callbacks": 259,
+        "views": 269,
+        "sounds": 20
+      }
+    }
+  },
+  "batch142": {
+    "scope": "Native stock source mode and preparation, raw MP gate vs debit, bit4000 retained items, staged skill debit, side-independent direct/area selection in supported action shapes.",
+    "core_tests": 888,
+    "architecture": {
+      "imports": 1139,
+      "violations": 0
+    },
+    "stock_preparation": {
+      "action_cases": 17,
+      "repeated_uses": 4,
+      "self_mp_cases": 2,
+      "rejected_mp_gate_cases": 4,
+      "group_target_cases": 12,
+      "callbacks": 743
+    },
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47,
+      "phase1": 134,
+      "phase11": 18,
+      "phase15": 5,
+      "other": 0
+    },
+    "resumable": {
+      "actions": 20,
+      "enemyActions": 8,
+      "suspensions": 693,
+      "outcome": 0
+    },
+    "stock_menu": {
+      "frames": 68,
+      "rows": 68,
+      "disabled": 16,
+      "callbacks": 136,
+      "consumption": 4
+    },
+    "revival_items": 6,
+    "browser": {
+      "normal_launch": true,
+      "page_errors": 0,
+      "network_requests": 0,
+      "battle_menu_e2e": false
+    },
+    "limitations": [
+      "All stock preparation changes are enabled on the existing continuous native battle owner. Earlier compatibility numerical subset retains its original strict shapes. Source mode is actual learned/carried list, not category alone.",
+      "Original phase4 debits marked items on target confirmation, phase5 may wait/recheck target and MP, phase19/20 performs carried choreography. Host stages costs in isolated action and commits only on successful return. Full marker registers, wait/reselection and early-debit timing are not claimed migrated.",
+      "The native group anchor and direct predicate are side-independent. Existing support, binding, type, exit and MP-column checks remain. Complete GF-only flags, area revival/MP-to-unbound rows, portrait and hover marker pass, native menu/modal loops are still partial.",
+      "Real-resource action probes use diagnostic learned and inventory seeds in original ORC108, including entries artificially placed into a learned/carried list to exercise both source modes; not a natural acquisition or proof of all action shapes. Unsupported GF/script dependencies still stop explicitly.",
+      "Original active clock remains single staged action body. Browser startup/field/audio/settings tested, not full interactive browser battle UI. No DOS device/frame differential or full IDA export; local raw LE page disassembly used for callsite evidence. Vite/client missing, Vitest permission denied; offline core and standalone HTML pass."
+    ],
+    "natural": {
+      "outcome": 2,
+      "rng_cursor": 164,
+      "money": 520,
+      "frame": 1532,
+      "scripts": 187,
+      "stream": {
+        "callbacks": 259,
+        "views": 269,
+        "sounds": 20
+      }
+    }
+  },
+  "batch143": {
+    "scope": "Original phase19/20/21 party consumable approach, carried phase11/15 action, deferred cleanup and target locks; native target corner glyph and remap preview.",
+    "core_tests": 895,
+    "architecture": {
+      "imports": 1143,
+      "violations": 0
+    },
+    "carry": {
+      "cases": 9,
+      "consumable_cases": 7,
+      "retained_cases": 2,
+      "carry_callbacks": 56,
+      "callbacks": 304,
+      "views": 304,
+      "distinct_carry_frames": 56,
+      "post_hit_cancel_cases": 7,
+      "sync_stream_equivalence": 2
+    },
+    "target_preview": {
+      "frames": 90,
+      "painted": 600,
+      "remapTicks": 30,
+      "cases": 3
+    },
+    "catalog": {
+      "actions": 23,
+      "definitions": 43,
+      "completed": 23,
+      "blocked": 0,
+      "notAdmitted": 0,
+      "carryFrames": 184
+    },
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47,
+      "phase1": 134,
+      "phase11": 18,
+      "phase15": 5,
+      "other": 0
+    },
+    "resumable": {
+      "actions": 20,
+      "enemyActions": 8,
+      "suspensions": 693,
+      "outcome": 0
+    },
+    "revival_items": 6,
+    "browser": {
+      "normal_launch": true,
+      "page_errors": 0,
+      "network_requests": 0,
+      "battle_menu_e2e": false
+    },
+    "natural": {
+      "outcome": 2,
+      "rng_cursor": 164,
+      "money": 520,
+      "frame": 1532,
+      "scripts": 187,
+      "stream": {
+        "callbacks": 259,
+        "views": 269,
+        "sounds": 20
+      }
+    },
+    "limitations": [
+      "Phase19/20/21 implemented only for marked party consumables on the existing continuous native action owner. Original enemy branch retains 93AA and draws a 12-callback item name panel; that branch is verified in LE bytes but not executed. Retained bit4000 items and learned skills do not use carry.",
+      "The actual phase5 wait/reselection, early inventory debit, original 31C75/2FBC1 interleave, simultaneous independent action bodies, and all nested special return paths are not complete. Host remains atomic; cancel after staged FA does not commit HP or bag. Cross-row native pointer overflow is explicitly rejected.",
+      "The phase11 caster variant0 correction is applied for the migrated carried route; non-carried phase11 keeps the historical projection. Existing unsupported GF/CHNA scripts still stop rather than being silently skipped.",
+      "Hover clock projects original 8B14 modulo15, 91AF XOR4, native corner art and bit10000 remap only into view copies. Raw FDD9 bit25 consumption, 8B10/8B14 register interleaving, target name panel 3527F, portrait hit pass and full DOS mouse/paint timing remain partial. No invented names or sprites.",
+      "Catalog coverage is one representative per 23 distinct admitted category0 ORC actions, covering 43 MAPZ definitions by shared action ID; 43 individual executions are not claimed. Real-resource probes use adjusted diagnostic stats and bag, not natural acquisition. All 23 representatives completed.",
+      "Browser actual ZIP startup/opening/field/audio/settings passed, not the complete browser battle menu chain. No original DOS frame/device differential or full IDA export; local raw LE page disassembly used. Vite/client missing, Vitest permission denied; offline core, standalone HTML and architecture checks passed."
+    ]
+  },
+  "batch144": {
+    "scope": "Original CHNA6F demo sequence and 72 numbered still PCX playback, bounded original indexed image ownership; current fixed-world and formal-room audit refresh.",
+    "core_tests": 900,
+    "architecture": {
+      "imports": 1146,
+      "violations": 0
+    },
+    "dispatch_status": {
+      "partial": 181,
+      "decoded": 4
+    },
+    "pcx": {
+      "decoded": 38,
+      "unsupported_large": 3,
+      "demo": 21,
+      "ending_images": 12,
+      "ending_fades": 384,
+      "ending_waits": 408
+    },
+    "fixed_world": {
+      "scope": "One representative per original header, visible nonempty actor references, original script and GF/WSK; 10:00 empty flags, 1000 money, first choice, explicit test lead ID1/GF23 at original spawn, camera, RNG5052, phase0; new shared session packed callback enabled, explicit control byte4 and absolute and elapsed subtick0, original map palette and validated WAV archive; explicit empty follower seed using original SM0 numeric slots, original hero skill seed, fade step4 test seed; no natural campaign activation, full DOS rendering, or battle resolution.",
+      "rows": 415,
+      "shared": {
+        "stopped": 21,
+        "end": 344,
+        "battle": 48,
+        "event-limit": 2
+      },
+      "committed": 344,
+      "frameAcks": 756,
+      "updateAcks": 440,
+      "drawAcks": 316,
+      "stopReasons": {
+        "Original media state seed required for 0x76": 1,
+        "Error: Error: Original slot190 raw search origin outside decoded map": 14,
+        "Original base controls require explicit scope": 4,
+        "event-limit": 2,
+        "Opcode 0x57 decoded but execution is not implemented": 2
+      }
+    },
+    "formal_world": {
+      "scope": "Formal OriginalGameSession diagnosticRoom; one original entry per unique MAPA header; skip non-field preconditions; idle then right, <=64 dialogue/wait acknowledgements per input; no save, task, position, battle outcome or RNG injection; choices and battles left paused. No natural reachability, all alias spawns, or DOS equivalence claim.",
+      "headers": 621,
+      "entries": 1495,
+      "counts": {
+        "field": 322,
+        "not-applicable": 295,
+        "stopped": 3,
+        "paused": 1
+      },
+      "policy": {
+        "input": [
+          "idle",
+          6
+        ],
+        "maxAcknowledgementsPerInput": 64
+      }
+    },
+    "formal_remaining": [
+      {
+        "scene": 7,
+        "header": 55828,
+        "spawn": 8144,
+        "result": "stopped",
+        "reason": "RangeError: Frame index out of range",
+        "inputs": 1,
+        "events": 0,
+        "frameCount": 0,
+        "steps": [
+          {
+            "input": "idle",
+            "phase": "stopped",
+            "frame": 0
+          }
+        ],
+        "completed": []
+      },
+      {
+        "scene": 672,
+        "header": 316674,
+        "spawn": 15276,
+        "result": "paused",
+        "reason": "battle",
+        "waitKind": "battle",
+        "inputs": 2,
+        "events": 0,
+        "frameCount": 1,
+        "steps": [
+          {
+            "input": "idle",
+            "phase": "field",
+            "frame": 1
+          },
+          {
+            "input": 6,
+            "phase": "script",
+            "frame": 1
+          }
+        ],
+        "trace": {
+          "chapter": 16,
+          "offset": 3588,
+          "opcode": 31
+        },
+        "request": {
+          "scene": 672,
+          "slot": 7,
+          "reference": 1604,
+          "cause": "collision"
+        },
+        "completed": []
+      },
+      {
+        "scene": 702,
+        "header": 321078,
+        "spawn": 3232,
+        "result": "stopped",
+        "reason": "Error: Error: Original slot190 raw search origin outside decoded map",
+        "inputs": 2,
+        "events": 7,
+        "frameCount": 1,
+        "steps": [
+          {
+            "input": "idle",
+            "phase": "field",
+            "frame": 1
+          },
+          {
+            "input": 6,
+            "phase": "stopped",
+            "frame": 1
+          }
+        ],
+        "trace": {
+          "chapter": 12,
+          "offset": 45447,
+          "opcode": 82
+        },
+        "request": {
+          "scene": 702,
+          "slot": 11,
+          "reference": 1230,
+          "cause": "collision"
+        },
+        "completed": []
+      },
+      {
+        "scene": 738,
+        "header": 114792,
+        "spawn": 3240,
+        "result": "stopped",
+        "reason": "Error: Error: Original slot190 raw search origin outside decoded map",
+        "inputs": 2,
+        "events": 0,
+        "frameCount": 1,
+        "steps": [
+          {
+            "input": "idle",
+            "phase": "field",
+            "frame": 1
+          },
+          {
+            "input": 6,
+            "phase": "stopped",
+            "frame": 1
+          }
+        ],
+        "trace": {
+          "chapter": 12,
+          "offset": 48191,
+          "opcode": 82
+        },
+        "request": {
+          "scene": 738,
+          "slot": 0,
+          "reference": 1232,
+          "cause": "region"
+        },
+        "completed": []
+      }
+    ],
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47,
+      "phase1": 134,
+      "phase11": 18,
+      "phase15": 5,
+      "other": 0
+    },
+    "browser": {
+      "normal_launch": true,
+      "page_errors": 0,
+      "network_requests": 0,
+      "battle_or_ending_e2e": false
+    },
+    "limitations": [
+      "6F is an EXE-derived bounded slideshow with original filenames, raw delay values and final blank buffer. Intermediate original DAC fade operations, exact native timing and cursor/device refresh are not reproduced. Host dwell uses a preview conversion of 512 native ticks to 500 ms; this is not measured DOS timing.",
+      "72 is the verified full-screen 320x200 8-bit unpadded PCX subset. Native current palette and script fade operations are preserved. Original 3 larger demo PCX files are explicitly not supported by this decoder; they are not selected by the actual 21-image table.",
+      "The actual CHNA15 ending suffix starts at its original first 72 instruction, in a diagnostic scene5 seed with saved control/palette registers set by existing 3D/58 commands. All 12 images, 384 palette subtractions, 408 waits and original main-loop return complete. Not a natural full-game ending or browser ending E2E.",
+      "CHNA09/70/71/74 remain decoded only. 71 copies 63040 bytes from +963 including three bytes beyond the visible buffer; source tail and actual draw/copy interleave need a common framebuffer owner. Save selection and actual save/restore remain pending.",
+      "415 fixed contexts preserve historical explicit seeds and service omissions; 344 commits, 48 battle pauses, 21 stops and two sampling limits do not represent campaign completion. 621 room probes cover one representative per header; 295 non-applicable cinematic/other contexts are not failures or complete validations.",
+      "No complete original DOS differential or IDA export; actual local LE bytes are used for native callsite evidence. Standard Vite/client missing, Vitest permission denied; offline core and standalone HTML tests pass. Browser tests cover startup/opening/field/settings, not full battle or ending chain."
+    ],
+    "natural": {
+      "outcome": 2,
+      "rng_cursor": 164,
+      "money": 520,
+      "frame": 1532,
+      "scripts": 187,
+      "stream": {
+        "callbacks": 259,
+        "views": 269,
+        "sounds": 20
+      }
+    }
+  },
+  "batch145": {
+    "scope": "Formal stable-field checkpoint writer/reader and local player export/Continue import; exact live world state persistence, not DOS SM/MA or native CD TOC implementation.",
+    "core_tests": 904,
+    "architecture": {
+      "imports": 1158,
+      "violations": 0
+    },
+    "dispatch_status": {
+      "partial": 181,
+      "decoded": 4
+    },
+    "checkpoint": {
+      "rooms": 11,
+      "replay_inputs": 52,
+      "compared_checkpoints": 39,
+      "rejections": 23
+    },
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47,
+      "phase1": 134,
+      "phase11": 18,
+      "phase15": 5,
+      "other": 0
+    },
+    "limitations": [
+      "Modern JSON version1 checkpoint format; original DOS SM/MA import/write, legacy V1/V2/V4 import, cross-schema migration and original menu/device semantics not implemented.",
+      "Only a completed ordinary visible field frame without suspended script, battle, region, field sweep, temporary lead, active full-screen image or held mouse sample is saveable. No serialized active VM/battle continuation or partial callback.",
+      "Restore reconnects immutable resources and preserves exact current owned registers, cursor offsets and scene edits; validates resource fingerprints, schema, register shapes, packed field widths, actor/resource bounds, path buffer structure and consistency checks. FNV-length fingerprints are accidental mismatch detection, not cryptographic security or proof of native reachability.",
+      "Old samples, transient UI/input journal, presentation queues and WebAudio/music playback phase are not serialized. Resume reconfigures current music and starts paused in browser. Diagnostic sessions remain diagnostic.",
+      "Actual CD TOC semantics at 74 corrected from earlier save-selection label; still decoded-only. Other pending 09/70/71 remain unchanged. No dispatcher maturity promotion.",
+      "Core diagnostic replay includes existing runtime stops (702,738,1132) and legal battle pause (672); restored and uninterrupted states match, not a claim those blockers are fixed.",
+      "No IDA full export or original DOS runtime differential. Standard Vite/client missing, Vitest permission denied; offline core, standalone build, and architecture audit passed."
+    ],
+    "natural": {
+      "outcome": 2,
+      "rng_cursor": 164,
+      "money": 520,
+      "frame": 1532,
+      "scripts": 187,
+      "stream": {
+        "callbacks": 259,
+        "views": 269,
+        "sounds": 20
+      },
+      "checkpoint": {
+        "checkpoints": [
+          {
+            "label": "opening complete",
+            "scene": 8,
+            "frames": 0,
+            "completed": 4,
+            "bytes": 954562,
+            "rng": 0,
+            "party": 0,
+            "edits": 273,
+            "activePaths": 3,
+            "digest": "5e67e611dc71ccfe8574c0b03c83a8738db93cc7f48e6e1211c5f5bb889db3a7",
+            "identical": true,
+            "replaced": true
+          },
+          {
+            "label": "cross-map field",
+            "scene": 477,
+            "frames": 700,
+            "completed": 79,
+            "bytes": 966276,
+            "rng": 0,
+            "party": 0,
+            "edits": 277,
+            "activePaths": 0,
+            "digest": "9e9f2db911dd05d02241e4fdf58ec73a54f476227c34f268e06b650800bc148b",
+            "identical": true,
+            "replaced": true
+          },
+          {
+            "label": "recruited party",
+            "scene": 202,
+            "frames": 1446,
+            "completed": 171,
+            "bytes": 994069,
+            "rng": 0,
+            "party": 0,
+            "edits": 279,
+            "activePaths": 2,
+            "digest": "afb3906be71fdf1dbe95af14e8a328f6ff1e63329ac8f7edfa94505153022db2",
+            "identical": true,
+            "replaced": true
+          },
+          {
+            "label": "victory continued field",
+            "scene": 202,
+            "frames": 1532,
+            "completed": 187,
+            "bytes": 996799,
+            "rng": 164,
+            "party": 1,
+            "edits": 279,
+            "activePaths": 3,
+            "digest": "f8898419a65702b17a3ad3d2dbe59e07ccd0453bd63afdd889cc14fc752c7327",
+            "identical": true,
+            "replaced": true
+          }
+        ],
+        "additionalReplay": 4,
+        "battleSaveRejected": true
+      }
+    },
+    "browser": {
+      "normal_launch": true,
+      "page_errors": 0,
+      "network_requests": 0,
+      "checkpoint": {
+        "savedBytes": 954596,
+        "frame": 20,
+        "scene": 8,
+        "pixelHash": "347b6dfc68001cae7708c4fd1be6db0c717d334aafbca75aace59dfc84b1f545",
+        "invalidImportPreserved": true,
+        "titleContinue": true,
+        "sameExport": true,
+        "pausedAfterLoad": true
+      },
+      "full_battle_e2e": false
+    }
+  },
+  "batch146": {
+    "scope": "Native CD count checks and explicit no-drive branch; timed battle request, exact isolated outer counter/freeze contract, and nested script graph edge. Positive timed battle execution remains guarded.",
+    "core_tests": 915,
+    "architecture": {
+      "imports": 1161,
+      "violations": 0
+    },
+    "dispatch_status": {
+      "partial": 182,
+      "decoded": 3
+    },
+    "media_interlude": {
+      "scope": "Original CHNA directory graph including 70 callback edge, actual 74 branches using explicit no-drive/completed-TOC diagnostics, actual 70 request and outer counter model. No actual CD device or live interlude execution.",
+      "counts": {
+        "9": 0,
+        "112": 1,
+        "113": 221,
+        "116": 4,
+        "117": 2,
+        "118": 1
+      },
+      "cd": [
+        {
+          "chapter": 1,
+          "offset": 3567,
+          "expected": 55,
+          "fallback": 3412,
+          "mode": "absent",
+          "next": 3412,
+          "event": "wait"
+        },
+        {
+          "chapter": 1,
+          "offset": 3567,
+          "expected": 55,
+          "fallback": 3412,
+          "mode": "mismatch",
+          "next": 3412,
+          "event": "wait"
+        },
+        {
+          "chapter": 1,
+          "offset": 3567,
+          "expected": 55,
+          "fallback": 3412,
+          "mode": "matched",
+          "next": 3573,
+          "event": "end"
+        },
+        {
+          "chapter": 1,
+          "offset": 3734,
+          "expected": 69,
+          "fallback": 3579,
+          "mode": "absent",
+          "next": 3579,
+          "event": "wait"
+        },
+        {
+          "chapter": 1,
+          "offset": 3734,
+          "expected": 69,
+          "fallback": 3579,
+          "mode": "mismatch",
+          "next": 3579,
+          "event": "wait"
+        },
+        {
+          "chapter": 1,
+          "offset": 3734,
+          "expected": 69,
+          "fallback": 3579,
+          "mode": "matched",
+          "next": 3740,
+          "event": "end"
+        },
+        {
+          "chapter": 11,
+          "offset": 27994,
+          "expected": 69,
+          "fallback": 27809,
+          "mode": "absent",
+          "next": 27809,
+          "event": "wait"
+        },
+        {
+          "chapter": 11,
+          "offset": 27994,
+          "expected": 69,
+          "fallback": 27809,
+          "mode": "mismatch",
+          "next": 27809,
+          "event": "wait"
+        },
+        {
+          "chapter": 11,
+          "offset": 27994,
+          "expected": 69,
+          "fallback": 27809,
+          "mode": "matched",
+          "next": 28000,
+          "event": "wait"
+        },
+        {
+          "chapter": 15,
+          "offset": 52531,
+          "expected": 55,
+          "fallback": 52391,
+          "mode": "absent",
+          "next": 52391,
+          "event": "wait"
+        },
+        {
+          "chapter": 15,
+          "offset": 52531,
+          "expected": 55,
+          "fallback": 52391,
+          "mode": "mismatch",
+          "next": 52391,
+          "event": "wait"
+        },
+        {
+          "chapter": 15,
+          "offset": 52531,
+          "expected": 55,
+          "fallback": 52391,
+          "mode": "matched",
+          "next": 52537,
+          "event": "wait"
+        }
+      ],
+      "timed": [
+        {
+          "chapter": 1,
+          "offset": 40000,
+          "request": {
+            "kind": "battle",
+            "encounterId": 9,
+            "returnScript": 40278,
+            "special": false,
+            "sceneId": 274,
+            "interlude": {
+              "counter": 600,
+              "reference": 1013
+            }
+          },
+          "callback": {
+            "chapter": 10,
+            "offset": 4162,
+            "nodes": 30,
+            "opcodes": [
+              16,
+              21,
+              28,
+              29,
+              33,
+              51,
+              82,
+              83,
+              92,
+              16448
+            ]
+          },
+          "outerTicksToDue": 599,
+          "guarded": true
+        }
+      ],
+      "disabled": [
+        {
+          "scene": 274,
+          "encounterId": 9,
+          "scans": 5,
+          "identical": true
+        },
+        {
+          "scene": 202,
+          "encounterId": 1,
+          "scans": 5,
+          "identical": true
+        }
+      ]
+    },
+    "checkpoint": {
+      "rooms": 11,
+      "inputs": 52,
+      "rejections": 23,
+      "portal": {
+        "from": 202,
+        "to": 201,
+        "identical": true
+      }
+    },
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47,
+      "phase1": 134,
+      "phase11": 18,
+      "phase15": 5,
+      "other": 0
+    },
+    "limitations": [
+      "Actual resource-only player explicitly supplies mode0/no-drive. 74 branch semantics verified with an explicit completed TOC count witness, not an actual CD drive, disc pointer, CD audio playback or incomplete IOCTL failure behavior. A missing probe owner stops.",
+      "70 now retains actual encounter, countdown and nested script reference in a typed battle request. Its only supported ordinary owner path has zero countdown. The actual positive 600-count encounter9 still stops at battle initialization. Pure clock/freeze/finish helpers are not integrated into the live outer battle loop.",
+      "The exact 30285 DEC-to-1/restore2 register contract and physical slot prefix freeze writes require a proven inherited EBX value and nested callback owner. No positive interlude, real freeze/unfreeze execution, nested dialogue/path or result-order completion is claimed.",
+      "The static graph adds a possible 901F callback edge, not full execution or caller restoration proof. Zero-countdown diagnostics use explicit altered request fields and original encounters, not modified original game scripts.",
+      "71 still requires the persistent native framebuffer, including the unknown three-byte source tail beyond 64000 and redraw/shift order. 09 remains without a formal route. All 3 decoded-only handlers are retained as D.",
+      "Modern checkpoint remains stable ordinary field only, not active battle/script or DOS save. Original CD/audio timing, complete campaign reachability and original DOS/IDA differential remain unverified.",
+      "Standard Vite/client missing, Vitest execution permission denied; offline build, core tests, standalone player and architecture audit passed."
+    ],
+    "natural": {
+      "outcome": 2,
+      "rng_cursor": 164,
+      "money": 520,
+      "frame": 1532,
+      "scripts": 187,
+      "stream": {
+        "callbacks": 259,
+        "views": 269,
+        "sounds": 20
+      },
+      "checkpoint": {
+        "checkpoints": [
+          {
+            "label": "opening complete",
+            "scene": 8,
+            "frames": 0,
+            "completed": 4,
+            "bytes": 954562,
+            "rng": 0,
+            "party": 0,
+            "edits": 273,
+            "activePaths": 3,
+            "digest": "5e67e611dc71ccfe8574c0b03c83a8738db93cc7f48e6e1211c5f5bb889db3a7",
+            "identical": true,
+            "replaced": true
+          },
+          {
+            "label": "cross-map field",
+            "scene": 477,
+            "frames": 700,
+            "completed": 79,
+            "bytes": 966276,
+            "rng": 0,
+            "party": 0,
+            "edits": 277,
+            "activePaths": 0,
+            "digest": "9e9f2db911dd05d02241e4fdf58ec73a54f476227c34f268e06b650800bc148b",
+            "identical": true,
+            "replaced": true
+          },
+          {
+            "label": "recruited party",
+            "scene": 202,
+            "frames": 1446,
+            "completed": 171,
+            "bytes": 994069,
+            "rng": 0,
+            "party": 0,
+            "edits": 279,
+            "activePaths": 2,
+            "digest": "afb3906be71fdf1dbe95af14e8a328f6ff1e63329ac8f7edfa94505153022db2",
+            "identical": true,
+            "replaced": true
+          },
+          {
+            "label": "victory continued field",
+            "scene": 202,
+            "frames": 1532,
+            "completed": 187,
+            "bytes": 996799,
+            "rng": 164,
+            "party": 1,
+            "edits": 279,
+            "activePaths": 3,
+            "digest": "f8898419a65702b17a3ad3d2dbe59e07ccd0453bd63afdd889cc14fc752c7327",
+            "identical": true,
+            "replaced": true
+          }
+        ],
+        "additionalReplay": 4,
+        "battleSaveRejected": true
+      }
+    },
+    "browser": {
+      "normal_launch": true,
+      "page_errors": 0,
+      "network_requests": 0,
+      "checkpoint": {
+        "savedBytes": 954536,
+        "frame": 26,
+        "scene": 8,
+        "pixelHash": "014d044cfc85a5ecbc265053329dc66ec28f507ea22b91fa40b8a2a8bf524435",
+        "invalidImportPreserved": true,
+        "titleContinue": true,
+        "sameExport": true,
+        "pausedAfterLoad": true
+      },
+      "full_battle_e2e": false
+    }
   }
 }

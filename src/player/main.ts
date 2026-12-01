@@ -1,19 +1,24 @@
 import {OriginalGameResources,type OriginalGameSession} from '../core/scene/OriginalGame.js';
-import {renderOriginalGameFrame} from '../core/scene/OriginalGameFrame.js';
+import {renderOriginalGameFrame,renderOriginalBattleFrame} from '../core/scene/OriginalGameFrame.js';
 import {readInstallZip} from '../core/resource/InstallZip.js';
 import {selectOriginalInstall} from '../core/resource/OriginalInstall.js';
+import type {NativeBattleIntent} from '../core/scene/ChnaBattleSession.js';
 import {alive,type RuntimeActor} from '../core/battle/BattleRuntime.js';
 import type {PathDirection} from '../core/scene/CinematicPath.js';
 
 import {OriginalAudioPlayer} from './OriginalAudioPlayer.js';
 
-const BUILD=130;
+import type {OriginalBattleVisualFrame} from '../core/battle/OriginalBattleView.js';
+import {animationAudioCue} from '../core/scene/OriginalAudio.js';
+
+const BUILD=146;
 const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const canvas=get<HTMLCanvasElement>('screen'),ctx=canvas.getContext('2d')!;
 const overlay=get('screen-dialogue'),actions=get('actions'),dialogue=get('dialogue'),board=get('battle-board'),
  status=get('status'),notice=get('notice'),rooms=get<HTMLSelectElement>('rooms'),manualInput=get<HTMLInputElement>('manual'),
  folder=get<HTMLInputElement>('folder'),zip=get<HTMLInputElement>('zip'),boot=get<HTMLButtonElement>('boot'),
  diagnostic=get<HTMLButtonElement>('diagnostic'),developer=get<HTMLDetailsElement>('developer');
+const checkpointInput=get<HTMLInputElement>('checkpoint-file'),saveProgress=get<HTMLButtonElement>('save-progress'),loadProgress=get<HTMLButtonElement>('load-progress-file');
 const audio=new OriginalAudioPlayer((text,state)=>{
  get('audio-status').textContent=text;
  get('audio-strip').dataset.state=state;
@@ -36,8 +41,32 @@ get<HTMLInputElement>('volume').oninput=e=>audio.setVolume(Number((e.target as H
 applyTextSize();
 window.setInterval(()=>audio.pump(),50);
 let resources:OriginalGameResources|undefined,session:OriginalGameSession|undefined;
+function syncHitDisplay(){
+ const button=get<HTMLButtonElement>('hit-display');
+ button.disabled=!resources||!!session?.battle||busy;
+ button.textContent='命中：'+(resources?.battleResources.registers.hitDisplayMode==='bars'?'血条':'数字');
+}
+get('hit-display').onclick=()=>{
+ if(!resources||session?.battle||busy)return;
+ const r=resources.battleResources.registers;
+ r.hitDisplayMode=r.hitDisplayMode==='bars'?'numbers':'bars';
+ syncHitDisplay();record('切换下场战斗命中显示：'+r.hitDisplayMode);
+};
 let busy=false,manual=false,paused=false,fast=false,failed:string|undefined,previewAuto=false;
+let activeSelection=false;
+get('battle-clock').onclick=()=>{
+ activeSelection=!activeSelection;
+ get('battle-clock').textContent=activeSelection?'战斗：持续':'战斗：等待';
+ record('战斗选择时钟：'+(activeSelection?'持续':'等待'));
+};
 let actionKey='',titleKey='',recentAction='';
+let battlePlayback:OriginalBattleVisualFrame[]=[],playbackIndex=0,shownBattleFrame:OriginalBattleVisualFrame|undefined;
+function clearBattlePlayback(){battlePlayback=[];playbackIndex=0;shownBattleFrame=undefined;}
+function advanceBattlePlayback(){
+ if(playbackIndex>=battlePlayback.length){clearBattlePlayback();return;}
+ shownBattleFrame=battlePlayback[playbackIndex++];
+ audio.dispatch(shownBattleFrame.sounds.map(animationAudioCue));
+}
 let installLabel='',sequence=0;
 const journal:{n:number;time:string;intent:string;before?:object;after?:object;error?:string}[]=[];
 const heldKeys=new Map<string,PathDirection>();
@@ -71,17 +100,19 @@ function showError(error:unknown){
  notice.hidden=false;
 }
 function perform(intent:string,fn:()=>void,log=true){
- if(busy||!session||paused&&!manual)return;
+ if(busy||!session||battlePlayback.length||session.battle?.actionRunning||paused&&!manual)return;
  const before=log?position():undefined;
  try{
    fn();
    audio.dispatch(session.drainAudio());
+   if(battlePlayback.length&&playbackIndex===0)advanceBattlePlayback();
    if(session.phase==='stopped')showError(session.reason??'原引擎停止');
    if(log)record(intent,before,failed);
    render();
  }catch(e){showError(e);record(intent,before,String(e));renderFailure();}
 }
 function renderFailure(){
+ saveProgress.disabled=true;
  actions.replaceChildren();actionKey='';
  get('game-context').textContent='游戏暂停 · 可导出问题报告';
  get('pause').textContent='继续游戏';
@@ -89,11 +120,13 @@ function renderFailure(){
 }
 function showGame(visible:boolean){
  get('loader').hidden=visible;get('player').hidden=!visible;get('toolbar').hidden=!visible;
+ get('checkpoint-status').hidden=true;
  get('help').hidden=!visible;get('audio-strip').hidden=!visible;get('developer-toggle').hidden=!visible;
  developer.hidden=!visible;if(!visible)developer.open=false;
 }
 function resetSession(){
- audio.reset();clearHeld();paused=false;previewAuto=false;failed=undefined;notice.hidden=true;actionKey=titleKey='';
+ get('checkpoint-status').hidden=true;checkpointInput.value='';
+ audio.reset();clearBattlePlayback();clearHeld();paused=false;previewAuto=false;failed=undefined;notice.hidden=true;actionKey=titleKey='';
  overlay.hidden=true;overlay.replaceChildren();board.hidden=true;dialogue.hidden=true;
  actions.replaceChildren();recentAction='';journal.length=0;sequence=0;
 }
@@ -117,9 +150,9 @@ function showTitle(){
    overlay.style.maxWidth='none';overlay.style.width='';overlay.style.height='';
    menu.labels.forEach((label,i)=>{
      const b=document.createElement('button');b.textContent=label;
-     b.setAttribute('aria-label',i===0?'开始游戏':'继续旅程（尚未支持读档）');
-     b.disabled=i!==0;b.title=i===0?'开始新的冒险':'原存档选择尚未实现';
-     b.onclick=()=>{audio.unlock();perform('开始游戏',()=>session!.selectTitle(0));};overlay.append(b);
+     b.setAttribute('aria-label',i===0?'开始游戏':'继续旅程（读取本地进度）');
+     b.title=i===0?'开始新的冒险':'读取 OpenTunTown 地图进度（非 DOS 存档）';
+     b.onclick=()=>{audio.unlock();if(i===0)perform('开始游戏',()=>session!.selectTitle(0));else chooseCheckpoint();};overlay.append(b);
    });
    titleKey=key;
  }
@@ -140,7 +173,7 @@ function drawMovieDialogue(e:Extract<NonNullable<OriginalGameSession['event']>,{
 function renderBattleBoard(roster:RuntimeActor[],ready:string|undefined,native:boolean){
  board.hidden=false;board.replaceChildren();
  const info=document.createElement('p');
- info.textContent=(recentAction?recentAction+' · ':'')+(native?'原动作战斗':'数值兼容战斗')+' · 简化战斗操作界面';
+ info.textContent=(recentAction?recentAction+' · ':'')+(native?'原动作战斗':'数值兼容战斗')+' · 原资源战斗画面预览';
  const columns=document.createElement('div');columns.className='combatants';board.append(info,columns);
  for(const [side,label] of [['party','我方'],['enemy','敌方']] as const){
    const col=document.createElement('section');col.className='combat-side';
@@ -148,7 +181,7 @@ function renderBattleBoard(roster:RuntimeActor[],ready:string|undefined,native:b
    for(const a of roster.filter(a=>a.active&&a.side===side)){
      const card=document.createElement('div');card.className='combatant'+(a.key===ready?' ready':'')+(!alive(a)?' dead':'');
      const name=document.createElement('b');name.textContent=a.name||('角色 '+a.entityId);card.append(name);
-     const hp=document.createElement('small');hp.textContent='HP '+a.hp+'/'+a.maxHp+(a.mp===undefined?'':' · MP '+a.mp+'/'+a.maxMp)+(a.nativeExit?' · 退出中':a.delayUpdates?' · 迟滞':!alive(a)?' · 离场':'');
+     const hp=document.createElement('small');hp.textContent='HP '+a.hp+'/'+a.maxHp+(a.flags&8&&a.shownHp!==a.hp?' → '+a.shownHp:'')+(a.mp===undefined?'':' · MP '+a.mp+'/'+a.maxMp)+(a.nativeExit?' · 退出中':a.delayUpdates?' · 迟滞':!alive(a)?' · 离场':a.flags&0x40000?' · 防御':a.flags&0x20000?' · 休息':'');
      card.append(hp);
      for(const [value,max,cl] of [[a.hp,a.maxHp,'meter'],[a.gauge,a.gaugeCap,'meter gauge']] as const){
        const meter=document.createElement('div'),fill=document.createElement('span');
@@ -160,20 +193,53 @@ function renderBattleBoard(roster:RuntimeActor[],ready:string|undefined,native:b
    columns.append(col);
  }
 }
-function describeAction(a:import('../core/battle/BattleRuntime.js').BattleAction){
+function describeAction(a:import('../core/battle/BattleRuntime.js').BattleAction,streamed=false){
+ if(!streamed&&session!.battle?.nativeFramesEnabled){
+   battlePlayback=session!.drainBattleVisuals();playbackIndex=0;shownBattleFrame=undefined;
+ }
  const v=session!.battle!.snapshot,actors=[...v.party,...v.enemies],name=(key:string)=>actors.find(x=>x.key===key)?.name||key;
- const label=a.sharedSkillUse?.name??a.partyItemUse?.name??a.stockUse?.name??(a.withdrawal?'撤退/迟滞':'攻击');
+ const label=a.stance?(a.stance==='defend'?'防御':'休息'):a.sharedSkillUse?.name??a.partyItemUse?.name??a.stockUse?.name??(a.withdrawal?'撤退/迟滞':'攻击');
  recentAction=name(a.source)+' · '+label+(a.result.kind==='damage'?' · 伤害 '+a.result.amount:a.result.kind==='heal'?' · 恢复 '+a.result.amount:a.result.kind==='miss'?' · 未命中':'');
+}
+/** Native action ownership stays in the engine between timer
+ * callbacks. No precomputed animation replay in normal play. */
+function beginAction(intent:NativeBattleIntent){
+ clearBattlePlayback();session!.beginNativeBattleAction(intent);
+}
+function stepAction(){
+ // A bounded batch of non-rendering continuations may precede
+ // the next owned global frame. Timers remain separate barriers.
+ for(let n=0;n<64;n++){
+   const progress=session!.stepNativeBattleAction();
+   if(progress.views.length)shownBattleFrame=progress.views.at(-1);
+   if(progress.kind==='finished'){
+     if(progress.turn.kind==='blocked'){shownBattleFrame=undefined;throw new Error(progress.turn.blocked.reason);}
+     describeAction(progress.turn.action,true);session!.battle!.complete();
+     shownBattleFrame=undefined;record('原动作续接完成');break;
+   }
+   if(progress.boundary.kind==='global-frame'||progress.boundary.kind==='timer')break;
+ }
+ audio.dispatch(session!.drainAudio());
 }
 function render(){
  if(!session||!resources)return;
- const s=session.displayWorld,e=session.event,layers=session.screenText,frame=renderOriginalGameFrame(resources,s,session.movieFrame,layers);
+ syncHitDisplay();
+ saveProgress.disabled=!session.checkpointAvailable||!!failed||!!battlePlayback.length;
+ loadProgress.disabled=!resources;
+ const s=session.displayWorld,e=session.event,layers=session.screenText,view=shownBattleFrame??session.battle?.battleVisualFrame;
+ const frame=view?renderOriginalBattleFrame(resources,s,view):renderOriginalGameFrame(resources,s,session.movieFrame,layers);
+ get('player').dataset.renderMode=frame.mode;
+ get('player').dataset.playback=session.battle?.actionRunning?'continuation':battlePlayback.length?'action':'idle';
  ctx.putImageData(new ImageData(new Uint8ClampedArray(frame.rgba),320,200),0,0);
  const p=s.chnaParty!.slots[4],c=s.globals.worldTime;
  const message=[session.mode==='boot'?'原启动':'独立地图诊断',
    '场景 '+s.entryId+' · '+s.world.entry(s.entryId).name,'时间 '+c.hour+':'+String(c.minute).padStart(2,'0'),
    'HP '+p.hp+'/'+p.maxHp+' · MP '+p.mp+'/'+p.maxMp+' · 金钱 '+session.displayScript.money,
    '已提交脚本 '+session.completedScripts.length+' · 普通帧 '+session.frameCount];
+ if(frame.mode==='battle'){
+   message.push('原索引色绘制 '+JSON.stringify(frame.rasterModes)+' · 查表像素 '+frame.mappedPixels+' · 数字图元 '+frame.hitGlyphs+' · 血条图元 '+frame.barGlyphs+' · 状态图元 '+frame.statusGlyphs);
+   for(const reason of frame.partial)message.push('绘制预览缺口：'+reason);
+ }
  for(const l of layers)message.push(l.text);
  if(frame.unprepared)message.push('未初始化可见演员 '+frame.unprepared+'（仅绘制已验证姿态）');
  const loc=s.world.entry(s.entryId).name;
@@ -233,7 +299,7 @@ function render(){
  }else if(e?.kind==='wait'){
    const confirmPanel=!!e.inputInterruptible;
    const panel=layers.some(l=>l.panel);
-   message.push(e.requiresWorldUpdate?'原脚本地图更新':'原计时等待 '+e.ticks+'（逻辑预览节拍）');
+   message.push(e.demo?'原版展示图 '+(e.demo.index+1)+' / '+e.demo.count+' · '+e.ticks+' 原计时单位':e.requiresWorldUpdate?'原脚本地图更新':'原计时等待 '+e.ticks+'（逻辑预览节拍）');
    if(confirmPanel)previewAuto=false;
    updateActions('wait:'+manual+':'+confirmPanel+':'+previewAuto,()=>{
      if(confirmPanel)actionButton(panel?'确认面板':'继续',()=>session!.advance(),true);
@@ -246,11 +312,11 @@ function render(){
    updateActions('choice:'+JSON.stringify(e.options),()=>e.options.forEach((o,i)=>actionButton(o.label,()=>session!.advance(i),i===0)));
  }else if(e?.kind==='battle'){
    const b=session.battle;
-   message.push('原战斗 '+e.encounterId+' · 简化战斗面板');
+   message.push('原战斗 '+e.encounterId+' · 原资源战斗画面预览');
    if(!b){
      setDialogue('准备进入战斗…');
      updateActions('battle-entry:'+manual,()=>{
-       actionButton(manual?'进入原动作战斗（连续GF）':'进入战斗',()=>session!.beginBattle().enableNativeFrames(),true);
+       actionButton(manual?'进入原动作战斗（连续GF）':'进入战斗',()=>session!.beginBattle().enableNativeFrames(true),true);
        if(manual)actionButton('进入战斗（数值兼容）',()=>{session!.beginBattle();});
      });
    }else{
@@ -259,33 +325,81 @@ function render(){
      // Large GF journals are only cloned when the developer drawer is open.
      if(developer.open&&b.nativeFramesEnabled){
        const c=b.nativeFrameSnapshot!;
-       message.push('连续GF · 等待更新 '+c.idleUpdates+' / 动作更新 '+c.actionUpdates+' / GF '+(c.idleDraws+c.actionDraws));
+       message.push('连续GF · 等待更新 '+c.idleUpdates+' / 动作更新 '+c.actionUpdates+' / GF '+(c.idleDraws+c.actionDraws)+' / 命中特效槽 '+c.impacts.length);
      }
      const native=b.lastPhase15Action;
      if(native)message.push('最近原动作 '+native.actionId+' · '+native.callbacks+'次续接 / '+native.frames+'个GF帧 / '+native.hits+'次命中');
      renderBattleBoard(roster,v.ready.party??v.ready.enemy,b.nativeFramesEnabled);
-     if(v.blocked){
+     if(b.actionRunning||battlePlayback.length){
+       setDialogue(b.actionRunning?'原动作执行中…':'动作演出中…');updateActions('action-playback',()=>{});
+       board.hidden=true; // do not expose final HP during earlier visual frames
+     }else if(v.blocked){
        showError(v.blocked.reason);message.push(v.blocked.reason);updateActions('blocked',()=>{});
      }else if(v.outcome){
        setDialogue(v.outcome===2?'战斗胜利！':'战斗结束 · 我方败北');
        updateActions('result:'+v.outcome+':'+manual,()=>actionButton(manual?'执行原战果续演':'继续冒险',()=>session!.resumeBattle(),true));
      }else if(v.ready.party){
+       const menu=b.commandMenuSnapshot,command=b.selectedCommand,stock=b.stockMenuSnapshot;
        const enemies=v.enemies.filter(alive),source=v.party.find(a=>a.key===v.ready.party)!;
-       setDialogue((source.name||'我方角色')+' 的回合');
-       const choices=b.phase15StockChoices(true);
-       updateActions('turn:'+v.actions+':'+v.ready.party+':'+manual+':'+b.nativeFramesEnabled+':'+JSON.stringify(choices),()=>{
+       const prompt=stock?(stock.chosenId!==undefined?'选择有效目标':'原版六行列表 · 选择条目后确认'):menu?'选择原版战斗图标（上攻击、左技能、右道具、下防御/休息）':
+         command==='attack'?'点击画面中的敌人，或使用下方攻击按钮':
+         command==='skill'?'选择技能':command==='item'?'选择道具':command==='stance'?'选择防御或休息':'';
+       setDialogue((source.name||'我方角色')+' 的回合'+(prompt?' · '+prompt:''));
+       if(stock){
+         const label=(key:string)=>key==='FALL'?'全体敌方':key==='ABCD'?'全体我方':roster.find(a=>a.key===key)?.name||key;
+         const targets=b.stockTargetChoices;
+         updateActions('stock:'+JSON.stringify(stock)+':'+JSON.stringify(targets),()=>{
+           actionButton('返回行动选择',()=>b.closeCommandMenu());
+           if(stock.chosenId!==undefined){
+             actionButton('返回列表',()=>b.cancelStockTarget());
+             if(!targets.length){const m=document.createElement('span');m.textContent='当前无有效目标，请返回列表';actions.append(m);}
+             for(const q of targets)actionButton(label(q.target),()=>{const intent=b.stockIntent(q.target);if(intent)beginAction(intent);},true);
+             return;
+           }
+           const list=document.createElement('div');list.className='stock-list';actions.append(list);
+           const tabs=document.createElement('div');tabs.className='stock-tabs';list.append(tabs);
+           for(const [tab,label] of [[0,'道具'],[1,'技能'],[2,'其他']] as const){
+             const button=document.createElement('button');button.textContent=label;button.className=stock.tab===tab?'primary':'';
+             button.onclick=()=>perform('原列表分类 '+tab,()=>b.moveStockMenu({kind:'tab',tab}));tabs.append(button);
+           }
+           const rows=document.createElement('div');rows.className='stock-rows';list.append(rows);
+           stock.rows.forEach((r,i)=>{
+             const button=document.createElement('button');button.className=stock.cursor.row===i?'primary':'';
+             const why=r?.reason==='mp-insufficient'?' · MP不足':r?.reason==='battle-disabled'?' · 战斗不可用':r?.reason?' · 未支持或无有效目标':'';
+             button.textContent=r?r.name+(stock.skill?' · MP '+r.mpCost:' ×'+(r.count??0)+(r.itemDebit===0?' · 不消耗':'')+(r.requiredMp?' · 需MP '+r.requiredMp:''))+why:'—';
+             button.onclick=()=>perform('原列表行 '+i,()=>b.moveStockMenu({kind:'row',row:i}));rows.append(button);
+           });
+           const selected=stock.rows[stock.cursor.row];
+           const details=document.createElement('small');details.textContent=selected?.description??'空条目';list.append(details);
+           actionButton('↑',()=>b.moveStockMenu({kind:'up'}),false,!stock.canUp);
+           actionButton('↓',()=>b.moveStockMenu({kind:'down'}),false,!stock.canDown);
+           actionButton('确认条目',()=>b.confirmStockMenu(),true,!selected||!!selected.reason||!selected.targets.length);
+         });
+       }else{
+       const choices=b.phase15StockChoices(true).filter(c=>command==='skill'?c.skill:command==='item'?!c.skill:true);
+       const canCycle=b.canCyclePartySelection;
+       updateActions('turn:'+v.actions+':'+v.ready.party+':'+manual+':'+b.nativeFramesEnabled+':'+canCycle+':'+!!menu+':'+command+':'+JSON.stringify(enemies.map(a=>a.key))+':'+JSON.stringify(choices),()=>{
+         if(b.commandMenuAvailable){
+           if(menu||command)actionButton('返回行动选择',()=>b.closeCommandMenu());
+           else actionButton('原版战斗菜单',()=>b.openCommandMenu(148,88),true);
+         }
+         if(b.nativeFramesEnabled){
+           if(canCycle)actionButton('下一位队员',()=>{b.cyclePartySelection();});
+           actionButton('防御',()=>{describeAction(b.chooseStance('defend'),true);b.complete();});
+           actionButton('休息',()=>{describeAction(b.chooseStance('rest'),true);b.complete();});
+         }
          if(manual){
            for(const a of enemies){
-             if(b.phase15Available)actionButton('原动作 · 攻击 '+a.entityId,()=>{const q=b.scriptedAttack(a.key);describeAction(q);b.complete();});
+             if(b.phase15Available)actionButton('原动作 · 攻击 '+a.entityId,()=>{if(b.nativeFramesEnabled)beginAction({kind:'attack',target:a.key});else{const q=b.scriptedAttack(a.key);describeAction(q);b.complete();}});
              if(!b.nativeFramesEnabled)actionButton('攻击（数值模式） '+a.entityId,()=>{describeAction(b.attack(a.key));b.complete();});
            }
-           for(const c of choices)actionButton('原动作 '+c.name+' → '+c.target,()=>{describeAction(b.scriptedStock(c.id,c.target,c.skill,true));b.complete();});
+           for(const c of choices)actionButton('原动作 '+c.name+' → '+c.target,()=>{if(b.nativeFramesEnabled)beginAction({kind:'stock',id:c.id,target:c.target,skill:c.skill});else{describeAction(b.scriptedStock(c.id,c.target,c.skill,true));b.complete();}});
          }else{
            // Standard entry always uses the native continuous owner.
            // If a developer deliberately chose numeric mode, retain its
            // explicit manual ownership rather than silently mixing paths.
            for(const a of enemies)actionButton('攻击 '+(a.name||a.entityId),()=>{
-             describeAction(b.scriptedAttack(a.key));b.complete();},true);
+             beginAction({kind:'attack',target:a.key});},true);
            if(choices.length){
              const select=document.createElement('select');select.setAttribute('aria-label','选择技能或道具');
              const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='技能 / 道具';select.append(placeholder);
@@ -296,16 +410,17 @@ function render(){
              });
              actions.append(select);const use=actionButton('使用',()=>{
                if(select.value==='')return;const c=choices[Number(select.value)];
-               describeAction(b.scriptedStock(c.id,c.target,c.skill,true));b.complete();
+               beginAction({kind:'stock',id:c.id,target:c.target,skill:c.skill});
              },false,true);select.onchange=()=>{use.disabled=select.value==='';};
            }
          }
        });
+       }
      }else if(v.ready.enemy){
        setDialogue('敌方行动中…');
        updateActions('enemy:'+v.actions+':'+manual,()=>{
          if(manual){
-           if(b.phase15Available)actionButton('原动作 · 敌方 AI',()=>{const q=b.scriptedEnemy(true,true);if(q.kind==='action'){describeAction(q.action);b.complete();}});
+           if(b.phase15Available)actionButton('原动作 · 敌方 AI',()=>{if(b.nativeFramesEnabled)beginAction({kind:'enemy'});else{const q=b.scriptedEnemy(true,true);if(q.kind==='action'){describeAction(q.action);b.complete();}}});
            if(!b.nativeFramesEnabled)actionButton('执行敌方行动（数值模式）',()=>{const q=b.enemy();if(q.kind==='action'){describeAction(q.action);b.complete();}});
          }
        });
@@ -377,7 +492,47 @@ zip.onchange=()=>{
    return (await readInstallZip(file,(done,total,name)=>loadStatus('校验 ZIP 原资源 '+done+'/'+total+' · '+name,done,total),options)).files;
  });
 };
-function confirmDiscard(){return !session||session.phase==='menu'||window.confirm('当前游戏进度尚不能保存。确定离开当前进度？');}
+function confirmDiscard(){return !session||session.phase==='menu'||window.confirm('尚未导出的游戏进度可能丢失。确定离开当前进度？');}
+function checkpointStatus(text:string){
+ const el=get('checkpoint-status');el.textContent=text;el.hidden=false;
+}
+function chooseCheckpoint(){
+ if(busy||!resources)return;
+ checkpointInput.value='';checkpointInput.click();
+}
+loadProgress.onclick=chooseCheckpoint;
+saveProgress.onclick=()=>{
+ if(busy||!session?.checkpointAvailable||failed||battlePlayback.length)return;
+ try{
+   const text=session.exportCheckpoint(),blob=new Blob([text+'\n'],{type:'application/json'});
+   const url=URL.createObjectURL(blob),a=document.createElement('a');
+   a.href=url;a.download='OpenTunTown-progress-'+session.committedWorld.entryId+'-'+session.frameCount+'.json';
+   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+   checkpointStatus('已导出地图进度。请保留 JSON 文件和相同的原版游戏资源。');
+   record('导出游戏进度');
+ }catch(e){checkpointStatus('保存失败，当前游戏未改变：'+String(e));}
+};
+checkpointInput.onchange=()=>{
+ const file=checkpointInput.files?.[0];
+ if(!file||busy||!resources)return;
+ void (async()=>{
+   busy=true;
+   try{
+     if(file.size>16*1024*1024)throw new Error('进度文件过大');
+     const loaded=resources!.restoreCheckpoint(await file.text(),true);
+     // Check the actual renderable destination before replacing
+     // the current session; import errors do not stop a valid game.
+     renderOriginalGameFrame(resources!,loaded.displayWorld,loaded.movieFrame,loaded.screenText);
+     if(!confirmDiscard())return;
+     resetSession();setManual(loaded.mode==='diagnostic');session=loaded;
+     paused=true;audio.dispatch(session.drainAudio());audio.setPaused(true);
+     showGame(true);record('读取游戏进度');render();
+     checkpointStatus('已读取进度 · 当前已暂停。点击继续游戏恢复时钟。');
+     canvas.focus({preventScroll:true});
+   }catch(e){checkpointStatus('读取失败，当前游戏未改变：'+String(e));}
+   finally{busy=false;checkpointInput.value='';syncHitDisplay();}
+ })();
+};
 async function returnTitle(){
  if(busy||!resources||!confirmDiscard())return;
  busy=true;showGame(false);folder.disabled=zip.disabled=true;
@@ -422,13 +577,13 @@ get('fullscreen').onclick=()=>{
 function reportData(){
  const s=session,w=s?.displayWorld,b=s?.battle?.snapshot;
  return {format:'OpenTunTown-player-issue',build:BUILD,created:new Date().toISOString(),installation:installLabel,
-   browser:navigator.userAgent,mode:s?.mode,manual,paused,position:position(),failure:failed??s?.reason,audio:audio.snapshot(),
+   browser:navigator.userAgent,mode:s?.mode,manual,paused,position:position(),failure:failed??s?.reason,audio:audio.snapshot(),visualPlayback:{index:playbackIndex,length:battlePlayback.length,continuation:!!s?.battle?.actionRunning,mode:get('player').dataset.renderMode},
    event:s?.event,trace:s?.trace.slice(-120),recentWorldEvents:s?.events.slice(-80),
    committedScripts:s?.completedScripts.slice(-100),inputJournal:journal.slice(),
    world:w?{scene:w.entryId,leader:w.leader,camera:w.chnaCamera,randomCursor:w.randomCursor,globals:w.globals,
      pendingScript:w.pendingScript,party:w.chnaParty}:undefined,
    script:s?.displayScript,battle:b?{encounter:b.encounterId,ticks:b.ticks,actions:b.actions,outcome:b.outcome,
-     ready:b.ready,blocked:b.blocked,party:b.party,enemies:b.enemies,statusEffects:b.statusEffects,rngCursor:b.rngCursor}:undefined,
+     ready:b.ready,selection:b.selection,activeSelection,commandMenu:s?.battle?.commandMenuSnapshot,selectedCommand:s?.battle?.selectedCommand,stockMenu:s?.battle?.stockMenuSnapshot,targetPreview:s?.battle?.targetPreviewSnapshot,blocked:b.blocked,party:b.party,enemies:b.enemies,statusEffects:b.statusEffects,rngCursor:b.rngCursor}:undefined,
    notice:'Diagnostic report only. Not a loadable save or a copy of the original installation.'};
 }
 get('report').onclick=()=>{
@@ -467,20 +622,49 @@ function advanceInput(){
  }
  return false;
 }
-function canInput(){return !!session&&!busy&&!failed&&(!paused||manual);}
+function canInput(){return !!session&&!busy&&!failed&&!battlePlayback.length&&!session.battle?.actionRunning&&(!paused||manual);}
 canvas.addEventListener('click',e=>{
  if(!canInput())return;
  const {x,y}=nativePointer(e);
  if(session!.phase==='menu'){
    if(x>=99&&x<=212&&y>=77&&y<97){audio.unlock();perform('开始游戏',()=>session!.selectTitle(0));}
+   else if(x>=99&&x<=212&&y>=97&&y<117)chooseCheckpoint();
  }else if(session!.phase==='field'){
    if(!session!.fieldInputReady)perform('续接地图帧',()=>session!.tick(),false);
    if(session!.fieldInputReady)perform('左键 '+x+','+y,()=>session!.interact(x,y));
+ }else if(session!.battle?.commandMenuSnapshot){
+   perform('原菜单图标 '+x+','+y,()=>session!.battle!.selectCommandMenu(x,y));
+ }else if(session!.battle?.stockMenuSnapshot){
+   const b=session!.battle,stock=b.stockMenuSnapshot!;
+   if(stock.chosenId!==undefined){
+     const intent=b.stockTargetAt(x,y);if(intent)perform('原列表目标 '+intent.target,()=>beginAction(intent));
+   }else perform('原列表点击 '+x+','+y,()=>b.stockMenuClick(x,y));
+ }else if(session!.battle?.selectedCommand==='attack'){
+   const target=session!.battle.attackTargetAt(x,y);
+   if(target)perform('原菜单目标 '+target,()=>beginAction({kind:'attack',target}));
  }else advanceInput();
 });
 canvas.addEventListener('contextmenu',e=>{
- e.preventDefault();if(!canInput()||!session!.fieldInputReady)return;
- const {x,y}=nativePointer(e);perform('右键 '+x+','+y,()=>session!.mouseMove(x,y));
+ e.preventDefault();if(!canInput())return;
+ const {x,y}=nativePointer(e),b=session!.battle;
+ if(b?.commandMenuAvailable&&b.snapshot.ready.party){
+   perform('战斗菜单 '+x+','+y,()=>{
+     if(b.stockMenuSnapshot?.chosenId!==undefined)b.cancelStockTarget();
+     else if(b.commandMenuSnapshot||b.selectedCommand)b.closeCommandMenu();
+     else b.openCommandMenu(x,y);
+   });
+ }else if(session!.fieldInputReady)perform('右键 '+x+','+y,()=>session!.mouseMove(x,y));
+});
+canvas.addEventListener('pointermove',e=>{
+ const b=session?.battle;
+ if(!canInput()||!b)return;
+ const {x,y}=nativePointer(e);
+ if(b.commandMenuSnapshot?b.pointCommandMenu(x,y):b.pointTargetPreview(x,y))try{render();}catch(error){showError(error);renderFailure();}
+});
+canvas.addEventListener('pointerleave',()=>{
+ const b=session?.battle;
+ if(canInput()&&b&&(b.commandMenuSnapshot?b.pointCommandMenu(-1,-1):b.pointTargetPreview(-1,-1)))
+   try{render();}catch(error){showError(error);renderFailure();}
 });
 function move(dir:PathDirection){
  if(canInput()&&session!.phase==='field'){
@@ -501,10 +685,29 @@ for(const b of Array.from(document.querySelectorAll<HTMLButtonElement>('[data-di
 const directions:Record<string,PathDirection>={ArrowUp:0,ArrowDown:2,ArrowLeft:4,ArrowRight:6,w:0,s:2,a:4,d:6};
 window.addEventListener('keydown',e=>{
  if(!session||busy||e.ctrlKey||e.metaKey||e.altKey)return;
- if(e.key==='Escape'){if(document.fullscreenElement)return;e.preventDefault();get('pause').click();return;}
+ if(e.key==='Escape'){
+   if(canInput()&&(session.battle?.commandMenuSnapshot||session.battle?.selectedCommand)){
+     e.preventDefault();perform('取消原菜单',()=>{
+       const b=session!.battle!;
+       if(b.stockMenuSnapshot?.chosenId!==undefined)b.cancelStockTarget();else b.closeCommandMenu();
+     });return;
+   }
+   if(document.fullscreenElement)return;e.preventDefault();get('pause').click();return;
+ }
  if(e.target instanceof HTMLSelectElement||e.target instanceof HTMLInputElement||e.target instanceof HTMLButtonElement)return;
  if(!canInput())return;
  if(session.phase==='menu'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(!e.repeat){audio.unlock();perform('开始游戏',()=>session!.selectTitle(0));}return;}
+ const stock=session.battle?.stockMenuSnapshot;
+ if(stock&&stock.chosenId===undefined){
+   const b=session.battle!;
+   if(e.key==='ArrowUp'||e.key==='ArrowDown'){
+     e.preventDefault();perform('原列表方向',()=>b.moveStockMenu({kind:e.key==='ArrowUp'?'up':'down'}));return;
+   }
+   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+     e.preventDefault();perform('原列表分类',()=>b.moveStockMenu({kind:'tab',tab:Math.max(0,Math.min(2,stock.tab+(e.key==='ArrowLeft'?-1:1))) as 0|1|2}));return;
+   }
+   if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)perform('确认原列表条目',()=>b.confirmStockMenu());return;}
+ }
  if((e.key==='Enter'||e.key===' ')&&session.phase!=='field'){
    if(!e.repeat&&advanceInput())e.preventDefault();return;
  }
@@ -519,9 +722,19 @@ window.addEventListener('keydown',e=>{
 });
 window.addEventListener('keyup',e=>heldKeys.delete(e.key.length===1?e.key.toLowerCase():e.key));
 function atPhase(...phases:OriginalGameSession['phase'][]){return !!session&&phases.includes(session.phase);}
+let demoWaitEvent:object|undefined,demoWaitSteps=0;
 function autoStep(){
  if(!session||busy||paused||failed||document.hidden||session.phase==='menu'||session.phase==='stopped')return;
- if(manual&&!previewAuto)return;
+ if(session.battle?.actionRunning){
+   stepAction();render();return;
+ }
+ if(battlePlayback.length){
+   advanceBattlePlayback();render();return;
+ }
+ // Menu presentation has its own callback; waiting mode animates
+ // it without advancing battle gauges, RNG, or MAPW.
+ const menuChanged=(session.battle?.advanceCommandMenu()??false)||(session.battle?.advanceTargetPreview()??false);
+ if(manual&&!previewAuto){if(menuChanged)render();return;}
  const e=session.event;
  if(session.phase==='field'){
    previewAuto=false;if(manual)return;
@@ -535,21 +748,25 @@ function autoStep(){
    for(let i=0;i<count;i++){
      const q=session.event;
      if(atPhase('menu','stopped')||!(q?.kind==='movie'||q?.kind==='map-image'||q?.kind==='wait'&&!q.inputInterruptible))break;
+     if(q.kind==='wait'&&q.demo){
+       if(demoWaitEvent!==q){demoWaitEvent=q;demoWaitSteps=0;}
+       if(!fast&&++demoWaitSteps<Math.ceil(q.ticks/512*500/60))break;
+     }
      session.advance();audio.dispatch(session.drainAudio());
    }
  }else if(e?.kind==='battle'&&!manual){
-   if(!session.battle){session.beginBattle().enableNativeFrames();record('自动进入原动作战斗');}
+   if(!session.battle){session.beginBattle().enableNativeFrames(true);record('自动进入原动作战斗');}
    else{
      const b=session.battle,v=b.snapshot;
-     if(v.outcome||v.blocked||v.ready.party)return;
+     if(v.outcome||v.blocked||v.ready.party&&!activeSelection){if(menuChanged)render();return;}
      if(v.ready.enemy){
-       const q=b.scriptedEnemy(true,true);
-       if(q.kind==='blocked')throw new Error(q.blocked.reason);
-       describeAction(q.action);b.complete();record('敌方 AI');
-     }else b.advance(fast?20:5);
+       beginAction({kind:'enemy',whilePartySelecting:activeSelection});record('敌方 AI 选择');
+     }else if(activeSelection)b.advanceWhileSelecting(1);
+     else b.advance(fast?20:5);
    }
  }else{previewAuto=false;return;}
  audio.dispatch(session.drainAudio());
+ if(battlePlayback.length&&playbackIndex===0)advanceBattlePlayback();
  if(atPhase('stopped'))showError(session.reason??'原引擎停止');
  render();
 }

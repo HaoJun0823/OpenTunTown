@@ -8,13 +8,40 @@ const files=new Map(selected.files.filter(f=>!f.name.endsWith('.SAV')).map(f=>[f
 const res=new OriginalGameResources(files),initial=res.initialRegisters();
 
 import {alive} from '../.lsk-check/src/core/battle/BattleRuntime.js';
-import {renderOriginalGameFrame} from '../.lsk-check/src/core/scene/OriginalGameFrame.js';
+import {renderOriginalGameFrame,renderOriginalBattleFrame} from '../.lsk-check/src/core/scene/OriginalGameFrame.js';
 import {createHash} from 'node:crypto';
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+const visual134=process.argv.includes('--visual-134'),resumable=process.argv.includes('--resumable'),visualEvidence={opening:[],field:[],battle:[]},streamEvidence=[];
+function overlayEvidence(list){
+ if(!visual134)return;
+ const w=b.displayWorld;
+ if(b.movieFrame||w.chnaPresentation?.mapImageArchive!==undefined&&w.chnaPresentation?.mapImageIndex!==undefined)return;
+ const v=renderOriginalGameFrame(res,w,b.movieFrame,b.screenText);
+ if(v.overlays){
+   const old=renderOriginalGameFrame(res,w,b.movieFrame,b.screenText,false);
+   list.push({scene:w.entryId,reference:b.completedScripts.at(-1)?.reference,overlays:v.overlays,changed:hash(v.rgba)!==hash(old.rgba),
+     current:hash(v.rgba),historical:hash(old.rgba)});
+ }
+}
 assert.equal(initial.script.money,500);assert.equal(initial.party.count,0);
 assert.deepEqual(initial.script.flags,[]);assert.deepEqual(initial.script.inventory,[]);
 assert.equal(initial.randomCursor,0);assert.equal(initial.clock.hour,5);
-const b=res.boot(),frames=[],movieRanges=[];let advances=0;
+let b=res.boot(resumable);const frames=[],movieRanges=[];let advances=0;
+const checkpoint145=process.argv.includes('--checkpoint-145'),checkpointEvidence=[];
+function roundtrip145(label,replace=true){
+ if(!checkpoint145)return;
+ assert(b.checkpointAvailable,'Natural checkpoint requires complete field frame: '+label);
+ const before=b.committedWorld,text=b.exportCheckpoint(),digest=hash(renderOriginalGameFrame(res,b.displayWorld).rgba);
+ const loaded=res.restoreCheckpoint(text,resumable);
+ assert.equal(loaded.exportCheckpoint(),text);
+ assert.equal(loaded.mode,'boot');assert.equal(loaded.phase,'field');
+ assert.equal(hash(renderOriginalGameFrame(res,loaded.displayWorld).rgba),digest);
+ const audio=loaded.drainAudio();assert(audio.length<=1&&audio.every(a=>a.kind==='configure'));
+ checkpointEvidence.push({label,scene:before.entryId,frames:b.frameCount,completed:b.completedScripts.length,bytes:text.length,
+   rng:before.randomCursor,party:before.chnaParty.count,edits:before.world.changedHeaders.length,
+   activePaths:Object.values(before.pathPool??{}).filter(x=>x.busy).length,digest,identical:true,replaced:replace});
+ if(replace){b.drainAudio();b=loaded;}
+}
 for(;b.phase==='boot'&&advances<1000;advances++){
  const e=b.event;assert(e&&['movie','map-image','wait','dialogue','choice'].includes(e.kind));
  if(e.kind==='movie'){
@@ -68,6 +95,7 @@ while(b.phase==='boot'&&newSteps<5000){
    if(b.movieFrame?.index===e.nextFrame)movieDigests.push([e.archive,e.nextFrame,hash(b.movieFrame.indices)]);
    continue;
  }
+ if(visual134)overlayEvidence(visualEvidence.opening);
  if(e.kind==='map-image')newImages[e.archive]=(newImages[e.archive]??0)+1;
  if(e.kind==='dialogue'){
    dialogues.push({opcode:e.instruction.opcode,offset:e.instruction.offset});
@@ -105,6 +133,7 @@ const newGame={phase:b.phase,reason:b.reason,steps:newSteps,kinds,newMovies,newI
  movieDialogues:dialogues.filter(d=>d.opcode===0x4f).length,newRanges,clockAtMovie,scene:b.displayWorld.entryId,
  committedScene:b.committedWorld.entryId,committedClock:b.committedWorld.globals.worldTime,
  completed:b.completedScripts,finalClock:b.displayWorld.globals.worldTime,movieDigests,panel,confirmation};
+roundtrip145('opening complete');
 // Native pointer input directly after the original ref500 commit.
 const interactionTests=[];
 const beforeMiss=b.committedWorld.leader.offset,frameBeforeMiss=b.frameCount;
@@ -113,6 +142,7 @@ assert.equal(b.phase,'field');assert.equal(b.frameCount,frameBeforeMiss);
 assert.equal(b.committedWorld.leader.offset,beforeMiss);
 assert.equal(b.completedScripts.length,4);
 b.tick(); // first ordinary update, prepares/advances the live actor poses
+for(let i=0;i<1;i++)overlayEvidence(visualEvidence.field);
 for(const [x,y,slot,id,reference,lineCount] of [[200,80,35,69,618,1],[270,90,37,89,617,2],[310,60,32,168,614,2]]){
  const old=b.committedWorld,oldFrame=b.frameCount,oldScript=b.committedScript;
  const target=b.pointerTarget(x,y);assert.deepEqual(target,{slot,id,type:0,reference});
@@ -471,6 +501,10 @@ function action(d,talk=false){
    }
  }
  if(req||b.phase!=='field'||q.completed.length||keySteps.length%20===0)console.log('action',JSON.stringify(q));
+ if(checkpoint145&&b.checkpointAvailable){
+   if(b.frameCount>=1446&&!checkpointEvidence.some(x=>x.label==='recruited party'))roundtrip145('recruited party');
+   else if(b.frameCount>=700&&!checkpointEvidence.some(x=>x.label==='cross-map field'))roundtrip145('cross-map field');
+ }
  return q;
 }
 function hit(slot,dir){
@@ -766,6 +800,7 @@ assert.equal(battleApproach.point.offset,24160);assert.equal(battleApproach.tota
 assert.equal(battleApproach.steps.at(-1).n,52);
 assert.deepEqual(battleApproach.steps.at(-1).kinds,{wait:39,dialogue:13,battle:1});
 const naturalRequest=b.event;
+if(checkpoint145){assert(!b.checkpointAvailable);assert.throws(()=>b.exportCheckpoint());}
 assert.deepEqual(naturalRequest,{kind:'battle',encounterId:1,returnScript:14420,special:false,sceneId:202});
 assert.deepEqual(b.committedWorld.pendingScript,{scene:202,slot:0,reference:242,cause:'region'});
 assert.equal(b.trace.at(-1).offset,0x384a);
@@ -779,18 +814,67 @@ const frameEvidence=w=>{
 };
 const entryWorld=b.displayWorld,entryEvidence=frameEvidence(entryWorld);
 const naturalCombat=b.beginBattle(),naturalInitial=naturalCombat.snapshot,naturalActions=[],nativeJournals=[];
-if(continuous)naturalCombat.enableNativeFrames();
+if(continuous)naturalCombat.enableNativeFrames(visual134);
+if(visual134){
+ const v=naturalCombat.battleVisualFrame;
+ assert(v&&v.actors.some(a=>a.slot===2)&&v.actors.some(a=>a.slot===0));
+ visualEvidence.entry={actors:v.actors.length,camera:v.camera,hash:hash(renderOriginalBattleFrame(res,b.displayWorld,v).rgba)};
+}
 assert.equal(naturalInitial.initialCursor,0);
 assert.deepEqual(naturalInitial.party.filter(alive).filter(p=>p.active).map(p=>p.entityId),[435,1]);
 assert.deepEqual(naturalInitial.enemies.map(e=>e.entityId),[465,466]);
+let terminalDisplayUpdates=0;
 for(let i=0;i<500&&!naturalCombat.snapshot.outcome&&!naturalCombat.snapshot.blocked;i++){
- naturalCombat.advance(10000);const v=naturalCombat.snapshot;if(v.outcome||v.blocked)break;let a;
- if(v.ready.party){const e=v.enemies.filter(alive).sort((a,b)=>a.hp-b.hp)[0];assert(e);a=numericDiagnostic?naturalCombat.attack(e.key):naturalCombat.scriptedAttack(e.key);}
+ const prior=naturalCombat.snapshot;
+ const draining=continuous&&!prior.enemies.some(alive);
+ const remaining=draining?Math.max(0,...prior.party.concat(prior.enemies).filter(a=>a.active&&(a.flags&8)).map(a=>30-(a.hpDisplayWord>>>16))):0;
+ const count=naturalCombat.advance(10000);
+ if(draining){assert.equal(count,remaining);terminalDisplayUpdates+=count;}
+ const v=naturalCombat.snapshot;if(v.outcome||v.blocked)break;let a,streamViews;
+ if(resumable){
+   assert(continuous&&visual134);
+   b.drainAudio();
+   const intent=v.ready.party?{kind:'attack',target:v.enemies.filter(alive).sort((a,b)=>a.hp-b.hp)[0].key}:{kind:'enemy'};
+   b.beginNativeBattleAction(intent);streamViews=[];
+   const boundaries=[],audio=[];
+   for(let k=0;k<4098;k++){
+     const q=b.stepNativeBattleAction();streamViews.push(...q.views);audio.push(...b.drainAudio());
+     if(q.kind==='finished'){assert.equal(q.turn.kind,'action',q.turn.blocked?.reason);a=q.turn.action;break;}
+     assert.equal(q.boundary.callback,k+1);boundaries.push(q.boundary);
+     assert.deepEqual(naturalCombat.snapshot,v);
+   }
+   assert(a);assert.equal(boundaries.length,a.phase15.callbacks);
+   const {animationAudioCue}=await import('../.lsk-check/src/core/scene/OriginalAudio.js');
+   assert.deepEqual(audio,a.phase15.sounds.map(animationAudioCue));
+   assert.deepEqual(b.drainAudio(),[]);assert.deepEqual(naturalCombat.drainBattleVisuals(),[]);
+   streamEvidence.push({callbacks:boundaries.length,views:streamViews.length,sounds:audio.length});
+ }else if(v.ready.party){const e=v.enemies.filter(alive).sort((a,b)=>a.hp-b.hp)[0];assert(e);a=numericDiagnostic?naturalCombat.attack(e.key):naturalCombat.scriptedAttack(e.key);}
  else if(v.ready.enemy){const r=numericDiagnostic?naturalCombat.enemy():naturalCombat.scriptedEnemy(true,true);assert.equal(r.kind,'action');a=r.action;}
  else throw Error('No ready actor');
  if(!numericDiagnostic)assert(a.phase15,'Natural combat action did not use original phase1/11/15');
  if(a.phase15)nativeJournals.push({phase:a.phase15.phase,callbacks:a.phase15.callbacks,frames:a.phase15.frames.length,
   physical:a.phase15.physical,hits:a.phase15.state.numeric.hits.length});
+ if(visual134){
+   const frames=streamViews??naturalCombat.drainBattleVisuals();
+   assert(frames.length>1);
+   assert.deepEqual(frames.flatMap(v=>v.sounds),a.phase15.sounds);
+   const hashes=new Set(),effects=new Set(),modes={};let moved=false,visibleEffects=0,mappedPixels=0,hitGlyphs=0,hitFrames=0,barGlyphs=0,statusGlyphs=0;const partial=new Set();
+   const first=frames[0].actors.find(x=>x.slot===a.phase15.state.currentSlot);
+   for(const v of frames){
+     assert.equal(new Set(v.actors.map(a=>a.slot)).size,v.actors.length);
+     for(const x of v.actors)if(x.type===20){effects.add(x.frame.spriteId);visibleEffects++;}
+     const current=v.actors.find(x=>x.slot===first?.slot);
+     if(current&&current.position!==first.position)moved=true;
+     const rendered=renderOriginalBattleFrame(res,b.displayWorld,v);
+     hashes.add(hash(rendered.rgba));mappedPixels+=rendered.mappedPixels;hitGlyphs+=rendered.hitGlyphs;barGlyphs+=rendered.barGlyphs;statusGlyphs+=rendered.statusGlyphs;
+     if(rendered.hitGlyphs)hitFrames++;
+     for(const [mode,n] of Object.entries(rendered.rasterModes))modes[mode]=(modes[mode]??0)+n;
+     rendered.partial.forEach(x=>partial.add(x));
+   }
+   assert(hashes.size>1,'Native battle raster must change during a real action');
+   visualEvidence.battle.push({source:a.source,target:a.target,frames:frames.length,distinctRgba:hashes.size,
+     moved,visibleEffectRows:visibleEffects,effectSpriteIds:[...effects],sounds:frames.flatMap(v=>v.sounds).length,modes,mappedPixels,hitGlyphs,hitFrames,barGlyphs,statusGlyphs,partial:[...partial]});
+ }
  naturalCombat.complete();naturalActions.push({source:a.source,target:a.target,kind:a.result.kind,amount:a.result.amount});
 }
 const naturalSettlement=naturalCombat.result();
@@ -803,19 +887,24 @@ if(continuous){
  assert.equal(clock.idleUpdates,naturalCombat.snapshot.ticks);
  assert.equal(clock.actionUpdates,nativeJournals.reduce((n,a)=>n+a.callbacks,0));
 }
-assert.equal(journal.filter(s=>s.clock==='idle').length,558);
+assert.equal(journal.filter(s=>s.clock==='idle').length,558+terminalDisplayUpdates);
+if(continuous)assert(terminalDisplayUpdates>0);
 assert.equal(journal.filter(s=>s.clock==='action').length,nativeJournals.reduce((n,a)=>n+a.callbacks,0));
 const enc=res.battleResources.catalog.encounter(naturalRequest.encounterId);
 const combatSlots=[...naturalInitial.party.filter(a=>a.active).map(a=>a.sourceSlot),...naturalInitial.enemies.map(a=>a.sceneEntityIndex)];
-let oracle=res.runtime.beginBattleMapActors(entryWorld,combatSlots,enc.enemyDirection,true),idleOnly=oracle;
+let oracle=res.runtime.beginBattleMapActors(entryWorld,combatSlots,enc.enemyDirection,true),idleOnly=oracle,legacyIdle=oracle,idleCount=0;
 for(const {clock:kind,...summary} of journal){
  assert.equal(summary.rngBefore,summary.rngAfter); // observed first-battle MAPW has no draws
  const q=res.runtime.battleMapSweep(oracle,summary.rngBefore);
  assert.deepEqual(q.summary,summary);oracle=q.draft;
- if(kind==='idle')idleOnly=res.runtime.battleMapSweep(idleOnly,summary.rngBefore).draft;
+ if(kind==='idle'){
+   idleCount++;
+   idleOnly=res.runtime.battleMapSweep(idleOnly,summary.rngBefore).draft;
+   if(idleCount<=558)legacyIdle=idleOnly;
+ }
 }
 assert.deepEqual(res.runtime.battleMapOverlays(oracle),naturalCombat.mapActorOverlays());
-const counterfactual=res.runtime.battleMapOverlays(idleOnly);
+const counterfactual=res.runtime.battleMapOverlays(legacyIdle);
 const preRestoreEvidence={sweeps:journal.length,
  overlays:naturalCombat.mapActorOverlays(),frames:naturalCombat.mapPresentationRestores()};
 b.resumeBattle();
@@ -836,7 +925,7 @@ assert.equal(winWorld.chnaParty.creativePoints,3);
 assert.deepEqual([0,4].map(i=>[winWorld.chnaParty.slots[i].id,winWorld.chnaParty.slots[i].hp,winWorld.chnaParty.slots[i].experience]),[[435,12,2],[1,19,2]]);
 const nativeBattleEvents=b.events.filter(e=>e.kind==='battle-result');
 assert.deepEqual(nativeBattleEvents.map(e=>e.phase),['resolved','prepared','restored']);
-const naturalBattle={request:naturalRequest,approach:battleApproach,before:battleBefore,
+const naturalBattle={...(resumable?{streamEvidence}:{}),request:naturalRequest,approach:battleApproach,before:battleBefore,
  initial:naturalInitial,actions:naturalActions,settlement:naturalSettlement,
  after:{point:point(),kinds:naturalAfterKinds,money:b.committedScript.money,flags:b.committedScript.flags,
  records:b.committedScript.recordIds,party:winWorld.chnaParty,clock:winWorld.globals.worldTime,events:nativeBattleEvents,
@@ -862,7 +951,7 @@ for(const a of preRestoreEvidence.overlays){
 const fork=res.runtime.seedChna(winWorld,undefined,undefined);
 const section=fork.world.editHeader(fork.world.entry(fork.entryId).headerOffset);
 for(const a of counterfactual){section.records[a.slot]=structuredClone(a.record);section.prefixValues[a.slot]=a.position;fork.actors[a.slot]=structuredClone(a.actor);}
-const idleOnlyDigest=hash(renderOriginalGameFrame(res,fork).rgba);
+const idleOnlyDigest=hash(renderOriginalGameFrame(res,fork,undefined,[],false).rgba);
 assert.equal(idleOnlyDigest,renderChecks[0].expected);
 const continued=[];
 for(const d of [undefined,6,6,4,undefined]){
@@ -881,14 +970,40 @@ assert.equal(b.committedWorld.leader.offset,24156);
 renderChecks.push({stage:'continued-field',actual:hash(renderOriginalGameFrame(res,b.displayWorld).rgba),
  expected:'6de39ace2685062a2b51a61a68ee4093a1ae4e090372668e1023b3a337beea1c'});
 naturalBattle.continued=continued;
+if(checkpoint145){
+ roundtrip145('victory continued field');
+ // Replay additional ordinary callbacks against the saved state;
+ // historical baseline frame/settlement assertions are above.
+ const text=b.exportCheckpoint(),r=res.restoreCheckpoint(text,resumable);
+ b.drainAudio();r.drainAudio();let compared=0;
+ for(const d of [undefined,undefined,undefined,undefined]){
+   if(!b.checkpointAvailable||!r.checkpointAvailable)break;
+   b.tick(d);r.tick(d);
+   assert.equal(b.phase,r.phase);assert.deepEqual(b.drainAudio(),r.drainAudio());
+   if(b.checkpointAvailable&&r.checkpointAvailable){assert.equal(b.exportCheckpoint(),r.exportCheckpoint());compared++;}
+ }
+ assert(compared>=1);
+ assert.deepEqual(checkpointEvidence.map(x=>x.label),['opening complete','cross-map field','recruited party','victory continued field']);
+ naturalBattle.checkpoint145={checkpoints:checkpointEvidence,additionalReplay:compared,battleSaveRejected:true};
+ b=res.restoreCheckpoint(text,resumable);b.drainAudio();
+}
 naturalBattle.nativeJournals=nativeJournals;
 naturalBattle.frameClock={idleSweeps:journal.filter(s=>s.clock==='idle').length,actionSweeps:journal.filter(s=>s.clock==='action').length,
- preservedSlots:counterfactual.map(a=>a.slot),exactReplay:true,restoreMatches:true,idleOnlyDigest,
+ preservedSlots:counterfactual.map(a=>a.slot),exactReplay:true,restoreMatches:true,idleOnlyDigest,terminalDisplayUpdates,
+ legacyIdleReferenceSweeps:558,
  ...(clock?{continuous:{idleUpdates:clock.idleUpdates,idleDraws:clock.idleDraws,actionUpdates:clock.actionUpdates,actionDraws:clock.actionDraws,sounds:clock.sounds.length}}:{})};
 if(process.argv.includes('--local-frame-evidence'))fs.writeFileSync(process.argv[3]+'.local.json',
  JSON.stringify({entry:entryEvidence,preRestore:preRestoreEvidence,victory:victoryEvidence,continued:frameEvidence(b.committedWorld)}));
+if(visual134){
+  overlayEvidence(visualEvidence.field);
+  naturalBattle.visual134=visualEvidence;
+  assert(visualEvidence.battle.some(x=>x.visibleEffectRows>0));
+  assert(visualEvidence.battle.some(x=>x.moved));
+  assert(visualEvidence.battle.some(x=>x.hitGlyphs>0));
+  assert(visualEvidence.battle.some(x=>x.modes.tint>0));
+}
 naturalBattle.renderChecks=renderChecks.map(r=>({...r,matched:r.actual===r.expected}));
-fs.writeFileSync(process.argv[3],JSON.stringify({scope:'Natural pristine boot to first victory and subsequent field frames; native serial combat action route. Existing 112 exact outcome/field digest assertions retained; not DOS differential.',naturalBattle},null,2)+'\n');
+fs.writeFileSync(process.argv[3],JSON.stringify({scope:'Natural pristine boot to first victory and subsequent field frames; native serial combat action route. Existing 112 exact outcome/field digest assertions retained with explicit terminal HP display drain and 558-scan historical counterfactual; not DOS differential.',naturalBattle},null,2)+'\n');
 console.log(JSON.stringify({actions:nativeJournals.length,frames:nativeJournals.reduce((n,r)=>n+r.frames,0),callbacks:nativeJournals.reduce((n,r)=>n+r.callbacks,0),settlement:naturalSettlement,continued:continued.at(-1)}));
 
 // A diagnostic report is retained even if the old render digest differs.

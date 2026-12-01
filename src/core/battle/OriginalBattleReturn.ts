@@ -8,23 +8,33 @@ export interface OriginalReturnRegisters{
 }
 export interface OriginalReturnPlan{
  registers:OriginalReturnRegisters;
- kind:'saved-animation'|'target-locked'|'pending-hp'|'defeated'|'idle'|'path-reaction';
+ kind:'saved-animation'|'unchanged'|'target-locked'|'animation-interrupted'|'area-locked'|'idle'|'path-reaction';
  draws:RandomDraw[];nextCursor:number;
 }
-/** @30D6F..30DD4. The caller owns the native animation/target
- * path service for the mod63==2 branch (30DDA..30E5B).
- * Never consume that branch as an ordinary successful return.
- * Read/write all guards in native order; draw from a fork. */
-export function planOriginalBattleReturn(input:OriginalReturnRegisters,random:OriginalRandom):OriginalReturnPlan{
+function checked(input:OriginalReturnRegisters){
  if(Object.values(input).some(n=>!Number.isSafeInteger(n)||n<0||n>0xffffffff))
    throw new Error('Invalid original action return registers');
- const registers={...input},draws:RandomDraw[]=[];
+ return {...input};
+}
+/** 30D6F..30D88 is a complete function, ending in RET.
+ * Only replace a nonzero 10A59 with the newly written F159.
+ * It never changes gauge or consumes a random word. */
+export function planOriginalBattleReturn(input:OriginalReturnRegisters,random:OriginalRandom):OriginalReturnPlan{
+ const registers=checked(input),saved=!!registers.savedAnimation;
+ if(saved)registers.savedAnimation=registers.animationWord;
+ return {registers,kind:saved?'saved-animation':'unchanged',draws:[],nextCursor:random.cursor};
+}
+/** Independent 30D89..30E5B entry, called from the five-party
+ * scan at 30C68, NOT from ordinary action return. Retain the
+ * exact bit27/26 guards and unsigned gauge shift. The caller
+ * must own the path side effect before committing a reaction. */
+export function planOriginalPartyReaction(input:OriginalReturnRegisters,random:OriginalRandom):OriginalReturnPlan{
+ const registers=checked(input),draws:RandomDraw[]=[];
  const result=(kind:OriginalReturnPlan['kind']):OriginalReturnPlan=>({
    registers,kind,draws,nextCursor:draws.at(-1)?.nextCursor??random.cursor});
- if(registers.savedAnimation){registers.savedAnimation=registers.animationWord;return result('saved-animation');}
  if(registers.targetLocks)return result('target-locked');
- if(registers.flags&8)return result('pending-hp');
- if(registers.flags&4)return result('defeated');
+ if(registers.flags&0x08000000)return result('animation-interrupted');
+ if(registers.flags&0x04000000)return result('area-locked');
  registers.flags=(registers.flags&0xfff9ffff)>>>0;
  registers.gauge>>>=1;
  const roll=random.fork().draw(63);draws.push(roll);

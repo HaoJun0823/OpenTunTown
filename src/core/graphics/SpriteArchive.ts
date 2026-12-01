@@ -114,9 +114,9 @@ export function decodeSpriteFrame(bytes: Uint8Array, options: FrameOptions = {})
 export function blitIndexedFrame(
   target: Uint8Array, targetWidth: number, targetHeight: number,
   frame: IndexedFrame, left: number, top: number,
-  lookup?: Uint8Array, flipX = false,
+  lookup?: Uint8Array, flipX = false, right = targetWidth,
 ): void {
-  if (![targetWidth,targetHeight,left,top].every(Number.isSafeInteger) ||
+  if (![targetWidth,targetHeight,left,top,right].every(Number.isSafeInteger) ||
       targetWidth < 1 || targetHeight < 1 || target.length !== targetWidth*targetHeight) {
     throw new Error('Invalid target dimensions or origin');
   }
@@ -124,7 +124,7 @@ export function blitIndexedFrame(
   for (let y=0;y<frame.height;y++) {
     const dy=top+y;if (dy<0 || dy>=targetHeight) continue;
     for (let x=0;x<frame.width;x++) {
-      const dx=left+x;if(dx<0 || dx>=targetWidth) continue;
+      const dx=left+x;if(dx<0 || dx>=targetWidth || dx>=right) continue;
       const src=y*frame.width+(flipX?frame.width-1-x:x);
       const dst=dy*targetWidth+dx;
       if(frame.kinds[src]===PixelKind.Color) target[dst]=frame.indices[src];

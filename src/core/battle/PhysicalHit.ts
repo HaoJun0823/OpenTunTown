@@ -1,3 +1,4 @@
+import {ORIGINAL_STANCE_MASK,applyOriginalStanceAmount} from './OriginalStance.js';
 import {supportsStatusHit,supportsPhysicalStatusHit,dispatchStatusHit,type BattleStatusApplication} from './BattleStatus.js';
 import type {ActionDefinition} from './BattleCatalog.js';
 import {normalAttackPower,physicalDefenseStage,resistanceStage} from './BattleMath.js';
@@ -12,6 +13,10 @@ export interface HitActor{
   statusBits?:number;
   /** Original 67499 bit15 status immunity, independent of equipment resistance. */
   statusGuard?:number;
+  /** Native 13F79, present only with the continuous display owner. */
+  hpDisplayWord?:number;
+  /** 12679 magnitude before HP/MP cap, seeded only by native display. */
+  hitDisplayAmount?:number;
   /** Actual party MP columns; absent on unprojected enemy rows. */
   mp?:number;maxMp?:number;
 }
@@ -38,6 +43,8 @@ export function newHitActor(data:Omit<HitActor,'shownHp'|'previousHp'|'flags'|'e
 function validate(a:HitActor){
   for(const n of ['hp','maxHp','shownHp','previousHp','attack','defense','actionId','actionParameter','effectMask','evadeWord','gauge','flags','effectMarker'] as const)uint(a[n],n);
   if(a.statusGuard!==undefined)uint(a.statusGuard,'status guard');
+  if(a.hpDisplayWord!==undefined)uint(a.hpDisplayWord,'HP display word');
+  if(a.hitDisplayAmount!==undefined)uint(a.hitDisplayAmount,'hit display amount');
   if(a.mp!==undefined||a.maxMp!==undefined){
     uint(a.mp!,'MP');uint(a.maxMp!,'maximum MP');
     if(a.mp!>a.maxMp!)throw new Error('Unsupported MP state');
@@ -45,7 +52,7 @@ function validate(a:HitActor){
   if(a.maxHp===0||a.hp>a.maxHp||a.shownHp>a.maxHp||a.previousHp>a.maxHp)throw new Error('Unsupported HP state');
   // Only clean, active ordinary actors and the flags produced by our subset.
   // Do not treat arbitrary DOS statuses as equivalent to the clean experiment.
-  if((a.flags&0x7fffffe3)!==0)throw new Error('Special actor status not migrated');
+  if((a.flags&(0x7fffffe3&~ORIGINAL_STANCE_MASK))!==0)throw new Error('Special actor status not migrated');
 }
 /** @32239: commit pending displayed HP before another hit. Does not
  * recreate animation/visual timers. The explicit finish step is a lab control. */
@@ -53,6 +60,8 @@ export function settleHit(actor:HitActor):HitActor{
   validate(actor);
   const a={...actor};
   if(a.flags&8){a.hp=a.shownHp;a.previousHp=a.shownHp;a.flags=(a.flags&~8)>>>0;}
+  // 32262 resets 13F79 unconditionally, even if there was no bit3.
+  if(a.hpDisplayWord!==undefined)a.hpDisplayWord=0;
   return a;
 }
 
@@ -219,6 +228,10 @@ function resolveHit(source:HitActor,target:HitActor,action:ActionDefinition,
         if(formation.sourceProtected){amount=amount>>>1;trace.push('324CF protected source: halve');}
         if(formation.targetProtected){amount=amount>>>1;trace.push('32511 protected target: halve');}
       }
+      if(!mpRecovery&&t.flags&ORIGINAL_STANCE_MASK){
+        const stance=applyOriginalStanceAmount(amount,t.flags);
+        amount=stance.amount;t.flags=stance.flags;trace.push('32533 original stance modifier');
+      }
       if(!c.suppressRandom){
         const divisor=((s.actionParameter&65535)>>>1)+2,bonus=draw(divisor)+1;
         amount=(amount+bonus)>>>0;trace.push(`3258B random bonus ${bonus} (divisor ${divisor})`);
@@ -233,6 +246,7 @@ function resolveHit(source:HitActor,target:HitActor,action:ActionDefinition,
       c.suppressRandom=false;kind=heal?'heal':'damage';
     }
     // @3200D calls @32239 before applying either an HP recovery or damage.
+    if(!skipHp&&t.hpDisplayWord!==undefined)t.hitDisplayAmount=amount;
     if(skipHp){kind='noop';amount=0;trace.push('321BC status-only: no HP subtraction');}
     else if(mpRecovery){
       // 324B1 sets recovery latch2 and skips formation. 3209F
@@ -258,7 +272,7 @@ function resolveHit(source:HitActor,target:HitActor,action:ActionDefinition,
     }else{
       t.flags=(t.flags|8)>>>0;
       if(t.hp<=amount){
-        t.shownHp=0;t.gauge=0;t.flags=(t.flags|4)>>>0;lethal=true;
+        t.shownHp=0;t.gauge=0;t.flags=((t.flags|4)&~ORIGINAL_STANCE_MASK)>>>0;lethal=true;
         if(t.statusBits!==undefined)t.statusBits=0;
       }else{
         t.previousHp=t.hp;t.shownHp=t.hp-amount;

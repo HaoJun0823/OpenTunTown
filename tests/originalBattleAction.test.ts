@@ -7,13 +7,15 @@ import {createScriptState} from '../src/core/script/ScriptVM.js';
 import type {ActionDefinition} from '../src/core/battle/BattleCatalog.js';
 import {OriginalBattleActionOwner,originalBattleHitTargets,originalBattleReturnCleanup} from '../src/core/battle/OriginalBattleActionOwner.js';
 import {BATTLE_TARGET_PARTY,BATTLE_TARGET_ENEMIES,BATTLE_TARGET_NONE} from '../src/core/battle/OriginalBattleAction.js';
-import {newHitActor,resolveStockHit,supportsStockHit,preparePhysicalAttack,resolvePreparedPhysicalHit,resolvePhysicalHit} from '../src/core/battle/PhysicalHit.js';
+import {newHitActor,resolveStockHit,supportsStockHit,preparePhysicalAttack,resolvePreparedPhysicalHit,resolvePhysicalHit,type HitResult} from '../src/core/battle/PhysicalHit.js';
 import {planBattleEffectAllocation,type BattleStatusEffect} from '../src/core/battle/BattleEffectPool.js';
 import {OriginalRandom} from '../src/core/battle/OriginalRandom.js';
-import {planOriginalBattleReturn} from '../src/core/battle/OriginalBattleReturn.js';
+import {originalImpactAnimation,firstOriginalImpactPoolSlot} from '../src/core/battle/OriginalImpact.js';
+import {applyOriginalHitReaction,originalAnimationWord} from '../src/core/battle/OriginalHitReaction.js';
+import {planOriginalBattleReturn,planOriginalPartyReaction} from '../src/core/battle/OriginalBattleReturn.js';
 import {writeOriginalPathBuffer,originalPoolBusy} from '../src/core/scene/OriginalPathPool.js';
 import {resolveStockHitSequence} from '../src/core/battle/StockHitSequence.js';
-import {executeOriginalStock,executePhase15Stock,nativeCombatSlot,numericHitProfile,rebindOriginalIdleActor,type Phase15StockContext} from '../src/core/battle/Phase15Stock.js';
+import {iterateOriginalStock,executeOriginalStock,executePhase15Stock,nativeCombatSlot,numericHitProfile,rebindOriginalIdleActor,type Phase15StockContext} from '../src/core/battle/Phase15Stock.js';
 import type {RuntimeActor} from '../src/core/battle/BattleRuntime.js';
 import {originalCombatSlots,combatSlotMatches,syncOriginalEffectSlots} from '../src/core/battle/OriginalCombatSlots.js';
 const frame:AnimationFrame={spriteId:1,frameIndex:0,frameWord:0,flipX:false,offsetX:0,offsetY:0,tileOffsetX:0,tileOffsetY:0,footprintWidth:1,footprintHeight:1};
@@ -132,6 +134,14 @@ function numericSeed(){
  return s;
 }
 describe('Native phase15 callback consumers',()=>{
+ it('GF F4 emits a full VGA fill in the native presentation owner and advances the same cursor',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([0xf4,0xf4,1,0x444f,0xffff]),grid,()=>{});
+   const s=seed(),q=rt.animation(s,s.actors[0].id);
+   expect(q.kind).toBe('advanced');
+   expect(q.state.videoFills).toEqual([{slot:s.actors[0].slot,index:15,bytes:64000},{slot:s.actors[0].slot,index:15,bytes:64000}]);
+   expect(q.frames.length).toBe(1);expect(q.frames[0].frameIndex).toBe(1);
+   expect(s.videoFills).toBe(undefined);
+ });
  it('consumes real F6 tint bytes and F5 transient rendering bit only in combat GF',()=>{
    const c=catalog([0xf6,0x0201,0x0403,0x0605,0xf5,1,0x444f,2,0x444f,0xffff]);
    const a=c.battleStep(1,0,6,frame,{phaseWord:0,movementWord:1});
@@ -172,7 +182,7 @@ describe('Native phase15 callback consumers',()=>{
    expect(m.advance().kind).toBe('end');expect(m.snapshot.numeric!.hits.length).toBe(1);
    expect(m.snapshot.frameUpdates).toBe(1);expect(s.numeric!.rngCursor).toBe(0);
  });
- it('uses ordered FALL slots, skips original bit2/3/type3/bit21 and applies sequential RNG',()=>{
+ it('uses ordered FALL slots, skips original bit2/19/type3/bit21 and applies sequential RNG',()=>{
    const rt=new OriginalBattleActionRuntime(catalog([1,0x444f,0xffff]),grid,()=>{});
    const s=numericSeed(),a=stockAction(true);s.targetSlot=BATTLE_TARGET_ENEMIES;
    s.actors[0].flags=0xa0000000;
@@ -181,9 +191,14 @@ describe('Native phase15 callback consumers',()=>{
      s.numeric!.profiles.push({slot,actor:{...s.numeric!.profiles[1].actor}});
    }
    s.enemySlots=[11,7,6,8,9,10];s.actors.find(a=>a.slot===7)!.flags=0x80000004;
-   s.actors.find(a=>a.slot===8)!.flags=0x80000008;
+   s.actors.find(a=>a.slot===8)!.flags=0x80080000;
    s.actors.find(a=>a.slot===9)!.type=3;s.actors.find(a=>a.slot===10)!.flags=0x80200000;
    expect(originalBattleHitTargets(s)).toEqual([11,6]);
+   // Original 33374 checks bit19, not bit3. A pending HP
+   // target is still visited and the callback settles its prior HP.
+   s.actors.find(a=>a.slot===8)!.flags=0x80000008;
+   expect(originalBattleHitTargets(s)).toEqual([11,6,8]);
+   s.actors.find(a=>a.slot===8)!.flags=0x80080000;
    const q=new OriginalBattleActionOwner(rt,a,stream).hit(s);
    expect(q.numeric!.hits.map(h=>h.target)).toEqual([11,6]);expect(q.numeric!.rngCursor).toBe(8);
    expect(q.numeric!.profiles.find(p=>p.slot===11)!.actor.shownHp).toBe(14);
@@ -428,6 +443,31 @@ describe('Original phase11 temporary effect transaction',()=>{
    expect(q.execution.state.actors.some(a=>a.slot===8)).toBe(false);
    expect(q.effectCommit!.profiles.some(a=>a.key==='')).toBe(false);expect(roster).toEqual(before);
  });
+ it('suspends the original temporary actor at each owned frame without committing source registers',()=>{
+   const {s,r,roster,lead,enemy,ctx}=fixture(body),prior=structuredClone(roster),rng=new OriginalRandom(stream);
+   let globals=0;
+   const steps=iterateOriginalStock({...ctx,mapFrame:c=>{globals++;return c;}},r,lead,enemy,roster,rng,s.numeric!.counters,false,
+     {effects:[],tick:3,base:()=>({gaugeRate:8,attack:8,evadeWord:0})});
+   expect(globals).toBe(0);
+   const boundaries=[];
+   let q=steps.next();
+   while(!q.done){
+     boundaries.push(q.value.kind);expect(roster).toEqual(prior);expect(rng.cursor).toBe(0);
+     expect(q.value.globalUpdates).toBe(globals);q=steps.next();
+   }
+   expect(boundaries).toEqual(['global-frame','global-frame','global-frame','global-frame','release']);
+   expect(globals).toBe(4);expect(q.value.execution.temporary?.released).toBe(true);
+   expect(q.value.hits.length).toBe(1);expect(roster).toEqual(prior);
+ });
+ it('does not run future callbacks when the host abandons a suspended action',()=>{
+   const {s,r,roster,lead,enemy,ctx}=fixture(body),prior=structuredClone(roster),rng=new OriginalRandom(stream);
+   let globals=0;
+   const steps=iterateOriginalStock({...ctx,mapFrame:c=>{globals++;return c;}},r,lead,enemy,roster,rng,s.numeric!.counters,false,
+     {effects:[],tick:3,base:()=>({gaugeRate:8,attack:8,evadeWord:0})});
+   expect(steps.next().done).toBe(false);expect(globals).toBe(1);
+   steps.return(undefined as never);
+   expect(steps.next().done).toBe(true);expect(globals).toBe(1);expect(roster).toEqual(prior);expect(rng.cursor).toBe(0);
+ });
  it('does not allocate a persistent effect in the transient occupied slot',()=>{
    const {s,r,roster,lead,enemy,ctx}=fixture(body);
    const prior:BattleStatusEffect<string>={poolSlot:0,target:'P2',kind:'evade-boost',remaining:40,interval:0,elapsed:0,power:0,actionParameter:0};
@@ -590,29 +630,40 @@ describe('Continuous original idle GF bank',()=>{
 
 describe('Native phase16 and 30D6F return guards',()=>{
  const registers={savedAnimation:0,animationWord:0x20001,targetLocks:0,flags:0x80060000,gauge:999};
- it('uses native guard precedence and does not consume the return RNG for a guarded actor',()=>{
+ it('30D6F ends at RET: updates a saved GF word without touching gauge, flags or RNG',()=>{
    const r=new OriginalRandom(stream);
-   for(const [patch,kind] of [
-     [{savedAnimation:0x50001,targetLocks:1,flags:0x8000000c},'saved-animation'],
-     [{targetLocks:1,flags:0x8000000c},'target-locked'],
-     [{flags:0x8000000c},'pending-hp'],
-     [{flags:0x80000004},'defeated']
-   ] as const){
-     const q=planOriginalBattleReturn({...registers,...patch},r);
-     expect(q.kind).toBe(kind);expect(q.draws).toEqual([]);expect(q.nextCursor).toBe(0);
-     expect(q.registers.gauge).toBe(999);
-     expect(q.registers.savedAnimation).toBe(kind==='saved-animation'?registers.animationWord:0);
+   for(const savedAnimation of [0,0x50001]){
+     const input={...registers,savedAnimation};
+     const q=planOriginalBattleReturn(input,r);
+     expect(q.kind).toBe(savedAnimation?'saved-animation':'unchanged');
+     expect(q.registers).toEqual({...input,savedAnimation:savedAnimation?registers.animationWord:0});
+     expect(q.draws).toEqual([]);expect(q.nextCursor).toBe(0);
    }
    expect(r.cursor).toBe(0);
  });
- it('halves the actual gauge, clears bits17/18, and exposes the path reaction instead of dropping it',()=>{
+ it('30D89 separately checks native target locks and bits27/26, not pending HP or death',()=>{
+   const r=new OriginalRandom(stream);
+   for(const [patch,kind] of [
+     [{savedAnimation:0x50001,targetLocks:1,flags:0x8c00000c},'target-locked'],
+     [{flags:0x8c00000c},'animation-interrupted'],
+     [{flags:0x84000004},'area-locked']
+   ] as const){
+     const q=planOriginalPartyReaction({...registers,...patch},r);
+     expect(q.kind).toBe(kind);expect(q.draws).toEqual([]);expect(q.nextCursor).toBe(0);
+     expect(q.registers.gauge).toBe(999);
+   }
+   const q=planOriginalPartyReaction({...registers,flags:0x8000000c},r);
+   expect(q.kind).toBe('idle');expect(q.draws.length).toBe(1);expect(q.registers.gauge).toBe(499);
+   expect(r.cursor).toBe(0);
+ });
+ it('30D89 halves the actual gauge, clears bits17/18 and exposes the real party path reaction',()=>{
    const bytes=new Uint8Array(8192),v=new DataView(bytes.buffer);
    v.setUint32(0,65,true);v.setUint32(4,1,true);
-   const r=new OriginalRandom(bytes),q=planOriginalBattleReturn(registers,r);
+   const r=new OriginalRandom(bytes),q=planOriginalPartyReaction(registers,r);
    expect(q.kind).toBe('path-reaction');expect(q.registers.gauge).toBe(499);
    expect(q.registers.flags).toBe(0x80000000);expect(q.draws[0].remainder).toBe(2);expect(q.nextCursor).toBe(4);
    expect(r.cursor).toBe(0);expect(registers.gauge).toBe(999);
-   const idle=planOriginalBattleReturn(registers,r.fork(4));
+   const idle=planOriginalPartyReaction(registers,r.fork(4));
    expect(idle.kind).toBe('idle');expect(idle.draws[0].divisor).toBe(63);expect(idle.nextCursor).toBe(8);
  });
  it('sets variant4/phase16, draws toward party, decrements once even if AH prevents a draw, and resets to enemy idle',()=>{
@@ -682,7 +733,7 @@ describe('Shared original phase10 exit buffers',()=>{
    expect(hidden.state.actors[1].position).toBe(at(15,4));expect(hidden.state.actors[1].type).toBe(3);
    expect(hidden.state.pathPool).toEqual(s.pathPool);
  });
- it('preserves prior allocations on an outer recursive install and resets the same descriptor to the new first free index',()=>{
+ it('preserves prior allocations on repeated explicit installs and resets the descriptor to the new first free index',()=>{
    const {rt,s}=make(),inner=rt.installExitPath(s,6,at(3,4)),outer=rt.installExitPath(inner.state,6,at(20,4));
    expect(inner.state.actors[1].pathSlot).toBe(0);expect(outer.state.actors[1].pathSlot).toBe(1);
    // Raw byte-row modulo includes the map's 20-byte header;
@@ -711,5 +762,204 @@ describe('Shared original phase10 exit buffers',()=>{
    const stop=rt.idleFrame(bad);expect(stop.kind).toBe('blocked');expect(stop.state).toBe(bad);
    expect(stop.frames).toEqual([]);expect(bad.pathPool![0]?.cursor).toBe(0);
    expect(bad.actors[1].position).toBe(at(15,4));
+ });
+});
+
+
+describe('Original hit interruption 321FD / FFFF / 322F3',()=>{
+ function remap(){
+   const b=new Uint8Array(512),v=new DataView(b.buffer);
+   v.setUint32(0,8,true);b.set([68,79,77,79],4);
+   [32,64,96,128].forEach((n,i)=>v.setUint32(8+4*i,n,true));
+   v.setUint16(32,0x4647,true);
+   for(let i=0;i<11;i++)v.setUint16(34+2*i,i===5?3:i===6?4:2,true);
+   for(const [p,start,index] of [[64,256,2],[96,300,5],[128,344,6]]){
+     for(let d=0;d<4;d++)v.setUint32(p+4*d,start,true);
+     [0xfd,1,index,0x444f,0xffff].forEach((n,i)=>v.setUint16(start+2*i,n,true));
+   }
+   return new AnimationCatalog(b);
+ }
+ const r=()=>new OriginalRandom(new Uint8Array(8192));
+ const target=():BattleActionActor=>({...actor(6,7,15),variant:2,phaseWord:0,
+   targetLocks:1,savedAnimation:0});
+ const hit=(lethal=false):HitResult=>{
+   const s=newHitActor({name:'hit source',hp:20,maxHp:20,attack:1,defense:0,actionId:1,
+     actionParameter:2,effectMask:0,evadeWord:0,gauge:20});
+   return {source:s,target:{...s,flags:lethal?0x8000000c:0x80000008,gauge:lethal?0:20,
+     shownHp:lethal?0:15},counters:{evadeCounter:0,criticalCounter:0,suppressRandom:false},
+     random:[],nextCursor:0,power:5,afterDefense:5,afterResistance:5,amount:lethal?20:5,
+     kind:'damage',doubled:false,lethal,trace:[]};
+ };
+ it('saves the full original F159 exactly once and restores the first original image within FFFF draw',()=>{
+   const t=target(),random=r(),q=applyOriginalHitReaction(t,2,action(),hit(),random);
+   expect(q.actor.variant).toBe(5);expect(q.actor.savedAnimation).toBe(0x20001);
+   expect(q.actor.flags&0x08000000).toBe(0x08000000);
+   expect(q.events.map(e=>e.kind)).toEqual(['reaction']);
+   const rt=new OriginalBattleActionRuntime(remap(),grid,()=>{});
+   let s={...seed(),actors:[q.actor],currentSlot:6,targetSlot:BATTLE_TARGET_NONE};
+   const first=rt.idleFrame(s);expect(first.kind).toBe('advanced');
+   expect(first.state.actors[0].frame.frameIndex).toBe(5);
+   const again=applyOriginalHitReaction(first.state.actors[0],2,action(),hit(),random);
+   expect(again.events).toEqual([]);expect(again.actor.cursor).toEqual(first.state.actors[0].cursor);
+   const restored=rt.idleFrame({...first.state,actors:[again.actor]});
+   expect(restored.kind).toBe('advanced');
+   expect(restored.state.actors[0].frame.frameIndex).toBe(2);
+   expect(restored.state.actors[0].savedAnimation).toBe(0);
+   expect(restored.state.actors[0].flags&0x08000000).toBe(0);
+   expect(restored.state.hitPoseEvents?.at(-1)).toEqual({kind:'restore',slot:6,before:0x50001,after:0x20001,saved:0,savedBefore:0x20001,flags:0xc0000000});
+   expect(random.cursor).toBe(0);expect(t.variant).toBe(2);
+ });
+ it('restores another actual GF ID, rather than incorrectly looping the interrupted descriptor',()=>{
+   const c=remap(),q=c.battleStep(3,0,4,frame,{phaseWord:0,movementWord:1,savedAnimation:2});
+   expect(q.cursor.frame.frameIndex).toBe(5);
+   const b=c.battleStep(3,0,4,q.cursor.frame,q.battleRegisters!,q.cursor);
+   expect(b.cursor.id).toBe(2);expect(b.cursor.frame.frameIndex).toBe(2);
+   expect(b.battleRegisters?.restoredAnimation).toBe(2);
+   expect(b.battleRegisters?.savedAnimation).toBe(0);
+ });
+ it('lethal direct hit uses death variant6 then saves it for variant5; pending reaction is retargeted without RNG',()=>{
+   const random=r(),t={...target(),flags:0x8000000c,phaseWord:16<<16};
+   const q=applyOriginalHitReaction(t,2,action(),hit(true),random);
+   expect(q.cancelDelay).toBe(true);expect(q.actor.phaseWord>>>16).toBe(0);
+   expect(q.events.map(e=>e.kind)).toEqual(['death','reaction']);
+   expect(q.actor.savedAnimation).toBe(0x60001);expect(q.actor.variant).toBe(5);
+   expect(q.events[0].returnPlan?.draws).toEqual([]);
+   const interrupted={...target(),variant:5,savedAnimation:0x20001,flags:0x8800000c};
+   const death=applyOriginalHitReaction(interrupted,2,action(),hit(true),random);
+   expect(death.actor.variant).toBe(6);expect(death.actor.savedAnimation).toBe(0x60001);
+   expect(death.events.map(e=>e.kind)).toEqual(['death']);
+   expect(random.cursor).toBe(0);
+   expect(()=>applyOriginalHitReaction({...t,phaseWord:15<<16},2,action(),hit(true),random)).toThrow();
+ });
+ it('revival writes variant2 and resets PC/AH without inventing a second numeric hit',()=>{
+   const h={...hit(),kind:'heal' as const,revived:true as const};
+   const q=applyOriginalHitReaction({...target(),variant:6,phaseWord:0x3402},2,{...action(),flags:0xe2100000},h,r());
+   expect(q.actor.variant).toBe(2);expect(q.actor.phaseWord).toBe(2);
+   expect(q.events[0].kind).toBe('revival');
+ });
+ it('distinguishes status bit0 reaction from bit1 effect-only and excludes self-hit interruption',()=>{
+   const h={...hit(),kind:'noop' as const,amount:0,status:{kind:'gauge-reduce' as const,selector:3 as const,roll:0,before:20,after:20}};
+   expect(applyOriginalHitReaction(target(),2,action(),h,r()).actor.variant).toBe(5);
+   const evade={...h,status:{kind:'evade-boost' as const,selector:4 as const,repeats:250 as const}};
+   expect(applyOriginalHitReaction(target(),2,action(),evade,r()).events).toEqual([]);
+   expect(applyOriginalHitReaction(target(),6,action(),hit(),r()).events).toEqual([]);
+ });
+});
+
+
+describe('Original 3226D and phase18 anonymous effect rows',()=>{
+ const target={...actor(6,7,15),screenX:91,screenY:67};
+ const body=[0xfd,1,0xfc,2,1,0x0101,0,0,2,0x444f,0xfa,3,0x444f,0xffff];
+ it('allocates with an immediate ungated GF draw, copies all four target anchors, and releases only on the gated cycle',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog(body),grid,()=>{});
+   const q=rt.seedImpact(8,3,1,target),a=q.impact!;
+   expect([a.poolSlot,a.slot,a.type,a.animation,a.phaseWord]).toEqual([3,11,20,1,0x120002]);
+   expect([a.position,a.direction,a.screenX,a.screenY]).toEqual([target.position,target.direction,91,67]);
+   expect(a.frame.frameIndex).toBe(1);expect(a.draws).toBe(1);expect(a.updates).toBe(0);
+   const b=rt.advanceImpact(a);expect(b.impact!.phaseWord).toBe(0x120202);
+   expect(b.impact!.frame.frameIndex).toBe(2);expect(b.frames.length).toBe(1);
+   const c=rt.advanceImpact(b.impact!);expect(c.frames).toEqual([]);expect(c.impact!.phaseWord).toBe(0x120102);
+   const d=rt.advanceImpact(c.impact!);expect(d.frames).toEqual([]);expect(d.impact!.phaseWord).toBe(0x120002);
+   const e=rt.advanceImpact(d.impact!);expect(e.impact).toBe(undefined);expect(e.frames[0].frameIndex).toBe(3);
+   expect(e.events.map(x=>x.kind)).toEqual(['draw','release']);expect(e.events[1].phaseWord).toBe(0);
+   expect(e.events[1].flags&0x60000000).toBe(0x60000000);
+   expect(a.frame.frameIndex).toBe(1);expect(a.updates).toBe(0);
+ });
+ it('clears the allocation draw cycle flag before the first phase18 dispatch, rather than freeing early',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([0xfd,1,1,0x0101,0,0,0xffff]),grid,()=>{});
+   const a=rt.seedImpact(8,0,1,target).impact!;
+   expect(a.flags&0x40000000).toBe(0x40000000);
+   const q=rt.advanceImpact(a);expect(q.impact).toBe(undefined);
+   expect(q.events[1].draws).toBe(2);expect(q.events[1].updates).toBe(1);
+ });
+ it('does not invent initial WSK geometry or linked-screen registers',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([0xfd,1,1,0x444f,0xffff]),grid,()=>{});
+   expect(()=>rt.seedImpact(8,0,1,target)).toThrow();
+   expect(()=>rt.seedImpact(8,0,1,{...target,screenY:undefined})).toThrow();
+   const shifted=new OriginalBattleActionRuntime(catalog([0xfd,1,1,0x0101,1,0,0xffff]),grid,()=>{});
+   expect(()=>shifted.seedImpact(8,0,1,target)).toThrow();
+ });
+ it('shares first-free slots with type7 and phase12 and returns type3 without invented ID',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([0xfd,1,1,0x0101,0,0,0xffff]),grid,()=>{});
+   const s=seed(),frames:AnimationFrame[]=[],sounds:import('../src/core/scene/Animation.js').AnimationSound[]=[];
+   s.liveSlots=Array.from({length:20},(_,i)=>({slot:8+i,type:i===0?7:i===2?12:3,owner:'effect' as const,effectPoolSlot:i}));
+   s.impacts=[];
+   rt.allocateImpact(s,1,2,target,8,[0,2],frames,sounds);
+   rt.allocateImpact(s,1,2,target,8,[0,2],frames,sounds);
+   expect(s.impacts.map(x=>x.poolSlot)).toEqual([1,3]);expect(s.liveSlots[1].type).toBe(20);
+   syncOriginalEffectSlots(s.liveSlots,[{poolSlot:0}]);expect(s.liveSlots[1].type).toBe(20);
+   expect(()=>syncOriginalEffectSlots(s.liveSlots,[{poolSlot:1}])).toThrow();
+   rt.sweepImpact(s,1,frames,sounds);expect(s.impacts.map(x=>x.poolSlot)).toEqual([3]);
+   expect(s.liveSlots[1].type).toBe(3);expect(s.liveSlots[1].id).toBe(undefined);
+   rt.allocateImpact(s,1,2,target,8,[0,2],frames,sounds);
+   expect(s.impacts.map(x=>x.poolSlot)).toEqual([1,3]);expect(s.impactEvents!.map(x=>x.kind)).toEqual(['allocate','allocate','draw','release','allocate']);
+   expect(firstOriginalImpactPoolSlot([0,2])).toBe(1);
+   expect(()=>firstOriginalImpactPoolSlot([0,0])).toThrow();
+   expect(()=>firstOriginalImpactPoolSlot(Array.from({length:20},(_,i)=>i))).toThrow();
+ });
+ it('preserves F6 tint, F5 render flag and F9 sound in the immediate draw without a numeric profile',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([0xfd,1,0xf6,0x0201,0x0403,0x0605,0xf5,0xf9,2,8,1,0x0101,0,0,0xffff]),grid,()=>{});
+   const q=rt.seedImpact(8,0,1,target);
+   expect(q.tint).toEqual([1,2,3,4,5,6]);expect(q.impact!.renderFlags).toBe(0x20000);
+   expect(q.sounds).toEqual([{kind:'play',id:2,parameter:8}]);
+ });
+ it('uses ORC field0e or critical 441, including recovery/status-only and no effect for zero power',()=>{
+   const a={...action(),field0e:17},h={power:10,kind:'damage',amount:5,doubled:false} as HitResult;
+   expect(originalImpactAnimation(a,h)).toBe(17);expect(originalImpactAnimation(a,{...h,doubled:true})).toBe(0x441);
+   expect(originalImpactAnimation(a,{...h,power:0,doubled:true})).toBe(0);
+   expect(originalImpactAnimation(a,{...h,amount:0})).toBe(0);
+   for(const kind of ['miss','heal','noop'] as const)expect(originalImpactAnimation(a,{...h,kind,amount:0})).toBe(17);
+   expect(originalImpactAnimation({...a,field0e:0},h)).toBe(0);
+ });
+});
+
+describe('Original party consumable approach and phase21 return',()=>{
+ for(const direction of [4,6]){
+   it('moves five tile columns in direction '+direction+' and keeps the target lock until home',()=>{
+     const rt=new OriginalBattleActionRuntime(catalog([1,0x444f,0xffff]),grid,()=>{});
+     const s=seed(),a=s.actors[0],t=s.actors[1];
+     a.flags=(a.flags|0x10000000)>>>0;a.direction=direction;a.position=at(10,4);a.home=a.position;
+     a.screenX=80;a.screenY=32;a.movementWord=2;t.targetLocks=1;
+     const original=structuredClone(s);
+     let q=rt.beginPartyCarry(s,331,15);
+     expect(q.actors[0].phaseWord>>>16).toBe(19);expect(q.actors[0].variant).toBe(4);
+     const enter=rt.partyCarryFrame(q);
+     expect(enter.kind).toBe('advanced');q=enter.state;
+     const approach=at(direction===4?5:15,4);
+     expect(q.partyCarry?.approach).toBe(approach);expect(q.actors[0].position).toBe(a.position);
+     // Phase20 does not apply the normal AH gate.
+     q.actors[0].phaseWord=(20<<16)|0xff00;
+     for(let i=0;i<10&&q.partyCarry!.stage==='approach';i++){
+       const z=rt.partyCarryFrame(q);expect(z.kind).toBe('advanced');q=z.state;
+     }
+     expect(q.partyCarry?.stage).toBe('body');
+     expect(q.actors[0].position).toBe(approach);expect(q.actors[0].phaseWord>>>16).toBe(15);
+     expect(q.actors[0].actionBits&0x0c000000).toBe(0x0c000000);
+     q=originalBattleReturnCleanup(q,action());
+     expect(q.actors[0].phaseWord>>>16).toBe(21);expect(q.actors[1].targetLocks).toBe(1);
+     let release=false;
+     for(let i=0;i<10;i++){
+       const z=rt.partyCarryFrame(q);q=z.state;
+       if(z.kind==='cleanup-required'){
+         expect(q.actors[0].position).toBe(a.position);
+         expect(q.actors[0].actionBits&0x0c000001).toBe(0);
+         expect(q.actors[1].targetLocks).toBe(1);
+         q=originalBattleReturnCleanup(q,action());release=true;break;
+       }
+       expect(z.kind).toBe('advanced');expect(q.actors[1].targetLocks).toBe(1);
+     }
+     expect(release).toBe(true);expect(q.partyCarry?.stage).toBe('done');
+     expect(q.actors[0].phaseWord>>>16).toBe(0);expect(q.actors[0].screenX).toBe(80);
+     expect(q.actors[0].direction).toBe(s.partyDirection);expect(q.actors[1].targetLocks).toBe(0);
+     expect(s).toEqual(original);
+   });
+ }
+ it('rejects an unowned special return and a carry approach crossing the map row',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([1,0x444f,0xffff]),grid,()=>{});
+   const s=seed();s.actors[0].actionBits=0x08000000;
+   expect(()=>originalBattleReturnCleanup(s,action())).toThrow(/special phase21/);
+   s.actors[0].actionBits=0;s.actors[0].flags=0x90000000;s.actors[0].position=at(2,4);s.actors[0].direction=4;
+   const q=rt.beginPartyCarry(s,331,15),before=structuredClone(q),r=rt.partyCarryFrame(q);
+   expect(r.kind).toBe('blocked');expect(q).toEqual(before);
  });
 });

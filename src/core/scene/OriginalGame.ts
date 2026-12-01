@@ -364,7 +364,11 @@ export class OriginalGameSession{
          loadPcx:id=>this.resources.loadPcx(id),loadDemoImages:()=>this.resources.loadDemoImages(),
          resetDisplayResources:()=>this.resources.resetDisplayResources(),
          ...(this.resources.chainFont?{screenTextStyle:this.resources.initialScreenTextStyle}:{}),
-         ...(this.mode==='boot'&&this.startingNewGame&&this.bootIndex<4?{mediaState:this.resources.newGameMedia(),instructionLimit:20000}:{})});
+         // This resource-only host has no MSCDEX drive. Original
+         // mode0 is explicit across every formal script, not just
+         // the new-game prefix. Never fake a successful disc probe.
+         mediaState:this.resources.newGameMedia(),cdProbe:()=>({kind:'no-drive'}),
+         ...(this.mode==='boot'&&this.startingNewGame&&this.bootIndex<4?{instructionLimit:20000}:{})});
       this.chnaAudioCursor=0;
       this.phaseValue=this.mode==='boot'&&this.bootIndex<4?'boot':'script';
       this.accept(this.chna.run());

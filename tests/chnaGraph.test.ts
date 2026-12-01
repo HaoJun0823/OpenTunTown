@@ -69,6 +69,26 @@ describe('Original CHNA dispatch layout and branch graphs',()=>{
    expect(i.nextOffset).toBe(origin+2*(words.length-1));
   }
  });
+ it('consumes an explicit CD probe, updates the accepted count, and retains the original fallback',()=>{
+  const c=chapter([[0x74,69,1,0x76,1,2,0x0b,42,1,END],[0x0b,43,1,END],[0x0b,44,1,END]]);
+  const state={mode:1,currentCode:55,acceptedCode:55};
+  for(const [count,flag] of [[0,43],[55,43],[69,42]]){
+   const vm=new ScriptVM(new Map([[1,c]]),{chapter:1,kind:'index',value:0},createScriptState(),{
+    sceneChapter:1,mediaState:state,cdProbe:()=>count?{kind:'toc',trackCount:count}:{kind:'no-drive'}});
+   expect(vm.run().kind).toBe('end');expect(vm.snapshot.flags).toEqual([flag]);
+   expect(vm.mediaSnapshot?.acceptedCode).toBe(count===69?69:55);
+  }
+  const noProbe=new ScriptVM(new Map([[1,c]]),{chapter:1,kind:'index',value:0},createScriptState(),{sceneChapter:1,mediaState:state});
+  expect(noProbe.run().kind).toBe('stopped');expect(noProbe.snapshot.flags).toEqual([]);
+  expect(state).toEqual({mode:1,currentCode:55,acceptedCode:55});
+ });
+ it('includes a possible nested timed battle script edge without treating it as a result',()=>{
+  const c=chapter([[0x70,600,2,9,1,END],[END],[0x0b,43,1,END]]);
+  const g=scanChna(new Map([[1,c]]),{chapter:1,sceneChapter:1,offset:origin});
+  expect(g.complete).toBe(true);expect(g.nodes[0].successors.map(x=>x.offset)).toEqual([origin+10,c.entryOffset(1),c.entryOffset(2)]);
+  const d=chapter([[0x70,1,2,9,1,END],[END],[END]]);
+  expect(scanChna(new Map([[1,d]]),{chapter:1,sceneChapter:1,offset:origin}).nodes[0].successors.length).toBe(2);
+ });
  it('decodes direct glyph text through raw $$ and leaves the following word untouched',()=>{
   const ch=chapter([[0x5e,10,20,0xa4a4,0x2424,0x2a2a,END]]),i=inspectScript(ch,origin,1)[0];
   expect(i.kind).toBe('command');if(i.kind!=='command')throw new Error('wrong layout');expect(i.nextOffset).toBe(origin+10);

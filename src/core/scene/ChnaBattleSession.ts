@@ -117,6 +117,12 @@ export class ChnaBattleSession{
 
   constructor(request:BattleRequest,state:MapwWorldState,script:ScriptState,stream:Uint8Array,resources:SharedBattleResources,private readonly worldRuntime?:MapwWorldRuntime,
     private readonly chapters?:ReadonlyMap<number,ChapterScripts>){
+    // @30285 belongs to the outer battle loop; existing action
+    // continuations do not reproduce that interleave. Only a zero
+    // countdown is equivalent to ordinary 1F. Never silently skip
+    // a live interlude or substitute a numeric victory.
+    if(request.interlude?.counter)
+      throw new Error('Original timed battle outer interlude owner not migrated: '+request.interlude.counter+' / '+request.interlude.reference);
     const p=state.chnaParty,c=state.chnaControls;
     if(request.special||request.sceneId!==state.entryId||!state.pendingScript||!p||!c||
        !state.chnaLead||!state.leader||state.chnaTemporaryLead||state.chnaLeadHidden||

@@ -543,3 +543,18 @@ checksum、字段/资源校验；无seedRoom或剧情重跑。
 选择。181P/4D不变，390入口/216核验关系。
 现代仅稳定普通地图边界，非DOS SM/MA、非活动
 脚本/战斗续接。详见MIGRATION-145.md。
+
+
+## Batch 146
+
+74原CD音轨TOC条件的显式no-drive及completed-count
+有界分支，75/76扩展到所有资源-only正式脚本。
+4原74×3条件通过。70保留真实倒计时+callback typed
+request；30285纯DEC/restore2、302AB继承EBX与
+冻结前缀、30343清理契约，graph补nested edge；
+唯一实际600计数ORC9仍blocked，零count两组实际
+各5native扫描对照一致。71尾3byte与persistent buffer
+依赖未闭合。915核心、1161依赖无违规，47固定战斗、
+145存档回归通过。182P/3D，399入口/223核验调用。
+无真实CD、完整70/09/71、DOS差分或完整自然通关。
+详见MIGRATION-146.md。

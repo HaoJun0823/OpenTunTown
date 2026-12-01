@@ -539,7 +539,7 @@
     "295 hidden-lead header seeds are not applicable to field-input probes, not failures or successes.",
     "Full IDA function inventory, DOS differential, complete semantic contracts and browser battle verification pending."
   ],
-  "latest_partial_review_batch": 145,
+  "latest_partial_review_batch": 146,
   "batch114": {
     "scope": "Batch114 entity lifecycle cluster. Fixed original-resource diagnostics and synthetic boundary cases; no native DOS differential or new campaign progress.",
     "baseline_commit": "aa44faf016afd242189fb89a60e55ff1a9b306ea",
@@ -6462,6 +6462,306 @@
         "frame": 20,
         "scene": 8,
         "pixelHash": "347b6dfc68001cae7708c4fd1be6db0c717d334aafbca75aace59dfc84b1f545",
+        "invalidImportPreserved": true,
+        "titleContinue": true,
+        "sameExport": true,
+        "pausedAfterLoad": true
+      },
+      "full_battle_e2e": false
+    }
+  },
+  "batch146": {
+    "scope": "Native CD count checks and explicit no-drive branch; timed battle request, exact isolated outer counter/freeze contract, and nested script graph edge. Positive timed battle execution remains guarded.",
+    "core_tests": 915,
+    "architecture": {
+      "imports": 1161,
+      "violations": 0
+    },
+    "dispatch_status": {
+      "partial": 182,
+      "decoded": 3
+    },
+    "media_interlude": {
+      "scope": "Original CHNA directory graph including 70 callback edge, actual 74 branches using explicit no-drive/completed-TOC diagnostics, actual 70 request and outer counter model. No actual CD device or live interlude execution.",
+      "counts": {
+        "9": 0,
+        "112": 1,
+        "113": 221,
+        "116": 4,
+        "117": 2,
+        "118": 1
+      },
+      "cd": [
+        {
+          "chapter": 1,
+          "offset": 3567,
+          "expected": 55,
+          "fallback": 3412,
+          "mode": "absent",
+          "next": 3412,
+          "event": "wait"
+        },
+        {
+          "chapter": 1,
+          "offset": 3567,
+          "expected": 55,
+          "fallback": 3412,
+          "mode": "mismatch",
+          "next": 3412,
+          "event": "wait"
+        },
+        {
+          "chapter": 1,
+          "offset": 3567,
+          "expected": 55,
+          "fallback": 3412,
+          "mode": "matched",
+          "next": 3573,
+          "event": "end"
+        },
+        {
+          "chapter": 1,
+          "offset": 3734,
+          "expected": 69,
+          "fallback": 3579,
+          "mode": "absent",
+          "next": 3579,
+          "event": "wait"
+        },
+        {
+          "chapter": 1,
+          "offset": 3734,
+          "expected": 69,
+          "fallback": 3579,
+          "mode": "mismatch",
+          "next": 3579,
+          "event": "wait"
+        },
+        {
+          "chapter": 1,
+          "offset": 3734,
+          "expected": 69,
+          "fallback": 3579,
+          "mode": "matched",
+          "next": 3740,
+          "event": "end"
+        },
+        {
+          "chapter": 11,
+          "offset": 27994,
+          "expected": 69,
+          "fallback": 27809,
+          "mode": "absent",
+          "next": 27809,
+          "event": "wait"
+        },
+        {
+          "chapter": 11,
+          "offset": 27994,
+          "expected": 69,
+          "fallback": 27809,
+          "mode": "mismatch",
+          "next": 27809,
+          "event": "wait"
+        },
+        {
+          "chapter": 11,
+          "offset": 27994,
+          "expected": 69,
+          "fallback": 27809,
+          "mode": "matched",
+          "next": 28000,
+          "event": "wait"
+        },
+        {
+          "chapter": 15,
+          "offset": 52531,
+          "expected": 55,
+          "fallback": 52391,
+          "mode": "absent",
+          "next": 52391,
+          "event": "wait"
+        },
+        {
+          "chapter": 15,
+          "offset": 52531,
+          "expected": 55,
+          "fallback": 52391,
+          "mode": "mismatch",
+          "next": 52391,
+          "event": "wait"
+        },
+        {
+          "chapter": 15,
+          "offset": 52531,
+          "expected": 55,
+          "fallback": 52391,
+          "mode": "matched",
+          "next": 52537,
+          "event": "wait"
+        }
+      ],
+      "timed": [
+        {
+          "chapter": 1,
+          "offset": 40000,
+          "request": {
+            "kind": "battle",
+            "encounterId": 9,
+            "returnScript": 40278,
+            "special": false,
+            "sceneId": 274,
+            "interlude": {
+              "counter": 600,
+              "reference": 1013
+            }
+          },
+          "callback": {
+            "chapter": 10,
+            "offset": 4162,
+            "nodes": 30,
+            "opcodes": [
+              16,
+              21,
+              28,
+              29,
+              33,
+              51,
+              82,
+              83,
+              92,
+              16448
+            ]
+          },
+          "outerTicksToDue": 599,
+          "guarded": true
+        }
+      ],
+      "disabled": [
+        {
+          "scene": 274,
+          "encounterId": 9,
+          "scans": 5,
+          "identical": true
+        },
+        {
+          "scene": 202,
+          "encounterId": 1,
+          "scans": 5,
+          "identical": true
+        }
+      ]
+    },
+    "checkpoint": {
+      "rooms": 11,
+      "inputs": 52,
+      "rejections": 23,
+      "portal": {
+        "from": 202,
+        "to": 201,
+        "identical": true
+      }
+    },
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47,
+      "phase1": 134,
+      "phase11": 18,
+      "phase15": 5,
+      "other": 0
+    },
+    "limitations": [
+      "Actual resource-only player explicitly supplies mode0/no-drive. 74 branch semantics verified with an explicit completed TOC count witness, not an actual CD drive, disc pointer, CD audio playback or incomplete IOCTL failure behavior. A missing probe owner stops.",
+      "70 now retains actual encounter, countdown and nested script reference in a typed battle request. Its only supported ordinary owner path has zero countdown. The actual positive 600-count encounter9 still stops at battle initialization. Pure clock/freeze/finish helpers are not integrated into the live outer battle loop.",
+      "The exact 30285 DEC-to-1/restore2 register contract and physical slot prefix freeze writes require a proven inherited EBX value and nested callback owner. No positive interlude, real freeze/unfreeze execution, nested dialogue/path or result-order completion is claimed.",
+      "The static graph adds a possible 901F callback edge, not full execution or caller restoration proof. Zero-countdown diagnostics use explicit altered request fields and original encounters, not modified original game scripts.",
+      "71 still requires the persistent native framebuffer, including the unknown three-byte source tail beyond 64000 and redraw/shift order. 09 remains without a formal route. All 3 decoded-only handlers are retained as D.",
+      "Modern checkpoint remains stable ordinary field only, not active battle/script or DOS save. Original CD/audio timing, complete campaign reachability and original DOS/IDA differential remain unverified.",
+      "Standard Vite/client missing, Vitest execution permission denied; offline build, core tests, standalone player and architecture audit passed."
+    ],
+    "natural": {
+      "outcome": 2,
+      "rng_cursor": 164,
+      "money": 520,
+      "frame": 1532,
+      "scripts": 187,
+      "stream": {
+        "callbacks": 259,
+        "views": 269,
+        "sounds": 20
+      },
+      "checkpoint": {
+        "checkpoints": [
+          {
+            "label": "opening complete",
+            "scene": 8,
+            "frames": 0,
+            "completed": 4,
+            "bytes": 954562,
+            "rng": 0,
+            "party": 0,
+            "edits": 273,
+            "activePaths": 3,
+            "digest": "5e67e611dc71ccfe8574c0b03c83a8738db93cc7f48e6e1211c5f5bb889db3a7",
+            "identical": true,
+            "replaced": true
+          },
+          {
+            "label": "cross-map field",
+            "scene": 477,
+            "frames": 700,
+            "completed": 79,
+            "bytes": 966276,
+            "rng": 0,
+            "party": 0,
+            "edits": 277,
+            "activePaths": 0,
+            "digest": "9e9f2db911dd05d02241e4fdf58ec73a54f476227c34f268e06b650800bc148b",
+            "identical": true,
+            "replaced": true
+          },
+          {
+            "label": "recruited party",
+            "scene": 202,
+            "frames": 1446,
+            "completed": 171,
+            "bytes": 994069,
+            "rng": 0,
+            "party": 0,
+            "edits": 279,
+            "activePaths": 2,
+            "digest": "afb3906be71fdf1dbe95af14e8a328f6ff1e63329ac8f7edfa94505153022db2",
+            "identical": true,
+            "replaced": true
+          },
+          {
+            "label": "victory continued field",
+            "scene": 202,
+            "frames": 1532,
+            "completed": 187,
+            "bytes": 996799,
+            "rng": 164,
+            "party": 1,
+            "edits": 279,
+            "activePaths": 3,
+            "digest": "f8898419a65702b17a3ad3d2dbe59e07ccd0453bd63afdd889cc14fc752c7327",
+            "identical": true,
+            "replaced": true
+          }
+        ],
+        "additionalReplay": 4,
+        "battleSaveRejected": true
+      }
+    },
+    "browser": {
+      "normal_launch": true,
+      "page_errors": 0,
+      "network_requests": 0,
+      "checkpoint": {
+        "savedBytes": 954536,
+        "frame": 26,
+        "scene": 8,
+        "pixelHash": "014d044cfc85a5ecbc265053329dc66ec28f507ea22b91fa40b8a2a8bf524435",
         "invalidImportPreserved": true,
         "titleContinue": true,
         "sameExport": true,

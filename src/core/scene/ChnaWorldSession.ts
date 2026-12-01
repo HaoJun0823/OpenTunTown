@@ -2,6 +2,7 @@ import {projectScreenText,type ScreenTextLayer,type ScreenTextStyle} from '../gr
 import type {MapImageArchive} from '../graphics/MapImageArchive.js';
 import {MovieArchive,type IndexedMovieFrame} from '../graphics/MovieArchive.js';
 import {ChnaBattleSession,type SharedBattleResources,type OrdinaryVictoryPlan,type OrdinaryDefeatPlan} from './ChnaBattleSession.js';
+import type {OriginalCdProbe,OriginalMediaState} from '../script/OriginalCdMedia.js';
 import {ScriptVM,cloneScriptState,type ScriptState,type VMEvent,type ChnaWorldService} from '../script/ScriptVM.js';
 import {resolveScriptId,type ChapterScripts} from '../script/ChapterScripts.js';
 import {MapwWorldRuntime,type MapwWorldState,type MapwWorldEvent,type MapwWorldResult,type ChnaLeadPose} from './MapwWorldRuntime.js';
@@ -24,7 +25,7 @@ export class ChnaWorldSession{
   private screenLayers:ScreenTextLayer[]=[];
 
   constructor(private readonly runtime:MapwWorldRuntime,private readonly source:MapwWorldState,
-    private readonly chapters:ReadonlyMap<number,ChapterScripts>,script:ScriptState,seed:{player?:ChnaLeadPose;camera?:{x:number;y:number};sweepPhase?:number;packedSweeps?:true;controls?:MapwWorldState['chnaControls'];elapsedSubtick?:number;worldSubtick?:number;paletteEffects?:true;party?:MapwWorldState['chnaParty'];presentation?:MapwWorldState['chnaPresentation'];mediaState?:{mode:number;currentCode:number;acceptedCode:number};loadMovie?:(id:number)=>Uint8Array;loadPcx?:(id:number)=>IndexedMovieFrame;loadDemoImages?:()=>{frame:IndexedMovieFrame;delayTicks:number}[];loadMapImages?:(id:number)=>MapImageArchive;resetDisplayResources?:()=>void;screenTextStyle?:ScreenTextStyle;instructionLimit?:number}={}){
+    private readonly chapters:ReadonlyMap<number,ChapterScripts>,script:ScriptState,seed:{player?:ChnaLeadPose;camera?:{x:number;y:number};sweepPhase?:number;packedSweeps?:true;controls?:MapwWorldState['chnaControls'];elapsedSubtick?:number;worldSubtick?:number;paletteEffects?:true;party?:MapwWorldState['chnaParty'];presentation?:MapwWorldState['chnaPresentation'];mediaState?:OriginalMediaState;cdProbe?:()=>OriginalCdProbe;loadMovie?:(id:number)=>Uint8Array;loadPcx?:(id:number)=>IndexedMovieFrame;loadDemoImages?:()=>{frame:IndexedMovieFrame;delayTicks:number}[];loadMapImages?:(id:number)=>MapImageArchive;resetDisplayResources?:()=>void;screenTextStyle?:ScreenTextStyle;instructionLimit?:number}={}){
     const request=source.pendingScript;if(!request||request.scene!==source.entryId||request.slot<5&&request.cause!=='system'&&request.cause!=='region')
       throw new Error('Original CHNA request required');
     const initial=cloneScriptState(script);
@@ -341,7 +342,7 @@ export class ChnaWorldSession{
       // Long finite CHNA loops (including draw/update and palette work)
       // can exceed the old 4096-instruction preview budget. The shared
       // transaction owns a larger, still finite, script-independent cap.
-      worldTime:{...source.globals.worldTime},instructionLimit:seed.instructionLimit??8192,mediaState:seed.mediaState,random:runtime.scriptRandom(source),worldService:service});
+      worldTime:{...source.globals.worldTime},instructionLimit:seed.instructionLimit??8192,mediaState:seed.mediaState,cdProbe:seed.cdProbe,random:runtime.scriptRandom(source),worldService:service});
   }
   beginBattle(resources:SharedBattleResources){
     const e=this.machine.event;

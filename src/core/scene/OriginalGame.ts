@@ -18,6 +18,7 @@ import {readOriginalLookupScratch} from './OriginalLookupScratch.js';
 import {readPartyBattleAnimations} from '../battle/PartyBattleAnimations.js';
 import {readOriginalInputRegisters,type OriginalInputRegisters} from './OriginalInputRegisters.js';
 import type {OriginalLookupScratch} from './OriginalEntityLookup.js';
+import {engineResourceIdentity,restoreEngineCheckpoint,saveEngineCheckpoint,type EngineCheckpointState} from '../save/EngineCheckpoint.js';
 import {readOriginalScriptRegisters,SM_BASE,SM_LENGTH} from '../save/DosSave.js';
 import {readWorldRecoveryClock} from '../time/WorldRecoveryClock.js';
 import {ChainFont} from '../graphics/ChainFont.js';
@@ -70,6 +71,7 @@ export class OriginalGameResources{
   private readonly spriteCache=new Map<number,SpriteArchive>();
   private readonly frameCache=new Map<string,IndexedFrame>();
   private readonly files:ReadonlyMap<string,Uint8Array>;
+  private checkpointIdentity?:string;
   constructor(files:ReadonlyMap<string,Uint8Array>){
     this.files=new Map(files);
     const exe=this.require('TUNTOWN.EXE'),mapz=this.require('MAPZ.EXE'),orc=this.require('ORC.EXE');
@@ -192,6 +194,11 @@ export class OriginalGameResources{
     const script={...i.script,audio:{current:[...entry.musicIds,...entry.musicParameters]}};
     return {world,script};
   }
+  get engineCheckpointIdentity(){return this.checkpointIdentity??=engineResourceIdentity(this.files);}
+  restoreCheckpoint(text:string,captureAudio=false){
+    const restored=restoreEngineCheckpoint(text,this.engineCheckpointIdentity,this);
+    return new OriginalGameSession(this,restored.mode,restored.world.entryId,captureAudio,restored);
+  }
   boot(captureAudio=false){return new OriginalGameSession(this,'boot',ORIGINAL_BOOT.entry,captureAudio);}
   diagnosticRoom(entryId:number,captureAudio=false){return new OriginalGameSession(this,'diagnostic',entryId,captureAudio);}
 }
@@ -217,7 +224,13 @@ export class OriginalGameSession{
   private chnaAudioCursor=0;
   private battleAudioCursor=0;
   private streamedBattleAudio:import('./Animation.js').AnimationSound[]=[];
-  constructor(readonly resources:OriginalGameResources,readonly mode:'boot'|'diagnostic',entryId:number,private readonly captureAudio=false){
+  constructor(readonly resources:OriginalGameResources,readonly mode:'boot'|'diagnostic',entryId:number,private readonly captureAudio=false,restored?:EngineCheckpointState){
+    if(restored){
+      this.state=restored.world;this.script=restored.script;this.done=restored.completed;this.frames=restored.frames;
+      this.phaseValue='field';this.bootIndex=4;this.startingNewGame=mode==='boot';
+      if(captureAudio&&this.script.audio)this.audioQueue.push({kind:'configure',words:this.script.audio.current.slice()});
+      return;
+    }
     if(mode==='boot'&&entryId!==ORIGINAL_BOOT.entry)throw new Error('Original board-init entry mismatch');
     const q=resources.seedRoom(entryId);this.state=q.world;this.script=q.script;
     this.phaseValue=mode==='boot'?'boot':'field';
@@ -298,6 +311,19 @@ export class OriginalGameSession{
   /** The player may send an interaction only after the suspended
    * remainder of a field scan has been completed. */
   get fieldInputReady(){return this.phaseValue==='field'&&!this.cursor;}
+  /** Host-only modern checkpoint, never an original SM/MA file.
+   * No active interpreter, battle or suspended field callback may
+   * be serialized as if it had already committed. */
+  get checkpointAvailable(){
+    const s=this.state;
+    return this.fieldInputReady&&!this.chna&&!this.combat&&!s.pendingScript&&!s.fieldRegion&&!s.resumeProximity&&!s.interactionFacing&&!s.chnaLoads&&
+      !s.chnaTemporaryLead&&!s.chnaLeadHidden&&!!s.leader&&!!s.chnaLead&&!s.chnaInput?.mouseButtons&&s.chnaPresentation?.mapImageIndex===undefined;
+  }
+  exportCheckpoint(){
+    if(!this.checkpointAvailable)throw new Error('Engine checkpoint requires a completed ordinary field frame');
+    return saveEngineCheckpoint({mode:this.mode,world:this.state,script:this.script,frames:this.frames,completed:this.done},
+      this.resources.engineCheckpointIdentity,this.resources);
+  }
   get reason(){return this.failure;}
   get event(){return this.chna?.event;}
   get battle(){return this.combat;}

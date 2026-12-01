@@ -163,3 +163,18 @@ ORC108技能/RNG组合，22组分配25效果全释放，
 仍未迁移71完整buffer、70特殊战斗、74存档、09屏幕
 寄存器、6F内部渐变及原机时序；自然完整通关未验收。
 详见MIGRATION-144.md。
+
+
+## Batch 145
+
+正式engine field checkpoint JSON v1：完整已提交world/
+script/party/GF/MAPW/path/scratch/camera/RNG/clock/
+header edits/music及host历史。原resource fingerprint、
+checksum、字段/资源校验；无seedRoom或剧情重跑。
+浏览器保存/读取及原标题继续旅程选本地JSON。
+904核心、1158依赖无违规，11实际地图往返、
+52操作对照、23拒绝，47固定战斗通过。
+纠正原74：实际MSCDEX audio TOC轨数检查而非保存
+选择。181P/4D不变，390入口/216核验关系。
+现代仅稳定普通地图边界，非DOS SM/MA、非活动
+脚本/战斗续接。详见MIGRATION-145.md。

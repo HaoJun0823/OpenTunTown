@@ -95,3 +95,30 @@ FNV-1a 32-bit + byte length 用于资源匹配而非密码学认证；
 大小上限12MiB；不执行 JSON 中的文本。脚本未结束时不保存或恢复。
 无跨版本迁移、完整运行时或未提交的 VM 程序计数器。
 浏览器下载/重新选择 JSON 文件已通过实测；不是 DOS 格式。
+
+## Batch145 正式引擎 JSON 进度
+
+`src/core/save/EngineCheckpoint.ts` 与历史 WebCheckpoint
+V1/V2、兼容层V4、原SM/MA文件均不同。format
+`OpenTunTown-engine-checkpoint`、version1。
+以已选择原安装资源的完整文件名+字节指纹清单绑定资源，
+对canonical payload加FNV/长度校验（非密码学认证）。
+保存完整已提交MapwWorldState（SceneWorld实例拆为
+header edits及first music words），ScriptState、host
+mode、普通帧计数、已提交脚本引用。恢复时重接同一
+SceneCatalog与资源，不seedRoom、不重跑CHNA/MAPW、
+不前进GF、不抽随机数、不重播旧音效。浏览器仅恢复
+当前音乐配置，不保存硬件/WebAudio播放相位。
+仅ordinary field且无待续扫掠、脚本、战斗、隐藏/临时
+lead、整屏图或持有鼠标样本，禁止未提交owner保存。
+大小上限16MiB（core文本长度，浏览器另查文件字节），
+自研schema未承诺跨版本迁移或DOS指针恢复。旧格式
+显式拒绝，资源不符/损坏/状态校验失败不替换会话。
+进度文件为玩家本地数据，不纳入代码发布。
+
+原CHNA74的旧标签“save selection”经145核查有误：
+212F5调用2F194(0)，后者MSCDEX TOC IOCTL
+(INT2F AX1510)，比较8268首dword的音轨数，
+与原28C68/28CBD SM/MA保存恢复无关。
+未建立实际CD设备服务，74仍保留decoded-only；
+原标题继续旅程现在打开现代JSON，不冒充DOS菜单。

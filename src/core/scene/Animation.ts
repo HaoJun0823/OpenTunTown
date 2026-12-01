@@ -253,6 +253,13 @@ export class AnimationCatalog{
     }
     throw new Error('Saved animation cursor is not a supported image boundary');
   }
+  /** Check address bounds without advancing GF or replaying audio.
+   * Engine checkpoints retain exact live cursors, not reconstructed
+   * DOS saved offsets. This is a bounds check, not proof of reachability. */
+  validateCheckpointCursor(cursor:AnimationCursor){
+    for(const p of [cursor.start,cursor.nextOffset])
+      if(!Number.isSafeInteger(p)||p<0||p+2>this.v.byteLength)throw new Error('Engine checkpoint GF cursor outside MAPZ');
+  }
   step(previous:AnimationCursor,battle?:BattleAnimationRegisters,restart?:(word:number,regs:BattleAnimationRegisters,prior:AnimationCursor)=>AnimationCursor):AnimationStep{
     const v=this.v,frame={...previous.frame};
     const sounds:AnimationSound[]=[],skippedBattleWords:number[]=[],commands:number[]=[];

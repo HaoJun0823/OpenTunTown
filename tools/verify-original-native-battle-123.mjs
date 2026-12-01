@@ -26,7 +26,22 @@ function overlayEvidence(list){
 assert.equal(initial.script.money,500);assert.equal(initial.party.count,0);
 assert.deepEqual(initial.script.flags,[]);assert.deepEqual(initial.script.inventory,[]);
 assert.equal(initial.randomCursor,0);assert.equal(initial.clock.hour,5);
-const b=res.boot(resumable),frames=[],movieRanges=[];let advances=0;
+let b=res.boot(resumable);const frames=[],movieRanges=[];let advances=0;
+const checkpoint145=process.argv.includes('--checkpoint-145'),checkpointEvidence=[];
+function roundtrip145(label,replace=true){
+ if(!checkpoint145)return;
+ assert(b.checkpointAvailable,'Natural checkpoint requires complete field frame: '+label);
+ const before=b.committedWorld,text=b.exportCheckpoint(),digest=hash(renderOriginalGameFrame(res,b.displayWorld).rgba);
+ const loaded=res.restoreCheckpoint(text,resumable);
+ assert.equal(loaded.exportCheckpoint(),text);
+ assert.equal(loaded.mode,'boot');assert.equal(loaded.phase,'field');
+ assert.equal(hash(renderOriginalGameFrame(res,loaded.displayWorld).rgba),digest);
+ const audio=loaded.drainAudio();assert(audio.length<=1&&audio.every(a=>a.kind==='configure'));
+ checkpointEvidence.push({label,scene:before.entryId,frames:b.frameCount,completed:b.completedScripts.length,bytes:text.length,
+   rng:before.randomCursor,party:before.chnaParty.count,edits:before.world.changedHeaders.length,
+   activePaths:Object.values(before.pathPool??{}).filter(x=>x.busy).length,digest,identical:true,replaced:replace});
+ if(replace){b.drainAudio();b=loaded;}
+}
 for(;b.phase==='boot'&&advances<1000;advances++){
  const e=b.event;assert(e&&['movie','map-image','wait','dialogue','choice'].includes(e.kind));
  if(e.kind==='movie'){
@@ -118,6 +133,7 @@ const newGame={phase:b.phase,reason:b.reason,steps:newSteps,kinds,newMovies,newI
  movieDialogues:dialogues.filter(d=>d.opcode===0x4f).length,newRanges,clockAtMovie,scene:b.displayWorld.entryId,
  committedScene:b.committedWorld.entryId,committedClock:b.committedWorld.globals.worldTime,
  completed:b.completedScripts,finalClock:b.displayWorld.globals.worldTime,movieDigests,panel,confirmation};
+roundtrip145('opening complete');
 // Native pointer input directly after the original ref500 commit.
 const interactionTests=[];
 const beforeMiss=b.committedWorld.leader.offset,frameBeforeMiss=b.frameCount;
@@ -485,6 +501,10 @@ function action(d,talk=false){
    }
  }
  if(req||b.phase!=='field'||q.completed.length||keySteps.length%20===0)console.log('action',JSON.stringify(q));
+ if(checkpoint145&&b.checkpointAvailable){
+   if(b.frameCount>=1446&&!checkpointEvidence.some(x=>x.label==='recruited party'))roundtrip145('recruited party');
+   else if(b.frameCount>=700&&!checkpointEvidence.some(x=>x.label==='cross-map field'))roundtrip145('cross-map field');
+ }
  return q;
 }
 function hit(slot,dir){
@@ -780,6 +800,7 @@ assert.equal(battleApproach.point.offset,24160);assert.equal(battleApproach.tota
 assert.equal(battleApproach.steps.at(-1).n,52);
 assert.deepEqual(battleApproach.steps.at(-1).kinds,{wait:39,dialogue:13,battle:1});
 const naturalRequest=b.event;
+if(checkpoint145){assert(!b.checkpointAvailable);assert.throws(()=>b.exportCheckpoint());}
 assert.deepEqual(naturalRequest,{kind:'battle',encounterId:1,returnScript:14420,special:false,sceneId:202});
 assert.deepEqual(b.committedWorld.pendingScript,{scene:202,slot:0,reference:242,cause:'region'});
 assert.equal(b.trace.at(-1).offset,0x384a);
@@ -949,6 +970,23 @@ assert.equal(b.committedWorld.leader.offset,24156);
 renderChecks.push({stage:'continued-field',actual:hash(renderOriginalGameFrame(res,b.displayWorld).rgba),
  expected:'6de39ace2685062a2b51a61a68ee4093a1ae4e090372668e1023b3a337beea1c'});
 naturalBattle.continued=continued;
+if(checkpoint145){
+ roundtrip145('victory continued field');
+ // Replay additional ordinary callbacks against the saved state;
+ // historical baseline frame/settlement assertions are above.
+ const text=b.exportCheckpoint(),r=res.restoreCheckpoint(text,resumable);
+ b.drainAudio();r.drainAudio();let compared=0;
+ for(const d of [undefined,undefined,undefined,undefined]){
+   if(!b.checkpointAvailable||!r.checkpointAvailable)break;
+   b.tick(d);r.tick(d);
+   assert.equal(b.phase,r.phase);assert.deepEqual(b.drainAudio(),r.drainAudio());
+   if(b.checkpointAvailable&&r.checkpointAvailable){assert.equal(b.exportCheckpoint(),r.exportCheckpoint());compared++;}
+ }
+ assert(compared>=1);
+ assert.deepEqual(checkpointEvidence.map(x=>x.label),['opening complete','cross-map field','recruited party','victory continued field']);
+ naturalBattle.checkpoint145={checkpoints:checkpointEvidence,additionalReplay:compared,battleSaveRejected:true};
+ b=res.restoreCheckpoint(text,resumable);b.drainAudio();
+}
 naturalBattle.nativeJournals=nativeJournals;
 naturalBattle.frameClock={idleSweeps:journal.filter(s=>s.clock==='idle').length,actionSweeps:journal.filter(s=>s.clock==='action').length,
  preservedSlots:counterfactual.map(a=>a.slot),exactReplay:true,restoreMatches:true,idleOnlyDigest,terminalDisplayUpdates,

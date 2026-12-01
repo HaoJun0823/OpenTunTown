@@ -539,7 +539,7 @@
     "295 hidden-lead header seeds are not applicable to field-input probes, not failures or successes.",
     "Full IDA function inventory, DOS differential, complete semantic contracts and browser battle verification pending."
   ],
-  "latest_partial_review_batch": 144,
+  "latest_partial_review_batch": 145,
   "batch114": {
     "scope": "Batch114 entity lifecycle cluster. Fixed original-resource diagnostics and synthetic boundary cases; no native DOS differential or new campaign progress.",
     "baseline_commit": "aa44faf016afd242189fb89a60e55ff1a9b306ea",
@@ -6343,6 +6343,131 @@
         "views": 269,
         "sounds": 20
       }
+    }
+  },
+  "batch145": {
+    "scope": "Formal stable-field checkpoint writer/reader and local player export/Continue import; exact live world state persistence, not DOS SM/MA or native CD TOC implementation.",
+    "core_tests": 904,
+    "architecture": {
+      "imports": 1158,
+      "violations": 0
+    },
+    "dispatch_status": {
+      "partial": 181,
+      "decoded": 4
+    },
+    "checkpoint": {
+      "rooms": 11,
+      "replay_inputs": 52,
+      "compared_checkpoints": 39,
+      "rejections": 23
+    },
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47,
+      "phase1": 134,
+      "phase11": 18,
+      "phase15": 5,
+      "other": 0
+    },
+    "limitations": [
+      "Modern JSON version1 checkpoint format; original DOS SM/MA import/write, legacy V1/V2/V4 import, cross-schema migration and original menu/device semantics not implemented.",
+      "Only a completed ordinary visible field frame without suspended script, battle, region, field sweep, temporary lead, active full-screen image or held mouse sample is saveable. No serialized active VM/battle continuation or partial callback.",
+      "Restore reconnects immutable resources and preserves exact current owned registers, cursor offsets and scene edits; validates resource fingerprints, schema, register shapes, packed field widths, actor/resource bounds, path buffer structure and consistency checks. FNV-length fingerprints are accidental mismatch detection, not cryptographic security or proof of native reachability.",
+      "Old samples, transient UI/input journal, presentation queues and WebAudio/music playback phase are not serialized. Resume reconfigures current music and starts paused in browser. Diagnostic sessions remain diagnostic.",
+      "Actual CD TOC semantics at 74 corrected from earlier save-selection label; still decoded-only. Other pending 09/70/71 remain unchanged. No dispatcher maturity promotion.",
+      "Core diagnostic replay includes existing runtime stops (702,738,1132) and legal battle pause (672); restored and uninterrupted states match, not a claim those blockers are fixed.",
+      "No IDA full export or original DOS runtime differential. Standard Vite/client missing, Vitest permission denied; offline core, standalone build, and architecture audit passed."
+    ],
+    "natural": {
+      "outcome": 2,
+      "rng_cursor": 164,
+      "money": 520,
+      "frame": 1532,
+      "scripts": 187,
+      "stream": {
+        "callbacks": 259,
+        "views": 269,
+        "sounds": 20
+      },
+      "checkpoint": {
+        "checkpoints": [
+          {
+            "label": "opening complete",
+            "scene": 8,
+            "frames": 0,
+            "completed": 4,
+            "bytes": 954562,
+            "rng": 0,
+            "party": 0,
+            "edits": 273,
+            "activePaths": 3,
+            "digest": "5e67e611dc71ccfe8574c0b03c83a8738db93cc7f48e6e1211c5f5bb889db3a7",
+            "identical": true,
+            "replaced": true
+          },
+          {
+            "label": "cross-map field",
+            "scene": 477,
+            "frames": 700,
+            "completed": 79,
+            "bytes": 966276,
+            "rng": 0,
+            "party": 0,
+            "edits": 277,
+            "activePaths": 0,
+            "digest": "9e9f2db911dd05d02241e4fdf58ec73a54f476227c34f268e06b650800bc148b",
+            "identical": true,
+            "replaced": true
+          },
+          {
+            "label": "recruited party",
+            "scene": 202,
+            "frames": 1446,
+            "completed": 171,
+            "bytes": 994069,
+            "rng": 0,
+            "party": 0,
+            "edits": 279,
+            "activePaths": 2,
+            "digest": "afb3906be71fdf1dbe95af14e8a328f6ff1e63329ac8f7edfa94505153022db2",
+            "identical": true,
+            "replaced": true
+          },
+          {
+            "label": "victory continued field",
+            "scene": 202,
+            "frames": 1532,
+            "completed": 187,
+            "bytes": 996799,
+            "rng": 164,
+            "party": 1,
+            "edits": 279,
+            "activePaths": 3,
+            "digest": "f8898419a65702b17a3ad3d2dbe59e07ccd0453bd63afdd889cc14fc752c7327",
+            "identical": true,
+            "replaced": true
+          }
+        ],
+        "additionalReplay": 4,
+        "battleSaveRejected": true
+      }
+    },
+    "browser": {
+      "normal_launch": true,
+      "page_errors": 0,
+      "network_requests": 0,
+      "checkpoint": {
+        "savedBytes": 954596,
+        "frame": 20,
+        "scene": 8,
+        "pixelHash": "347b6dfc68001cae7708c4fd1be6db0c717d334aafbca75aace59dfc84b1f545",
+        "invalidImportPreserved": true,
+        "titleContinue": true,
+        "sameExport": true,
+        "pausedAfterLoad": true
+      },
+      "full_battle_e2e": false
     }
   }
 }

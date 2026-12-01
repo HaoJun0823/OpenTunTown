@@ -6,7 +6,7 @@
     "native_md5_reported": "6b3f44c0abdf064257c606786e427b8d",
     "audited_at_batch": 113,
     "native_sha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
-    "latest_partial_review_batch": 144
+    "latest_partial_review_batch": 145
   },
   "purpose": "Batch 113 current formal execution-route audit against actual TunTown.EXE tables and Batch112 source. No complete native closure certified.",
   "counts": {
@@ -103,7 +103,8 @@
     "Batch141 native stock classification, six-row cursor caches, indexed list panel, confirm/target predicates and revival discovery. Bounded host menu; original modal phase13/14 stack still partial. No full dispatcher maturity promotion.",
     "Batch142 separates native source list mode, raw MP gate, prepared low word, bit4000 carried retention and staged pre-hit skill debit; both original stock target sides use actual selected anchor/group. Phase4/5/13/14/19/20 complete modal and native timing remain partial; no dispatcher maturity promotion.",
     "Batch143 adds bounded native party consumable phase19/20/21 before/after supported phase11/15 bodies, deferred lock release, and original target marker corner/remap view. Enemy name panel, full phase5/4/main scheduler and complete DOS input/render cadence pending. No dispatcher maturity promotion.",
-    "Batch144: actual native CHNA6F/72 full-screen PCX paths now partial. Original CHNA15 numbered-image suffix completes with 12 images and 384 palette decrements; CHNA1 21 demo frames and delays complete in bounded diagnostic contexts. 71 remains decoded only, with exact copy span/tail gap identified. No full native closure promotion."
+    "Batch144: actual native CHNA6F/72 full-screen PCX paths now partial. Original CHNA15 numbered-image suffix completes with 12 images and 384 palette decrements; CHNA1 21 demo frames and delays complete in bounded diagnostic contexts. 71 remains decoded only, with exact copy span/tail gap identified. No full native closure promotion.",
+    "Batch145 adds formal modern engine JSON checkpoint at committed ordinary field boundaries, with independent restore and replay. No dispatcher maturity promotion. Corrects historical 74 save-selection label: actual 2F194 MSCDEX audio-disc TOC via INT2F AX1510, not SM/MA selection; still decoded only."
   ],
   "entries": [
     {
@@ -1558,7 +1559,7 @@
         },
         {
           "path": "src/core/scene/Animation.ts",
-          "line": 337,
+          "line": 344,
           "anchor": "fieldOverlays(cursor:"
         }
       ],
@@ -4631,7 +4632,7 @@
         },
         {
           "path": "src/core/scene/Animation.ts",
-          "line": 337,
+          "line": 344,
           "anchor": "fieldOverlays(cursor:"
         }
       ],
@@ -6789,7 +6790,7 @@
         },
         {
           "path": "src/core/scene/OriginalGame.ts",
-          "line": 372,
+          "line": 398,
           "anchor": "if(event.returnMode==='main-loop'){"
         }
       ],
@@ -7091,7 +7092,7 @@
       "opcode": 116,
       "handler_entry": "0x212F5",
       "layout": "2",
-      "documented_semantics": "Validate original save selection or jump",
+      "documented_semantics": "Validate original audio-disc TOC track count or jump (historical save-selector label corrected)",
       "documented_status_historical": "布局已解码，执行待补",
       "source": {
         "document": "docs/formats/CHNA_OPCODES.md",
@@ -7121,13 +7122,15 @@
       "state_writes": [],
       "legal_contexts": [],
       "known_gaps": [
-        "Original save selector 2F194, selected media code comparison and conditional fallback; save/restore owner not implemented."
+        "Native MSCDEX audio TOC query at 2F194, expected track-count comparison and conditional fallback; actual CD media service not migrated. Modern JSON checkpoint is independent and does not close this opcode."
       ],
-      "verification": [],
+      "verification": [
+        "docs/MIGRATION-145.md"
+      ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
-      "owner": "world-scheduler",
+      "owner": "display-media",
       "static_address_observations": 4,
       "shared_fixed_trace_observations": 0,
       "execution_route": "no-formal-route-found"

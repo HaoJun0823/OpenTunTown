@@ -33,7 +33,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:8/5;background:#000;ima
 #field-controls{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
 .dpad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,37px);gap:4px;touch-action:none}.dpad button{padding:0;font-size:17px}.dpad .up{grid-column:2}.dpad .left{grid-row:2;grid-column:1}.dpad .down{grid-row:2;grid-column:2}.dpad .right{grid-row:2;grid-column:3}
 #notice{margin:12px 0 0;padding:13px 15px;white-space:pre-wrap;background:#302920;border:1px solid #796144;border-radius:8px;color:#f6d8aa;overflow-wrap:anywhere}
-#toolbar{margin:12px 0;gap:7px}#toolbar button{font-size:13px;padding:7px 11px}
+#checkpoint-status{font-size:13px;color:var(--green);overflow-wrap:anywhere}#toolbar{margin:12px 0;gap:7px}#toolbar button{font-size:13px;padding:7px 11px}
 #audio-strip{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0;color:var(--dim);font-size:12px}#audio-strip button{font-size:13px;padding:6px 10px}#audio-strip label{display:flex;gap:6px;align-items:center}#volume{width:100px;accent-color:var(--accent)}#audio-status{flex:1;min-width:140px;overflow-wrap:anywhere}#project-link{color:#b0d0ba;text-decoration:none;overflow-wrap:anywhere}#project-link:hover{text-decoration:underline}.project-address{font-size:13px;margin-top:19px;color:var(--dim)}#header-project{color:var(--green);font-size:12px;text-decoration:none}
 #help{font-size:13px;color:var(--dim);margin:13px 0;line-height:1.7}
 details{border-top:1px solid var(--line);padding:13px 0;margin-top:16px}summary{cursor:pointer;color:var(--dim);font-size:13px}#developer-panel{padding:12px 0}#developer-panel .row{margin-bottom:10px}#status{font:12px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;background:#101614;padding:12px;border-radius:6px;margin:12px 0;color:#b9cbbf}#rooms{max-width:min(100%,380px)}footer{font-size:11px;color:#82948a;margin-top:18px}
@@ -43,7 +43,7 @@ details{border-top:1px solid var(--line);padding:13px 0;margin-top:16px}summary{
 
 .stock-list{display:grid;gap:5px;flex:1 1 100%;min-width:0}.stock-tabs{display:flex;gap:4px;flex-wrap:wrap}.stock-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.stock-rows button{text-align:left;white-space:normal;overflow-wrap:anywhere}.stock-list small{white-space:normal;color:inherit}
 </style></head><body><main>
-<header><div class="brand"><div class="brandmark" aria-hidden="true">OT</div><div><strong>OpenTunTown</strong><div class="version">ENGINE ALPHA · BUILD 144</div></div></div><div class="row"><a id="header-project" href="https://github.com/HaoJun0823/OpenTunTown" target="_blank" rel="noopener noreferrer">GitHub</a><button id="developer-toggle" class="quiet" hidden>调试工具</button></div></header>
+<header><div class="brand"><div class="brandmark" aria-hidden="true">OT</div><div><strong>OpenTunTown</strong><div class="version">ENGINE ALPHA · BUILD 145</div></div></div><div class="row"><a id="header-project" href="https://github.com/HaoJun0823/OpenTunTown" target="_blank" rel="noopener noreferrer">GitHub</a><button id="developer-toggle" class="quiet" hidden>调试工具</button></div></header>
 <section id="loader" aria-label="载入游戏">
  <div class="kicker">本地游戏 · 原版资源</div><h1>阿猫阿狗</h1><p class="lede">载入你自己的原版游戏文件，即可进入原标题界面，开始木桶镇的冒险。</p>
  <div class="row import-buttons"><label class="file-button primary">载入游戏 ZIP<input type="file" id="zip" aria-label="载入游戏 ZIP" accept=".zip,application/zip"></label><label class="file-button">选择游戏目录<input type="file" id="folder" aria-label="选择游戏目录" webkitdirectory multiple></label></div>
@@ -62,8 +62,9 @@ details{border-top:1px solid var(--line);padding:13px 0;margin-top:16px}summary{
 </section>
 <div id="notice" role="alert" hidden></div>
 <nav class="row" id="toolbar" hidden aria-label="游戏选项">
- <button id="pause">暂停</button><button id="speed">加速演出：关</button><button id="fullscreen">全屏</button><span class="spacer"></span><button id="report">导出问题报告</button><button id="return-title">返回标题</button><button id="replace-install" class="quiet">更换资源</button>
+ <button id="pause">暂停</button><button id="speed">加速演出：关</button><button id="fullscreen">全屏</button><span class="spacer"></span><button id="save-progress" disabled title="仅在完整普通地图帧提交后保存">保存进度</button><button id="load-progress-file">读取进度</button><input type="file" id="checkpoint-file" accept=".json,application/json" aria-label="读取 OpenTunTown 进度" hidden><button id="report">导出问题报告</button><button id="return-title">返回标题</button><button id="replace-install" class="quiet">更换资源</button>
 </nav>
+<div id="checkpoint-status" role="status" hidden></div>
 <section id="audio-strip" hidden aria-label="声音及文字设置"><button id="sound">开启声音</button><label>音量<input id="volume" aria-label="音量" type="range" min="0" max="100" value="62"></label><button id="text-size">文字：标准</button><button id="hit-display" title="选择下一场战斗的原版命中显示方式" disabled>命中：数字</button><button id="battle-clock" title="等待：选人时暂停；持续：选人时继续原主扫描与敌方行动（实验）">战斗：等待</button><span id="audio-status" role="status">等待导入音频</span></section>
 <p id="help" hidden>方向键 / WASD 移动，空格交谈，左键点击人物，右键单轴移动。Enter / 空格推进对话，Esc 暂停。动画及等待自动推进。</p>
 <details id="developer" hidden><summary>开发者工具 · 不影响当前游戏</summary><div id="developer-panel">
@@ -71,5 +72,5 @@ details{border-top:1px solid var(--line);padding:13px 0;margin-top:16px}summary{
  <div class="row"><select id="rooms" aria-label="诊断场景"></select><button id="diagnostic" disabled>独立地图诊断</button></div>
  <p>独立地图诊断会新建测试会话，不继承主线进度。切换手动帧模式不会修改游戏数据。</p><div id="status" role="status">尚未载入资源。</div>
 </div></details>
-<footer>OpenTunTown 是原游戏引擎的开放语义重实现。原 WAV 音效直接播放；XMI 音乐采用浏览器合成音色。尚未复刻原 DOS 音源及硬件节拍。原存档选择、战斗画面为原资源预览，完整 DOS 合成与光盘音轨尚未实现。不附带商业素材。问题报告不是存档。</footer>
+<footer>OpenTunTown 是原游戏引擎的开放语义重实现。原 WAV 音效直接播放；XMI 音乐采用浏览器合成音色。尚未复刻原 DOS 音源及硬件节拍。支持本地 OpenTunTown 地图进度存读档；须使用相同原资源，暂不兼容原 DOS 存档。战斗画面为原资源预览，完整 DOS 合成与光盘音轨尚未实现。不附带商业素材。问题报告不是存档。</footer>
 </main><script type="module" src="/src/player/main.ts"></script></body></html>

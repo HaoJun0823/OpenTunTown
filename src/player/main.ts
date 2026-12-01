@@ -11,13 +11,14 @@ import {OriginalAudioPlayer} from './OriginalAudioPlayer.js';
 import type {OriginalBattleVisualFrame} from '../core/battle/OriginalBattleView.js';
 import {animationAudioCue} from '../core/scene/OriginalAudio.js';
 
-const BUILD=144;
+const BUILD=145;
 const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const canvas=get<HTMLCanvasElement>('screen'),ctx=canvas.getContext('2d')!;
 const overlay=get('screen-dialogue'),actions=get('actions'),dialogue=get('dialogue'),board=get('battle-board'),
  status=get('status'),notice=get('notice'),rooms=get<HTMLSelectElement>('rooms'),manualInput=get<HTMLInputElement>('manual'),
  folder=get<HTMLInputElement>('folder'),zip=get<HTMLInputElement>('zip'),boot=get<HTMLButtonElement>('boot'),
  diagnostic=get<HTMLButtonElement>('diagnostic'),developer=get<HTMLDetailsElement>('developer');
+const checkpointInput=get<HTMLInputElement>('checkpoint-file'),saveProgress=get<HTMLButtonElement>('save-progress'),loadProgress=get<HTMLButtonElement>('load-progress-file');
 const audio=new OriginalAudioPlayer((text,state)=>{
  get('audio-status').textContent=text;
  get('audio-strip').dataset.state=state;
@@ -111,6 +112,7 @@ function perform(intent:string,fn:()=>void,log=true){
  }catch(e){showError(e);record(intent,before,String(e));renderFailure();}
 }
 function renderFailure(){
+ saveProgress.disabled=true;
  actions.replaceChildren();actionKey='';
  get('game-context').textContent='游戏暂停 · 可导出问题报告';
  get('pause').textContent='继续游戏';
@@ -118,10 +120,12 @@ function renderFailure(){
 }
 function showGame(visible:boolean){
  get('loader').hidden=visible;get('player').hidden=!visible;get('toolbar').hidden=!visible;
+ get('checkpoint-status').hidden=true;
  get('help').hidden=!visible;get('audio-strip').hidden=!visible;get('developer-toggle').hidden=!visible;
  developer.hidden=!visible;if(!visible)developer.open=false;
 }
 function resetSession(){
+ get('checkpoint-status').hidden=true;checkpointInput.value='';
  audio.reset();clearBattlePlayback();clearHeld();paused=false;previewAuto=false;failed=undefined;notice.hidden=true;actionKey=titleKey='';
  overlay.hidden=true;overlay.replaceChildren();board.hidden=true;dialogue.hidden=true;
  actions.replaceChildren();recentAction='';journal.length=0;sequence=0;
@@ -146,9 +150,9 @@ function showTitle(){
    overlay.style.maxWidth='none';overlay.style.width='';overlay.style.height='';
    menu.labels.forEach((label,i)=>{
      const b=document.createElement('button');b.textContent=label;
-     b.setAttribute('aria-label',i===0?'开始游戏':'继续旅程（尚未支持读档）');
-     b.disabled=i!==0;b.title=i===0?'开始新的冒险':'原存档选择尚未实现';
-     b.onclick=()=>{audio.unlock();perform('开始游戏',()=>session!.selectTitle(0));};overlay.append(b);
+     b.setAttribute('aria-label',i===0?'开始游戏':'继续旅程（读取本地进度）');
+     b.title=i===0?'开始新的冒险':'读取 OpenTunTown 地图进度（非 DOS 存档）';
+     b.onclick=()=>{audio.unlock();if(i===0)perform('开始游戏',()=>session!.selectTitle(0));else chooseCheckpoint();};overlay.append(b);
    });
    titleKey=key;
  }
@@ -220,6 +224,8 @@ function stepAction(){
 function render(){
  if(!session||!resources)return;
  syncHitDisplay();
+ saveProgress.disabled=!session.checkpointAvailable||!!failed||!!battlePlayback.length;
+ loadProgress.disabled=!resources;
  const s=session.displayWorld,e=session.event,layers=session.screenText,view=shownBattleFrame??session.battle?.battleVisualFrame;
  const frame=view?renderOriginalBattleFrame(resources,s,view):renderOriginalGameFrame(resources,s,session.movieFrame,layers);
  get('player').dataset.renderMode=frame.mode;
@@ -486,7 +492,47 @@ zip.onchange=()=>{
    return (await readInstallZip(file,(done,total,name)=>loadStatus('校验 ZIP 原资源 '+done+'/'+total+' · '+name,done,total),options)).files;
  });
 };
-function confirmDiscard(){return !session||session.phase==='menu'||window.confirm('当前游戏进度尚不能保存。确定离开当前进度？');}
+function confirmDiscard(){return !session||session.phase==='menu'||window.confirm('尚未导出的游戏进度可能丢失。确定离开当前进度？');}
+function checkpointStatus(text:string){
+ const el=get('checkpoint-status');el.textContent=text;el.hidden=false;
+}
+function chooseCheckpoint(){
+ if(busy||!resources)return;
+ checkpointInput.value='';checkpointInput.click();
+}
+loadProgress.onclick=chooseCheckpoint;
+saveProgress.onclick=()=>{
+ if(busy||!session?.checkpointAvailable||failed||battlePlayback.length)return;
+ try{
+   const text=session.exportCheckpoint(),blob=new Blob([text+'\n'],{type:'application/json'});
+   const url=URL.createObjectURL(blob),a=document.createElement('a');
+   a.href=url;a.download='OpenTunTown-progress-'+session.committedWorld.entryId+'-'+session.frameCount+'.json';
+   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+   checkpointStatus('已导出地图进度。请保留 JSON 文件和相同的原版游戏资源。');
+   record('导出游戏进度');
+ }catch(e){checkpointStatus('保存失败，当前游戏未改变：'+String(e));}
+};
+checkpointInput.onchange=()=>{
+ const file=checkpointInput.files?.[0];
+ if(!file||busy||!resources)return;
+ void (async()=>{
+   busy=true;
+   try{
+     if(file.size>16*1024*1024)throw new Error('进度文件过大');
+     const loaded=resources!.restoreCheckpoint(await file.text(),true);
+     // Check the actual renderable destination before replacing
+     // the current session; import errors do not stop a valid game.
+     renderOriginalGameFrame(resources!,loaded.displayWorld,loaded.movieFrame,loaded.screenText);
+     if(!confirmDiscard())return;
+     resetSession();setManual(loaded.mode==='diagnostic');session=loaded;
+     paused=true;audio.dispatch(session.drainAudio());audio.setPaused(true);
+     showGame(true);record('读取游戏进度');render();
+     checkpointStatus('已读取进度 · 当前已暂停。点击继续游戏恢复时钟。');
+     canvas.focus({preventScroll:true});
+   }catch(e){checkpointStatus('读取失败，当前游戏未改变：'+String(e));}
+   finally{busy=false;checkpointInput.value='';syncHitDisplay();}
+ })();
+};
 async function returnTitle(){
  if(busy||!resources||!confirmDiscard())return;
  busy=true;showGame(false);folder.disabled=zip.disabled=true;
@@ -582,6 +628,7 @@ canvas.addEventListener('click',e=>{
  const {x,y}=nativePointer(e);
  if(session!.phase==='menu'){
    if(x>=99&&x<=212&&y>=77&&y<97){audio.unlock();perform('开始游戏',()=>session!.selectTitle(0));}
+   else if(x>=99&&x<=212&&y>=97&&y<117)chooseCheckpoint();
  }else if(session!.phase==='field'){
    if(!session!.fieldInputReady)perform('续接地图帧',()=>session!.tick(),false);
    if(session!.fieldInputReady)perform('左键 '+x+','+y,()=>session!.interact(x,y));

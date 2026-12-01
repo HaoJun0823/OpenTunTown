@@ -122,7 +122,7 @@
 | `0x71` | `0x2123A` | 0 | Copy framebuffer and load palette | 布局已解码，执行待补 |
 | `0x72` | `0x21256` | 1 | Load numbered movie image | 布局已解码，执行待补 |
 | `0x73` | `0x212AD` | 2 | Remove actor skill | 布局已解码，执行待补 |
-| `0x74` | `0x212F5` | 2 | Validate original save selection or jump | 布局已解码，执行待补 |
+| `0x74` | `0x212F5` | 2 | Validate original CD audio TOC track count or jump (Batch145 correction) | 布局已解码，执行待补 |
 | `0x75` | `0x21348` | 1 | Jump on original mode byte | 布局已解码，执行待补 |
 | `0x76` | `0x21360` | 2 | Conditional original mode return selection | 布局已解码，执行待补 |
 

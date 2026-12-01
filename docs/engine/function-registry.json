@@ -105,7 +105,7 @@
         },
         {
           "path": "src/core/scene/OriginalGame.ts",
-          "line": 372,
+          "line": 398,
           "anchor": "if(event.returnMode==='main-loop'){"
         }
       ],
@@ -339,7 +339,7 @@
         },
         {
           "path": "src/core/scene/OriginalGame.ts",
-          "line": 86,
+          "line": 88,
           "anchor": "const digitOffsets="
         }
       ],
@@ -410,7 +410,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/Animation.ts",
-          "line": 337,
+          "line": 344,
           "anchor": "fieldOverlays(cursor:"
         },
         {
@@ -641,27 +641,27 @@
         },
         {
           "path": "src/core/scene/Animation.ts",
-          "line": 288,
+          "line": 295,
           "anchor": "if(regs&&word===0xf6)"
         },
         {
           "path": "src/core/scene/Animation.ts",
-          "line": 295,
+          "line": 302,
           "anchor": "if(regs&&word===0xf5)"
         },
         {
           "path": "src/core/scene/Animation.ts",
-          "line": 324,
+          "line": 331,
           "anchor": "(regs.linkedScreen??=[]).push"
         },
         {
           "path": "src/core/scene/Animation.ts",
-          "line": 298,
+          "line": 305,
           "anchor": "if(regs&&word===0xf4)"
         },
         {
           "path": "src/core/scene/Animation.ts",
-          "line": 280,
+          "line": 287,
           "anchor": "if(regs?.savedAnimation)"
         }
       ],
@@ -684,7 +684,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/Animation.ts",
-          "line": 288,
+          "line": 295,
           "anchor": "if(regs&&word===0xf6)"
         }
       ],
@@ -704,7 +704,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/Animation.ts",
-          "line": 295,
+          "line": 302,
           "anchor": "if(regs&&word===0xf5)"
         }
       ],
@@ -724,7 +724,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/Animation.ts",
-          "line": 298,
+          "line": 305,
           "anchor": "if(regs&&word===0xf4)"
         },
         {
@@ -749,7 +749,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/Animation.ts",
-          "line": 280,
+          "line": 287,
           "anchor": "if(regs?.savedAnimation)"
         },
         {
@@ -774,7 +774,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/Animation.ts",
-          "line": 324,
+          "line": 331,
           "anchor": "(regs.linkedScreen??=[]).push"
         }
       ],
@@ -794,7 +794,7 @@
       "implementation_refs": [
         {
           "path": "src/core/scene/Animation.ts",
-          "line": 324,
+          "line": 331,
           "anchor": "(regs.linkedScreen??=[]).push"
         }
       ],
@@ -5118,7 +5118,7 @@
         },
         {
           "path": "src/core/scene/OriginalGame.ts",
-          "line": 372,
+          "line": 398,
           "anchor": "if(event.returnMode==='main-loop'){"
         }
       ],
@@ -5206,7 +5206,7 @@
         },
         {
           "path": "src/core/scene/OriginalGame.ts",
-          "line": 124,
+          "line": 126,
           "anchor": "loadPcx(id:number)"
         }
       ],
@@ -5277,10 +5277,11 @@
       ],
       "evidence": [
         "docs/formats/CHNA_OPCODES.md",
-        "docs/MIGRATION-144.md"
+        "docs/MIGRATION-144.md",
+        "docs/MIGRATION-145.md"
       ],
-      "meaning": "CHNA74 saves expected media code and fallback script words, calls original save selection 2F194 with EAX=0, accepts nonzero return only if selected code matches 8268, else jumps fallback. Save selection and restore owner not yet migrated.",
-      "last_review_batch": 144
+      "meaning": "CHNA74 requests MSCDEX audio-disc TOC from 2F194(0), compares expected word against first track-count dword at 8268; on successful match stores returned TOC pointer in 20E6 and expected count in 1DF8D, else calls 1EFD7 with fallback. Historical save-selector label was wrong. No actual CD service; still decoded only.",
+      "last_review_batch": 145
     },
     {
       "entry_address": "0x21348",
@@ -5506,6 +5507,40 @@
       ],
       "meaning": "Clamp unsigned values FFFFFFEB..FFFFFFFF to zero, used by original target rectangle origin projection. Other callers remain unreviewed.",
       "last_review_batch": 140
+    },
+    {
+      "entry_address": "0x28C68",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [
+        {
+          "path": "src/core/save/DosSave.ts",
+          "line": 4,
+          "anchor": "export const SM_LENGTH="
+        }
+      ],
+      "evidence": [
+        "docs/MIGRATION-145.md"
+      ],
+      "meaning": "Actual native SM/MA writer: SM initialized/live data span 5A71C..6E149; MA data pointer 51EFD and leading length. Existing DosSave reader covers selected fields; new formal engine checkpoint is separate modern JSON, not a native writer.",
+      "last_review_batch": 145
+    },
+    {
+      "entry_address": "0x28CBD",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [],
+      "evidence": [
+        "docs/MIGRATION-145.md"
+      ],
+      "meaning": "Actual native SM/MA reload, loading SM then MA, rebuilding resource/map state and reloading SM; full pointer/device lifecycle not migrated. Formal engine checkpoints restore only owned stable Web registers, not this binary entry.",
+      "last_review_batch": 145
     },
     {
       "entry_address": "0x2B23C",
@@ -5801,6 +5836,20 @@
       "last_review_batch": 144
     },
     {
+      "entry_address": "0x2DCBF",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [],
+      "evidence": [
+        "docs/MIGRATION-145.md"
+      ],
+      "meaning": "Native file write service; caller 28C68 writes SM then MA. Actual DOS writing not migrated.",
+      "last_review_batch": 145
+    },
+    {
       "entry_address": "0x2DF85",
       "entry_kind": "documented-native-entry",
       "ida_function_start": null,
@@ -5840,6 +5889,34 @@
       "last_review_batch": 141
     },
     {
+      "entry_address": "0x2F0B4",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [],
+      "evidence": [
+        "docs/MIGRATION-145.md"
+      ],
+      "meaning": "MSCDEX request packet IOCTL via simulated real-mode INT2F AX1510, DPMI INT31 AX0300. Native service not migrated.",
+      "last_review_batch": 145
+    },
+    {
+      "entry_address": "0x2F14C",
+      "entry_kind": "documented-native-entry",
+      "ida_function_start": null,
+      "classification": "shared-service",
+      "status": "unreviewed-function-closure",
+      "dispatch_entries": [],
+      "implementation_refs": [],
+      "evidence": [
+        "docs/MIGRATION-145.md"
+      ],
+      "meaning": "MSF address helper called by audio TOC reader; full helper contract not reviewed.",
+      "last_review_batch": 145
+    },
+    {
       "entry_address": "0x2F194",
       "entry_kind": "documented-native-entry",
       "ida_function_start": null,
@@ -5848,10 +5925,11 @@
       "dispatch_entries": [],
       "implementation_refs": [],
       "evidence": [
-        "docs/MIGRATION-144.md"
+        "docs/MIGRATION-144.md",
+        "docs/MIGRATION-145.md"
       ],
-      "meaning": "Raw native call target verified; full function closure remains unreviewed.",
-      "last_review_batch": 144
+      "meaning": "MSCDEX audio-disc TOC: drive index vs 81F8 count; IOCTL command 0A disc info, 0B track info via 2F0B4, track count last-first+1 at 8268, MSF converted to sector with lead-in subtraction 150, track length from consecutive positions. Returns 8268 pointer or zero. Initial drive count 0. Unavailable native service, not a DOS save selector.",
+      "last_review_batch": 145
     },
     {
       "entry_address": "0x2F3E2",
@@ -11117,8 +11195,64 @@
       "kind": "native direct call verified in local LE pages",
       "callsite": "0x21342",
       "evidence": "docs/MIGRATION-144.md"
+    },
+    {
+      "from_entry": "0x28C68",
+      "to_entry": "0x2DCBF",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x28C7C",
+      "evidence": "docs/MIGRATION-145.md"
+    },
+    {
+      "from_entry": "0x28C68",
+      "to_entry": "0x2DCBF",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x28C8E",
+      "evidence": "docs/MIGRATION-145.md"
+    },
+    {
+      "from_entry": "0x28CBD",
+      "to_entry": "0x2DC32",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x28CF0",
+      "evidence": "docs/MIGRATION-145.md"
+    },
+    {
+      "from_entry": "0x28CBD",
+      "to_entry": "0x2DC32",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x28D0F",
+      "evidence": "docs/MIGRATION-145.md"
+    },
+    {
+      "from_entry": "0x2F194",
+      "to_entry": "0x2F0B4",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x2F1BF",
+      "evidence": "docs/MIGRATION-145.md"
+    },
+    {
+      "from_entry": "0x2F194",
+      "to_entry": "0x2F14C",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x2F203",
+      "evidence": "docs/MIGRATION-145.md"
+    },
+    {
+      "from_entry": "0x2F194",
+      "to_entry": "0x2F0B4",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x2F227",
+      "evidence": "docs/MIGRATION-145.md"
+    },
+    {
+      "from_entry": "0x2F194",
+      "to_entry": "0x2F14C",
+      "kind": "native direct call verified in local LE pages",
+      "callsite": "0x2F23B",
+      "evidence": "docs/MIGRATION-145.md"
     }
   ],
   "full_registry": null,
-  "last_partial_review_batch": 144
+  "last_partial_review_batch": 145
 }

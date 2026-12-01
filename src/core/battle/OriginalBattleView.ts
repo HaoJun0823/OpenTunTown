@@ -1,3 +1,4 @@
+import type {OriginalTargetMarkerGlyph} from './OriginalTargetPreview.js';
 import type {StockMenuView,OriginalStockMenuTables} from './OriginalStockMenu.js';
 import type {OriginalCommandMenuGlyph} from './OriginalCommandMenu.js';
 import {originalStatusInputs,type OriginalHitBarInput,type OriginalStatusInput} from './OriginalBattleHud.js';
@@ -24,6 +25,7 @@ export interface OriginalBattleVisualFrame{
  /** Start of this preview's shared row-displacement cursor. */
  rowPhase?:number;
  commandMenu?:OriginalCommandMenuGlyph[];
+ targetMarkers?:OriginalTargetMarkerGlyph[];
  stockMenu?:{view:StockMenuView;tables:OriginalStockMenuTables};
 }
 /** 12A86/12C37 draws ordinary rows first, and defers the

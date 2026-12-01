@@ -60,7 +60,16 @@ export interface BattleExitFrame{
  slot:number;from:number;to:number;done:boolean;
  pathSlot?:number;released:boolean;cells:number[];
 }
+/** Original 113B9 home, FAB9 approach/return, and 17179
+ * bit26/27 lifecycle. Only the selected party consumable route
+ * is seeded; enemy item name panels are a separate dependency. */
+export interface OriginalPartyCarry{
+ itemId:number;slot:number;origin:number;approach?:number;bodyPhase:11|15;
+ stage:'approach'|'body'|'return'|'done';
+ frames:{phase:19|20|21;from:number;to:number;nextPhase:number;draws:number}[];
+}
 export interface BattleActionState{
+ partyCarry?:OriginalPartyCarry;
  actors:BattleActionActor[];currentSlot:number;targetSlot:number;
  /** Actual map + five swapped slots + reserved type7 identities.
   * Only the explicitly projected actors own GF and numeric state. */
@@ -231,6 +240,63 @@ export class OriginalBattleActionRuntime{
   if(prior)a.cursor={...prior,direction:a.direction,frame:{...a.frame}};
   else delete a.cursor;
   this.draw(s,a,frames,sounds);
+ }
+ /** 32E7A..32F02: marked party consumable enters phase19,
+  * retains original home 113B9, and resets to movement variant4.
+  * The actual item is debited by the enclosing atomic owner;
+  * 93AA is already cleared for the native party branch. */
+ beginPartyCarry(source:BattleActionState,itemId:number,bodyPhase:11|15):BattleActionState{
+   const s=structuredClone(source),a=this.actor(s);
+   if(s.partyCarry||a.slot>=5||phase(a)!==bodyPhase||!(a.flags&0x10000000)||
+      a.actionBits&0x0c000000||!u16(itemId)||!itemId||itemId===6)
+     throw new Error('Invalid original party consumable preparation');
+   s.partyCarry={itemId,slot:a.slot,origin:a.position,bodyPhase,stage:'approach',frames:[]};
+   a.actionBits=(a.actionBits|0x04000000)>>>0;
+   setPhase(a,19);setOriginalBattleVariant(a,4);
+   return s;
+ }
+ /** One invocation of 33896, 338CE or 33941. Unlike phase1,
+  * these native handlers do not call the 31E42 animation gate.
+  * Reuse 31F61's movement + GF writes rather than teleporting. */
+ partyCarryFrame(source:BattleActionState):PhysicalFrameStep{
+   try{
+     const s=structuredClone(source),a=this.actor(s),c=s.partyCarry;
+     if(!c||c.slot!==a.slot||!(a.actionBits&0x04000000)||
+       !(c.stage==='approach'||c.stage==='return'))
+       throw new Error('Original party consumable carrier not owned');
+     const from=a.position,entry=phase(a),frames:AnimationFrame[]=[],sounds:AnimationSound[]=[];
+     let cleanup=false;
+     if(entry===19&&c.stage==='approach'){
+       // 338AB uses BC39 +/- 0x14 (five tile columns).
+       const x=offsetToTile(this.grid,a.position).x+(a.direction===4?-5:5);
+       if(x<0||x>=this.grid.width)throw new Error('Original consumable approach crosses map row');
+       a.target=relative(a.position,20,a.direction);offsetToTile(this.grid,a.target);
+       c.approach=a.target;setPhase(a,20);
+     }else if(entry===20&&c.stage==='approach'){
+       if(c.approach!==a.target)throw new Error('Original consumable approach target lost');
+       if(a.position!==a.target)this.movement(s,a,frames,sounds);
+       else{
+         // 338E6 draws the idle pose once before the real action.
+         // Player slots skip the enemy 12-frame item name panel.
+         setOriginalBattleVariant(a,2);this.draw(s,a,frames,sounds);
+         setPhase(a,c.bodyPhase);
+         a.actionBits=(a.actionBits|0x08000000)>>>0;c.stage='body';
+       }
+     }else if(entry===21&&c.stage==='return'){
+       a.target=c.origin;
+       if(a.position!==a.target)this.movement(s,a,frames,sounds);
+       else{
+         // 3395F clears special return and consumable bits, writes
+         // ordinary type0, restores formation facing, then 33B3F.
+         a.actionBits=(a.actionBits&0xf3fffffe)>>>0;a.type=0;
+         const row=s.liveSlots?.find(t=>t.slot===a.slot);if(row)row.type=0;
+         a.direction=this.formationDirection(s,a);c.stage='done';cleanup=true;
+       }
+     }else throw new Error('Original party consumable phase mismatch');
+     if(c.frames.length>=4096)throw new Error('Original consumable callback budget exceeded');
+     c.frames.push({phase:entry as 19|20|21,from,to:a.position,nextPhase:cleanup?0:phase(a),draws:frames.length});
+     return {kind:cleanup?'cleanup-required':'advanced',state:s,frames,sounds};
+   }catch(error){return {kind:'blocked',state:source,reason:String(error),frames:[],sounds:[]};}
  }
  /** The two simple CHNA GF instructions used by action scripts.
   * Selector FFFF is current slot only for 1C; other selectors are

@@ -6,6 +6,7 @@ import {BattleActionScriptSession} from './BattleActionScriptSession.js';
 import {OriginalBattleActionOwner} from './OriginalBattleActionOwner.js';
 import {BATTLE_TARGET_PARTY,BATTLE_TARGET_ENEMIES,OriginalBattleActionRuntime,type BattleActionActor,type BattleActionState} from './OriginalBattleAction.js';
 import type {ActionDefinition} from './BattleCatalog.js';
+import {setOriginalBattleVariant,type OriginalPartyCarry} from './OriginalBattleAction.js';
 import type {RuntimeActor} from './BattleRuntime.js';
 import {OriginalRandom} from './OriginalRandom.js';
 import {preparePhysicalAttack,type PhysicalPreparation,type HitActor,type HitCounters,type HitResult} from './PhysicalHit.js';
@@ -74,6 +75,7 @@ export interface Phase15StockExecution{
  /** Historical journal field is named phase15; phase identifies
   * the actual entry. Phase11 uses an anonymous reserved slot. */
  phase?:1|11|15;
+ carry?:OriginalPartyCarry;
  physical?:{preparation:PhysicalPreparation;approach:number;home:number;phases:number[];
    movementSteps:number;hitCursor:number;returnPosition:number};
  temporary?:{slot:number;poolSlot:number;animation:number;draws:number;hitMarkers:number;released:true};
@@ -110,7 +112,7 @@ export function rebindOriginalIdleActor(previous:BattleActionActor,a:RuntimeActo
  return q;
 }
 export interface OriginalActionBoundary{
- actionId:number;phase:1|11|15;callback:number;
+ actionId:number;phase:1|11|15|19|20|21;callback:number;
  kind:'global-frame'|'script-continuation'|'timer'|'release';
  globalUpdates:number;opcode?:number;ticks?:number;
 }
@@ -124,9 +126,11 @@ export function drainOriginalAction<T>(steps:Generator<OriginalActionBoundary,T,
 /** One owned original continuation at a time. All mutable
  * state remains in this isolated transaction until its return. */
 export function* iterateOriginalStock(context:Phase15StockContext,action:ActionDefinition,source:RuntimeActor,
- target:RuntimeActor|undefined,roster:readonly RuntimeActor[],random:OriginalRandom,counters:HitCounters,area:boolean,effectBank?:Phase15EffectBank,areaSide?:'party'|'enemy'):
+ target:RuntimeActor|undefined,roster:readonly RuntimeActor[],random:OriginalRandom,counters:HitCounters,area:boolean,effectBank?:Phase15EffectBank,areaSide?:'party'|'enemy',carryItem?:number):
  Generator<OriginalActionBoundary,OriginalStockResult,void>{
  const physical=action.animation===1;
+ if(carryItem!==undefined&&(!context.continuousFrames||source.side!=='party'||![11,15].includes(action.animation)||!effectBank))
+   throw new Error('Original party consumable requires continuous native phase owner');
  if(!(physical&&context.includePhysical&&!area&&effectBank||[11,15].includes(action.animation)&&action.basePower)||
     action.flags&0x00020000&&!effectBank)
    throw new Error('Original stock action requires supported positive-power phase and status owner');
@@ -162,7 +166,7 @@ export function* iterateOriginalStock(context:Phase15StockContext,action:ActionD
  caster.target=targets[0].positionOffset;caster.actionWord=action.field06;
  if(context.continuousFrames)
    caster.targetActorSlot=area?(selectedSide==='party'?BATTLE_TARGET_PARTY:BATTLE_TARGET_ENEMIES):nativeCombatSlot(target!);
- const savedScreen={x:caster.screenX,y:caster.screenY};
+ let savedScreen={x:caster.screenX,y:caster.screenY};
  // 32D39..32D89 locks all eligible other actors for a serialized
  // action (80000h) or all-target action. 32E5A increments the
  // direct target lock instead. This bank has no concurrent selection.
@@ -175,7 +179,7 @@ export function* iterateOriginalStock(context:Phase15StockContext,action:ActionD
    t.targetLocks=(t.targetLocks??0)+1;
  }
  const liveSlots=context.records?originalCombatSlots(context.records,roster,effectBank?.effects??[],context.impacts??[]):undefined;
- const state:BattleActionState={actors,...(context.continuousFrames?{nativeEffectClock:true as const,nativeHitReactions:true as const,impacts:structuredClone([...(context.impacts??[])])}:{}),...(context.nativeHitDisplay?{nativeHitDisplay:context.nativeHitDisplay}:{}),...(liveSlots?{liveSlots}:{}),currentSlot,targetSlot:area?(selectedSide==='party'?BATTLE_TARGET_PARTY:BATTLE_TARGET_ENEMIES):nativeCombatSlot(target!),
+ let state:BattleActionState={actors,...(context.continuousFrames?{nativeEffectClock:true as const,nativeHitReactions:true as const,impacts:structuredClone([...(context.impacts??[])])}:{}),...(context.nativeHitDisplay?{nativeHitDisplay:context.nativeHitDisplay}:{}),...(liveSlots?{liveSlots}:{}),currentSlot,targetSlot:area?(selectedSide==='party'?BATTLE_TARGET_PARTY:BATTLE_TARGET_ENEMIES):nativeCombatSlot(target!),
    partyDirection:context.partyDirection,enemyDirection:context.enemyDirection,partyAnchor:context.partyAnchor,enemyAnchor:context.enemyAnchor,
    enemySlots:active.filter(a=>a.side==='enemy').map(nativeCombatSlot),
    screenOrigin:{...context.screenOrigin},palette:context.palette?structuredClone(context.palette):undefined,
@@ -214,6 +218,23 @@ export function* iterateOriginalStock(context:Phase15StockContext,action:ActionD
  };
  let body:BattleActionState,script:ScriptState,presentation:{frames:AnimationFrame[];sounds:AnimationSound[]},callbacks=0;
  let temporary:Phase15StockExecution['temporary'],physicalJournal:Phase15StockExecution['physical'];
+ const carryPresentation:{frames:AnimationFrame[];sounds:AnimationSound[]}={frames:[],sounds:[]};
+ if(carryItem!==undefined){
+   state=context.runtime.beginPartyCarry(state,carryItem,action.animation as 11|15);
+   for(;callbacks<4096&&state.partyCarry!.stage==='approach';){
+     const entry=state.actors.find(a=>a.slot===currentSlot)!.phaseWord>>>16;
+     const step=context.runtime.partyCarryFrame(state);
+     if(step.kind!=='advanced')throw new Error(step.kind==='blocked'?step.reason:'Original consumable approach cleanup unexpected');
+     state=step.state;carryPresentation.frames.push(...step.frames);carryPresentation.sounds.push(...step.sounds);
+     const next=frame(state);state=next.state;
+     carryPresentation.frames.push(...next.frames);carryPresentation.sounds.push(...next.sounds);
+     capture(state,carryPresentation.sounds);
+     yield {actionId:action.id,phase:entry as 19|20,callback:++callbacks,kind:'global-frame',globalUpdates:state.frameUpdates??0};
+   }
+   if(state.partyCarry!.stage!=='body')throw new Error('Original consumable approach budget exhausted');
+   const a=state.actors.find(a=>a.slot===currentSlot)!;
+   savedScreen={x:a.screenX,y:a.screenY};
+ }
  if(physical){
    const prep=preparePhysicalAttack(source,action,random,counters,source.side==='party'?'party':'direct',context.followers??0,true);
    state.numeric!.physical={power:prep.power,doubled:prep.doubled};
@@ -265,6 +286,7 @@ export function* iterateOriginalStock(context:Phase15StockContext,action:ActionD
    if(source.actionParameter>>>16)throw new Error('Original phase11 highword special stock input not migrated');
    const s=structuredClone(state),slot=acquireOriginalTransientSlot(s.liveSlots!),poolSlot=slot.effectPoolSlot!;
    const a=s.actors.find(a=>a.slot===currentSlot)!;
+   if(s.partyCarry)setOriginalBattleVariant(a,0);
    const animation=action.field06&65535;
    if(!animation)throw new Error('Original phase11 has no effect GF');
    const proxy:BattleActionActor={slot:slot.slot,id:0,type:12,position:a.position,home:a.position,target:a.target,
@@ -278,7 +300,7 @@ export function* iterateOriginalStock(context:Phase15StockContext,action:ActionD
    // temporary-slot numeric HP. Never commit this anonymous profile.
    s.numeric!.profiles.push({slot:proxy.slot,actor:{...numericHitProfile(source),flags:0x80000000,statusBits:0},formationBack:false});
    let q=s,draws=0,hitMarkers=0,finished=false;
-   presentation={frames:[],sounds:[]};
+   presentation=carryPresentation;
    for(;callbacks<4096;callbacks++){
      const step=context.runtime.phase11Frame(q);
      if(step.kind!=='advanced')throw new Error(step.kind==='blocked'?step.reason:'Unexpected phase11 continuation');
@@ -310,7 +332,7 @@ export function* iterateOriginalStock(context:Phase15StockContext,action:ActionD
    body=q;script=structuredClone(context.script);
  }else{
    const session=new BattleActionScriptSession(context.runtime,action,context.chapters,state,context.script,
-     context.sceneId,context.sceneChapter,context.activeChapter,{...owners,requireBoundAnimations:true,sampleInfo:context.sampleInfo,frame,captureGlobalFrame:context.captureView?capture:undefined});
+     context.sceneId,context.sceneChapter,context.activeChapter,{...owners,requireBoundAnimations:true,sampleInfo:context.sampleInfo,frame,captureGlobalFrame:context.captureView?(s,sounds)=>capture(s,[...carryPresentation.sounds,...sounds]):undefined});
    let event=session.run();
    while((event.kind==='battle-action'||event.kind==='wait'&&!event.requiresWorldUpdate)&&callbacks<4096){
      const previous=event;callbacks++;event=session.advance();
@@ -320,17 +342,37 @@ export function* iterateOriginalStock(context:Phase15StockContext,action:ActionD
    }
    if(event.kind!=='end'||event.returnMode)
      throw new Error('Original phase15 action body did not finish: '+(event.kind==='stopped'?event.reason:event.kind));
-   body=session.snapshot;script=session.scriptSnapshot;presentation=session.presentation;
+   body=session.snapshot;script=session.scriptSnapshot;
+   const bodyPresentation=session.presentation;
+   presentation={frames:[...carryPresentation.frames,...bodyPresentation.frames],sounds:[...carryPresentation.sounds,...bodyPresentation.sounds]};
  }
  // 335B6 saves BF59/C279 across the script call and restores
  // them before 33B3F and 31E85. 30D6F updates only a nonzero
  // saved GF word (no gauge/RNG side effect).
- const done=physical?body:owner.cleanup(body),finished=done.actors.find(a=>a.slot===currentSlot)!;
+ let done=physical?body:owner.cleanup(body);
+ const finished=done.actors.find(a=>a.slot===currentSlot)!;
  if(!physical){
    if(savedScreen.x===undefined)delete finished.screenX;else finished.screenX=savedScreen.x;
    if(savedScreen.y===undefined)delete finished.screenY;else finished.screenY=savedScreen.y;
    finished.variant=2;finished.phaseWord=(finished.phaseWord&0xffff00ff)>>>0;delete finished.cursor;
    if(finished.savedAnimation)finished.savedAnimation=(finished.animation|0x20000)>>>0;
+ }
+ if(done.partyCarry){
+   if(done.partyCarry.stage!=='return')throw new Error('Original consumable return not entered');
+   for(;callbacks<4096&&done.partyCarry!.stage==='return';){
+     const step=context.runtime.partyCarryFrame(done);
+     if(step.kind==='blocked')throw new Error(step.reason);
+     done=step.state;presentation.frames.push(...step.frames);presentation.sounds.push(...step.sounds);
+     if(step.kind==='cleanup-required')done=owner.cleanup(done);
+     const next=frame(done);done=next.state;
+     presentation.frames.push(...next.frames);presentation.sounds.push(...next.sounds);
+     capture(done,presentation.sounds);
+     yield {actionId:action.id,phase:21,callback:++callbacks,kind:'global-frame',globalUpdates:done.frameUpdates??0};
+   }
+   const a=done.actors.find(a=>a.slot===currentSlot)!;
+   const carry:OriginalPartyCarry|undefined=done.partyCarry;
+   if(!carry||(carry.stage as string)!=='done'||a.position!==carry.origin||a.phaseWord>>>16||a.actionBits&0x0c000000)
+     throw new Error('Original consumable return did not release at home');
  }
  // A temporary explicit type edit must be restored before this
  // bounded outer return. Do not discard an unowned permanent edit.
@@ -392,7 +434,7 @@ export function* iterateOriginalStock(context:Phase15StockContext,action:ActionD
  return {source:numericHitProfile(final.actor),hits:n.hits.map(h=>({target:ids.get(h.target)!.key,
    result:{...h.result,source:numericHitProfile(h.result.source),target:numericHitProfile(h.result.target)}})),
    random:random.fork(n.rngCursor),counters:n.counters,effectCommit,
-   execution:{actionId:action.id,callbacks,...presentation,state:done,script,phase:action.animation as 1|11|15,...(temporary?{temporary}:{}),...(physicalJournal?{physical:physicalJournal}:{})}};
+   execution:{actionId:action.id,callbacks,...presentation,state:done,script,phase:action.animation as 1|11|15,...(done.partyCarry?{carry:structuredClone(done.partyCarry)}:{}),...(temporary?{temporary}:{}),...(physicalJournal?{physical:physicalJournal}:{})}};
 }
 
 /** Diagnostic and historical synchronous callers use the same

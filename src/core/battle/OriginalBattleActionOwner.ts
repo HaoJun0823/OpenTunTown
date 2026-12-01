@@ -53,7 +53,16 @@ export function originalBattleHitTargets(s:BattleActionState):number[]{
  */
 export function originalBattleReturnCleanup(source:BattleActionState,action:ActionDefinition):BattleActionState{
  const s=structuredClone(source),a=actor(s,s.currentSlot);
- if(a.actionBits&0x08000000)throw new Error('Original special phase21 cleanup not migrated');
+ if(a.actionBits&0x08000000){
+   // 33B3F returns before any lock release while 17179 bit27
+   // is set. Only the explicitly owned native carry can resume
+   // phase21. Other special returns remain unsupported.
+   const c=s.partyCarry;
+   if(!c||c.slot!==a.slot||c.stage!=='body'||!(a.actionBits&0x04000000))
+     throw new Error('Original special phase21 cleanup not migrated');
+   a.phaseWord=((a.phaseWord&65535)|(21<<16))>>>0;c.stage='return';
+   return s;
+ }
  clearOrdinaryReturnRegisters(a);
  if(s.targetSlot===BATTLE_TARGET_NONE||s.targetSlot===65535||!(a.flags&0x10000000))return s;
  a.flags=(a.flags&0xefffffff)>>>0;

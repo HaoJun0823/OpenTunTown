@@ -539,7 +539,7 @@
     "295 hidden-lead header seeds are not applicable to field-input probes, not failures or successes.",
     "Full IDA function inventory, DOS differential, complete semantic contracts and browser battle verification pending."
   ],
-  "latest_partial_review_batch": 142,
+  "latest_partial_review_batch": 143,
   "batch114": {
     "scope": "Batch114 entity lifecycle cluster. Fixed original-resource diagnostics and synthetic boundary cases; no native DOS differential or new campaign progress.",
     "baseline_commit": "aa44faf016afd242189fb89a60e55ff1a9b306ea",
@@ -6054,5 +6054,79 @@
         "sounds": 20
       }
     }
+  },
+  "batch143": {
+    "scope": "Original phase19/20/21 party consumable approach, carried phase11/15 action, deferred cleanup and target locks; native target corner glyph and remap preview.",
+    "core_tests": 895,
+    "architecture": {
+      "imports": 1143,
+      "violations": 0
+    },
+    "carry": {
+      "cases": 9,
+      "consumable_cases": 7,
+      "retained_cases": 2,
+      "carry_callbacks": 56,
+      "callbacks": 304,
+      "views": 304,
+      "distinct_carry_frames": 56,
+      "post_hit_cancel_cases": 7,
+      "sync_stream_equivalence": 2
+    },
+    "target_preview": {
+      "frames": 90,
+      "painted": 600,
+      "remapTicks": 30,
+      "cases": 3
+    },
+    "catalog": {
+      "actions": 23,
+      "definitions": 43,
+      "completed": 23,
+      "blocked": 0,
+      "notAdmitted": 0,
+      "carryFrames": 184
+    },
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47,
+      "phase1": 134,
+      "phase11": 18,
+      "phase15": 5,
+      "other": 0
+    },
+    "resumable": {
+      "actions": 20,
+      "enemyActions": 8,
+      "suspensions": 693,
+      "outcome": 0
+    },
+    "revival_items": 6,
+    "browser": {
+      "normal_launch": true,
+      "page_errors": 0,
+      "network_requests": 0,
+      "battle_menu_e2e": false
+    },
+    "natural": {
+      "outcome": 2,
+      "rng_cursor": 164,
+      "money": 520,
+      "frame": 1532,
+      "scripts": 187,
+      "stream": {
+        "callbacks": 259,
+        "views": 269,
+        "sounds": 20
+      }
+    },
+    "limitations": [
+      "Phase19/20/21 implemented only for marked party consumables on the existing continuous native action owner. Original enemy branch retains 93AA and draws a 12-callback item name panel; that branch is verified in LE bytes but not executed. Retained bit4000 items and learned skills do not use carry.",
+      "The actual phase5 wait/reselection, early inventory debit, original 31C75/2FBC1 interleave, simultaneous independent action bodies, and all nested special return paths are not complete. Host remains atomic; cancel after staged FA does not commit HP or bag. Cross-row native pointer overflow is explicitly rejected.",
+      "The phase11 caster variant0 correction is applied for the migrated carried route; non-carried phase11 keeps the historical projection. Existing unsupported GF/CHNA scripts still stop rather than being silently skipped.",
+      "Hover clock projects original 8B14 modulo15, 91AF XOR4, native corner art and bit10000 remap only into view copies. Raw FDD9 bit25 consumption, 8B10/8B14 register interleaving, target name panel 3527F, portrait hit pass and full DOS mouse/paint timing remain partial. No invented names or sprites.",
+      "Catalog coverage is one representative per 23 distinct admitted category0 ORC actions, covering 43 MAPZ definitions by shared action ID; 43 individual executions are not claimed. Real-resource probes use adjusted diagnostic stats and bag, not natural acquisition. All 23 representatives completed.",
+      "Browser actual ZIP startup/opening/field/audio/settings passed, not the complete browser battle menu chain. No original DOS frame/device differential or full IDA export; local raw LE page disassembly used. Vite/client missing, Vitest permission denied; offline core, standalone HTML and architecture checks passed."
+    ]
   }
 }

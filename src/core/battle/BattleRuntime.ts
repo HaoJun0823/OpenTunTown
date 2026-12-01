@@ -557,7 +557,7 @@ export class BattleRuntime{
     const stagedRoster=roster.map(a=>a===source?stagedSource:a);
     const stagedTarget=target===source?stagedSource:target;
     const q=phase15?(yield* iterateOriginalStock(phase15,action,stagedSource,stagedTarget,stagedRoster,this.rng,this.counters,area,
-      {effects:this.statusEffects,tick:this.elapsed,base:key=>this.baseEffectStats(key)},targetKey==='ABCD'?'party':undefined)):
+      {effects:this.statusEffects,tick:this.elapsed,base:key=>this.baseEffectStats(key)},targetKey==='ABCD'?'party':undefined,native&&debitItem===1?id:undefined)):
       (()=>{
         const sequence=resolveStockHitSequence(source,area?this.enemies:[target!],normalized,this.rng,this.counters,
           t=>!area||alive(t)&&!(t.flags&0x80000),

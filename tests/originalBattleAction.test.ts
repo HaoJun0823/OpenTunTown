@@ -912,3 +912,54 @@ describe('Original 3226D and phase18 anonymous effect rows',()=>{
    expect(originalImpactAnimation({...a,field0e:0},h)).toBe(0);
  });
 });
+
+describe('Original party consumable approach and phase21 return',()=>{
+ for(const direction of [4,6]){
+   it('moves five tile columns in direction '+direction+' and keeps the target lock until home',()=>{
+     const rt=new OriginalBattleActionRuntime(catalog([1,0x444f,0xffff]),grid,()=>{});
+     const s=seed(),a=s.actors[0],t=s.actors[1];
+     a.flags=(a.flags|0x10000000)>>>0;a.direction=direction;a.position=at(10,4);a.home=a.position;
+     a.screenX=80;a.screenY=32;a.movementWord=2;t.targetLocks=1;
+     const original=structuredClone(s);
+     let q=rt.beginPartyCarry(s,331,15);
+     expect(q.actors[0].phaseWord>>>16).toBe(19);expect(q.actors[0].variant).toBe(4);
+     const enter=rt.partyCarryFrame(q);
+     expect(enter.kind).toBe('advanced');q=enter.state;
+     const approach=at(direction===4?5:15,4);
+     expect(q.partyCarry?.approach).toBe(approach);expect(q.actors[0].position).toBe(a.position);
+     // Phase20 does not apply the normal AH gate.
+     q.actors[0].phaseWord=(20<<16)|0xff00;
+     for(let i=0;i<10&&q.partyCarry!.stage==='approach';i++){
+       const z=rt.partyCarryFrame(q);expect(z.kind).toBe('advanced');q=z.state;
+     }
+     expect(q.partyCarry?.stage).toBe('body');
+     expect(q.actors[0].position).toBe(approach);expect(q.actors[0].phaseWord>>>16).toBe(15);
+     expect(q.actors[0].actionBits&0x0c000000).toBe(0x0c000000);
+     q=originalBattleReturnCleanup(q,action());
+     expect(q.actors[0].phaseWord>>>16).toBe(21);expect(q.actors[1].targetLocks).toBe(1);
+     let release=false;
+     for(let i=0;i<10;i++){
+       const z=rt.partyCarryFrame(q);q=z.state;
+       if(z.kind==='cleanup-required'){
+         expect(q.actors[0].position).toBe(a.position);
+         expect(q.actors[0].actionBits&0x0c000001).toBe(0);
+         expect(q.actors[1].targetLocks).toBe(1);
+         q=originalBattleReturnCleanup(q,action());release=true;break;
+       }
+       expect(z.kind).toBe('advanced');expect(q.actors[1].targetLocks).toBe(1);
+     }
+     expect(release).toBe(true);expect(q.partyCarry?.stage).toBe('done');
+     expect(q.actors[0].phaseWord>>>16).toBe(0);expect(q.actors[0].screenX).toBe(80);
+     expect(q.actors[0].direction).toBe(s.partyDirection);expect(q.actors[1].targetLocks).toBe(0);
+     expect(s).toEqual(original);
+   });
+ }
+ it('rejects an unowned special return and a carry approach crossing the map row',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([1,0x444f,0xffff]),grid,()=>{});
+   const s=seed();s.actors[0].actionBits=0x08000000;
+   expect(()=>originalBattleReturnCleanup(s,action())).toThrow(/special phase21/);
+   s.actors[0].actionBits=0;s.actors[0].flags=0x90000000;s.actors[0].position=at(2,4);s.actors[0].direction=4;
+   const q=rt.beginPartyCarry(s,331,15),before=structuredClone(q),r=rt.partyCarryFrame(q);
+   expect(r.kind).toBe('blocked');expect(q).toEqual(before);
+ });
+});

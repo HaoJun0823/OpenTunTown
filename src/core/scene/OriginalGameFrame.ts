@@ -77,7 +77,7 @@ export function renderOriginalBattleFrame(resources:OriginalGameResources,s:Mapw
   const v={x:view.camera.x*8,y:view.camera.y*8,width:320,height:200};
   const palette=Uint8Array.from(view.palette?.current??s.chnaPalette?.current??map.tiles.palette6);
   const rasterModes:Record<string,number>={},partial:string[]=[];
-  let mappedPixels=0,hitGlyphs=0,barGlyphs=0,statusGlyphs=0,commandGlyphs=0,stockGlyphs=0,stockNames=0,rowPhase=view.rowPhase;
+  let mappedPixels=0,hitGlyphs=0,barGlyphs=0,statusGlyphs=0,commandGlyphs=0,stockGlyphs=0,stockNames=0,targetGlyphs=0,rowPhase=view.rowPhase;
   const menu=resources.menuSprites;
   const missing=(reason:string)=>{if(!partial.includes(reason))partial.push(reason);};
   const menuGlyph=(pixels:Uint8Array,g:{frameIndex:number;x:number;y:number;right?:number})=>{
@@ -145,5 +145,7 @@ export function renderOriginalBattleFrame(resources:OriginalGameResources,s:Mapw
     }
     for(const g of glyphs)if(g.foreground&&menuGlyph(indexed,g))stockGlyphs++;
   }
-  return {rgba:movieRgba(indexed,palette),mode:'battle' as const,drawn:view.actors.length,unprepared:0,rasterModes,mappedPixels,hitGlyphs,barGlyphs,statusGlyphs,commandGlyphs,stockGlyphs,stockNames,rowPhaseAfter:rowPhase,partial};
+  // 350B4 draws the target corner sprites after the menu pass.
+  for(const g of view.targetMarkers??[])if(menuGlyph(indexed,g))targetGlyphs++;
+  return {rgba:movieRgba(indexed,palette),mode:'battle' as const,drawn:view.actors.length,unprepared:0,rasterModes,mappedPixels,hitGlyphs,barGlyphs,statusGlyphs,commandGlyphs,stockGlyphs,stockNames,targetGlyphs,rowPhaseAfter:rowPhase,partial};
 }

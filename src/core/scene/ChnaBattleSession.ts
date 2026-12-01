@@ -4,6 +4,7 @@ import type {BattleCatalog,EncounterDefinition} from '../battle/BattleCatalog.js
 import type {ChapterScripts} from '../script/ChapterScripts.js';
 import {advanceOriginalStockMenu,groupOriginalStockRows,initialStockMenuCache,projectOriginalStockMenu,originalStockRowAt,originalStockTargetEligible,type StockMenuCache,type StockMenuInput,type OriginalStockMenuTables} from '../battle/OriginalStockMenu.js';
 import {openOriginalCommandMenu,advanceOriginalCommandMenu,originalCommandMenuHit,originalCommandMenuGlyphs,originalTargetAt,ORIGINAL_COMMANDS,type OriginalCommand,type OriginalCommandMenuState,type OriginalCommandMenuTables} from '../battle/OriginalCommandMenu.js';
+import {initialOriginalTargetPreview,advanceOriginalTargetPreview,originalTargetMarkerSlots,originalTargetMarkerGlyphs,originalTargetRemapFlags} from '../battle/OriginalTargetPreview.js';
 import {advanceOriginalIdleRegisters,originalMainScanClock,chooseOriginalStance,type OriginalIdleScanEvent} from '../battle/OriginalIdleRegisters.js';
 import {ORIGINAL_NUMERIC_FLAGS,type OriginalStance} from '../battle/OriginalStance.js';
 import {nativeCombatSlot,rebindOriginalIdleActor,type OriginalActionBoundary,type Phase15StockContext} from '../battle/Phase15Stock.js';
@@ -77,6 +78,8 @@ export class ChnaBattleSession{
   private stockChoice?:{owner:string;skill:boolean;id:number};
   private commandMenu?:OriginalCommandMenuState;
   private commandChoice?:{owner:string;command:OriginalCommand};
+  private targetPointer?:{x:number;y:number;owner:string};
+  private targetPreviewClock=initialOriginalTargetPreview();
   private readonly items:ItemCatalog;
   private readonly slotIds:number[];
   private readonly combatSlots:Set<number>;
@@ -210,9 +213,9 @@ export class ChnaBattleSession{
   openCommandMenu(x:number,y:number){
     this.requireActionBoundary();const owner=this.snapshot.ready.party;
     if(!this.commandMenuAvailable||!owner)throw new Error('Original command menu requires ready native party');
-    this.commandMenu=openOriginalCommandMenu(owner,x,y);this.commandChoice=undefined;this.stockChoice=undefined;
+    this.commandMenu=openOriginalCommandMenu(owner,x,y);this.commandChoice=undefined;this.stockChoice=undefined;this.targetPointer=undefined;
   }
-  closeCommandMenu(){this.commandMenu=undefined;this.commandChoice=undefined;this.stockChoice=undefined;}
+  closeCommandMenu(){this.commandMenu=undefined;this.commandChoice=undefined;this.stockChoice=undefined;this.targetPointer=undefined;}
   private reconcileCommandOwner(){
     const owner=this.commandMenu?.owner??this.commandChoice?.owner;if(!owner)return;
     const s=this.snapshot;
@@ -231,7 +234,7 @@ export class ChnaBattleSession{
   selectCommandMenu(x:number,y:number){
     this.requireActionBoundary();const m=this.commandMenuSnapshot;if(!m)return undefined;
     const i=originalCommandMenuHit(m,x,y);if(i<0)return undefined;
-    this.commandChoice={owner:m.owner,command:ORIGINAL_COMMANDS[i]};this.commandMenu=undefined;this.stockChoice=undefined;
+    this.commandChoice={owner:m.owner,command:ORIGINAL_COMMANDS[i]};this.commandMenu=undefined;this.stockChoice=undefined;this.targetPointer=undefined;
     return this.commandChoice.command;
   }
   private stockMenuProjection(){
@@ -251,7 +254,7 @@ export class ChnaBattleSession{
   moveStockMenu(input:StockMenuInput){
     this.requireActionBoundary();const p=this.stockMenuProjection();if(!p)return false;
     this.stockCaches.set(p.key,advanceOriginalStockMenu(p.cache,p.groups,input));
-    this.stockChoice=undefined;return true;
+    this.stockChoice=undefined;this.targetPointer=undefined;return true;
   }
   /** Confirm a currently displayed usable row, retaining its
    * ID, not an index into a stale browser target list. */
@@ -260,9 +263,9 @@ export class ChnaBattleSession{
     if(!view)return false;
     const e=view.rows[view.cursor.row];
     if(!e||e.reason||!e.targets.length)return false;
-    this.stockChoice={owner:view.owner,skill:view.skill,id:e.id};return true;
+    this.stockChoice={owner:view.owner,skill:view.skill,id:e.id};this.targetPointer=undefined;return true;
   }
-  cancelStockTarget(){this.requireActionBoundary();this.stockChoice=undefined;}
+  cancelStockTarget(){this.requireActionBoundary();this.stockChoice=undefined;this.targetPointer=undefined;}
   get stockTargetChoices(){
     const view=this.stockMenuSnapshot,q=this.stockChoice;
     if(!view||!q||view.owner!==q.owner||view.skill!==q.skill)return [];
@@ -305,13 +308,49 @@ export class ChnaBattleSession{
   }
   private targetAt(actors:readonly RuntimeActor[],x:number,y:number){
     if(!this.rowRaster)return undefined;
-    const view=this.battleVisualFrame;if(!view)return undefined;
+    const bank=this.nativeFrames;if(!bank)return undefined;
     return originalTargetAt(actors.flatMap(a=>{
-      const p=view.actors.find(v=>v.slot===nativeCombatSlot(a));if(!p)return [];
+      const p=bank.actors.find(v=>v.slot===nativeCombatSlot(a));if(!p||p.type===3||!p.frame.spriteId||p.screenX===undefined||p.screenY===undefined)return [];
       const f=this.rowRaster!.frameInfo(p.frame);
       return [{key:a.key,slot:p.slot,screenX:p.screenX,screenY:p.screenY,
         offsetX:p.frame.offsetX,offsetY:p.frame.offsetY,frameWord:p.frame.frameWord,width:f.width,height:f.height}];
     }),x,y);
+  }
+  get targetPreviewAvailable(){
+    return !!this.rowRaster&&!this.actionRunning&&!!this.snapshot.ready.party&&
+      (this.selectedCommand==='attack'||!!this.stockChoice&&this.stockChoice.owner===this.snapshot.ready.party&&
+       (this.selectedCommand==='skill'||this.selectedCommand==='item'));
+  }
+  private targetPreviewIntent(){
+    const point=this.targetPointer;
+    if(!point||!this.targetPreviewAvailable||point.owner!==this.snapshot.ready.party)return undefined;
+    if(this.selectedCommand==='attack'){
+      const target=this.attackTargetAt(point.x,point.y);
+      return target?{target,flags:0}:undefined;
+    }
+    const q=this.stockTargetAt(point.x,point.y);
+    const row=q?this.stockMenuProjection()?.groups.flat().find(e=>e.id===q.id):undefined;
+    return q&&row?{target:q.target,flags:row.actionFlags}:undefined;
+  }
+  get targetPreviewSnapshot(){
+    const q=this.targetPreviewIntent();if(!q)return undefined;
+    const roster=[...this.snapshot.party,...this.snapshot.enemies];
+    const slots=originalTargetMarkerSlots(q.target,roster.filter(a=>a.active&&a.entityType!==3)
+      .map(a=>({...a,slot:nativeCombatSlot(a)})),q.flags);
+    return {target:q.target,slots,...this.targetPreviewClock};
+  }
+  pointTargetPreview(x:number,y:number){
+    if(!this.targetPreviewAvailable)return false;
+    const before=this.targetPreviewSnapshot;
+    const owner=this.snapshot.ready.party!;
+    this.targetPointer=Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&x<320&&y>=0&&y<200?{x,y,owner}:undefined;
+    const after=this.targetPreviewSnapshot;
+    return JSON.stringify(before)!==JSON.stringify(after);
+  }
+  advanceTargetPreview(){
+    if(!this.targetPreviewAvailable)return false;
+    const valid=!!this.targetPreviewIntent();
+    this.targetPreviewClock=advanceOriginalTargetPreview(this.targetPreviewClock,valid);return valid;
   }
   /** Enter one continuous native GF clock at fresh battle entry.
    * The existing numeric scheduler still owns gauge/effect timing.
@@ -365,6 +404,16 @@ export class ChnaBattleSession{
     }
     const stock=this.stockMenuSnapshot;
     if(stock&&stock.chosenId===undefined&&this.stockMenuTables)view.stockMenu={view:stock,tables:this.stockMenuTables};
+    const target=this.targetPreviewSnapshot;
+    if(target&&this.rowRaster){
+      view.targetMarkers=[];
+      for(const a of view.actors.filter(a=>target.slots.includes(a.slot))){
+        const f=this.rowRaster.frameInfo(a.frame);
+        a.renderFlags=originalTargetRemapFlags(a.renderFlags,target.counter);
+        view.targetMarkers.push(...originalTargetMarkerGlyphs({key:'',slot:a.slot,screenX:a.screenX,screenY:a.screenY,
+          offsetX:a.frame.offsetX,offsetY:a.frame.offsetY,frameWord:a.frame.frameWord,width:f.width,height:f.height},target.cornerPhase));
+      }
+    }
     return view;
   }
   /** Consume only after a successful native action commit. */

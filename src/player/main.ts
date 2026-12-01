@@ -11,7 +11,7 @@ import {OriginalAudioPlayer} from './OriginalAudioPlayer.js';
 import type {OriginalBattleVisualFrame} from '../core/battle/OriginalBattleView.js';
 import {animationAudioCue} from '../core/scene/OriginalAudio.js';
 
-const BUILD=142;
+const BUILD=143;
 const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const canvas=get<HTMLCanvasElement>('screen'),ctx=canvas.getContext('2d')!;
 const overlay=get('screen-dialogue'),actions=get('actions'),dialogue=get('dialogue'),board=get('battle-board'),
@@ -537,7 +537,7 @@ function reportData(){
    world:w?{scene:w.entryId,leader:w.leader,camera:w.chnaCamera,randomCursor:w.randomCursor,globals:w.globals,
      pendingScript:w.pendingScript,party:w.chnaParty}:undefined,
    script:s?.displayScript,battle:b?{encounter:b.encounterId,ticks:b.ticks,actions:b.actions,outcome:b.outcome,
-     ready:b.ready,selection:b.selection,activeSelection,commandMenu:s?.battle?.commandMenuSnapshot,selectedCommand:s?.battle?.selectedCommand,stockMenu:s?.battle?.stockMenuSnapshot,blocked:b.blocked,party:b.party,enemies:b.enemies,statusEffects:b.statusEffects,rngCursor:b.rngCursor}:undefined,
+     ready:b.ready,selection:b.selection,activeSelection,commandMenu:s?.battle?.commandMenuSnapshot,selectedCommand:s?.battle?.selectedCommand,stockMenu:s?.battle?.stockMenuSnapshot,targetPreview:s?.battle?.targetPreviewSnapshot,blocked:b.blocked,party:b.party,enemies:b.enemies,statusEffects:b.statusEffects,rngCursor:b.rngCursor}:undefined,
    notice:'Diagnostic report only. Not a loadable save or a copy of the original installation.'};
 }
 get('report').onclick=()=>{
@@ -610,13 +610,13 @@ canvas.addEventListener('contextmenu',e=>{
 });
 canvas.addEventListener('pointermove',e=>{
  const b=session?.battle;
- if(!canInput()||!b?.commandMenuSnapshot)return;
+ if(!canInput()||!b)return;
  const {x,y}=nativePointer(e);
- if(b.pointCommandMenu(x,y))try{render();}catch(error){showError(error);renderFailure();}
+ if(b.commandMenuSnapshot?b.pointCommandMenu(x,y):b.pointTargetPreview(x,y))try{render();}catch(error){showError(error);renderFailure();}
 });
 canvas.addEventListener('pointerleave',()=>{
  const b=session?.battle;
- if(canInput()&&b?.commandMenuSnapshot&&b.pointCommandMenu(-1,-1))
+ if(canInput()&&b&&(b.commandMenuSnapshot?b.pointCommandMenu(-1,-1):b.pointTargetPreview(-1,-1)))
    try{render();}catch(error){showError(error);renderFailure();}
 });
 function move(dir:PathDirection){
@@ -685,7 +685,7 @@ function autoStep(){
  }
  // Menu presentation has its own callback; waiting mode animates
  // it without advancing battle gauges, RNG, or MAPW.
- const menuChanged=session.battle?.advanceCommandMenu()??false;
+ const menuChanged=(session.battle?.advanceCommandMenu()??false)||(session.battle?.advanceTargetPreview()??false);
  if(manual&&!previewAuto){if(menuChanged)render();return;}
  const e=session.event;
  if(session.phase==='field'){

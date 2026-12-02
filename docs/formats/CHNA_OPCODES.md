@@ -15,7 +15,7 @@
 | `0x06` | `0x1F30F` | 0 | Apply palette | 布局已解码，执行待补 |
 | `0x07` | `0x1F317` | 1 | Set runtime value 575F1 | 有界/上下文执行或暂停 |
 | `0x08` | `0x1F322` | 3 | Set runtime values 57601/57605/5760D | 布局已解码，执行待补 |
-| `0x09` | `0x1F343` | 2 / 3 (selector high bit) | Set entity position values | 布局已解码，执行待补 |
+| `0x09` | `0x1F343` | 2 / 3 (selector high bit) | Set independent screen-base registers | 有界战斗动作 |
 | `0x0A` | `0x1F380` | 1 / 2 (selector high bit) | Set entity conversation script | 有界/上下文执行或暂停 |
 | `0x0B` | `0x1F3A8` | 2 | Set event flag | 状态/分支（需相应种子） |
 | `0x0C` | `0x1F3E8` | 2 | Jump if event flag set | 状态/分支（需相应种子） |
@@ -119,7 +119,7 @@
 | `0x6E` | `0x2121C` | 0 | Exit script stack to main loop | 布局已解码，执行待补 |
 | `0x6F` | `0x15CD0` | 0 | Display demo image sequence | 布局已解码，执行待补 |
 | `0x70` | `0x21221` | 4 / 5 (TS) | Enter battle with two extra registers | 布局已解码，执行待补 |
-| `0x71` | `0x2123A` | 0 | Copy framebuffer and load palette | 布局已解码，执行待补 |
+| `0x71` | `0x2123A` | 0 | Copy indexed framebuffer and present | 有界field绘制/刷新 |
 | `0x72` | `0x21256` | 1 | Load numbered movie image | 布局已解码，执行待补 |
 | `0x73` | `0x212AD` | 2 | Remove actor skill | 布局已解码，执行待补 |
 | `0x74` | `0x212F5` | 2 | Validate original CD audio TOC track count or jump (Batch145 correction) | 布局已解码，执行待补 |

@@ -40,6 +40,20 @@ describe('Explicit original animation steps',()=>{
     const r=c.begin(1,0,initial);
     expect(r.cursor.frame.spriteId).toBe(2);expect(r.cursor.frame.frameIndex).toBe(9);
   });
+  it('emits owned F6/F5 presentation, clears the per-draw bit and preserves unowned rejection',()=>{
+    const c=catalog([0xf6,0,71,55,63,128,128,128,0xf5,0,0xfd,0,2,0,0,0,79,68,1,0,79,68,255,255]);
+    const cursor=c.startCursor(1,0,initial);
+    expect(()=>c.step(cursor)).toThrow();
+    const a=c.step(cursor,undefined,undefined,true);
+    expect(a.fieldPresentation).toEqual({tint:[71,55,63,128,128,128],renderFlags:0x20000});
+    expect(a.cursor.frame.frameWord).toBe(0);expect(a.cursor.frame.spriteId).toBe(2);
+    expect(a.battleRegisters).toBe(undefined);
+    const b=c.step(a.cursor,undefined,undefined,true);
+    expect(b.fieldPresentation).toEqual({});expect(b.cursor.frame.frameIndex).toBe(1);
+    expect(c.step(b.cursor,undefined,undefined,true).fieldPresentation).toEqual(a.fieldPresentation);
+    expect(cursor.steps).toBe(0);
+    expect(()=>catalog([0xf4,0,0,0,79,68]).step(c.startCursor(1,0,initial),undefined,undefined,true)).toThrow();
+  });
   it('refuses unsupported instructions, linked motion and empty loops without changing prior cursor',()=>{
     const c=catalog([1,0,79,68,246,0,255,255]);
     const a=c.begin(1,0,initial);expect(()=>c.step(a.cursor)).toThrow();expect(a.cursor.nextOffset).toBe(68);

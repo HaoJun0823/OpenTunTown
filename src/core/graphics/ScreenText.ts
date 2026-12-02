@@ -1,4 +1,4 @@
-import type {DialogueText} from '../script/ChapterScripts.js';
+import type {DialogueText,DialogueInstruction} from '../script/ChapterScripts.js';
 import type {ChainFont} from './ChainFont.js';
 import {expandVgaPalette} from './MapGraphics.js';
 
@@ -35,6 +35,29 @@ export function projectScreenText(request:ScreenTextRequest,initial:Readonly<Scr
   glyphs.push(...projected);
   return {layer:{opcode,text:dialogue.text,...(panel?{panel}:{}),glyphs} as ScreenTextLayer,style};
 }
+export interface MoviePortrait{
+  spriteId:number;frameIndex:number;flipX:boolean;x:number;y:number;
+  textX:number;textY:number;
+}
+/** Original 20BCD -> 1F106: FA adds one character to width.
+ * 2E061..2E139 looks up WSK ID and frame, offsets the portrait
+ * from the calculated box origin using @2818A, then selects
+ * normal or mirrored sprite drawing. Do not alter the movie's
+ * persistent indexed delta buffer when presenting a dialogue. */
+export function projectMoviePortrait(i:DialogueInstruction):MoviePortrait{
+  const p=i.screenPosition,w=i.portraitWords;
+  if(i.opcode!==0x4f||!p||!coordinate(p.x,319)||!coordinate(p.y,199)||
+     !Number.isInteger(i.width)||i.width<1||i.width>40||
+     !Number.isInteger(i.lines)||i.lines<1||i.lines>12||w.length!==4||
+     w.some(n=>!Number.isSafeInteger(n)||n<0||n>65535)||!w[0])
+    throw new Error('Invalid original movie portrait operands');
+  const clamp=(n:number)=>n>=0&&n<60000?n:0;
+  const sign=(n:number)=>n>=128?(n|0xffffff00):n;
+  const left=clamp(p.x+10-8*(i.width+1));
+  const top=clamp(p.y-(p.y>100||i.flags&0x8000?16*i.lines+10:0));
+  return {spriteId:w[0],frameIndex:w[1]&0x7fff,flipX:!!(w[1]&0x8000),
+    x:left+sign(w[2]),y:top+sign(w[3]),textX:left+16,textY:top};
+}
 export interface ActorCaption{dx:number;dy:number;text:DialogueText}
 function layoutGlyphs(dialogue:DialogueText,style:ScreenTextStyle,left:number,top:number,right:number,bottom:number){
   const glyphs:ScreenTextLayer['glyphs']=[];
@@ -56,21 +79,29 @@ function layoutGlyphs(dialogue:DialogueText,style:ScreenTextStyle,left:number,to
   }
   return glyphs;
 }
-/** @12BB3..12C17: the noncombat map caption pointer contains
- * signed x/y deltas followed by a bounded raw $$ string. It is
- * relative to the current sprite's top-left, not a dialogue box.
- * Use the shared raw glyph format, with clipped screen placement. */
-export function projectActorCaption(caption:ActorCaption,x:number,y:number,initial:Readonly<ScreenTextStyle>){
+/** Native map EB19 and independent party ABC1 captions are different
+ * draw owners. @12BB5..12BD9 checks 60 candidate byte positions from
+ * the XY pointer; a miss skips painting, not the script or actor.
+ * @12A36..12A72 reads signed XY and calls 2DF85 directly, without
+ * that pre-scan. Both use the sprite-relative origin and raw glyph
+ * layout. Decoded script text remains bounded by the CHNA parser. */
+export function projectActorCaption(caption:ActorCaption,x:number,y:number,initial:Readonly<ScreenTextStyle>,
+  owner:'map'|'independent'='map'){
   const {dx,dy,text}=caption;
   if(![dx,dy].every(n=>Number.isSafeInteger(n)&&n>=-32768&&n<=32767)||
      ![x,y].every(Number.isSafeInteger)||!byte(initial.ink)||!byte(initial.shadow)||
      typeof initial.plain!=='boolean'||text.autoClose||!text.tokens.length)
     throw new Error('Unsupported original actor caption');
-  // Original scan window starts with four coordinate bytes.
-  const size=4+2+text.tokens.reduce((n,t)=>n+(t.kind==='text'&&t.value===' '&&!t.raw?1:2),0);
-  if(size>60)throw new Error('Original actor caption exceeds native scan window');
+  const bytes=text.tokens.reduce((n,t)=>n+(t.raw?.length??(t.kind==='text'&&t.value===' '?1:2)),0);
+  if(bytes+2>8192)throw new Error('Original actor caption exceeds decoded text budget');
+  // Normal decoded captions have their first $$ at the end of the
+  // token stream. The native word compare can start at byte 59.
+  if(owner==='map'&&4+bytes>=60)return [];
   const style={...initial},left=x+dx,top=y+dy;
-  return layoutGlyphs(text,style,left,top,left+512,top+512);
+  // Actor captions are clipped by the indexed blitter, not confined
+  // to an invented 512px dialogue rectangle.
+  const extent=16*(text.tokens.length+1);
+  return layoutGlyphs(text,style,left,top,left+extent,top+extent);
 }
 /** Paint glyph masks directly into the indexed entity pass. Clip at
  * framebuffer edges; no screen-space overlay that follows the camera. */

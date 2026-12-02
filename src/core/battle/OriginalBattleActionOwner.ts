@@ -4,7 +4,7 @@ import type {ActionDefinition} from './BattleCatalog.js';
 import {resolveStockHitSequence} from './StockHitSequence.js';
 import {planBattleEffectAllocation,seedNativeEffect} from './BattleEffectPool.js';
 import {syncOriginalEffectSlots} from './OriginalCombatSlots.js';
-import {supportsStockHit,resolvePreparedPhysicalHit,type HitActor} from './PhysicalHit.js';
+import {supportsStockHit,supportsScriptedPhysicalAttack,resolvePreparedPhysicalHit,type HitActor} from './PhysicalHit.js';
 import {applyOriginalHitReaction} from './OriginalHitReaction.js';
 import {originalImpactAnimation,type OriginalImpactPresentation} from './OriginalImpact.js';
 import {OriginalRandom} from './OriginalRandom.js';
@@ -116,8 +116,9 @@ export class OriginalBattleActionOwner{
    if(!n||new Set(n.profiles.map(p=>p.slot)).size!==n.profiles.length||
      !Array.isArray(n.hits)||n.hits.length>=10000)throw new Error('Original action numeric bank required');
    if(!(a.flags&HIT_MARKER))throw new Error('Original FA marker already consumed or absent');
-   const physical=this.action.animation===1?n.physical:undefined;
-   if(this.action.animation===1&&!physical)throw new Error('Original physical power not prepared');
+   const normalPhysical=this.action.animation===1||supportsScriptedPhysicalAttack(this.action);
+   const physical=normalPhysical?n.physical:undefined;
+   if(normalPhysical&&!physical)throw new Error('Original physical power not prepared');
    if(a.actionBits&0x10000000&&!physical)throw new Error('Original critical/special action power preparation not migrated');
    profile(s,a);const targets=originalBattleHitTargets(s);
    if(!targets.length)throw new Error('Original area hit has no eligible target callback');

@@ -31,7 +31,7 @@ export function chooseOriginalStance<T extends HitActor>(source:T,pose:BattleAct
 /** 31CE2..31DFD, post-dispatch. 31D76 writes current HP only;
  * the pending HP and trailing bar registers are separate. */
 export function advanceOriginalIdleRegisters<T extends HitActor>(source:T,pose:BattleActionActor,rate:number,cap:number,clock:number){
- if(![rate,cap,clock,source.gauge,source.hp,source.maxHp,source.actionParameter].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=0xffffffff)||clock>255||source.hp>source.maxHp)
+ if(![rate,cap,clock,source.gauge,source.hp,source.maxHp,source.actionParameter].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=0xffffffff)||clock>255||!source.nativeHpReset&&source.hp>source.maxHp)
    throw new Error('Invalid original idle post-dispatch registers');
  const actor={...source},a=structuredClone(pose);
  if(pose.phaseWord>>>16||pose.type===3||!(pose.flags&0x80000000)||pose.flags&0x00600004)

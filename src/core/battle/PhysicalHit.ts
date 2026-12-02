@@ -13,6 +13,9 @@ export interface HitActor{
   statusBits?:number;
   /** Original 67499 bit15 status immunity, independent of equipment resistance. */
   statusGuard?:number;
+  /** 33168/3319D overwrite current/max HP without touching either display column.
+   * Only the battle-local native target reset may set this provenance. */
+  nativeHpReset?:true;
   /** Native 13F79, present only with the continuous display owner. */
   hpDisplayWord?:number;
   /** 12679 magnitude before HP/MP cap, seeded only by native display. */
@@ -49,7 +52,7 @@ function validate(a:HitActor){
     uint(a.mp!,'MP');uint(a.maxMp!,'maximum MP');
     if(a.mp!>a.maxMp!)throw new Error('Unsupported MP state');
   }
-  if(a.maxHp===0||a.hp>a.maxHp||a.shownHp>a.maxHp||a.previousHp>a.maxHp)throw new Error('Unsupported HP state');
+  if(a.maxHp===0||(!a.nativeHpReset&&(a.hp>a.maxHp||a.shownHp>a.maxHp||a.previousHp>a.maxHp)))throw new Error('Unsupported HP state');
   // Only clean, active ordinary actors and the flags produced by our subset.
   // Do not treat arbitrary DOS statuses as equivalent to the clean experiment.
   if((a.flags&(0x7fffffe3&~ORIGINAL_STANCE_MASK))!==0)throw new Error('Special actor status not migrated');
@@ -79,12 +82,18 @@ export interface PhysicalPreparation{
 }
 /** @31001/@356AB: normal power and critical choice precede movement.
  * This stage never touches the target or runs damage/evasion. */
+/** 356AB -> 31133 -> 356C5: the enemy's normal attack can
+ * select a CHNA body (phase15) with the serialized bit19 set.
+ * It is still a single-target physical preparation. */
+export function supportsScriptedPhysicalAttack(action:ActionDefinition):boolean{
+ return action.id!==0&&action.animation===15&&action.flags===0x84080000;
+}
 export function preparePhysicalAttack(source:HitActor,action:ActionDefinition,rng:OriginalRandom,counters:HitCounters,
  mode:'direct'|'party'='direct',followers=0,sharedRules=false):PhysicalPreparation{
   validate(source);uint(followers,'follower count',5);
   uint(counters.evadeCounter,'evade counter',255);uint(counters.criticalCounter,'critical counter',255);
   if(source.flags&4||action.id!==source.actionId||action.id===0||
-     action.flags!==0x84000000&&!(sharedRules&&supportsPhysicalStatusHit(action)))
+     action.flags!==0x84000000&&!(sharedRules&&(supportsPhysicalStatusHit(action)||supportsScriptedPhysicalAttack(action))))
     throw new Error('Original physical preparation not supported');
   const s={...source},c={...counters},random=rng.fork(),draws:RandomDraw[]=[],trace:string[]=[];
   const draw=(divisor:number)=>{const d=random.draw(divisor);draws.push(d);return d.remainder;};
@@ -105,7 +114,7 @@ export function preparePhysicalAttack(source:HitActor,action:ActionDefinition,rn
 export function resolvePreparedPhysicalHit(source:HitActor,target:HitActor,action:ActionDefinition,
  rng:OriginalRandom,counters:HitCounters,prepared:Pick<PhysicalPreparation,'power'|'doubled'>,formation?:HitFormation,sharedRules=false):HitResult{
  if(action.id!==source.actionId||action.id===0||
-    action.flags!==0x84000000&&!(sharedRules&&supportsPhysicalStatusHit(action)))
+    action.flags!==0x84000000&&!(sharedRules&&(supportsPhysicalStatusHit(action)||supportsScriptedPhysicalAttack(action))))
    throw new Error('Original physical callback not supported');
  uint(prepared.power,'prepared physical power');
  return resolveHit(source,target,action,rng,counters,'direct',0,formation,sharedRules,prepared);

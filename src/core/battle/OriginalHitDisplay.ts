@@ -18,7 +18,7 @@ export function advanceOriginalHitDisplay<T extends HitActor>(source:T,mode:Orig
  const a={...source};
  if(a.hpDisplayWord===undefined||!(a.flags&8))return a;
  if(!['numbers','bars'].includes(mode)||![a.hp,a.shownHp,a.previousHp,a.maxHp,a.hpDisplayWord,a.flags].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=0xffffffff)||
-    !a.maxHp||[a.hp,a.shownHp,a.previousHp].some(n=>n>a.maxHp))
+    !a.maxHp||!a.nativeHpReset&&[a.hp,a.shownHp,a.previousHp].some(n=>n>a.maxHp))
    throw new Error('Invalid original HP display registers');
  a.hpDisplayWord=(a.hpDisplayWord+0x10000)>>>0;
  const step=a.hpDisplayWord>>>16;

@@ -35,7 +35,7 @@ export function originalActionScript(action:ActionDefinition,sceneChapter:number
 export interface BattleActionActor{
  slot:number;id:number;type:number;position:number;target:number;home:number;
  direction:number;animation:number;variant:number;phaseWord:number;movementWord:number;flags:number;
- hp:number;maxHp:number;frame:AnimationFrame;cursor?:AnimationCursor;
+ hp:number;maxHp:number;nativeHpReset?:true;frame:AnimationFrame;cursor?:AnimationCursor;
  /** 14BF9 and 17179 influence the phase1 arrival GF selector. */
  actionKind:number;actionBits:number;actionWord:number;
  /** Native target-lock reference count 10419. Absent means not seeded. */
@@ -69,6 +69,10 @@ export interface OriginalPartyCarry{
  frames:{phase:19|20|21;from:number;to:number;nextPhase:number;draws:number}[];
 }
 export interface BattleActionState{
+ /** Last actual nonzero callback in this bounded main scan. Never written by 2FC56. */
+ mainDispatch?:import('./OriginalDispatchLatch.js').OriginalMainDispatch;
+ /** Phase5 effect carriers of a timed nested script, separate from numeric action ownership. */
+ interludeEffects?:BattleStatusEffect<string>[];
  partyCarry?:OriginalPartyCarry;
  actors:BattleActionActor[];currentSlot:number;targetSlot:number;
  /** Actual map + five swapped slots + reserved type7 identities.
@@ -155,7 +159,7 @@ export class OriginalBattleActionRuntime{
  private actor(s:BattleActionState,slot=s.currentSlot){
   const a=s.actors.find(x=>x.slot===slot);
   if(!a||!a.id||a.type===3)throw new Error('Native combat slot is not bound');
-  if(![a.position,a.target,a.home,a.phaseWord,a.movementWord,a.flags,a.hp,a.maxHp,a.actionKind,a.actionBits,a.actionWord].every(u32)||!a.maxHp||a.hp>a.maxHp)
+  if(![a.position,a.target,a.home,a.phaseWord,a.movementWord,a.flags,a.hp,a.maxHp,a.actionKind,a.actionBits,a.actionWord].every(u32)||!a.maxHp||!a.nativeHpReset&&a.hp>a.maxHp)
     throw new Error('Invalid original combat actor registers');
   dir(a.direction);offsetToTile(this.grid,a.position);return a;
  }
@@ -297,6 +301,22 @@ export class OriginalBattleActionRuntime{
      c.frames.push({phase:entry as 19|20|21,from,to:a.position,nextPhase:cleanup?0:phase(a),draws:frames.length});
      return {kind:cleanup?'cleanup-required':'advanced',state:s,frames,sounds};
    }catch(error){return {kind:'blocked',state:source,reason:String(error),frames:[],sounds:[]};}
+ }
+ /** CHNA09 @1F343: the high bit introduces a physical slot,
+  * not an ID lookup. @2818A extends only the low byte of each word.
+  * This writes the independent screen bases, not BC39/map position. */
+ screenPosition(source:BattleActionState,args:readonly number[]):BattleActionStep{
+  try{
+    if(!args.length||!args.every(u16))throw new Error('Invalid original screen position words');
+    const explicit=!!(args[0]&0x8000);
+    if(args.length!==(explicit?3:2))throw new Error('Invalid original screen position layout');
+    const slot=explicit?args[0]&0x7fff:source.currentSlot;
+    const s=structuredClone(source),a=s.actors.find(a=>a.slot===slot);
+    if(!a)throw new Error('Original screen position requires bound physical battle slot');
+    const signed=(n:number)=>(n<<24)>>24;
+    a.screenX=signed(args[explicit?1:0]);a.screenY=signed(args[explicit?2:1]);
+    return {kind:'advanced',state:s,frames:[],sounds:[]};
+  }catch(error){return {kind:'blocked',state:source,reason:String(error),frames:[],sounds:[]};}
  }
  /** The two simple CHNA GF instructions used by action scripts.
   * Selector FFFF is current slot only for 1C; other selectors are
@@ -450,7 +470,12 @@ export class OriginalBattleActionRuntime{
   * Global draw/update and MAPW are owned separately. */
  sweepOtherActors(source:BattleActionState):BattleActionStep{
   const excluded=source.dispatchSlot??source.currentSlot;
-  if(!source.actors.some(a=>a.slot===excluded))
+  // 2FC7E compares a physical offset even after the row is released.
+  const row=source.liveSlots?.find(r=>r.slot===excluded);
+  const inactive=source.dispatchSlot!==undefined&&row&&
+    (row.type===3||row.entryFlags!==undefined&&!(row.entryFlags&0x80000000)||
+      row.owner==='effect'&&row.type===7&&source.interludeEffects?.some(e=>e.poolSlot===row.effectPoolSlot));
+  if(!source.actors.some(a=>a.slot===excluded)&&!inactive)
     return {kind:'blocked',state:source,reason:'Native 8B2A dispatch slot not bound',frames:[],sounds:[]};
   return this.sweepAnimationBank(source,excluded,false);
  }
@@ -642,6 +667,75 @@ export class OriginalBattleActionRuntime{
   clearOrdinaryReturnRegisters(a);
   a.direction=dir(enemyDirection);setOriginalBattleVariant(a,2);return a;
  }
+  /** 20C7F/20CF2 for a frozen ordinary combat row. This owner
+   * handles only a fresh absolute path (no pre-existing F479 alias),
+   * zero GF tile displacement, and the already decoded battle grid.
+   * Direct fallback is a native placement, not a walked route.
+   */
+  interludePath(source:BattleActionState,slot:number,operation:'search'|'step',target?:number):BattleActionStep{
+    return this.explicitBattlePath(source,slot,operation,target,'frozen');
+  }
+  /** Result CHNA runs after 2FA10 (cleared saved GF/target locks)
+   * but before 2FAE9/34587 restore. It still owns the live enemy
+   * geometry; unlike a timed callback it has no freeze-bit requirement.
+   * The settled battle session is the authority for this entry. */
+  resultPath(source:BattleActionState,slot:number,operation:'search'|'step',target?:number):BattleActionStep{
+    return this.explicitBattlePath(source,slot,operation,target,'result');
+  }
+  private explicitBattlePath(source:BattleActionState,slot:number,operation:'search'|'step',target:number|undefined,owner:'frozen'|'result'):BattleActionStep{
+    try{
+      const s=structuredClone(source),a=this.actor(s,slot),frames:AnimationFrame[]=[],sounds:AnimationSound[]=[];
+      if(!s.pathPool||!s.screenOrigin||a.slot<5||phase(a)!==0||owner==='frozen'&&!(a.flags&0x04000000)||
+         a.targetLocks||a.flags&0x10200000||a.frame.tileOffsetX||a.frame.tileOffsetY||
+         a.screenX===undefined||a.screenY===undefined)
+        throw new Error('Original '+owner+' path requires an unlocked ordinary enemy and shared path bank');
+      const draw=()=>{
+        this.draw(s,a,frames,sounds);
+        if(a.frame.tileOffsetX||a.frame.tileOffsetY||phase(a)!==0)
+          throw new Error('Original interlude GF path displacement or phase not owned');
+      };
+      const place=(offset:number)=>{
+        const screen=this.screenBase(offset,s.screenOrigin!);
+        a.position=offset;a.screenX=screen.x;a.screenY=screen.y;draw();
+      };
+      const arrive=()=>{
+        place(a.target);delete a.cursor;draw();
+      };
+      if(operation==='search'){
+        if(target===undefined||!u32(target)||a.pathSlot!==undefined)
+          throw new Error('Original interlude path needs fresh absolute target');
+        offsetToTile(this.grid,target);
+        // 1F833 clears target/behavior PC before the free-slot prescan.
+        a.target=0;a.pathPcDelta=0;
+        const index=originalPoolFree(s.pathPool);
+        if(index===undefined)place(target);
+        else{
+          a.target=target;a.pathPcDelta=4;
+          const path=planOriginalMarkedPath(this.grid,a.position,target,0,0,true,{zeroFootprintPass:true});
+          writeOriginalPathBuffer(s.pathPool,index,path.rawBytes);
+          if(path.path)a.pathSlot=index;else place(target);
+        }
+      }else{
+        if(target!==undefined)throw new Error('Original interlude path step has no operand target');
+        if(a.position===a.target||a.pathSlot===undefined)arrive();
+        else for(let i=0;i<500;i++){
+          const step=readOriginalPathStep(s.pathPool,a.pathSlot,this.grid,a.position);
+          if(step.kind==='end'){
+            freeOriginalPathBuffer(s.pathPool,a.pathSlot);delete a.pathSlot;arrive();break;
+          }
+          const from=offsetToTile(this.grid,a.position),to=offsetToTile(this.grid,step.offset);
+          a.position=step.offset;a.direction=step.direction;
+          a.screenX=(a.screenX+(to.x-from.x)*8)|0;a.screenY=(a.screenY+(to.y-from.y)*8)|0;
+          a.pathPcDelta=((a.pathPcDelta??0)-2)>>>0;
+          commitOriginalPathStep(s.pathPool,a.pathSlot,step);draw();
+          const x=a.screenX>>>0;
+          if(x>0xffffffb0||x<=400)break;
+          if(i===499)throw new Error('Original interlude offscreen path budget exceeded');
+        }
+      }
+      return {kind:'advanced',state:s,frames,sounds};
+    }catch(error){return {kind:'blocked',state:source,reason:String(error),frames:[],sounds:[]};}
+  }
  /** 31C75 phase-zero branch calls 31E71 before the global frame
   * pair. Share the gated GF interpreter with 2FC56, but do not
   * mistake an unimplemented nonzero phase for idle. */
@@ -658,19 +752,20 @@ export class OriginalBattleActionRuntime{
   try{
     let s=structuredClone(source);
     const frames:AnimationFrame[]=[],sounds:AnimationSound[]=[],slots=s.actors.map(a=>a.slot).sort((a,b)=>a-b);
-    if(idleOnly){delete s.delayFrames;delete s.exitFrames;}
+    if(idleOnly){delete s.delayFrames;delete s.exitFrames;delete s.mainDispatch;}
     if(new Set(slots).size!==slots.length)throw new Error('Duplicate native battle slots');
     for(const slot of slots){
       const a=s.actors.find(a=>a.slot===slot)!;
       if(a.slot===excluded||!(a.flags&0x80000000)||a.type===3)continue;
       this.actor(s,a.slot);
-      if(idleOnly&&phase(a)===10){
-        (s.exitFrames??=[]).push(this.stepExitPath(s,a,frames,sounds));
+       if(idleOnly&&phase(a)===10){
+         s.mainDispatch={slot,phase:10};
+         (s.exitFrames??=[]).push(this.stepExitPath(s,a,frames,sounds));
         afterSlot?.(s,slot);continue;
       }
       const delayed=idleOnly&&phase(a)===16?delays.find(d=>d.slot===a.slot):undefined;
       if(idleOnly&&phase(a)!==0&&!delayed)throw new Error('Original nonzero phase requires full dispatcher');
-      if(delayed)a.direction=dir(s.partyDirection);
+      if(delayed){s.mainDispatch={slot,phase:16};a.direction=dir(s.partyDirection);}
       if(phase(a)===18)a.flags=(a.flags&0xbfffffff)>>>0;
       const q=battleAnimationGate(a.phaseWord);a.phaseWord=q.word;
       if(q.ready){

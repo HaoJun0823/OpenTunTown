@@ -1,3 +1,4 @@
+import {originalFieldRowStarts} from './OriginalEdgeFootprint.js';
 import type {SceneCatalog,SceneEntry} from './SceneCatalog.js';
 import type {TileGrid} from '../graphics/MapGraphics.js';
 
@@ -30,7 +31,9 @@ export function readSceneTriggers(catalog:SceneCatalog,entry:SceneEntry,grid:Til
       return {x:start?Math.ceil(x):Math.floor(x),y:Math.floor(delta/row)};
     };
     const a=endpoint(r.startOffset,true),b=endpoint(r.endOffset,false);
-    if(a.x>b.x||a.y>b.y)throw new Error(`Reversed trigger rectangle ${index}`);
+    // @152A1/152AD/152C9/152D5 compare inclusive bounds without
+    // normalization. Reversed or sub-cell-empty rows can never
+    // match; keep their original row index and bounds unchanged.
     return {index,left:a.x,top:a.y,right:b.x,bottom:b.y,word:r.word,action:classifyTrigger(r.word)};
   });
 }
@@ -48,11 +51,10 @@ export function enteredTriggers(regions:readonly TriggerRegion[],from:{x:number;
  * bit28 cell, not the anchor, to @1525C. Call only after the complete
  * candidate footprint has passed collision checks. */
 export function firstRegionCell(grid:TileGrid,x:number,y:number,width:number,height:number):{x:number;y:number;offset:number}|undefined{
-  if(![x,y,width,height].every(Number.isSafeInteger)||width<1||height<1||
-    x<0||y<0||x+width>grid.width||y+height>grid.height)
-    throw new Error('Invalid original region footprint');
-  for(let yy=y;yy<y+height;yy++)for(let xx=x;xx<x+width;xx++){
-    const i=yy*grid.width+xx;
-    if(grid.cells[i]&0x10000000)return {x:xx,y:yy,offset:grid.dataOffset+4*i};
+  const rows=originalFieldRowStarts(grid,x,y,width,height);
+  if(!rows)throw new Error('Invalid original region footprint');
+  for(const start of rows)for(let dx=0;dx<width;dx++){
+    const i=start+dx;
+    if(grid.cells[i]&0x10000000)return {x:i%grid.width,y:Math.floor(i/grid.width),offset:grid.dataOffset+4*i};
   }
 }

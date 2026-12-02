@@ -15,7 +15,7 @@ import {applyOriginalHitReaction,originalAnimationWord} from '../src/core/battle
 import {planOriginalBattleReturn,planOriginalPartyReaction} from '../src/core/battle/OriginalBattleReturn.js';
 import {writeOriginalPathBuffer,originalPoolBusy} from '../src/core/scene/OriginalPathPool.js';
 import {resolveStockHitSequence} from '../src/core/battle/StockHitSequence.js';
-import {iterateOriginalStock,executeOriginalStock,executePhase15Stock,nativeCombatSlot,numericHitProfile,rebindOriginalIdleActor,type Phase15StockContext} from '../src/core/battle/Phase15Stock.js';
+import {iterateOriginalStock,executeOriginalStock,executePhase15Stock,originalPhase11TargetReset,nativeCombatSlot,numericHitProfile,rebindOriginalIdleActor,type Phase15StockContext} from '../src/core/battle/Phase15Stock.js';
 import type {RuntimeActor} from '../src/core/battle/BattleRuntime.js';
 import {originalCombatSlots,combatSlotMatches,syncOriginalEffectSlots} from '../src/core/battle/OriginalCombatSlots.js';
 const frame:AnimationFrame={spriteId:1,frameIndex:0,frameWord:0,flipX:false,offsetX:0,offsetY:0,tileOffsetX:0,tileOffsetY:0,footprintWidth:1,footprintHeight:1};
@@ -108,6 +108,41 @@ describe('Original native phase15 action/GF interpreter',()=>{
    expect(next.kind).toBe('battle-action');if(next.kind!=='battle-action')throw Error();
    expect(next.request).toBe('frame-required');expect(owned.snapshot.actors[0].phaseWord>>>16).toBe(3);
    expect(owned.advance().kind).toBe('end');expect(hits).toBe(1);expect(frames).toBe(1);
+ });
+ it('publishes MAPW register writes to the next CHNA instruction without touching numeric RNG',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([1,0x444f,0xffff]),grid,()=>{});
+   const s=seed(),initial=createScriptState(),seen:number[]=[];
+   const m=new BattleActionScriptSession(rt,action(),chapters([0x1a,0,7,0x5c,0x18,0,0x5c,end]),s,initial,4,2,10,
+     {frame:(state,script)=>{
+       seen.push(script.variables[0]);
+       const variables=script.variables.slice();variables[0]+=2;
+       return {state,frames:[],sounds:[],registers:{flags:[42],variables}};
+     }});
+   expect(m.run().kind).toBe('battle-action');expect(m.advance().kind).toBe('battle-action');
+   expect(m.scriptSnapshot.variables[0]).toBe(10);
+   expect(m.advance().kind).toBe('end');expect(seen).toEqual([7,10]);
+   expect(m.scriptSnapshot.variables[0]).toBe(12);expect(m.scriptSnapshot.flags).toEqual([42]);
+   expect(initial.flags).toEqual([]);expect(initial.variables[0]).toBe(0);
+ });
+ it('keeps synchronized registers across repeated boundaries of one suspended action instruction',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([1,0x444f,0xffff]),grid,()=>{});
+   const s=seed(),initial=createScriptState(),seen:number[]=[];
+   const m=new BattleActionScriptSession(rt,action(),chapters([0x62,16,0x18,0,end]),s,initial,4,2,10,
+     {frame:(state,script)=>{
+       seen.push(script.variables[0]);const variables=script.variables.slice();variables[0]++;
+       return {state,frames:[],sounds:[],registers:{flags:[17],variables}};
+     }});
+   let e=m.run();for(let i=0;e.kind==='battle-action'&&i<30;i++)e=m.advance();
+   expect(e.kind).toBe('end');expect(seen.length>1).toBe(true);
+   expect(seen).toEqual(seen.map((_,i)=>i));expect(m.scriptSnapshot.variables[0]).toBe(seen.length+1);
+   expect(m.scriptSnapshot.flags).toEqual([17]);expect(s.actors[0].position).toBe(at(5,4));
+ });
+ it('rejects malformed register publication before accepting the action cursor',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([1,0x444f,0xffff]),grid,()=>{});
+   const m=new BattleActionScriptSession(rt,action(),chapters([0x5c,end]),seed(),createScriptState(),4,2,10,
+     {frame:(state,script)=>({state,frames:[],sounds:[],registers:{flags:[1600],variables:script.variables}})});
+   const e=m.run(),before=m.snapshot;expect(()=>m.advance()).toThrow();
+   expect(m.event).toBe(e);expect(m.snapshot).toEqual(before);expect(m.scriptSnapshot.flags).toEqual([]);
  });
  it('requires the special/target-lock cleanup owner rather than fabricating phase0',()=>{
    const rt=new OriginalBattleActionRuntime(catalog([1,0x444f,0xffff]),grid,()=>{});
@@ -237,6 +272,24 @@ describe('Native phase15 callback consumers',()=>{
 });
 
 describe('Native combat presentation registers',()=>{
+ it('09 uses current or explicit physical slots and sign extends only the low byte',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([1,0x444f,0xffff]),grid,()=>{}),s=seed();
+   s.actors[0].screenX=17;s.actors[0].screenY=29;s.actors[1].screenX=99;s.actors[1].screenY=44;
+   const m=new BattleActionScriptSession(rt,stockAction(),chapters([9,0x127f,0xab80,9,0x8006,0xffff,0x1212,end]),s,createScriptState(),4,2,10);
+   expect(m.run().kind).toBe('end');const next=m.snapshot;
+   expect(next.actors.map(a=>[a.screenX,a.screenY])).toEqual([[127,-128],[-1,18]]);
+   expect(next.actors.map(a=>a.position)).toEqual(s.actors.map(a=>a.position));
+   expect(s.actors.map(a=>[a.screenX,a.screenY])).toEqual([[17,29],[99,44]]);
+   expect(m.presentation).toEqual({frames:[],sounds:[]});
+ });
+ it('09 refuses unbound physical slots and malformed words; an entity ID is not a slot',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([1,0x444f,0xffff]),grid,()=>{}),s=seed();
+   for(const args of [[0x8007,0,0],[0x8006,1],[0x8006,1,65536],[1,2,3],[]]){
+     const q=rt.screenPosition(s,args);expect(q.kind).toBe('blocked');expect(q.state).toBe(s);
+   }
+   const q=rt.screenPosition(s,[0x0080,0x12ff]);expect(q.kind).toBe('advanced');expect(q.state.actors[0].screenX).toBe(-128);expect(q.state.actors[0].screenY).toBe(-1);
+ });
+
  it('copies or clears linked screen bases without moving the map anchor',()=>{
    const rt=new OriginalBattleActionRuntime(catalog([1,0x0101,0,0,0xf3,1,0xf2,0,0xffff]),grid,()=>{});
    const s=seed();s.actors[0].screenX=17;s.actors[0].screenY=29;s.actors[1].screenX=99;s.actors[1].screenY=44;
@@ -274,6 +327,14 @@ function bridgeFixture(words:number[]){
  return {s,r,roster,context};
 }
 describe('Formal native phase15 stock bridge',()=>{
+ it('restores the phase15 calling slot screen bases, not the explicitly written other slot',()=>{
+   const {s,r,roster,context}=bridgeFixture([9,0x00f0,0x0030,9,0x8006,0x0070,0x00e0,0x5b,0x5c,end]);
+   const q=executePhase15Stock(context,r,roster[0],roster[1],roster,new OriginalRandom(stream),s.numeric!.counters,false);
+   const actors=q.execution.state.actors;
+   expect(actors.map(a=>[a.screenX,a.screenY])).toEqual([[12,34],[112,-32]]);
+   expect(actors.map(a=>a.position)).toEqual(s.actors.map(a=>a.position));
+ });
+
  it('runs one FA hit and strips temporary live slot identity from numeric commit results',()=>{
    const {s,r,roster,context}=bridgeFixture([0x5b,0x5c,end]),before=structuredClone(roster);
    const q=executePhase15Stock(context,r,roster[0],roster[1],roster,new OriginalRandom(stream),s.numeric!.counters,false);
@@ -286,7 +347,21 @@ describe('Formal native phase15 stock bridge',()=>{
    expect(q.execution.state.actors[0].variant).toBe(2);expect(q.execution.state.actors[0].cursor).toBe(undefined);
    expect(q.execution.state.actors[0].screenX).toBe(12);expect(roster).toEqual(before);
  });
- it('refuses missing explicit GF target and leaves numeric roster/RNG unchanged',()=>{
+ it('completes a native zero-power script without fabricating a hit or consuming hit RNG',()=>{
+    const {s,r,roster,context}=bridgeFixture([0x5b,0x5c,end]),before=structuredClone(roster),random=new OriginalRandom(stream);
+    // Native phase15 uses the real GF body and effect-bank commit.
+    const ctx={...context,continuousFrames:true as const,seed:(a:RuntimeActor)=>({...context.seed(a),phaseWord:0,targetLocks:0})};
+    const bank={effects:[],tick:0,base:()=>({gaugeRate:8,attack:8,evadeWord:0})};
+    const q=executePhase15Stock(ctx,{...r,basePower:0},roster[1],roster[0],roster,random,s.numeric!.counters,false,bank);
+    expect(q.hits).toEqual([]);expect(q.execution.state.numeric!.hits).toEqual([]);
+    expect(q.random.cursor).toBe(0);expect(q.counters).toEqual(s.numeric!.counters);
+    expect(q.effectCommit!.profiles.map(p=>[p.actor.hp,p.actor.maxHp])).toEqual(roster.map(a=>[a.hp,a.maxHp]));
+    expect(q.execution.state.actors.find(a=>a.slot===6)!.phaseWord>>>16).toBe(0);
+    expect(q.execution.state.actors.find(a=>a.slot===2)!.targetLocks).toBe(0);
+    expect(roster).toEqual(before);expect(random.cursor).toBe(0);
+    expect(()=>executePhase15Stock(context,{...r,basePower:0},roster[1],roster[0],roster,random,s.numeric!.counters,false,bank)).toThrow();
+  });
+  it('refuses missing explicit GF target and leaves numeric roster/RNG unchanged',()=>{
    const {s,r,roster,context}=bridgeFixture([0x1c,12345,1,0x5b,end]),before=structuredClone(roster),random=new OriginalRandom(stream);
    expect(()=>executePhase15Stock(context,r,roster[0],roster[1],roster,random,s.numeric!.counters,false)).toThrow();
    expect(roster).toEqual(before);expect(random.cursor).toBe(0);
@@ -367,7 +442,7 @@ describe('Shared original stock flag and effect-pool semantics',()=>{
    const q=new OriginalBattleActionOwner(rt,{...stockAction(),flags:0xa00a0000,field10:3},rng).hit(s);
    expect(q.numeric!.hits[0].result.status).toEqual({kind:'gauge-reduce',selector:3,roll:1,before:800,after:100});
    expect(q.numeric!.profiles[1].actor.gauge).toBe(100);expect(q.actors[0].phaseWord>>>16).toBe(0);
-   expect(q.numeric!.effectPool.effects.length).toBe(0);expect(q.numeric!.effectPool.events.length).toBe(0);
+   expect(q.numeric!.effectPool!.effects.length).toBe(0);expect(q.numeric!.effectPool!.events.length).toBe(0);
    expect(s.numeric!.profiles[1].actor.gauge).toBe(800);
  });
 });
@@ -443,6 +518,51 @@ describe('Original phase11 temporary effect transaction',()=>{
    expect(q.execution.state.actors.some(a=>a.slot===8)).toBe(false);
    expect(q.effectCommit!.profiles.some(a=>a.key==='')).toBe(false);expect(roster).toEqual(before);
  });
+ it('binds the temporary numeric carrier after pending caster HP commits during a consumable approach',()=>{
+   const {s,r,roster,lead,enemy,ctx}=fixture(body);
+   lead.flags=(lead.flags|8)>>>0;lead.shownHp=12;lead.hpDisplayWord=9<<16;
+   s.actors[0].flags=(s.actors[0].flags|8)>>>0;
+   const before=structuredClone(roster);
+   const q=executeOriginalStock({...ctx,continuousFrames:true,nativeHitDisplay:'numbers',
+     seed:a=>({...ctx.seed(a),phaseWord:0,targetLocks:0,savedAnimation:0})},r,lead,enemy,roster,
+     new OriginalRandom(stream),s.numeric!.counters,false,
+     {effects:[],tick:3,base:()=>({gaugeRate:8,attack:8,evadeWord:0})},undefined,331);
+   expect(q.execution.temporary?.released).toBe(true);
+   expect(q.execution.carry?.stage).toBe('done');
+   expect(q.execution.state.hitDisplayFrames?.some(x=>x.slot===2&&x.hpBefore===20&&x.hpAfter===12)).toBe(true);
+   expect(q.source.hp).toBe(12);expect(q.hits.length).toBe(1);
+   expect(q.hits[0].result.source.hp).toBe(12);
+   expect(q.execution.state.numeric!.profiles.some(x=>x.slot===8)).toBe(false);
+   expect(roster).toEqual(before);
+ });
+ it('applies the two exact native impact/target resets before the first GF frame, preserving independent HP columns',()=>{
+   for(const [impact,id,clearStock] of [[1455,560,true],[1359,364,false],[1455,364,false]] as const){
+     const {s,r,roster,lead,enemy,ctx}=fixture(body);
+     enemy.entityId=id;enemy.hp=enemy.maxHp=enemy.shownHp=enemy.previousHp=100;
+     enemy.effectMask=0x80000000;enemy.stocks=Array.from({length:7},()=>({itemId:127,count:2}));
+     s.actors[1].id=id;s.actors[1].hp=s.actors[1].maxHp=100;ctx.records[6].field00=id;
+     const prior=structuredClone(roster),q=executeOriginalStock(ctx,{...r,field0e:impact,basePower:1},lead,enemy,roster,new OriginalRandom(stream),s.numeric!.counters,false,
+       {effects:[],tick:3,base:()=>({gaugeRate:8,attack:8,evadeWord:0})});
+     const hit=q.hits[0].result.target,commit=q.effectCommit!.profiles.find(x=>x.key==='E0')!;
+     const expected=originalPhase11TargetReset(impact,id);
+     expect(hit.maxHp).toBe(expected?5:100);expect(hit.hp).toBe(expected?5:100);
+     expect(hit.effectMask).toBe(clearStock?0:0x80000000);
+     expect(commit.clearStockIndex3).toBe(clearStock?true:undefined);
+     expect(commit.actor.nativeHpReset).toBe(expected?true:undefined);
+     expect(roster).toEqual(prior);
+   }
+ });
+ it('keeps the pending native HP above the new cap when 32239 commits it',()=>{
+   const {s,r,roster,lead,enemy,ctx}=fixture(body);
+   enemy.entityId=560;enemy.hp=enemy.maxHp=enemy.previousHp=100;enemy.shownHp=80;enemy.flags|=8;
+   enemy.hpDisplayWord=0;enemy.effectMask=0x80000000;enemy.stocks=Array.from({length:7},()=>({itemId:127,count:2}));
+   s.actors[1].id=560;s.actors[1].hp=s.actors[1].maxHp=100;s.actors[1].flags|=8;ctx.records[6].field00=560;
+   const q=executeOriginalStock(ctx,{...r,field0e:1455,basePower:1},lead,enemy,roster,new OriginalRandom(stream),s.numeric!.counters,false,
+     {effects:[],tick:3,base:()=>({gaugeRate:8,attack:8,evadeWord:0})});
+   expect(q.hits[0].result.target.hp).toBe(80);expect(q.hits[0].result.target.maxHp).toBe(5);
+   expect(q.hits[0].result.target.nativeHpReset).toBe(true);
+   expect(enemy.hp).toBe(100);expect(enemy.stocks[3]).toEqual({itemId:127,count:2});
+ });
  it('suspends the original temporary actor at each owned frame without committing source registers',()=>{
    const {s,r,roster,lead,enemy,ctx}=fixture(body),prior=structuredClone(roster),rng=new OriginalRandom(stream);
    let globals=0;
@@ -516,6 +636,13 @@ describe('Original action ordinary combat type commit',()=>{
    const q=executePhase15Stock(ctx,r,lead,enemy,[...party,enemy],new OriginalRandom(stream),s.numeric!.counters,false,bank);
    expect(q.effectCommit!.profiles.find(p=>p.key==='P2')?.entityType).toBe(0);
    expect(lead.entityType).toBe(17);
+   const presented={...lead,entityType:2};
+   const q2=executePhase15Stock(ctx,r,presented,enemy,party.map(a=>a.key==='P2'?presented:a).concat(enemy),
+     new OriginalRandom(stream),s.numeric!.counters,false,bank);
+   expect(q2.effectCommit!.profiles.find(p=>p.key==='P2')?.entityType).toBe(0);
+   expect(presented.entityType).toBe(2);
+   expect(()=>executePhase15Stock({...ctx,chapters:chapters([0x15,0x8000,0x8008,1,2,0x5b,end])},r,lead,enemy,[...party,enemy],
+     new OriginalRandom(stream),s.numeric!.counters,false,bank)).toThrow();
    expect(()=>executePhase15Stock({...ctx,chapters:chapters([0x15,0x8000,0x8008,1,7,0x5b,end])},r,lead,enemy,[...party,enemy],
      new OriginalRandom(stream),s.numeric!.counters,false,bank)).toThrow();
  });
@@ -537,6 +664,18 @@ describe('Original physical phase1/2/3 transaction',()=>{
    expect(q.counters).toEqual(ordinary.counters);expect(q.nextCursor).toBe(ordinary.nextCursor);
    expect([...prep.random,...q.random]).toEqual(ordinary.random);
    expect(q.doubled).toBe(true);
+ });
+ it('prepares a serialized scripted normal attack with native attack power and no party critical draw',()=>{
+   const s=numericSeed(),source={...s.numeric!.profiles[0].actor,actionId:77},target=s.numeric!.profiles[1].actor;
+   const action={...physicalAction,id:77,animation:15,flags:0x84080000},random=new OriginalRandom(stream);
+   const prep=preparePhysicalAttack(source,action,random,s.numeric!.counters,'direct',0,true);
+   expect(prep.power).toBe(source.attack);expect(prep.random).toEqual([]);
+   const q=resolvePreparedPhysicalHit(prep.source,target,action,random,prep.counters,prep,undefined,true);
+   const baseline=resolvePhysicalHit(source,target,{...physicalAction,id:77},random,s.numeric!.counters,'direct',0,undefined,true);
+   expect(q.amount).toBe(baseline.amount);expect(q.target).toEqual(baseline.target);expect(q.random).toEqual(baseline.random);
+   expect(()=>preparePhysicalAttack(source,action,random,s.numeric!.counters)).toThrow();
+   expect(()=>resolvePhysicalHit(source,target,action,random,s.numeric!.counters,'direct',0,undefined,true)).toThrow();
+   expect(()=>preparePhysicalAttack(source,{...action,flags:0x94080000},random,s.numeric!.counters,'direct',0,true)).toThrow();
  });
  it('uses the target footprint and the original special action-word displacement',()=>{
    const s=numericSeed(),rt=new OriginalBattleActionRuntime(catalog([1,0x444f,0xffff]),grid,()=>{});
@@ -562,6 +701,18 @@ describe('Original physical phase1/2/3 transaction',()=>{
    expect(q.random.cursor>q.hits[0].result.nextCursor).toBe(true);
    expect([lead,enemy]).toEqual(before);
  });
+ it('commits ordered MAPW globals for a physical action with no CHNA body',()=>{
+   const {s,roster,context}=bridgeFixture([end]),lead={...roster[0],actionId:1},enemy=roster[1];
+   let frames=0;const initial=structuredClone(context.script);
+   const q=executeOriginalStock({...context,includePhysical:true,mapFrame:(cursor,script)=>{
+     expect(script.variables[0]).toBe(frames);frames++;
+     const variables=script.variables.slice();variables[0]=frames;
+     return {cursor,flags:[42],variables};
+   }},physicalAction,lead,enemy,[lead,enemy],new OriginalRandom(stream),s.numeric!.counters,false,
+     {effects:[],tick:0,base:()=>({gaugeRate:8,attack:8,evadeWord:0})});
+   expect(frames).toBe(q.execution.callbacks);expect(q.execution.script.variables[0]).toBe(frames);
+   expect(q.execution.script.flags).toEqual([42]);expect(context.script).toEqual(initial);
+ });
  it('stops atomically if the original attack GF never emits FA',()=>{
    const {s,roster,context}=bridgeFixture([end]),lead={...roster[0],actionId:1},enemy=roster[1],rng=new OriginalRandom(stream);
    const ctx={...context,includePhysical:true,runtime:new OriginalBattleActionRuntime(catalog([1,0x444f,0xffff]),grid,()=>{})};
@@ -583,11 +734,22 @@ describe('Original physical phase1/2/3 transaction',()=>{
 });
 
 describe('Continuous original idle GF bank',()=>{
+ it('accepts a known released physical dispatch row without synthesizing a live actor',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([1,0x444f,2,0x444f,0xffff]),grid,()=>{});
+   const s=seed();s.actors.forEach(a=>a.phaseWord=0);
+   s.dispatchSlot=9;s.liveSlots=[{slot:9,type:3,owner:'effect',entryFlags:0x80080004,effectPoolSlot:0}];
+   const q=rt.sweepOtherActors(s);
+   expect(q.kind).toBe('advanced');expect(q.frames.length).toBe(2);
+   expect(q.state.actors.length).toBe(2);expect(q.state.dispatchSlot).toBe(9);
+   expect(rt.sweepOtherActors({...s,dispatchSlot:10}).kind).toBe('blocked');
+   expect(rt.sweepOtherActors({...s,dispatchSlot:undefined,currentSlot:9}).kind).toBe('blocked');
+ });
  it('advances both live slots on their own AL/AH gate without a dispatch exclusion',()=>{
    const rt=new OriginalBattleActionRuntime(catalog([1,0x444f,2,0x444f,0xffff]),grid,()=>{});
    const s=seed();s.actors[0].phaseWord=0x0102;s.actors[1].phaseWord=2;
    const q=rt.idleFrame(s);expect(q.kind).toBe('advanced');expect(q.frames.length).toBe(1);
-   expect(q.state.actors[0].phaseWord).toBe(2);expect(q.state.actors[0].cursor).toBe(undefined);
+   expect(q.state.mainDispatch).toBe(undefined);
+    expect(q.state.actors[0].phaseWord).toBe(2);expect(q.state.actors[0].cursor).toBe(undefined);
    expect(q.state.actors[1].cursor?.steps).toBe(1);expect(q.state.actors[1].phaseWord).toBe(0x0202);
    const r=rt.idleFrame(q.state);expect(r.kind).toBe('advanced');expect(r.frames.length).toBe(1);
    expect(r.state.actors[0].cursor?.steps).toBe(1);expect(r.state.actors[1].cursor).toEqual(q.state.actors[1].cursor);
@@ -679,10 +841,14 @@ describe('Native phase16 and 30D6F return guards',()=>{
    expect(q.state.actors[1].phaseWord).toBe(0x100102);
    const prior=q.state,other=rt.sweepOtherActors(prior);
    expect(other.kind).toBe('advanced');expect(other.state.delayFrames).toEqual(prior.delayFrames);
+    expect(prior.mainDispatch).toEqual({slot:6,phase:16});
+    expect(other.state.mainDispatch).toEqual(prior.mainDispatch);
    expect(other.state.actors[1].phaseWord>>>16).toBe(16);
    const end=rt.idleFrame(q.state,[{slot:6,remaining:1}]);
    expect(end.kind).toBe('advanced');expect(end.state.delayFrames).toEqual([{slot:6,before:1,after:0}]);
-   expect(end.state.actors[1].variant).toBe(2);expect(end.state.actors[1].phaseWord).toBe(2);
+   expect(end.state.mainDispatch).toEqual({slot:6,phase:16});
+    expect(end.state.actors[1].variant).toBe(2);expect(end.state.actors[1].phaseWord).toBe(2);
+    expect(rt.idleFrame(end.state).state.mainDispatch).toBe(undefined);
    expect(end.state.actors[1].direction).toBe(4);expect(end.state.actors[1].cursor).toBe(undefined);
    expect(rt.idleFrame(s).kind).toBe('blocked');expect(rt.idleFrame(s,[{slot:6,remaining:0}]).kind).toBe('blocked');
  });
@@ -762,6 +928,76 @@ describe('Shared original phase10 exit buffers',()=>{
    const stop=rt.idleFrame(bad);expect(stop.kind).toBe('blocked');expect(stop.state).toBe(bad);
    expect(stop.frames).toEqual([]);expect(bad.pathPool![0]?.cursor).toBe(0);
    expect(bad.actors[1].position).toBe(at(15,4));
+ });
+});
+
+
+describe('Original nested CHNA combat paths',()=>{
+ const make=()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([1,0x444f,2,0x444f,0xffff]),grid,()=>{});
+   const s=seed();s.pathPool={};s.screenOrigin={x:0,y:0};
+   s.actors.forEach(a=>{a.phaseWord=0;a.targetLocks=0;a.flags=0x84000000;
+     const screen=rt.screenBase(a.position,s.screenOrigin!);a.screenX=screen.x;a.screenY=screen.y;});
+   return {rt,s};
+ };
+ it('allocates the first free raw buffer, walks one grouped step, and preserves the arrival FF until explicitly consumed',()=>{
+   const {rt,s}=make();writeOriginalPathBuffer(s.pathPool!,0,[4,255]);
+   let q=rt.interludePath(s,6,'search',at(17,4));
+   expect(q.kind).toBe('advanced');expect(q.state.actors[1].pathSlot).toBe(1);
+   expect(q.state.actors[1].pathPcDelta).toBe(4);
+   expect(q.state.actors[1].position).toBe(at(15,4));expect(originalPoolBusy(s.pathPool!)).toEqual([0]);
+   q=rt.interludePath(q.state,6,'step');expect(q.kind).toBe('advanced');
+   expect(q.state.actors[1].position).toBe(at(16,4));expect(q.state.actors[1].screenX).toBe(128);
+   q=rt.interludePath(q.state,6,'step');
+   expect(q.state.actors[1].position).toBe(at(17,4));expect(q.state.actors[1].pathSlot).toBe(1);
+   expect(q.state.actors[1].pathPcDelta).toBe(0);
+   expect(q.state.pathPool![1]!.bytes![q.state.pathPool![1]!.cursor]).toBe(255);
+   // An explicit 53 after arrival takes the native direct-refresh path:
+   // it does not consume FF or allocate a replacement.
+   const arrived=rt.interludePath(q.state,6,'step');expect(arrived.kind).toBe('advanced');
+   expect(arrived.frames.length).toBe(2);expect(arrived.state.pathPool).toEqual(q.state.pathPool);
+   expect(arrived.state.actors[1].type).toBe(0);
+   expect(arrived.state.frameUpdates).toBe(undefined);
+ });
+ it('preserves the native full-pool placement and zero target instead of borrowing a lease',()=>{
+   const {rt,s}=make();for(let i=0;i<40;i++)writeOriginalPathBuffer(s.pathPool!,i,[255]);
+   const q=rt.interludePath(s,6,'search',at(17,4));expect(q.kind).toBe('advanced');
+   expect(q.state.actors[1].position).toBe(at(17,4));expect(q.state.actors[1].target).toBe(0);
+   expect(q.state.actors[1].pathPcDelta).toBe(0);expect(q.state.pathPool).toEqual(s.pathPool);
+ });
+ it('executes a settled defeated enemy path without inventing an interlude freeze',()=>{
+   const {rt,s}=make();s.actors[1].flags=0x80000004;s.actors[1].hp=0;
+   const original=structuredClone(s);
+   expect(rt.interludePath(s,6,'search',at(17,4)).kind).toBe('blocked');
+   let q=rt.resultPath(s,6,'search',at(17,4));expect(q.kind).toBe('advanced');
+   expect(q.state.actors[1].pathSlot).toBe(0);
+   q=rt.resultPath(q.state,6,'step');expect(q.kind).toBe('advanced');
+   expect(q.state.actors[1].position).toBe(at(16,4));
+   q=rt.resultPath(q.state,6,'step');expect(q.kind).toBe('advanced');
+   expect(q.state.actors[1].position).toBe(at(17,4));
+   expect(q.state.actors[1].hp).toBe(0);
+   expect(q.state.actors[1].flags&0x04000000).toBe(0);
+   expect(q.state.frameUpdates).toBe(undefined);
+   expect(s).toEqual(original);
+ });
+ it('keeps locked, nonzero-phase and invalid result paths atomic',()=>{
+   const {rt,s}=make();s.actors[1].flags=0x80000004;s.actors[1].hp=0;
+   for(const change of [{targetLocks:1},{phaseWord:0x10000},{flags:0x90000004}]){
+     const input=structuredClone(s);Object.assign(input.actors[1],change);const prior=structuredClone(input);
+     const q=rt.resultPath(input,6,'search',at(17,4));expect(q.kind).toBe('blocked');expect(input).toEqual(prior);
+   }
+   const prior=structuredClone(s);
+   expect(rt.resultPath(s,6,'search',-1).kind).toBe('blocked');expect(s).toEqual(prior);
+ });
+ it('rejects unowned frozen/phase/descriptor cases without changing any input',()=>{
+   const {rt,s}=make();
+   const q=rt.interludePath(s,6,'search',at(17,4));expect(q.kind).toBe('advanced');
+   const prior=structuredClone(q.state);
+   expect(rt.interludePath(q.state,6,'search',at(18,4)).kind).toBe('blocked');
+   expect(q.state).toEqual(prior);
+   s.actors[1].flags=0x80000000;
+   expect(rt.interludePath(s,6,'search',at(17,4)).kind).toBe('blocked');
+   expect(s.actors[1].position).toBe(at(15,4));expect(s.pathPool).toEqual({});
  });
 });
 
@@ -888,7 +1124,7 @@ describe('Original 3226D and phase18 anonymous effect rows',()=>{
    rt.allocateImpact(s,1,2,target,8,[0,2],frames,sounds);
    expect(s.impacts.map(x=>x.poolSlot)).toEqual([1,3]);expect(s.liveSlots[1].type).toBe(20);
    syncOriginalEffectSlots(s.liveSlots,[{poolSlot:0}]);expect(s.liveSlots[1].type).toBe(20);
-   expect(()=>syncOriginalEffectSlots(s.liveSlots,[{poolSlot:1}])).toThrow();
+   expect(()=>syncOriginalEffectSlots(s.liveSlots!, [{poolSlot:1}])).toThrow();
    rt.sweepImpact(s,1,frames,sounds);expect(s.impacts.map(x=>x.poolSlot)).toEqual([3]);
    expect(s.liveSlots[1].type).toBe(3);expect(s.liveSlots[1].id).toBe(undefined);
    rt.allocateImpact(s,1,2,target,8,[0,2],frames,sounds);

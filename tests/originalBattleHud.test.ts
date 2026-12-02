@@ -26,6 +26,9 @@ describe('Native hit HUD read-only projection',()=>{
    expect(originalHitBarGlyphs({...p,x:-40})).toEqual([{frameIndex:132,x:-40,y:60}]);
    expect(originalHitBarGlyphs({...p,hp:0,previousHp:0,maxHp:0}).slice(1).map(g=>g.right)).toEqual([95,95]);
  });
+ it('clips stale native HP columns above a reduced maximum rather than rejecting the frame',()=>{
+   expect(originalHitBarGlyphs({slot:6,x:94,y:60,timer:8<<16,hp:5,previousHp:36896,maxHp:5})).toEqual([{frameIndex:132,x:94,y:60},{frameIndex:129,x:95,y:61,right:125}]);
+ });
  it('selects status bits in ascending order, advancing only for set bits',()=>{
    expect(originalStatusInputs([{slot:4,actor:h},{slot:1,actor:{...h,statusBits:0}},{slot:2,actor:{...h,statusBits:4}}]))
     .toEqual([{slot:2,bits:4},{slot:4,bits:2049}]);

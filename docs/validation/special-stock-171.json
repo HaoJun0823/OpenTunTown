@@ -1,0 +1,190 @@
+{
+  "batch": 171,
+  "scope": "Diagnostic lead HP2000/attack201/level8 and seeded material pair; real scene307 CHNA2 offset42301 (ORC5 request inside ref320), original ORC and GF. No natural acquisition claim.",
+  "recipe": {
+    "offset": 329882,
+    "first": 122,
+    "second": 123,
+    "result": 124,
+    "firstName": "消毒水",
+    "secondName": "阿摩尼亞",
+    "resultName": "消毒水炸彈",
+    "requiredLevel": 5,
+    "selectable": true
+  },
+  "actions": [
+    {
+      "source": "E1",
+      "target": "P2",
+      "amount": 0,
+      "kind": "noop",
+      "phase": 15
+    },
+    {
+      "source": "E3",
+      "target": "P2",
+      "amount": 19,
+      "kind": "damage",
+      "phase": 15
+    },
+    {
+      "source": "P2",
+      "target": "E2",
+      "amount": 6,
+      "kind": "damage",
+      "phase": 11
+    },
+    {
+      "source": "E0",
+      "target": "P2",
+      "amount": 9,
+      "kind": "damage",
+      "phase": 1
+    },
+    {
+      "source": "P2",
+      "target": "E1",
+      "amount": 192,
+      "kind": "damage",
+      "phase": 1
+    },
+    {
+      "source": "E3",
+      "target": "P2",
+      "amount": 9,
+      "kind": "damage",
+      "phase": 1
+    },
+    {
+      "source": "P2",
+      "target": "E3",
+      "amount": 191,
+      "kind": "damage",
+      "phase": 1
+    },
+    {
+      "source": "E0",
+      "target": "P2",
+      "amount": 13,
+      "kind": "damage",
+      "phase": 1
+    },
+    {
+      "source": "P2",
+      "target": "E0",
+      "amount": 187,
+      "kind": "damage",
+      "phase": 1
+    }
+  ],
+  "special": {
+    "before": {
+      "hp": 36896,
+      "maxHp": 36896,
+      "shownHp": 36896,
+      "previousHp": 36896,
+      "stocks": [
+        {
+          "itemId": 0,
+          "count": 0
+        },
+        {
+          "itemId": 0,
+          "count": 0
+        },
+        {
+          "itemId": 0,
+          "count": 0
+        },
+        {
+          "itemId": 126,
+          "count": 99
+        },
+        {
+          "itemId": 130,
+          "count": 3
+        },
+        {
+          "itemId": 0,
+          "count": 0
+        },
+        {
+          "itemId": 0,
+          "count": 0
+        }
+      ]
+    },
+    "hit": {
+      "hp": 5,
+      "maxHp": 5,
+      "shownHp": 0,
+      "previousHp": 36896,
+      "amount": 6
+    },
+    "after": {
+      "hp": 0,
+      "maxHp": 5,
+      "shownHp": 0,
+      "previousHp": 5,
+      "stocks": [
+        {
+          "itemId": 0,
+          "count": 0
+        },
+        {
+          "itemId": 0,
+          "count": 0
+        },
+        {
+          "itemId": 0,
+          "count": 0
+        },
+        {
+          "itemId": 0,
+          "count": 0
+        },
+        {
+          "itemId": 130,
+          "count": 3
+        },
+        {
+          "itemId": 0,
+          "count": 0
+        },
+        {
+          "itemId": 0,
+          "count": 0
+        }
+      ],
+      "flags": 2147483660
+    },
+    "callbacks": 17,
+    "frames": 16,
+    "itemUse": {
+      "itemId": 124,
+      "name": "消毒水炸彈",
+      "actionId": 48,
+      "before": 1,
+      "after": 1
+    },
+    "temporary": {
+      "slot": 48,
+      "poolSlot": 0,
+      "animation": 425,
+      "draws": 17,
+      "hitMarkers": 1,
+      "released": true
+    }
+  },
+  "outcome": 2,
+  "ticks": 575,
+  "reward": {
+    "money": 40,
+    "totalExperience": 36,
+    "experiencePerSurvivor": 36,
+    "creativePoints": 13,
+    "survivors": 1
+  },
+  "battleSettlementOnly": true,
+  "worldCommitted": false
+}

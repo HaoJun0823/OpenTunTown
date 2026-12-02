@@ -1,4 +1,4 @@
-import {ScriptVM,type ScriptState,type BattleActionRequest,type ChnaWorldService} from '../script/ScriptVM.js';
+import {ScriptVM,cloneScriptState,type ScriptState,type BattleActionRequest,type SharedBattleActionResume,type ChnaWorldService} from '../script/ScriptVM.js';
 import type {ChapterScripts} from '../script/ChapterScripts.js';
 import type {ActionDefinition} from './BattleCatalog.js';
 import {OriginalBattleActionRuntime,originalActionScript,type BattleActionState,type BattleActionStep,type BattleActionOpcode} from './OriginalBattleAction.js';
@@ -9,9 +9,10 @@ import {applyChnaPalette} from '../scene/ChnaPalette.js';
  * acknowledgment: the current numeric battle already resolves HP at
  * action selection, so it must not apply the phase-15 hit a second time.
  * Callbacks must be pure transactions over the supplied state. */
-export type BattleActionOwnerResult=BattleActionState|{state:BattleActionState;frames:AnimationFrame[];sounds:AnimationSound[]};
+export type BattleActionOwnerResult=BattleActionState|{state:BattleActionState;frames:AnimationFrame[];sounds:AnimationSound[];
+ registers?:Pick<ScriptState,'flags'|'variables'>};
 export interface BattleActionOwners{
- frame?:(state:BattleActionState)=>BattleActionOwnerResult;
+ frame?:(state:BattleActionState,script:ScriptState)=>BattleActionOwnerResult;
  /** Read-only observer of the staged global frame BEFORE the
   * resumed current command. The supplied audio prefix includes
   * the global callback but not subsequent current-command sounds. */
@@ -43,6 +44,10 @@ export class BattleActionScriptSession{
    const service:ChnaWorldService={
      sceneId,sceneChapter,
      command:(op,args)=>{
+       if(op===0x09){
+         this.accept(runtime.screenPosition(this.state,args),args);
+         return 'Original physical battle slot screen bases';
+       }
        if(op===0x1c||op===0x56){
          if(args.length!==(op===0x1c?2:1))throw new Error('Invalid original combat GF operands');
          if(this.owners.requireBoundAnimations&&!this.state.actors.some(a=>op===0x1c&&args[0]===65535?a.slot===this.state.currentSlot:a.id===args[0]))
@@ -77,7 +82,7 @@ export class BattleActionScriptSession{
      frame:()=>{throw new Error('Original battle action field frame not bound');},
      cameraValue:()=>{throw new Error('Original battle action camera not bound');},
      battleAction:(op,args)=>this.accept(runtime.step(this.state,op as BattleActionOpcode,args),args),
-     resumeBattleAction:req=>this.resume(req)
+     resumeBattleAction:(req,script)=>this.resume(req,script)
    };
    this.machine=new ScriptVM(chapters,address,script,{sceneChapter,worldService:service,previewOnly:true,instructionLimit:8192});
  }
@@ -90,17 +95,24 @@ export class BattleActionScriptSession{
    if(q.kind==='advanced'){this.pending=undefined;return 'advanced';}
    this.pending={args:[...args],step:q};return q.kind;
  }
- private resume(req:BattleActionRequest):BattleActionRequest|'advanced'{
+ private resume(req:BattleActionRequest,script:ScriptState):SharedBattleActionResume{
    const p=this.pending;
    if(!p||p.step.kind!==req)throw new Error('Original battle action request mismatch');
    const owner=req==='frame-required'?this.owners.frame:req==='hit-required'?this.owners.hit:this.owners.cleanup;
    if(!owner)throw new Error('Original battle action owner required: '+req);
    // Do not mutate the committed cursor on callback failure.
    if(this.callbackCount>=10000)throw new Error('Original battle action callback budget exceeded');
-   const before=this.state,owned=owner(structuredClone(before)),next='state' in owned?owned.state:owned;
+   const before=this.state,owned=owner(structuredClone(before),script),next='state' in owned?owned.state:owned;
    if(next.currentSlot!==before.currentSlot||next.targetSlot!==before.targetSlot||
       next.actors.length!==before.actors.length||next.actors.some((a,i)=>a.slot!==before.actors[i].slot||a.id!==before.actors[i].id))
      throw new Error('Original battle callback changed slot identity');
+   // Validate the shared registers before accepting the native
+   // cursor. Only the actual global frame owner can publish them.
+   const registers='state' in owned?owned.registers:undefined;
+   if(registers){
+     if(req!=='frame-required')throw new Error('Original shared registers require a global frame');
+     cloneScriptState({...script,flags:registers.flags,variables:registers.variables});
+   }
    const q=this.runtime.step(next,p.step.continuation.opcode,p.args,p.step.continuation);
    // Other-actor frame presentation precedes the resumed current
    // command. Commit both journals only when the continuation succeeds.
@@ -111,7 +123,7 @@ export class BattleActionScriptSession{
       [...this.visual.sounds,...('state' in owned?owned.sounds:[])]:undefined;
    const result=this.accept(q,p.args);
    if(prefix)this.owners.captureGlobalFrame!(next,prefix);
-   this.callbackCount++;return result;
+   this.callbackCount++;return registers?{kind:'registers',next:result,flags:registers.flags,variables:registers.variables}:result;
  }
  run(){return this.machine.run();}
  advance(){

@@ -17,7 +17,7 @@ import type {ItemCatalog} from '../item/ItemCatalog.js';
 import type {BattleCatalog,EncounterDefinition,ActionDefinition} from './BattleCatalog.js';
 import {matchEncounter} from './BattleCatalog.js';
 import {advanceGauge,initialGauge} from './BattleMath.js';
-import {newHitActor,resolvePhysicalHit,resolveStockHit,supportsStockHit,supportsRevivalHit,supportsMpRecoveryHit,settleHit,type HitActor,type HitCounters,type HitResult} from './PhysicalHit.js';
+import {newHitActor,resolvePhysicalHit,resolveStockHit,supportsScriptedPhysicalAttack,supportsStockHit,supportsRevivalHit,supportsMpRecoveryHit,settleHit,type HitActor,type HitCounters,type HitResult} from './PhysicalHit.js';
 import {OriginalRandom,type RandomDraw} from './OriginalRandom.js';
 import type {SceneEntry} from '../scene/SceneCatalog.js';
 import type {DosSave} from '../save/DosSave.js';
@@ -170,7 +170,8 @@ export class BattleRuntime{
   private readonly followers:number;
   constructor(private readonly catalog:BattleCatalog,encounter:EncounterDefinition,scene:SceneEntry,
     save:BattlePartyInput,stream:Uint8Array,cursor=save.rngCursor,private readonly retreatPlan?:(actor:RuntimeActor)=>RetreatPlan,
-    mode:'legacy'|'shared-ordinary'='legacy',private readonly beforeSharedTick?:(cursor:number)=>number|SharedTickProjection){
+    mode:'legacy'|'shared-ordinary'='legacy',private readonly beforeSharedTick?:(cursor:number)=>number|SharedTickProjection,
+     private readonly afterSharedTick?:()=>boolean){
     // Shared mode is selected by the generic CHNA session, then
     // constrained by original record/action/status shapes, not IDs.
     this.sharedOrdinary=mode==='shared-ordinary';
@@ -186,7 +187,7 @@ export class BattleRuntime{
     if(!matches.length||matches.some(m=>m.index<5)||new Set(matches.map(m=>m.index)).size!==matches.length)
       throw new Error('Encounter requires distinct existing scene enemies');
     if(this.sharedOrdinary&&matches.some(m=>![0,0x01000000].includes(m.binding.flags)||
-      m.binding.definition.field38&0x7000))throw new Error('Original special battle status/reward field not migrated');
+      m.binding.definition.field38&0x3000))throw new Error('Original special battle status/reward field not migrated');
     if(matches.some(m=>m.binding.flags!==0)&&!this.ordinaryContact)throw new Error('Special encounter status flags not migrated');
     this.rng=new OriginalRandom(stream,cursor);
     const projected=projectSavedParty(save,this.rng,encounter,this.sharedOrdinary);
@@ -202,7 +203,7 @@ export class BattleRuntime{
     });
     for(const actor of [...this.party,...this.enemies].filter(a=>a.active)){
       this.baseRates.set(actor.key,actor.gaugeRate);this.baseAttacks.set(actor.key,actor.attack);this.baseEvades.set(actor.key,actor.evadeWord);
-      if((!actor.hp&&(!this.sharedOrdinary||actor.side==='enemy'))||(this.catalog.action(actor.actionId).flags!==0x84000000&&!(this.sharedOrdinary&&supportsPhysicalStatusHit(this.catalog.action(actor.actionId))))||actor.actionId===0)
+      if((!actor.hp&&(!this.sharedOrdinary||actor.side==='enemy'))||(this.catalog.action(actor.actionId).flags!==0x84000000&&!(this.sharedOrdinary&&(supportsPhysicalStatusHit(this.catalog.action(actor.actionId))||actor.side==='enemy'&&supportsScriptedPhysicalAttack(this.catalog.action(actor.actionId)))))||actor.actionId===0)
         throw new Error('Nonordinary action or HP in roster');
     }
   }
@@ -397,9 +398,56 @@ export class BattleRuntime{
       this.elapsed++;n++;
       if(this.sharedOrdinary&&!terminalDrain&&!commit)this.advanceStatusEffects();
       this.refreshOutcome();this.acquireNativeSelection();
-      if(this.code)break;
+      // A nested outer-tail callback can suspend AFTER this committed
+      // scan. It must not receive the preceding partial roster or run
+      // inside a serial action's global-frame continuation.
+      if(this.afterSharedTick?.()||this.code)break;
     }
     return n;
+  }
+  /** Bounded timed callback publication. HP, gauge, stock, rewards and
+   * effect counters remain owned by this numeric battle. CHNA may hide
+   * an enemy and move its live anchor; this is NOT a withdrawal or hit.
+   * No changed live home/party position, active effects, or phase
+   * transactions are admitted by this diagnostic carrier. */
+  commitNativeInterlude(rows:readonly {slot:number;id:number;type:number;position:number;hp:number;maxHp:number}[],
+    inventory:readonly ItemStack[],cursor:number,effects:readonly RuntimeStatusEffect[]=[]){
+    if(!this.sharedOrdinary||!this.nativeSelection||this.pending||this.blocked||this.code||
+       !this.inventory||this.terminalDrainRequired())
+      throw new Error('Original timed callback numeric owner not idle');
+    validateInventory(inventory);const random=this.rng.fork(cursor);
+    const roster=[...this.party,...this.enemies],active=roster.filter(a=>a.active&&a.entityType!==3);
+    if(rows.length!==active.length||new Set(rows.map(r=>r.slot)).size!==rows.length)
+      throw new Error('Original timed callback numeric roster mismatch');
+    const updates=active.map(a=>{
+      const slot=a.side==='party'?a.slot:a.sceneEntityIndex!,r=rows.find(x=>x.slot===slot);
+      if(!r||r.id!==a.entityId||r.hp!==a.hp||r.maxHp!==a.maxHp||a.delayUpdates||a.nativeExit||
+         (r.type!==a.entityType&&!(a.side==='enemy'&&r.type===3))||
+         (r.position!==a.positionOffset&&!(a.side==='enemy'&&r.type===3))||
+         !Number.isInteger(r.position)||r.position<0||r.position>0xffffffff)
+        throw new Error('Original timed callback changed unowned numeric actor columns');
+      return {actor:a,type:r.type,position:r.position};
+    });
+    // Only GF carrier columns of unlocked phase5 effects may change.
+    // No new allocation, countdown, target, numeric effect or phase
+    // transition is owned by this nested callback.
+    if(effects.length!==this.statusEffects.length||
+       new Set(effects.map(e=>e.poolSlot)).size!==effects.length)
+      throw new Error('Original timed callback effect bank mismatch');
+    const effectDraft=structuredClone([...effects]);
+    for(const e of effectDraft){
+      const prior=this.statusEffects.find(x=>x.poolSlot===e.poolSlot),a=prior?.native,b=e.native;
+      if(!prior||!a||!b||a.phaseWord>>>16!==5||b.phaseWord>>>16!==5||a.locked||b.locked||
+         JSON.stringify({...prior,native:undefined})!==JSON.stringify({...e,native:undefined})||
+         a.scans!==b.scans||a.position!==b.position||a.home!==b.home||a.targetPosition!==b.targetPosition||
+         ((a.flags^b.flags)&~0x44000000)!==0||b.flags&0x04000000||
+         !Number.isSafeInteger(b.draws)||b.draws<a.draws||b.draws-a.draws>10000)
+        throw new Error('Original timed callback changed unowned passive effect columns');
+    }
+    // Prepare the complete replacement before publishing any column.
+    const bag=inventory.map(x=>({...x}));
+    for(const u of updates){u.actor.entityType=u.type;u.actor.positionOffset=u.position;}
+    this.inventory=bag;this.statusEffects=effectDraft;this.rng=random;this.refreshOutcome();this.acquireNativeSelection();
   }
   /** @356DA..35790: random among five slots, then persistent fallback
    * cursor for inactive or defeated slots. Escape statuses are excluded
@@ -532,11 +580,13 @@ export class BattleRuntime{
   private commitPhase15Effects(c:Phase15EffectCommit){
     const actors=[...this.party,...this.enemies];
     if(c.profiles.some(p=>!actors.some(a=>a.key===p.key))||
-       c.effects.some(e=>!actors.some(a=>a.key===e.target)))
+       c.effects.some(e=>!actors.some(a=>a.key===e.target))||
+       c.profiles.some(p=>p.clearStockIndex3&&!actors.some(a=>a.key===p.key&&a.side==='enemy'&&a.stocks?.length===7)))
       throw new Error('Original phase15 effect commit identity mismatch');
     for(const p of c.profiles){
       const a=actors.find(a=>a.key===p.key)!;
       Object.assign(a,p.actor,{gaugeRate:p.gaugeRate},p.entityType===undefined?{}:{entityType:p.entityType});
+      if(p.clearStockIndex3)a.stocks=a.stocks!.map((x,i)=>i===3?{itemId:0,count:0}:x);
       if(p.cancelDelay)delete a.delayUpdates;
     }
     this.statusEffects=c.effects.map(e=>({...e}));this.statusEvents.push(...c.events);
@@ -696,7 +746,7 @@ export class BattleRuntime{
     if(!r.enemy)throw new Error('No ready enemy');
     const source=this.enemies.find(a=>a.key===r.enemy)!;
     const random=this.rng.fork(),decision=planEnemyAction({hp:source.hp,maxHp:source.maxHp,
-      behaviorWord:source.evadeWord,normalAction:source.actionId,stocks:source.stocks!},random);
+      nativeHpReset:source.nativeHpReset,behaviorWord:source.evadeWord,normalAction:source.actionId,stocks:source.stocks!},random);
     const block=(reason:string):EnemyTurn=>{
       this.blocked={actor:source.key,decision,reason};return {kind:'blocked',blocked:structuredClone(this.blocked)};
     };
@@ -748,12 +798,18 @@ export class BattleRuntime{
       // Explicit original phase15 route. All AI selection work above
       // is still on the fork, including the stock-group random draws.
       // Never fall back to a numerical hit if the script is blocked.
-      if(!this.sharedOrdinary||!action.basePower||!supportsStockHit(normalizedArea,true)||
+      const scriptOnly=action.animation===15&&action.basePower===0&&!!phase15.continuousFrames&&!(action.flags&0x10000000);
+      if(!this.sharedOrdinary||(!action.basePower&&!scriptOnly)||!supportsStockHit(normalizedArea,true)||
          supportsRevivalHit(action)||supportsStatusClearHit(action))
         return block('Original enemy phase15 numeric shape not migrated');
       const area=!!(action.flags&0x10000000),healing=!!(action.flags&0x02000000);
       const selfBuff=action.animation===11&&decision.group==='recovery'&&[4,11].includes(action.field10);
-      if(area?!numericArea:!selfBuff&&healing!==(decision.group==='recovery'))
+      // 355E8 -> 356DA initially selects ABCD for an area stock
+      // without consuming a mod5 draw. 353BB then overrides a
+      // successful low-HP recovery to self, or FALL at 353D1.
+      const areaRecovery=area&&healing&&decision.group==='recovery'&&
+        action.animation===11&&!!phase15.continuousFrames;
+      if(area?!(numericArea||areaRecovery):!selfBuff&&healing!==(decision.group==='recovery'))
         return block('Original enemy phase15 target group not migrated');
       const selection=area?undefined:this.selectEnemyTarget(random);
       const target=area?undefined:healing||selfBuff?source:selection!.target;
@@ -762,14 +818,20 @@ export class BattleRuntime{
       let q:OriginalStockResult;
       try{
         q=yield* iterateOriginalStock(phase15,selectedAction,source,target,[...this.party,...this.enemies],random,this.counters,area,
-          {effects:this.statusEffects,tick:this.elapsed,base:key=>this.baseEffectStats(key)});
+          {effects:this.statusEffects,tick:this.elapsed,base:key=>this.baseEffectStats(key)},areaRecovery?'enemy':undefined);
         this.commitPhase15Effects(q.effectCommit!);
       }catch(error){return block(String(error));}
-      source.gauge=0;source.stocks=remaining;
+      source.gauge=0;source.stocks=q.effectCommit!.profiles.some(p=>p.key===source.key&&p.clearStockIndex3)?remaining.map((x,i)=>i===3?{itemId:0,count:0}:x):remaining;
       source.effectMarker=decision.group==='second'?(source.effectMarker&0xfbffffff)>>>0:(source.effectMarker|0x04000000)>>>0;
       this.rng=q.random;this.counters=q.counters;
       if(selection)this.fallbackCursor=selection.fallback;
-      this.pending={source:source.key,target:area?'ABCD':target!.key,result:q.hits[0].result,
+      // A completed zero-power script has a non-hit action summary,
+      // not a fabricated FA callback or a second HP mutation.
+      const result:HitResult=q.hits[0]?.result??{
+         source:{...source},target:{...target!},counters:{...q.counters},
+         random:[],nextCursor:q.random.cursor,power:0,afterDefense:0,afterResistance:0,
+         amount:0,kind:'noop',doubled:false,lethal:false,trace:['3200D zero-power return; phase15 body completed']};
+      this.pending={source:source.key,target:area?(areaRecovery?'FALL':'ABCD'):target!.key,result,
         ...(area?{areaHits:q.hits}:{}),...(selection?.draw?{targetDraw:selection.draw}:{}),
         phase15:q.execution,decision,stockUse:{itemId:item.id,name:item.name,actionId:action.id,before:decision.before,after:decision.after}};
       this.count++;
@@ -842,9 +904,10 @@ export class BattleRuntime{
   private *attackSteps(source:RuntimeActor,target:RuntimeActor,random:OriginalRandom,targetDraw?:RandomDraw,context?:Phase15StockContext):Generator<OriginalActionBoundary,BattleAction,void>{
     if(context){
       const action=this.catalog.action(source.actionId);
-      if(!this.sharedOrdinary||action.animation!==1||!context.includePhysical)
+      const scripted=source.side==='enemy'&&supportsScriptedPhysicalAttack(action);
+      if(!this.sharedOrdinary||action.animation!==1&&!scripted||!context.includePhysical||scripted&&!context.continuousFrames)
         throw new Error('Original ordinary attack phase not migrated');
-      const q=yield* iterateOriginalStock({...context,followers:this.followers},action,source,target,[...this.party,...this.enemies],random,this.counters,false,
+      const q=yield* iterateOriginalStock({...context,followers:this.followers,...(scripted?{scriptedNormalAttack:true as const}:{})},action,source,target,[...this.party,...this.enemies],random,this.counters,false,
         {effects:this.statusEffects,tick:this.elapsed,base:key=>this.baseEffectStats(key)});
       this.commitPhase15Effects(q.effectCommit!);source.gauge=0;
       this.rng=q.random;this.counters=q.counters;

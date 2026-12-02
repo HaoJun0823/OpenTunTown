@@ -1,0 +1,50 @@
+{
+  "batch": 148,
+  "scope": "Original resource callback prefix, diagnostic outer rows and inherited flags, not a live battle or full callback.",
+  "request": {
+    "kind": "battle",
+    "encounterId": 9,
+    "returnScript": 40278,
+    "special": false,
+    "sceneId": 274,
+    "interlude": {
+      "counter": 600,
+      "reference": 1013
+    }
+  },
+  "outerBoundaries": 599,
+  "callback": {
+    "chapter": 10,
+    "kind": "index",
+    "value": 13
+  },
+  "commands": [
+    {
+      "op": 21,
+      "args": [
+        32768,
+        65535,
+        552,
+        20632,
+        0
+      ],
+      "slots": [
+        45
+      ]
+    }
+  ],
+  "blockedAt": {
+    "chapter": 10,
+    "offset": 4174,
+    "opcode": 21,
+    "detail": "Error: Live type outside packed range"
+  },
+  "event": {
+    "kind": "stopped",
+    "reason": "Error: Live type outside packed range"
+  },
+  "reservedCombatSlot": 28,
+  "nativeLiveTypeWord": 773,
+  "productionGuardRetained": true,
+  "completed": false
+}

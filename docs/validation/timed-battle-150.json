@@ -1,0 +1,143 @@
+{
+  "batch": 150,
+  "scope": "Explicit diagnostic ChnaWorldSession owner using real request and live committed serial-host idle scans; initial 8B2A/flag56 seeded; shortened callback not full native outer cadence; full timer ends before callback on this solo seed.",
+  "cases": [
+    {
+      "withItem": false,
+      "requestCounter": 600,
+      "diagnosticCounter": 4,
+      "outerScans": 3,
+      "innerFrames": 68,
+      "commands": 123,
+      "dialogues": 4,
+      "firstHash": "d9d590d457f76e6aad82a8ac4f2ca38e5957784344d61d01e9c11931adb96142",
+      "hidden": {
+        "id": 546,
+        "type": 3,
+        "hp": 60,
+        "position": 22200
+      },
+      "registers": {
+        "modeByte": 1,
+        "currentOffset": 20,
+        "secondary": 34
+      },
+      "inventoryAfterCallback": [],
+      "finish": {
+        "outcome": 1,
+        "ticks": 32,
+        "actions": 2,
+        "rngCursor": 76,
+        "inventoryBeforeReturn": [],
+        "inventoryAfterReturn": [
+          {
+            "id": 125,
+            "count": 1
+          }
+        ],
+        "finalFlags": [
+          56,
+          1597
+        ],
+        "finalScene": 274,
+        "normalEnd": true,
+        "committed": true
+      }
+    },
+    {
+      "withItem": true,
+      "requestCounter": 600,
+      "diagnosticCounter": 4,
+      "outerScans": 3,
+      "innerFrames": 68,
+      "commands": 123,
+      "dialogues": 4,
+      "firstHash": "d9d590d457f76e6aad82a8ac4f2ca38e5957784344d61d01e9c11931adb96142",
+      "hidden": {
+        "id": 546,
+        "type": 3,
+        "hp": 60,
+        "position": 22200
+      },
+      "registers": {
+        "modeByte": 1,
+        "currentOffset": 20,
+        "secondary": 34
+      },
+      "inventoryAfterCallback": [
+        {
+          "id": 125,
+          "count": 1
+        }
+      ],
+      "finish": {
+        "outcome": 1,
+        "ticks": 32,
+        "actions": 2,
+        "rngCursor": 76,
+        "inventoryBeforeReturn": [
+          {
+            "id": 125,
+            "count": 1
+          }
+        ],
+        "inventoryAfterReturn": [
+          {
+            "id": 125,
+            "count": 2
+          }
+        ],
+        "finalFlags": [
+          56,
+          1597
+        ],
+        "finalScene": 274,
+        "normalEnd": true,
+        "committed": true
+      }
+    }
+  ],
+  "fullCounter": {
+    "initialCounter": 600,
+    "remaining": 568,
+    "processedHostBoundaries": 32,
+    "callbackEntered": false,
+    "finish": {
+      "outcome": 1,
+      "ticks": 32,
+      "actions": 2,
+      "rngCursor": 76,
+      "inventoryBeforeReturn": [
+        {
+          "id": 125,
+          "count": 2
+        }
+      ],
+      "inventoryAfterReturn": [
+        {
+          "id": 125,
+          "count": 3
+        }
+      ],
+      "finalFlags": [
+        56,
+        1597
+      ],
+      "finalScene": 274,
+      "normalEnd": true,
+      "committed": true
+    }
+  },
+  "missingTutorial": {
+    "blocked": "Error: Original timed battle outer tutorial-required",
+    "ticks": 1,
+    "counter": 4
+  },
+  "staleDispatch": {
+    "outerScans": 15,
+    "actionBoundaries": 78,
+    "remaining": 2,
+    "blocked": "Error: Original timed callback inherited 8B2A invalidated by a serial action/phase"
+  },
+  "productionGuardRetained": true
+}

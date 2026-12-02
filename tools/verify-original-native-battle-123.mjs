@@ -824,11 +824,25 @@ assert.equal(naturalInitial.initialCursor,0);
 assert.deepEqual(naturalInitial.party.filter(alive).filter(p=>p.active).map(p=>p.entityId),[435,1]);
 assert.deepEqual(naturalInitial.enemies.map(e=>e.entityId),[465,466]);
 let terminalDisplayUpdates=0;
+const battleTutorial=[];
 for(let i=0;i<500&&!naturalCombat.snapshot.outcome&&!naturalCombat.snapshot.blocked;i++){
  const prior=naturalCombat.snapshot;
  const draining=continuous&&!prior.enemies.some(alive);
  const remaining=draining?Math.max(0,...prior.party.concat(prior.enemies).filter(a=>a.active&&(a.flags&8)).map(a=>30-(a.hpDisplayWord>>>16))):0;
  const count=naturalCombat.advance(10000);
+ if(naturalCombat.battlePresentationEvent){
+   assert.equal(naturalCombat.snapshot.ticks,1);
+   const held=naturalCombat.snapshot;
+   while(naturalCombat.battlePresentationEvent){
+     const q=b.event;
+     assert.equal(q.kind,'wait');
+     const layers=b.screenText;
+     battleTutorial.push({ticks:q.ticks,frame:q.frame,inputInterruptible:!!q.inputInterruptible,panels:layers.map(l=>({panel:l.panel,glyphs:l.glyphs.length}))});
+     b.advance();assert.deepEqual(naturalCombat.snapshot,held);
+   }
+   assert.equal(battleTutorial.length,4);assert(naturalCombat.mapActorGlobals().flags.includes(56));
+   continue;
+ }
  if(draining){assert.equal(count,remaining);terminalDisplayUpdates+=count;}
  const v=naturalCombat.snapshot;if(v.outcome||v.blocked)break;let a,streamViews;
  if(resumable){
@@ -877,6 +891,10 @@ for(let i=0;i<500&&!naturalCombat.snapshot.outcome&&!naturalCombat.snapshot.bloc
  }
  naturalCombat.complete();naturalActions.push({source:a.source,target:a.target,kind:a.result.kind,amount:a.result.amount});
 }
+if(continuous){
+ assert.equal(battleTutorial.length,4);
+ assert(naturalCombat.battleTutorialStatus.completed);
+}
 const naturalSettlement=naturalCombat.result();
 assert.equal(naturalSettlement.outcome,2);assert.equal(naturalSettlement.actions,10);assert.equal(naturalSettlement.rngCursor,164);
 assert.deepEqual(naturalSettlement.reward,{money:20,totalExperience:4,experiencePerSurvivor:2,creativePoints:3,survivors:2});
@@ -918,14 +936,14 @@ assert.equal(b.committedWorld.leader.offset,24156);
 assert.deepEqual(b.completedScripts.at(-1),{scene:202,reference:242,cause:'region'});
 assert.deepEqual(naturalAfterKinds,{dialogue:3});assert.equal(naturalAfterCount,3);
 assert.equal(b.committedScript.money,520);assert.deepEqual(b.committedScript.recordIds,[62]);
-assert(b.committedScript.flags.includes(525));assert(!b.committedScript.flags.includes(315));
+assert(b.committedScript.flags.includes(525));assert(!b.committedScript.flags.includes(315));if(continuous)assert(b.committedScript.flags.includes(56));
 const winWorld=b.committedWorld;
 assert.equal(winWorld.chnaParty.count,1);assert.equal(winWorld.randomCursor,164);
 assert.equal(winWorld.chnaParty.creativePoints,3);
 assert.deepEqual([0,4].map(i=>[winWorld.chnaParty.slots[i].id,winWorld.chnaParty.slots[i].hp,winWorld.chnaParty.slots[i].experience]),[[435,12,2],[1,19,2]]);
 const nativeBattleEvents=b.events.filter(e=>e.kind==='battle-result');
 assert.deepEqual(nativeBattleEvents.map(e=>e.phase),['resolved','prepared','restored']);
-const naturalBattle={...(resumable?{streamEvidence}:{}),request:naturalRequest,approach:battleApproach,before:battleBefore,
+const naturalBattle={battleTutorial,...(resumable?{streamEvidence}:{}),request:naturalRequest,approach:battleApproach,before:battleBefore,
  initial:naturalInitial,actions:naturalActions,settlement:naturalSettlement,
  after:{point:point(),kinds:naturalAfterKinds,money:b.committedScript.money,flags:b.committedScript.flags,
  records:b.committedScript.recordIds,party:winWorld.chnaParty,clock:winWorld.globals.worldTime,events:nativeBattleEvents,
@@ -1014,3 +1032,10 @@ if(numericDiagnostic||process.argv.includes('--require-legacy-render'))
 // exact restore, and idle-only legacy render counterfactual above
 // must pass. The two legacy hash comparisons remain reported, not
 // relabeled as matches or used as an invented DOS oracle.
+
+// Optional local handoff for the next natural route. Not a fixture
+// shipped with the repository; only available after all assertions.
+if(process.argv.includes('--export-local-checkpoint')){
+ assert(checkpoint145&&b.checkpointAvailable);
+ fs.writeFileSync(process.argv[3]+'.checkpoint',b.exportCheckpoint());
+}

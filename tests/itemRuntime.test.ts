@@ -1,3 +1,4 @@
+import {PdaCombinationCatalog} from '../src/core/item/PdaCombination.js';
 import {describe,expect,it} from 'vitest';
 import {ItemCatalog,calculateEquipment} from '../src/core/item/ItemCatalog.js';
 function bytes(){
@@ -38,5 +39,30 @@ describe('Original item definition interpreter',()=>{
     const a=bytes();new DataView(a.buffer).setUint16(36,13,true);expect(()=>new ItemCatalog(a)).toThrow();
     const b=bytes();new DataView(b.buffer).setUint32(28,20,true);expect(()=>new ItemCatalog(b)).toThrow();
     const c=bytes();c[41]=0;expect(()=>new ItemCatalog(c)).toThrow();
+  });
+});
+
+describe('Original PDA combination table',()=>{
+  function catalog(){
+    const raw=new Uint8Array(20+18+2),v=new DataView(raw.buffer);
+    raw.set([68,79,77,79],4);v.setUint32(16,20,true);v.setUint32(8,raw.length,true);
+    // Entirely synthetic: same-material recipe and two unordered
+    // duplicates with different results.
+    [1,1,2,1,2,3,2,1,4,65535].forEach((n,i)=>v.setUint16(20+2*i,n,true));
+    const items={count:7,definition:(id:number)=>({id,name:String(id),kind:'definition',
+      fields:Array.from({length:13},(_,i)=>i===3?0x100:i===12&&id===3?2:0)})} as unknown as ItemCatalog;
+    return new PdaCombinationCatalog(raw,items);
+  }
+  it('takes the first unordered pair, requires two units for equal IDs, and does not debit points',()=>{
+    const c=catalog();
+    expect(c.uniqueCount).toBe(2);expect(c.conflictingRows).toBe(1);
+    expect(c.match(2,1)?.result).toBe(3);expect(c.match(1,2)?.requiredLevel).toBe(2);
+    expect(()=>c.combine([{id:1,count:1}],1,1,1)).toThrow();
+    const bag=[{id:1,count:2},{id:2,count:99}];
+    const q=c.combine(bag,1,1,1);
+    expect(q.inventory).toEqual([{id:2,count:99}]);expect(q.atCap).toBe(true);expect(q.creativePointsSpent).toBe(0);
+    expect(bag).toEqual([{id:1,count:2},{id:2,count:99}]);
+    expect(()=>c.combine([{id:1,count:1},{id:2,count:1}],1,2,1)).toThrow();
+    expect(c.combine([{id:1,count:1},{id:2,count:1}],2,1,2).inventory).toEqual([{id:3,count:1}]);
   });
 });

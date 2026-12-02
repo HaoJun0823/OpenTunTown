@@ -24,6 +24,15 @@ describe('Original production history and repeat fees',()=>{
   expect(r.development.produced).toEqual([2]);expect(r.development.repeats).toEqual([{row:2,count:40}]);
   expect(state.produced).toEqual([]);expect(state.repeats).toBe(undefined);
  });
+ it('permits lifetime repeat production beyond a full stack after consumption',()=>{
+  const {dev,state}=unlocked(),first=dev.manufacture(state,[],200,2,99);
+  const next=dev.manufacture(first.development,[{id:331,count:29}],0,2,20);
+  expect(next.inventory).toEqual([{id:331,count:49}]);expect(next.money).toBe(0);
+  expect(next.development.repeats).toEqual([{row:2,count:118}]);
+  expect(()=>dev.manufacture(next.development,next.inventory,0,2,51)).toThrow();
+  expect(first.development.repeats).toEqual([{row:2,count:98}]);
+  expect(()=>dev.validate({...next.development,repeats:[{row:2,count:0x100000000}]})).toThrow();
+ });
  it('charges repeat products without price bit15 each time',()=>{
   const {dev,state}=unlocked(),r=dev.manufacture(state,[],300,0,3);
   expect(r.money).toBe(0);expect(r.totalPrice).toBe(300);expect(r.inventory).toEqual([{id:151,count:3}]);

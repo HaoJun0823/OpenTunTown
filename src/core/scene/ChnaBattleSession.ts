@@ -1,3 +1,8 @@
+import {OriginalBattlePresentation} from '../battle/OriginalBattlePresentation.js';
+import type {ScreenTextStyle} from '../graphics/ScreenText.js';
+import {originalMainDispatch,type OriginalMainDispatch} from '../battle/OriginalDispatchLatch.js';
+import {OriginalTimedBattleOwner,isTimedBattleHost,type TimedBattleConfig} from './OriginalTimedBattleOwner.js';
+import {originalCombatSlots} from '../battle/OriginalCombatSlots.js';
 import type {BattleEntryGeometry,BattleEvacuationReturn,EvacuatedActor} from '../battle/BattleEntryGeometry.js';
 import {BattleRuntime,alive,type BattleAction,type EnemyTurn,type BattlePartyInput,type NativeDelayUpdate,type NativeExitUpdate,type RuntimeActor} from '../battle/BattleRuntime.js';
 import type {BattleCatalog,EncounterDefinition} from '../battle/BattleCatalog.js';
@@ -22,15 +27,15 @@ import {advanceOriginalHitDisplay,type OriginalHitDisplayMode} from '../battle/O
 import {planOriginalEffectTick} from '../battle/OriginalEffectClock.js';
 import type {BattleTintRegisters,AnimationSound,AnimationFrame} from './Animation.js';
 import type {BattleSettlement} from '../battle/BattleSettlement.js';
-import type {OriginalPathPool} from './OriginalPathPool.js';
+import {copyOriginalPathPool,freeOriginalPathBuffer,type OriginalPathPool} from './OriginalPathPool.js';
 import {calculateEquipment,type ItemCatalog,type StatTriplet} from '../item/ItemCatalog.js';
-import {insertSkillSlot} from '../battle/SkillSlots.js';
+import {insertGrowthSkillSlot} from '../battle/SkillSlots.js';
 import {SM_BASE,SM_LENGTH} from '../save/DosSave.js';
 import type {VMEvent,ScriptState} from '../script/ScriptVM.js';
 import {validateChnaParty,type ChnaPartyState} from './ChnaParty.js';
 import type {TileGrid} from '../graphics/MapGraphics.js';
 import {replayOriginalBattleRetreat} from '../battle/RetreatPathRuntime.js';
-import type {MapwWorldState,BattleMapActorFrame,BattleMapDraft,BattleMapSweepSummary,MapwWorldRuntime} from './MapwWorldRuntime.js';
+import {battleMapLiveType,type MapwWorldState,type BattleMapActorFrame,type BattleMapDraft,type BattleMapSweepSummary,type MapwWorldRuntime} from './MapwWorldRuntime.js';
 
 export type BattleRequest=Extract<VMEvent,{kind:'battle'}>;
 export type NativeBattleIntent={kind:'attack';target:string}|{kind:'stock';id:number;target:string;skill:boolean}|{kind:'enemy';whilePartySelecting?:boolean};
@@ -57,6 +62,7 @@ export interface OrdinaryRestorePlan{
   sceneId:number;encounterId:number;party:ChnaPartyState;settlement:BattleSettlement;
   positions:number[];direction:number;capturedControl:number;
   followerDirections?:number[];
+  followerBehaviorEdits?:{slot:number;id:number;program:number}[];
 }
 export type OrdinaryVictoryPlan=OrdinaryRestorePlan;
 export interface OrdinaryDefeatPlan extends OrdinaryRestorePlan{
@@ -91,6 +97,12 @@ export class ChnaBattleSession{
   private readonly originalRequest:BattleRequest;
   private readonly phase15Seed:{world:MapwWorldState;script:ScriptState;stream:Uint8Array;partyGF?:ReadonlyMap<number,number>};
   private phase15Script:ScriptState;
+  private timedOwner?:OriginalTimedBattleOwner;
+  private battlePresentation?:OriginalBattlePresentation;
+  private presentationStyle?:ScreenTextStyle;
+  private tutorialResult?:OriginalBattlePresentation['status'];
+  private presentationBlocked?:string;
+  private readonly timedDiagnostic?:TimedBattleConfig;
   private nativeFrames?:{runtime:OriginalBattleActionRuntime;actors:BattleActionActor[];
     tint?:BattleTintRegisters;idleUpdates:number;idleDraws:number;actionUpdates:number;actionDraws:number;sounds:AnimationSound[];
     delayFrames:number;delayReturns:{slot:number;tick:number;plan:OriginalReturnPlan}[];
@@ -99,7 +111,7 @@ export class ChnaBattleSession{
     hitNumberInputs:OriginalHitNumberInput[];
     hitBarInputs:OriginalHitBarInput[];statusIcons:OriginalStatusInput[];
     rowPhase?:number;rowViewPhase?:number;
-    mainClock:number;stanceEvents:OriginalIdleScanEvent[];
+    mainClock:number;mainDispatch?:OriginalMainDispatch;stanceEvents:OriginalIdleScanEvent[];
     impacts:OriginalImpactSlot[];impactEvents:OriginalImpactEvent[];
     exitFrames:BattleExitFrame[];exitEntryDraws:number;exitReturns:{slot:number;tick:number;plan:OriginalReturnPlan}[]};
   private captureVisuals=false;
@@ -111,20 +123,33 @@ export class ChnaBattleSession{
   get actionRunning(){return !!this.actionContinuation;}
   private requireActionBoundary(){
     if(this.actionContinuation)throw new Error('Original battle action continuation is still running');
+    if(this.timedOwner?.waiting)throw new Error('Original timed callback still owns battle continuation');
+    if(this.battlePresentation||this.presentationBlocked)throw new Error('Original battle presentation still owns battle continuation');
   }
   private lastNativeAction?:{actionId:number;callbacks:number;frames:number;hits:number};
+  get battleTint(){return this.nativeFrames?.tint?structuredClone(this.nativeFrames.tint):undefined;}
   get request(){return structuredClone(this.originalRequest);}
 
   constructor(request:BattleRequest,state:MapwWorldState,script:ScriptState,stream:Uint8Array,resources:SharedBattleResources,private readonly worldRuntime?:MapwWorldRuntime,
-    private readonly chapters?:ReadonlyMap<number,ChapterScripts>){
+    private readonly chapters?:ReadonlyMap<number,ChapterScripts>,timedDiagnostic?:TimedBattleConfig,presentationStyle?:ScreenTextStyle){
     // @30285 belongs to the outer battle loop; existing action
     // continuations do not reproduce that interleave. Only a zero
     // countdown is equivalent to ordinary 1F. Never silently skip
     // a live interlude or substitute a numeric victory.
-    if(request.interlude?.counter)
+    if(request.interlude?.counter&&!timedDiagnostic)
       throw new Error('Original timed battle outer interlude owner not migrated: '+request.interlude.counter+' / '+request.interlude.reference);
+    if(timedDiagnostic&&(!request.interlude?.counter||!worldRuntime||!chapters||!resources.partyBattleAnimations))
+      throw new Error('Original timed diagnostic needs positive request and complete resource owners');
+    this.timedDiagnostic=timedDiagnostic?structuredClone(timedDiagnostic):undefined;
+    this.presentationStyle=presentationStyle?{...presentationStyle}:undefined;
+    if(presentationStyle&&(!worldRuntime||!chapters))throw new Error('Original battle presentation requires shared script and world owners');
+    if(presentationStyle&&timedDiagnostic&&!isTimedBattleHost(timedDiagnostic))
+      throw new Error('Original tutorial-to-timed diagnostic register continuation not migrated');
+    if(isTimedBattleHost(timedDiagnostic)&&!presentationStyle)
+      throw new Error('Original timed serial host requires the presentation owner');
     const p=state.chnaParty,c=state.chnaControls;
-    if(request.special||request.sceneId!==state.entryId||!state.pendingScript||!p||!c||
+    // TS is a one-shot music-reload policy, not a different numeric battle.
+    if(request.sceneId!==state.entryId||!state.pendingScript||!p||!c||
        !state.chnaLead||!state.leader||state.chnaTemporaryLead||state.chnaLeadHidden||
        state.randomCursor===undefined)throw new Error('Ordinary battle requires original scene, bound party, RNG and control registers');
     validateChnaParty(p);
@@ -135,7 +160,11 @@ export class ChnaBattleSession{
       s.runtimeFlags!==0||s.persistentFlags!==0||s.statusGuard!==undefined&&![0,0x8000].includes(s.statusGuard)))
       throw new Error('Original special gauge/status registers not migrated');
     if(state.chnaLead.id!==p.slots[4].id||
-      e.entities.records.slice(0,p.count).some((x,i)=>x.field00!==p.slots[i].id||x.field08!==17)||
+      // 2F5AC skips type3, not every type other than 17. CHNA
+      // may temporarily place a real resident follower in type2
+      // before calling the battle. Keep its original live type;
+      // no roster identity or geometry is inferred from type alone.
+      e.entities.records.slice(0,p.count).some((x,i)=>x.field00!==p.slots[i].id||![2,17].includes(x.field08))||
       e.entities.records.slice(p.count,5).some(x=>x.field00))
       throw new Error('Ordinary battle roster/live-slot mismatch');
     if(p.slots.some((s,i)=>(i<p.count||i===4)&&(!s.maxHp||!s.level)))
@@ -147,7 +176,7 @@ export class ChnaBattleSession{
     const enc=resources.catalog.encounter(request.encounterId);this.encounter=enc;
     const input:BattlePartyInput={
       party:[{id:p.slots[4].id}],followers:p.slots.slice(0,p.count).map(s=>({entityId:s.id})),
-      entities:e.entities.records.map((x,i)=>i<5?{id:i<p.count?x.field00:0,type:i<p.count?17:3}:{id:x.field00,type:x.field08}),
+      entities:e.entities.records.map((x,i)=>i<5?{id:i<p.count?x.field00:0,type:i<p.count?x.field08:3}:{id:x.field00,type:x.field08}),
       combatProfiles:p.slots.map((s,i)=>({slot:i,hp:s.hp,maxHp:s.maxHp,shownHp:s.hp,mp:s.mp,maxMp:s.maxMp,gauge:0,
         gaugeCap:r.slots[i].gaugeCap,actionParameter:s.level,evadeWord:r.slots[i].evadeWord,
         runtimeFlags:r.slots[i].runtimeFlags,persistentFlags:r.slots[i].persistentFlags,effectMarker:s.experience,...(r.slots[i].statusGuard?{statusGuard:r.slots[i].statusGuard}:{})})),
@@ -188,33 +217,35 @@ export class ChnaBattleSession{
       }
       this.mapDraft=q.draft;this.mapSweeps.push({...q.summary,clock:'idle'});
       return q.draft.state.randomCursor!;
-    }:undefined);
+    }:undefined,this.timedDiagnostic||this.presentationStyle?()=>this.afterBattleScan():undefined);
   }
   get snapshot(){return this.engine.snapshot;}
   get initialization(){return structuredClone(this.engine.initialization);}
   advance(limit=10000){
-    this.requireActionBoundary();const n=this.engine.advance(limit);this.reconcileCommandOwner();return n;
+    this.requireActionBoundary();this.requireTimedNativeClock();
+    const n=this.engine.advance(limit);this.reconcileCommandOwner();return n;
   }
   advanceWhileSelecting(limit=1){
     this.requireActionBoundary();
+    this.requireTimedNativeClock();
     if(!this.nativeFrames)throw new Error('Original active selection requires native clock');
     const n=this.engine.advance(limit,true);this.reconcileCommandOwner();return n;
   }
-  get canCyclePartySelection(){return !this.actionRunning&&this.engine.canCycleNativeParty;}
+  get canCyclePartySelection(){return !this.actionRunning&&!this.timedOwner?.waiting&&!this.battlePresentation&&!this.presentationBlocked&&this.engine.canCycleNativeParty;}
   cyclePartySelection(){
     this.requireActionBoundary();const result=this.engine.cycleNativeParty();this.closeCommandMenu();return result;
   }
   /** A bounded command-selection front end, not the original
    * modal phase4/13/14/17 stack. Numeric ownership is unchanged. */
-  get commandMenuAvailable(){return !!this.commandMenuTables&&!!this.nativeFrames&&!!this.rowRaster;}
+  get commandMenuAvailable(){return !this.battleCallbackPending&&!!this.commandMenuTables&&!!this.nativeFrames&&!!this.rowRaster;}
   get commandMenuSnapshot(){
     const owner=this.snapshot.ready.party;
-    if(this.actionRunning||!owner)return undefined;
+    if(this.actionRunning||this.battleCallbackPending||!owner)return undefined;
     return this.commandMenu?.owner===owner?structuredClone(this.commandMenu):undefined;
   }
   get selectedCommand(){
     const owner=this.snapshot.ready.party;
-    return !this.actionRunning&&owner&&this.commandChoice?.owner===owner?this.commandChoice.command:undefined;
+    return !this.actionRunning&&!this.battleCallbackPending&&owner&&this.commandChoice?.owner===owner?this.commandChoice.command:undefined;
   }
   openCommandMenu(x:number,y:number){
     this.requireActionBoundary();const owner=this.snapshot.ready.party;
@@ -369,12 +400,141 @@ export class ChnaBattleSession{
       throw new Error('Original continuous GF clock requires fresh native battle');
     const g=this.worldRuntime!.battleActionContext(this.mapDraft!.state,this.encounter,seed.partyGF!,this.entryGeometry?.camera);
     const actors=[...s.party,...s.enemies].filter(a=>a.active&&a.entityType!==3).map(g.seed).sort((a,b)=>a.slot-b.slot);
+    let timed:OriginalTimedBattleOwner|undefined;
+    if(this.timedDiagnostic){
+      timed=new OriginalTimedBattleOwner(this.originalRequest.interlude!,this.timedDiagnostic,g.runtime,
+        this.worldRuntime!,this.chapters!,seed.stream,seed.world.activeChapter??seed.world.world.entry(seed.world.entryId).headerByte14);
+      const camera=g.screenOrigin;
+      this.mapDraft={...this.mapDraft!,state:{...this.mapDraft!.state,viewportX:camera.x*8,
+        chnaCamera:{...camera,targetX:camera.x,targetY:camera.y,frame:0}}};
+    }
     this.engine.enableNativeHitDisplay(this.hitDisplayMode,a=>{
       const pose=this.nativeFrames?.actors.find(p=>p.slot===nativeCombatSlot(a));
       return !!pose&&!(pose.flags&0x08000000)&&!(pose.phaseWord>>>16);
     });
-    this.nativeFrames={runtime:g.runtime,actors,rowPhase:this.rowRaster?.wave.initialPhase,rowViewPhase:this.rowRaster?.wave.initialPhase,mainClock:0,stanceEvents:[],idleUpdates:0,idleDraws:0,actionUpdates:0,actionDraws:0,sounds:[],
+    this.nativeFrames={runtime:g.runtime,actors,tint:g.tint,rowPhase:this.rowRaster?.wave.initialPhase,rowViewPhase:this.rowRaster?.wave.initialPhase,mainClock:0,stanceEvents:[],idleUpdates:0,idleDraws:0,actionUpdates:0,actionDraws:0,sounds:[],
       delayFrames:0,delayReturns:[],videoFills:[],hitPoseEvents:[],hitNumberInputs:[],hitBarInputs:[],statusIcons:[],impacts:[],impactEvents:[],exitFrames:[],exitEntryDraws:0,exitReturns:[]};
+    this.timedOwner=timed;
+  }
+  private requireTimedNativeClock(){
+    if(this.timedDiagnostic&&!this.timedOwner)throw new Error('Original timed diagnostic requires continuous native clock');
+  }
+  get timedBattleStatus(){return this.timedOwner?.status;}
+  get battlePresentationEvent(){return this.battlePresentation?.event;}
+  get timedCallbackEvent(){return this.timedOwner?.event;}
+  get battleCallbackPending(){return !!(this.battlePresentation||this.presentationBlocked||this.timedOwner?.waiting);}
+  get battleScreenText(){return this.battlePresentation?.screenText??[];}
+  get battleTutorialStatus(){return {...(this.battlePresentation?.status??this.tutorialResult),completed:!!this.tutorialResult,blocked:this.presentationBlocked};}
+  get battleScreenTextStyle(){return this.presentationStyle?{...this.presentationStyle}:undefined;}
+  /** 30153 follows the committed main scan. Flag56 is set before
+   * calling the original reference 0205. This nested UI is not an
+   * action, GF scan or field update. Ordinary player sessions own
+   * it explicitly; headless historical numeric probes don't. */
+  private afterBattleScan(){
+    if(this.presentationStyle&&this.nativeFrames&&!this.mapDraft!.state.globals.flags.includes(56)){
+      try{
+        const draft=this.mapDraft!,s=this.snapshot,flags=[...draft.state.globals.flags,56].sort((a,b)=>a-b);
+        const script={...structuredClone(this.phase15Script),inventory:s.inventory!.map(x=>({...x})),
+          flags,variables:draft.state.globals.variables.slice()};
+        const owner=new OriginalBattlePresentation(this.chapters!,0x205,draft.state.entryId,
+          draft.state.world.entry(draft.state.entryId).headerByte14,this.phase15Seed.world.activeChapter??draft.state.world.entry(draft.state.entryId).headerByte14,
+          script,{stream:this.phase15Seed.stream,cursor:s.rngCursor},this.presentationStyle);
+        this.closeCommandMenu();this.actionViews=[];this.battlePresentation=owner;
+        const event=owner.run();
+        if(event.kind==='end'){
+          this.finishBattlePresentation();
+          if(this.timedOwner)this.afterTimedIdle(true);
+        }
+        return true;
+      }catch(error){this.presentationBlocked=String(error);throw error;}
+    }
+    return this.timedOwner?this.afterTimedIdle():false;
+  }
+  advanceBattlePresentation(){
+    const owner=this.battlePresentation;
+    if(!owner||this.presentationBlocked)throw new Error('No resumable original battle presentation');
+    try{
+      const e=owner.advance();
+      if(e.kind==='end'){
+        this.finishBattlePresentation();
+        if(this.timedOwner)this.afterTimedIdle(true);
+      }
+      return e;
+    }catch(error){this.presentationBlocked=String(error);throw error;}
+  }
+  private finishBattlePresentation(){
+    const owner=this.battlePresentation!,q=owner.finish(),draft=this.mapDraft!,s=this.snapshot;
+    if(q.randomCursor!==s.rngCursor||!q.script.flags.includes(56))
+      throw new Error('Original battle tutorial publication mismatch');
+    this.phase15Script=q.script;this.presentationStyle=q.style;
+    this.mapDraft={...draft,state:{...draft.state,globals:{...draft.state.globals,
+      flags:q.script.flags.slice(),variables:q.script.variables.slice()}}};
+    this.tutorialResult=owner.status;this.battlePresentation=undefined;
+    // Ordinary 1F has no timed tail. Native secondary/EBX after
+    // the tutorial is not yet a supported positive-70 seed.
+  }
+  /** The explicit development carrier counts committed host main
+   * scans, never inner GF callbacks. The surrounding serial host
+   * is not yet the complete native 3012C concurrent dispatcher. */
+  private afterTimedIdle(afterTutorial=false){
+    const owner=this.timedOwner;
+    if(!owner)throw new Error('Original timed diagnostic clock missing');
+    if(!owner.counting)return false;
+    const s=this.snapshot,bank=this.nativeFrames!,draft=this.mapDraft!;
+    if(s.outcome)return false; // formal result path remains separate
+    const records=draft.state.world.entry(draft.state.entryId).entities.records;
+    const liveSlots=originalCombatSlots(records,[...s.party,...s.enemies],s.statusEffects??[],bank.impacts);
+    for(const r of liveSlots)if(r.owner==='map'){
+      r.type=battleMapLiveType(draft,r.slot);r.entryFlags=records[r.slot].field09;
+    }
+    // The last completed main dispatch supersedes the previous
+    // latch even when that row was released during its callback.
+    if(bank.mainDispatch)owner.recordMainDispatch(bank.mainDispatch);
+    const effects=structuredClone(s.statusEffects??[]);
+    for(const e of effects){
+      const row=liveSlots.find(r=>r.owner==='effect'&&r.effectPoolSlot===e.poolSlot);
+      if(!row||!e.native)throw new Error('Original timed effect physical owner missing');
+      row.entryFlags=e.native.flags;
+    }
+    const combat={...this.nativeScanState(bank.actors,draft.state.pathPool??{},bank.tint),liveSlots,
+      interludeEffects:effects,palette:draft.state.chnaPalette};
+    const script={...structuredClone(this.phase15Script),inventory:s.inventory!.map(x=>({...x})),
+      flags:draft.state.globals.flags.slice(),variables:draft.state.globals.variables.slice()};
+    owner.afterIdle({tick:s.ticks,combat,draft,script,randomCursor:s.rngCursor},afterTutorial);
+    if(owner.waiting){this.closeCommandMenu();this.actionViews=[];}
+    if(owner.status.event?.kind==='end')this.publishTimedInterlude();
+    return owner.waiting;
+  }
+  advanceTimedInterlude(){
+    const owner=this.timedOwner;
+    if(!owner?.waiting||owner.status.blocked)throw new Error('No resumable original timed callback');
+    const event=owner.status.event?.kind==='end'?owner.status.event:owner.advance();
+    if(event?.kind==='end')this.publishTimedInterlude();
+    return event;
+  }
+  private publishTimedInterlude(){
+    try{this.finishTimedInterlude();}
+    catch(error){this.timedOwner!.rejectPublication(error);throw error;}
+  }
+  private finishTimedInterlude(){
+    const owner=this.timedOwner!,q=owner.prepareFinish(),bank=this.nativeFrames!;
+    const s=this.snapshot,prior=this.phase15Script;
+    if(q.script.money!==prior.money||JSON.stringify(q.script.recordIds)!==JSON.stringify(prior.recordIds)||
+       JSON.stringify(q.script.audio)!==JSON.stringify(prior.audio)||JSON.stringify(q.script.battle)!==JSON.stringify(prior.battle)||
+       Object.entries(q.draft.liveTypes??{}).some(([slot,type])=>
+         type!==q.draft.state.world.entry(q.draft.state.entryId).entities.records[Number(slot)]?.field08)||
+       bank.sounds.length+q.sounds.length>=100000||this.mapSweeps.length+q.sweeps.length>=100000||
+       q.combat.actors.some(a=>a.type!==3&&(a.phaseWord>>>16||a.flags&0x14000000))||
+       [...s.party,...s.enemies].some(a=>a.active&&a.entityType!==3&&(a.delayUpdates||a.nativeExit)))
+      throw new Error('Original timed callback publication exceeds bounded owner');
+    // Validation and projection precede publication. A hidden enemy
+    // remains a real encounter binding, not a fake withdrawal/death.
+    this.engine.commitNativeInterlude(q.combat.actors,q.script.inventory,q.randomCursor,q.combat.interludeEffects??[]);
+    owner.publish(q.frame);
+    this.phase15Script=q.script;this.mapDraft=q.draft;
+    this.nativeFrames={...bank,actors:q.combat.actors,tint:q.combat.tint,sounds:[...bank.sounds,...q.sounds]};
+    this.mapSweeps.push(...q.sweeps.map(summary=>({...summary,clock:'interlude' as const})));
+    this.closeCommandMenu();this.actionViews=[];
   }
   /** Read-only live presentation including noncombat map poses.
    * Do not replace combatants with the pre-battle field leader. */
@@ -387,16 +547,19 @@ export class ChnaBattleSession{
     const excluded=new Set([...this.combatSlots,...view.actors.map(a=>a.slot)]);
     const evacuated=this.entryGeometry?.evacuated??[];
     for(const [slot,r] of entry.entities.records.entries()){
-      if(slot<5||excluded.has(slot)||!r.field00||[3,7,8,9,10,11,13,14].includes(r.field08))continue;
+      const type=battleMapLiveType(draft,slot);
+      const hidden=draft.liveTypes?.[slot]===undefined?[3,7,8,9,10,11,13,14].includes(type):[3,7,8,9,13].includes(type);
+      if(slot<5||excluded.has(slot)||!r.field00||hidden)continue;
       const f=world.actors[slot]?.pose;if(!f)continue;
       const position=evacuated.find(a=>a.slot===slot)?.position??entry.entities.prefixValues[slot];
       const origin=runtime.screenBase(position,view.camera);
-      view.actors.push({slot,type:r.field08,position,screenX:origin.x,screenY:origin.y,frame:{...f},renderFlags:0});
+      view.actors.push({slot,type,position,screenX:origin.x,screenY:origin.y,frame:{...f},renderFlags:0});
     }
     view.palette??=structuredClone(world.chnaPalette);
     return view;
   }
   get battleVisualFrame(){
+    if(this.timedOwner?.waiting&&this.timedOwner.view)return this.timedOwner.view;
     const bank=this.nativeFrames,draft=this.mapDraft;
     if(!bank||!draft)return undefined;
     const view=this.visualFrame({...this.nativeScanState(bank.actors,draft.state.pathPool??{},bank.tint),hitNumberInputs:bank.hitNumberInputs,
@@ -426,7 +589,10 @@ export class ChnaBattleSession{
   drainBattleVisuals(){const q=this.actionViews;this.actionViews=[];return q;}
   get nativeFramesEnabled(){return !!this.nativeFrames;}
   nativeSoundsSince(cursor:number){
-    const sounds=this.nativeFrames?.sounds??[];
+    // During a nested callback its staged cues are audible once.
+    // Publication appends exactly that same suffix, so a host audio
+    // cursor never replays it on normal @@.
+    const sounds=[...(this.nativeFrames?.sounds??[]),...(this.timedOwner?.stagedSounds??[])];
     if(!Number.isInteger(cursor)||cursor<0||cursor>sounds.length)throw new Error('Invalid battle audio cursor');
     return {next:sounds.length,sounds:structuredClone(sounds.slice(cursor))};
   }
@@ -539,7 +705,11 @@ export class ChnaBattleSession{
     const poolBase=this.mapDraft!.state.world.entry(this.mapDraft!.state.entryId).entities.records.length;
     let nextImpactSlot=0;
     const sweepBefore=(limit:number,presentation:{frames:AnimationFrame[];sounds:AnimationSound[]}=step)=>{
-      for(;nextImpactSlot<limit;nextImpactSlot++)bank.runtime.sweepImpact(state,nextImpactSlot,presentation.frames,presentation.sounds);
+      for(;nextImpactSlot<limit;nextImpactSlot++){
+         const impact=state.impacts?.find(a=>a.poolSlot===nextImpactSlot);
+         if(impact)state.mainDispatch=originalMainDispatch(impact.slot,impact.phaseWord>>>16);
+         bank.runtime.sweepImpact(state,nextImpactSlot,presentation.frames,presentation.sounds);
+       }
     };
     const effectCommit=!effects.length||projected.terminalDrain?undefined:planOriginalEffectTick(projected.roster,effects,
       new OriginalRandom(this.phase15Seed.stream,cursor),s.counters,s.ticks+1,key=>this.engine.nativeEffectBase(key),key=>{
@@ -556,7 +726,13 @@ export class ChnaBattleSession{
         if(q.cancelDelay)delete target.delayUpdates;
         (state.hitPoseEvents??=[]).push(...q.events);
         if(hit.lethal)(state.videoFills??=[]).push({slot:p.slot,index:15,bytes:64000});
-      },(slot,presentation)=>{sweepBefore(slot,presentation);nextImpactSlot=slot+1;});
+      },(slot,presentation)=>{
+         sweepBefore(slot,presentation);
+         const effect=effects.find(e=>e.poolSlot===slot);
+         if(!effect?.native)throw new Error('Original main effect dispatch register missing');
+         state.mainDispatch=originalMainDispatch(poolBase+slot,effect.native.phaseWord>>>16);
+         nextImpactSlot=slot+1;
+       });
     if(effectCommit){
       cursor=effectCommit.cursor;
       step.frames.push(...effectCommit.frames);step.sounds.push(...effectCommit.sounds);
@@ -583,13 +759,15 @@ export class ChnaBattleSession{
     if(bank.hitPoseEvents.length+(state.hitPoseEvents?.length??0)>=100000)throw new Error('Original hit pose journal budget exceeded');
     if(bank.videoFills.length+(state.videoFills?.length??0)>=100000)throw new Error('Original video fill journal budget exceeded');
     return {cursor,delays,exits,effectCommit,displayRoster,draft:this.worldRuntime!.withBattlePathPool(this.mapDraft!,state.pathPool!),
-      bank:{...bank,actors:state.actors,tint:state.tint,mainClock:clock.after,stanceEvents:[...bank.stanceEvents,...stanceEvents],hitNumberInputs,hitBarInputs,statusIcons,idleUpdates:bank.idleUpdates+1,
+      bank:{...bank,actors:state.actors,tint:state.tint,mainDispatch:state.mainDispatch,mainClock:clock.after,stanceEvents:[...bank.stanceEvents,...stanceEvents],hitNumberInputs,hitBarInputs,statusIcons,idleUpdates:bank.idleUpdates+1,
       idleDraws:bank.idleDraws+step.frames.length,sounds:[...bank.sounds,...step.sounds],
       delayFrames:bank.delayFrames+delays.length,delayReturns:returns,
       exitFrames:[...bank.exitFrames,...(state.exitFrames??[])],exitEntryDraws:bank.exitEntryDraws+entryDraws,
       videoFills:[...bank.videoFills,...(state.videoFills??[])],hitPoseEvents:[...bank.hitPoseEvents,...(state.hitPoseEvents??[])],impacts:state.impacts??[],impactEvents:[...bank.impactEvents,...(state.impactEvents??[])],exitReturns}};
   }
   private requireNumericCompatibility(){
+    this.requireActionBoundary();
+    if(this.timedDiagnostic)throw new Error('Original timed diagnostic has no numeric-only route');
     if(this.nativeFrames)throw new Error('Original continuous GF clock requires native action route');
   }
   get battleEntryGeometry(){return this.entryGeometry?structuredClone(this.entryGeometry):undefined;}
@@ -621,6 +799,7 @@ export class ChnaBattleSession{
   }
   private phase15Transaction(includePhase11=false,includePhysical=false,stream=false){
     this.requireActionBoundary();
+    this.requireTimedNativeClock();
     const seed=this.phase15Seed;
     if(!this.worldRuntime||!this.chapters||!seed.partyGF||!this.mapDraft)
       throw new Error('Original phase15 formal resource owner unavailable');
@@ -670,15 +849,25 @@ export class ChnaBattleSession{
         }
         if(this.captureVisuals||stream)visuals.push(view);fillCursor=state.videoFills?.length??0;
       }}:{}),
-      mapFrame:cursor=>{
+      mapFrame:(cursor,registers)=>{
         if(this.mapSweeps.length+summaries.length>=100000)throw new Error('Original battle MAPW journal budget exceeded');
-        const before=draft.state.globals,q=this.worldRuntime!.battleMapSweep(draft,cursor);
-        if(JSON.stringify(q.draft.state.globals.flags)!==JSON.stringify(before.flags)||
-           JSON.stringify(q.draft.state.globals.variables)!==JSON.stringify(before.variables))
-          throw new Error('Original phase15 simultaneous MAPW/CHNA register writes not migrated');
-        draft=q.draft;summaries.push({...q.summary,clock:'action'});return draft.state.randomCursor!;
+        // 34998 -> 2FBC1 -> 2FC27 -> 2FBCC executes MAPW in
+        // the same global bank before CHNA resumes. Seed this frame
+        // from the current script, then return the ordered writes.
+        // The action transaction still owns publication/rollback.
+        const before={...draft.state.globals,flags:registers.flags.slice(),variables:registers.variables.slice()};
+        const q=this.worldRuntime!.battleMapSweep({...draft,state:{...draft.state,globals:before}},cursor);
+        const after=q.draft.state.globals;
+        const changes={addedFlags:after.flags.filter(x=>!before.flags.includes(x)),removedFlags:before.flags.filter(x=>!after.flags.includes(x)),
+          variables:after.variables.flatMap((value,index)=>value!==before.variables[index]?[{index,before:before.variables[index],after:value}]:[])};
+        draft=q.draft;summaries.push({...q.summary,clock:'action',
+          ...(changes.addedFlags.length||changes.removedFlags.length||changes.variables.length?{registerChanges:changes}:{})});
+        return {cursor:draft.state.randomCursor!,flags:after.flags.slice(),variables:after.variables.slice()};
       }};
     const commit=(action:BattleAction)=>{
+    // A serial action is not a reconstructed native 31C75 phase
+    // scan. Do not reuse the explicit initial 8B2A seed after it.
+    this.timedOwner?.invalidateDispatch();
     const result=action.phase15;
     if(!result){
       if(bank&&action.nativeRetreat){
@@ -698,6 +887,11 @@ export class ChnaBattleSession{
       return;
     }
 
+    const caller=[...source.party,...source.enemies].find(a=>a.key===action.source);
+    if(!caller)throw new Error('Original serial phase caller missing');
+    // Only the player-host projection records a collapsed successful
+    // serial caller; strict diagnostics still await a real main dispatch.
+    if(result.phase!==undefined)this.timedOwner?.recordSerialDispatch(nativeCombatSlot(caller),result.phase);
     this.phase15Script=structuredClone(result.script);
     this.mapDraft={...draft,state:{...draft.state,randomCursor:this.snapshot.rngCursor,
       globals:{...draft.state.globals,flags:result.script.flags.slice(),variables:result.script.variables.slice()},
@@ -768,6 +962,7 @@ export class ChnaBattleSession{
       bank.runtime.validateIdleVariant(q.pose);
       staged=q.pose;return q.actor;
     });
+    this.timedOwner?.recordSerialDispatch(staged!.slot,17);
     this.nativeFrames={...bank,actors:bank.actors.map(a=>a.slot===staged!.slot?staged!:a)};
     this.actionViews=[];
     return action;
@@ -802,6 +997,103 @@ export class ChnaBattleSession{
   /** @1F9B1 / @20F5A use original live lookup after inverse
    * battle slot swaps. Preserve explicit GF requests separately from
    * the battle-entry world. No DOS combat animation is claimed. */
+  private resultChoreography=false;
+  private resultPathSlots=new Set<number>();
+  private resultBehaviors=new Map<number,{slot:number;id:number;program:number}>();
+  get resultFollowerBehaviors(){return [...this.resultBehaviors.values()].map(q=>({...q}));}
+  /** 1F824/1F82D/1F833: live D219 write clears E4D9 and
+   * FAB9 and releases the F479 allocation. 34587 saves the
+   * inverse-swapped party columns; 348B6/348C1 reset equipment/GF,
+   * not the behavior word. Restrict to the observed single follower
+   * lookup; other result-phase live record writes remain guarded. */
+  resultFollowerBehavior(args:number[]){
+    this.requireActionBoundary();
+    if(!this.snapshot.outcome||args.length!==4||args[0]!==0x8000||args[1]!==12||
+       !Number.isInteger(args[2])||args[2]<=0||args[2]>=0x8000||
+       !Number.isInteger(args[3])||args[3]<0||args[3]>65535)
+      throw new Error('Unsupported original result behavior operands');
+    const id=args[2],program=args[3],slot=this.slotIds.findIndex(x=>x===id);
+    const member=this.snapshot.party.find(a=>a.sourceSlot===slot&&a.entityId===id&&a.active);
+    if(slot<0||slot>=this.originalParty.count||!member)
+      throw new Error('Original result behavior requires a bound follower');
+    if(this.nativeFrames){
+      const {source}=this.resultOwner();
+      const actor=source.actors.find(a=>a.slot===nativeCombatSlot(member)&&a.id===id);
+      if(!actor)throw new Error('Original result behavior native actor missing');
+      source.pathPool=copyOriginalPathPool(source.pathPool??{});
+      if(actor.pathSlot!==undefined)freeOriginalPathBuffer(source.pathPool,actor.pathSlot);
+      actor.pathPcDelta=0;actor.target=0;
+      this.commitResultPose(source);
+    }
+    const edit={slot,id,program};this.resultBehaviors.set(slot,edit);return {...edit};
+  }
+  private resultOwner(){
+    this.requireActionBoundary();
+    if(!this.snapshot.outcome||!this.nativeFrames||!this.mapDraft||!this.worldRuntime)
+      throw new Error('Original result choreography requires completed native battle');
+    const bank=this.nativeFrames;
+    const actors=structuredClone(bank.actors);
+    // 2FA8B..2FAA8 clears the saved GF and target-lock arrays.
+    // No numeric outcome, inventory or reward is changed here.
+    if(!this.resultChoreography)for(const a of actors){a.savedAnimation=0;a.targetLocks=0;}
+    return {bank,source:this.nativeScanState(actors,this.mapDraft.state.pathPool??{},bank.tint)};
+  }
+  private commitResultPose(q:BattleActionState){
+    const bank=this.nativeFrames!;
+    const draft=this.worldRuntime!.withBattlePathPool(this.mapDraft!,q.pathPool??{});
+    this.nativeFrames={...bank,actors:q.actors,tint:q.tint};
+    this.mapDraft=draft;this.resultChoreography=true;
+  }
+  resultPathCommand(op:0x52|0x53,args:number[]){
+    if(args.length!==(op===0x52?3:1)||args.some(n=>!Number.isInteger(n)||n<0||n>65535)||op===0x52&&args[1]===65535)
+      throw new Error('Original result path needs explicit absolute operands');
+    const slot=this.slotIds.findIndex(id=>id===args[0]);
+    if(slot<5||!this.combatSlots.has(slot))throw new Error('Original result path requires a live enemy binding');
+    const {bank,source}=this.resultOwner();
+    const before=source.actors.find(a=>a.slot===slot&&a.id===args[0]);
+    if(!before||op===0x53&&!this.resultPathSlots.has(slot))
+      throw new Error('Original result path actor/target not initialized');
+    const q=bank.runtime.resultPath(source,slot,op===0x52?'search':'step',op===0x52?args[1]+65536*args[2]:undefined);
+    if(q.kind!=='advanced')throw new Error(q.kind==='blocked'?q.reason:'Original result path continuation');
+    const after=q.state.actors.find(a=>a.slot===slot)!;
+    this.commitResultPose(q.state);this.resultPathSlots.add(slot);
+    return {slot,id:args[0],from:before.position,to:after.position,target:after.target,
+      pathSlot:after.pathSlot,frames:q.frames,sounds:q.sounds};
+  }
+  resultPathReached(id:number){
+    const slot=this.slotIds.findIndex(x=>x===id),a=this.nativeFrames?.actors.find(a=>a.slot===slot);
+    if(!this.resultChoreography||!this.resultPathSlots.has(slot)||!a||a.id!==id)
+      throw new Error('Original result path comparison requires bound target');
+    return a.position===a.target;
+  }
+  get resultDrawAvailable(){
+    return !!(this.snapshot.outcome&&this.nativeFrames&&this.mapDraft&&this.worldRuntime);
+  }
+  get resultVisualFrame(){
+    if(!this.resultChoreography||!this.nativeFrames||!this.mapDraft)return undefined;
+    const bank=this.nativeFrames;
+    const view=this.visualFrame(this.nativeScanState(bank.actors,this.mapDraft.state.pathPool??{},bank.tint),this.mapDraft);
+    view.rowPhase=bank.rowViewPhase;
+    return view;
+  }
+  prepareResultDraw(){
+    // @1F4E0 presents the completed result bank even when no
+    // preceding 52/53 or 1C has installed a result choreography.
+    // Establish its view before yielding the presentation event.
+    // Enter the same bounded 2FA10 result owner, never a main scan.
+    if(!this.resultChoreography){
+      const {source}=this.resultOwner();this.commitResultPose(source);
+    }
+  }
+  drawResultFrame(){
+    this.prepareResultDraw();
+    const bank=this.nativeFrames!,view=this.resultVisualFrame!;
+    // 1F4E0 draws/presents without a battle main scan or field sweep.
+    if(this.rowRaster&&bank.rowPhase!==undefined){
+      bank.rowViewPhase=bank.rowPhase;
+      bank.rowPhase=advanceBattleRowPhase(view,this.rowRaster,bank.rowPhase);
+    }
+  }
   presentation(op:0x1c|0x56,args:number[],currentSlot:number,decode:(slot:number,direction:number,animation?:number,previous?:BattleMapActorFrame,evacuated?:EvacuatedActor)=>BattleMapActorFrame){
     this.requireActionBoundary();
     // Only 1C gives FFFF the current-map-slot meaning; 56 goes
@@ -824,6 +1116,19 @@ export class ChnaBattleSession{
       const frame=decode(slot,this.encounter.enemyDirection,op===0x1c?args[1]:undefined,this.mapFrames.get(slot),this.entryGeometry?.evacuated.find(a=>a.slot===slot));
       this.mapFrames.set(slot,frame);
       return {id:actual,animation:frame.record.field16,advances:frame.advances,mapFrame:structuredClone(frame)};
+    }
+    if(slot>=5&&this.nativeFrames&&this.snapshot.outcome){
+      const {bank,source}=this.resultOwner(),actor=source.actors.find(a=>a.slot===slot&&a.id===actual);
+      if(!actor||actor.type===3||actor.phaseWord>>>16)
+        throw new Error('Original result GF requires a resident ordinary enemy');
+      const q=bank.runtime.animation(source,actual,op===0x1c?args[1]:undefined);
+      if(q.kind!=='advanced')throw new Error(q.kind==='blocked'?q.reason:'Original result GF continuation');
+      const after=q.state.actors.find(a=>a.slot===slot)!;
+      if(after.phaseWord>>>16)throw new Error('Original result GF changed unsupported phase');
+      this.commitResultPose(q.state);
+      const advances=op===0x1c?0:(this.explicitAnimations.get(slot)?.advances??0)+1;
+      this.explicitAnimations.set(slot,{animation:after.animation,advances});
+      return {id:actual,animation:after.animation,advances,resultSounds:q.sounds};
     }
     if(op===0x1c){
       if(!Number.isInteger(args[1])||args[1]<1||args[1]>65535)throw new Error('Invalid original GF word');
@@ -861,7 +1166,7 @@ export class ChnaBattleSession{
           if(g.levelAfter>g.levelBefore){
             s.maxHp+=g.hpIncrease;s.maxMp+=g.mpIncrease;s.hp=s.maxHp;s.mp=s.maxMp;
             s.base=[s.base[0]+g.attackIncrease,s.base[1]+g.defenseIncrease,s.base[2]+g.rateIncrease];
-            for(const skill of g.learning)s.skills=insertSkillSlot(s.skills,skill.itemId);
+            for(const skill of g.learning)s.skills=insertGrowthSkillSlot(s.skills,skill.itemId);
           }
         }
       }
@@ -877,11 +1182,10 @@ export class ChnaBattleSession{
   }
   /** @33F74, @341D4..34448 and 34884..348F1.
    * Mixed ordinary survivors preserve defeated HP0 and omit their
-   * XP reward. Explicitly reject withdrawal/special enemy cleanup. */
+   * XP reward. The settlement retains the original protected-enemy mask. */
   victoryPlan():OrdinaryVictoryPlan{
     const settlement=this.result();
-    if(settlement.outcome!==2||!settlement.reward||
-       settlement.enemyReset.some(e=>!e.type3OnVictory))
+    if(settlement.outcome!==2||!settlement.reward)
       throw new Error('Original ordinary victory result required');
     const p=this.postParty(settlement),f=this.encounter.partyPositions;
     return {sceneId:settlement.sceneId,encounterId:settlement.encounterId,party:p,settlement,

@@ -28,8 +28,7 @@ export function originalHitBarInputs(actors:readonly BattleActionActor[],profile
  * Its unsigned right-limit comparison skips limits outside 320. */
 export function originalHitBarGlyphs(a:OriginalHitBarInput):OriginalBarGlyph[]{
  if(![a.x,a.y,a.timer,a.hp,a.previousHp,a.maxHp].every(Number.isSafeInteger)||
-   [a.timer,a.hp,a.previousHp,a.maxHp].some(n=>n<0||n>0xffffffff)||
-   a.hp>a.maxHp||a.previousHp>a.maxHp)throw new Error('Invalid native bar registers');
+   [a.timer,a.hp,a.previousHp,a.maxHp].some(n=>n<0||n>0xffffffff))throw new Error('Invalid native bar registers');
  const step=a.timer>>>16,y=a.y+((a.timer<<16)>>16),x=a.x;
  const out:OriginalBarGlyph[]=[{frameIndex:step>=7&&!(step&1)?0x84:0x83,x,y}];
  for(const [hp,frameIndex] of [[a.previousHp,0x82],[a.hp,0x81]]){

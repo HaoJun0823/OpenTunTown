@@ -1,0 +1,5609 @@
+{
+  "batch": 168,
+  "scope": "Original field F6/F5 ownership, enemy scripted physical normal action, anchor-then-GF placement; actual continuous finale diagnostics, not natural campaign.",
+  "core_tests": {
+    "passed": 982,
+    "failed": 0
+  },
+  "architecture": {
+    "imports": 1205,
+    "violations": 0
+  },
+  "native_audit": {
+    "dispatch_entries": 185,
+    "known_native_entries": 401,
+    "documented_dependencies": 225,
+    "ida_function_count": 1313,
+    "owner_resolutions": {
+      "unique": 394,
+      "unresolved": 7
+    },
+    "unique_resolved_call_edges": 2725,
+    "unresolved_call_sites": 34
+  },
+  "native_evidence": {
+    "field_GF": "1C756 clears per-draw 2352; 1C916..1C93C writes global six F6 limits/factors; 1C94B sets bit17; 1CA0F..1CA28 / 1CAAF..1CAC8 merge into B2D9. 13561 reads B2D9 then 13656 calls 12C74; 12D29/12D3F shift origin, 12D8F..12DBA selects tint.",
+    "normal_attack": "356AB -> 31133 reads action row, 356C5 adds low-word attack, 356DA tests bit28 (area) separately from bit19 (serialization). Actual ORC action62 flags84080000 phase15, basePower0, CHNA10/4912 (ref1023) 1C,5C,5B,1C,@@. Normal power80 observed; 11 genuine AI normal attacks.",
+    "placement": "1F774 writes anchor; 1F7B5 calls 1CBC9 -> 1CD03/1C756/1CD4C. Actual GF35139 old width15, GF35143 new width6, CHNA15/50571 target (151,22) in 160x30 grid. Validate new footprint rather than old, atomic rejection retained."
+  },
+  "fixed_battles": {
+    "requests": 47,
+    "committed": 47,
+    "phase1": 134,
+    "phase11": 18,
+    "phase15": 5,
+    "other": 0
+  },
+  "checkpoint": {
+    "rooms": 11,
+    "rejections": 23
+  },
+  "finale_diagnostics": {
+    "party-final": {
+      "scope": "Original scene893 and explicit CHNA15 request offset; diagnostic lead (HP12000 and attack4001/171 for victory only), no assigned result, no synthetic actors. Not natural campaign reachability.",
+      "sustained": false,
+      "fullParty": true,
+      "recruits": [
+        {
+          "chapter": 6,
+          "offset": 26966,
+          "operands": [
+            26,
+            390
+          ],
+          "slot": 15
+        },
+        {
+          "chapter": 14,
+          "offset": 58728,
+          "operands": [
+            566,
+            252
+          ],
+          "slot": 18
+        },
+        {
+          "chapter": 14,
+          "offset": 58722,
+          "operands": [
+            600,
+            253
+          ],
+          "slot": 17
+        },
+        {
+          "chapter": 14,
+          "offset": 58716,
+          "operands": [
+            543,
+            249
+          ],
+          "slot": 19
+        }
+      ],
+      "scene": 893,
+      "ref": 50205,
+      "win": true,
+      "phase": "field",
+      "reason": "",
+      "ack": 4147,
+      "results": [
+        {
+          "request": {
+            "kind": "battle",
+            "encounterId": 62,
+            "returnScript": 55180,
+            "special": true,
+            "sceneId": 893
+          },
+          "actions": [
+            {
+              "source": "P0",
+              "target": "E0",
+              "amount": 1,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 1,
+              "power": 33,
+              "callbacks": 39
+            },
+            {
+              "source": "P3",
+              "target": "E0",
+              "amount": 28,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 1,
+              "power": 78,
+              "callbacks": 29
+            },
+            {
+              "source": "P4",
+              "target": "E0",
+              "amount": 5,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 1,
+              "power": 54,
+              "callbacks": 35
+            },
+            {
+              "source": "P1",
+              "target": "E0",
+              "amount": 8,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 1,
+              "power": 66,
+              "callbacks": 31
+            },
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 3943,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 13,
+              "power": 4001,
+              "callbacks": 23
+            }
+          ],
+          "beforeAudio": {
+            "current": [
+              94,
+              94,
+              0,
+              0,
+              0,
+              1,
+              4095,
+              0,
+              0,
+              0
+            ],
+            "saved": [
+              59,
+              0,
+              0,
+              0,
+              0,
+              65535,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "fieldTint": {
+            "slots": [
+              17
+            ],
+            "tint": [
+              71,
+              55,
+              63,
+              128,
+              128,
+              128
+            ],
+            "renderedBytes": 256000,
+            "diagnosticViewChangedPixels": 1065,
+            "hash": "2956f6ba708f89d05841efa93080039e7c45923c15907906f88ba596ba9c2af8"
+          },
+          "outcome": 2,
+          "ticks": 76,
+          "reward": {
+            "money": 105,
+            "totalExperience": 600,
+            "experiencePerSurvivor": 120,
+            "creativePoints": 100,
+            "survivors": 5
+          },
+          "afterAudio": {
+            "current": [
+              76,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "saved": [
+              94,
+              94,
+              0,
+              0,
+              0,
+              1,
+              4095,
+              0,
+              0,
+              0
+            ]
+          },
+          "growth": [
+            {
+              "slot": 0,
+              "growth": {
+                "levelBefore": 13,
+                "levelAfter": 16,
+                "experienceBefore": 240,
+                "experienceAfter": 360,
+                "hpIncrease": 13,
+                "mpIncrease": 3,
+                "attackIncrease": 10,
+                "defenseIncrease": 6,
+                "rateIncrease": 0,
+                "learning": [
+                  {
+                    "level": 14,
+                    "itemId": 109
+                  }
+                ],
+                "complete": true
+              }
+            },
+            {
+              "slot": 1,
+              "growth": {
+                "levelBefore": 23,
+                "levelAfter": 24,
+                "experienceBefore": 660,
+                "experienceAfter": 780,
+                "hpIncrease": 5,
+                "mpIncrease": 1,
+                "attackIncrease": 4,
+                "defenseIncrease": 2,
+                "rateIncrease": 0,
+                "learning": [],
+                "complete": true
+              }
+            },
+            {
+              "slot": 2,
+              "growth": {
+                "levelBefore": 30,
+                "levelAfter": 30,
+                "experienceBefore": 1500,
+                "experienceAfter": 1620,
+                "hpIncrease": 0,
+                "mpIncrease": 0,
+                "attackIncrease": 0,
+                "defenseIncrease": 0,
+                "rateIncrease": 0,
+                "learning": [],
+                "complete": true
+              }
+            },
+            {
+              "slot": 3,
+              "growth": {
+                "levelBefore": 21,
+                "levelAfter": 23,
+                "experienceBefore": 520,
+                "experienceAfter": 640,
+                "hpIncrease": 4,
+                "mpIncrease": 4,
+                "attackIncrease": 4,
+                "defenseIncrease": 3,
+                "rateIncrease": 0,
+                "learning": [
+                  {
+                    "level": 22,
+                    "itemId": 199
+                  }
+                ],
+                "complete": true
+              }
+            },
+            {
+              "slot": 4,
+              "growth": {
+                "levelBefore": 1,
+                "levelAfter": 9,
+                "experienceBefore": 0,
+                "experienceAfter": 120,
+                "hpIncrease": 47,
+                "mpIncrease": 24,
+                "attackIncrease": 13,
+                "defenseIncrease": 8,
+                "rateIncrease": 1,
+                "learning": [
+                  {
+                    "level": 2,
+                    "itemId": 9
+                  },
+                  {
+                    "level": 6,
+                    "itemId": 10
+                  },
+                  {
+                    "level": 9,
+                    "itemId": 15
+                  }
+                ],
+                "complete": true
+              }
+            }
+          ],
+          "restoredMoney": 605,
+          "restoredParty": [
+            {
+              "id": 26,
+              "level": 16,
+              "experience": 360,
+              "skills": [
+                108,
+                109,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": 566,
+              "level": 24,
+              "experience": 780,
+              "skills": [
+                185,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": 600,
+              "level": 30,
+              "experience": 1620,
+              "skills": [
+                295,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": 543,
+              "level": 23,
+              "experience": 640,
+              "skills": [
+                197,
+                199,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": 1,
+              "level": 9,
+              "experience": 120,
+              "skills": [
+                9,
+                10,
+                15,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "afterPhase": "script",
+          "restored": true,
+          "trace": [
+            {
+              "chapter": 15,
+              "offset": 50277,
+              "opcode": 21,
+              "detail": "Original shared CHNA 0x15"
+            },
+            {
+              "chapter": 15,
+              "offset": 50287,
+              "opcode": 21,
+              "detail": "Original shared CHNA 0x15"
+            },
+            {
+              "chapter": 15,
+              "offset": 50297,
+              "opcode": 21,
+              "detail": "Original shared CHNA 0x15"
+            },
+            {
+              "chapter": 15,
+              "offset": 50307,
+              "opcode": 21,
+              "detail": "Original shared CHNA 0x15"
+            },
+            {
+              "chapter": 15,
+              "offset": 50317,
+              "opcode": 21,
+              "detail": "Original shared CHNA 0x15"
+            },
+            {
+              "chapter": 15,
+              "offset": 50327,
+              "opcode": 21,
+              "detail": "Original shared CHNA 0x15"
+            },
+            {
+              "chapter": 15,
+              "offset": 50337,
+              "opcode": 28,
+              "detail": "Original shared CHNA 0x1c"
+            },
+            {
+              "chapter": 15,
+              "offset": 50343,
+              "opcode": 28,
+              "detail": "Original shared CHNA 0x1c"
+            },
+            {
+              "chapter": 15,
+              "offset": 50349,
+              "opcode": 28,
+              "detail": "Original shared CHNA 0x1c"
+            },
+            {
+              "chapter": 15,
+              "offset": 50355,
+              "opcode": 28,
+              "detail": "Original shared CHNA 0x1c"
+            },
+            {
+              "chapter": 15,
+              "offset": 50361,
+              "opcode": 28,
+              "detail": "Original shared CHNA 0x1c"
+            },
+            {
+              "chapter": 15,
+              "offset": 50367,
+              "opcode": 27,
+              "detail": "Dialogue"
+            }
+          ],
+          "afterEnemy": {
+            "field00": 6000,
+            "field02": 4097,
+            "signed04": -58,
+            "signed05": -53,
+            "field06": 3841,
+            "field08": 5,
+            "field09": 0,
+            "field10": 4,
+            "field11": 2,
+            "field12": 0,
+            "field14": 0,
+            "field16": 35139,
+            "field18": 0,
+            "field20": 0
+          },
+          "returnEvents": [
+            {
+              "kind": "battle-result",
+              "encounter": 62,
+              "outcome": 2,
+              "phase": "resolved",
+              "actions": 5,
+              "rngCursor": 84
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 62,
+              "outcome": 2,
+              "phase": "prepared",
+              "actions": 5,
+              "rngCursor": 84
+            },
+            {
+              "kind": "presentation-request",
+              "opcode": 72,
+              "words": [],
+              "service": "map-restore"
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 62,
+              "outcome": 2,
+              "phase": "restored",
+              "actions": 5,
+              "rngCursor": 84
+            }
+          ],
+          "finalReturnEvents": [
+            {
+              "kind": "battle-result",
+              "encounter": 62,
+              "outcome": 2,
+              "phase": "resolved",
+              "actions": 5,
+              "rngCursor": 84
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 62,
+              "outcome": 2,
+              "phase": "prepared",
+              "actions": 5,
+              "rngCursor": 84
+            },
+            {
+              "kind": "presentation-request",
+              "opcode": 72,
+              "words": [],
+              "service": "map-restore"
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 62,
+              "outcome": 2,
+              "phase": "restored",
+              "actions": 5,
+              "rngCursor": 84
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "resolved",
+              "actions": 6,
+              "rngCursor": 184
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "prepared",
+              "actions": 6,
+              "rngCursor": 184
+            },
+            {
+              "kind": "presentation-request",
+              "opcode": 72,
+              "words": [],
+              "service": "map-restore"
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "restored",
+              "actions": 6,
+              "rngCursor": 184
+            }
+          ]
+        },
+        {
+          "request": {
+            "kind": "battle",
+            "encounterId": 63,
+            "returnScript": 55390,
+            "special": true,
+            "sceneId": 893
+          },
+          "actions": [
+            {
+              "source": "P3",
+              "target": "E0",
+              "amount": 33,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 1,
+              "power": 78,
+              "callbacks": 27
+            },
+            {
+              "source": "P1",
+              "target": "E0",
+              "amount": 12,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 1,
+              "power": 70,
+              "callbacks": 29
+            },
+            {
+              "source": "P0",
+              "target": "E0",
+              "amount": 6,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 1,
+              "power": 43,
+              "callbacks": 37
+            },
+            {
+              "source": "E0",
+              "target": "P0",
+              "amount": 60,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 1,
+              "decision": "normal",
+              "power": 80,
+              "callbacks": 74
+            },
+            {
+              "source": "P4",
+              "target": "E0",
+              "amount": 10,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 1,
+              "power": 58,
+              "callbacks": 33
+            },
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 3960,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 13,
+              "power": 4014,
+              "callbacks": 22
+            }
+          ],
+          "beforeAudio": {
+            "current": [
+              94,
+              94,
+              0,
+              0,
+              0,
+              1,
+              4095,
+              0,
+              0,
+              0
+            ],
+            "saved": [
+              76,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "outcome": 2,
+          "ticks": 80,
+          "reward": {
+            "money": 100,
+            "totalExperience": 600,
+            "experiencePerSurvivor": 120,
+            "creativePoints": 10,
+            "survivors": 5
+          },
+          "afterAudio": {
+            "current": [
+              94,
+              94,
+              0,
+              0,
+              0,
+              1,
+              4095,
+              0,
+              0,
+              0
+            ],
+            "saved": [
+              76,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "growth": [
+            {
+              "slot": 0,
+              "growth": {
+                "levelBefore": 16,
+                "levelAfter": 19,
+                "experienceBefore": 360,
+                "experienceAfter": 480,
+                "hpIncrease": 14,
+                "mpIncrease": 3,
+                "attackIncrease": 10,
+                "defenseIncrease": 6,
+                "rateIncrease": 0,
+                "learning": [
+                  {
+                    "level": 18,
+                    "itemId": 110
+                  }
+                ],
+                "complete": true
+              }
+            },
+            {
+              "slot": 1,
+              "growth": {
+                "levelBefore": 24,
+                "levelAfter": 25,
+                "experienceBefore": 780,
+                "experienceAfter": 900,
+                "hpIncrease": 5,
+                "mpIncrease": 1,
+                "attackIncrease": 3,
+                "defenseIncrease": 2,
+                "rateIncrease": 0,
+                "learning": [],
+                "complete": true
+              }
+            },
+            {
+              "slot": 2,
+              "growth": {
+                "levelBefore": 30,
+                "levelAfter": 31,
+                "experienceBefore": 1620,
+                "experienceAfter": 1740,
+                "hpIncrease": 4,
+                "mpIncrease": 4,
+                "attackIncrease": 2,
+                "defenseIncrease": 2,
+                "rateIncrease": 0,
+                "learning": [],
+                "complete": true
+              }
+            },
+            {
+              "slot": 3,
+              "growth": {
+                "levelBefore": 23,
+                "levelAfter": 25,
+                "experienceBefore": 640,
+                "experienceAfter": 760,
+                "hpIncrease": 8,
+                "mpIncrease": 4,
+                "attackIncrease": 4,
+                "defenseIncrease": 4,
+                "rateIncrease": 0,
+                "learning": [
+                  {
+                    "level": 25,
+                    "itemId": 202
+                  }
+                ],
+                "complete": true
+              }
+            },
+            {
+              "slot": 4,
+              "growth": {
+                "levelBefore": 9,
+                "levelAfter": 12,
+                "experienceBefore": 120,
+                "experienceAfter": 240,
+                "hpIncrease": 12,
+                "mpIncrease": 8,
+                "attackIncrease": 6,
+                "defenseIncrease": 4,
+                "rateIncrease": 1,
+                "learning": [
+                  {
+                    "level": 10,
+                    "itemId": 0
+                  },
+                  {
+                    "level": 12,
+                    "itemId": 12
+                  }
+                ],
+                "complete": true
+              }
+            }
+          ],
+          "restoredMoney": 705,
+          "restoredParty": [
+            {
+              "id": 26,
+              "level": 19,
+              "experience": 480,
+              "skills": [
+                108,
+                109,
+                110,
+                0,
+                0
+              ]
+            },
+            {
+              "id": 566,
+              "level": 25,
+              "experience": 900,
+              "skills": [
+                185,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": 600,
+              "level": 31,
+              "experience": 1740,
+              "skills": [
+                295,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": 543,
+              "level": 25,
+              "experience": 760,
+              "skills": [
+                197,
+                199,
+                202,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": 1,
+              "level": 12,
+              "experience": 240,
+              "skills": [
+                9,
+                10,
+                15,
+                12,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "afterPhase": "script",
+          "restored": true,
+          "trace": [
+            {
+              "chapter": 15,
+              "offset": 50709,
+              "opcode": 21,
+              "detail": "Original shared CHNA 0x15"
+            },
+            {
+              "chapter": 15,
+              "offset": 50719,
+              "opcode": 21,
+              "detail": "Original shared CHNA 0x15"
+            },
+            {
+              "chapter": 15,
+              "offset": 50729,
+              "opcode": 21,
+              "detail": "Original shared CHNA 0x15"
+            },
+            {
+              "chapter": 15,
+              "offset": 50739,
+              "opcode": 42,
+              "detail": "Audio configuration stored (playback not migrated)"
+            },
+            {
+              "chapter": 15,
+              "offset": 50761,
+              "opcode": 31,
+              "detail": "Battle 63 · outcome script 0xd85e · TS (suspended)"
+            },
+            {
+              "chapter": 15,
+              "offset": 50769,
+              "opcode": 31,
+              "detail": "Shared original outcome 2"
+            },
+            {
+              "chapter": 15,
+              "offset": 50769,
+              "opcode": 70,
+              "detail": "Original shared victory reward preparation"
+            },
+            {
+              "chapter": 15,
+              "offset": 50771,
+              "opcode": 72,
+              "detail": "Original shared victory reward and bounded restoration"
+            },
+            {
+              "chapter": 15,
+              "offset": 50773,
+              "opcode": 28,
+              "detail": "Original shared CHNA 0x1c"
+            },
+            {
+              "chapter": 15,
+              "offset": 50779,
+              "opcode": 28,
+              "detail": "Original shared CHNA 0x1c"
+            },
+            {
+              "chapter": 15,
+              "offset": 50785,
+              "opcode": 86,
+              "detail": "Original shared CHNA 0x56"
+            },
+            {
+              "chapter": 15,
+              "offset": 50789,
+              "opcode": 27,
+              "detail": "Dialogue"
+            }
+          ],
+          "afterEnemy": {
+            "field00": 6000,
+            "field02": 2,
+            "signed04": -98,
+            "signed05": -38,
+            "field06": 1537,
+            "field08": 3,
+            "field09": 0,
+            "field10": 4,
+            "field11": 3,
+            "field12": 0,
+            "field14": 0,
+            "field16": 35143,
+            "field18": 0,
+            "field20": 0
+          },
+          "returnEvents": [
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "resolved",
+              "actions": 6,
+              "rngCursor": 184
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "prepared",
+              "actions": 6,
+              "rngCursor": 184
+            },
+            {
+              "kind": "presentation-request",
+              "opcode": 72,
+              "words": [],
+              "service": "map-restore"
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "restored",
+              "actions": 6,
+              "rngCursor": 184
+            }
+          ],
+          "finalReturnEvents": [
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "resolved",
+              "actions": 6,
+              "rngCursor": 184
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "prepared",
+              "actions": 6,
+              "rngCursor": 184
+            },
+            {
+              "kind": "presentation-request",
+              "opcode": 72,
+              "words": [],
+              "service": "map-restore"
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "restored",
+              "actions": 6,
+              "rngCursor": 184
+            }
+          ]
+        }
+      ],
+      "events": {
+        "battle": 2,
+        "dialogue": 49,
+        "wait": 561,
+        "movie": 3535
+      },
+      "frames": [
+        {
+          "id": 49,
+          "start": 0,
+          "count": 12
+        },
+        {
+          "id": 49,
+          "start": 12,
+          "count": 6
+        },
+        {
+          "id": 49,
+          "start": 18,
+          "count": 10
+        },
+        {
+          "id": 49,
+          "start": 28,
+          "count": 10
+        },
+        {
+          "id": 49,
+          "start": 38,
+          "count": 27
+        },
+        {
+          "id": 49,
+          "start": 65,
+          "count": 2
+        },
+        {
+          "id": 49,
+          "start": 65,
+          "count": 2
+        },
+        {
+          "id": 49,
+          "start": 67,
+          "count": 2
+        },
+        {
+          "id": 49,
+          "start": 69,
+          "count": 9
+        },
+        {
+          "id": 49,
+          "start": 78,
+          "count": 3
+        },
+        {
+          "id": 49,
+          "start": 81,
+          "count": 13
+        },
+        {
+          "id": 49,
+          "start": 94,
+          "count": 5
+        },
+        {
+          "id": 49,
+          "start": 99,
+          "count": 2
+        },
+        {
+          "id": 49,
+          "start": 101,
+          "count": 13
+        },
+        {
+          "id": 49,
+          "start": 101,
+          "count": 13
+        },
+        {
+          "id": 49,
+          "start": 114,
+          "count": 6
+        },
+        {
+          "id": 49,
+          "start": 120,
+          "count": 1
+        },
+        {
+          "id": 49,
+          "start": 121,
+          "count": 25
+        },
+        {
+          "id": 49,
+          "start": 146,
+          "count": 11
+        },
+        {
+          "id": 49,
+          "start": 157,
+          "count": 14
+        },
+        {
+          "id": 49,
+          "start": 171,
+          "count": 7
+        },
+        {
+          "id": 49,
+          "start": 178,
+          "count": 4
+        },
+        {
+          "id": 49,
+          "start": 182,
+          "count": 58
+        },
+        {
+          "id": 49,
+          "start": 240,
+          "count": 21
+        },
+        {
+          "id": 49,
+          "start": 261,
+          "count": 23
+        },
+        {
+          "id": 49,
+          "start": 284,
+          "count": 91
+        },
+        {
+          "id": 49,
+          "start": 375,
+          "count": 30
+        },
+        {
+          "id": 49,
+          "start": 405,
+          "count": 11
+        },
+        {
+          "id": 49,
+          "start": 416,
+          "count": 1
+        },
+        {
+          "id": 49,
+          "start": 417,
+          "count": 7
+        },
+        {
+          "id": 49,
+          "start": 424,
+          "count": 1
+        },
+        {
+          "id": 49,
+          "start": 428,
+          "count": 2
+        },
+        {
+          "id": 49,
+          "start": 430,
+          "count": 5
+        },
+        {
+          "id": 49,
+          "start": 435,
+          "count": 38
+        },
+        {
+          "id": 49,
+          "start": 473,
+          "count": 27
+        },
+        {
+          "id": 49,
+          "start": 500,
+          "count": 13
+        },
+        {
+          "id": 50,
+          "start": 0,
+          "count": 16
+        },
+        {
+          "id": 50,
+          "start": 16,
+          "count": 85
+        },
+        {
+          "id": 50,
+          "start": 101,
+          "count": 32
+        },
+        {
+          "id": 50,
+          "start": 133,
+          "count": 4
+        },
+        {
+          "id": 50,
+          "start": 137,
+          "count": 11
+        },
+        {
+          "id": 50,
+          "start": 148,
+          "count": 6
+        },
+        {
+          "id": 50,
+          "start": 154,
+          "count": 40
+        },
+        {
+          "id": 50,
+          "start": 194,
+          "count": 5
+        },
+        {
+          "id": 50,
+          "start": 199,
+          "count": 9
+        },
+        {
+          "id": 50,
+          "start": 208,
+          "count": 1
+        },
+        {
+          "id": 50,
+          "start": 209,
+          "count": 1
+        },
+        {
+          "id": 50,
+          "start": 210,
+          "count": 5
+        },
+        {
+          "id": 50,
+          "start": 215,
+          "count": 2
+        },
+        {
+          "id": 50,
+          "start": 217,
+          "count": 6
+        },
+        {
+          "id": 50,
+          "start": 223,
+          "count": 11
+        },
+        {
+          "id": 50,
+          "start": 234,
+          "count": 3
+        },
+        {
+          "id": 50,
+          "start": 237,
+          "count": 5
+        },
+        {
+          "id": 50,
+          "start": 242,
+          "count": 9
+        },
+        {
+          "id": 50,
+          "start": 251,
+          "count": 41
+        },
+        {
+          "id": 50,
+          "start": 292,
+          "count": 2
+        },
+        {
+          "id": 50,
+          "start": 294,
+          "count": 42
+        },
+        {
+          "id": 50,
+          "start": 336,
+          "count": 3
+        },
+        {
+          "id": 50,
+          "start": 339,
+          "count": 4
+        },
+        {
+          "id": 50,
+          "start": 343,
+          "count": 4
+        },
+        {
+          "id": 50,
+          "start": 347,
+          "count": 8
+        },
+        {
+          "id": 50,
+          "start": 355,
+          "count": 10
+        },
+        {
+          "id": 50,
+          "start": 365,
+          "count": 1
+        },
+        {
+          "id": 50,
+          "start": 366,
+          "count": 9
+        },
+        {
+          "id": 50,
+          "start": 375,
+          "count": 7
+        },
+        {
+          "id": 50,
+          "start": 382,
+          "count": 5
+        },
+        {
+          "id": 50,
+          "start": 387,
+          "count": 8
+        },
+        {
+          "id": 50,
+          "start": 395,
+          "count": 5
+        },
+        {
+          "id": 50,
+          "start": 400,
+          "count": 15
+        },
+        {
+          "id": 50,
+          "start": 415,
+          "count": 18
+        },
+        {
+          "id": 50,
+          "start": 433,
+          "count": 31
+        },
+        {
+          "id": 50,
+          "start": 460,
+          "count": 4
+        },
+        {
+          "id": 50,
+          "start": 464,
+          "count": 16
+        },
+        {
+          "id": 50,
+          "start": 480,
+          "count": 17
+        },
+        {
+          "id": 50,
+          "start": 497,
+          "count": 67
+        },
+        {
+          "id": 50,
+          "start": 564,
+          "count": 34
+        },
+        {
+          "id": 50,
+          "start": 588,
+          "count": 11
+        },
+        {
+          "id": 50,
+          "start": 591,
+          "count": 4
+        },
+        {
+          "id": 50,
+          "start": 591,
+          "count": 4
+        },
+        {
+          "id": 50,
+          "start": 595,
+          "count": 5
+        },
+        {
+          "id": 50,
+          "start": 600,
+          "count": 6
+        },
+        {
+          "id": 50,
+          "start": 606,
+          "count": 2
+        },
+        {
+          "id": 50,
+          "start": 608,
+          "count": 5
+        },
+        {
+          "id": 50,
+          "start": 613,
+          "count": 36
+        },
+        {
+          "id": 50,
+          "start": 649,
+          "count": 6
+        },
+        {
+          "id": 50,
+          "start": 655,
+          "count": 5
+        },
+        {
+          "id": 50,
+          "start": 660,
+          "count": 4
+        },
+        {
+          "id": 50,
+          "start": 664,
+          "count": 7
+        },
+        {
+          "id": 50,
+          "start": 671,
+          "count": 41
+        },
+        {
+          "id": 50,
+          "start": 712,
+          "count": 18
+        },
+        {
+          "id": 53,
+          "start": 0,
+          "count": 314
+        },
+        {
+          "id": 53,
+          "start": 314,
+          "count": 249
+        },
+        {
+          "id": 53,
+          "start": 563,
+          "count": 106
+        },
+        {
+          "id": 53,
+          "start": 669,
+          "count": 88
+        },
+        {
+          "id": 53,
+          "start": 757,
+          "count": 146
+        },
+        {
+          "id": 53,
+          "start": 903,
+          "count": 177
+        },
+        {
+          "id": 53,
+          "start": 1080,
+          "count": 244
+        },
+        {
+          "id": 53,
+          "start": 1324,
+          "count": 166
+        },
+        {
+          "id": 54,
+          "start": 0,
+          "count": 185
+        },
+        {
+          "id": 55,
+          "start": 0,
+          "count": 11
+        },
+        {
+          "id": 55,
+          "start": 11,
+          "count": 79
+        },
+        {
+          "id": 52,
+          "start": 0,
+          "count": 26
+        },
+        {
+          "id": 52,
+          "start": 26,
+          "count": 125
+        },
+        {
+          "id": 52,
+          "start": 151,
+          "count": 184
+        },
+        {
+          "id": 51,
+          "start": 0,
+          "count": 154
+        }
+      ],
+      "audio": [
+        {
+          "kind": "configure",
+          "words": [
+            59,
+            0,
+            0,
+            0,
+            0,
+            65535,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "words": [
+            94,
+            94,
+            0,
+            0,
+            0,
+            1,
+            4095,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "words": [
+            76,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "words": [
+            94,
+            94,
+            0,
+            0,
+            0,
+            1,
+            4095,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "words": [
+            88,
+            86,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "words": [
+            68,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "words": [
+            55,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "words": [
+            52,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "words": [
+            9,
+            51,
+            0,
+            0,
+            0,
+            1,
+            255,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "words": [
+            53,
+            0,
+            0,
+            0,
+            0,
+            4095,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "words": [
+            54,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "words": [
+            32,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "pictures": [
+        {
+          "offset": 54594,
+          "hash": "20208a7d0827bc8771dab905066e9d5c992b7053ffa8e71b6d09de9a58e0bd27"
+        },
+        {
+          "offset": 54642,
+          "hash": "a70b6888df713440d94f85abe424e48fde240a9e03ba61f993e1656010002537"
+        },
+        {
+          "offset": 54690,
+          "hash": "f68ee8b81a738f042ac8a0404add1bd2033fec066da59a32473514dc706c6ef3"
+        },
+        {
+          "offset": 54738,
+          "hash": "4c656abae995783b129e7b21e5d171ad0d1d4aa254eab08748398715cbde89c9"
+        },
+        {
+          "offset": 54786,
+          "hash": "572b9f9a9ae78e5d27934a90b44a394c47011509973908e4149d7dbf68fa104a"
+        },
+        {
+          "offset": 54834,
+          "hash": "dc5a3deb4c280ee306c1b01a3dc926b7b91ed6f908434422490f360fa9f79c57"
+        },
+        {
+          "offset": 54882,
+          "hash": "6da2c018eda75aba3d1ba213e4ee36357c4aa205998d9dd47a7762fb72806975"
+        },
+        {
+          "offset": 54930,
+          "hash": "e1cb2d9ce12d150e7b1fc9bf4622729b1a11a9d502bfcc85ce31f454e23270fc"
+        },
+        {
+          "offset": 54978,
+          "hash": "e98a38cf36e95260632d5b6f3b7425b0b6ccbbeb58ac7fc8c77cce28b9dcf116"
+        },
+        {
+          "offset": 55026,
+          "hash": "dd13e2f6e70a98c5f04353d525c816031b4566a5d4b3408d9bfb4a6bce517d3a"
+        },
+        {
+          "offset": 55074,
+          "hash": "3ca6e389698199ef58a2e08fa2b96cf7e2cd6bf82a348a0ce4152bc82b9cef2d"
+        },
+        {
+          "offset": 55122,
+          "hash": "954d003c91a9987db22f249a74253f752b8e66c4fc58ab5e556d8cd7e44e8db1"
+        }
+      ],
+      "portraits": [
+        {
+          "offset": 54025,
+          "changed": 229
+        }
+      ],
+      "final": {
+        "checkpoint": true,
+        "money": 705,
+        "party": [
+          {
+            "id": 26,
+            "level": 19,
+            "hp": 102,
+            "mp": 31
+          },
+          {
+            "id": 566,
+            "level": 25,
+            "hp": 115,
+            "mp": 37
+          },
+          {
+            "id": 600,
+            "level": 31,
+            "hp": 158,
+            "mp": 54
+          },
+          {
+            "id": 543,
+            "level": 25,
+            "hp": 108,
+            "mp": 48
+          },
+          {
+            "id": 1,
+            "level": 12,
+            "hp": 12059,
+            "mp": 37
+          }
+        ],
+        "roundtrip": true,
+        "bytes": 623196
+      },
+      "trace": [
+        {
+          "chapter": 15,
+          "offset": 55136,
+          "opcode": 17,
+          "detail": "Var 0 == 32: false"
+        },
+        {
+          "chapter": 15,
+          "offset": 55144,
+          "opcode": 2,
+          "detail": "Original shared CHNA 0x2"
+        },
+        {
+          "chapter": 15,
+          "offset": 55152,
+          "opcode": 20,
+          "detail": "Original timer wait 20"
+        },
+        {
+          "chapter": 15,
+          "offset": 55156,
+          "opcode": 24,
+          "detail": "Var 0: 31 -> 32"
+        },
+        {
+          "chapter": 15,
+          "offset": 55160,
+          "opcode": 16,
+          "detail": "Jump -> 0xd760"
+        },
+        {
+          "chapter": 15,
+          "offset": 55136,
+          "opcode": 17,
+          "detail": "Var 0 == 32: true"
+        },
+        {
+          "chapter": 15,
+          "offset": 55164,
+          "opcode": 20,
+          "detail": "Original timer wait 1"
+        },
+        {
+          "chapter": 15,
+          "offset": 55168,
+          "opcode": 38,
+          "detail": "Original shared CHNA 0x26"
+        },
+        {
+          "chapter": 15,
+          "offset": 55170,
+          "opcode": 62,
+          "detail": "Original shared CHNA 0x3e"
+        },
+        {
+          "chapter": 15,
+          "offset": 55172,
+          "opcode": 77,
+          "detail": "Original shared CHNA 0x4d"
+        },
+        {
+          "chapter": 15,
+          "offset": 55174,
+          "opcode": 89,
+          "detail": "Original shared CHNA 0x59"
+        },
+        {
+          "chapter": 15,
+          "offset": 55176,
+          "opcode": 110,
+          "detail": "Original nonreturning main-loop escape"
+        }
+      ],
+      "completed": [
+        {
+          "scene": 893,
+          "reference": 50205,
+          "cause": "system"
+        }
+      ]
+    },
+    "root-party": {
+      "scope": "Original scene893 and explicit CHNA15 request offset; diagnostic lead (HP12000 and attack4001/171 for victory only), no assigned result, no synthetic actors. Not natural campaign reachability.",
+      "sustained": false,
+      "fullParty": true,
+      "recruits": [
+        {
+          "chapter": 6,
+          "offset": 26966,
+          "operands": [
+            26,
+            390
+          ],
+          "slot": 15
+        },
+        {
+          "chapter": 14,
+          "offset": 58728,
+          "operands": [
+            566,
+            252
+          ],
+          "slot": 18
+        },
+        {
+          "chapter": 14,
+          "offset": 58722,
+          "operands": [
+            600,
+            253
+          ],
+          "slot": 17
+        },
+        {
+          "chapter": 14,
+          "offset": 58716,
+          "operands": [
+            543,
+            249
+          ],
+          "slot": 19
+        }
+      ],
+      "scene": 893,
+      "ref": 48291,
+      "win": true,
+      "phase": "field",
+      "reason": "",
+      "ack": 4331,
+      "results": [
+        {
+          "request": {
+            "kind": "battle",
+            "encounterId": 62,
+            "returnScript": 55180,
+            "special": true,
+            "sceneId": 893
+          },
+          "actions": [
+            {
+              "source": "P0",
+              "target": "E0",
+              "amount": 1,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 1,
+              "power": 33,
+              "callbacks": 39
+            },
+            {
+              "source": "P3",
+              "target": "E0",
+              "amount": 28,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 1,
+              "power": 78,
+              "callbacks": 29
+            },
+            {
+              "source": "P4",
+              "target": "E0",
+              "amount": 5,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 1,
+              "power": 54,
+              "callbacks": 35
+            },
+            {
+              "source": "P1",
+              "target": "E0",
+              "amount": 8,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 1,
+              "power": 66,
+              "callbacks": 31
+            },
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 3943,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 13,
+              "power": 4001,
+              "callbacks": 23
+            }
+          ],
+          "beforeAudio": {
+            "current": [
+              94,
+              94,
+              0,
+              0,
+              0,
+              1,
+              4095,
+              0,
+              0,
+              0
+            ],
+            "saved": [
+              86,
+              98,
+              0,
+              0,
+              0,
+              1,
+              4095,
+              0,
+              0,
+              0
+            ]
+          },
+          "fieldTint": {
+            "slots": [
+              17
+            ],
+            "tint": [
+              71,
+              55,
+              63,
+              128,
+              128,
+              128
+            ],
+            "renderedBytes": 256000,
+            "diagnosticViewChangedPixels": 1065,
+            "hash": "356bce536fa1d6c70a3a058906cc17066e00b12e98e14a56f1efef8e55ee9509"
+          },
+          "outcome": 2,
+          "ticks": 76,
+          "reward": {
+            "money": 105,
+            "totalExperience": 600,
+            "experiencePerSurvivor": 120,
+            "creativePoints": 100,
+            "survivors": 5
+          },
+          "afterAudio": {
+            "current": [
+              76,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "saved": [
+              94,
+              94,
+              0,
+              0,
+              0,
+              1,
+              4095,
+              0,
+              0,
+              0
+            ]
+          },
+          "growth": [
+            {
+              "slot": 0,
+              "growth": {
+                "levelBefore": 13,
+                "levelAfter": 16,
+                "experienceBefore": 240,
+                "experienceAfter": 360,
+                "hpIncrease": 13,
+                "mpIncrease": 3,
+                "attackIncrease": 10,
+                "defenseIncrease": 6,
+                "rateIncrease": 0,
+                "learning": [
+                  {
+                    "level": 14,
+                    "itemId": 109
+                  }
+                ],
+                "complete": true
+              }
+            },
+            {
+              "slot": 1,
+              "growth": {
+                "levelBefore": 23,
+                "levelAfter": 24,
+                "experienceBefore": 660,
+                "experienceAfter": 780,
+                "hpIncrease": 5,
+                "mpIncrease": 1,
+                "attackIncrease": 4,
+                "defenseIncrease": 2,
+                "rateIncrease": 0,
+                "learning": [],
+                "complete": true
+              }
+            },
+            {
+              "slot": 2,
+              "growth": {
+                "levelBefore": 30,
+                "levelAfter": 30,
+                "experienceBefore": 1500,
+                "experienceAfter": 1620,
+                "hpIncrease": 0,
+                "mpIncrease": 0,
+                "attackIncrease": 0,
+                "defenseIncrease": 0,
+                "rateIncrease": 0,
+                "learning": [],
+                "complete": true
+              }
+            },
+            {
+              "slot": 3,
+              "growth": {
+                "levelBefore": 21,
+                "levelAfter": 23,
+                "experienceBefore": 520,
+                "experienceAfter": 640,
+                "hpIncrease": 4,
+                "mpIncrease": 4,
+                "attackIncrease": 4,
+                "defenseIncrease": 3,
+                "rateIncrease": 0,
+                "learning": [
+                  {
+                    "level": 22,
+                    "itemId": 199
+                  }
+                ],
+                "complete": true
+              }
+            },
+            {
+              "slot": 4,
+              "growth": {
+                "levelBefore": 1,
+                "levelAfter": 9,
+                "experienceBefore": 0,
+                "experienceAfter": 120,
+                "hpIncrease": 47,
+                "mpIncrease": 24,
+                "attackIncrease": 13,
+                "defenseIncrease": 8,
+                "rateIncrease": 1,
+                "learning": [
+                  {
+                    "level": 2,
+                    "itemId": 9
+                  },
+                  {
+                    "level": 6,
+                    "itemId": 10
+                  },
+                  {
+                    "level": 9,
+                    "itemId": 15
+                  }
+                ],
+                "complete": true
+              }
+            }
+          ],
+          "restoredMoney": 605,
+          "restoredParty": [
+            {
+              "id": 26,
+              "level": 16,
+              "experience": 360,
+              "skills": [
+                108,
+                109,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": 566,
+              "level": 24,
+              "experience": 780,
+              "skills": [
+                185,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": 600,
+              "level": 30,
+              "experience": 1620,
+              "skills": [
+                295,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": 543,
+              "level": 23,
+              "experience": 640,
+              "skills": [
+                197,
+                199,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": 1,
+              "level": 9,
+              "experience": 120,
+              "skills": [
+                9,
+                10,
+                15,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "afterPhase": "script",
+          "restored": true,
+          "trace": [
+            {
+              "chapter": 15,
+              "offset": 50277,
+              "opcode": 21,
+              "detail": "Original shared CHNA 0x15"
+            },
+            {
+              "chapter": 15,
+              "offset": 50287,
+              "opcode": 21,
+              "detail": "Original shared CHNA 0x15"
+            },
+            {
+              "chapter": 15,
+              "offset": 50297,
+              "opcode": 21,
+              "detail": "Original shared CHNA 0x15"
+            },
+            {
+              "chapter": 15,
+              "offset": 50307,
+              "opcode": 21,
+              "detail": "Original shared CHNA 0x15"
+            },
+            {
+              "chapter": 15,
+              "offset": 50317,
+              "opcode": 21,
+              "detail": "Original shared CHNA 0x15"
+            },
+            {
+              "chapter": 15,
+              "offset": 50327,
+              "opcode": 21,
+              "detail": "Original shared CHNA 0x15"
+            },
+            {
+              "chapter": 15,
+              "offset": 50337,
+              "opcode": 28,
+              "detail": "Original shared CHNA 0x1c"
+            },
+            {
+              "chapter": 15,
+              "offset": 50343,
+              "opcode": 28,
+              "detail": "Original shared CHNA 0x1c"
+            },
+            {
+              "chapter": 15,
+              "offset": 50349,
+              "opcode": 28,
+              "detail": "Original shared CHNA 0x1c"
+            },
+            {
+              "chapter": 15,
+              "offset": 50355,
+              "opcode": 28,
+              "detail": "Original shared CHNA 0x1c"
+            },
+            {
+              "chapter": 15,
+              "offset": 50361,
+              "opcode": 28,
+              "detail": "Original shared CHNA 0x1c"
+            },
+            {
+              "chapter": 15,
+              "offset": 50367,
+              "opcode": 27,
+              "detail": "Dialogue"
+            }
+          ],
+          "afterEnemy": {
+            "field00": 6000,
+            "field02": 4097,
+            "signed04": -58,
+            "signed05": -53,
+            "field06": 3841,
+            "field08": 5,
+            "field09": 0,
+            "field10": 4,
+            "field11": 2,
+            "field12": 0,
+            "field14": 0,
+            "field16": 35139,
+            "field18": 0,
+            "field20": 0
+          },
+          "returnEvents": [
+            {
+              "kind": "battle-result",
+              "encounter": 62,
+              "outcome": 2,
+              "phase": "resolved",
+              "actions": 5,
+              "rngCursor": 84
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 62,
+              "outcome": 2,
+              "phase": "prepared",
+              "actions": 5,
+              "rngCursor": 84
+            },
+            {
+              "kind": "presentation-request",
+              "opcode": 72,
+              "words": [],
+              "service": "map-restore"
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 62,
+              "outcome": 2,
+              "phase": "restored",
+              "actions": 5,
+              "rngCursor": 84
+            }
+          ],
+          "finalReturnEvents": [
+            {
+              "kind": "battle-result",
+              "encounter": 62,
+              "outcome": 2,
+              "phase": "resolved",
+              "actions": 5,
+              "rngCursor": 84
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 62,
+              "outcome": 2,
+              "phase": "prepared",
+              "actions": 5,
+              "rngCursor": 84
+            },
+            {
+              "kind": "presentation-request",
+              "opcode": 72,
+              "words": [],
+              "service": "map-restore"
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 62,
+              "outcome": 2,
+              "phase": "restored",
+              "actions": 5,
+              "rngCursor": 84
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "resolved",
+              "actions": 6,
+              "rngCursor": 184
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "prepared",
+              "actions": 6,
+              "rngCursor": 184
+            },
+            {
+              "kind": "presentation-request",
+              "opcode": 72,
+              "words": [],
+              "service": "map-restore"
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "restored",
+              "actions": 6,
+              "rngCursor": 184
+            }
+          ]
+        },
+        {
+          "request": {
+            "kind": "battle",
+            "encounterId": 63,
+            "returnScript": 55390,
+            "special": true,
+            "sceneId": 893
+          },
+          "actions": [
+            {
+              "source": "P3",
+              "target": "E0",
+              "amount": 33,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 1,
+              "power": 78,
+              "callbacks": 27
+            },
+            {
+              "source": "P1",
+              "target": "E0",
+              "amount": 12,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 1,
+              "power": 70,
+              "callbacks": 29
+            },
+            {
+              "source": "P0",
+              "target": "E0",
+              "amount": 6,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 1,
+              "power": 43,
+              "callbacks": 37
+            },
+            {
+              "source": "E0",
+              "target": "P0",
+              "amount": 60,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 1,
+              "decision": "normal",
+              "power": 80,
+              "callbacks": 74
+            },
+            {
+              "source": "P4",
+              "target": "E0",
+              "amount": 10,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 1,
+              "power": 58,
+              "callbacks": 33
+            },
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 3960,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 13,
+              "power": 4014,
+              "callbacks": 22
+            }
+          ],
+          "beforeAudio": {
+            "current": [
+              94,
+              94,
+              0,
+              0,
+              0,
+              1,
+              4095,
+              0,
+              0,
+              0
+            ],
+            "saved": [
+              76,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "outcome": 2,
+          "ticks": 80,
+          "reward": {
+            "money": 100,
+            "totalExperience": 600,
+            "experiencePerSurvivor": 120,
+            "creativePoints": 10,
+            "survivors": 5
+          },
+          "afterAudio": {
+            "current": [
+              94,
+              94,
+              0,
+              0,
+              0,
+              1,
+              4095,
+              0,
+              0,
+              0
+            ],
+            "saved": [
+              76,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "growth": [
+            {
+              "slot": 0,
+              "growth": {
+                "levelBefore": 16,
+                "levelAfter": 19,
+                "experienceBefore": 360,
+                "experienceAfter": 480,
+                "hpIncrease": 14,
+                "mpIncrease": 3,
+                "attackIncrease": 10,
+                "defenseIncrease": 6,
+                "rateIncrease": 0,
+                "learning": [
+                  {
+                    "level": 18,
+                    "itemId": 110
+                  }
+                ],
+                "complete": true
+              }
+            },
+            {
+              "slot": 1,
+              "growth": {
+                "levelBefore": 24,
+                "levelAfter": 25,
+                "experienceBefore": 780,
+                "experienceAfter": 900,
+                "hpIncrease": 5,
+                "mpIncrease": 1,
+                "attackIncrease": 3,
+                "defenseIncrease": 2,
+                "rateIncrease": 0,
+                "learning": [],
+                "complete": true
+              }
+            },
+            {
+              "slot": 2,
+              "growth": {
+                "levelBefore": 30,
+                "levelAfter": 31,
+                "experienceBefore": 1620,
+                "experienceAfter": 1740,
+                "hpIncrease": 4,
+                "mpIncrease": 4,
+                "attackIncrease": 2,
+                "defenseIncrease": 2,
+                "rateIncrease": 0,
+                "learning": [],
+                "complete": true
+              }
+            },
+            {
+              "slot": 3,
+              "growth": {
+                "levelBefore": 23,
+                "levelAfter": 25,
+                "experienceBefore": 640,
+                "experienceAfter": 760,
+                "hpIncrease": 8,
+                "mpIncrease": 4,
+                "attackIncrease": 4,
+                "defenseIncrease": 4,
+                "rateIncrease": 0,
+                "learning": [
+                  {
+                    "level": 25,
+                    "itemId": 202
+                  }
+                ],
+                "complete": true
+              }
+            },
+            {
+              "slot": 4,
+              "growth": {
+                "levelBefore": 9,
+                "levelAfter": 12,
+                "experienceBefore": 120,
+                "experienceAfter": 240,
+                "hpIncrease": 12,
+                "mpIncrease": 8,
+                "attackIncrease": 6,
+                "defenseIncrease": 4,
+                "rateIncrease": 1,
+                "learning": [
+                  {
+                    "level": 10,
+                    "itemId": 0
+                  },
+                  {
+                    "level": 12,
+                    "itemId": 12
+                  }
+                ],
+                "complete": true
+              }
+            }
+          ],
+          "restoredMoney": 705,
+          "restoredParty": [
+            {
+              "id": 26,
+              "level": 19,
+              "experience": 480,
+              "skills": [
+                108,
+                109,
+                110,
+                0,
+                0
+              ]
+            },
+            {
+              "id": 566,
+              "level": 25,
+              "experience": 900,
+              "skills": [
+                185,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": 600,
+              "level": 31,
+              "experience": 1740,
+              "skills": [
+                295,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": 543,
+              "level": 25,
+              "experience": 760,
+              "skills": [
+                197,
+                199,
+                202,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": 1,
+              "level": 12,
+              "experience": 240,
+              "skills": [
+                9,
+                10,
+                15,
+                12,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "afterPhase": "script",
+          "restored": true,
+          "trace": [
+            {
+              "chapter": 15,
+              "offset": 50709,
+              "opcode": 21,
+              "detail": "Original shared CHNA 0x15"
+            },
+            {
+              "chapter": 15,
+              "offset": 50719,
+              "opcode": 21,
+              "detail": "Original shared CHNA 0x15"
+            },
+            {
+              "chapter": 15,
+              "offset": 50729,
+              "opcode": 21,
+              "detail": "Original shared CHNA 0x15"
+            },
+            {
+              "chapter": 15,
+              "offset": 50739,
+              "opcode": 42,
+              "detail": "Audio configuration stored (playback not migrated)"
+            },
+            {
+              "chapter": 15,
+              "offset": 50761,
+              "opcode": 31,
+              "detail": "Battle 63 · outcome script 0xd85e · TS (suspended)"
+            },
+            {
+              "chapter": 15,
+              "offset": 50769,
+              "opcode": 31,
+              "detail": "Shared original outcome 2"
+            },
+            {
+              "chapter": 15,
+              "offset": 50769,
+              "opcode": 70,
+              "detail": "Original shared victory reward preparation"
+            },
+            {
+              "chapter": 15,
+              "offset": 50771,
+              "opcode": 72,
+              "detail": "Original shared victory reward and bounded restoration"
+            },
+            {
+              "chapter": 15,
+              "offset": 50773,
+              "opcode": 28,
+              "detail": "Original shared CHNA 0x1c"
+            },
+            {
+              "chapter": 15,
+              "offset": 50779,
+              "opcode": 28,
+              "detail": "Original shared CHNA 0x1c"
+            },
+            {
+              "chapter": 15,
+              "offset": 50785,
+              "opcode": 86,
+              "detail": "Original shared CHNA 0x56"
+            },
+            {
+              "chapter": 15,
+              "offset": 50789,
+              "opcode": 27,
+              "detail": "Dialogue"
+            }
+          ],
+          "afterEnemy": {
+            "field00": 6000,
+            "field02": 2,
+            "signed04": -98,
+            "signed05": -38,
+            "field06": 1537,
+            "field08": 3,
+            "field09": 0,
+            "field10": 4,
+            "field11": 3,
+            "field12": 0,
+            "field14": 0,
+            "field16": 35143,
+            "field18": 0,
+            "field20": 0
+          },
+          "returnEvents": [
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "resolved",
+              "actions": 6,
+              "rngCursor": 184
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "prepared",
+              "actions": 6,
+              "rngCursor": 184
+            },
+            {
+              "kind": "presentation-request",
+              "opcode": 72,
+              "words": [],
+              "service": "map-restore"
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "restored",
+              "actions": 6,
+              "rngCursor": 184
+            }
+          ],
+          "finalReturnEvents": [
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "resolved",
+              "actions": 6,
+              "rngCursor": 184
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "prepared",
+              "actions": 6,
+              "rngCursor": 184
+            },
+            {
+              "kind": "presentation-request",
+              "opcode": 72,
+              "words": [],
+              "service": "map-restore"
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "restored",
+              "actions": 6,
+              "rngCursor": 184
+            }
+          ]
+        }
+      ],
+      "events": {
+        "dialogue": 73,
+        "wait": 721,
+        "battle": 2,
+        "movie": 3535
+      },
+      "frames": [
+        {
+          "id": 49,
+          "start": 0,
+          "count": 12
+        },
+        {
+          "id": 49,
+          "start": 12,
+          "count": 6
+        },
+        {
+          "id": 49,
+          "start": 18,
+          "count": 10
+        },
+        {
+          "id": 49,
+          "start": 28,
+          "count": 10
+        },
+        {
+          "id": 49,
+          "start": 38,
+          "count": 27
+        },
+        {
+          "id": 49,
+          "start": 65,
+          "count": 2
+        },
+        {
+          "id": 49,
+          "start": 65,
+          "count": 2
+        },
+        {
+          "id": 49,
+          "start": 67,
+          "count": 2
+        },
+        {
+          "id": 49,
+          "start": 69,
+          "count": 9
+        },
+        {
+          "id": 49,
+          "start": 78,
+          "count": 3
+        },
+        {
+          "id": 49,
+          "start": 81,
+          "count": 13
+        },
+        {
+          "id": 49,
+          "start": 94,
+          "count": 5
+        },
+        {
+          "id": 49,
+          "start": 99,
+          "count": 2
+        },
+        {
+          "id": 49,
+          "start": 101,
+          "count": 13
+        },
+        {
+          "id": 49,
+          "start": 101,
+          "count": 13
+        },
+        {
+          "id": 49,
+          "start": 114,
+          "count": 6
+        },
+        {
+          "id": 49,
+          "start": 120,
+          "count": 1
+        },
+        {
+          "id": 49,
+          "start": 121,
+          "count": 25
+        },
+        {
+          "id": 49,
+          "start": 146,
+          "count": 11
+        },
+        {
+          "id": 49,
+          "start": 157,
+          "count": 14
+        },
+        {
+          "id": 49,
+          "start": 171,
+          "count": 7
+        },
+        {
+          "id": 49,
+          "start": 178,
+          "count": 4
+        },
+        {
+          "id": 49,
+          "start": 182,
+          "count": 58
+        },
+        {
+          "id": 49,
+          "start": 240,
+          "count": 21
+        },
+        {
+          "id": 49,
+          "start": 261,
+          "count": 23
+        },
+        {
+          "id": 49,
+          "start": 284,
+          "count": 91
+        },
+        {
+          "id": 49,
+          "start": 375,
+          "count": 30
+        },
+        {
+          "id": 49,
+          "start": 405,
+          "count": 11
+        },
+        {
+          "id": 49,
+          "start": 416,
+          "count": 1
+        },
+        {
+          "id": 49,
+          "start": 417,
+          "count": 7
+        },
+        {
+          "id": 49,
+          "start": 424,
+          "count": 1
+        },
+        {
+          "id": 49,
+          "start": 428,
+          "count": 2
+        },
+        {
+          "id": 49,
+          "start": 430,
+          "count": 5
+        },
+        {
+          "id": 49,
+          "start": 435,
+          "count": 38
+        },
+        {
+          "id": 49,
+          "start": 473,
+          "count": 27
+        },
+        {
+          "id": 49,
+          "start": 500,
+          "count": 13
+        },
+        {
+          "id": 50,
+          "start": 0,
+          "count": 16
+        },
+        {
+          "id": 50,
+          "start": 16,
+          "count": 85
+        },
+        {
+          "id": 50,
+          "start": 101,
+          "count": 32
+        },
+        {
+          "id": 50,
+          "start": 133,
+          "count": 4
+        },
+        {
+          "id": 50,
+          "start": 137,
+          "count": 11
+        },
+        {
+          "id": 50,
+          "start": 148,
+          "count": 6
+        },
+        {
+          "id": 50,
+          "start": 154,
+          "count": 40
+        },
+        {
+          "id": 50,
+          "start": 194,
+          "count": 5
+        },
+        {
+          "id": 50,
+          "start": 199,
+          "count": 9
+        },
+        {
+          "id": 50,
+          "start": 208,
+          "count": 1
+        },
+        {
+          "id": 50,
+          "start": 209,
+          "count": 1
+        },
+        {
+          "id": 50,
+          "start": 210,
+          "count": 5
+        },
+        {
+          "id": 50,
+          "start": 215,
+          "count": 2
+        },
+        {
+          "id": 50,
+          "start": 217,
+          "count": 6
+        },
+        {
+          "id": 50,
+          "start": 223,
+          "count": 11
+        },
+        {
+          "id": 50,
+          "start": 234,
+          "count": 3
+        },
+        {
+          "id": 50,
+          "start": 237,
+          "count": 5
+        },
+        {
+          "id": 50,
+          "start": 242,
+          "count": 9
+        },
+        {
+          "id": 50,
+          "start": 251,
+          "count": 41
+        },
+        {
+          "id": 50,
+          "start": 292,
+          "count": 2
+        },
+        {
+          "id": 50,
+          "start": 294,
+          "count": 42
+        },
+        {
+          "id": 50,
+          "start": 336,
+          "count": 3
+        },
+        {
+          "id": 50,
+          "start": 339,
+          "count": 4
+        },
+        {
+          "id": 50,
+          "start": 343,
+          "count": 4
+        },
+        {
+          "id": 50,
+          "start": 347,
+          "count": 8
+        },
+        {
+          "id": 50,
+          "start": 355,
+          "count": 10
+        },
+        {
+          "id": 50,
+          "start": 365,
+          "count": 1
+        },
+        {
+          "id": 50,
+          "start": 366,
+          "count": 9
+        },
+        {
+          "id": 50,
+          "start": 375,
+          "count": 7
+        },
+        {
+          "id": 50,
+          "start": 382,
+          "count": 5
+        },
+        {
+          "id": 50,
+          "start": 387,
+          "count": 8
+        },
+        {
+          "id": 50,
+          "start": 395,
+          "count": 5
+        },
+        {
+          "id": 50,
+          "start": 400,
+          "count": 15
+        },
+        {
+          "id": 50,
+          "start": 415,
+          "count": 18
+        },
+        {
+          "id": 50,
+          "start": 433,
+          "count": 31
+        },
+        {
+          "id": 50,
+          "start": 460,
+          "count": 4
+        },
+        {
+          "id": 50,
+          "start": 464,
+          "count": 16
+        },
+        {
+          "id": 50,
+          "start": 480,
+          "count": 17
+        },
+        {
+          "id": 50,
+          "start": 497,
+          "count": 67
+        },
+        {
+          "id": 50,
+          "start": 564,
+          "count": 34
+        },
+        {
+          "id": 50,
+          "start": 588,
+          "count": 11
+        },
+        {
+          "id": 50,
+          "start": 591,
+          "count": 4
+        },
+        {
+          "id": 50,
+          "start": 591,
+          "count": 4
+        },
+        {
+          "id": 50,
+          "start": 595,
+          "count": 5
+        },
+        {
+          "id": 50,
+          "start": 600,
+          "count": 6
+        },
+        {
+          "id": 50,
+          "start": 606,
+          "count": 2
+        },
+        {
+          "id": 50,
+          "start": 608,
+          "count": 5
+        },
+        {
+          "id": 50,
+          "start": 613,
+          "count": 36
+        },
+        {
+          "id": 50,
+          "start": 649,
+          "count": 6
+        },
+        {
+          "id": 50,
+          "start": 655,
+          "count": 5
+        },
+        {
+          "id": 50,
+          "start": 660,
+          "count": 4
+        },
+        {
+          "id": 50,
+          "start": 664,
+          "count": 7
+        },
+        {
+          "id": 50,
+          "start": 671,
+          "count": 41
+        },
+        {
+          "id": 50,
+          "start": 712,
+          "count": 18
+        },
+        {
+          "id": 53,
+          "start": 0,
+          "count": 314
+        },
+        {
+          "id": 53,
+          "start": 314,
+          "count": 249
+        },
+        {
+          "id": 53,
+          "start": 563,
+          "count": 106
+        },
+        {
+          "id": 53,
+          "start": 669,
+          "count": 88
+        },
+        {
+          "id": 53,
+          "start": 757,
+          "count": 146
+        },
+        {
+          "id": 53,
+          "start": 903,
+          "count": 177
+        },
+        {
+          "id": 53,
+          "start": 1080,
+          "count": 244
+        },
+        {
+          "id": 53,
+          "start": 1324,
+          "count": 166
+        },
+        {
+          "id": 54,
+          "start": 0,
+          "count": 185
+        },
+        {
+          "id": 55,
+          "start": 0,
+          "count": 11
+        },
+        {
+          "id": 55,
+          "start": 11,
+          "count": 79
+        },
+        {
+          "id": 52,
+          "start": 0,
+          "count": 26
+        },
+        {
+          "id": 52,
+          "start": 26,
+          "count": 125
+        },
+        {
+          "id": 52,
+          "start": 151,
+          "count": 184
+        },
+        {
+          "id": 51,
+          "start": 0,
+          "count": 154
+        }
+      ],
+      "audio": [
+        {
+          "kind": "configure",
+          "words": [
+            59,
+            0,
+            0,
+            0,
+            0,
+            65535,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "words": [
+            86,
+            98,
+            0,
+            0,
+            0,
+            1,
+            4095,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "words": [
+            94,
+            94,
+            0,
+            0,
+            0,
+            1,
+            4095,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "words": [
+            76,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "words": [
+            94,
+            94,
+            0,
+            0,
+            0,
+            1,
+            4095,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "words": [
+            88,
+            86,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "words": [
+            68,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "words": [
+            55,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "words": [
+            52,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "words": [
+            9,
+            51,
+            0,
+            0,
+            0,
+            1,
+            255,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "words": [
+            53,
+            0,
+            0,
+            0,
+            0,
+            4095,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "words": [
+            54,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "words": [
+            32,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "pictures": [
+        {
+          "offset": 54594,
+          "hash": "20208a7d0827bc8771dab905066e9d5c992b7053ffa8e71b6d09de9a58e0bd27"
+        },
+        {
+          "offset": 54642,
+          "hash": "a70b6888df713440d94f85abe424e48fde240a9e03ba61f993e1656010002537"
+        },
+        {
+          "offset": 54690,
+          "hash": "f68ee8b81a738f042ac8a0404add1bd2033fec066da59a32473514dc706c6ef3"
+        },
+        {
+          "offset": 54738,
+          "hash": "4c656abae995783b129e7b21e5d171ad0d1d4aa254eab08748398715cbde89c9"
+        },
+        {
+          "offset": 54786,
+          "hash": "572b9f9a9ae78e5d27934a90b44a394c47011509973908e4149d7dbf68fa104a"
+        },
+        {
+          "offset": 54834,
+          "hash": "dc5a3deb4c280ee306c1b01a3dc926b7b91ed6f908434422490f360fa9f79c57"
+        },
+        {
+          "offset": 54882,
+          "hash": "6da2c018eda75aba3d1ba213e4ee36357c4aa205998d9dd47a7762fb72806975"
+        },
+        {
+          "offset": 54930,
+          "hash": "e1cb2d9ce12d150e7b1fc9bf4622729b1a11a9d502bfcc85ce31f454e23270fc"
+        },
+        {
+          "offset": 54978,
+          "hash": "e98a38cf36e95260632d5b6f3b7425b0b6ccbbeb58ac7fc8c77cce28b9dcf116"
+        },
+        {
+          "offset": 55026,
+          "hash": "dd13e2f6e70a98c5f04353d525c816031b4566a5d4b3408d9bfb4a6bce517d3a"
+        },
+        {
+          "offset": 55074,
+          "hash": "3ca6e389698199ef58a2e08fa2b96cf7e2cd6bf82a348a0ce4152bc82b9cef2d"
+        },
+        {
+          "offset": 55122,
+          "hash": "954d003c91a9987db22f249a74253f752b8e66c4fc58ab5e556d8cd7e44e8db1"
+        }
+      ],
+      "portraits": [
+        {
+          "offset": 54025,
+          "changed": 229
+        }
+      ],
+      "final": {
+        "checkpoint": true,
+        "money": 705,
+        "party": [
+          {
+            "id": 26,
+            "level": 19,
+            "hp": 102,
+            "mp": 31
+          },
+          {
+            "id": 566,
+            "level": 25,
+            "hp": 115,
+            "mp": 37
+          },
+          {
+            "id": 600,
+            "level": 31,
+            "hp": 158,
+            "mp": 54
+          },
+          {
+            "id": 543,
+            "level": 25,
+            "hp": 108,
+            "mp": 48
+          },
+          {
+            "id": 1,
+            "level": 12,
+            "hp": 12059,
+            "mp": 37
+          }
+        ],
+        "roundtrip": true,
+        "bytes": 624276
+      },
+      "trace": [
+        {
+          "chapter": 15,
+          "offset": 55136,
+          "opcode": 17,
+          "detail": "Var 0 == 32: false"
+        },
+        {
+          "chapter": 15,
+          "offset": 55144,
+          "opcode": 2,
+          "detail": "Original shared CHNA 0x2"
+        },
+        {
+          "chapter": 15,
+          "offset": 55152,
+          "opcode": 20,
+          "detail": "Original timer wait 20"
+        },
+        {
+          "chapter": 15,
+          "offset": 55156,
+          "opcode": 24,
+          "detail": "Var 0: 31 -> 32"
+        },
+        {
+          "chapter": 15,
+          "offset": 55160,
+          "opcode": 16,
+          "detail": "Jump -> 0xd760"
+        },
+        {
+          "chapter": 15,
+          "offset": 55136,
+          "opcode": 17,
+          "detail": "Var 0 == 32: true"
+        },
+        {
+          "chapter": 15,
+          "offset": 55164,
+          "opcode": 20,
+          "detail": "Original timer wait 1"
+        },
+        {
+          "chapter": 15,
+          "offset": 55168,
+          "opcode": 38,
+          "detail": "Original shared CHNA 0x26"
+        },
+        {
+          "chapter": 15,
+          "offset": 55170,
+          "opcode": 62,
+          "detail": "Original shared CHNA 0x3e"
+        },
+        {
+          "chapter": 15,
+          "offset": 55172,
+          "opcode": 77,
+          "detail": "Original shared CHNA 0x4d"
+        },
+        {
+          "chapter": 15,
+          "offset": 55174,
+          "opcode": 89,
+          "detail": "Original shared CHNA 0x59"
+        },
+        {
+          "chapter": 15,
+          "offset": 55176,
+          "opcode": 110,
+          "detail": "Original nonreturning main-loop escape"
+        }
+      ],
+      "completed": [
+        {
+          "scene": 893,
+          "reference": 48291,
+          "cause": "system"
+        }
+      ]
+    },
+    "sustained-final": {
+      "scope": "Original scene893 and explicit CHNA15 request offset; diagnostic lead (HP12000 and attack4001/171 for victory only), no assigned result, no synthetic actors. Not natural campaign reachability.",
+      "sustained": true,
+      "fullParty": false,
+      "recruits": [],
+      "scene": 893,
+      "ref": 50205,
+      "win": true,
+      "phase": "stopped",
+      "reason": "Error: Error: Original slot190 raw search origin outside decoded map",
+      "ack": 62,
+      "results": [
+        {
+          "request": {
+            "kind": "battle",
+            "encounterId": 62,
+            "returnScript": 55180,
+            "special": true,
+            "sceneId": 893
+          },
+          "actions": [
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 112,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 13,
+              "power": 171,
+              "callbacks": 23
+            },
+            {
+              "source": "E0",
+              "target": "ABCD",
+              "amount": 26,
+              "kind": "damage",
+              "phase": 15,
+              "actionId": 63,
+              "decision": "stock",
+              "power": 20,
+              "callbacks": 22
+            },
+            {
+              "source": "E0",
+              "target": "ABCD",
+              "amount": 29,
+              "kind": "damage",
+              "phase": 11,
+              "actionId": 65,
+              "decision": "stock",
+              "power": 25,
+              "callbacks": 61
+            },
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 113,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 13,
+              "power": 171,
+              "callbacks": 23
+            },
+            {
+              "source": "E0",
+              "target": "ABCD",
+              "amount": 27,
+              "kind": "damage",
+              "phase": 15,
+              "actionId": 63,
+              "decision": "stock",
+              "power": 20,
+              "callbacks": 22
+            },
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 113,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 13,
+              "power": 171,
+              "callbacks": 23
+            },
+            {
+              "source": "E0",
+              "target": "P2",
+              "amount": 77,
+              "kind": "damage",
+              "phase": 15,
+              "actionId": 62,
+              "decision": "normal",
+              "power": 80,
+              "callbacks": 11
+            },
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 112,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 13,
+              "power": 171,
+              "callbacks": 23
+            },
+            {
+              "source": "E0",
+              "target": "P2",
+              "amount": 83,
+              "kind": "damage",
+              "phase": 15,
+              "actionId": 62,
+              "decision": "normal",
+              "power": 80,
+              "callbacks": 11
+            },
+            {
+              "source": "E0",
+              "target": "P2",
+              "amount": 81,
+              "kind": "damage",
+              "phase": 15,
+              "actionId": 62,
+              "decision": "normal",
+              "power": 80,
+              "callbacks": 11
+            },
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 0,
+              "kind": "miss",
+              "phase": 1,
+              "actionId": 13,
+              "power": 171,
+              "callbacks": 23
+            },
+            {
+              "source": "E0",
+              "target": "P2",
+              "amount": 85,
+              "kind": "damage",
+              "phase": 15,
+              "actionId": 62,
+              "decision": "normal",
+              "power": 80,
+              "callbacks": 11
+            },
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 112,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 13,
+              "power": 171,
+              "callbacks": 23
+            },
+            {
+              "source": "E0",
+              "target": "P2",
+              "amount": 73,
+              "kind": "damage",
+              "phase": 15,
+              "actionId": 62,
+              "decision": "normal",
+              "power": 80,
+              "callbacks": 11
+            },
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 112,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 13,
+              "power": 171,
+              "callbacks": 23
+            },
+            {
+              "source": "E0",
+              "target": "ABCD",
+              "amount": 22,
+              "kind": "damage",
+              "phase": 15,
+              "actionId": 63,
+              "decision": "stock",
+              "power": 20,
+              "callbacks": 22
+            },
+            {
+              "source": "E0",
+              "target": "ABCD",
+              "amount": 42,
+              "kind": "damage",
+              "phase": 11,
+              "actionId": 65,
+              "decision": "stock",
+              "power": 25,
+              "callbacks": 61
+            },
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 113,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 13,
+              "power": 171,
+              "callbacks": 23
+            },
+            {
+              "source": "E0",
+              "target": "P2",
+              "amount": 76,
+              "kind": "damage",
+              "phase": 15,
+              "actionId": 62,
+              "decision": "normal",
+              "power": 80,
+              "callbacks": 11
+            },
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 113,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 13,
+              "power": 171,
+              "callbacks": 23
+            },
+            {
+              "source": "E0",
+              "target": "P2",
+              "amount": 77,
+              "kind": "damage",
+              "phase": 15,
+              "actionId": 62,
+              "decision": "normal",
+              "power": 80,
+              "callbacks": 11
+            },
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 284,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 13,
+              "power": 342,
+              "callbacks": 27
+            },
+            {
+              "source": "E0",
+              "target": "P2",
+              "amount": 86,
+              "kind": "damage",
+              "phase": 15,
+              "actionId": 62,
+              "decision": "normal",
+              "power": 80,
+              "callbacks": 11
+            },
+            {
+              "source": "E0",
+              "target": "ABCD",
+              "amount": 30,
+              "kind": "damage",
+              "phase": 15,
+              "actionId": 63,
+              "decision": "stock",
+              "power": 20,
+              "callbacks": 22
+            },
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 112,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 13,
+              "power": 171,
+              "callbacks": 23
+            },
+            {
+              "source": "E0",
+              "target": "P2",
+              "amount": 80,
+              "kind": "damage",
+              "phase": 15,
+              "actionId": 62,
+              "decision": "normal",
+              "power": 80,
+              "callbacks": 11
+            },
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 112,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 13,
+              "power": 171,
+              "callbacks": 23
+            },
+            {
+              "source": "E0",
+              "target": "P2",
+              "amount": 88,
+              "kind": "damage",
+              "phase": 15,
+              "actionId": 62,
+              "decision": "normal",
+              "power": 80,
+              "callbacks": 11
+            },
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 112,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 13,
+              "power": 171,
+              "callbacks": 23
+            },
+            {
+              "source": "E0",
+              "target": "P2",
+              "amount": 52,
+              "kind": "damage",
+              "phase": 15,
+              "actionId": 66,
+              "decision": "stock",
+              "power": 35,
+              "callbacks": 29
+            },
+            {
+              "source": "E0",
+              "target": "P2",
+              "amount": 87,
+              "kind": "damage",
+              "phase": 15,
+              "actionId": 62,
+              "decision": "normal",
+              "power": 80,
+              "callbacks": 11
+            },
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 283,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 13,
+              "power": 342,
+              "callbacks": 27
+            }
+          ],
+          "beforeAudio": {
+            "current": [
+              94,
+              94,
+              0,
+              0,
+              0,
+              1,
+              4095,
+              0,
+              0,
+              0
+            ],
+            "saved": [
+              59,
+              0,
+              0,
+              0,
+              0,
+              65535,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "fieldTint": {
+            "slots": [
+              17
+            ],
+            "tint": [
+              71,
+              55,
+              63,
+              128,
+              128,
+              128
+            ],
+            "renderedBytes": 256000,
+            "diagnosticViewChangedPixels": 1065,
+            "hash": "2956f6ba708f89d05841efa93080039e7c45923c15907906f88ba596ba9c2af8"
+          },
+          "outcome": 2,
+          "ticks": 2244,
+          "reward": {
+            "money": 105,
+            "totalExperience": 600,
+            "experiencePerSurvivor": 600,
+            "creativePoints": 100,
+            "survivors": 1
+          },
+          "afterAudio": {
+            "current": [
+              76,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "saved": [
+              94,
+              94,
+              0,
+              0,
+              0,
+              1,
+              4095,
+              0,
+              0,
+              0
+            ]
+          },
+          "growth": [
+            {
+              "slot": 4,
+              "growth": {
+                "levelBefore": 1,
+                "levelAfter": 19,
+                "experienceBefore": 0,
+                "experienceAfter": 600,
+                "hpIncrease": 86,
+                "mpIncrease": 51,
+                "attackIncrease": 37,
+                "defenseIncrease": 21,
+                "rateIncrease": 2,
+                "learning": [
+                  {
+                    "level": 2,
+                    "itemId": 9
+                  },
+                  {
+                    "level": 6,
+                    "itemId": 10
+                  },
+                  {
+                    "level": 9,
+                    "itemId": 15
+                  },
+                  {
+                    "level": 10,
+                    "itemId": 0
+                  },
+                  {
+                    "level": 12,
+                    "itemId": 12
+                  },
+                  {
+                    "level": 13,
+                    "itemId": 0
+                  },
+                  {
+                    "level": 15,
+                    "itemId": 14
+                  },
+                  {
+                    "level": 18,
+                    "itemId": 17
+                  }
+                ],
+                "complete": true
+              }
+            }
+          ],
+          "restoredMoney": 605,
+          "restoredParty": [
+            {
+              "id": 435,
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": 29,
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": 1651,
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                129,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": 482,
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0
+              ]
+            },
+            {
+              "id": 1,
+              "level": 19,
+              "experience": 600,
+              "skills": [
+                9,
+                10,
+                15,
+                12,
+                14,
+                17,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "afterPhase": "script",
+          "restored": true,
+          "trace": [
+            {
+              "chapter": 15,
+              "offset": 50277,
+              "opcode": 21,
+              "detail": "Original shared CHNA 0x15"
+            },
+            {
+              "chapter": 15,
+              "offset": 50287,
+              "opcode": 21,
+              "detail": "Original shared CHNA 0x15"
+            },
+            {
+              "chapter": 15,
+              "offset": 50297,
+              "opcode": 21,
+              "detail": "Original shared CHNA 0x15"
+            },
+            {
+              "chapter": 15,
+              "offset": 50307,
+              "opcode": 21,
+              "detail": "Original shared CHNA 0x15"
+            },
+            {
+              "chapter": 15,
+              "offset": 50317,
+              "opcode": 21,
+              "detail": "Original shared CHNA 0x15"
+            },
+            {
+              "chapter": 15,
+              "offset": 50327,
+              "opcode": 21,
+              "detail": "Original shared CHNA 0x15"
+            },
+            {
+              "chapter": 15,
+              "offset": 50337,
+              "opcode": 28,
+              "detail": "Original shared CHNA 0x1c"
+            },
+            {
+              "chapter": 15,
+              "offset": 50343,
+              "opcode": 28,
+              "detail": "Original shared CHNA 0x1c"
+            },
+            {
+              "chapter": 15,
+              "offset": 50349,
+              "opcode": 28,
+              "detail": "Original shared CHNA 0x1c"
+            },
+            {
+              "chapter": 15,
+              "offset": 50355,
+              "opcode": 28,
+              "detail": "Original shared CHNA 0x1c"
+            },
+            {
+              "chapter": 15,
+              "offset": 50361,
+              "opcode": 28,
+              "detail": "Original shared CHNA 0x1c"
+            },
+            {
+              "chapter": 15,
+              "offset": 50367,
+              "opcode": 27,
+              "detail": "Dialogue"
+            }
+          ],
+          "afterEnemy": {
+            "field00": 6000,
+            "field02": 4097,
+            "signed04": -58,
+            "signed05": -53,
+            "field06": 3841,
+            "field08": 5,
+            "field09": 0,
+            "field10": 4,
+            "field11": 2,
+            "field12": 0,
+            "field14": 0,
+            "field16": 35139,
+            "field18": 0,
+            "field20": 0
+          },
+          "returnEvents": [
+            {
+              "kind": "battle-result",
+              "encounter": 62,
+              "outcome": 2,
+              "phase": "resolved",
+              "actions": 32,
+              "rngCursor": 496
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 62,
+              "outcome": 2,
+              "phase": "prepared",
+              "actions": 32,
+              "rngCursor": 496
+            },
+            {
+              "kind": "presentation-request",
+              "opcode": 72,
+              "words": [],
+              "service": "map-restore"
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 62,
+              "outcome": 2,
+              "phase": "restored",
+              "actions": 32,
+              "rngCursor": 496
+            }
+          ],
+          "finalReturnEvents": [
+            {
+              "kind": "battle-result",
+              "encounter": 62,
+              "outcome": 2,
+              "phase": "resolved",
+              "actions": 32,
+              "rngCursor": 496
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 62,
+              "outcome": 2,
+              "phase": "prepared",
+              "actions": 32,
+              "rngCursor": 496
+            },
+            {
+              "kind": "presentation-request",
+              "opcode": 72,
+              "words": [],
+              "service": "map-restore"
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 62,
+              "outcome": 2,
+              "phase": "restored",
+              "actions": 32,
+              "rngCursor": 496
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "resolved",
+              "actions": 31,
+              "rngCursor": 988
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "prepared",
+              "actions": 31,
+              "rngCursor": 988
+            },
+            {
+              "kind": "presentation-request",
+              "opcode": 72,
+              "words": [],
+              "service": "map-restore"
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "restored",
+              "actions": 31,
+              "rngCursor": 988
+            }
+          ]
+        },
+        {
+          "request": {
+            "kind": "battle",
+            "encounterId": 63,
+            "returnScript": 55390,
+            "special": true,
+            "sceneId": 893
+          },
+          "actions": [
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 149,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 13,
+              "power": 208,
+              "callbacks": 22
+            },
+            {
+              "source": "E0",
+              "target": "ABCD",
+              "amount": 46,
+              "kind": "damage",
+              "phase": 11,
+              "actionId": 133,
+              "decision": "stock",
+              "power": 30,
+              "callbacks": 17
+            },
+            {
+              "source": "E0",
+              "target": "P2",
+              "amount": 54,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 1,
+              "decision": "normal",
+              "power": 80,
+              "callbacks": 70
+            },
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 156,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 13,
+              "power": 208,
+              "callbacks": 21
+            },
+            {
+              "source": "E0",
+              "target": "ABCD",
+              "amount": 43,
+              "kind": "damage",
+              "phase": 11,
+              "actionId": 133,
+              "decision": "stock",
+              "power": 30,
+              "callbacks": 17
+            },
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 156,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 13,
+              "power": 208,
+              "callbacks": 21
+            },
+            {
+              "source": "E0",
+              "target": "P2",
+              "amount": 55,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 1,
+              "decision": "normal",
+              "power": 80,
+              "callbacks": 70
+            },
+            {
+              "source": "E0",
+              "target": "P2",
+              "amount": 57,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 1,
+              "decision": "normal",
+              "power": 80,
+              "callbacks": 70
+            },
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 0,
+              "kind": "miss",
+              "phase": 1,
+              "actionId": 13,
+              "power": 208,
+              "callbacks": 21
+            },
+            {
+              "source": "E0",
+              "target": "ABCD",
+              "amount": 31,
+              "kind": "damage",
+              "phase": 11,
+              "actionId": 133,
+              "decision": "stock",
+              "power": 30,
+              "callbacks": 17
+            },
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 154,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 13,
+              "power": 208,
+              "callbacks": 21
+            },
+            {
+              "source": "E0",
+              "target": "ABCD",
+              "amount": 33,
+              "kind": "damage",
+              "phase": 11,
+              "actionId": 133,
+              "decision": "stock",
+              "power": 30,
+              "callbacks": 17
+            },
+            {
+              "source": "E0",
+              "target": "P2",
+              "amount": 55,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 1,
+              "decision": "normal",
+              "power": 80,
+              "callbacks": 70
+            },
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 154,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 13,
+              "power": 208,
+              "callbacks": 21
+            },
+            {
+              "source": "E0",
+              "target": "P2",
+              "amount": 51,
+              "kind": "damage",
+              "phase": 15,
+              "actionId": 61,
+              "decision": "stock",
+              "power": 40,
+              "callbacks": 96
+            },
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 159,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 13,
+              "power": 208,
+              "callbacks": 21
+            },
+            {
+              "source": "E0",
+              "target": "P2",
+              "amount": 57,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 1,
+              "decision": "normal",
+              "power": 80,
+              "callbacks": 70
+            },
+            {
+              "source": "E0",
+              "target": "P2",
+              "amount": 63,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 1,
+              "decision": "normal",
+              "power": 80,
+              "callbacks": 70
+            },
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 153,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 13,
+              "power": 208,
+              "callbacks": 21
+            },
+            {
+              "source": "E0",
+              "target": "P2",
+              "amount": 64,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 1,
+              "decision": "normal",
+              "power": 80,
+              "callbacks": 70
+            },
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 157,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 13,
+              "power": 208,
+              "callbacks": 21
+            },
+            {
+              "source": "E0",
+              "target": "P2",
+              "amount": 51,
+              "kind": "damage",
+              "phase": 15,
+              "actionId": 61,
+              "decision": "stock",
+              "power": 40,
+              "callbacks": 98
+            },
+            {
+              "source": "E0",
+              "target": "P2",
+              "amount": 54,
+              "kind": "damage",
+              "phase": 15,
+              "actionId": 61,
+              "decision": "stock",
+              "power": 40,
+              "callbacks": 94
+            },
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 360,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 13,
+              "power": 416,
+              "callbacks": 25
+            },
+            {
+              "source": "E0",
+              "target": "P2",
+              "amount": 52,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 1,
+              "decision": "normal",
+              "power": 80,
+              "callbacks": 70
+            },
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 158,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 13,
+              "power": 208,
+              "callbacks": 21
+            },
+            {
+              "source": "E0",
+              "target": "ABCD",
+              "amount": 46,
+              "kind": "damage",
+              "phase": 11,
+              "actionId": 138,
+              "decision": "stock",
+              "power": 32,
+              "callbacks": 33
+            },
+            {
+              "source": "E0",
+              "target": "P2",
+              "amount": 56,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 1,
+              "decision": "normal",
+              "power": 80,
+              "callbacks": 70
+            },
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 151,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 13,
+              "power": 208,
+              "callbacks": 21
+            },
+            {
+              "source": "E0",
+              "target": "ABCD",
+              "amount": 44,
+              "kind": "damage",
+              "phase": 11,
+              "actionId": 138,
+              "decision": "stock",
+              "power": 32,
+              "callbacks": 33
+            },
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 149,
+              "kind": "damage",
+              "phase": 1,
+              "actionId": 13,
+              "power": 208,
+              "callbacks": 21
+            }
+          ],
+          "beforeAudio": {
+            "current": [
+              94,
+              94,
+              0,
+              0,
+              0,
+              1,
+              4095,
+              0,
+              0,
+              0
+            ],
+            "saved": [
+              76,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "outcome": 2,
+          "ticks": 2057,
+          "reward": {
+            "money": 100,
+            "totalExperience": 600,
+            "experiencePerSurvivor": 600,
+            "creativePoints": 10,
+            "survivors": 1
+          },
+          "afterAudio": {
+            "current": [
+              94,
+              94,
+              0,
+              0,
+              0,
+              1,
+              4095,
+              0,
+              0,
+              0
+            ],
+            "saved": [
+              76,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "growth": [
+            {
+              "slot": 4,
+              "growth": {
+                "levelBefore": 19,
+                "levelAfter": 27,
+                "experienceBefore": 600,
+                "experienceAfter": 1200,
+                "hpIncrease": 27,
+                "mpIncrease": 18,
+                "attackIncrease": 17,
+                "defenseIncrease": 16,
+                "rateIncrease": 0,
+                "learning": [
+                  {
+                    "level": 21,
+                    "itemId": 159
+                  },
+                  {
+                    "level": 24,
+                    "itemId": 18
+                  },
+                  {
+                    "level": 27,
+                    "itemId": 179
+                  }
+                ],
+                "complete": true
+              }
+            }
+          ],
+          "restoredMoney": 705,
+          "restoredParty": [
+            {
+              "id": 435,
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": 29,
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": 1651,
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                129,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": 482,
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0
+              ]
+            },
+            {
+              "id": 1,
+              "level": 27,
+              "experience": 1200,
+              "skills": [
+                9,
+                10,
+                15,
+                12,
+                14,
+                17,
+                159,
+                18,
+                179,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "afterPhase": "script",
+          "restored": true,
+          "trace": [
+            {
+              "chapter": 15,
+              "offset": 50709,
+              "opcode": 21,
+              "detail": "Original shared CHNA 0x15"
+            },
+            {
+              "chapter": 15,
+              "offset": 50719,
+              "opcode": 21,
+              "detail": "Original shared CHNA 0x15"
+            },
+            {
+              "chapter": 15,
+              "offset": 50729,
+              "opcode": 21,
+              "detail": "Original shared CHNA 0x15"
+            },
+            {
+              "chapter": 15,
+              "offset": 50739,
+              "opcode": 42,
+              "detail": "Audio configuration stored (playback not migrated)"
+            },
+            {
+              "chapter": 15,
+              "offset": 50761,
+              "opcode": 31,
+              "detail": "Battle 63 · outcome script 0xd85e · TS (suspended)"
+            },
+            {
+              "chapter": 15,
+              "offset": 50769,
+              "opcode": 31,
+              "detail": "Shared original outcome 2"
+            },
+            {
+              "chapter": 15,
+              "offset": 50769,
+              "opcode": 70,
+              "detail": "Original shared victory reward preparation"
+            },
+            {
+              "chapter": 15,
+              "offset": 50771,
+              "opcode": 72,
+              "detail": "Original shared victory reward and bounded restoration"
+            },
+            {
+              "chapter": 15,
+              "offset": 50773,
+              "opcode": 28,
+              "detail": "Original shared CHNA 0x1c"
+            },
+            {
+              "chapter": 15,
+              "offset": 50779,
+              "opcode": 28,
+              "detail": "Original shared CHNA 0x1c"
+            },
+            {
+              "chapter": 15,
+              "offset": 50785,
+              "opcode": 86,
+              "detail": "Original shared CHNA 0x56"
+            },
+            {
+              "chapter": 15,
+              "offset": 50789,
+              "opcode": 27,
+              "detail": "Dialogue"
+            }
+          ],
+          "afterEnemy": {
+            "field00": 6000,
+            "field02": 2,
+            "signed04": -98,
+            "signed05": -38,
+            "field06": 1537,
+            "field08": 3,
+            "field09": 0,
+            "field10": 4,
+            "field11": 3,
+            "field12": 0,
+            "field14": 0,
+            "field16": 35143,
+            "field18": 0,
+            "field20": 0
+          },
+          "returnEvents": [
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "resolved",
+              "actions": 31,
+              "rngCursor": 988
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "prepared",
+              "actions": 31,
+              "rngCursor": 988
+            },
+            {
+              "kind": "presentation-request",
+              "opcode": 72,
+              "words": [],
+              "service": "map-restore"
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "restored",
+              "actions": 31,
+              "rngCursor": 988
+            }
+          ],
+          "finalReturnEvents": [
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "resolved",
+              "actions": 31,
+              "rngCursor": 988
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "prepared",
+              "actions": 31,
+              "rngCursor": 988
+            },
+            {
+              "kind": "presentation-request",
+              "opcode": 72,
+              "words": [],
+              "service": "map-restore"
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "restored",
+              "actions": 31,
+              "rngCursor": 988
+            }
+          ]
+        }
+      ],
+      "events": {
+        "battle": 2,
+        "dialogue": 3,
+        "wait": 57
+      },
+      "frames": [],
+      "audio": [
+        {
+          "kind": "configure",
+          "words": [
+            59,
+            0,
+            0,
+            0,
+            0,
+            65535,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "words": [
+            94,
+            94,
+            0,
+            0,
+            0,
+            1,
+            4095,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "words": [
+            76,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "words": [
+            94,
+            94,
+            0,
+            0,
+            0,
+            1,
+            4095,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "words": [
+            88,
+            86,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "pictures": [],
+      "portraits": [],
+      "trace": [
+        {
+          "chapter": 15,
+          "offset": 50709,
+          "opcode": 21,
+          "detail": "Original shared CHNA 0x15"
+        },
+        {
+          "chapter": 15,
+          "offset": 50719,
+          "opcode": 21,
+          "detail": "Original shared CHNA 0x15"
+        },
+        {
+          "chapter": 15,
+          "offset": 50729,
+          "opcode": 21,
+          "detail": "Original shared CHNA 0x15"
+        },
+        {
+          "chapter": 15,
+          "offset": 50739,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 15,
+          "offset": 50761,
+          "opcode": 31,
+          "detail": "Battle 63 · outcome script 0xd85e · TS (suspended)"
+        },
+        {
+          "chapter": 15,
+          "offset": 50769,
+          "opcode": 31,
+          "detail": "Shared original outcome 2"
+        },
+        {
+          "chapter": 15,
+          "offset": 50769,
+          "opcode": 70,
+          "detail": "Original shared victory reward preparation"
+        },
+        {
+          "chapter": 15,
+          "offset": 50771,
+          "opcode": 72,
+          "detail": "Original shared victory reward and bounded restoration"
+        },
+        {
+          "chapter": 15,
+          "offset": 50773,
+          "opcode": 28,
+          "detail": "Original shared CHNA 0x1c"
+        },
+        {
+          "chapter": 15,
+          "offset": 50779,
+          "opcode": 28,
+          "detail": "Original shared CHNA 0x1c"
+        },
+        {
+          "chapter": 15,
+          "offset": 50785,
+          "opcode": 86,
+          "detail": "Original shared CHNA 0x56"
+        },
+        {
+          "chapter": 15,
+          "offset": 50789,
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 15,
+          "offset": 50825,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 15,
+          "offset": 50847,
+          "opcode": 28,
+          "detail": "Original shared CHNA 0x1c"
+        },
+        {
+          "chapter": 15,
+          "offset": 50853,
+          "opcode": 28,
+          "detail": "Original shared CHNA 0x1c"
+        },
+        {
+          "chapter": 15,
+          "offset": 50859,
+          "opcode": 28,
+          "detail": "Original shared CHNA 0x1c"
+        },
+        {
+          "chapter": 15,
+          "offset": 50865,
+          "opcode": 28,
+          "detail": "Original shared CHNA 0x1c"
+        },
+        {
+          "chapter": 15,
+          "offset": 50871,
+          "opcode": 28,
+          "detail": "Original shared CHNA 0x1c"
+        },
+        {
+          "chapter": 15,
+          "offset": 50877,
+          "opcode": 56,
+          "detail": "Original shared CHNA 0x38"
+        },
+        {
+          "chapter": 15,
+          "offset": 50883,
+          "opcode": 82,
+          "detail": "Error: Error: Original slot190 raw search origin outside decoded map"
+        }
+      ],
+      "completed": []
+    }
+  },
+  "natural_baseline": {
+    "batch": 163,
+    "scene": 306,
+    "frame": 6638
+  },
+  "limitations": [
+    "Both full-party tests explicitly recruit original 26/566/600/543 in original scene291 via actual 43 operands, then load original scene893 using shared map transition. They are diagnostic seeds, not natural campaign progress. Lead HP12000 and attack4001 intentionally accelerate victories.",
+    "Sustained solo diagnostic with lead HP12000 and attack171 proves actual action62 normal attacks (11), both boss victories and restores, but stops at CHNA15/50883 because missing followers. Five-member original context resolves this without changing scratch lookup policy.",
+    "Field tint rendering uses native existing tint raster for F5 frames; exact DOS graphics cadence, other field modes, concurrent native scheduling and hardware playback remain partial. F4 without battle owner still rejected.",
+    "Complete original CHNA15 entry 48291 path and 50205 prefix both reach 55176/6E and round-trip checkpoint. Not all final branch combinations or natural progression tested.",
+    "Standard typecheck unavailable: missing vite/client. Standard test: vitest permission denied. Offline core tests, original resources, independent player build and machine rendering checks passed; no complete browser or DOS differential.",
+    "Commercial data, raw native disassembly, full IDA export and local checkpoints excluded from release."
+  ]
+}

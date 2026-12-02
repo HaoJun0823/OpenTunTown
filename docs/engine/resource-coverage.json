@@ -539,7 +539,7 @@
     "295 hidden-lead header seeds are not applicable to field-input probes, not failures or successes.",
     "Full IDA function inventory, DOS differential, complete semantic contracts and browser battle verification pending."
   ],
-  "latest_partial_review_batch": 146,
+  "latest_partial_review_batch": 158,
   "batch114": {
     "scope": "Batch114 entity lifecycle cluster. Fixed original-resource diagnostics and synthetic boundary cases; no native DOS differential or new campaign progress.",
     "baseline_commit": "aa44faf016afd242189fb89a60e55ff1a9b306ea",
@@ -6769,5 +6769,1336 @@
       },
       "full_battle_e2e": false
     }
+  },
+  "batch147": {
+    "scope": "Bounded 09 battle-screen registers, 71 indexed scroll + present, released-map control reset; local IDA metadata",
+    "core_tests": 923,
+    "architecture": {
+      "imports": 1165,
+      "violations": 0
+    },
+    "dispatch_status": {
+      "partial": 184,
+      "decoded": 1
+    },
+    "native_metadata": {
+      "functions": 1313,
+      "registered_entries": 401,
+      "unique_owners": 394,
+      "unresolved_owners": 7,
+      "documented_dependencies": 225,
+      "unique_resolved_call_edges": 2725,
+      "unresolved_call_sites": 34
+    },
+    "scroll": {
+      "static_sites": 221,
+      "diagnostic_real_pairs": 6,
+      "unknown_pixels_per_redrawn_shift": 3,
+      "unowned_blocked": true,
+      "report": "docs/validation/indexed-scroll-147.json"
+    },
+    "fixed_battles": {
+      "passed": 47,
+      "total": 47,
+      "before_final_display_control_fix": true
+    },
+    "checkpoint": {
+      "rooms": 11,
+      "rejections": 23,
+      "before_final_display_control_fix": true
+    },
+    "media_interlude": {
+      "regression_passed": true,
+      "before_final_display_control_fix": true
+    },
+    "natural": {
+      "opening_complete": true,
+      "full_run": "timed-out",
+      "prior_history_not_revalidated": true
+    },
+    "browser": {
+      "standalone_build": true,
+      "browser_retest": false
+    },
+    "limitations": [
+      "See docs/MIGRATION-147.md",
+      "Standard Vite/client and Vitest unavailable; no original DOS or real CD differential."
+    ]
+  },
+  "batch149": {
+    "scope": "Bounded full original timed battle callback diagnostic, explicit frozen entry bank and inherited registers, not live outer battle.",
+    "core_tests": 937,
+    "architecture": {
+      "imports": 1174,
+      "violations": 0
+    },
+    "dispatch_status": {
+      "partial": 184,
+      "decoded": 1
+    },
+    "interlude": {
+      "cases": 2,
+      "commands_per_case": 123,
+      "inner_frames_per_case": 68,
+      "dialogues_per_case": 4,
+      "outer_diagnostic_boundaries": 599,
+      "normal_end": 2,
+      "positive_formal_guard_retained": true,
+      "report": "docs/validation/interlude-149.json"
+    },
+    "fixed_battles": {
+      "passed": 47,
+      "total": 47,
+      "phase1": 134,
+      "phase11": 18,
+      "phase15": 5
+    },
+    "checkpoint": {
+      "rooms": 11,
+      "rejections": 23,
+      "portal": true
+    },
+    "media_interlude": {
+      "regression_passed": true
+    },
+    "limitations": [
+      "See docs/MIGRATION-149.md",
+      "No actual positive-countdown combat, natural run, browser retest or DOS differential. Standard Vite/Vitest unavailable."
+    ]
+  },
+  "batch150": {
+    "scope": "Explicit timed diagnostic integrated with live serial host and original defeat restoration, not native concurrent 3012C completion",
+    "core_tests": 941,
+    "architecture": {
+      "imports": 1187,
+      "violations": 0
+    },
+    "dispatch_status": {
+      "partial": 184,
+      "decoded": 1
+    },
+    "timed_diagnostic": {
+      "shortened_cases": 2,
+      "outer_scans_per_case": 3,
+      "inner_frames_per_case": 68,
+      "commands_per_case": 123,
+      "dialogues_per_case": 4,
+      "defeat_commits": 2,
+      "full_counter_early_defeat": {
+        "initial": 600,
+        "remaining": 568,
+        "host_scans": 32,
+        "callback": false
+      },
+      "stale_dispatch_rejected": true,
+      "action_boundaries_without_countdown": 78,
+      "tutorial_unowned_rejected": true,
+      "report": "docs/validation/timed-battle-150.json",
+      "production_guard_retained": true
+    },
+    "fixed_battles": {
+      "passed": 47,
+      "total": 47,
+      "phase1": 134,
+      "phase11": 18,
+      "phase15": 5
+    },
+    "checkpoint": {
+      "rooms": 11,
+      "rejections": 23
+    },
+    "media_interlude": {
+      "regression_passed": true
+    },
+    "batch149_interlude": {
+      "regression_passed": true
+    },
+    "limitations": [
+      "See docs/MIGRATION-150.md",
+      "No full 599th native outer scan or timed victory, no standard Vite/Vitest/browser/DOS differential."
+    ]
+  },
+  "batch151": {
+    "scope": "Full timer in live serial-host diagnostic, real effect latch and resumed combat, explicit seed, not full native concurrent scheduling",
+    "core_tests": 944,
+    "architecture": {
+      "imports": 1190,
+      "violations": 0
+    },
+    "dispatch_status": {
+      "partial": 184,
+      "decoded": 1
+    },
+    "timed_diagnostic": {
+      "initial_counter": 600,
+      "host_scans_to_callback": 599,
+      "actions": 12,
+      "action_continuations": 939,
+      "inner_frames": 68,
+      "commands": 123,
+      "dialogues": 4,
+      "continued_scans": 609,
+      "passive_effect_preserved": true,
+      "dispatch": {
+        "slot": 123,
+        "phase": 5,
+        "origin": "main-scan",
+        "byteOffset": 492
+      },
+      "report": "docs/validation/timed-battle-151.json",
+      "production_guard_retained": true
+    },
+    "checkpoint": {
+      "rooms": 11,
+      "rejections": 23
+    },
+    "timed150_regression": true,
+    "limitations": [
+      "Explicit high-HP test lead and initial registers",
+      "No complete native concurrent scheduler, production positive entry, timed victory or natural full campaign."
+    ],
+    "fixed_battles": {
+      "passed": 47,
+      "total": 47,
+      "phase1": 134,
+      "phase11": 18,
+      "phase15": 5
+    }
+  },
+  "batch152": {
+    "scope": "Normal player first-battle tutorial and map image release regression; no positive70 production enable",
+    "core_tests": 949,
+    "architecture": {
+      "imports": 1195,
+      "violations": 0
+    },
+    "dispatch_status": {
+      "partial": 184,
+      "decoded": 1
+    },
+    "battle_tutorial": {
+      "cases": 2,
+      "panel_glyphs": [
+        105,
+        52
+      ],
+      "nested_draws_per_case": 1,
+      "first_outer_scan": 1,
+      "numeric_and_gf_held": true,
+      "flag56_committed": true,
+      "repeat_skipped": true,
+      "report": "docs/validation/battle-tutorial-152.json"
+    },
+    "map_image_release": {
+      "bit0_prerequisite_removed": true,
+      "native_entry": "0x20C66",
+      "consecutive_banks_test": true
+    },
+    "fixed_battles": {
+      "passed": 47,
+      "total": 47,
+      "phase1": 134,
+      "phase11": 18,
+      "phase15": 5
+    },
+    "timed151_regression": true,
+    "checkpoint": {
+      "rooms": 11,
+      "rejections": 23
+    },
+    "media146_regression": true,
+    "natural": {
+      "scope": "Natural pristine boot to first victory and continued field, with actual nested battle tutorial, not DOS differential.",
+      "outcome": 2,
+      "actions": 10,
+      "rngCursor": 164,
+      "money": 520,
+      "flag56": true,
+      "continuedFrame": 1532,
+      "completedScripts": 187,
+      "renderChecks": [
+        {
+          "stage": "post-victory",
+          "actual": "80a1b3a81f6cd169958fd616bdd6d76e711179a63b4a6ace3690364c330589cb",
+          "expected": "227089b824434b85fc2a77aab7989a04be478dcde297a4b826f17e7b848e47a2",
+          "matched": false
+        },
+        {
+          "stage": "continued-field",
+          "actual": "f8898419a65702b17a3ad3d2dbe59e07ccd0453bd63afdd889cc14fc752c7327",
+          "expected": "6de39ace2685062a2b51a61a68ee4093a1ae4e090372668e1023b3a337beea1c",
+          "matched": false
+        }
+      ],
+      "checkpointCount": 4,
+      "browser": {
+        "scope": "Browser-visible local file import, original boot title, new game, normal input/auto clock, diagnostics separation and issue report. Original assets external.",
+        "pageErrors": [],
+        "networkRequests": [],
+        "newGame": true,
+        "field": true,
+        "checkpoint": true,
+        "returnTitle": true
+      }
+    },
+    "integration_report": "docs/validation/integration-152.json"
+  },
+  "batch153": {
+    "scope": "Normal serial-player positive timed route; direct original script entry fixture, not natural arrival or DOS concurrency",
+    "core_tests": 951,
+    "architecture": {
+      "imports": 1195,
+      "violations": 0
+    },
+    "dispatch_status": {
+      "partial": 185,
+      "decoded": 0
+    },
+    "timed": {
+      "counter": 600,
+      "outerScans": 599,
+      "innerFrames": 68,
+      "actorCommands": 123,
+      "dialogues": 4,
+      "enemyActionsBeforeCallback": 12,
+      "actionBoundaries": 939,
+      "firstTutorial": true,
+      "explicitInitialRegisterSeed": false,
+      "originalSoloDefeatCommitted": true,
+      "boostedVictoryCommitted": true,
+      "victoryTicks": 1303,
+      "victoryActions": 23,
+      "recoveryFALL": true,
+      "report": "docs/validation/timed-host-153.json"
+    },
+    "fixed_battles": {
+      "passed": 47,
+      "total": 47,
+      "phase1": 134,
+      "phase11": 18,
+      "phase15": 5
+    },
+    "timed151_regression": true,
+    "tutorial152_regression": true,
+    "browserSmoke": {
+      "passed": true,
+      "timedBattleInteraction": false,
+      "pageErrors": 0,
+      "networkRequests": 0
+    },
+    "nativeAudit": {
+      "dispatchEntries": 185,
+      "registeredEntries": 401,
+      "idaFunctions": 1313,
+      "unresolvedOwners": 7
+    }
+  },
+  "batch154": {
+    "scope": "Natural first-victory checkpoint -> original east portal -> road201 -> actual region197 movie and base511 normal script commit; no altered game state",
+    "core_tests": 954,
+    "architecture": {
+      "imports": 1198,
+      "violations": 0
+    },
+    "dispatch_status": {
+      "partial": 185,
+      "decoded": 0
+    },
+    "natural": {
+      "fromFrame": 1532,
+      "baseFrame": 1636,
+      "stableFrame": 1637,
+      "steps": 124,
+      "newCommittedScripts": 21,
+      "movieFrames": 471,
+      "zeroPoseFrames": 10,
+      "records": [
+        63
+      ],
+      "money": 520,
+      "randomCursor": 164,
+      "checkpointRoundtrip": true,
+      "report": "docs/validation/natural-base-154.json"
+    },
+    "fixed_battles": {
+      "passed": 47,
+      "total": 47,
+      "phase1": 134,
+      "phase11": 18,
+      "phase15": 5
+    },
+    "checkpoint": {
+      "rooms": 11,
+      "rejections": 23,
+      "portal": true
+    },
+    "limitations": [
+      "Full natural prefix replayed before footprint patch; continuation and new checkpoint on final core. Two historical render hashes remain unmatched. No full game or DOS comparison."
+    ]
+  },
+  "batch155": {
+    "scope": "Normal field PDA and equipment numeric ownership; original help panels, checkpoint, and actual naturally encountered battle14 victory",
+    "core_tests": 955,
+    "architecture": {
+      "imports": 1203,
+      "violations": 0
+    },
+    "dispatch_status": {
+      "partial": 185,
+      "decoded": 0
+    },
+    "fieldItems": {
+      "tutorialFlags": [
+        53,
+        54,
+        46
+      ],
+      "researchGroups": 12,
+      "oldAndNewCheckpointExact": true,
+      "invalidDevelopmentCheckpointRejections": 5,
+      "startingCP": 3,
+      "spentCP": 1,
+      "firstBandagePrice": 200,
+      "freeRepeatCount": 10,
+      "finalBandages": 11,
+      "browserPassed": true,
+      "report": "docs/validation/field-items-155.json"
+    },
+    "natural": {
+      "fromFrame": 1637,
+      "toFrame": 1939,
+      "steps": 351,
+      "maps": [
+        511,
+        481,
+        479,
+        477,
+        202
+      ],
+      "encounter": 14,
+      "actions": 56,
+      "ticks": 3062,
+      "heals": 7,
+      "outcome": 2,
+      "remainingBandages": 4,
+      "nextEncounter": 13,
+      "nextEntered": true,
+      "mainline247Reached": false
+    },
+    "fixed_battles": {
+      "passed": 47,
+      "total": 47,
+      "phase1": 134,
+      "phase11": 18,
+      "phase15": 5
+    },
+    "checkpoint": {
+      "rooms": 11,
+      "rejections": 23,
+      "portal": true
+    }
+  },
+  "batch156": {
+    "scope": "Actual normal field continuation from Batch155 battle14 checkpoint; natural ORC13 then original247/ORC2; source-bound type2 follower admission and action return",
+    "core_tests": 956,
+    "architecture": {
+      "imports": 1203,
+      "violations": 0
+    },
+    "dispatch_status": {
+      "partial": 185,
+      "decoded": 0
+    },
+    "natural": {
+      "startFrame": 1939,
+      "endFrame": 2068,
+      "flag506": true,
+      "street13": {
+        "actions": 70,
+        "ticks": 3457,
+        "heals": 6,
+        "outcome": 2
+      },
+      "plot247": {
+        "actions": 54,
+        "ticks": 3471,
+        "bandagesUsed": 5,
+        "outcome": 2,
+        "sourceType": 2,
+        "scene": 202,
+        "position": [
+          56,
+          24
+        ],
+        "dialoguesBeforeBattle": 13,
+        "waitsBeforeBattle": 92
+      },
+      "report": "docs/validation/natural-plot247-156.json",
+      "releasedVerifiersPassed": true,
+      "checkpointRoundtrip": true,
+      "final": {
+        "money": 378,
+        "creativePoints": 15,
+        "bandages": 33,
+        "level": 4,
+        "rngCursor": 2584
+      }
+    },
+    "fixed_battles": {
+      "passed": 47,
+      "total": 47,
+      "phase1": 134,
+      "phase11": 18,
+      "phase15": 5
+    },
+    "checkpoint": {
+      "rooms": 11,
+      "rejections": 23,
+      "portal": true
+    }
+  },
+  "batch157": {
+    "scope": "Repeated unchanged fixed probe policies with current baseline, original assets. Combination regression on updated host; explicit fixture, not a naturally reached story state.",
+    "core_tests": 957,
+    "architecture": {
+      "imports": 1204,
+      "violations": 0
+    },
+    "dispatch_status": {
+      "partial": 185,
+      "decoded": 0
+    },
+    "shared_fixed": {
+      "counts": {
+        "stopped": 21,
+        "end": 344,
+        "battle": 48,
+        "event-limit": 2
+      },
+      "rows": 415,
+      "committed": 344,
+      "stopReasons": {
+        "Original media state seed required for 0x76": 1,
+        "Error: Error: Original slot190 raw search origin outside decoded map": 14,
+        "Original base controls require explicit scope": 4,
+        "event-limit": 2,
+        "Opcode 0x57 decoded but execution is not implemented": 2
+      },
+      "lookupScratchSeeded": true,
+      "inputRegistersSeeded": true
+    },
+    "formal_headers": {
+      "headers": 621,
+      "entries": 1495,
+      "counts": {
+        "field": 322,
+        "not-applicable": 295,
+        "stopped": 3,
+        "paused": 1
+      },
+      "stops": [
+        {
+          "scene": 7,
+          "reason": "RangeError: Frame index out of range"
+        },
+        {
+          "scene": 702,
+          "reason": "Error: Error: Original slot190 raw search origin outside decoded map"
+        },
+        {
+          "scene": 738,
+          "reason": "Error: Error: Original slot190 raw search origin outside decoded map"
+        }
+      ]
+    },
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47,
+      "phase1": 134,
+      "phase11": 18,
+      "phase15": 5
+    },
+    "checkpoint": {
+      "rooms": 11,
+      "rejections": 23,
+      "portal": true
+    },
+    "combination": {
+      "rows": 1072,
+      "unique": 520,
+      "selectable": 519,
+      "conflictingLaterRows": 37,
+      "actualBothOrders": 519,
+      "tutorialFlag": 49,
+      "unlockFlag": 50,
+      "checkpointRoundtrip": true,
+      "browserPassed": true
+    },
+    "report": "docs/validation/alpha-readiness-157.json"
+  },
+  "batch158": {
+    "scope": "Explicit fixed-sample seed diagnostics. 23 previous Batch157 nonterminal samples re-run with formal resource services and enlarged bounded event/instruction budgets; 4 audio-only samples re-run with legacy budget and no movie service. Not natural campaign or native DOS differential.",
+    "core_tests": 958,
+    "architecture": {
+      "imports": 1204,
+      "violations": 0
+    },
+    "dispatch_status": {
+      "partial": 185,
+      "decoded": 0
+    },
+    "focused_prior_stops": {
+      "tested": 23,
+      "normalEnd": 7,
+      "stopped": 14,
+      "eventLimit": 2,
+      "audio_independence": 4,
+      "movie_contexts": 2,
+      "media_context": 1
+    },
+    "movie_catalog": {
+      "archives": 55,
+      "frames": 18604,
+      "errors": 0
+    },
+    "report": "docs/validation/shared-media-158.json",
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47,
+      "phase1": 134,
+      "phase11": 18,
+      "phase15": 5
+    },
+    "checkpoint": {
+      "rooms": 11,
+      "rejections": 23,
+      "portal": true
+    },
+    "nativeAudit": {
+      "dispatch_entries": 185,
+      "known_native_entries": 401,
+      "documented_dependencies": 225,
+      "ida_function_count": 1313,
+      "owner_resolutions": {
+        "unique": 394,
+        "unresolved": 7
+      }
+    },
+    "standaloneBuild": true
+  },
+  "batch159": {
+    "scope": "Focused original-resource diagnostic contexts, reconstructed through actual CHNA 43 operands and MAPA actor records. Some actor records and instruction witnesses come from different rooms. No complete natural history, DOS comparison, modified actor attributes or injected battle outcome. Default fixed-cohort seed and policy unchanged.",
+    "core_tests": 958,
+    "architecture": {
+      "imports": 1204,
+      "violations": 0
+    },
+    "dispatch_status": {
+      "partial": 185,
+      "decoded": 0
+    },
+    "focused_context": {
+      "previousPathStops": 14,
+      "normalEnd": 10,
+      "battlePause": 4,
+      "remainingStops": 0,
+      "previousBudgetLoops": 2,
+      "menuExitEnd": 2,
+      "battleFollowup": {
+        "orc7": {
+          "outcome": 2,
+          "actions": 44,
+          "ticks": 2273,
+          "committed": true
+        },
+        "orc53": {
+          "outcome": 1,
+          "actions": 24,
+          "ticks": 664,
+          "committed": true
+        }
+      }
+    },
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47,
+      "phase1": 134,
+      "phase11": 18,
+      "phase15": 5
+    },
+    "checkpoint": {
+      "rooms": 11,
+      "rejections": 23,
+      "portal": true
+    },
+    "production_code_changed": false,
+    "natural_baseline": 156,
+    "report": "docs/validation/shared-context-159.json"
+  },
+  "batch160": {
+    "scope": "Natural replay from pristine boot to actual ORC2 victory; later actual field inputs, pointer choices and collision captures. No manual story, roster, attribute, item or battle result edits. First run used Batch159 core; patched continuation starts at the actual wire checkpoint.",
+    "core_tests": 961,
+    "architecture": {
+      "imports": 1204,
+      "violations": 0
+    },
+    "dispatch_status": {
+      "partial": 185,
+      "decoded": 0
+    },
+    "natural": {
+      "replayedFromBoot": true,
+      "priorFrame": 2068,
+      "finalFrame": 2982,
+      "finalScene": 222,
+      "position": [
+        153,
+        22
+      ],
+      "pigCaptured": 7,
+      "huntDelivered": true,
+      "wire": 1,
+      "plot248Committed": true,
+      "plot250Committed": true,
+      "flags": [
+        509,
+        510,
+        511,
+        524,
+        788
+      ],
+      "records": [
+        64,
+        68
+      ],
+      "labReference": 199,
+      "checkpointRoundtrip": true
+    },
+    "captionOwner": {
+      "resourceCases": 7,
+      "mapScanCandidateStarts": 60,
+      "independentNoScan": true
+    },
+    "fixed_battles_before_patch": {
+      "requests": 47,
+      "committed": 47
+    },
+    "checkpoint_before_patch": {
+      "rooms": 11,
+      "rejections": 23
+    },
+    "report": "docs/validation/natural-road-160.json",
+    "limitations": [
+      "Pre-patch natural prefix through wire and old caption failure; post-patch actual continuation from wire to radio. Not a complete replay of the final core from boot.",
+      "Two historical RGBA hash differences retained. No final full browser or DOS differential.",
+      "The map caption guard projects normally decoded terminators; raw malformed/embedded coordinate-marker behavior is not certified. Follower/temporary/battle caption ownership remains bounded.",
+      "Actual original files and local checkpoints excluded from source archive."
+    ]
+  },
+  "batch161": {
+    "scope": "Natural continuation from actual Batch160 radio checkpoint, not a diagnostic roster. Real player input, original encounters, script transitions and idle field updates. No DOS differential.",
+    "core_tests": 962,
+    "architecture": {
+      "imports": 1204,
+      "violations": 0
+    },
+    "dispatch_status": {
+      "partial": 185,
+      "decoded": 0
+    },
+    "native_portal": {
+      "observed_cell": 29868,
+      "prefix": [
+        "261",
+        "portal223"
+      ],
+      "unreachable_later": 216,
+      "return": "1548C"
+    },
+    "natural": {
+      "priorFrame": 2982,
+      "finalFrame": 5345,
+      "finalScene": 202,
+      "position": [
+        56,
+        24
+      ],
+      "upgradeComplete": true,
+      "equippedWeapon": 155,
+      "idleFrames": 993,
+      "victoriousBattles": [
+        13,
+        12,
+        14,
+        2
+      ],
+      "flags": [
+        514,
+        516,
+        517,
+        524
+      ],
+      "partyLevels": [
+        5,
+        5
+      ],
+      "followupReference": 196,
+      "checkpointRoundtrip": true
+    },
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47
+    },
+    "checkpoint": {
+      "rooms": 11,
+      "rejections": 23
+    },
+    "report": "docs/validation/natural-lab-161.json",
+    "limitations": [
+      "No standard Vite/Vitest build or full browser interaction run in this batch. No DOS differential.",
+      "Natural prefix before Batch160 was not rerun.",
+      "Original script timing is world counter updates, not precise DOS wall-clock timing.",
+      "No original commercial files or local checkpoints included in source release."
+    ]
+  },
+  "batch162": {
+    "scope": "Natural continuation from Batch161 committed rematch checkpoint, original scripts and resources, no injected attributes/flags/items/results.",
+    "core_tests": 964,
+    "architecture": {
+      "imports": 1204,
+      "violations": 0
+    },
+    "dispatch_status": {
+      "partial": 185,
+      "decoded": 0
+    },
+    "natural": {
+      "priorFrame": 5345,
+      "trainingFrame": 5616,
+      "learnedSkill": 8,
+      "duelFrame": 6356,
+      "finalFrame": 6419,
+      "finalScene": 300,
+      "position": [
+        196,
+        19
+      ],
+      "victoriousBattles": [
+        11,
+        14,
+        13,
+        4
+      ],
+      "partyLevels": [
+        7,
+        7
+      ],
+      "flags": [
+        517,
+        521,
+        524
+      ],
+      "records": [
+        63
+      ],
+      "checkpointRoundtrip": true
+    },
+    "result_choreography": {
+      "resultDraws": 19,
+      "actualRasterizedFrames": 1,
+      "checkpointReplayIdentical": true
+    },
+    "next_blocker": {
+      "frame": 6600,
+      "scene": 300,
+      "cell": 16168,
+      "reason": "Original bit28 contact has no matched MAPA region"
+    },
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47
+    },
+    "checkpoint": {
+      "rooms": 11,
+      "rejections": 23
+    },
+    "report": "docs/validation/natural-training-162.json",
+    "limitations": [
+      "No standard Vite/Vitest run: missing vite/client type definitions and unavailable Vitest executable; offline core tests passed.",
+      "Batch161 checkpoint is the real prefix; pre-patch training/road/approach are not a full replay from boot with final code.",
+      "Result choreography covers explicit absolute paths and resident nonparty combat actors in ordinary phase zero; other actors/relative targets and unsupported phases remain bounded.",
+      "One real result frame rasterized in Node; 19 result draw events recorded. Full browser interaction, exact DOS timing/visual/audio differences and complete inverse party-slot presentation not verified.",
+      "Commercial resources, local checkpoint files and full IDA export are excluded.",
+      "Natural map300 entry checkpoint is stable (frame6419). Exploratory westward route stopped at frame6600, cell16168, unmatched bit28 MAPA region; encounter15 was not entered or won."
+    ]
+  },
+  "batch163": {
+    "scope": "Natural continuation from Batch162 committed map300 checkpoint via ordinary movement, live MAPW contacts, actual player combat intents and original script settlement. No injected attributes, flags, items, positions or battle results.",
+    "core_tests": 969,
+    "architecture": {
+      "imports": 1204,
+      "violations": 0
+    },
+    "dispatch_status": {
+      "partial": 185,
+      "decoded": 0
+    },
+    "region_empty_match": {
+      "original_return": "152E3",
+      "scene300Cell": 16168,
+      "sameCellPassed": true,
+      "sampleMaps": [
+        {
+          "id": 300,
+          "regions": 22,
+          "unmatched": 6,
+          "rawUnmatched": 0,
+          "first": {
+            "x": 38,
+            "y": 18,
+            "offset": 14568
+          },
+          "priorCell": {
+            "x": 38,
+            "y": 20
+          },
+          "priorWord": 755
+        },
+        {
+          "id": 306,
+          "regions": 13,
+          "unmatched": 0,
+          "rawUnmatched": 0
+        },
+        {
+          "id": 222,
+          "regions": 20,
+          "unmatched": 1,
+          "rawUnmatched": 0,
+          "first": {
+            "x": 249,
+            "y": 21,
+            "offset": 27136
+          }
+        },
+        {
+          "id": 202,
+          "regions": 34,
+          "unmatched": 1,
+          "rawUnmatched": 0,
+          "first": {
+            "x": 104,
+            "y": 19,
+            "offset": 18220
+          }
+        },
+        {
+          "id": 201,
+          "regions": 12,
+          "unmatched": 0,
+          "rawUnmatched": 0
+        },
+        {
+          "id": 476,
+          "regions": 3,
+          "unmatched": 0,
+          "rawUnmatched": 0
+        }
+      ]
+    },
+    "natural": {
+      "priorFrame": 6419,
+      "finalFrame": 6638,
+      "finalScene": 306,
+      "position": [
+        146,
+        20
+      ],
+      "victoriousBattles": [
+        15,
+        16,
+        17
+      ],
+      "partyLevels": [
+        8,
+        8
+      ],
+      "money": 581,
+      "creativePoints": 61,
+      "bandages": 47,
+      "checkpointRoundtrip": true
+    },
+    "action_register_sync": {
+      "actualWrites": 6,
+      "flag704SetAndCleared": true
+    },
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47
+    },
+    "checkpoint": {
+      "rooms": 11,
+      "rejections": 23
+    },
+    "report": "docs/validation/natural-field-163.json",
+    "limitations": [
+      "The natural prefix before frame6419 uses the actual Batch162 checkpoint; the final core was not replayed from boot.",
+      "The exact original failure cell replay is an alternate natural route, not added to the three-battle mainline.",
+      "Ordinary action frame synchronization preserves ordered flag/variable and existing RNG writes within the existing serial owner. Full native concurrent combat scheduling, arbitrary nested MAPW scripts and DOS timing are not certified.",
+      "Standard typecheck is blocked by missing vite/client, standard Vitest executable is unavailable. Offline core build/test, independent original resource checks and standalone player build passed.",
+      "No new full browser interaction or DOS visual/audio differential; CD BIN integration remains local.",
+      "No original commercial files, full IDA export or local checkpoint included in source release."
+    ]
+  },
+  "batch164": {
+    "scope": "Original EXE semantics corrections and independent diagnostic original-resource verification; not a resumed natural campaign.",
+    "core_tests": 970,
+    "architecture": {
+      "imports": 1204,
+      "violations": 0
+    },
+    "dispatch_status": {
+      "partial": 185,
+      "decoded": 0
+    },
+    "formal_input": {
+      "headers": 621,
+      "before": {
+        "field": 322,
+        "not-applicable": 295,
+        "stopped": 3,
+        "paused": 1
+      },
+      "after": {
+        "field": 616,
+        "stopped": 4,
+        "paused": 1
+      }
+    },
+    "interior_dialogues": {
+      "rooms": 5,
+      "script_transactions": 8,
+      "dialogues": 43,
+      "checkpoints_roundtrip": 5
+    },
+    "museum": {
+      "accepted": true,
+      "captured": true,
+      "reward_committed": false,
+      "blocker": "CHNA 2B missing prior audio configuration"
+    },
+    "last_verified_natural_checkpoint": {
+      "batch": 163,
+      "scene": 306,
+      "frame": 6638,
+      "position": [
+        146,
+        20
+      ],
+      "local_checkpoint_available": false
+    },
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47
+    },
+    "checkpoint": {
+      "rooms": 11,
+      "rejections": 23
+    },
+    "report": "docs/validation/interior-164.json",
+    "limitations": [
+      "Batch163 local natural checkpoint unavailable; later content verified in independent pristine diagnostic rooms and real saved continuations only.",
+      "616/621 baseline input passes is not whole-map or game completion.",
+      "Continuous housing-route diagnostic stopped at target actor534 absent; independent dialogue cases passed.",
+      "Museum capture completed; reward transaction stops at CHNA 2B offset36754 (0x8F92) because prior audio configuration is missing. No reward committed.",
+      "Special GF input keeps existing decoder guards; native input cadence and general special pose geometry not fully compared.",
+      "Replay runner assembled from prior stage verifiers and syntax checked, not executed end-to-end."
+    ]
+  },
+  "batch165": {
+    "scope": "Original EXE map music-bank and region comparison semantics, with real diagnostic task continuation. Not a natural boot-through campaign.",
+    "core_tests": 972,
+    "architecture": {
+      "imports": 1204,
+      "violations": 0
+    },
+    "dispatch_status": {
+      "partial": 185,
+      "decoded": 0
+    },
+    "formal_input": {
+      "headers": 621,
+      "before": {
+        "field": 616,
+        "stopped": 4,
+        "paused": 1
+      },
+      "after": {
+        "field": 617,
+        "stopped": 3,
+        "paused": 1
+      }
+    },
+    "map_load_audit": {
+      "headers": 621,
+      "emptyRows": 1,
+      "invalid": 0,
+      "audioRoundtrips": 8
+    },
+    "museum": {
+      "rewardCommitted": true,
+      "frame": 133,
+      "item": 123
+    },
+    "guess": {
+      "frame": 241,
+      "scene": 354,
+      "item": 122,
+      "choices": 8,
+      "dialogues": 18
+    },
+    "natural_baseline": {
+      "batch": 163,
+      "scene": 306,
+      "frame": 6638,
+      "local_checkpoint_available": false
+    },
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47
+    },
+    "checkpoint": {
+      "rooms": 11,
+      "rejections": 23
+    },
+    "browser": "targeted reward passed",
+    "report": "docs/validation/map-audio-165.json",
+    "limitations": [
+      "Actual task continuation uses Batch164 pristine diagnostic room chain, not the original natural campaign.",
+      "Old checkpoints are not assigned fabricated prior audio configuration: a normal map load populates both banks.",
+      "Mode2 CD track translation/playback and exact DOS timing not validated.",
+      "Scene7 frame-index and scenes702/738 missing slot190 context remain explicit diagnostic stops.",
+      "The two raw reward materials are present, but level/PDA prerequisites are not naturally unlocked in this Lv1 diagnostic branch. No forced combination.",
+      "Historical compatibility preview transition policy remains frozen."
+    ]
+  },
+  "batch166": {
+    "scope": "Native ordinary result draw and movie FA portrait, expanded original-resource victory and ending-suffix diagnostics.",
+    "core_tests": 975,
+    "architecture": {
+      "imports": 1205,
+      "violations": 0
+    },
+    "dispatch_status": {
+      "partial": 185,
+      "decoded": 0
+    },
+    "victory": {
+      "requests": 47,
+      "unique_encounters": 45,
+      "baseline_committed": 46,
+      "repaired_encounter": 22,
+      "committed_total": 47,
+      "actions": 802,
+      "ticks": 41526
+    },
+    "ending": {
+      "entry": 50989,
+      "chapter": 15,
+      "fixture_scene": 734,
+      "movie_frames": 3535,
+      "ranges": 105,
+      "dialogues": 46,
+      "waits": 469,
+      "still_images": 12,
+      "portrait": true,
+      "returnOpcode": 110,
+      "committed": true
+    },
+    "natural_baseline": {
+      "batch": 163,
+      "scene": 306,
+      "frame": 6638,
+      "local_checkpoint_available": false
+    },
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47
+    },
+    "checkpoint": {
+      "rooms": 11,
+      "rejections": 23
+    },
+    "report": "docs/validation/victory-ending-166.json",
+    "limitations": [
+      "Natural campaign remains last verified Batch163 scene306 frame6638. Prior local diagnostic checkpoints were unavailable in this turn; the original archive was extracted again.",
+      "47 victory request contexts represent 45 distinct encounter IDs. Lead HP/maxHP4000 and attack1001 are explicitly diagnostic only; no forced outcome or source data edits. 46 unchanged contexts ran on Batch165 baseline; ORC22 replayed on final patch. No complete final-166 victory-suite rerun.",
+      "47 fixed baseline battle regression, checkpoint suite and ending presentation ran before the final pre-yield-only result view refinement. Final core tests, actual ORC22 render and standalone player build were rerun after that refinement.",
+      "Ending is a direct original CHNA15/50989 presentation suffix on independent original map734 fixture; no claim of naturally reaching ending or defeating ORC62/63. Input/timer acknowledgements are bounded host events, not wall-clock DOS playback.",
+      "Portrait uses original WSK, native FA coordinate calculation and clipped normal raster with existing map lookup; HTML dialogue text, window texture, original resource residency, exact DAC/audio and input cadence remain partial.",
+      "Original diagnostic scene7 WSK10 frame6 and 702/738 slot190 raw-origin issues remain guarded; no invented frame or actor.",
+      "Standard Vite/Vitest toolchain unavailable; no complete browser run or DOS differential in this batch. Commercial assets, full IDA export and checkpoints are excluded."
+    ]
+  },
+  "batch167": {
+    "scope": "Native TS battle restore, growth-row zero writes, protected enemy map record, real finale battle diagnostics.",
+    "core_tests": 978,
+    "architecture": {
+      "imports": 1205,
+      "violations": 0
+    },
+    "dispatch_status": {
+      "partial": 185,
+      "decoded": 0
+    },
+    "finale": {
+      "scene": 893,
+      "ts_both_banks": true,
+      "orc63_victory": {
+        "outcome": 2,
+        "ticks": 77,
+        "actions": 2,
+        "restored": true,
+        "committed": false,
+        "blocker": "CHNA15/50883 raw slot190 path origin"
+      },
+      "orc63_defeat": {
+        "outcome": 1,
+        "ticks": 54,
+        "actions": 1,
+        "restored": true,
+        "committed": true
+      },
+      "orc62": {
+        "prelude": "F6 field animation unsupported",
+        "body": "action62 flags84080000 unsupported",
+        "protected_enemy_synthetic": true
+      }
+    },
+    "natural_baseline": {
+      "batch": 163,
+      "scene": 306,
+      "frame": 6638,
+      "local_checkpoint_available": false
+    },
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47
+    },
+    "checkpoint": {
+      "rooms": 11,
+      "rejections": 23
+    },
+    "report": "docs/validation/finale-battles-167.json",
+    "limitations": [
+      "ORC63 victory used explicit enhanced lead HP12000 and attack4001, and original scene893 diagnostic entry, not a naturally reached party.",
+      "ORC63 victory reached restored stage in script transaction; later CHNA15/50883 path opcode52 stopped on raw slot190 origin. The full victory script was not committed.",
+      "ORC63 defeat used original initial attributes, committed original @@ and returned to field.",
+      "ORC62 prelude and direct battle entry remain blocked by field F6 and unsupported area physical action62. Protected-enemy preservation is synthetic-test validated only.",
+      "No fabricated actor transfer, forced outcome, or natural finale completion. Previous Batch166 ending suffix not rerun here.",
+      "Offline core test adapter, independent HTML build; no full browser/DOS differential or standard Vite/Vitest confirmation.",
+      "Original commercial resources, full IDA export and checkpoints excluded."
+    ]
+  },
+  "batch168": {
+    "scope": "Original field F6/F5 ownership, enemy scripted physical normal action, anchor-then-GF placement; actual continuous finale diagnostics, not natural campaign.",
+    "core_tests": 982,
+    "architecture": {
+      "imports": 1205,
+      "violations": 0
+    },
+    "dispatch_status": {
+      "partial": 185,
+      "decoded": 0
+    },
+    "finale": {
+      "scene": 893,
+      "full_script_entry": 48291,
+      "battle_prefix": 50205,
+      "both_committed": true,
+      "orc62_actions": 5,
+      "orc63_actions": 6,
+      "full_root_dialogues": 73,
+      "full_root_waits": 721,
+      "movie_frames": 3535,
+      "movie_ranges": 105,
+      "still_images": 12,
+      "portrait_changed_pixels": 229,
+      "field_tint_changed_pixels": 1065,
+      "return_opcode": 110,
+      "checkpoint_roundtrip": true,
+      "sustained_action62": 11,
+      "sustained_orc62_ticks": 2244,
+      "sustained_orc63_ticks": 2057
+    },
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47
+    },
+    "checkpoint": {
+      "rooms": 11,
+      "rejections": 23
+    },
+    "natural_baseline": {
+      "batch": 163,
+      "scene": 306,
+      "frame": 6638
+    },
+    "report": "docs/validation/finale-integration-168.json",
+    "limitations": [
+      "Both full-party tests explicitly recruit original 26/566/600/543 in original scene291 via actual 43 operands, then load original scene893 using shared map transition. They are diagnostic seeds, not natural campaign progress. Lead HP12000 and attack4001 intentionally accelerate victories.",
+      "Sustained solo diagnostic with lead HP12000 and attack171 proves actual action62 normal attacks (11), both boss victories and restores, but stops at CHNA15/50883 because missing followers. Five-member original context resolves this without changing scratch lookup policy.",
+      "Field tint rendering uses native existing tint raster for F5 frames; exact DOS graphics cadence, other field modes, concurrent native scheduling and hardware playback remain partial. F4 without battle owner still rejected.",
+      "Complete original CHNA15 entry 48291 path and 50205 prefix both reach 55176/6E and round-trip checkpoint. Not all final branch combinations or natural progression tested.",
+      "Standard typecheck unavailable: missing vite/client. Standard test: vitest permission denied. Offline core tests, original resources, independent player build and machine rendering checks passed; no complete browser or DOS differential.",
+      "Commercial data, raw native disassembly, full IDA export and local checkpoints excluded from release."
+    ]
+  },
+  "batch169": {
+    "scope": "Frame sweep transaction optimization and replay from new game to new original campaign battle. No injected state or outcome.",
+    "core_tests": 985,
+    "architecture": {
+      "imports": 1205,
+      "violations": 0
+    },
+    "dispatch_status": {
+      "partial": 185,
+      "decoded": 0
+    },
+    "fixed_battles": {
+      "requests": 47,
+      "committed": 47
+    },
+    "checkpoint": {
+      "rooms": 11,
+      "rejections": 23
+    },
+    "frame_sweep": {
+      "frames": 676,
+      "referenceMs": 36798,
+      "optimizedMs": 2716,
+      "events": 4906,
+      "packed": 144
+    },
+    "natural_baseline": {
+      "batch": 169,
+      "scene": 307,
+      "frame": 6656
+    },
+    "new_battle": {
+      "encounter": 5,
+      "scene": 307,
+      "frame": 6683,
+      "status": "blocked",
+      "item": 127,
+      "action": 50
+    },
+    "report": "docs/validation/natural-replay-169.json",
+    "limitations": [
+      "ORC5 blocked on item127; no victory, defeat or quest completion claimed. Last stable checkpoint scene307/frame6656.",
+      "Standard typecheck missing vite/client; Vitest permission denied. Offline core build/test and independent player build succeeded. Browser/DOS differential not rerun.",
+      "Replay chain reconstructed from original resources; earlier stages used previous compiled build, later stages optimized build. Full natural run to ending still pending.",
+      "No commercial resources, IDA export, disassembly or checkpoints released."
+    ]
   }
 }

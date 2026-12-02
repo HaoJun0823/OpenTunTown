@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {writeOriginalPathBuffer,freeOriginalPathBuffer,readOriginalPathStep,commitOriginalPathStep,originalPoolFree,originalPoolBusy,resetOriginalPathPool,type OriginalPathPool} from '../src/core/scene/OriginalPathPool.js';
+import {copyOriginalPathPool,writeOriginalPathBuffer,freeOriginalPathBuffer,readOriginalPathStep,commitOriginalPathStep,originalPoolFree,originalPoolBusy,resetOriginalPathPool,type OriginalPathPool} from '../src/core/scene/OriginalPathPool.js';
 import {planOriginalMarkedPath} from '../src/core/scene/OriginalMarkedPath.js';
 import {searchOriginalScratchPath,stepOriginalScratchPath} from '../src/core/scene/OriginalScratchPath.js';
 import type {OriginalLookupScratch} from '../src/core/scene/OriginalEntityLookup.js';
@@ -7,6 +7,22 @@ const grid={width:12,height:10,dataOffset:20,cells:new Uint32Array(120)};
 const at=(x:number,y:number)=>20+4*(12*y+x);
 const scratch=():OriginalLookupScratch=>({position:0,target:0,screenX:0,offsetX:0,direction:0,previousDirection:0,animation:0,screenY:0,footprint:0,type:0,occupancy:0,behavior:0,behaviorPc:0,pathDescriptor:0,animationCursor:0,flags:0});
 describe('Original shared 500-byte path buffers',()=>{
+ it('copies active, released, failed and absent native slots without retaining mutable aliases',()=>{
+   const pool:OriginalPathPool={};writeOriginalPathBuffer(pool,0,[6,255]);
+   writeOriginalPathBuffer(pool,7,[4,2,255]);freeOriginalPathBuffer(pool,7);pool[7]!.cursor=1;
+   writeOriginalPathBuffer(pool,39,undefined);pool[5]=undefined;
+   const expected=structuredClone(pool),copy=copyOriginalPathPool(pool);
+   expect(copy).toEqual(expected);expect(copy[7]!.bytes).not.toBe(pool[7]!.bytes);
+   copy[0]!.bytes![0]=8;copy[0]!.busy=false;copy[7]!.cursor=2;delete copy[39];
+   expect(pool).toEqual(expected);
+ });
+ it('isolates a copied pool across native cursor, release and reallocation operations',()=>{
+   const pool:OriginalPathPool={};writeOriginalPathBuffer(pool,0,[6,8,255]);
+   const copy=copyOriginalPathPool(pool),step=readOriginalPathStep(copy,0,grid,at(2,2));
+   if(step.kind!=='move')throw Error();commitOriginalPathStep(copy,0,step);
+   freeOriginalPathBuffer(copy,0);writeOriginalPathBuffer(copy,0,[2,255]);
+   expect(pool[0]!.cursor).toBe(0);expect(pool[0]!.busy).toBe(true);expect(pool[0]!.bytes![0]).toBe(6);
+ });
  it('keeps zeroed shortcut gaps, groups only adjacent orthogonal legs, consumes FF separately',()=>{
    const pool:OriginalPathPool={};writeOriginalPathBuffer(pool,0,[6,0,8,4,2,255]);
    expect(pool[0]!.bytes?.length).toBe(500);

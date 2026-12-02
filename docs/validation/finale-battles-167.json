@@ -1,0 +1,1082 @@
+{
+  "batch": 167,
+  "scope": "Native TS battle restore, growth-row zero writes, protected enemy map record, real finale battle diagnostics.",
+  "core_tests": {
+    "passed": 978,
+    "failed": 0
+  },
+  "architecture": {
+    "imports": 1205,
+    "violations": 0
+  },
+  "dispatch_status": {
+    "partial": 185,
+    "decoded": 0
+  },
+  "native_audit": {
+    "dispatch_entries": 185,
+    "known_native_entries": 401,
+    "documented_dependencies": 225,
+    "ida_function_count": 1313,
+    "owner_resolutions": {
+      "unique": 394,
+      "unresolved": 7
+    },
+    "unique_resolved_call_edges": 2725,
+    "unresolved_call_sites": 34
+  },
+  "native_evidence": {
+    "ts": "1FAC9..1FB51; 1FAF0 sets 2358; 34587/3465E -> 28CBD/28DAE -> 14EFA; 14F52/14F5F consume latch, 14F71..14FB6 refresh both music banks only on ordinary load",
+    "growth": "34385..343AA scans 0/6, skips growth value 6, writes value 0 when present",
+    "protected_enemy": "2FAE9..2FB4B; 2FB10 tests 67499 bit4000, 2FB20 tests type18h; 2FB2D/37 only hide unprotected record",
+    "remaining_62": "CHNA15/50215 GF35139 F6 field tint; CHNA15/50243 actual ORC62 action62 flags84080000, phase15, zero power"
+  },
+  "fixed_battles": {
+    "requests": 47,
+    "committed": 47,
+    "phase1": 134,
+    "phase11": 18,
+    "phase15": 5,
+    "other": 0
+  },
+  "checkpoint": {
+    "rooms": 11,
+    "rejections": 23,
+    "portal": {
+      "from": 202,
+      "to": 201,
+      "identical": true
+    }
+  },
+  "boss_diagnostics": {
+    "boss62": {
+      "scope": "Original scene893 and explicit CHNA15 request offset; diagnostic lead (HP12000, attack4001 for victory only), no assigned result, no synthetic actors. Not natural campaign reachability.",
+      "scene": 893,
+      "ref": 50205,
+      "win": true,
+      "phase": "stopped",
+      "reason": "Error: Error: Unsupported explicit animation opcode 0xf6",
+      "ack": 0,
+      "results": [],
+      "events": {},
+      "frames": [],
+      "audio": [],
+      "trace": [
+        {
+          "chapter": 15,
+          "offset": 50205,
+          "opcode": 21,
+          "detail": "Original shared CHNA 0x15"
+        },
+        {
+          "chapter": 15,
+          "offset": 50215,
+          "opcode": 28,
+          "detail": "Error: Error: Unsupported explicit animation opcode 0xf6"
+        }
+      ],
+      "completed": []
+    },
+    "boss62-body": {
+      "scope": "Original scene893 and explicit CHNA15 request offset; diagnostic lead (HP12000, attack4001 for victory only), no assigned result, no synthetic actors. Not natural campaign reachability.",
+      "scene": 893,
+      "ref": 50243,
+      "win": true,
+      "phase": "script",
+      "reason": "Error: Nonordinary action or HP in roster",
+      "ack": 1,
+      "results": [
+        {
+          "request": {
+            "kind": "battle",
+            "encounterId": 62,
+            "returnScript": 55180,
+            "special": true,
+            "sceneId": 893
+          },
+          "actions": [],
+          "beforeAudio": {
+            "current": [
+              59,
+              0,
+              0,
+              0,
+              0,
+              65535,
+              0,
+              0,
+              0,
+              0
+            ],
+            "saved": [
+              59,
+              0,
+              0,
+              0,
+              0,
+              65535,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "events": {
+        "battle": 1
+      },
+      "frames": [],
+      "audio": [],
+      "trace": [
+        {
+          "chapter": 15,
+          "offset": 50243,
+          "opcode": 31,
+          "detail": "Battle 62 · outcome script 0xd78c · TS (suspended)"
+        }
+      ],
+      "completed": []
+    },
+    "boss63": {
+      "scope": "Original scene893 and explicit CHNA15 request offset; diagnostic lead (HP12000, attack4001 for victory only), no assigned result, no synthetic actors. Not natural campaign reachability.",
+      "scene": 893,
+      "ref": 50739,
+      "win": true,
+      "phase": "stopped",
+      "reason": "Error: Error: Original slot190 raw search origin outside decoded map",
+      "ack": 2,
+      "results": [
+        {
+          "request": {
+            "kind": "battle",
+            "encounterId": 63,
+            "returnScript": 55390,
+            "special": true,
+            "sceneId": 893
+          },
+          "actions": [
+            {
+              "source": "E0",
+              "target": "P2",
+              "amount": 88,
+              "kind": "damage",
+              "phase": 1
+            },
+            {
+              "source": "P2",
+              "target": "E0",
+              "amount": 3943,
+              "kind": "damage",
+              "phase": 1
+            }
+          ],
+          "beforeAudio": {
+            "current": [
+              94,
+              94,
+              0,
+              0,
+              0,
+              1,
+              4095,
+              0,
+              0,
+              0
+            ],
+            "saved": [
+              59,
+              0,
+              0,
+              0,
+              0,
+              65535,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "outcome": 2,
+          "ticks": 77,
+          "reward": {
+            "money": 100,
+            "totalExperience": 600,
+            "experiencePerSurvivor": 600,
+            "creativePoints": 10,
+            "survivors": 1
+          },
+          "afterAudio": {
+            "current": [
+              94,
+              94,
+              0,
+              0,
+              0,
+              1,
+              4095,
+              0,
+              0,
+              0
+            ],
+            "saved": [
+              59,
+              0,
+              0,
+              0,
+              0,
+              65535,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "growth": [
+            {
+              "slot": 4,
+              "growth": {
+                "levelBefore": 1,
+                "levelAfter": 19,
+                "experienceBefore": 0,
+                "experienceAfter": 600,
+                "hpIncrease": 86,
+                "mpIncrease": 51,
+                "attackIncrease": 37,
+                "defenseIncrease": 21,
+                "rateIncrease": 2,
+                "learning": [
+                  {
+                    "level": 2,
+                    "itemId": 9
+                  },
+                  {
+                    "level": 6,
+                    "itemId": 10
+                  },
+                  {
+                    "level": 9,
+                    "itemId": 15
+                  },
+                  {
+                    "level": 10,
+                    "itemId": 0
+                  },
+                  {
+                    "level": 12,
+                    "itemId": 12
+                  },
+                  {
+                    "level": 13,
+                    "itemId": 0
+                  },
+                  {
+                    "level": 15,
+                    "itemId": 14
+                  },
+                  {
+                    "level": 18,
+                    "itemId": 17
+                  }
+                ],
+                "complete": true
+              }
+            }
+          ],
+          "restoredMoney": 600,
+          "restoredParty": [
+            {
+              "id": 435,
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": 29,
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": 1651,
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                129,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": 482,
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0
+              ]
+            },
+            {
+              "id": 1,
+              "level": 19,
+              "experience": 600,
+              "skills": [
+                9,
+                10,
+                15,
+                12,
+                14,
+                17,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "afterPhase": "script",
+          "restored": true,
+          "trace": [
+            {
+              "chapter": 15,
+              "offset": 50739,
+              "opcode": 42,
+              "detail": "Audio configuration stored (playback not migrated)"
+            },
+            {
+              "chapter": 15,
+              "offset": 50761,
+              "opcode": 31,
+              "detail": "Battle 63 · outcome script 0xd85e · TS (suspended)"
+            },
+            {
+              "chapter": 15,
+              "offset": 50769,
+              "opcode": 31,
+              "detail": "Shared original outcome 2"
+            },
+            {
+              "chapter": 15,
+              "offset": 50769,
+              "opcode": 70,
+              "detail": "Original shared victory reward preparation"
+            },
+            {
+              "chapter": 15,
+              "offset": 50771,
+              "opcode": 72,
+              "detail": "Original shared victory reward and bounded restoration"
+            },
+            {
+              "chapter": 15,
+              "offset": 50773,
+              "opcode": 28,
+              "detail": "Original shared CHNA 0x1c"
+            },
+            {
+              "chapter": 15,
+              "offset": 50779,
+              "opcode": 28,
+              "detail": "Original shared CHNA 0x1c"
+            },
+            {
+              "chapter": 15,
+              "offset": 50785,
+              "opcode": 86,
+              "detail": "Original shared CHNA 0x56"
+            },
+            {
+              "chapter": 15,
+              "offset": 50789,
+              "opcode": 27,
+              "detail": "Dialogue"
+            }
+          ],
+          "afterEnemy": {
+            "field00": 6000,
+            "field02": 0,
+            "signed04": 0,
+            "signed05": 0,
+            "field06": 257,
+            "field08": 3,
+            "field09": 0,
+            "field10": 4,
+            "field11": 3,
+            "field12": 0,
+            "field14": 0,
+            "field16": 2367,
+            "field18": 0,
+            "field20": 0
+          },
+          "returnEvents": [
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "resolved",
+              "actions": 2,
+              "rngCursor": 52
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "prepared",
+              "actions": 2,
+              "rngCursor": 52
+            },
+            {
+              "kind": "presentation-request",
+              "opcode": 72,
+              "words": [],
+              "service": "map-restore"
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "restored",
+              "actions": 2,
+              "rngCursor": 52
+            }
+          ],
+          "finalReturnEvents": [
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "resolved",
+              "actions": 2,
+              "rngCursor": 52
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "prepared",
+              "actions": 2,
+              "rngCursor": 52
+            },
+            {
+              "kind": "presentation-request",
+              "opcode": 72,
+              "words": [],
+              "service": "map-restore"
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 2,
+              "phase": "restored",
+              "actions": 2,
+              "rngCursor": 52
+            }
+          ]
+        }
+      ],
+      "events": {
+        "battle": 1,
+        "dialogue": 1
+      },
+      "frames": [],
+      "audio": [
+        {
+          "kind": "configure",
+          "words": [
+            59,
+            0,
+            0,
+            0,
+            0,
+            65535,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "words": [
+            94,
+            94,
+            0,
+            0,
+            0,
+            1,
+            4095,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "words": [
+            88,
+            86,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "chapter": 15,
+          "offset": 50739,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 15,
+          "offset": 50761,
+          "opcode": 31,
+          "detail": "Battle 63 · outcome script 0xd85e · TS (suspended)"
+        },
+        {
+          "chapter": 15,
+          "offset": 50769,
+          "opcode": 31,
+          "detail": "Shared original outcome 2"
+        },
+        {
+          "chapter": 15,
+          "offset": 50769,
+          "opcode": 70,
+          "detail": "Original shared victory reward preparation"
+        },
+        {
+          "chapter": 15,
+          "offset": 50771,
+          "opcode": 72,
+          "detail": "Original shared victory reward and bounded restoration"
+        },
+        {
+          "chapter": 15,
+          "offset": 50773,
+          "opcode": 28,
+          "detail": "Original shared CHNA 0x1c"
+        },
+        {
+          "chapter": 15,
+          "offset": 50779,
+          "opcode": 28,
+          "detail": "Original shared CHNA 0x1c"
+        },
+        {
+          "chapter": 15,
+          "offset": 50785,
+          "opcode": 86,
+          "detail": "Original shared CHNA 0x56"
+        },
+        {
+          "chapter": 15,
+          "offset": 50789,
+          "opcode": 27,
+          "detail": "Dialogue"
+        },
+        {
+          "chapter": 15,
+          "offset": 50825,
+          "opcode": 42,
+          "detail": "Audio configuration stored (playback not migrated)"
+        },
+        {
+          "chapter": 15,
+          "offset": 50847,
+          "opcode": 28,
+          "detail": "Original shared CHNA 0x1c"
+        },
+        {
+          "chapter": 15,
+          "offset": 50853,
+          "opcode": 28,
+          "detail": "Original shared CHNA 0x1c"
+        },
+        {
+          "chapter": 15,
+          "offset": 50859,
+          "opcode": 28,
+          "detail": "Original shared CHNA 0x1c"
+        },
+        {
+          "chapter": 15,
+          "offset": 50865,
+          "opcode": 28,
+          "detail": "Original shared CHNA 0x1c"
+        },
+        {
+          "chapter": 15,
+          "offset": 50871,
+          "opcode": 28,
+          "detail": "Original shared CHNA 0x1c"
+        },
+        {
+          "chapter": 15,
+          "offset": 50877,
+          "opcode": 56,
+          "detail": "Original shared CHNA 0x38"
+        },
+        {
+          "chapter": 15,
+          "offset": 50883,
+          "opcode": 82,
+          "detail": "Error: Error: Original slot190 raw search origin outside decoded map"
+        }
+      ],
+      "completed": []
+    },
+    "boss63-defeat": {
+      "scope": "Original scene893 and explicit CHNA15 request offset; diagnostic lead (HP12000, attack4001 for victory only), no assigned result, no synthetic actors. Not natural campaign reachability.",
+      "scene": 893,
+      "ref": 50739,
+      "win": false,
+      "phase": "field",
+      "reason": "",
+      "ack": 2,
+      "results": [
+        {
+          "request": {
+            "kind": "battle",
+            "encounterId": 63,
+            "returnScript": 55390,
+            "special": true,
+            "sceneId": 893
+          },
+          "actions": [
+            {
+              "source": "E0",
+              "target": "P2",
+              "amount": 88,
+              "kind": "damage",
+              "phase": 1
+            }
+          ],
+          "beforeAudio": {
+            "current": [
+              94,
+              94,
+              0,
+              0,
+              0,
+              1,
+              4095,
+              0,
+              0,
+              0
+            ],
+            "saved": [
+              59,
+              0,
+              0,
+              0,
+              0,
+              65535,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "outcome": 1,
+          "ticks": 54,
+          "afterAudio": {
+            "current": [
+              94,
+              94,
+              0,
+              0,
+              0,
+              1,
+              4095,
+              0,
+              0,
+              0
+            ],
+            "saved": [
+              59,
+              0,
+              0,
+              0,
+              0,
+              65535,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "growth": [],
+          "restoredMoney": 500,
+          "restoredParty": [
+            {
+              "id": 435,
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": 29,
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": 1651,
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                129,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "id": 482,
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0
+              ]
+            },
+            {
+              "id": 1,
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "afterPhase": "script",
+          "restored": true,
+          "trace": [
+            {
+              "chapter": 15,
+              "offset": 50739,
+              "opcode": 42,
+              "detail": "Audio configuration stored (playback not migrated)"
+            },
+            {
+              "chapter": 15,
+              "offset": 50761,
+              "opcode": 31,
+              "detail": "Battle 63 · outcome script 0xd85e · TS (suspended)"
+            },
+            {
+              "chapter": 15,
+              "offset": 50769,
+              "opcode": 31,
+              "detail": "Shared original outcome 1"
+            },
+            {
+              "chapter": 15,
+              "offset": 55390,
+              "opcode": 20,
+              "detail": "Original timer wait 1"
+            }
+          ],
+          "afterEnemy": {
+            "field00": 6000,
+            "field02": 0,
+            "signed04": 0,
+            "signed05": 0,
+            "field06": 257,
+            "field08": 3,
+            "field09": 0,
+            "field10": 4,
+            "field11": 3,
+            "field12": 0,
+            "field14": 0,
+            "field16": 2367,
+            "field18": 0,
+            "field20": 0
+          },
+          "returnEvents": [
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 1,
+              "phase": "resolved",
+              "actions": 1,
+              "rngCursor": 40
+            }
+          ],
+          "finalReturnEvents": [
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 1,
+              "phase": "resolved",
+              "actions": 1,
+              "rngCursor": 40
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 1,
+              "phase": "prepared",
+              "actions": 1,
+              "rngCursor": 40
+            },
+            {
+              "kind": "presentation-request",
+              "opcode": 37,
+              "words": [],
+              "service": "map-restore"
+            },
+            {
+              "kind": "battle-result",
+              "encounter": 63,
+              "outcome": 1,
+              "phase": "restored",
+              "actions": 1,
+              "rngCursor": 40
+            }
+          ]
+        }
+      ],
+      "events": {
+        "battle": 1,
+        "wait": 1
+      },
+      "frames": [],
+      "audio": [
+        {
+          "kind": "configure",
+          "words": [
+            59,
+            0,
+            0,
+            0,
+            0,
+            65535,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "words": [
+            94,
+            94,
+            0,
+            0,
+            0,
+            1,
+            4095,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "chapter": 15,
+          "offset": 55472,
+          "opcode": 21,
+          "detail": "Original shared CHNA 0x15"
+        },
+        {
+          "chapter": 15,
+          "offset": 55482,
+          "opcode": 21,
+          "detail": "Original shared CHNA 0x15"
+        },
+        {
+          "chapter": 15,
+          "offset": 55492,
+          "opcode": 21,
+          "detail": "Original shared CHNA 0x15"
+        },
+        {
+          "chapter": 15,
+          "offset": 55502,
+          "opcode": 21,
+          "detail": "Original shared CHNA 0x15"
+        },
+        {
+          "chapter": 15,
+          "offset": 55512,
+          "opcode": 21,
+          "detail": "Original shared CHNA 0x15"
+        },
+        {
+          "chapter": 15,
+          "offset": 55522,
+          "opcode": 21,
+          "detail": "Original shared CHNA 0x15"
+        },
+        {
+          "chapter": 15,
+          "offset": 55532,
+          "opcode": 21,
+          "detail": "Original shared CHNA 0x15"
+        },
+        {
+          "chapter": 15,
+          "offset": 55542,
+          "opcode": 21,
+          "detail": "Original shared CHNA 0x15"
+        },
+        {
+          "chapter": 15,
+          "offset": 55552,
+          "opcode": 21,
+          "detail": "Original shared CHNA 0x15"
+        },
+        {
+          "chapter": 15,
+          "offset": 55562,
+          "opcode": 21,
+          "detail": "Original shared CHNA 0x15"
+        },
+        {
+          "chapter": 15,
+          "offset": 55572,
+          "opcode": 21,
+          "detail": "Original shared CHNA 0x15"
+        },
+        {
+          "chapter": 15,
+          "offset": 55582,
+          "opcode": 16448,
+          "detail": "@@"
+        }
+      ],
+      "completed": [
+        {
+          "scene": 893,
+          "reference": 50739,
+          "cause": "system"
+        }
+      ]
+    }
+  },
+  "natural_baseline": {
+    "batch": 163,
+    "scene": 306,
+    "frame": 6638,
+    "local_checkpoint_available": false
+  },
+  "limitations": [
+    "ORC63 victory used explicit enhanced lead HP12000 and attack4001, and original scene893 diagnostic entry, not a naturally reached party.",
+    "ORC63 victory reached restored stage in script transaction; later CHNA15/50883 path opcode52 stopped on raw slot190 origin. The full victory script was not committed.",
+    "ORC63 defeat used original initial attributes, committed original @@ and returned to field.",
+    "ORC62 prelude and direct battle entry remain blocked by field F6 and unsupported area physical action62. Protected-enemy preservation is synthetic-test validated only.",
+    "No fabricated actor transfer, forced outcome, or natural finale completion. Previous Batch166 ending suffix not rerun here.",
+    "Offline core test adapter, independent HTML build; no full browser/DOS differential or standard Vite/Vitest confirmation.",
+    "Original commercial resources, full IDA export and checkpoints excluded."
+  ]
+}

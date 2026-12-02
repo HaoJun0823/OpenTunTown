@@ -8,6 +8,11 @@ export function createChnaPalette(p:readonly number[]):ChnaPaletteState{
  if(!valid(p))throw new Error('Invalid original 768-byte VGA palette');
  return {current:Array.from(p),reference:Array.from(p),fadeBase:Array.from(p),renderControl:0};
 }
+/** 156E0: only after image release (bit1), map load clears bits0/1.
+ * Preserve bit7 and all unrelated display state. */
+export function originalMapLoadRenderControl(control:number):number{
+ return control&2?control&0xfc:control;
+}
 export function applyChnaPalette(source:ChnaPaletteState,op:number,args:readonly number[]):ChnaPaletteState{
  if(!valid(source.current)||!valid(source.reference)||!valid(source.fadeBase)||source.saved&&!valid(source.saved))
    throw new Error('Invalid native CHNA palette buffer');

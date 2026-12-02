@@ -52,21 +52,111 @@ function seed(e,slot,reference,world=new SceneWorld(catalog)){
  s.pendingScript={scene:e.id,slot,reference,cause:'proximity'};
  return {s,player:{id:1,animation:23,direction,frame,cursor:step.cursor},camera,sweepPhase:0};
 }
+const fullServices=process.argv.includes('--full-services');
+const focusArg=process.argv.find(a=>a.startsWith('--cases='));
+const sampleKeys=focusArg?new Set(focusArg.slice(8).split(',').filter(Boolean)):undefined;
+const eventBudget=fullServices?3000:128;
+const choicePolicy=process.argv.includes('--last-choice')?'last':'first';
+if(choicePolicy!=='first'&&!sampleKeys)throw Error('Alternate choices require focused cases');
+const partyArg=process.argv.find(a=>a.startsWith('--party-witness='));
+if(partyArg&&!sampleKeys)throw Error('Party witness requires focused cases');
+// Explicit diagnostic context only: a source map, source slot and
+// decoded original 43 instruction. Never supply fabricated actor records.
+let diagnosticParty;const witnesses=[];
+if(partyArg){
+ const entries=partyArg.slice(16).split(',');
+ assert(entries.length>0&&entries.length<=4);
+ for(const entry of entries){
+  assert(/^\d+\/\d+\/\d+\/\d+$/.test(entry),'Invalid recruit witness');
+  const [scene,slot,chapter,offset]=entry.split('/').map(Number);
+  assert([scene,slot,chapter,offset].every(Number.isSafeInteger));
+  const source=catalog.entry(scene),i=inspectScript(chapters.get(chapter),offset,1)[0];
+  assert(i.kind==='command'&&i.opcode===0x43);
+  assert.equal(source.entities.records[slot].field00,i.operands[0]);
+  const f=seed(source,slot,offset),pending=f.s.pendingScript;
+  delete f.s.pendingScript;
+  const loaded=rt.activateParty(f.s,diagnosticParty??partySeed,f.player);
+  assert.equal(loaded.kind,'advanced',loaded.reason);
+  loaded.state.pendingScript=pending;
+  const bound=rt.seedChna(loaded.state,f.player,f.camera,0,{controls:{control:4}});
+  const q=rt.chnaCommand(bound,slot,0x43,i.operands);
+  assert.equal(q.kind,'advanced',q.reason);
+  diagnosticParty=q.state.chnaParty;
+  assert.equal(diagnosticParty.count,witnesses.length+1);
+  assert.equal(diagnosticParty.slots.at(diagnosticParty.count-1).id,i.operands[0]);
+  witnesses.push({scene,slot,chapter,offset,operands:i.operands,follower:diagnosticParty.followers.at(-1)});
+ }
+}
+
+const settleBattles=process.argv.includes('--settle-battles');
+if(settleBattles&&(!fullServices||!sampleKeys))throw Error('Battle continuation requires focused full-service cases');
+let battleResources,fullSeed={};
+if(fullServices){
+ const {OriginalGameResources}=await import('../.lsk-check/src/core/scene/OriginalGame.js');
+ const {selectOriginalInstall}=await import('../.lsk-check/src/core/resource/OriginalInstall.js');
+ const {composeOriginalFieldFrame}=await import('../.lsk-check/src/core/scene/OriginalGameFrame.js');
+ const root=process.argv[2],walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);
+ const selected=selectOriginalInstall(walk(root).map(p=>({path:path.relative(root,p),value:p})),{allMovies:true,excludeSaves:true});
+ const resources=new OriginalGameResources(new Map(selected.files.map(f=>[f.name,new Uint8Array(fs.readFileSync(f.value))])));
+ battleResources=resources.battleResources;
+ fullSeed={loadMovie:id=>resources.loadMovie(id),loadPcx:id=>resources.loadPcx(id),loadDemoImages:()=>resources.loadDemoImages(),
+  loadMapImages:id=>resources.loadMapImages(id),resetDisplayResources:()=>resources.resetDisplayResources(),
+  screenTextStyle:resources.initialScreenTextStyle,mediaState:resources.newGameMedia(),cdProbe:()=>({kind:'no-drive'}),
+  captureFieldIndices:state=>composeOriginalFieldFrame(resources,state).indexed,instructionLimit:20000};
+}
 const rows=[],headers=new Set(),opCounts={},eventCounts={},committedOps={};
 const inc=(o,k)=>o[k]=(o[k]??0)+1;
 function execute(session,shared){
- let ev=session.run(),events=0,frames=0,updates=0,draws=0,reason;
+ let ev=session.run(),events=0,frames=0,updates=0,draws=0,movies=0,images=0,reason;const choices={},eventKinds={},battles=[];
+ const budget=shared?eventBudget:128,interactive=shared&&fullServices?['dialogue','choice','wait','movie','map-image']:['dialogue','choice','wait'];
  try{
-  while(events<128&&['dialogue','choice','wait'].includes(ev.kind)){
-    events++;
-    if(ev.kind==='choice')ev=session.choose(0);
+  while(events<budget){
+    if(ev.kind==='battle'&&shared&&settleBattles){
+      if(battles.length>=4)break;
+      const row={encounter:ev.encounterId};
+      battles.push(row);
+      if(ev.interlude?.counter>1){row.reason='Timed encounter requires explicit callback owner';break;}
+      try{
+       const b=session.beginBattle(battleResources);b.enableNativeFrames();
+       row.party=b.snapshot.party.filter(a=>a.active).map(a=>({id:a.entityId,hp:a.hp}));
+       for(let n=0;n<250&&!b.snapshot.outcome&&!b.snapshot.blocked;n++){
+        b.advance(10000);
+        const q=b.snapshot;if(q.outcome||q.blocked)break;
+        if(b.battlePresentationEvent||b.battleCallbackPending){row.reason='Host-owned battle presentation';break;}
+        if(q.ready.party){
+          const target=q.enemies.filter(a=>a.active&&a.hp>0&&a.entityType!==3&&!(a.flags&0x200004)).sort((a,c)=>a.hp-c.hp)[0];
+          if(!target){row.reason='No attackable enemy';break;}
+          b.scriptedAttack(target.key);
+        }else if(q.ready.enemy){
+          const turn=b.scriptedEnemy(true,true);
+          if(turn.kind!=='action'){row.reason=turn.blocked?.reason??turn.kind;break;}
+        }else{row.reason='No ready actor';break;}
+        b.complete();
+       }
+       const q=b.snapshot;
+       Object.assign(row,{actions:q.actions,ticks:q.ticks,outcome:q.outcome,blocked:q.blocked});
+       if(!q.outcome||q.blocked||q.pending)break;
+       const settlement=b.result();row.reward=settlement.reward;ev=session.resumeBattle();row.resumed=ev.kind;
+       continue;
+      }catch(error){row.reason=String(error);break;}
+    }
+    if(!interactive.includes(ev.kind))break;
+    events++;inc(eventKinds,ev.kind);
+    if(ev.kind==='choice'){
+      const targets=ev.options.map(o=>o.target);
+      const index=shared&&choicePolicy==='last'?ev.options.length-1:0;
+      const k=JSON.stringify({targets,selected:index});inc(choices,k);
+      ev=session.choose(index);
+    }
     else if(ev.kind==='wait'&&ev.requiresWorldUpdate){
       if(!shared)break;
       const update=ev.frame==='update';ev=session.advanceWorldFrame();frames++;if(update)updates++;else draws++;
-    }else ev=session.advance();
+    }else if(ev.kind==='movie'){ev=session.advanceMovieFrame();movies++;}
+    else if(ev.kind==='map-image'){ev=session.advanceMapImageFrame();images++;}
+    else ev=session.advance();
   }
  }catch(e){reason=String(e);}
- const result=reason?'blocked-frame':ev.kind==='wait'&&ev.requiresWorldUpdate?'frame-request':events===128&&['dialogue','choice','wait'].includes(ev.kind)?'event-limit':ev.kind;
+ const result=reason?'blocked-frame':settleBattles&&shared&&ev.kind==='battle'&&battles.length?'battle-unresolved':ev.kind==='wait'&&ev.requiresWorldUpdate?'frame-request':events===budget&&interactive.includes(ev.kind)?'event-limit':ev.kind;
  const trace=session.trace.map(t=>t.opcode);
  let commit=false,commitReason;
  if(shared&&result==='end'){
@@ -75,7 +165,7 @@ function execute(session,shared){
   }catch(e){commitReason=String(e);}
  }
  const last=trace.at(-1);
- return {result,reason:reason??(ev.kind==='stopped'?ev.reason:undefined),last,trace,events,frames,updates,draws,commit,commitReason,
+ return {result,reason:reason??(ev.kind==='stopped'?ev.reason:undefined),last,choices,eventKinds,battles,trace,traceTail:session.trace.slice(-8),events,frames,updates,draws,movies,images,commit,commitReason,
   ...(ev.kind==='battle'?{encounter:ev.encounterId}:{}),...(shared?{effects:session.events.reduce((o,e)=>(inc(o,e.kind),o),{}),loads:session.events.filter(e=>e.kind==='scene-load'),finalScene:session.worldDraft.entryId,finalLead:session.worldDraft.leader,finalCamera:session.worldDraft.chnaCamera,packedSweeps:session.events.filter(e=>e.kind==='packed-sweep'),finalControls:session.worldDraft.chnaControls,finalParty:session.worldDraft.chnaParty,clockEvents:session.events.filter(e=>e.kind==='clock'),finalAudio:session.worldDraft.chnaAudio,finalPresentation:session.worldDraft.chnaPresentation,partyEvents:session.events.filter(e=>e.kind==='party'),presentationRequests:session.events.filter(e=>e.kind==='presentation-request')}:{})};
 }
 for(const id of catalog.ids){
@@ -86,12 +176,15 @@ for(const id of catalog.ids){
   const ad=resolveScriptId(ref,e.headerByte14),ch=chapters.get(ad.chapter);
   if(!ch||ch.word(ch.entryOffset(ad.value))===0x4040)continue;
   const row={scene:id,header:e.headerOffset,slot,entity:r.field00,reference:ref,chapter:ad.chapter};
+  if(sampleKeys&&!sampleKeys.has(`${id}/${slot}/${ref}`))continue;
   try{
-   const {s,player,camera,sweepPhase}=seed(e,slot,ref),before=packed(s);
+   const f=seed(e,slot,ref),{player,camera,sweepPhase}=f;let s=f.s;
+   if(diagnosticParty){const pending=s.pendingScript;delete s.pendingScript;const q=rt.activateParty(s,diagnosticParty,player);assert.equal(q.kind,'advanced',q.reason);s=q.state;s.pendingScript=pending;}
+   const before=packed(s);
    const makeScript=()=>({...createScriptState(1000),audio:{current:[...e.musicIds,...e.musicParameters]}});
    row.baseline=execute(new MapwScriptSession(rt,s,chapters,makeScript(),{player,requestWorldUpdates:true}),false);
    assert.deepEqual(packed(s),before);
-   row.shared=execute(new ChnaWorldSession(rt,s,chapters,makeScript(),{player,camera,sweepPhase,packedSweeps:true,controls:{control:4},elapsedSubtick:0,worldSubtick:0,paletteEffects:true,party:partySeed,presentation:presentationSeed}),true);
+   row.shared=execute(new ChnaWorldSession(rt,s,chapters,makeScript(),{player,camera,sweepPhase,packedSweeps:true,controls:{control:4},elapsedSubtick:0,worldSubtick:0,paletteEffects:true,party:diagnosticParty??partySeed,presentation:presentationSeed,...fullSeed}),true);
    assert.deepEqual(packed(s),before);
    row.shared.trace.filter(op=>CHNA_SHARED_OPS.includes(op)||op===0x21||op===0x27||op===0x14||op===0x30||op===0x54||op===0x61||op===0x2a||op===0x2b||op===0x75||op===0x76).forEach(op=>inc(opCounts,op));
    for(const [k,n] of Object.entries(row.shared.effects))eventCounts[k]=(eventCounts[k]??0)+n;
@@ -102,14 +195,15 @@ for(const id of catalog.ids){
 }
 const count=key=>rows.reduce((o,r)=>(inc(o,r[key]?.result??'seed-error'),o),{});
 const previous=JSON.parse(fs.readFileSync(new URL('../docs/validation/chna-world-96.json',import.meta.url),'utf8'));
-assert.deepEqual(rows.map(r=>[r.scene,r.header,r.slot,r.reference]),previous.details.map(r=>[r.scene,r.header,r.slot,r.reference]));
-const result={lookupScratchSeeded:!!nativeScratch,inputRegistersSeeded:!!nativeInput,scope:'One representative per original header, visible nonempty actor references, original script and GF/WSK; 10:00 empty flags, 1000 money, first choice, explicit test lead ID1/GF23 at original spawn, camera, RNG5052, phase0; new shared session packed callback enabled, explicit control byte4 and absolute and elapsed subtick0, original map palette and validated WAV archive; explicit empty follower seed using original SM0 numeric slots, original hero skill seed, fade step4 test seed; no natural campaign activation, full DOS rendering, or battle resolution.',
+const expected=sampleKeys?previous.details.filter(r=>sampleKeys.has(`${r.scene}/${r.slot}/${r.reference}`)):previous.details;
+assert.deepEqual(rows.map(r=>[r.scene,r.header,r.slot,r.reference]),expected.map(r=>[r.scene,r.header,r.slot,r.reference]));
+const result={fullServices,eventBudget,choicePolicy,witnesses,settleBattles,lookupScratchSeeded:!!nativeScratch,inputRegistersSeeded:!!nativeInput,scope:'One representative per original header, visible nonempty actor references, original script and GF/WSK; 10:00 empty flags, 1000 money, explicit choice policy, explicit test lead ID1/GF23 at original spawn, camera, RNG5052, phase0; new shared session packed callback enabled, explicit control byte4 and absolute and elapsed subtick0, original map palette and validated WAV archive; explicit empty or original recruit-witness follower seed using original SM0 numeric slots, original hero skill seed, fade step4 test seed; no natural campaign activation or full DOS rendering; optional bounded ordinary-battle settlement only with explicit switch.',
  headers:headers.size,rows:rows.length,baseline:count('baseline'),previousShared:previous.shared,previousCommitted:previous.committed,shared:count('shared'),
  committed:rows.filter(r=>r.shared?.commit).length,sharedOpTraces:opCounts,committedOpTraces:committedOps,eventCounts,
  improved:rows.filter(r=>r.shared?.result==='end'&&r.baseline?.result!=='end').length,
  frameAcks:rows.reduce((n,r)=>n+(r.shared?.frames??0),0),
  updateAcks:rows.reduce((n,r)=>n+(r.shared?.updates??0),0),drawAcks:rows.reduce((n,r)=>n+(r.shared?.draws??0),0),
  stopReasons:rows.reduce((o,r)=>{const q=r.shared;if(q&&q.result!=='end'&&q.result!=='battle')inc(o,q.reason??q.result);return o;},{}),details:rows};
-assert.equal(rows.length,415);assert(!rows.some(r=>r.error));
+assert.equal(rows.length,sampleKeys?sampleKeys.size:415);assert(!rows.some(r=>r.error));
 if(process.argv[3])fs.writeFileSync(process.argv[3],JSON.stringify(result,null,2)+'\n');
 console.log(JSON.stringify({...result,details:undefined,stopReasons:Object.entries(result.stopReasons).sort((a,b)=>b[1]-a[1]).slice(0,15)},null,2));

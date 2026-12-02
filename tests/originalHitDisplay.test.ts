@@ -46,6 +46,12 @@ describe('Native HP display 12F27 and 32239',()=>{
   expect(hit.target.hp).toBe(30);expect(hit.target.shownHp).toBe(25);
   expect(hit.target.hpDisplayWord).toBe(0);expect(step({...hit.target,hpDisplayWord:0},10).hp).toBe(25);
  });
+ it('preserves native special-reset pending and trailing HP independently of the new cap',()=>{
+  const a={...damage(),hp:5,maxHp:5,nativeHpReset:true as const};
+  expect(step(a,10).hp).toBe(30);expect(step(a,7,'bars').hp).toBe(30);
+  expect(settleHit(a).hp).toBe(30);expect(settleHit(a).previousHp).toBe(30);
+  const {nativeHpReset,...unmarked}=a;expect(()=>settleHit(unmarked)).toThrow();
+ });
  it('absent native register retains compatibility path; invalid pending inputs reject without mutation',()=>{
   const a=damage();const {hpDisplayWord,...legacy}=a;
   expect(advanceOriginalHitDisplay(legacy,'numbers')).toEqual(legacy);

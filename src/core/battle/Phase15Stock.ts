@@ -9,12 +9,12 @@ import type {ActionDefinition} from './BattleCatalog.js';
 import {setOriginalBattleVariant,type OriginalPartyCarry} from './OriginalBattleAction.js';
 import type {RuntimeActor} from './BattleRuntime.js';
 import {OriginalRandom} from './OriginalRandom.js';
-import {preparePhysicalAttack,type PhysicalPreparation,type HitActor,type HitCounters,type HitResult} from './PhysicalHit.js';
+import {preparePhysicalAttack,supportsScriptedPhysicalAttack,type PhysicalPreparation,type HitActor,type HitCounters,type HitResult} from './PhysicalHit.js';
 import {originalCombatSlots,acquireOriginalTransientSlot} from './OriginalCombatSlots.js';
 import {advanceOriginalHitDisplay,originalHitDisplayPending,type OriginalHitDisplayMode} from './OriginalHitDisplay.js';
 import {nativeEffectLocks,type BattleStatusEffect,type BattleStatusEvent,type EffectStats} from './BattleEffectPool.js';
 import type {ChapterScripts} from '../script/ChapterScripts.js';
-import type {ScriptState} from '../script/ScriptVM.js';
+import {cloneScriptState,type ScriptState} from '../script/ScriptVM.js';
 import type {AnimationFrame,AnimationSound,BattleTintRegisters} from '../scene/Animation.js';
 import type {ChnaPaletteState} from '../scene/ChnaPalette.js';
 
@@ -52,10 +52,14 @@ export interface Phase15StockContext{
  includePhase11?:boolean;
  /** Explicit original ordinary attack route; old numeric APIs retained. */
  includePhysical?:boolean;
+ /** Explicit normal attack selected by enemy AI, not a stock cast. */
+ scriptedNormalAttack?:true;
  followers?:number;
  /** Stage the already migrated battle MAPW sweep. Commit the staged
   * world only after the stock transaction is accepted. */
- mapFrame?:(cursor:number)=>number;
+ mapFrame?:(cursor:number,script:Pick<ScriptState,'flags'|'variables'>)=>number|{
+   cursor:number;flags:number[];variables:number[];
+ };
  /** Optional presentation observer, runs on the staged action
   * draft after each owned global frame. No numeric writes. */
  captureView?:(state:BattleActionState,sounds:readonly AnimationSound[],globalFrame:boolean)=>void;
@@ -68,7 +72,7 @@ export interface Phase15EffectBank{
 export interface Phase15EffectCommit{
  effects:BattleStatusEffect<string>[];
  events:BattleStatusEvent<string>[];
- profiles:{key:string;actor:HitActor;gaugeRate:number;entityType?:number;cancelDelay?:true}[];
+ profiles:{key:string;actor:HitActor;gaugeRate:number;entityType?:number;cancelDelay?:true;clearStockIndex3?:true}[];
 }
 export interface Phase15StockExecution{
  actionId:number;callbacks:number;frames:AnimationFrame[];sounds:AnimationSound[];
@@ -81,14 +85,20 @@ export interface Phase15StockExecution{
  temporary?:{slot:number;poolSlot:number;animation:number;draws:number;hitMarkers:number;released:true};
  state:BattleActionState;script:ScriptState;
 }
+/** 3312C / 3317C: exactly two original impact/target combinations. */
+export function originalPhase11TargetReset(impact:number,targetId:number):{clearStock:boolean}|undefined{
+ if(impact===1455&&targetId===560)return {clearStock:true};
+ if(impact===1359&&targetId===364)return {clearStock:false};
+ return undefined;
+}
 export const nativeCombatSlot=(a:RuntimeActor)=>a.side==='party'?a.slot:a.sceneEntityIndex!;
 /** Strip temporary native slot/key/formation metadata before crossing
  * the numeric boundary. Enemy.slot is the ORC ordinal, NOT live slot. */
 export function numericHitProfile(a:HitActor):HitActor{
- const {name,hp,maxHp,shownHp,previousHp,attack,defense,actionId,actionParameter,effectMask,evadeWord,gauge,flags,effectMarker,statusBits,statusGuard,mp,maxMp,hpDisplayWord,hitDisplayAmount}=a;
+ const {name,hp,maxHp,shownHp,previousHp,attack,defense,actionId,actionParameter,effectMask,evadeWord,gauge,flags,effectMarker,statusBits,statusGuard,mp,maxMp,hpDisplayWord,hitDisplayAmount,nativeHpReset}=a;
  return {name,hp,maxHp,shownHp,previousHp,attack,defense,actionId,actionParameter,effectMask,evadeWord,gauge,flags,effectMarker,
    ...(statusBits===undefined?{}:{statusBits}),...(statusGuard===undefined?{}:{statusGuard}),...(mp===undefined?{}:{mp,maxMp}),
-   ...(hpDisplayWord===undefined?{}:{hpDisplayWord}),...(hitDisplayAmount===undefined?{}:{hitDisplayAmount})};
+   ...(nativeHpReset?{nativeHpReset}:{}),...(hpDisplayWord===undefined?{}:{hpDisplayWord}),...(hitDisplayAmount===undefined?{}:{hitDisplayAmount})};
 }
 /** Retain actual GF PC, AH/AL, motion registers, frame and direction
  * across transactions. Numeric HP/flags/type have one owner.
@@ -108,6 +118,7 @@ export function rebindOriginalIdleActor(previous:BattleActionActor,a:RuntimeActo
  // Numeric combat columns are authoritative; retain only the
  // animation/action register subset outside the numeric flag mask.
  q.hp=a.hp;q.maxHp=a.maxHp;q.type=a.entityType;
+ if(a.nativeHpReset)q.nativeHpReset=true;
  q.flags=((q.flags&~ORIGINAL_NUMERIC_FLAGS)|(a.flags&ORIGINAL_NUMERIC_FLAGS))>>>0;
  return q;
 }
@@ -129,11 +140,18 @@ export function* iterateOriginalStock(context:Phase15StockContext,action:ActionD
  target:RuntimeActor|undefined,roster:readonly RuntimeActor[],random:OriginalRandom,counters:HitCounters,area:boolean,effectBank?:Phase15EffectBank,areaSide?:'party'|'enemy',carryItem?:number):
  Generator<OriginalActionBoundary,OriginalStockResult,void>{
  const physical=action.animation===1;
+ const scriptedPhysical=context.scriptedNormalAttack===true;
+ // 3200D clears FA before returning on zero power. A completed
+ // phase15 body can therefore legitimately have no numeric hit.
+ const scriptOnly=action.animation===15&&action.basePower===0&&
+   context.continuousFrames===true&&!!effectBank&&source.side==='enemy'&&!area&&!scriptedPhysical&&carryItem===undefined;
+ if(scriptedPhysical&&(!context.continuousFrames||!context.includePhysical||!effectBank||source.side!=='enemy'||area||source.actionId!==action.id||!supportsScriptedPhysicalAttack(action)))
+   throw new Error('Original scripted normal attack needs the native enemy owner');
  if(carryItem!==undefined&&(!context.continuousFrames||source.side!=='party'||![11,15].includes(action.animation)||!effectBank))
    throw new Error('Original party consumable requires continuous native phase owner');
- if(!(physical&&context.includePhysical&&!area&&effectBank||[11,15].includes(action.animation)&&action.basePower)||
+ if(!(physical&&context.includePhysical&&!area&&effectBank||scriptedPhysical||scriptOnly||[11,15].includes(action.animation)&&action.basePower)||
     action.flags&0x00020000&&!effectBank)
-   throw new Error('Original stock action requires supported positive-power phase and status owner');
+   throw new Error('Original stock action requires supported phase, power and status owner');
  if(action.animation===11&&(!context.includePhase11||!context.records||!effectBank))
    throw new Error('Original phase11 requires actual reserved effect bank and explicit owner');
  // Keep inactive/withdrawn slots out of the actor sweep; preserve
@@ -188,10 +206,28 @@ export function* iterateOriginalStock(context:Phase15StockContext,action:ActionD
      profiles:active.map(a=>({slot:nativeCombatSlot(a),actor:numericHitProfile(a),formationBack:a.formationBack,
        ...(effectBank?{gaugeRate:a.gaugeRate,effectBase:effectBank.base(a.key)}:{})})),
      ...(effectBank?{effectPool:{effects:effectBank.effects.map(e=>({...e,target:toSlot(e.target)})),events:[],tick:effectBank.tick}}:{})}};
+ if(scriptedPhysical){
+   // 356C5 adds the source low-word attack to the ORC power before
+   // the script callback. No party critical draw or stock consumption.
+   const prep=preparePhysicalAttack(source,action,random,counters,'direct',0,true);
+   state.numeric!.physical={power:prep.power,doubled:prep.doubled};
+   state.numeric!.rngCursor=prep.nextCursor;state.numeric!.counters={...prep.counters};
+   state.numeric!.profiles.find(p=>p.slot===currentSlot)!.actor=numericHitProfile(prep.source);
+ }
  const owner=new OriginalBattleActionOwner(context.runtime,action,context.randomStream),owners=owner.owners();
- const frame=(s:BattleActionState)=>{
+ let liveScript=cloneScriptState(context.script);
+ const frame=(s:BattleActionState,script=liveScript)=>{
    const q=owner.frame(s);
-   if(context.mapFrame)q.state.numeric!.rngCursor=context.mapFrame(q.state.numeric!.rngCursor);
+   let registers:Pick<ScriptState,'flags'|'variables'>|undefined;
+   if(context.mapFrame){
+     const m=context.mapFrame(q.state.numeric!.rngCursor,script);
+     if(typeof m==='number')q.state.numeric!.rngCursor=m;
+     else{
+       q.state.numeric!.rngCursor=m.cursor;
+       liveScript=cloneScriptState({...script,flags:m.flags,variables:m.variables});
+       registers={flags:liveScript.flags.slice(),variables:liveScript.variables.slice()};
+     }
+   }
    // 12203 is a global render pass, not one call per GF image.
    // Advance once after the owned world callback, including the
    // executing slot, and mirror only numeric HP/flags to GF.
@@ -208,7 +244,7 @@ export function* iterateOriginalStock(context:Phase15StockContext,action:ActionD
        hpBefore:prior.hp,hpAfter:a.hp,previousBefore:prior.previousHp,previousAfter:a.previousHp,
        targetHp:a.shownHp,flagsBefore:prior.flags,flagsAfter:a.flags});
    }
-   return q;
+   return {...q,...(registers?{registers}:{})};
  };
  let capturedSounds=0;
  const capture=(s:BattleActionState,sounds:readonly AnimationSound[],globalFrame=true)=>{
@@ -218,6 +254,7 @@ export function* iterateOriginalStock(context:Phase15StockContext,action:ActionD
  };
  let body:BattleActionState,script:ScriptState,presentation:{frames:AnimationFrame[];sounds:AnimationSound[]},callbacks=0;
  let temporary:Phase15StockExecution['temporary'],physicalJournal:Phase15StockExecution['physical'];
+ const clearStockSlots=new Set<number>();
  const carryPresentation:{frames:AnimationFrame[];sounds:AnimationSound[]}={frames:[],sounds:[]};
  if(carryItem!==undefined){
    state=context.runtime.beginPartyCarry(state,carryItem,action.animation as 11|15);
@@ -278,7 +315,7 @@ export function* iterateOriginalStock(context:Phase15StockContext,action:ActionD
       q.actors.find(a=>a.slot===currentSlot)!.position!==home)
      throw new Error('Original physical phase1/2/3 did not complete at home with one hit');
    physicalJournal={preparation:prep,approach,home,phases,movementSteps,hitCursor,returnPosition:home};
-   body=q;script=structuredClone(context.script);
+   body=q;script=cloneScriptState(liveScript);
  }else if(action.animation===11){
    // 330D1/33296 allocate from the exact same twenty-slot bank as
    // 35CBE. Unknown stale registers are not used for a fake ID or
@@ -286,6 +323,14 @@ export function* iterateOriginalStock(context:Phase15StockContext,action:ActionD
    if(source.actionParameter>>>16)throw new Error('Original phase11 highword special stock input not migrated');
    const s=structuredClone(state),slot=acquireOriginalTransientSlot(s.liveSlots!),poolSlot=slot.effectPoolSlot!;
    const a=s.actors.find(a=>a.slot===currentSlot)!;
+   // The approach already owns global HP display frames. Snapshot the
+   // caster at allocation, not the roster at the earlier selection.
+   // 330D1 copies stock inputs; HP here is only the shared kernel's
+   // validation carrier, and must agree with the live caster projection.
+   const liveCaster=s.numeric!.profiles.find(p=>p.slot===currentSlot)?.actor;
+   if(!liveCaster||liveCaster.hp!==a.hp||liveCaster.maxHp!==a.maxHp)
+     throw new Error('Original phase11 live caster profile mismatch');
+   const proxyProfile=numericHitProfile(liveCaster);
    if(s.partyCarry)setOriginalBattleVariant(a,0);
    const animation=action.field06&65535;
    if(!animation)throw new Error('Original phase11 has no effect GF');
@@ -294,11 +339,26 @@ export function* iterateOriginalStock(context:Phase15StockContext,action:ActionD
      hp:a.hp,maxHp:a.maxHp,frame:{spriteId:0,frameWord:0,frameIndex:0,flipX:false,offsetX:-999,offsetY:-999,
        footprintWidth:999,footprintHeight:999,tileOffsetX:0,tileOffsetY:0},
      actionKind:0,actionBits:0,actionWord:action.field06,screenX:0,screenY:0,targetActorSlot:s.targetSlot};
+   // 3312C..331B1 compares the impact GF (3118B), not action id,
+   // transient GF or story id. Direct target identity is the native live ID.
+   // The pending/display columns are deliberately NOT reset here.
+   if(!area&&target){
+     const reset=originalPhase11TargetReset(action.field0e,target.entityId);
+     if(reset){
+       const targetSlot=nativeCombatSlot(target),p=s.numeric!.profiles.find(x=>x.slot===targetSlot)!,pose=s.actors.find(x=>x.slot===targetSlot)!;
+       p.actor={...p.actor,hp:5,maxHp:5,nativeHpReset:true,...(reset.clearStock?{effectMask:(p.actor.effectMask&0x7fffffff)>>>0}:{})};
+       pose.hp=5;pose.maxHp=5;pose.nativeHpReset=true;
+       if(reset.clearStock){
+         if(target.side!=='enemy'||target.stocks?.length!==7)throw new Error('Original phase11 special stock column not bound');
+         clearStockSlots.add(targetSlot);
+       }
+     }
+   }
    s.actors.push(proxy);s.currentSlot=proxy.slot;s.transientEffect={slot:proxy.slot,poolSlot,casterSlot:currentSlot};
    // Only the copied stock inputs participate in the shared kernel.
    // HP/attack/defense here are a validation carrier, not real
    // temporary-slot numeric HP. Never commit this anonymous profile.
-   s.numeric!.profiles.push({slot:proxy.slot,actor:{...numericHitProfile(source),flags:0x80000000,statusBits:0},formationBack:false});
+   s.numeric!.profiles.push({slot:proxy.slot,actor:{...proxyProfile,flags:0x80000000,statusBits:0},formationBack:false});
    let q=s,draws=0,hitMarkers=0,finished=false;
    presentation=carryPresentation;
    for(;callbacks<4096;callbacks++){
@@ -329,9 +389,9 @@ export function* iterateOriginalStock(context:Phase15StockContext,action:ActionD
    q.liveSlots!.find(s=>s.slot===proxy.slot)!.type=3;
    q.currentSlot=currentSlot;delete q.transientEffect;
    temporary={slot:proxy.slot,poolSlot,animation,draws,hitMarkers,released:true};
-   body=q;script=structuredClone(context.script);
+   body=q;script=cloneScriptState(liveScript);
  }else{
-   const session=new BattleActionScriptSession(context.runtime,action,context.chapters,state,context.script,
+   const session=new BattleActionScriptSession(context.runtime,action,context.chapters,state,liveScript,
      context.sceneId,context.sceneChapter,context.activeChapter,{...owners,requireBoundAnimations:true,sampleInfo:context.sampleInfo,frame,captureGlobalFrame:context.captureView?(s,sounds)=>capture(s,[...carryPresentation.sounds,...sounds]):undefined});
    let event=session.run();
    while((event.kind==='battle-action'||event.kind==='wait'&&!event.requiresWorldUpdate)&&callbacks<4096){
@@ -342,18 +402,23 @@ export function* iterateOriginalStock(context:Phase15StockContext,action:ActionD
    }
    if(event.kind!=='end'||event.returnMode)
      throw new Error('Original phase15 action body did not finish: '+(event.kind==='stopped'?event.reason:event.kind));
-   body=session.snapshot;script=session.scriptSnapshot;
+   body=session.snapshot;script=session.scriptSnapshot;liveScript=cloneScriptState(script);
    const bodyPresentation=session.presentation;
    presentation={frames:[...carryPresentation.frames,...bodyPresentation.frames],sounds:[...carryPresentation.sounds,...bodyPresentation.sounds]};
  }
  // 335B6 saves BF59/C279 across the script call and restores
  // them before 33B3F and 31E85. 30D6F updates only a nonzero
  // saved GF word (no gauge/RNG side effect).
+ // Restore the calling physical slot before the native cleanup.
+ // Explicit writes to other represented physical slots are not undone.
+ if(!physical){
+   const caller=body.actors.find(a=>a.slot===currentSlot)!;
+   if(savedScreen.x===undefined)delete caller.screenX;else caller.screenX=savedScreen.x;
+   if(savedScreen.y===undefined)delete caller.screenY;else caller.screenY=savedScreen.y;
+ }
  let done=physical?body:owner.cleanup(body);
  const finished=done.actors.find(a=>a.slot===currentSlot)!;
  if(!physical){
-   if(savedScreen.x===undefined)delete finished.screenX;else finished.screenX=savedScreen.x;
-   if(savedScreen.y===undefined)delete finished.screenY;else finished.screenY=savedScreen.y;
    finished.variant=2;finished.phaseWord=(finished.phaseWord&0xffff00ff)>>>0;delete finished.cursor;
    if(finished.savedAnimation)finished.savedAnimation=(finished.animation|0x20000)>>>0;
  }
@@ -374,6 +439,9 @@ export function* iterateOriginalStock(context:Phase15StockContext,action:ActionD
    if(!carry||(carry.stage as string)!=='done'||a.position!==carry.origin||a.phaseWord>>>16||a.actionBits&0x0c000000)
      throw new Error('Original consumable return did not release at home');
  }
+ // The carried return also owns global frames after the script
+ // terminator. Keep its actual MAPW writes, not the earlier snapshot.
+ if(done.partyCarry)script=cloneScriptState(liveScript);
  // A temporary explicit type edit must be restored before this
  // bounded outer return. Do not discard an unowned permanent edit.
  // The original CHNA type write may leave a follower as ordinary
@@ -386,12 +454,18 @@ export function* iterateOriginalStock(context:Phase15StockContext,action:ActionD
    if(row.owner==='effect')continue;
    const prior=liveSlots?.find(a=>a.slot===row.slot);
    if(row.type===prior?.type)continue;
-   if(!effectBank||!ids.has(row.slot)||!prior||![0,17].includes(prior.type)||![0,17].includes(row.type))
+   const carrier=ids.get(row.slot);
+   // A script-presented resident follower is type2 at entry.
+   // 33969 explicitly writes type0 on consumable return. Do not
+   // allow new type2 writes into an unrelated combat row.
+   const presentedReturn=carrier?.side==='party'&&prior?.type===2&&row.type===0;
+   if(!effectBank||!carrier||!prior||(!presentedReturn&&(![0,17].includes(prior.type)||![0,17].includes(row.type))))
      throw new Error('Original phase15 persistent live type edit not migrated');
    typeChanges.set(row.slot,row.type);
  }
  const n=done.numeric!;
- if(!n.hits.length)throw new Error('Original phase15 action produced no supported numeric hit');
+ if(!n.hits.length&&!scriptOnly)throw new Error('Original phase15 action produced no supported numeric hit');
+ if(scriptOnly&&n.hits.length)throw new Error('Original zero-power body unexpectedly produced a numeric hit');
  const allowed=new Set(targets.map(nativeCombatSlot));
  if(n.hits.some(h=>h.source!==currentSlot||!allowed.has(h.target)))
    throw new Error('Original phase15 hit escaped selected target bank');
@@ -428,6 +502,7 @@ export function* iterateOriginalStock(context:Phase15StockContext,action:ActionD
      return {...e,effect:{...e.effect,target:ids.get(e.effect.target)!.key}};
    }),
    profiles:n.profiles.map(p=>({key:ids.get(p.slot)!.key,actor:numericHitProfile(p.actor),gaugeRate:p.gaugeRate!,
+     ...(clearStockSlots.has(p.slot)?{clearStockIndex3:true as const}:{}),
      ...(typeChanges.has(p.slot)?{entityType:typeChanges.get(p.slot)!}:{}),
      ...(done.cancelledDelaySlots?.includes(p.slot)?{cancelDelay:true as const}:{})}))
  }:undefined;

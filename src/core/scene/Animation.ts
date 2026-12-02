@@ -16,7 +16,8 @@ export interface BattleAnimationRegisters{phaseWord:number;movementWord:number;t
   linkedScreen?:{axis:'x'|'y';copyTarget:boolean}[];videoFills?:number[];
   /** 10A59 pending F159; FFFF restores it in the same draw. */
   savedAnimation?:number;restoredAnimation?:number}
-export interface AnimationStep{cursor:AnimationCursor;sounds:AnimationSound[];skippedBattleWords:number[];commands:number[];battleRegisters?:BattleAnimationRegisters}
+export interface FieldAnimationPresentation{tint?:BattleTintRegisters;renderFlags?:number}
+export interface AnimationStep{cursor:AnimationCursor;sounds:AnimationSound[];skippedBattleWords:number[];commands:number[];battleRegisters?:BattleAnimationRegisters;fieldPresentation?:FieldAnimationPresentation}
 /** 31E42: AL reload, AH remaining, upper word battle phase. */
 export function battleAnimationGate(word:number):{word:number;ready:boolean}{
   if(!Number.isInteger(word)||word<0||word>0xffffffff)throw new Error('Invalid native battle phase word');
@@ -260,14 +261,15 @@ export class AnimationCatalog{
     for(const p of [cursor.start,cursor.nextOffset])
       if(!Number.isSafeInteger(p)||p<0||p+2>this.v.byteLength)throw new Error('Engine checkpoint GF cursor outside MAPZ');
   }
-  step(previous:AnimationCursor,battle?:BattleAnimationRegisters,restart?:(word:number,regs:BattleAnimationRegisters,prior:AnimationCursor)=>AnimationCursor):AnimationStep{
+  step(previous:AnimationCursor,battle?:BattleAnimationRegisters,restart?:(word:number,regs:BattleAnimationRegisters,prior:AnimationCursor)=>AnimationCursor,fieldPresentation=false):AnimationStep{
     const v=this.v,frame={...previous.frame};
     const sounds:AnimationSound[]=[],skippedBattleWords:number[]=[],commands:number[]=[];
     let p=previous.nextOffset,flags=previous.flags,cycleEnd=false;const regs=battle?{...battle}:undefined;
+    const field:FieldAnimationPresentation|undefined=fieldPresentation&&!previous.party&&!regs?{}:undefined;
     const finish=():AnimationStep=>{
       if(!frame.spriteId)throw new Error('Explicit animation has no WSK resource');
       return {cursor:{...previous,nextOffset:p,frame,steps:previous.steps+1,flags,cycleEnd},sounds,skippedBattleWords,commands,
-        ...(regs?{battleRegisters:regs}:{})};
+        ...(regs?{battleRegisters:regs}:{}),...(field?{fieldPresentation:field}:{})};
     };
     for(let i=0;i<128;i++){
       const word=v.getUint16(p,true);commands.push(word);
@@ -292,14 +294,14 @@ export class AnimationCatalog{
       }
       if(word===0xefff){p=v.getUint32(p+2,true);continue;}
       if(!previous.party&&word===0xfa){flags=(flags|0x20000000)>>>0;p+=2;continue;}
-      if(regs&&word===0xf6){
+      if((regs||field)&&word===0xf6){
         // @1C916 writes three byte limits and three zero-extended
         // dword factors. These are global tint registers, not RGB
         // pixel values; the renderer is a distinct consumer.
-        regs.tint=Array.from({length:6},(_,i)=>v.getUint8(p+2+i)) as BattleTintRegisters;
+        (regs??field)!.tint=Array.from({length:6},(_,i)=>v.getUint8(p+2+i)) as BattleTintRegisters;
         p+=8;continue;
       }
-      if(regs&&word===0xf5){regs.renderFlags=0x20000;p+=2;continue;}
+      if((regs||field)&&word===0xf5){(regs??field)!.renderFlags=0x20000;p+=2;continue;}
       // 1C96E..1C989: fill the entire 320x200 VGA aperture with
       // palette index 15. The separate renderer owns the write.
       if(regs&&word===0xf4){(regs.videoFills??=[]).push(15);p+=2;continue;}

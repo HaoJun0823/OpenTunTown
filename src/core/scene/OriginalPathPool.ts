@@ -31,9 +31,18 @@ export function freeOriginalPathBuffer(pool:OriginalPathPool,slot:number){
  checkedSlot(slot);
  if(pool[slot])pool[slot]!.busy=false;
 }
+/** Copy the native plain-data pool without generic structured serialization.
+ * Every buffer (including released slots and residual bytes) remains detached
+ * from its source so a staged transaction can fail or commit independently. */
+export function copyOriginalPathPool(pool:OriginalPathPool):OriginalPathPool{
+ const result:OriginalPathPool={...pool};
+ for(const [key,buffer] of Object.entries(pool))if(buffer)
+   result[Number(key)]={...buffer,...(buffer.bytes?{bytes:buffer.bytes.slice()}: {})};
+ return result;
+}
 export function resetOriginalPathPool(pool:OriginalPathPool):OriginalPathPool{
  // Native map load clears busy bytes, not the buffer/cursor memory.
- const copy=structuredClone(pool);
+ const copy=copyOriginalPathPool(pool);
  for(const b of Object.values(copy))if(b)b.busy=false;
  return copy;
 }

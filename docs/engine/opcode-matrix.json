@@ -6,7 +6,7 @@
     "native_md5_reported": "6b3f44c0abdf064257c606786e427b8d",
     "audited_at_batch": 113,
     "native_sha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
-    "latest_partial_review_batch": 146
+    "latest_partial_review_batch": 158
   },
   "purpose": "Batch 113 current formal execution-route audit against actual TunTown.EXE tables and Batch112 source. No complete native closure certified.",
   "counts": {
@@ -15,11 +15,11 @@
     "MAPW_PACKED": 33,
     "dispatch_entries": 185,
     "distinct_handler_entry_addresses": 176,
-    "full_ida_function_registry": "not_available",
+    "full_ida_function_registry": "local_metadata_imported_not_distributed",
     "audit_status": {
       "CHNA": {
-        "partial": 113,
-        "decoded": 6
+        "partial": 118,
+        "decoded": 1
       },
       "MAPW_LIVE": {
         "partial": 33
@@ -30,8 +30,8 @@
     },
     "battle_mapw_bounded_entries": 22,
     "battle_mapw_rejected_entries": 11,
-    "chna_scoped_battle_action_routes": 7,
-    "chna_existing_formal_routes": 106
+    "chna_scoped_battle_action_routes": 8,
+    "chna_existing_formal_routes": 107
   },
   "status_definitions": {
     "unreviewed": "No current semantic audit; not equivalent to unimplemented",
@@ -105,7 +105,8 @@
     "Batch143 adds bounded native party consumable phase19/20/21 before/after supported phase11/15 bodies, deferred lock release, and original target marker corner/remap view. Enemy name panel, full phase5/4/main scheduler and complete DOS input/render cadence pending. No dispatcher maturity promotion.",
     "Batch144: actual native CHNA6F/72 full-screen PCX paths now partial. Original CHNA15 numbered-image suffix completes with 12 images and 384 palette decrements; CHNA1 21 demo frames and delays complete in bounded diagnostic contexts. 71 remains decoded only, with exact copy span/tail gap identified. No full native closure promotion.",
     "Batch145 adds formal modern engine JSON checkpoint at committed ordinary field boundaries, with independent restore and replay. No dispatcher maturity promotion. Corrects historical 74 save-selection label: actual 2F194 MSCDEX audio-disc TOC via INT2F AX1510, not SM/MA selection; still decoded only.",
-    "Batch146: 74 D->P explicit no-drive/completed-TOC branch projection, 75/76 formal no-CD seed all scripts. 70 timed request and isolated register/freeze/finish semantics, actual positive 600-count script remains blocked, D retained. Static graph includes possible 901F callback edge. No full closure promotion."
+    "Batch146: 74 D->P explicit no-drive/completed-TOC branch projection, 75/76 formal no-CD seed all scripts. 70 timed request and isolated register/freeze/finish semantics, actual positive 600-count script remains blocked, D retained. Static graph includes possible 901F callback edge. No full closure promotion.",
+    "Batch147: local verified IDA 1313 functions; registered unique owners recorded. 09 and 71 D->P bounded routes; 70 D (positive interlude blocked). 156E0 display control release reset corrected. Not full function-closure maturity."
   ],
   "entries": [
     {
@@ -123,13 +124,13 @@
         "native_table_file_offset": "0x4F3C0",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1F0A6",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 384,
+          "line": 391,
           "anchor": "if(i.kind==='dialogue')"
         }
       ],
@@ -166,18 +167,18 @@
         "native_table_file_offset": "0x4F3C4",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1F210",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 846,
+          "line": 888,
           "anchor": "case 1:"
         }
       ],
@@ -216,23 +217,23 @@
         "native_table_file_offset": "0x4F3C8",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1F244",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1007,
+          "line": 1060,
           "anchor": "case 2:"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 59,
+          "line": 64,
           "anchor": "if([2,3,4,5,6].includes(op))"
         }
       ],
@@ -270,23 +271,23 @@
         "native_table_file_offset": "0x4F3CC",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1F244",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1007,
+          "line": 1060,
           "anchor": "case 3:"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 59,
+          "line": 64,
           "anchor": "if([2,3,4,5,6].includes(op))"
         }
       ],
@@ -324,23 +325,23 @@
         "native_table_file_offset": "0x4F3D0",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1F244",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1007,
+          "line": 1060,
           "anchor": "case 4:"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 59,
+          "line": 64,
           "anchor": "if([2,3,4,5,6].includes(op))"
         }
       ],
@@ -378,23 +379,23 @@
         "native_table_file_offset": "0x4F3D4",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1F2D4",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1007,
+          "line": 1060,
           "anchor": "case 5:"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 59,
+          "line": 64,
           "anchor": "if([2,3,4,5,6].includes(op))"
         }
       ],
@@ -432,23 +433,23 @@
         "native_table_file_offset": "0x4F3D8",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1F30F",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1007,
+          "line": 1060,
           "anchor": "case 6:"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 59,
+          "line": 64,
           "anchor": "if([2,3,4,5,6].includes(op))"
         }
       ],
@@ -486,18 +487,18 @@
         "native_table_file_offset": "0x4F3DC",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1F317",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 949,
+          "line": 1002,
           "anchor": "case 7:"
         }
       ],
@@ -534,18 +535,18 @@
         "native_table_file_offset": "0x4F3E0",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1F322",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 949,
+          "line": 1002,
           "anchor": "case 8:"
         }
       ],
@@ -573,7 +574,7 @@
       "opcode": 9,
       "handler_entry": "0x1F343",
       "layout": "2 / 3 (selector high bit)",
-      "documented_semantics": "Set entity position values",
+      "documented_semantics": "Set independent screen-base registers",
       "documented_status_historical": "布局已解码，执行待补",
       "source": {
         "document": "docs/formats/CHNA_OPCODES.md",
@@ -582,9 +583,9 @@
         "native_table_file_offset": "0x4F3E4",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1F343",
       "function_id": null,
-      "audit_status": "decoded",
+      "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ChapterScripts.ts",
@@ -592,27 +593,45 @@
           "anchor": "case 9:"
         },
         {
-          "path": "src/core/script/ScriptVM.ts",
-          "line": 822,
-          "anchor": "default:record('Decoded, not executable')"
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 308,
+          "anchor": "screenPosition(source:"
+        },
+        {
+          "path": "src/core/battle/BattleActionScriptSession.ts",
+          "line": 47,
+          "anchor": "if(op===0x09)"
         }
       ],
       "native_branches": [],
-      "native_callees": [],
-      "state_reads": [],
-      "state_writes": [],
-      "legal_contexts": [],
-      "known_gaps": [
-        "Signed low-byte screen-base writes BF59/C279, not map position. Current/explicit physical slot and field/battle refresh lifetime not owned; no formal route yet."
+      "native_callees": [
+        "0x2818A"
       ],
-      "verification": [],
+      "state_reads": [
+        "52317 current slot or explicit physical slot",
+        "low byte of coordinate words"
+      ],
+      "state_writes": [
+        "BF59/C279 independent screen bases"
+      ],
+      "legal_contexts": [
+        "bound physical battle action slots"
+      ],
+      "known_gaps": [
+        "Field/physical bank/refresh lifetime not migrated; no original 09 static observation; synthetic battle VM tests."
+      ],
+      "verification": [
+        "docs/MIGRATION-147.md",
+        "tests/originalBattleAction.test.ts"
+      ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
       "owner": "entity-lifecycle",
       "static_address_observations": 0,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "no-formal-route-found"
+      "execution_route": "formal-bounded-phase15-stock",
+      "last_review_batch": 147
     },
     {
       "key": "CHNA:0x0A",
@@ -629,18 +648,18 @@
         "native_table_file_offset": "0x4F3E8",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1F380",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 846,
+          "line": 888,
           "anchor": "case 10:"
         }
       ],
@@ -677,13 +696,13 @@
         "native_table_file_offset": "0x4F3EC",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1F3A8",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 712,
+          "line": 723,
           "anchor": "case 0x0b:"
         }
       ],
@@ -720,13 +739,13 @@
         "native_table_file_offset": "0x4F3F0",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1F3E8",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 717,
+          "line": 728,
           "anchor": "case 0x0c:"
         }
       ],
@@ -763,13 +782,13 @@
         "native_table_file_offset": "0x4F3F4",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1F406",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 416,
+          "line": 423,
           "anchor": "if(i.kind==='random')"
         }
       ],
@@ -806,18 +825,18 @@
         "native_table_file_offset": "0x4F3F8",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1F41F",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1051,
+          "line": 1104,
           "anchor": "case 0x0e:"
         }
       ],
@@ -854,19 +873,24 @@
         "native_table_file_offset": "0x4F3FC",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1F41F",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2006,
+          "line": 2155,
           "anchor": "chnaFrame(state:"
+        },
+        {
+          "path": "src/core/battle/OriginalBattlePresentation.ts",
+          "line": 12,
+          "anchor": "export class OriginalBattlePresentation"
         }
       ],
       "native_branches": [],
@@ -878,14 +902,17 @@
         "full native selector/branch contract not certified"
       ],
       "known_gaps": [],
-      "verification": [],
+      "verification": [
+        "docs/validation/battle-tutorial-152.json"
+      ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
       "owner": "display-media",
       "static_address_observations": 2387,
       "shared_fixed_trace_observations": 252,
-      "execution_route": "shared-world-command"
+      "execution_route": "shared-world-command",
+      "last_review_batch": 152
     },
     {
       "key": "CHNA:0x10",
@@ -902,13 +929,13 @@
         "native_table_file_offset": "0x4F400",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1F406",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 413,
+          "line": 420,
           "anchor": "if(i.kind==='jump')"
         }
       ],
@@ -945,18 +972,18 @@
         "native_table_file_offset": "0x4F404",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1F4F7",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 728,
+          "line": 739,
           "anchor": "case 0x11:"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 74,
+          "line": 79,
           "anchor": "if([0x0b,0x0c,0x0d,0x11,0x14,0x18,0x19,0x1a].includes(op))"
         }
       ],
@@ -996,18 +1023,18 @@
         "native_table_file_offset": "0x4F408",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1F573",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1048,
+          "line": 1101,
           "anchor": "case 0x12:"
         }
       ],
@@ -1044,18 +1071,18 @@
         "native_table_file_offset": "0x4F40C",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1F5A6",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1048,
+          "line": 1101,
           "anchor": "case 0x13:"
         }
       ],
@@ -1092,24 +1119,39 @@
         "native_table_file_offset": "0x4F410",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1F5D9",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 669,
+          "line": 680,
           "anchor": "case 0x14:"
         },
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 231,
+          "line": 232,
           "anchor": "timer(source:BattleActionState,ticks:number)"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 119,
+          "line": 131,
           "anchor": "if(e?.kind==='wait'&&!e.requiresWorldUpdate)"
+        },
+        {
+          "path": "src/core/battle/OriginalBattlePresentation.ts",
+          "line": 12,
+          "anchor": "export class OriginalBattlePresentation"
+        },
+        {
+          "path": "src/core/scene/OriginalGame.ts",
+          "line": 399,
+          "anchor": "private finishFieldItemTutorial()"
+        },
+        {
+          "path": "src/core/scene/OriginalGame.ts",
+          "line": 383,
+          "anchor": "const flag=mode==='equipment'"
         }
       ],
       "native_branches": [],
@@ -1130,7 +1172,10 @@
           "batch": 120,
           "evidence": "docs/MIGRATION-120.md",
           "scope": "Actual action35 wait1 and 17 formal actions, explicit owner and immutable non-timer state test."
-        }
+        },
+        "docs/validation/battle-tutorial-152.json",
+        "docs/validation/field-items-155.json",
+        "docs/validation/alpha-readiness-157.json"
       ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
@@ -1139,7 +1184,7 @@
       "static_address_observations": 1228,
       "shared_fixed_trace_observations": 142,
       "execution_route": "vm-state-or-control-event",
-      "last_review_batch": 120
+      "last_review_batch": 157
     },
     {
       "key": "CHNA:0x15",
@@ -1156,18 +1201,18 @@
         "native_table_file_offset": "0x4F414",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1F5E3",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 853,
+          "line": 906,
           "anchor": "case 0x15:"
         },
         {
@@ -1177,28 +1222,48 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 421,
+          "line": 441,
           "anchor": "typeEdit(source:BattleActionState"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 384,
+          "line": 452,
           "anchor": "const typeChanges=new Map<number,number>();"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 539,
+          "line": 588,
           "anchor": "p.entityType===undefined?{}:{entityType:p.entityType}"
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1087,
+          "line": 1140,
           "anchor": "this.scriptPlace(slot,dword(value,high),'live-edit')"
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 581,
+          "line": 621,
           "anchor": "scriptPlace(slot:number,target:number,reason:"
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 1531,
+          "anchor": "battleInterludeMapCommand("
+        },
+        {
+          "path": "src/core/scene/ChnaBattleSession.ts",
+          "line": 167,
+          "anchor": "![2,17].includes(x.field08)"
+        },
+        {
+          "path": "src/core/battle/Phase15Stock.ts",
+          "line": 461,
+          "anchor": "const presentedReturn="
+        },
+        {
+          "path": "src/core/scene/ChnaBattleSession.ts",
+          "line": 1009,
+          "anchor": "resultFollowerBehavior(args:number[])"
         }
       ],
       "native_branches": [],
@@ -1213,7 +1278,8 @@
         "Field12 cancellation and descriptor alias supported by raw pool; raw MAPA edit and allocated-path position edit remain bounded",
         "Full map identity registration and original reserved effect slot indices; mapped combat actors support type+GF refresh. Unprojected first match, unknown effect IDs/all-match, persistent explicit type change and occupancy remain bounded.",
         "Ordinary combat type0/17 writes now commit explicitly; other persistent type changes and occupancy remain bounded.",
-        "Live FFFF placement preserves target, descriptor, pool cursor/busy and behavior PC. Full BF59/C279 screen-register projection, original occupancy bitfield and all raw field aliases remain partial."
+        "Live FFFF placement preserves target, descriptor, pool cursor/busy and behavior PC. Full BF59/C279 screen-register projection, original occupancy bitfield and all raw field aliases remain partial.",
+        "Batch156 ordinary entry accepts identity-bound resident type2 presentation follower and retains actual type; native action return type2->0 on party carrier can commit. Other transformed/hidden resident types and unowned permanent writes remain blocked. Actual natural 247/ORC2 victory and return, no natural full campaign or DOS differential."
       ],
       "verification": [
         {
@@ -1235,7 +1301,10 @@
           "batch": 124,
           "evidence": "docs/MIGRATION-124.md",
           "scope": "Four core cases for in-flight, terminal FF, stale alias and MAPW live position edit; fixed real-resource probes and natural replay."
-        }
+        },
+        "docs/validation/interlude-149.json",
+        "docs/validation/natural-plot247-156.json",
+        "Batch177: bounded result-phase current-map single follower behavior write retained through ordinary restore; other result actor/field selectors remain guarded."
       ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
@@ -1244,7 +1313,7 @@
       "static_address_observations": 4093,
       "shared_fixed_trace_observations": 112,
       "execution_route": "shared-world-command",
-      "last_review_batch": 124
+      "last_review_batch": 156
     },
     {
       "key": "CHNA:0x16",
@@ -1261,13 +1330,13 @@
         "native_table_file_offset": "0x4F418",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1F8FC",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 722,
+          "line": 733,
           "anchor": "case 0x16:"
         }
       ],
@@ -1304,18 +1373,18 @@
         "native_table_file_offset": "0x4F41C",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1F937",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 860,
+          "line": 913,
           "anchor": "case 0x17:"
         }
       ],
@@ -1361,13 +1430,13 @@
         "native_table_file_offset": "0x4F420",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1F940",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 740,
+          "line": 751,
           "anchor": "case 0x18:"
         }
       ],
@@ -1404,13 +1473,13 @@
         "native_table_file_offset": "0x4F424",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1F94E",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 740,
+          "line": 751,
           "anchor": "case 0x19:"
         }
       ],
@@ -1447,18 +1516,18 @@
         "native_table_file_offset": "0x4F428",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1F95C",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 740,
+          "line": 751,
           "anchor": "case 0x1a:"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 74,
+          "line": 79,
           "anchor": "if([0x0b,0x0c,0x0d,0x11,0x14,0x18,0x19,0x1a].includes(op))"
         }
       ],
@@ -1496,13 +1565,13 @@
         "native_table_file_offset": "0x4F42C",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1F96F",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 384,
+          "line": 391,
           "anchor": "if(i.kind==='dialogue')"
         }
       ],
@@ -1539,18 +1608,18 @@
         "native_table_file_offset": "0x4F430",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1F9B1",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 861,
+          "line": 914,
           "anchor": "case 0x1c:"
         },
         {
@@ -1560,8 +1629,13 @@
         },
         {
           "path": "src/core/scene/Animation.ts",
-          "line": 344,
+          "line": 346,
           "anchor": "fieldOverlays(cursor:"
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 579,
+          "anchor": "const empty=f.footprintWidth===0&&f.footprintHeight===0;"
         }
       ],
       "native_branches": [],
@@ -1575,7 +1649,8 @@
       "known_gaps": [
         "linked geometry / party animation constraints",
         "Full map identity registration and original reserved effect slot indices; mapped combat actors support type+GF refresh. Unprojected first match, unknown effect IDs/all-match, persistent explicit type change and occupancy remain bounded.",
-        "Batch134: FE field overlay read-only render and bounded battle raster capture; exact row interleave, LUT/tint and native wall clock remain partial."
+        "Batch134: FE field overlay read-only render and bounded battle raster capture; exact row interleave, LUT/tint and native wall clock remain partial.",
+        "Batch154 permits script-owned independent lead GF packed zero footprint, retaining zero until native pose restoration; mixed zero dimensions, unowned field special poses and linked displacement remain bounded."
       ],
       "verification": [
         {
@@ -1583,7 +1658,8 @@
           "evidence": "docs/MIGRATION-121.md",
           "scope": "Actual encounter46/47 action119 type 0->7->0 in the same original map slot; GF refresh on both writes; no fake actor or lookup miss."
         },
-        "docs/validation/visual-134.json"
+        "docs/validation/visual-134.json",
+        "docs/validation/natural-base-154.json"
       ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
@@ -1592,7 +1668,7 @@
       "static_address_observations": 11311,
       "shared_fixed_trace_observations": 1104,
       "execution_route": "shared-world-command",
-      "last_review_batch": 121
+      "last_review_batch": 154
     },
     {
       "key": "CHNA:0x1D",
@@ -1609,13 +1685,13 @@
         "native_table_file_offset": "0x4F434",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1FA68",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 384,
+          "line": 391,
           "anchor": "if(i.kind==='dialogue')"
         }
       ],
@@ -1652,18 +1728,18 @@
         "native_table_file_offset": "0x4F438",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1FA94",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2006,
+          "line": 2155,
           "anchor": "chnaFrame(state:"
         }
       ],
@@ -1702,28 +1778,28 @@
         "native_table_file_offset": "0x4F43C",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1FAC9",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 486,
+          "line": 494,
           "anchor": "case 0x1f:"
         },
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 347,
+          "line": 416,
           "anchor": "beginBattle(resources"
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 680,
+          "line": 768,
           "anchor": "if(delayed){"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 457,
+          "line": 623,
           "anchor": "const plan=planOriginalBattleReturn("
         },
         {
@@ -1733,17 +1809,17 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 606,
+          "line": 631,
           "anchor": "private stepExitPath("
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 450,
+          "line": 616,
           "anchor": "private stageNativeReturn("
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1390,
+          "line": 1454,
           "anchor": "withBattlePathPool(draft:BattleMapDraft,pool:OriginalPathPool)"
         },
         {
@@ -1753,7 +1829,7 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 462,
+          "line": 487,
           "anchor": "advanceEffectGF(source:NativeEffectRegisters)"
         },
         {
@@ -1768,7 +1844,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 572,
+          "line": 748,
           "anchor": "const displayRoster="
         },
         {
@@ -1778,17 +1854,17 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 538,
+          "line": 563,
           "anchor": "allocateImpact(s:"
         },
         {
           "path": "src/core/scene/OriginalGameFrame.ts",
-          "line": 75,
+          "line": 104,
           "anchor": "export function renderOriginalBattleFrame"
         },
         {
           "path": "src/core/scene/OriginalGameFrame.ts",
-          "line": 75,
+          "line": 104,
           "anchor": "export function renderOriginalBattleFrame"
         },
         {
@@ -1798,12 +1874,12 @@
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 128,
+          "line": 139,
           "anchor": "export function* iterateOriginalStock"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 740,
+          "line": 934,
           "anchor": "stepNativeAction():NativeBattleProgress"
         },
         {
@@ -1823,7 +1899,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 198,
+          "line": 228,
           "anchor": "advanceWhileSelecting(limit=1)"
         },
         {
@@ -1833,7 +1909,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 311,
+          "line": 342,
           "anchor": "attackTargetAt(x:number,y:number)"
         },
         {
@@ -1848,7 +1924,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 267,
+          "line": 298,
           "anchor": "confirmStockMenu()"
         },
         {
@@ -1863,18 +1939,28 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 248,
+          "line": 252,
           "anchor": "beginPartyCarry(source:BattleActionState"
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 261,
+          "line": 265,
           "anchor": "partyCarryFrame(source:BattleActionState)"
         },
         {
           "path": "src/core/battle/OriginalTargetPreview.ts",
           "line": 29,
           "anchor": "export function originalTargetMarkerGlyphs"
+        },
+        {
+          "path": "src/core/scene/ChnaBattleSession.ts",
+          "line": 167,
+          "anchor": "![2,17].includes(x.field08)"
+        },
+        {
+          "path": "src/core/battle/Phase15Stock.ts",
+          "line": 461,
+          "anchor": "const presentedReturn="
         }
       ],
       "native_branches": [],
@@ -1902,7 +1988,8 @@
         "Batch140: original command icon art/layout and bounded ordinary attack pointer picking. Full 8B26/phase4/8/13/14/17 menu lifecycle, original input latches, portrait/area target paths and concurrent phase bodies remain partial.",
         "Batch141: native stock menu projection and target/confirm predicates; original modal loop, 25ABD drag, raw menu registers, full side/area/revival predicates, bit4000 consume exceptions and original clock remain partial.",
         "Batch142: native prepared cost/retention and both selected stock sides now tested; complete original phase5 delayed acquisition, phase19/20 carrying choreography, 93AA/17179 markers, exact debit timing, original portrait/hover, raw GF flags and concurrency remain partial.",
-        "Batch143: party consumable phase19/20/21 and target corner/remap projection; enemy carrier/name panel, phase5 actual wait/recheck, 32B3A raw register marks, 3527F name, portrait pass and concurrent native dispatch pending."
+        "Batch143: party consumable phase19/20/21 and target corner/remap projection; enemy carrier/name panel, phase5 actual wait/recheck, 32B3A raw register marks, 3527F name, portrait pass and concurrent native dispatch pending.",
+        "Batch156 ordinary entry accepts identity-bound resident type2 presentation follower and retains actual type; native action return type2->0 on party carrier can commit. Other transformed/hidden resident types and unowned permanent writes remain blocked. Actual natural 247/ORC2 victory and return, no natural full campaign or DOS differential."
       ],
       "verification": [
         {
@@ -1932,7 +2019,8 @@
         "docs/validation/command-menu-140.json",
         "docs/validation/stock-menu-141.json",
         "docs/validation/stock-preparation-142.json",
-        "docs/validation/carry-preview-143.json"
+        "docs/validation/carry-preview-143.json",
+        "docs/validation/natural-plot247-156.json"
       ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
@@ -1941,7 +2029,7 @@
       "static_address_observations": 172,
       "shared_fixed_trace_observations": 0,
       "execution_route": "shared-service-or-host-event",
-      "last_review_batch": 128
+      "last_review_batch": 156
     },
     {
       "key": "CHNA:0x20",
@@ -1958,13 +2046,13 @@
         "native_table_file_offset": "0x4F440",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1FB52",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 404,
+          "line": 411,
           "anchor": "if(i.kind==='choice')"
         }
       ],
@@ -2001,18 +2089,18 @@
         "native_table_file_offset": "0x4F444",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1FDF5",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 687,
+          "line": 698,
           "anchor": "case 0x21:"
         },
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 334,
+          "line": 403,
           "anchor": "pathReached:"
         }
       ],
@@ -2063,13 +2151,13 @@
         "native_table_file_offset": "0x4F448",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1FE1A",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 915,
+          "line": 968,
           "anchor": "case 0x22:"
         }
       ],
@@ -2115,18 +2203,18 @@
         "native_table_file_offset": "0x4F44C",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1FE46",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 423,
+          "line": 430,
           "anchor": "opcode===0x23&&"
         },
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 65,
+          "line": 71,
           "anchor": "setActorCaption:"
         }
       ],
@@ -2165,18 +2253,18 @@
         "native_table_file_offset": "0x4F450",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1FEEC",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 878,
+          "line": 931,
           "anchor": "case 0x24:"
         }
       ],
@@ -2215,18 +2303,18 @@
         "native_table_file_offset": "0x4F454",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1FF62",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 548,
+          "line": 557,
           "anchor": "case 0x25:"
         },
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 294,
+          "line": 362,
           "anchor": "battleDefeat:"
         }
       ],
@@ -2265,18 +2353,18 @@
         "native_table_file_offset": "0x4F458",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1FF7E",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 949,
+          "line": 1002,
           "anchor": "case 0x26:"
         }
       ],
@@ -2313,19 +2401,24 @@
         "native_table_file_offset": "0x4F45C",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1FF86",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 576,
+          "line": 586,
           "anchor": "case 0x27:"
         },
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 171,
+          "line": 185,
           "anchor": "transition:(args"
+        },
+        {
+          "path": "src/core/scene/ChnaPalette.ts",
+          "line": 13,
+          "anchor": "export function originalMapLoadRenderControl"
         }
       ],
       "native_branches": [],
@@ -2339,14 +2432,18 @@
       "known_gaps": [
         "transition with temporary lead, collision or remaining source region rows rejected"
       ],
-      "verification": [],
+      "verification": [
+        "docs/MIGRATION-147.md",
+        "docs/validation/natural-base-154.json"
+      ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
       "owner": "entity-lifecycle",
       "static_address_observations": 83,
       "shared_fixed_trace_observations": 24,
-      "execution_route": "shared-service-or-host-event"
+      "execution_route": "shared-service-or-host-event",
+      "last_review_batch": 154
     },
     {
       "key": "CHNA:0x28",
@@ -2363,13 +2460,13 @@
         "native_table_file_offset": "0x4F460",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20047",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 745,
+          "line": 756,
           "anchor": "case 0x28:"
         }
       ],
@@ -2406,18 +2503,18 @@
         "native_table_file_offset": "0x4F464",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20154",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 872,
+          "line": 925,
           "anchor": "case 0x29:"
         }
       ],
@@ -2454,13 +2551,13 @@
         "native_table_file_offset": "0x4F468",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20166",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 611,
+          "line": 622,
           "anchor": "case 0x2a:"
         }
       ],
@@ -2499,13 +2596,13 @@
         "native_table_file_offset": "0x4F46C",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x201B4",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 638,
+          "line": 649,
           "anchor": "case 0x2b:"
         }
       ],
@@ -2544,18 +2641,18 @@
         "native_table_file_offset": "0x4F470",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x201D7",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 949,
+          "line": 1002,
           "anchor": "case 0x2c:"
         }
       ],
@@ -2594,18 +2691,18 @@
         "native_table_file_offset": "0x4F474",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x201E4",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 949,
+          "line": 1002,
           "anchor": "case 0x2d:"
         }
       ],
@@ -2644,18 +2741,18 @@
         "native_table_file_offset": "0x4F478",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x2025E",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 949,
+          "line": 1002,
           "anchor": "case 0x2e:"
         }
       ],
@@ -2694,18 +2791,18 @@
         "native_table_file_offset": "0x4F47C",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x2026B",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1026,
+          "line": 1079,
           "anchor": "case 0x2f:"
         }
       ],
@@ -2742,13 +2839,13 @@
         "native_table_file_offset": "0x4F480",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x2028A",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 790,
+          "line": 801,
           "anchor": "case 0x30:"
         }
       ],
@@ -2785,13 +2882,13 @@
         "native_table_file_offset": "0x4F484",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x202C5",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 798,
+          "line": 809,
           "anchor": "case 0x31:"
         }
       ],
@@ -2828,13 +2925,13 @@
         "native_table_file_offset": "0x4F488",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x202E8",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 803,
+          "line": 814,
           "anchor": "case 0x32:"
         }
       ],
@@ -2871,13 +2968,13 @@
         "native_table_file_offset": "0x4F48C",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x2030E",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 745,
+          "line": 756,
           "anchor": "case 0x33:"
         }
       ],
@@ -2914,13 +3011,13 @@
         "native_table_file_offset": "0x4F490",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20331",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 806,
+          "line": 817,
           "anchor": "case 0x34:"
         }
       ],
@@ -2957,13 +3054,13 @@
         "native_table_file_offset": "0x4F494",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x203EF",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 384,
+          "line": 391,
           "anchor": "if(i.kind==='dialogue')"
         }
       ],
@@ -3000,18 +3097,18 @@
         "native_table_file_offset": "0x4F498",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20429",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1013,
+          "line": 1066,
           "anchor": "case 0x36:"
         }
       ],
@@ -3048,18 +3145,18 @@
         "native_table_file_offset": "0x4F49C",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20448",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1013,
+          "line": 1066,
           "anchor": "case 0x37:"
         }
       ],
@@ -3096,18 +3193,18 @@
         "native_table_file_offset": "0x4F4A0",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20450",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1028,
+          "line": 1081,
           "anchor": "case 0x38:"
         }
       ],
@@ -3127,7 +3224,8 @@
           "batch": 115,
           "evidence": "docs/MIGRATION-115.md",
           "scope": "Raw path-pool and bounded scratch/hidden slot projection; not full native closure"
-        }
+        },
+        "docs/validation/natural-base-154.json"
       ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
@@ -3136,7 +3234,7 @@
       "static_address_observations": 139,
       "shared_fixed_trace_observations": 15,
       "execution_route": "shared-world-command",
-      "last_review_batch": 115
+      "last_review_batch": 154
     },
     {
       "key": "CHNA:0x39",
@@ -3153,18 +3251,18 @@
         "native_table_file_offset": "0x4F4A4",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x204D2",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1029,
+          "line": 1082,
           "anchor": "case 0x39:"
         }
       ],
@@ -3210,18 +3308,18 @@
         "native_table_file_offset": "0x4F4A8",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20546",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1030,
+          "line": 1083,
           "anchor": "case 0x3a:"
         }
       ],
@@ -3241,7 +3339,8 @@
           "batch": 115,
           "evidence": "docs/MIGRATION-115.md",
           "scope": "Raw path-pool and bounded scratch/hidden slot projection; not full native closure"
-        }
+        },
+        "docs/validation/natural-base-154.json"
       ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
@@ -3250,7 +3349,7 @@
       "static_address_observations": 139,
       "shared_fixed_trace_observations": 13,
       "execution_route": "shared-world-command",
-      "last_review_batch": 115
+      "last_review_batch": 154
     },
     {
       "key": "CHNA:0x3B",
@@ -3267,18 +3366,18 @@
         "native_table_file_offset": "0x4F4AC",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x205AD",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1031,
+          "line": 1084,
           "anchor": "case 0x3b:"
         }
       ],
@@ -3324,18 +3423,18 @@
         "native_table_file_offset": "0x4F4B0",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20600",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1013,
+          "line": 1066,
           "anchor": "case 0x3c:"
         }
       ],
@@ -3372,18 +3471,18 @@
         "native_table_file_offset": "0x4F4B4",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x2060B",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1013,
+          "line": 1066,
           "anchor": "case 0x3d:"
         }
       ],
@@ -3420,18 +3519,18 @@
         "native_table_file_offset": "0x4F4B8",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x2061D",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1013,
+          "line": 1066,
           "anchor": "case 0x3e:"
         }
       ],
@@ -3468,13 +3567,13 @@
         "native_table_file_offset": "0x4F4BC",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20635",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 642,
+          "line": 653,
           "anchor": "case 0x3f:"
         }
       ],
@@ -3511,13 +3610,13 @@
         "native_table_file_offset": "0x4F4C0",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x2067A",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 642,
+          "line": 653,
           "anchor": "case 0x40:"
         }
       ],
@@ -3554,14 +3653,29 @@
         "native_table_file_offset": "0x4F4C4",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x206A7",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 708,
+          "line": 719,
           "anchor": "case 0x41:"
+        },
+        {
+          "path": "src/core/battle/OriginalBattlePresentation.ts",
+          "line": 12,
+          "anchor": "export class OriginalBattlePresentation"
+        },
+        {
+          "path": "src/core/scene/OriginalGame.ts",
+          "line": 399,
+          "anchor": "private finishFieldItemTutorial()"
+        },
+        {
+          "path": "src/core/scene/OriginalGame.ts",
+          "line": 383,
+          "anchor": "const flag=mode==='equipment'"
         }
       ],
       "native_branches": [],
@@ -3575,14 +3689,19 @@
       "known_gaps": [
         "cooperative timer/input event; original timing differential pending"
       ],
-      "verification": [],
+      "verification": [
+        "docs/validation/battle-tutorial-152.json",
+        "docs/validation/field-items-155.json",
+        "docs/validation/alpha-readiness-157.json"
+      ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
       "owner": "world-scheduler",
       "static_address_observations": 266,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "vm-state-or-control-event"
+      "execution_route": "vm-state-or-control-event",
+      "last_review_batch": 157
     },
     {
       "key": "CHNA:0x42",
@@ -3599,18 +3718,18 @@
         "native_table_file_offset": "0x4F4C8",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x2074A",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1013,
+          "line": 1066,
           "anchor": "case 0x42:"
         }
       ],
@@ -3647,18 +3766,18 @@
         "native_table_file_offset": "0x4F4CC",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20772",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 941,
+          "line": 994,
           "anchor": "case 0x43:"
         }
       ],
@@ -3709,18 +3828,18 @@
         "native_table_file_offset": "0x4F4D0",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x209AF",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 996,
+          "line": 1049,
           "anchor": "case 0x44:"
         }
       ],
@@ -3757,18 +3876,18 @@
         "native_table_file_offset": "0x4F4D4",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x209E1",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 949,
+          "line": 1002,
           "anchor": "case 0x45:"
         }
       ],
@@ -3805,18 +3924,18 @@
         "native_table_file_offset": "0x4F4D8",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20A01",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 500,
+          "line": 508,
           "anchor": "case 0x46:"
         },
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 273,
+          "line": 341,
           "anchor": "battleReward:"
         }
       ],
@@ -3831,14 +3950,17 @@
       "known_gaps": [
         "bounded ordinary battle result preparation, not full native side effects"
       ],
-      "verification": [],
+      "verification": [
+        "docs/validation/natural-plot247-156.json"
+      ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
       "owner": "battle",
       "static_address_observations": 166,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "shared-service-or-host-event"
+      "execution_route": "shared-service-or-host-event",
+      "last_review_batch": 156
     },
     {
       "key": "CHNA:0x47",
@@ -3855,18 +3977,18 @@
         "native_table_file_offset": "0x4F4DC",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20A09",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 537,
+          "line": 546,
           "anchor": "case 0x47:"
         },
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 294,
+          "line": 362,
           "anchor": "battleDefeat:"
         }
       ],
@@ -3905,18 +4027,18 @@
         "native_table_file_offset": "0x4F4E0",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20A11",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 512,
+          "line": 520,
           "anchor": "case 0x48:"
         },
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 273,
+          "line": 341,
           "anchor": "battleReward:"
         }
       ],
@@ -3931,14 +4053,17 @@
       "known_gaps": [
         "bounded ordinary victory restore, complete DOS register restoration unverified"
       ],
-      "verification": [],
+      "verification": [
+        "docs/validation/natural-plot247-156.json"
+      ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
       "owner": "battle",
       "static_address_observations": 166,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "shared-service-or-host-event"
+      "execution_route": "shared-service-or-host-event",
+      "last_review_batch": 156
     },
     {
       "key": "CHNA:0x49",
@@ -3955,18 +4080,18 @@
         "native_table_file_offset": "0x4F4E4",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20A19",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 230,
-          "anchor": "[0x49,0x5f].includes(op)"
+          "line": 267,
+          "anchor": "if(!CHNA_SHARED_OPS.includes(op))return undefined;"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 64,
+          "line": 69,
           "anchor": "if(op===0x49||op===0x5f)"
         }
       ],
@@ -3979,9 +4104,12 @@
         "full native selector/branch contract not certified"
       ],
       "known_gaps": [
-        "sample presentation request not native playback"
+        "sample presentation request not native playback",
+        "Batch158 decouples sample play/release dispatch from optional movie loader; shared WAV resource validation still required, physical channel/device timing not certified."
       ],
-      "verification": [],
+      "verification": [
+        "docs/validation/shared-media-158.json"
+      ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
@@ -3989,7 +4117,7 @@
       "static_address_observations": 307,
       "shared_fixed_trace_observations": 0,
       "execution_route": "shared-service-or-host-event",
-      "last_review_batch": 118
+      "last_review_batch": 158
     },
     {
       "key": "CHNA:0x4A",
@@ -4006,14 +4134,19 @@
         "native_table_file_offset": "0x4F4E8",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20ACB",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 199,
+          "line": 231,
           "anchor": "[0x50,0x51,0x4a,0x4c].includes(op)"
+        },
+        {
+          "path": "src/core/scene/ChnaPalette.ts",
+          "line": 13,
+          "anchor": "export function originalMapLoadRenderControl"
         }
       ],
       "native_branches": [],
@@ -4025,14 +4158,17 @@
         "full native selector/branch contract not certified"
       ],
       "known_gaps": [],
-      "verification": [],
+      "verification": [
+        "docs/MIGRATION-147.md"
+      ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
       "owner": "display-media",
       "static_address_observations": 49,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "shared-service-or-host-event"
+      "execution_route": "shared-service-or-host-event",
+      "last_review_batch": 147
     },
     {
       "key": "CHNA:0x4B",
@@ -4049,18 +4185,18 @@
         "native_table_file_offset": "0x4F4EC",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20B25",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 445,
+          "line": 452,
           "anchor": "opcode===0x4b&&"
         },
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 153,
+          "line": 167,
           "anchor": "beginMapImages:"
         }
       ],
@@ -4097,13 +4233,13 @@
         "native_table_file_offset": "0x4F4F0",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20B8A",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 199,
+          "line": 231,
           "anchor": "[0x50,0x51,0x4a,0x4c].includes(op)"
         }
       ],
@@ -4140,18 +4276,18 @@
         "native_table_file_offset": "0x4F4F4",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20B95",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 949,
+          "line": 1002,
           "anchor": "case 0x4d:"
         }
       ],
@@ -4188,18 +4324,18 @@
         "native_table_file_offset": "0x4F4F8",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20BB1",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 949,
+          "line": 1002,
           "anchor": "case 0x4e:"
         }
       ],
@@ -4236,13 +4372,13 @@
         "native_table_file_offset": "0x4F4FC",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20BCD",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 384,
+          "line": 391,
           "anchor": "if(i.kind==='dialogue')"
         }
       ],
@@ -4255,7 +4391,7 @@
         "full native selector/branch contract not certified"
       ],
       "known_gaps": [
-        "movie subtitle requires owned frame, bounded coordinates and no portrait words"
+        "Movie subtitle requires owned frame and bounded coordinates; Batch166 supports validated four-word FA portraits using 1F106/2E061 bounds and transient WSK raster. Native dialogue window texture, timing and font placement remain partial."
       ],
       "verification": [],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
@@ -4281,13 +4417,13 @@
         "native_table_file_offset": "0x4F500",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20C5E",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 199,
+          "line": 231,
           "anchor": "[0x50,0x51,0x4a,0x4c].includes(op)"
         }
       ],
@@ -4324,14 +4460,19 @@
         "native_table_file_offset": "0x4F504",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20C66",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 199,
+          "line": 231,
           "anchor": "[0x50,0x51,0x4a,0x4c].includes(op)"
+        },
+        {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 246,
+          "anchor": "if(p.mapImageIndex===undefined||!seed.resetDisplayResources)"
         }
       ],
       "native_branches": [],
@@ -4343,7 +4484,7 @@
         "full native selector/branch contract not certified"
       ],
       "known_gaps": [
-        "resource refresh outside owned image display explicitly rejected"
+        "Original 20C66 release does not require renderControl.bit0. Bounded to an actually displayed map-image owner and cache refresh service; complete native resource usage list and non-image contexts not migrated."
       ],
       "verification": [],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
@@ -4352,7 +4493,8 @@
       "owner": "display-media",
       "static_address_observations": 8,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "shared-service-or-host-event"
+      "execution_route": "shared-service-or-host-event",
+      "last_review_batch": 152
     },
     {
       "key": "CHNA:0x52",
@@ -4369,19 +4511,24 @@
         "native_table_file_offset": "0x4F508",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20C7F",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1036,
+          "line": 1089,
           "anchor": "case 0x52:"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 675,
+          "anchor": "interludePath("
         }
       ],
       "native_branches": [],
@@ -4405,7 +4552,8 @@
           "batch": 115,
           "evidence": "docs/MIGRATION-115.md",
           "scope": "Raw path-pool and bounded scratch/hidden slot projection; not full native closure"
-        }
+        },
+        "docs/validation/interlude-149.json"
       ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
@@ -4431,19 +4579,24 @@
         "native_table_file_offset": "0x4F50C",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20CF2",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1043,
+          "line": 1096,
           "anchor": "case 0x53:"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleAction.ts",
+          "line": 675,
+          "anchor": "interludePath("
         }
       ],
       "native_branches": [],
@@ -4467,7 +4620,8 @@
           "batch": 115,
           "evidence": "docs/MIGRATION-115.md",
           "scope": "Raw path-pool and bounded scratch/hidden slot projection; not full native closure"
-        }
+        },
+        "docs/validation/interlude-149.json"
       ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
@@ -4493,18 +4647,18 @@
         "native_table_file_offset": "0x4F510",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20D74",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 768,
+          "line": 779,
           "anchor": "case 0x54:"
         },
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 326,
+          "line": 395,
           "anchor": "dismissFollower:"
         }
       ],
@@ -4555,18 +4709,18 @@
         "native_table_file_offset": "0x4F514",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20E80",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 886,
+          "line": 939,
           "anchor": "case 0x55:"
         }
       ],
@@ -4612,18 +4766,18 @@
         "native_table_file_offset": "0x4F518",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20F5B",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 861,
+          "line": 914,
           "anchor": "case 0x56:"
         },
         {
@@ -4633,8 +4787,13 @@
         },
         {
           "path": "src/core/scene/Animation.ts",
-          "line": 344,
+          "line": 346,
           "anchor": "fieldOverlays(cursor:"
+        },
+        {
+          "path": "src/core/scene/MapwWorldRuntime.ts",
+          "line": 579,
+          "anchor": "const empty=f.footprintWidth===0&&f.footprintHeight===0;"
         }
       ],
       "native_branches": [],
@@ -4648,7 +4807,8 @@
       "known_gaps": [
         "party and battle GF contexts bounded",
         "Full map identity registration and original reserved effect slot indices; mapped combat actors support type+GF refresh. Unprojected first match, unknown effect IDs/all-match, persistent explicit type change and occupancy remain bounded.",
-        "Batch134: FE field overlay read-only render and bounded battle raster capture; exact row interleave, LUT/tint and native wall clock remain partial."
+        "Batch134: FE field overlay read-only render and bounded battle raster capture; exact row interleave, LUT/tint and native wall clock remain partial.",
+        "Batch154 permits script-owned independent lead GF packed zero footprint, retaining zero until native pose restoration; mixed zero dimensions, unowned field special poses and linked displacement remain bounded."
       ],
       "verification": [
         {
@@ -4656,7 +4816,8 @@
           "evidence": "docs/MIGRATION-121.md",
           "scope": "Actual encounter46/47 action119 type 0->7->0 in the same original map slot; GF refresh on both writes; no fake actor or lookup miss."
         },
-        "docs/validation/visual-134.json"
+        "docs/validation/visual-134.json",
+        "docs/validation/natural-base-154.json"
       ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
@@ -4665,7 +4826,7 @@
       "static_address_observations": 5143,
       "shared_fixed_trace_observations": 266,
       "execution_route": "shared-world-command",
-      "last_review_batch": 121
+      "last_review_batch": 154
     },
     {
       "key": "CHNA:0x57",
@@ -4682,18 +4843,18 @@
         "native_table_file_offset": "0x4F51C",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20F8F",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 440,
+          "line": 447,
           "anchor": "opcode===0x57&&"
         },
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 110,
+          "line": 124,
           "anchor": "beginMovie:"
         }
       ],
@@ -4706,16 +4867,20 @@
         "full native selector/branch contract not certified"
       ],
       "known_gaps": [
-        "movie range/archive/display ownership constrained"
+        "movie range/archive/display ownership constrained",
+        "Batch158 actual 55 original movie archives/18604 frames decoded without error; two original ref1403 contexts execute 150 requested frames and commit. This is not all script display ownership contexts or DOS timing."
       ],
-      "verification": [],
+      "verification": [
+        "docs/validation/shared-media-158.json"
+      ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
       "owner": "display-media",
       "static_address_observations": 1983,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "shared-service-or-host-event"
+      "execution_route": "shared-service-or-host-event",
+      "last_review_batch": 158
     },
     {
       "key": "CHNA:0x58",
@@ -4732,18 +4897,18 @@
         "native_table_file_offset": "0x4F520",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20FD5",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1007,
+          "line": 1060,
           "anchor": "case 0x58:"
         }
       ],
@@ -4780,18 +4945,18 @@
         "native_table_file_offset": "0x4F524",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20FF3",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1007,
+          "line": 1060,
           "anchor": "case 0x59:"
         }
       ],
@@ -4828,83 +4993,83 @@
         "native_table_file_offset": "0x4F528",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x348FC",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 729,
+          "line": 824,
           "anchor": "if(op===0x5a&&!continuation){"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 79,
+          "line": 84,
           "anchor": "battleAction:(op,args)=>"
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 451,
+          "line": 458,
           "anchor": "const q=this.options.worldService.battleAction(opcode,i.operands);"
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 451,
+          "line": 471,
           "anchor": "sweepOtherActors(source:BattleActionState)"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 447,
+          "line": 522,
           "anchor": "export function executePhase15Stock"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 775,
+          "line": 970,
           "anchor": "scriptedStock(id:number,target:string,skill:boolean,includePhase11=false)"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 747,
+          "line": 797,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 786,
+          "line": 981,
           "anchor": "scriptedEnemy(includePhase11=false,includePhysical=false):EnemyTurn"
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 353,
+          "line": 373,
           "anchor": "physicalFrame(source:BattleActionState)"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 239,
+          "line": 276,
           "anchor": "const prep=preparePhysicalAttack("
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 648,
+          "line": 742,
           "anchor": "idleFrame(source:BattleActionState,delays:"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 468,
+          "line": 634,
           "anchor": "private stageNativeIdle(cursor:number){"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 97,
+          "line": 107,
           "anchor": "export function rebindOriginalIdleActor"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 128,
+          "line": 139,
           "anchor": "export function* iterateOriginalStock"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 740,
+          "line": 934,
           "anchor": "stepNativeAction():NativeBattleProgress"
         }
       ],
@@ -4960,7 +5125,8 @@
           "evidence": "docs/MIGRATION-125.md",
           "scope": "Continuous GF mode 47 fixed requests, 66 physical actions and six diagnostic victories; exact native versus idle-only preserved actor replay."
         },
-        "docs/validation/resumable-137.json"
+        "docs/validation/resumable-137.json",
+        "docs/validation/timed-host-153.json"
       ],
       "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
       "native_diff": "not_available",
@@ -4986,23 +5152,23 @@
         "native_table_file_offset": "0x4F52C",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x34949",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 734,
+          "line": 829,
           "anchor": "if(op===0x5b){"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 79,
+          "line": 84,
           "anchor": "battleAction:(op,args)=>"
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 451,
+          "line": 458,
           "anchor": "const q=this.options.worldService.battleAction(opcode,i.operands);"
         },
         {
@@ -5022,12 +5188,12 @@
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 447,
+          "line": 522,
           "anchor": "export function executePhase15Stock"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 775,
+          "line": 970,
           "anchor": "scriptedStock(id:number,target:string,skill:boolean,includePhase11=false)"
         },
         {
@@ -5037,67 +5203,67 @@
         },
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 159,
+          "line": 160,
           "anchor": "const plan=planBattleEffectAllocation"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 424,
+          "line": 498,
           "anchor": "const effectCommit=n.effectPool?"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 575,
+          "line": 625,
           "anchor": "if(q.effectCommit){"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 747,
+          "line": 797,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 786,
+          "line": 981,
           "anchor": "scriptedEnemy(includePhase11=false,includePhysical=false):EnemyTurn"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 442,
+          "line": 517,
           "anchor": "export function executeOriginalStock"
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 397,
+          "line": 417,
           "anchor": "phase11Frame(source:BattleActionState)"
         },
         {
           "path": "src/core/battle/PhysicalHit.ts",
-          "line": 130,
+          "line": 139,
           "anchor": "export function supportsMpRecoveryHit"
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 353,
+          "line": 373,
           "anchor": "physicalFrame(source:BattleActionState)"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 239,
+          "line": 276,
           "anchor": "const prep=preparePhysicalAttack("
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 648,
+          "line": 742,
           "anchor": "idleFrame(source:BattleActionState,delays:"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 468,
+          "line": 634,
           "anchor": "private stageNativeIdle(cursor:number){"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 97,
+          "line": 107,
           "anchor": "export function rebindOriginalIdleActor"
         },
         {
@@ -5107,7 +5273,7 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 462,
+          "line": 487,
           "anchor": "advanceEffectGF(source:NativeEffectRegisters)"
         },
         {
@@ -5122,7 +5288,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 572,
+          "line": 748,
           "anchor": "const displayRoster="
         },
         {
@@ -5132,17 +5298,17 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 538,
+          "line": 563,
           "anchor": "allocateImpact(s:"
         },
         {
           "path": "src/core/scene/OriginalGameFrame.ts",
-          "line": 75,
+          "line": 104,
           "anchor": "export function renderOriginalBattleFrame"
         },
         {
           "path": "src/core/scene/OriginalGameFrame.ts",
-          "line": 75,
+          "line": 104,
           "anchor": "export function renderOriginalBattleFrame"
         },
         {
@@ -5152,12 +5318,12 @@
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 128,
+          "line": 139,
           "anchor": "export function* iterateOriginalStock"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 740,
+          "line": 934,
           "anchor": "stepNativeAction():NativeBattleProgress"
         }
       ],
@@ -5243,7 +5409,8 @@
         "docs/validation/visual-134.json",
         "docs/validation/raster-135.json",
         "docs/validation/hud-136.json",
-        "docs/validation/resumable-137.json"
+        "docs/validation/resumable-137.json",
+        "docs/validation/timed-host-153.json"
       ],
       "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
       "native_diff": "not_available",
@@ -5269,23 +5436,23 @@
         "native_table_file_offset": "0x4F530",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x34998",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 723,
+          "line": 818,
           "anchor": "if(op===0x5c)return continuation?"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 79,
+          "line": 84,
           "anchor": "battleAction:(op,args)=>"
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 451,
+          "line": 458,
           "anchor": "const q=this.options.worldService.battleAction(opcode,i.operands);"
         },
         {
@@ -5295,62 +5462,62 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 451,
+          "line": 471,
           "anchor": "sweepOtherActors(source:BattleActionState)"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 447,
+          "line": 522,
           "anchor": "export function executePhase15Stock"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 775,
+          "line": 970,
           "anchor": "scriptedStock(id:number,target:string,skill:boolean,includePhase11=false)"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 747,
+          "line": 797,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 786,
+          "line": 981,
           "anchor": "scriptedEnemy(includePhase11=false,includePhysical=false):EnemyTurn"
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 353,
+          "line": 373,
           "anchor": "physicalFrame(source:BattleActionState)"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 239,
+          "line": 276,
           "anchor": "const prep=preparePhysicalAttack("
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 648,
+          "line": 742,
           "anchor": "idleFrame(source:BattleActionState,delays:"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 468,
+          "line": 634,
           "anchor": "private stageNativeIdle(cursor:number){"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 97,
+          "line": 107,
           "anchor": "export function rebindOriginalIdleActor"
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 680,
+          "line": 768,
           "anchor": "if(delayed){"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 457,
+          "line": 623,
           "anchor": "const plan=planOriginalBattleReturn("
         },
         {
@@ -5360,17 +5527,17 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 606,
+          "line": 631,
           "anchor": "private stepExitPath("
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 450,
+          "line": 616,
           "anchor": "private stageNativeReturn("
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1390,
+          "line": 1454,
           "anchor": "withBattlePathPool(draft:BattleMapDraft,pool:OriginalPathPool)"
         },
         {
@@ -5380,7 +5547,7 @@
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 462,
+          "line": 487,
           "anchor": "advanceEffectGF(source:NativeEffectRegisters)"
         },
         {
@@ -5395,7 +5562,7 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 572,
+          "line": 748,
           "anchor": "const displayRoster="
         },
         {
@@ -5405,12 +5572,12 @@
         },
         {
           "path": "src/core/scene/OriginalGameFrame.ts",
-          "line": 75,
+          "line": 104,
           "anchor": "export function renderOriginalBattleFrame"
         },
         {
           "path": "src/core/scene/OriginalGameFrame.ts",
-          "line": 75,
+          "line": 104,
           "anchor": "export function renderOriginalBattleFrame"
         },
         {
@@ -5420,13 +5587,18 @@
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 128,
+          "line": 139,
           "anchor": "export function* iterateOriginalStock"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 740,
+          "line": 934,
           "anchor": "stepNativeAction():NativeBattleProgress"
+        },
+        {
+          "path": "src/core/scene/OriginalInterludeFrame.ts",
+          "line": 18,
+          "anchor": "export function stageOriginalInterludeFrame"
         }
       ],
       "native_branches": [],
@@ -5507,7 +5679,11 @@
         "docs/validation/visual-134.json",
         "docs/validation/raster-135.json",
         "docs/validation/hud-136.json",
-        "docs/validation/resumable-137.json"
+        "docs/validation/resumable-137.json",
+        "docs/validation/interlude-149.json",
+        "docs/validation/timed-battle-151.json",
+        "docs/validation/timed-battle-151.json",
+        "docs/validation/timed-host-153.json"
       ],
       "note": "P: scoped executable action route; formal numeric player not integrated. Not a verified full native contract.",
       "native_diff": "not_available",
@@ -5533,23 +5709,23 @@
         "native_table_file_offset": "0x4F534",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x349A5",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 724,
+          "line": 819,
           "anchor": "if(continuation?.stage==='after-cleanup'){"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 79,
+          "line": 84,
           "anchor": "battleAction:(op,args)=>"
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 451,
+          "line": 458,
           "anchor": "const q=this.options.worldService.battleAction(opcode,i.operands);"
         },
         {
@@ -5559,57 +5735,57 @@
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 447,
+          "line": 522,
           "anchor": "export function executePhase15Stock"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 775,
+          "line": 970,
           "anchor": "scriptedStock(id:number,target:string,skill:boolean,includePhase11=false)"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 747,
+          "line": 797,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 786,
+          "line": 981,
           "anchor": "scriptedEnemy(includePhase11=false,includePhysical=false):EnemyTurn"
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 353,
+          "line": 373,
           "anchor": "physicalFrame(source:BattleActionState)"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 239,
+          "line": 276,
           "anchor": "const prep=preparePhysicalAttack("
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 648,
+          "line": 742,
           "anchor": "idleFrame(source:BattleActionState,delays:"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 468,
+          "line": 634,
           "anchor": "private stageNativeIdle(cursor:number){"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 97,
+          "line": 107,
           "anchor": "export function rebindOriginalIdleActor"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 128,
+          "line": 139,
           "anchor": "export function* iterateOriginalStock"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 740,
+          "line": 934,
           "anchor": "stepNativeAction():NativeBattleProgress"
         }
       ],
@@ -5690,18 +5866,18 @@
         "native_table_file_offset": "0x4F538",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x2100C",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 428,
+          "line": 435,
           "anchor": "opcode===0x5e&&"
         },
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 72,
+          "line": 78,
           "anchor": "drawScreenText:"
         }
       ],
@@ -5738,18 +5914,18 @@
         "native_table_file_offset": "0x4F53C",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x2103C",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 230,
-          "anchor": "[0x49,0x5f].includes(op)"
+          "line": 267,
+          "anchor": "if(!CHNA_SHARED_OPS.includes(op))return undefined;"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 64,
+          "line": 69,
           "anchor": "if(op===0x49||op===0x5f)"
         }
       ],
@@ -5762,9 +5938,12 @@
         "full native selector/branch contract not certified"
       ],
       "known_gaps": [
-        "sample release request, native playback lifecycle pending"
+        "sample release request, native playback lifecycle pending",
+        "Batch158 decouples sample play/release dispatch from optional movie loader; shared WAV resource validation still required, physical channel/device timing not certified."
       ],
-      "verification": [],
+      "verification": [
+        "docs/validation/shared-media-158.json"
+      ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
@@ -5772,7 +5951,7 @@
       "static_address_observations": 22,
       "shared_fixed_trace_observations": 0,
       "execution_route": "shared-service-or-host-event",
-      "last_review_batch": 118
+      "last_review_batch": 158
     },
     {
       "key": "CHNA:0x60",
@@ -5789,18 +5968,18 @@
         "native_table_file_offset": "0x4F540",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x21068",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 940,
+          "line": 993,
           "anchor": "case 0x60:"
         }
       ],
@@ -5837,18 +6016,18 @@
         "native_table_file_offset": "0x4F544",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x2106E",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 773,
+          "line": 784,
           "anchor": "case 0x61:"
         },
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 330,
+          "line": 399,
           "anchor": "replaceEquipment:"
         }
       ],
@@ -5885,23 +6064,23 @@
         "native_table_file_offset": "0x4F548",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x349D3",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 730,
+          "line": 825,
           "anchor": "if(op===0x62&&!continuation){"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 79,
+          "line": 84,
           "anchor": "battleAction:(op,args)=>"
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 451,
+          "line": 458,
           "anchor": "const q=this.options.worldService.battleAction(opcode,i.operands);"
         },
         {
@@ -5911,32 +6090,32 @@
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 447,
+          "line": 522,
           "anchor": "export function executePhase15Stock"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 775,
+          "line": 970,
           "anchor": "scriptedStock(id:number,target:string,skill:boolean,includePhase11=false)"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 747,
+          "line": 797,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 786,
+          "line": 981,
           "anchor": "scriptedEnemy(includePhase11=false,includePhysical=false):EnemyTurn"
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 353,
+          "line": 373,
           "anchor": "physicalFrame(source:BattleActionState)"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 239,
+          "line": 276,
           "anchor": "const prep=preparePhysicalAttack("
         }
       ],
@@ -6012,48 +6191,48 @@
         "native_table_file_offset": "0x4F54C",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x34A30",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 712,
+          "line": 807,
           "anchor": "if(op===0x63){"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 79,
+          "line": 84,
           "anchor": "battleAction:(op,args)=>"
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 451,
+          "line": 458,
           "anchor": "const q=this.options.worldService.battleAction(opcode,i.operands);"
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 718,
+          "line": 813,
           "anchor": "a.screenX=((p.x-s.screenOrigin.x)*8)|0;"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 447,
+          "line": 522,
           "anchor": "export function executePhase15Stock"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 775,
+          "line": 970,
           "anchor": "scriptedStock(id:number,target:string,skill:boolean,includePhase11=false)"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 747,
+          "line": 797,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 786,
+          "line": 981,
           "anchor": "scriptedEnemy(includePhase11=false,includePhysical=false):EnemyTurn"
         }
       ],
@@ -6119,13 +6298,13 @@
         "native_table_file_offset": "0x4F550",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x20179",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 619,
+          "line": 630,
           "anchor": "case 0x64:"
         }
       ],
@@ -6171,18 +6350,18 @@
         "native_table_file_offset": "0x4F554",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x210E8",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 921,
+          "line": 974,
           "anchor": "case 0x65:"
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2059,
+          "line": 2208,
           "anchor": "const saved=d.state.savedInteractionDirection??facing.direction;"
         }
       ],
@@ -6228,18 +6407,18 @@
         "native_table_file_offset": "0x4F558",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x210F3",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 942,
+          "line": 995,
           "anchor": "case 0x66:"
         }
       ],
@@ -6276,13 +6455,13 @@
         "native_table_file_offset": "0x4F55C",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x210FF",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 925,
+          "line": 978,
           "anchor": "case 0x67:case 0x68:"
         },
         {
@@ -6333,13 +6512,13 @@
         "native_table_file_offset": "0x4F560",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x21111",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 925,
+          "line": 978,
           "anchor": "case 0x67:case 0x68:"
         },
         {
@@ -6390,18 +6569,18 @@
         "native_table_file_offset": "0x4F564",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x21126",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 626,
+          "line": 637,
           "anchor": "case 0x69:"
         },
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 335,
+          "line": 404,
           "anchor": "inputBranch:()=>"
         },
         {
@@ -6452,18 +6631,18 @@
         "native_table_file_offset": "0x4F568",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x2114C",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 942,
+          "line": 995,
           "anchor": "case 0x6a:"
         }
       ],
@@ -6500,18 +6679,18 @@
         "native_table_file_offset": "0x4F56C",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x2117B",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 9,
+          "line": 11,
           "anchor": "export const CHNA_SHARED_OPS="
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 942,
+          "line": 995,
           "anchor": "case 0x6b:"
         }
       ],
@@ -6548,14 +6727,29 @@
         "native_table_file_offset": "0x4F570",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x211A0",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 384,
+          "line": 391,
           "anchor": "if(i.kind==='dialogue')"
+        },
+        {
+          "path": "src/core/battle/OriginalBattlePresentation.ts",
+          "line": 12,
+          "anchor": "export class OriginalBattlePresentation"
+        },
+        {
+          "path": "src/core/scene/OriginalGame.ts",
+          "line": 399,
+          "anchor": "private finishFieldItemTutorial()"
+        },
+        {
+          "path": "src/core/scene/OriginalGame.ts",
+          "line": 383,
+          "anchor": "const flag=mode==='equipment'"
         }
       ],
       "native_branches": [],
@@ -6569,14 +6763,19 @@
       "known_gaps": [
         "bounded screen text layers and glyph projection"
       ],
-      "verification": [],
+      "verification": [
+        "docs/validation/battle-tutorial-152.json",
+        "docs/validation/field-items-155.json",
+        "docs/validation/alpha-readiness-157.json"
+      ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
       "owner": "display-media",
       "static_address_observations": 29,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "dialogue-or-text-event"
+      "execution_route": "dialogue-or-text-event",
+      "last_review_batch": 157
     },
     {
       "key": "CHNA:0x6D",
@@ -6593,23 +6792,23 @@
         "native_table_file_offset": "0x4F574",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x34A88",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 711,
+          "line": 806,
           "anchor": "if(op===0x6d){"
         },
         {
           "path": "src/core/battle/BattleActionScriptSession.ts",
-          "line": 79,
+          "line": 84,
           "anchor": "battleAction:(op,args)=>"
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 451,
+          "line": 458,
           "anchor": "const q=this.options.worldService.battleAction(opcode,i.operands);"
         },
         {
@@ -6619,12 +6818,12 @@
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 447,
+          "line": 522,
           "anchor": "export function executePhase15Stock"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 775,
+          "line": 970,
           "anchor": "scriptedStock(id:number,target:string,skill:boolean,includePhase11=false)"
         },
         {
@@ -6634,52 +6833,52 @@
         },
         {
           "path": "src/core/battle/OriginalBattleActionOwner.ts",
-          "line": 159,
+          "line": 160,
           "anchor": "const plan=planBattleEffectAllocation"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 424,
+          "line": 498,
           "anchor": "const effectCommit=n.effectPool?"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 575,
+          "line": 625,
           "anchor": "if(q.effectCommit){"
         },
         {
           "path": "src/core/battle/BattleRuntime.ts",
-          "line": 747,
+          "line": 797,
           "anchor": "if(phase15&&(action.animation===15||action.animation===11&&phase15.includePhase11))"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 786,
+          "line": 981,
           "anchor": "scriptedEnemy(includePhase11=false,includePhysical=false):EnemyTurn"
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 442,
+          "line": 517,
           "anchor": "export function executeOriginalStock"
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 397,
+          "line": 417,
           "anchor": "phase11Frame(source:BattleActionState)"
         },
         {
           "path": "src/core/battle/PhysicalHit.ts",
-          "line": 130,
+          "line": 139,
           "anchor": "export function supportsMpRecoveryHit"
         },
         {
           "path": "src/core/battle/OriginalBattleAction.ts",
-          "line": 538,
+          "line": 563,
           "anchor": "allocateImpact(s:"
         },
         {
           "path": "src/core/scene/OriginalGameFrame.ts",
-          "line": 75,
+          "line": 104,
           "anchor": "export function renderOriginalBattleFrame"
         },
         {
@@ -6689,12 +6888,12 @@
         },
         {
           "path": "src/core/battle/Phase15Stock.ts",
-          "line": 128,
+          "line": 139,
           "anchor": "export function* iterateOriginalStock"
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 740,
+          "line": 934,
           "anchor": "stepNativeAction():NativeBattleProgress"
         }
       ],
@@ -6775,23 +6974,23 @@
         "native_table_file_offset": "0x4F578",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x2121C",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 632,
+          "line": 643,
           "anchor": "case 0x6e:"
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2041,
+          "line": 2190,
           "anchor": "if(returnMode==='main-loop'){"
         },
         {
           "path": "src/core/scene/OriginalGame.ts",
-          "line": 402,
+          "line": 541,
           "anchor": "if(event.returnMode==='main-loop'){"
         }
       ],
@@ -6837,7 +7036,7 @@
         "native_table_file_offset": "0x4F57C",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x15CD0",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -6853,7 +7052,7 @@
         },
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 83,
+          "line": 89,
           "anchor": "beginDemoImages:"
         }
       ],
@@ -6894,9 +7093,9 @@
         "native_table_file_offset": "0x4F580",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x21221",
       "function_id": null,
-      "audit_status": "decoded",
+      "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ChapterScripts.ts",
@@ -6905,7 +7104,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 478,
+          "line": 486,
           "anchor": "case 0x70:{"
         },
         {
@@ -6920,8 +7119,73 @@
         },
         {
           "path": "src/core/scene/ChnaBattleSession.ts",
-          "line": 124,
-          "anchor": "if(request.interlude?.counter)"
+          "line": 139,
+          "anchor": "if(request.interlude?.counter&&!timedDiagnostic)"
+        },
+        {
+          "path": "src/core/battle/OriginalInterludeSession.ts",
+          "line": 41,
+          "anchor": "export class OriginalInterludeSession"
+        },
+        {
+          "path": "src/core/scene/OriginalInterludeFrame.ts",
+          "line": 18,
+          "anchor": "export function stageOriginalInterludeFrame"
+        },
+        {
+          "path": "src/core/scene/OriginalInterludeFrame.ts",
+          "line": 114,
+          "anchor": "export function stageOriginalInterludeCommand"
+        },
+        {
+          "path": "src/core/battle/OriginalBattleOuterTail.ts",
+          "line": 14,
+          "anchor": "export function originalBattleOuterTail"
+        },
+        {
+          "path": "src/core/scene/OriginalTimedBattleOwner.ts",
+          "line": 33,
+          "anchor": "export class OriginalTimedBattleOwner"
+        },
+        {
+          "path": "src/core/scene/ChnaBattleSession.ts",
+          "line": 479,
+          "anchor": "private afterTimedIdle(afterTutorial=false)"
+        },
+        {
+          "path": "src/core/battle/BattleRuntime.ts",
+          "line": 413,
+          "anchor": "commitNativeInterlude("
+        },
+        {
+          "path": "src/core/battle/OriginalDispatchLatch.ts",
+          "line": 11,
+          "anchor": "export function originalMainDispatch"
+        },
+        {
+          "path": "src/core/scene/OriginalTimedBattleOwner.ts",
+          "line": 85,
+          "anchor": "recordMainDispatch("
+        },
+        {
+          "path": "src/core/battle/OriginalDispatchLatch.ts",
+          "line": 11,
+          "anchor": "export function originalMainDispatch"
+        },
+        {
+          "path": "src/core/scene/OriginalTimedBattleOwner.ts",
+          "line": 85,
+          "anchor": "recordMainDispatch("
+        },
+        {
+          "path": "src/core/scene/OriginalGame.ts",
+          "line": 670,
+          "anchor": "const timed=request?.kind==='battle'"
+        },
+        {
+          "path": "src/core/scene/OriginalTimedBattleOwner.ts",
+          "line": 80,
+          "anchor": "recordSerialDispatch(slot:number,phase:number)"
         }
       ],
       "native_branches": [],
@@ -6930,10 +7194,17 @@
       "state_writes": [],
       "legal_contexts": [],
       "known_gaps": [
-        "Actual positive-countdown 70 in CHNA1/40000 (ORC9,600,1013) remains blocked at battle begin; outer scan timing, inherited EBX provenance and nested CHNA dialogue/path/GF/type changes must be owned. Zero countdown equivalence diagnostic only. Retain D for real positive resource execution."
+        "Batch153 normal OriginalGameSession entry selects the original unmodified positive countdown and owns first tutorial, dialogue/5C and settlement. Main clock remains the existing serial host; completed serial caller is explicitly projected and distinguished from a proven actual main-scan latch. Native 52317/57684 saved dwords remain opaque (null); unknown initial 8B2A is not invented. Missing actual dispatch at due, unowned tutorial-tail due, modal/deferred freeze retries, locked effects/impacts and unsupported nested commands stop explicitly. Tested with direct original dispatcher fixture, original solo seed early defeat and explicitly HP/attack-boosted diagnostic full timer victory; not natural mainline reachability or complete DOS cadence."
       ],
       "verification": [
-        "docs/validation/media-interlude-146.json"
+        "docs/validation/media-interlude-146.json",
+        "docs/validation/interlude-148.json",
+        "docs/validation/interlude-149.json",
+        "docs/validation/timed-battle-150.json",
+        "docs/validation/timed-battle-151.json",
+        "docs/validation/timed-battle-151.json",
+        "docs/validation/timed-host-153.json",
+        "docs/validation/natural-plot247-156.json"
       ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
@@ -6941,7 +7212,8 @@
       "owner": "battle",
       "static_address_observations": 1,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "typed-request-and-zero-countdown-only; positive-live-interlude-blocked"
+      "execution_route": "normal-player-serial-host-positive-timer-with-bounded-nested-continuation; incomplete-native-concurrent-scheduler",
+      "last_review_batch": 156
     },
     {
       "key": "CHNA:0x71",
@@ -6949,7 +7221,7 @@
       "opcode": 113,
       "handler_entry": "0x2123A",
       "layout": "0",
-      "documented_semantics": "Copy framebuffer and load palette",
+      "documented_semantics": "Copy indexed framebuffer and present",
       "documented_status_historical": "布局已解码，执行待补",
       "source": {
         "document": "docs/formats/CHNA_OPCODES.md",
@@ -6958,9 +7230,9 @@
         "native_table_file_offset": "0x4F584",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x2123A",
       "function_id": null,
-      "audit_status": "decoded",
+      "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ChapterScripts.ts",
@@ -6968,27 +7240,56 @@
           "anchor": "case 0x71:"
         },
         {
+          "path": "src/core/scene/ChnaWorldSession.ts",
+          "line": 210,
+          "anchor": "if(op===0x71)"
+        },
+        {
+          "path": "src/core/graphics/OriginalIndexedScroll.ts",
+          "line": 34,
+          "anchor": "shift():OriginalScrollFrame"
+        },
+        {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 822,
-          "anchor": "default:record('Decoded, not executable')"
+          "line": 468,
+          "anchor": "if(opcode===0x71)return this.pending"
+        },
+        {
+          "path": "src/core/scene/OriginalGameFrame.ts",
+          "line": 53,
+          "anchor": "export function composeOriginalFieldFrame"
         }
       ],
       "native_branches": [],
-      "native_callees": [],
-      "state_reads": [],
-      "state_writes": [],
-      "legal_contexts": [],
-      "known_gaps": [
-        "Original 4MiB DPMI arena; +64000..64002 tail not established. REP MOVSD 63040 bytes from +963, last960 visible bytes unchanged. Need persistent indexed framebuffer and draw/shift interleave; no formal route."
+      "native_callees": [
+        "0x12783"
       ],
-      "verification": [],
+      "state_reads": [
+        "arena +963..64002"
+      ],
+      "state_writes": [
+        "arena 0..63039",
+        "64000-byte presentation"
+      ],
+      "legal_contexts": [
+        "owned CHNA field draw / retained indexed scroll"
+      ],
+      "known_gaps": [
+        "Unknown 3-byte arena tail stays unknown; host retains previous pixel for those coordinates. Full arena, non-field modes, session lifetime and DOS cadence not migrated. Six real diagnostic slices, not natural ending."
+      ],
+      "verification": [
+        "docs/MIGRATION-147.md",
+        "docs/validation/indexed-scroll-147.json",
+        "tests/originalIndexedScroll.test.ts"
+      ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
       "full_native_contract_review": "pending",
       "owner": "display-media",
       "static_address_observations": 221,
       "shared_fixed_trace_observations": 0,
-      "execution_route": "no-formal-route-found"
+      "execution_route": "shared-service-or-host-event",
+      "last_review_batch": 147
     },
     {
       "key": "CHNA:0x72",
@@ -7005,7 +7306,7 @@
         "native_table_file_offset": "0x4F588",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x21256",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -7021,7 +7322,7 @@
         },
         {
           "path": "src/core/scene/ChnaWorldSession.ts",
-          "line": 194,
+          "line": 226,
           "anchor": "if(op===0x72&&seed.loadPcx)"
         }
       ],
@@ -7062,18 +7363,18 @@
         "native_table_file_offset": "0x4F58C",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x212AD",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 929,
+          "line": 982,
           "anchor": "case 0x73:"
         },
         {
           "path": "src/core/battle/SkillSlots.ts",
-          "line": 15,
+          "line": 24,
           "anchor": "export function removeSkillSlot"
         }
       ],
@@ -7119,7 +7420,7 @@
         "native_table_file_offset": "0x4F590",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x212F5",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -7135,7 +7436,7 @@
         },
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 559,
+          "line": 569,
           "anchor": "case 0x74:{"
         }
       ],
@@ -7177,13 +7478,13 @@
         "native_table_file_offset": "0x4F594",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x21348",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 569,
+          "line": 579,
           "anchor": "case 0x75:"
         },
         {
@@ -7230,13 +7531,13 @@
         "native_table_file_offset": "0x4F598",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x21360",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/script/ScriptVM.ts",
-          "line": 569,
+          "line": 579,
           "anchor": "case 0x76:"
         },
         {
@@ -7254,11 +7555,12 @@
         "full native selector/branch contract not certified"
       ],
       "known_gaps": [
-        "formal owner media seed supplied only for new game boot",
-        "Batch146: all formal resource-only scripts receive explicit mode0/no-drive seed. Actual disc modes, full TOC and cross-session CD owner not migrated."
+        "Batch146: all formal resource-only scripts receive explicit mode0/no-drive seed. Actual disc modes, full TOC and cross-session CD owner not migrated.",
+        "Batch158 repeats original scene7/ref1 with actual resource-only no-drive context; commits normally. Physical CD device behavior still pending."
       ],
       "verification": [
-        "docs/validation/media-interlude-146.json"
+        "docs/validation/media-interlude-146.json",
+        "docs/validation/shared-media-158.json"
       ],
       "note": "P means an execution route exists but complete native semantics are not certified (not necessarily a known defect); D means decoded with no formal route found. Historic status retained separately.",
       "native_diff": "not_available",
@@ -7266,7 +7568,8 @@
       "owner": "world-scheduler",
       "static_address_observations": 1,
       "shared_fixed_trace_observations": 1,
-      "execution_route": "vm-state-or-control-event"
+      "execution_route": "vm-state-or-control-event",
+      "last_review_batch": 158
     },
     {
       "key": "MAPW_LIVE:0x00",
@@ -7283,7 +7586,7 @@
         "native_table_file_offset": "0x4F2B8",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D039",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -7328,7 +7631,7 @@
         "native_table_file_offset": "0x4F2BC",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D044",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -7373,13 +7676,13 @@
         "native_table_file_offset": "0x4F2C0",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D059",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2143,
+          "line": 2292,
           "anchor": "case 2:"
         }
       ],
@@ -7418,13 +7721,13 @@
         "native_table_file_offset": "0x4F2C4",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1DCC7",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2144,
+          "line": 2293,
           "anchor": "case 3:"
         }
       ],
@@ -7477,7 +7780,7 @@
         "native_table_file_offset": "0x4F2C8",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D039",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -7522,7 +7825,7 @@
         "native_table_file_offset": "0x4F2CC",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D072",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -7569,7 +7872,7 @@
         "native_table_file_offset": "0x4F2D0",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D0C9",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -7614,13 +7917,13 @@
         "native_table_file_offset": "0x4F2D4",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D10F",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2145,
+          "line": 2294,
           "anchor": "case 7:"
         }
       ],
@@ -7673,7 +7976,7 @@
         "native_table_file_offset": "0x4F2D8",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D330",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -7718,7 +8021,7 @@
         "native_table_file_offset": "0x4F2DC",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D343",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -7763,13 +8066,13 @@
         "native_table_file_offset": "0x4F2E0",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D37D",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2146,
+          "line": 2295,
           "anchor": "case 10:"
         }
       ],
@@ -7810,23 +8113,23 @@
         "native_table_file_offset": "0x4F2E4",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D3B5",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2147,
+          "line": 2296,
           "anchor": "case 11:"
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 1087,
+          "line": 1140,
           "anchor": "this.scriptPlace(slot,dword(value,high),'live-edit')"
         },
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 581,
+          "line": 621,
           "anchor": "scriptPlace(slot:number,target:number,reason:"
         }
       ],
@@ -7885,13 +8188,13 @@
         "native_table_file_offset": "0x4F2E8",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D9C6",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2148,
+          "line": 2297,
           "anchor": "case 12:"
         }
       ],
@@ -7930,13 +8233,13 @@
         "native_table_file_offset": "0x4F2EC",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D3C7",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2158,
+          "line": 2307,
           "anchor": "case 13:"
         }
       ],
@@ -7984,7 +8287,7 @@
         "native_table_file_offset": "0x4F2F0",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D5D5",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -8029,7 +8332,7 @@
         "native_table_file_offset": "0x4F2F4",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D5E1",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -8074,13 +8377,13 @@
         "native_table_file_offset": "0x4F2F8",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D623",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2159,
+          "line": 2308,
           "anchor": "case 16:"
         }
       ],
@@ -8133,13 +8436,13 @@
         "native_table_file_offset": "0x4F2FC",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D697",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2160,
+          "line": 2309,
           "anchor": "case 17:"
         }
       ],
@@ -8180,13 +8483,13 @@
         "native_table_file_offset": "0x4F300",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D6B6",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2161,
+          "line": 2310,
           "anchor": "case 18:"
         }
       ],
@@ -8228,13 +8531,13 @@
         "native_table_file_offset": "0x4F304",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D6D0",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2172,
+          "line": 2321,
           "anchor": "case 19:"
         }
       ],
@@ -8287,7 +8590,7 @@
         "native_table_file_offset": "0x4F308",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D74E",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -8332,7 +8635,7 @@
         "native_table_file_offset": "0x4F30C",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D75B",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -8377,7 +8680,7 @@
         "native_table_file_offset": "0x4F310",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D768",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -8422,7 +8725,7 @@
         "native_table_file_offset": "0x4F314",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D775",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -8467,7 +8770,7 @@
         "native_table_file_offset": "0x4F318",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D7A4",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -8512,7 +8815,7 @@
         "native_table_file_offset": "0x4F31C",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D7EA",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -8557,13 +8860,13 @@
         "native_table_file_offset": "0x4F320",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D6E0",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2172,
+          "line": 2321,
           "anchor": "case 26:"
         }
       ],
@@ -8616,13 +8919,13 @@
         "native_table_file_offset": "0x4F324",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D824",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2173,
+          "line": 2322,
           "anchor": "case 27:"
         }
       ],
@@ -8661,13 +8964,13 @@
         "native_table_file_offset": "0x4F328",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D847",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2174,
+          "line": 2323,
           "anchor": "case 28:"
         }
       ],
@@ -8715,13 +9018,13 @@
         "native_table_file_offset": "0x4F32C",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D8DF",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2175,
+          "line": 2324,
           "anchor": "case 29:"
         }
       ],
@@ -8762,13 +9065,13 @@
         "native_table_file_offset": "0x4F330",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D904",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2176,
+          "line": 2325,
           "anchor": "case 30:"
         }
       ],
@@ -8809,13 +9112,13 @@
         "native_table_file_offset": "0x4F334",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D935",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2177,
+          "line": 2326,
           "anchor": "case 31:"
         }
       ],
@@ -8856,13 +9159,13 @@
         "native_table_file_offset": "0x4F338",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1D9BA",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
         {
           "path": "src/core/scene/MapwWorldRuntime.ts",
-          "line": 2148,
+          "line": 2297,
           "anchor": "case 32:"
         }
       ],
@@ -8903,7 +9206,7 @@
         "native_table_file_offset": "0x4F33C",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1E900",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -8945,7 +9248,7 @@
         "native_table_file_offset": "0x4F340",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1E909",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -8987,7 +9290,7 @@
         "native_table_file_offset": "0x4F344",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1E916",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -9029,7 +9332,7 @@
         "native_table_file_offset": "0x4F348",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1E933",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -9071,7 +9374,7 @@
         "native_table_file_offset": "0x4F34C",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1E908",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -9114,7 +9417,7 @@
         "native_table_file_offset": "0x4F350",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1E945",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -9156,7 +9459,7 @@
         "native_table_file_offset": "0x4F354",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1E957",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -9198,7 +9501,7 @@
         "native_table_file_offset": "0x4F358",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1E908",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -9241,7 +9544,7 @@
         "native_table_file_offset": "0x4F35C",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1E9A0",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -9283,7 +9586,7 @@
         "native_table_file_offset": "0x4F360",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1E9B1",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -9325,7 +9628,7 @@
         "native_table_file_offset": "0x4F364",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1E9F5",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -9367,7 +9670,7 @@
         "native_table_file_offset": "0x4F368",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1EA3A",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -9409,7 +9712,7 @@
         "native_table_file_offset": "0x4F36C",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1E933",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -9451,7 +9754,7 @@
         "native_table_file_offset": "0x4F370",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1EA53",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -9493,7 +9796,7 @@
         "native_table_file_offset": "0x4F374",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1EA64",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -9535,7 +9838,7 @@
         "native_table_file_offset": "0x4F378",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1EA75",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -9577,7 +9880,7 @@
         "native_table_file_offset": "0x4F37C",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1E908",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -9620,7 +9923,7 @@
         "native_table_file_offset": "0x4F380",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1EABA",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -9663,7 +9966,7 @@
         "native_table_file_offset": "0x4F384",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1EAC7",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -9706,7 +10009,7 @@
         "native_table_file_offset": "0x4F388",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1EAD4",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -9749,7 +10052,7 @@
         "native_table_file_offset": "0x4F38C",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1EAEF",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -9791,7 +10094,7 @@
         "native_table_file_offset": "0x4F390",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1EB01",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -9833,7 +10136,7 @@
         "native_table_file_offset": "0x4F394",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1EB13",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -9875,7 +10178,7 @@
         "native_table_file_offset": "0x4F398",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1EB25",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -9917,7 +10220,7 @@
         "native_table_file_offset": "0x4F39C",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1EB57",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -9959,7 +10262,7 @@
         "native_table_file_offset": "0x4F3A0",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1EBA0",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -10001,7 +10304,7 @@
         "native_table_file_offset": "0x4F3A4",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1E908",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -10044,7 +10347,7 @@
         "native_table_file_offset": "0x4F3A8",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1EBE4",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -10086,7 +10389,7 @@
         "native_table_file_offset": "0x4F3AC",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1E908",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -10129,7 +10432,7 @@
         "native_table_file_offset": "0x4F3B0",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1EABA",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -10172,7 +10475,7 @@
         "native_table_file_offset": "0x4F3B4",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1E908",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -10215,7 +10518,7 @@
         "native_table_file_offset": "0x4F3B8",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1E908",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [
@@ -10258,7 +10561,7 @@
         "native_table_file_offset": "0x4F3BC",
         "native_table_verified": true
       },
-      "function_start": null,
+      "function_start": "0x1E933",
       "function_id": null,
       "audit_status": "partial",
       "current_ts_implementation": [

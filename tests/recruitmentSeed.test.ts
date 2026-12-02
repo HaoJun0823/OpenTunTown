@@ -1,6 +1,7 @@
 import {describe,it,expect} from 'vitest';
 import {SM_BASE,SM_LENGTH} from '../src/core/save/DosSave.js';
 import {readRecruitmentDefaults,projectRecruitmentSeed,readRiceSkillSlots,insertSkillSlot} from '../src/core/battle/RecruitmentSeed.js';
+import {insertGrowthSkillSlot} from '../src/core/battle/SkillSlots.js';
 import type {GrowthCatalog} from '../src/core/battle/GrowthCatalog.js';
 import type {ItemCatalog} from '../src/core/item/ItemCatalog.js';
 function fixture(){
@@ -59,5 +60,18 @@ describe('Confirmed Rice skill storage',()=>{
     expect(()=>insertSkillSlot([7,8],9)).toThrow();expect(()=>insertSkillSlot([0],6)).toThrow();
     expect(()=>insertSkillSlot([],9)).toThrow();expect(()=>insertSkillSlot([0,-1],9)).toThrow();
     expect(()=>insertSkillSlot(Array(65).fill(0),9)).toThrow();
+  });
+});
+
+describe('Original growth-row skill writes',()=>{
+  it('writes zero into the first 0/6 slot without weakening explicit acquisition',()=>{
+    const base=[8,6,0,9];
+    expect(insertGrowthSkillSlot(base,0)).toEqual([8,0,0,9]);
+    expect(base).toEqual([8,6,0,9]);
+    expect(insertGrowthSkillSlot([8,0,6],0)).toEqual([8,0,6]);
+    expect(insertGrowthSkillSlot([8,0,6],11)).toEqual([8,11,6]);
+    expect(()=>insertGrowthSkillSlot([8,9],0)).toThrow();
+    expect(()=>insertGrowthSkillSlot([6],6)).toThrow();
+    expect(()=>insertSkillSlot([6],0)).toThrow();
   });
 });

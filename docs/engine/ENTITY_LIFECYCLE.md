@@ -159,3 +159,101 @@ ORC108技能/RNG组合，22组分配25效果全释放，
 完整普通phase5、HP显示/死亡/复活、并发调度、
 满槽/占地/终局等仍待迁移；未重跑自然及浏览器。
 详见 MIGRATION-128.md。
+
+
+## Batch 149
+
+原CEF9 live dword与packed type分离，混合map/combat物理ID owner、绝对52/53共享路径及34998内层GF/MAPW帧。真实ORC9初始战斗诊断种子下两组完整原回调各123命令、68内帧、4对话、@@及原寄存器恢复通过；显式outer/EBX/8B2A seed，非自然正计数战斗。937核心、1174依赖零违规；47固定、145存档、146媒体回归通过。184P/1D不变，真实70正式入口仍blocked；后续接通实际外层调度、冻结、回调与结算。详见 [MIGRATION-149](../MIGRATION-149.md)。
+
+
+## Batch 150
+
+30153/1F3CC证实常规已置flag56非模态尾部继承EBX=4(物理槽1)。显式开发诊断接入已提交serial-host idle scan；真实ORC9缩短计数两组各3主扫描/68内帧/4对话/123角色命令，@@同步数值/背包，继续2原动作至败北，原47/25及返回脚本@@提交。完整600种子32扫描早败(568剩余)，78动作continuation不减timer，失效8B2A到期明确停止。941核心、1187依赖零违规，47固定/145/146/149回归通过。正式正计数70 guard保留，184P/1D不变。需继续真实并发外层、8B2A、教程与模态/延期/胜利。详见 [MIGRATION-150](../MIGRATION-150.md)。
+
+
+## Batch 151
+
+实际主扫描锁存8B2A及passive phase5 GF所有权；完整原600计数在高HP诊断serial host达到599扫描，12敌方动作/939continuations，68内帧/123命令/4对话正常@@，实际phase5 timer保留并继续到609扫描。944核心，1190依赖零违规。正式70 guard保留，184P/1D不变；非DOS并发、非自然通关。详见 [MIGRATION-151](../MIGRATION-151.md)。
+
+
+## Batch 151
+
+完整600计数诊断以显式HP4000/flag56/初始寄存器、原资源实际599主扫描+12动作(939 continuations)触发。31CC0证据由真实phase5槽123/offset492恢复，非猜串行动作最后slot。嵌套68帧/123命令/4对话及@@发布，原持续效果保留elapsed203/scans413，返回同一战斗至609扫描/scans423。944核心、1190依赖零违规，Batch150及145回归通过。正式70仍guard，184P/1D不变；非自然主线/DOS完整并发/胜利。详见 [MIGRATION-151](../MIGRATION-151.md)。
+
+
+## Batch 152
+
+首战原flag56/0205（CHNA5/17）教程进入正常播放器：两页原字库panel、14/41等待、0F draw-only、@@发布flag，战斗数值/GF/RNG暂停。两实际固定battle完整教程/败北提交及已置旗跳过。20C66去掉错误bit0准入，修复连续4A加载bank后51阻塞。949核心/1195依赖零违规/47固定/151完整计数回归通过。正式70 guard保留；184P/1D不变。详见 [MIGRATION-152](../MIGRATION-152.md)。
+
+
+## Batch 153
+
+正计数70进入正常串行播放器，首教程/原600计数/嵌套对话与68内帧/@@/原战果接续；未知寄存器保留opaque，实际main-scan与serial-host投影明确区分。原solo种子32扫描败北提交；HP4000/attack201诊断队伍1303扫描/23动作实际胜利并提交。353D1 FALL敌方phase11群体恢复真实通过。951核心、1195依赖零违规、47固定、151/152回归；185P/0D，不是完整率，原并发/modal/延期与自然主线仍未验收。详见 [MIGRATION-153](../MIGRATION-153.md)。
+
+
+## Batch 154
+
+真实首胜checkpoint继续东行，经201原197的471电影帧/原TS511和完整演出正常@@；修复脚本独立主角GF双零footprint及原连续dword field碰撞/区域边界。自然新增124操作/104 field frame/21提交脚本，任务63/flag504，511(11,22)，1637稳定checkpoint精确往返；原队伍属性/经验/库存/钱继承，原时钟各恢复1HP。954核心/1198依赖零违规/47固定/145存档回归。185P/0D仍非严格完成率。详见 [MIGRATION-154](../MIGRATION-154.md)。
+
+
+## Batch 155
+
+正式field PDA/装备owner，原46/53/54教程、12组开发/制造历史、原费用/材料/装备属性及v1可选development bank。自然基地合法制造11绷带，511→481→479→477→202实际ORC14双幸存胜利56动作/3062扫描/7治疗，研究bank继承；后续实际进入ORC13，未到247。955核心/1203依赖零违规/47固定/145存档及Chromium实际PDA通过。185P/0D不变；原DOS菜单、组合/野外消耗品、自然通关仍待完成。详见 [MIGRATION-155](../MIGRATION-155.md)。
+
+
+## Batch 156
+
+真实Batch155战后存档西行，经原903/ORC13双幸存胜利（70动作/3457扫描），继续原247完整演出/ORC2（54动作/3471扫描）实际胜利并提交506，202(56,24)/2068frame。通用修复身份绑定的演出type2随行参战及真实动作2→0返回，其他类型显式保护。原PDA合法补给、成长及研究bank继承。956核心/1203依赖零违规；185P/0D仍非完整率。详见 [MIGRATION-156](../MIGRATION-156.md)。
+
+
+## Batch 157 — Alpha收敛优先级
+
+实际重跑415固定shared（344@@/48 battle/21 stop/2 budget）及621 header（322 field/1 battle/3 stop/295 N/A）；不以其比例作为游戏完成率。原25131 flag50/25180 flag49及真实ref0201、原配方首匹配和等级门槛/库存交换接入正式PDA组合。519可选无序对双序原数据全验证，诊断fixture非自然剧情；957核心/1204依赖零违规/47固定战斗/145 checkpoint。自然基线仍156。五个Alpha功能包优先，精确DOS差分后置，按公共根因合并而非逐剧情/逐指令重复开发。详见 [MIGRATION-157](../MIGRATION-157.md)。
+
+
+## Batch 158
+
+原49/5F自动sample与movie解耦；原固定23非正常样本集中重跑7正常@@/14 scratch stop/2 budget，4真实音效修复、3旧测试媒体owner补全；不与历史415直接混算。55原电影18604帧全部解码，988/989原1403各150帧及TS990正常提交。958核心/1204依赖零违规/47固定/145存档。自然基线156，185P/0D不变，保留未知raw origin保护。详见 [MIGRATION-158](../MIGRATION-158.md)。
+
+
+## Batch 159
+
+上一批14个slot190停止样本经真实原43招募参数、实际MAPA演员和正常activateParty构造独立队伍上下文后，10@@/4合法战斗；ORC7胜/ORC53败均完成原返回提交。原lookup/path保护不变；无自然历史承诺，部分招募参数与演员取自不同房间。不将旧空队伍样本的停止算成待实现指令。详见 [MIGRATION-159](../MIGRATION-159.md)。
+
+
+## Batch 160
+
+自然首战至247全部重放；原236/七次捕捉/237铁丝/248/250正常提交。12BB5 EB19与12A36 ABC1字幕owner分离，保留独立主角与临时slot4不同所有权，原地图预扫描miss仅不画；实际2982frame/524，493对话199，961核心。详见 [MIGRATION-160](../MIGRATION-160.md)。
+
+
+## Batch 161
+
+原终止portal与同一bit28后续源事件解耦：152DB仅镜头/脚本续扫描，15355..1548C终止。实际自然radio→原199改装→正常装备→返回202/247再战胜利，517及476原ID10/type16/ref196提交；5345frame、双Lv5，962核心。详见 [MIGRATION-161](../MIGRATION-161.md)。
+
+## Batch162 — 结果阶段的敌方演员
+
+2FA10结果返回与2FAE9/34587地图恢复之间仍允许原绝对52/53及21；已结算native bank拥有1C/56、路径和0F结果视图。不得伪造freeze、额外主扫描、剧情结果；仅resident敌方phase0且共享pool。实际ORC4后19个结果draw，复验checkpoint字节相同。逆换队伍槽全演出、其它actor/phase仍有界。详见 [迁移记录](../MIGRATION-162.md)。
+
+## Batch163 — 动态事件位与动作内MAPW
+
+bit28格可由动态实体标记，152E3允许区域表零匹配，不能将其等同未知匹配操作。普通动作global-frame由同一script全局列seed MAPW并按顺序返回旗标变量；数值RNG owner不变。物理、phase11、phase15及携带回程共享；真实田野路三战6次记录的实际旗标变化。完整原并发仍未验收。详见 [迁移记录](../MIGRATION-163.md)。
+
+## Batch164 — 独立玩家与随行加载
+
+地图8000位只改变跟随槽type3/17；独立主角由1480C..14853初始化并独立绘制。特殊GF>23的探索输入遵循22740与226F0原分支，仍检查几何与owner。详见 [迁移记录](../MIGRATION-164.md)。
+
+## Batch166 — 结果绘制无需先移动
+
+完成native结果bank可在首个0F yield前进入既有结果owner，保持2FA8B..2FAA8清理与1F4E0 draw-only，不追加主扫描。真实ORC22首个结果画面可绘且结算正常。详见 [迁移记录](../MIGRATION-166.md)。
+
+
+### Batch 167
+TS恢复及成长零项已接入；原63战果恢复成功，败北@@提交，胜利后原50883路径仍需正确前置演员上下文。原62的F6地图特效及action62/84080000尚未迁移。参见 `docs/MIGRATION-167.md` 与机器报告。自然通关验收未提升。
+
+
+### Batch 168
+F6/F5地图tint owner、原敌方phase15物理普通攻击、先放置后GF新几何检查。原291招募四伙伴并诊断加载893，CHNA15/48291完整前奏→ORC62→ORC63→55176/6E连续通过，3535电影帧，存档往返。诊断属性增强，不冒充自然通关。参见 `docs/MIGRATION-168.md` 与机器报告。下一阶段集中自然主线集成。
+
+## Batch 172
+
+原region root @15320 设置2317=31C（slot199）；CHNA0A @1F380..1F3A7 只写其conversation dword。独立regionConversation保留至room transfer及checkpoint；不写follower0、不冒充slot190 lookup scratch。真实region322写324后完成，306/ORC6胜利及最终存档仍保留324。其他未知current selectors继续保护。见 [MIGRATION-172](../MIGRATION-172.md)。

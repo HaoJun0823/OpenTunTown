@@ -4,8 +4,20 @@ import {exchangeInventory,validateInventory,type ItemStack} from './InventoryExc
 
 export interface DevelopmentState {version:1;groups:{stage:number;progress:number}[];produced:number[];repeats?:{row:number;count:number}[]}
 export interface DevelopmentProduct {row:number;group:number;stage:number;id:number;name:string;priceRaw:number;price:number;materials:ItemStack[]}
+// Modern cumulative audit metadata, independent of the native per-stack 99 cap.
+const MAX_REPEAT_HISTORY=0xffffffff;
 const int=(v:number,min:number,max:number)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
 export function newDevelopment():DevelopmentState{return {version:1,groups:Array.from({length:12},()=>({stage:0,progress:0})),produced:[]};}
+/** Initialized original 6E111 (12 stage/progress dwords) and
+ * 6E0F5 (216 MSB-first production bits, @2788D). An older engine
+ * checkpoint with no development extension uses this pristine bank,
+ * never an invented already-researched product. */
+export function readInitialDevelopment(exe:Uint8Array):DevelopmentState{
+ const a=readOriginalLeData(exe,0x6e111,48),b=readOriginalLeData(exe,0x6e0f5,28);
+ const av=new DataView(a.buffer),bv=new DataView(b.buffer);
+ return {version:1,groups:Array.from({length:12},(_,i)=>{const v=av.getUint32(i*4,true);return {stage:v>>>16,progress:v&65535};}),
+   produced:Array.from({length:216},(_,i)=>i).filter(i=>!!(bv.getUint32((i>>>5)*4,true)&(0x80000000>>>(i&31))))};
+}
 /** Original 53146 threshold table and 5340E product rows. 27162 reads
  * thresholds; 26E47 enumerates up to the confirmed stage; 277B5 reads
  * the first matching product and its material stream. */
@@ -40,7 +52,7 @@ export class PdaDevelopmentCatalog{
       state.produced.some((r,i)=>!int(r,0,215)||(i>0&&r<=state.produced[i-1])))throw new Error('Invalid development state');
    state.groups.forEach((g,i)=>{if(!g||!int(g.stage,0,6)||!int(g.progress,0,g.stage===6?0:this.costs[i][g.stage]-1))throw new Error('Invalid development progress');});
    if(state.repeats!==undefined&&(!Array.isArray(state.repeats)||!state.repeats.length||
-     state.repeats.some((r,i)=>!r||!state.produced.includes(r.row)||!int(r.count,1,99)||
+     state.repeats.some((r,i)=>!r||!state.produced.includes(r.row)||!int(r.count,1,MAX_REPEAT_HISTORY)||
        i>0&&r.row<=state.repeats![i-1].row)))throw new Error('Invalid repeat production history');
    for(const row of state.produced){const p=this.product(row);if(p.stage>state.groups[p.group].stage)throw new Error('Product not researched');}
  }
@@ -83,7 +95,7 @@ export class PdaDevelopmentCatalog{
        if(balance<q.price||(bag.find(x=>x.id===q.product.id)?.count??0)>=99)throw new Error('Repeat production balance or inventory cap');
        const next=exchangeInventory(bag,0,q.product.id);if(!next)throw new Error('Repeat insertion failed');
        const repeats=development.repeats??(development.repeats=[]),prior=repeats.find(r=>r.row===row);
-       if(prior){if(prior.count>=99)throw new Error('Repeat production history cap');prior.count++;}
+       if(prior){if(prior.count>=MAX_REPEAT_HISTORY)throw new Error('Repeat production audit counter overflow');prior.count++;}
        else {repeats.push({row,count:1});repeats.sort((a,b)=>a.row-b.row);}
        bag=next;balance-=q.price;
      }

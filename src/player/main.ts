@@ -1,3 +1,4 @@
+import {projectMoviePortrait} from '../core/graphics/ScreenText.js';
 import {OriginalGameResources,type OriginalGameSession} from '../core/scene/OriginalGame.js';
 import {renderOriginalGameFrame,renderOriginalBattleFrame} from '../core/scene/OriginalGameFrame.js';
 import {readInstallZip} from '../core/resource/InstallZip.js';
@@ -11,7 +12,7 @@ import {OriginalAudioPlayer} from './OriginalAudioPlayer.js';
 import type {OriginalBattleVisualFrame} from '../core/battle/OriginalBattleView.js';
 import {animationAudioCue} from '../core/scene/OriginalAudio.js';
 
-const BUILD=146;
+const BUILD=169;
 const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const canvas=get<HTMLCanvasElement>('screen'),ctx=canvas.getContext('2d')!;
 const overlay=get('screen-dialogue'),actions=get('actions'),dialogue=get('dialogue'),board=get('battle-board'),
@@ -161,8 +162,9 @@ function showTitle(){
 function drawMovieDialogue(e:Extract<NonNullable<OriginalGameSession['event']>,{kind:'dialogue'}>){
  const pos=e.instruction.screenPosition;if(!pos)return;
  const width=Math.min(320,e.instruction.width*16),height=Math.min(200,e.instruction.lines*16);
- overlay.className='movie-text';overlay.style.left=(Math.max(0,Math.min(320-width,pos.x-width/2))/320*100)+'%';
- overlay.style.top=(Math.max(0,Math.min(200-height,pos.y))/200*100)+'%';
+ const portrait=e.instruction.opcode===0x4f&&e.instruction.portraitWords.length?projectMoviePortrait(e.instruction):undefined;
+ overlay.className='movie-text';overlay.style.left=(Math.max(0,Math.min(320-width,portrait?.textX??pos.x-width/2))/320*100)+'%';
+ overlay.style.top=(Math.max(0,Math.min(200-height,portrait?.textY??pos.y))/200*100)+'%';
  overlay.style.maxWidth=(width/320*100)+'%';overlay.style.width=(width/320*100)+'%';
  overlay.style.height=(height/200*100)+'%';overlay.textContent=e.text;overlay.hidden=false;
  // The original text uses a fixed glyph box. Keep an accessible
@@ -226,8 +228,8 @@ function render(){
  syncHitDisplay();
  saveProgress.disabled=!session.checkpointAvailable||!!failed||!!battlePlayback.length;
  loadProgress.disabled=!resources;
- const s=session.displayWorld,e=session.event,layers=session.screenText,view=shownBattleFrame??session.battle?.battleVisualFrame;
- const frame=view?renderOriginalBattleFrame(resources,s,view):renderOriginalGameFrame(resources,s,session.movieFrame,layers);
+ const s=session.displayWorld,e=session.event,layers=session.screenText,view=shownBattleFrame??session.battle?.battleVisualFrame??session.resultBattleFrame;
+ const frame=view?renderOriginalBattleFrame(resources,s,view,layers):renderOriginalGameFrame(resources,s,session.movieFrame,layers,true,session.scrollFrame,e?.kind==='dialogue'?e.instruction:undefined);
  get('player').dataset.renderMode=frame.mode;
  get('player').dataset.playback=session.battle?.actionRunning?'continuation':battlePlayback.length?'action':'idle';
  ctx.putImageData(new ImageData(new Uint8ClampedArray(frame.rgba),320,200),0,0);
@@ -236,6 +238,7 @@ function render(){
    '场景 '+s.entryId+' · '+s.world.entry(s.entryId).name,'时间 '+c.hour+':'+String(c.minute).padStart(2,'0'),
    'HP '+p.hp+'/'+p.maxHp+' · MP '+p.mp+'/'+p.maxMp+' · 金钱 '+session.displayScript.money,
    '已提交脚本 '+session.completedScripts.length+' · 普通帧 '+session.frameCount];
+ if(frame.mode==='scroll'&&frame.unknownPixels)message.push('滚动画面预览：'+frame.unknownPixels+' 个原缓冲区像素未确定');
  if(frame.mode==='battle'){
    message.push('原索引色绘制 '+JSON.stringify(frame.rasterModes)+' · 查表像素 '+frame.mappedPixels+' · 数字图元 '+frame.hitGlyphs+' · 血条图元 '+frame.barGlyphs+' · 状态图元 '+frame.statusGlyphs);
    for(const reason of frame.partial)message.push('绘制预览缺口：'+reason);
@@ -251,7 +254,7 @@ function render(){
  get('pause').textContent=paused?'继续游戏':'暂停';
  get('speed').textContent='加速演出：'+(fast?'开':'关');
  get('help').hidden=session.phase==='menu';
- get('field-controls').hidden=session.phase!=='field'||manual||!!failed;
+ get('field-controls').hidden=session.phase!=='field'||manual||!!failed||session.fieldItemMenuOpen;
  setDialogue();board.hidden=true;
  if(session.phase!=='menu'){overlay.hidden=true;titleKey='';}
  if(session.phase==='stopped'||failed){
@@ -268,11 +271,62 @@ function render(){
      else setDialogue('选择「'+session!.titleMenu!.labels[0]+'」开始新游戏。继续旅程暂未开放。');
    });
    if(!manual)setDialogue('选择「'+session.titleMenu!.labels[0]+'」开始新游戏。继续旅程暂未开放。');
+ }else if(session.phase==='field'&&session.fieldItemMenu){
+   const menu=session.fieldItemMenu;
+   message.push('PDA · 现代操作面板（原数值规则） · '+menu.creativePoints+' 创意点 · '+menu.money+' 元');
+   setDialogue(menu.inventory.length?'背包：'+menu.inventory.map(s=>s.name+' ×'+s.count).join('、'):'背包为空');
+   updateActions('field-items:'+JSON.stringify(menu),()=>{
+     const button=(label:string,fn:()=>void,disabled=false)=>actionButton(label,fn,false,disabled);
+     button('返回地图',()=>session!.closeFieldItems());
+     button('装备',()=>session!.selectFieldItemMode('equipment'),menu.mode==='equipment'||!menu.modes.includes('equipment'));
+     button('开发',()=>session!.selectFieldItemMode('development'),menu.mode==='development'||!menu.modes.includes('development'));
+     button('制造',()=>session!.selectFieldItemMode('manufacture'),menu.mode==='manufacture'||!menu.modes.includes('manufacture'));
+     button('组合',()=>session!.selectFieldItemMode('combination'),menu.mode==='combination'||!menu.modes.includes('combination'));
+     if(menu.mode==='development'){
+       menu.state.groups.forEach((g,i)=>{
+         const cost=g.stage<6?menu.thresholds[i][g.stage]-g.progress:0;
+         button('研究 '+(i+1)+' · 阶段 '+g.stage+(cost?' · 尚需 '+cost:' · 完成'),
+           ()=>session!.allocateDevelopment(i,1),!cost||menu.creativePoints<1);
+       });
+     }else if(menu.mode==='manufacture'){
+       for(const q of menu.products){
+         const ready=q.price<=menu.money&&q.materials.every(m=>(menu.inventory.find(s=>s.id===m.id)?.count??0)>=m.count)&&
+           (menu.inventory.find(s=>s.id===q.product.id)?.count??0)<99;
+         const mats=q.materials.map(m=>resources!.battleResources.items.definition(m.id).name+' ×'+m.count).join('、');
+         button(q.product.name+' · '+q.price+' 元'+(mats?' · '+mats:''),()=>session!.manufactureDevelopment(q.product.row),!ready);
+         if(q.repeated&&q.price===0)button(q.product.name+' ×5 · 免费补充',()=>session!.manufactureDevelopment(q.product.row,5),
+           (menu.inventory.find(s=>s.id===q.product.id)?.count??0)>94);
+       }
+     }else if(menu.mode==='combination'){
+       if(!menu.combinations.length){
+         const line=document.createElement('small');line.textContent='当前背包中没有可组合的材料对。';actions.append(line);
+       }
+       for(const r of menu.combinations){
+         const label=r.firstName+' + '+r.secondName+' → '+r.resultName+
+           (r.requiredLevel>menu.leadLevel?' · 需要等级 '+r.requiredLevel:'');
+         button(label,()=>session!.combineFieldItems(r.first,r.second),r.requiredLevel>menu.leadLevel);
+       }
+     }else{
+       for(const a of menu.party){
+         const label=a.slot===4?'乐乐':'队员 '+(a.slot+1)+' / ID '+a.id;
+         const line=document.createElement('small');
+         line.textContent=label+' · 攻/防/速 '+a.calculated.join('/')+' · HP '+a.hp+'/'+a.maxHp;
+         actions.append(line);
+         a.candidates.forEach((cs,i)=>{
+           const slotLabel=['武器','衣服','配件1','配件2'][i];
+           const row=document.createElement('small');row.textContent=slotLabel+'：'+a.equipment[i].name;actions.append(row);
+           for(const c of cs)button(label+' · '+slotLabel+' · '+(c.id===6?'卸下':c.name),
+             ()=>session!.equipFieldItem(a.slot,i,c.id),a.equipment[i].id===c.id);
+         });
+       }
+     }
+   });
  }else if(session.phase==='field'){
    message.push('左键交谈，空格面向交谈，右键单轴移动。');
    const hit=session.events.find(e=>e.kind==='region-contact');
    if(hit?.kind==='region-contact')message.push('原区域 '+hit.scene+' / '+hit.region.index+' · '+hit.region.action.kind);
-   updateActions('field:'+manual,()=>{
+   updateActions('field:'+manual+':'+session!.fieldItemsAvailable,()=>{
+     if(session!.fieldItemsAvailable)actionButton('装备 / PDA',()=>{clearHeld();session!.openFieldItems();},true);
      if(manual){
        actionButton('更新一帧',()=>session!.tick());
        actionButton('面向交谈',()=>session!.talk());
@@ -299,7 +353,7 @@ function render(){
  }else if(e?.kind==='wait'){
    const confirmPanel=!!e.inputInterruptible;
    const panel=layers.some(l=>l.panel);
-   message.push(e.demo?'原版展示图 '+(e.demo.index+1)+' / '+e.demo.count+' · '+e.ticks+' 原计时单位':e.requiresWorldUpdate?'原脚本地图更新':'原计时等待 '+e.ticks+'（逻辑预览节拍）');
+   message.push(e.demo?'原版展示图 '+(e.demo.index+1)+' / '+e.demo.count+' · '+e.ticks+' 原计时单位':e.frame==='present'?'原索引画面刷新':e.requiresWorldUpdate?'原脚本地图更新':'原计时等待 '+e.ticks+'（逻辑预览节拍）');
    if(confirmPanel)previewAuto=false;
    updateActions('wait:'+manual+':'+confirmPanel+':'+previewAuto,()=>{
      if(confirmPanel)actionButton(panel?'确认面板':'继续',()=>session!.advance(),true);
@@ -307,17 +361,25 @@ function render(){
        actionButton(previewAuto?'暂停自动更新':'连续更新（预览）',()=>{previewAuto=!previewAuto;});}
    });
    if(!manual)setDialogue(confirmPanel?(panel?'阅读完毕后按 Enter 或确认继续。':'按 Enter 或点击继续。'):'剧情进行中'+(paused?' · 已暂停':'…'));
+ }else if(e?.kind==='battle-action'&&session.battle?.timedCallbackEvent){
+   message.push('原战斗内剧情帧 · 外层战斗暂停');
+   setDialogue('战斗剧情演出…');
+   updateActions('timed-frame:'+manual+':'+previewAuto,()=>{
+     if(manual){actionButton('下一剧情帧',()=>session!.advance(),true);
+       actionButton(previewAuto?'暂停自动更新':'连续演出',()=>{previewAuto=!previewAuto;});}
+   });
  }else if(e?.kind==='choice'){
    previewAuto=false;setDialogue('请选择');
    updateActions('choice:'+JSON.stringify(e.options),()=>e.options.forEach((o,i)=>actionButton(o.label,()=>session!.advance(i),i===0)));
  }else if(e?.kind==='battle'){
    const b=session.battle;
    message.push('原战斗 '+e.encounterId+' · 原资源战斗画面预览');
+   if(b?.timedBattleStatus)message.push('原剧情计数 '+b.timedBattleStatus.state.counter+' · 串行战斗时钟');
    if(!b){
      setDialogue('准备进入战斗…');
      updateActions('battle-entry:'+manual,()=>{
        actionButton(manual?'进入原动作战斗（连续GF）':'进入战斗',()=>session!.beginBattle().enableNativeFrames(true),true);
-       if(manual)actionButton('进入战斗（数值兼容）',()=>{session!.beginBattle();});
+       if(manual&&!e.interlude?.counter)actionButton('进入战斗（数值兼容）',()=>{session!.beginBattle();});
      });
    }else{
      const v=b.snapshot,roster=[...v.party,...v.enemies];
@@ -601,7 +663,7 @@ function nativePointer(e:MouseEvent){
    y:Math.max(0,Math.min(199,Math.floor((e.clientY-r.top)*200/r.height)))};
 }
 canvas.addEventListener('pointerdown',e=>{
- if(!session||session.phase==='stopped'||busy||paused||failed)return;
+ if(!session||session.phase==='stopped'||busy||paused||failed||session.fieldItemMenuOpen&&session.phase==='field')return;
  canvasPointerHeld=true;session.sampleMouseButtons(e.buttons&7);
 });
 window.addEventListener('pointermove',e=>{
@@ -622,7 +684,8 @@ function advanceInput(){
  }
  return false;
 }
-function canInput(){return !!session&&!busy&&!failed&&!battlePlayback.length&&!session.battle?.actionRunning&&(!paused||manual);}
+function canInput(){return !!session&&!busy&&!failed&&!battlePlayback.length&&!session.battle?.actionRunning&&
+  !(session.fieldItemMenuOpen&&session.phase==='field')&&(!paused||manual);}
 canvas.addEventListener('click',e=>{
  if(!canInput())return;
  const {x,y}=nativePointer(e);
@@ -686,6 +749,7 @@ const directions:Record<string,PathDirection>={ArrowUp:0,ArrowDown:2,ArrowLeft:4
 window.addEventListener('keydown',e=>{
  if(!session||busy||e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.key==='Escape'){
+   if(session.fieldItemMenu&&session.phase==='field'){e.preventDefault();perform('关闭PDA',()=>session!.closeFieldItems());return;}
    if(canInput()&&(session.battle?.commandMenuSnapshot||session.battle?.selectedCommand)){
      e.preventDefault();perform('取消原菜单',()=>{
        const b=session!.battle!;
@@ -737,7 +801,7 @@ function autoStep(){
  if(manual&&!previewAuto){if(menuChanged)render();return;}
  const e=session.event;
  if(session.phase==='field'){
-   previewAuto=false;if(manual)return;
+   previewAuto=false;if(manual||session.fieldItemMenuOpen)return;
    const dir=Array.from(heldKeys.values()).at(-1);
    const before=dir===undefined?undefined:position();
    session.tick(dir);audio.dispatch(session.drainAudio());
@@ -748,10 +812,15 @@ function autoStep(){
    for(let i=0;i<count;i++){
      const q=session.event;
      if(atPhase('menu','stopped')||!(q?.kind==='movie'||q?.kind==='map-image'||q?.kind==='wait'&&!q.inputInterruptible))break;
-     if(q.kind==='wait'&&q.demo){
+     if(q.kind==='wait'&&(q.demo||(session.battle?.battlePresentationEvent||session.fieldItemTutorialActive)&&q.ticks>0)){
        if(demoWaitEvent!==q){demoWaitEvent=q;demoWaitSteps=0;}
        if(!fast&&++demoWaitSteps<Math.ceil(q.ticks/512*500/60))break;
      }
+     session.advance();audio.dispatch(session.drainAudio());
+     const next=session.event;if(next?.kind==='wait'&&next.frame==='present')break;
+   }
+ }else if(e?.kind==='battle-action'&&session.battle?.timedCallbackEvent){
+   for(let i=0;i<(fast?8:1)&&session.event?.kind==='battle-action';i++){
      session.advance();audio.dispatch(session.drainAudio());
    }
  }else if(e?.kind==='battle'&&!manual){

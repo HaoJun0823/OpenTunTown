@@ -1,3 +1,9 @@
+import {PdaCombinationCatalog} from '../item/PdaCombination.js';
+import {PdaDevelopmentCatalog,readInitialDevelopment,type DevelopmentState} from '../item/PdaDevelopment.js';
+import {equipmentCandidates,projectEquipmentExchange} from '../item/EquipmentExchange.js';
+import {OriginalBattlePresentation} from '../battle/OriginalBattlePresentation.js';
+import type {StatTriplet} from '../item/ItemCatalog.js';
+import {composeOriginalFieldFrame} from './OriginalGameFrame.js';
 import {SceneCatalog,offsetToTile} from './SceneCatalog.js';
 import type {SceneEntry} from './SceneCatalog.js';
 import {SceneWorld} from './SceneWorld.js';
@@ -72,6 +78,14 @@ export class OriginalGameResources{
   private readonly frameCache=new Map<string,IndexedFrame>();
   private readonly files:ReadonlyMap<string,Uint8Array>;
   private checkpointIdentity?:string;
+  private developmentCache?:PdaDevelopmentCatalog;
+  private combinationCache?:PdaCombinationCatalog;
+  get combinationCatalog(){return this.combinationCache??=new PdaCombinationCatalog(this.require('MAPZ.EXE'),this.battleResources.items);}
+  get developmentCatalog(){return this.developmentCache??=new PdaDevelopmentCatalog(this.require('TUNTOWN.EXE'),this.battleResources.items);}
+  initialDevelopment(){
+    const state=readInitialDevelopment(this.require('TUNTOWN.EXE'));
+    this.developmentCatalog.validate(state);return state;
+  }
   constructor(files:ReadonlyMap<string,Uint8Array>){
     this.files=new Map(files);
     const exe=this.require('TUNTOWN.EXE'),mapz=this.require('MAPZ.EXE'),orc=this.require('ORC.EXE');
@@ -191,8 +205,11 @@ export class OriginalGameResources{
       controls:{control:i.clock.control},elapsedSubtick:i.clock.elapsedSubtick,worldSubtick:i.clock.subtick,
       presentation:{defaultFrameDelay:i.delay,frameDelay:i.delay,fadeStep:4,cursorGuard:false,
         cursorEnabled:true,hudSuppressed:false,paletteCurrent:i.tone.slice()}});
-    const script={...i.script,audio:{current:[...entry.musicIds,...entry.musicParameters]}};
-    return {world,script};
+    // Fresh map activation has the same @14FA4 restore bank as
+    // a normal portal, before any CHNA 2A is executed.
+    const current=[...entry.musicIds,...entry.musicParameters];
+    const script={...i.script,audio:{current,saved:current.slice()}};
+    return {world:{...world,chnaAudio:structuredClone(script.audio)},script};
   }
   get engineCheckpointIdentity(){return this.checkpointIdentity??=engineResourceIdentity(this.files);}
   restoreCheckpoint(text:string,captureAudio=false){
@@ -203,11 +220,15 @@ export class OriginalGameResources{
   diagnosticRoom(entryId:number,captureAudio=false){return new OriginalGameSession(this,'diagnostic',entryId,captureAudio);}
 }
 export type OriginalGamePhase='boot'|'menu'|'field'|'script'|'stopped';
+export type OriginalFieldItemMode='equipment'|'development'|'manufacture'|'combination';
 /** The host owns input, one suspended original transaction, and
  * its numeric battle. All commits are through the same shared VM. */
 export class OriginalGameSession{
   private state:MapwWorldState;
   private script:ScriptState;
+  private development?:DevelopmentState;
+  private itemMode?:OriginalFieldItemMode;
+  private itemTutorial?:{owner:OriginalBattlePresentation;reference:number;flag:number};
   private chna?:ChnaWorldSession;
   private combat?:ChnaBattleSession;
   private cursor?:{entry:number;next:number;beforeSweep?:true};
@@ -227,6 +248,7 @@ export class OriginalGameSession{
   constructor(readonly resources:OriginalGameResources,readonly mode:'boot'|'diagnostic',entryId:number,private readonly captureAudio=false,restored?:EngineCheckpointState){
     if(restored){
       this.state=restored.world;this.script=restored.script;this.done=restored.completed;this.frames=restored.frames;
+      this.development=restored.development?structuredClone(restored.development):undefined;
       this.phaseValue='field';this.bootIndex=4;this.startingNewGame=mode==='boot';
       if(captureAudio&&this.script.audio)this.audioQueue.push({kind:'configure',words:this.script.audio.current.slice()});
       return;
@@ -310,7 +332,120 @@ export class OriginalGameSession{
   get phase(){return this.phaseValue;}
   /** The player may send an interaction only after the suspended
    * remainder of a field scan has been completed. */
-  get fieldInputReady(){return this.phaseValue==='field'&&!this.cursor;}
+  get fieldInputReady(){return this.phaseValue==='field'&&!this.cursor&&!this.itemMode;}
+  /** Bounded modern field menu after the original flag50/52
+   * unlock. The original menus have separate input/animation clocks.
+   * This owner pauses all ordinary field input and commits only the
+   * already migrated numeric operations. No fabricated DOS menu state. */
+  private fieldItemUnlocked(mode:OriginalFieldItemMode){
+    // 25131 tests flag50 before the original combination panel.
+    // Keep the existing bounded equipment/development group at 52.
+    if(mode==='combination')return this.script.flags.includes(50);
+    if(!this.script.flags.includes(52))return false;
+    if(mode==='manufacture')return this.script.flags.includes(53)&&
+      this.resources.developmentCatalog.unlocked(this.development??this.resources.initialDevelopment()).length>0;
+    return mode==='equipment'||mode==='development';
+  }
+  get fieldItemModes():OriginalFieldItemMode[]{
+    return (['equipment','development','manufacture','combination'] as const).filter(m=>this.fieldItemUnlocked(m));
+  }
+  get fieldItemsAvailable(){return this.checkpointAvailable&&this.fieldItemModes.length>0;}
+  get fieldItemMenuOpen(){return !!this.itemMode;}
+  get fieldItemTutorialActive(){return !!this.itemTutorial;}
+  get fieldItemMenu(){
+    if(!this.itemMode||this.phaseValue!=='field')return undefined;
+    const catalog=this.resources.developmentCatalog,items=this.resources.battleResources.items,
+      state=structuredClone(this.development??this.resources.initialDevelopment()),party=this.state.chnaParty!;
+    const counts=new Map(this.script.inventory.map(s=>[s.id,s.count]));
+    // UI projection only: list matching pairs that can be selected
+    // from the current bag. Match order and eligibility stay in the
+    // native recipe catalog; no game-specific recipe whitelist.
+    const combinations=this.itemMode==='combination'?this.resources.combinationCatalog.recipes().filter(r=>
+      r.selectable&&(counts.get(r.first)??0)>=(r.first===r.second?2:1)&&(counts.get(r.second)??0)>=1):[];
+    return {mode:this.itemMode,modes:this.fieldItemModes,combinations,leadLevel:party.slots[4].level,state,thresholds:catalog.thresholds(),
+      products:catalog.unlocked(state).filter(p=>catalog.products().find(r=>r.id===p.id)?.row===p.row).map(p=>catalog.quote(state,p.row)),
+      creativePoints:party.creativePoints,money:this.script.money,
+      inventory:this.script.inventory.map(x=>({...x,name:items.definition(x.id).name})),
+      party:[...Array.from({length:party.count},(_,i)=>i),4].map(slot=>{
+        const a=party.slots[slot];return {slot,id:a.id,hp:a.hp,maxHp:a.maxHp,base:a.base.slice(),calculated:a.calculated.slice(),
+          equipment:a.equipment.slice(0,4).map(id=>({id,name:items.definition(id).name})),
+          candidates:[0,1,2,3].map(i=>equipmentCandidates(items,this.script.inventory,a.field6D8AD,i).map(id=>({id,name:items.definition(id).name})))};
+      })};
+  }
+  openFieldItems(mode:OriginalFieldItemMode=this.fieldItemUnlocked('development')?'development':'combination'){
+    if(!this.fieldItemsAvailable)throw new Error('Original field items require a stable unlocked field');
+    this.selectFieldItemMode(mode,true);
+  }
+  selectFieldItemMode(mode:OriginalFieldItemMode,opening=false){
+    if(this.phaseValue!=='field'||this.cursor||this.chna||this.combat||this.itemTutorial||
+       !this.fieldItemUnlocked(mode)||(!this.itemMode&&(!opening||!this.fieldItemsAvailable)))
+      throw new Error('No available original field item menu');
+    const flag=mode==='equipment'?46:mode==='development'?53:mode==='combination'?49:54,
+      reference=mode==='equipment'?0x1fe:mode==='development'?0x202:mode==='combination'?0x201:0x203;
+    if(this.script.flags.includes(flag)){this.itemMode=mode;return;}
+    // Native 24AA7 / 25180 / 265F3 / 271BC set the help flag and call the
+    // real CHNA5 panel. Stage the flag until normal @@, not on click.
+    const random=this.resources.runtime.scriptRandom(this.state);
+    if(!random||!this.resources.chainFont)throw new Error('Original field item tutorial resources missing');
+    const sceneChapter=this.state.world.entry(this.state.entryId).headerByte14;
+    const script=cloneScriptState({...this.script,flags:[...this.script.flags,flag].sort((a,b)=>a-b)});
+    const owner=new OriginalBattlePresentation(this.resources.chapters,reference,this.state.entryId,
+      sceneChapter,this.state.activeChapter??sceneChapter,script,random,
+      this.state.chnaPresentation?.screenTextStyle??this.resources.initialScreenTextStyle);
+    const event=owner.run();
+    this.itemMode=mode;this.itemTutorial={owner,reference,flag};this.phaseValue='script';
+    if(event.kind==='end')this.finishFieldItemTutorial();
+  }
+  private finishFieldItemTutorial(){
+    const q=this.itemTutorial!,result=q.owner.finish();
+    if(result.randomCursor!==this.state.randomCursor||!result.script.flags.includes(q.flag))
+      throw new Error('Original field item tutorial publication mismatch');
+    this.state={...this.state,globals:{...this.state.globals,flags:result.script.flags.slice()},
+      ...(this.state.chnaPresentation?{chnaPresentation:{...this.state.chnaPresentation,screenTextStyle:result.style}}:{})};
+    this.script=result.script;this.done.push({scene:this.state.entryId,reference:q.reference,cause:'system'});
+    this.itemTutorial=undefined;this.phaseValue='field';
+  }
+  closeFieldItems(){
+    if(this.phaseValue!=='field'||!this.itemMode||this.itemTutorial)throw new Error('No completed original field item menu');
+    this.itemMode=undefined;
+  }
+  private requireFieldItemMode(mode:OriginalFieldItemMode,flag:number){
+    if(this.phaseValue!=='field'||this.itemMode!==mode||this.itemTutorial||this.cursor||!this.fieldItemUnlocked(mode)||!this.script.flags.includes(flag))
+      throw new Error('Original field item operation outside its menu owner');
+  }
+  allocateDevelopment(group:number,amount=1){
+    this.requireFieldItemMode('development',53);
+    const q=this.resources.developmentCatalog.allocate(this.development??this.resources.initialDevelopment(),this.state.chnaParty!.creativePoints,group,amount);
+    this.state={...this.state,chnaParty:{...this.state.chnaParty!,creativePoints:q.creativePoints}};
+    this.development=q.development;return structuredClone(q);
+  }
+  manufactureDevelopment(row:number,quantity=1){
+    this.requireFieldItemMode('manufacture',54);
+    const q=this.resources.developmentCatalog.manufacture(this.development??this.resources.initialDevelopment(),this.script.inventory,this.script.money,row,quantity);
+    const script=cloneScriptState({...this.script,money:q.money,inventory:q.inventory});
+    this.script=script;this.development=q.development;return structuredClone(q);
+  }
+  combineFieldItems(first:number,second:number){
+    this.requireFieldItemMode('combination',49);
+    const q=this.resources.combinationCatalog.combine(this.script.inventory,first,second,this.state.chnaParty!.slots[4].level);
+    // The original 25463..2549D exchanges two units and output.
+    // No CP, money, time or random draw in this transaction.
+    const script=cloneScriptState({...this.script,inventory:q.inventory});
+    this.script=script;return structuredClone(q);
+  }
+  equipFieldItem(partySlot:number,equipmentSlot:number,id:number){
+    this.requireFieldItemMode('equipment',46);
+    const party=structuredClone(this.state.chnaParty!);
+    if(!Number.isInteger(partySlot)||!(partySlot===4||partySlot>=0&&partySlot<party.count))
+      throw new Error('Original equipment selection requires an active party slot');
+    const actor=party.slots[partySlot],q=projectEquipmentExchange(this.resources.battleResources.items,
+      this.script.inventory,actor.base as StatTriplet,actor.equipment.slice(0,4),actor.field6D8AD,equipmentSlot,id);
+    if(!q.changed)return structuredClone(q);
+    actor.equipment=[...q.equipment,actor.equipment[4]];
+    actor.calculated=q.after.stats.slice();actor.actionId=q.after.actionId;actor.effectMask=q.after.effectMask;
+    const script=cloneScriptState({...this.script,inventory:q.inventory});
+    this.state={...this.state,chnaParty:party};this.script=script;return structuredClone(q);
+  }
   /** Host-only modern checkpoint, never an original SM/MA file.
    * No active interpreter, battle or suspended field callback may
    * be serialized as if it had already committed. */
@@ -321,11 +456,12 @@ export class OriginalGameSession{
   }
   exportCheckpoint(){
     if(!this.checkpointAvailable)throw new Error('Engine checkpoint requires a completed ordinary field frame');
-    return saveEngineCheckpoint({mode:this.mode,world:this.state,script:this.script,frames:this.frames,completed:this.done},
+    return saveEngineCheckpoint({mode:this.mode,world:this.state,script:this.script,frames:this.frames,completed:this.done,
+       ...(this.development!==undefined?{development:this.development}:{})},
       this.resources.engineCheckpointIdentity,this.resources);
   }
   get reason(){return this.failure;}
-  get event(){return this.chna?.event;}
+  get event(){return this.itemTutorial?.owner.event??this.combat?.battlePresentationEvent??this.combat?.timedCallbackEvent??this.chna?.event;}
   get battle(){return this.combat;}
   get completedScripts(){return structuredClone(this.done);}
   get frameCount(){return this.frames;}
@@ -334,9 +470,11 @@ export class OriginalGameSession{
   get committedScript(){return cloneScriptState(this.script);}
   get displayWorld(){return this.chna?.worldDraft??this.committedWorld;}
   get displayScript(){return this.chna?.scriptDraft??this.committedScript;}
-  get screenText(){return this.chna?.screenText??[];}
+  get screenText(){return this.itemTutorial?.owner.screenText??(this.combat?this.combat.battleScreenText:this.chna?.screenText??[]);}
+  get resultBattleFrame(){return this.chna?.resultBattleFrame;}
+  get scrollFrame(){return this.chna?.currentScrollFrame;}
   get movieFrame(){return this.chna?.currentMovieFrame;}
-  get trace(){return this.chna?.trace??[];}
+  get trace(){return this.itemTutorial?.owner.status.trace??this.chna?.trace??[];}
   get titleMenu(){return this.phaseValue==='menu'&&this.title?structuredClone(this.title):undefined;}
   selectTitle(index:number){
     if(this.phaseValue!=='menu'||!this.title)throw new Error('Original title menu is not active');
@@ -360,7 +498,8 @@ export class OriginalGameSession{
     this.immediateDepth++;
     try{
       this.chna=new ChnaWorldSession(this.resources.runtime,this.state,this.resources.chapters,this.script,
-        {loadMovie:id=>this.resources.loadMovie(id),loadMapImages:id=>this.resources.loadMapImages(id),
+        {captureFieldIndices:state=>composeOriginalFieldFrame(this.resources,state).indexed,
+         loadMovie:id=>this.resources.loadMovie(id),validateMoviePortrait:(id,index)=>{this.resources.frame(id,index);},loadMapImages:id=>this.resources.loadMapImages(id),
          loadPcx:id=>this.resources.loadPcx(id),loadDemoImages:()=>this.resources.loadDemoImages(),
          resetDisplayResources:()=>this.resources.resetDisplayResources(),
          ...(this.resources.chainFont?{screenTextStyle:this.resources.initialScreenTextStyle}:{}),
@@ -443,7 +582,7 @@ export class OriginalGameSession{
     }
   }
   pointerTarget(x:number,y:number){
-    if(this.phaseValue!=='field'||this.cursor)return undefined;
+    if(!this.fieldInputReady)return undefined;
     return this.resources.runtime.pointerTarget(this.state,x,y);
   }
   private acceptFieldContact(q:ReturnType<MapwWorldRuntime['playerTalk']>){
@@ -454,22 +593,22 @@ export class OriginalGameSession{
     this.cursor={entry:this.state.entryId,next:0,beforeSweep:true};this.openScript();
   }
   interact(x:number,y:number){
-    if(this.phaseValue!=='field'||this.cursor)throw new Error('Original interaction requires idle field input');
+    if(!this.fieldInputReady)throw new Error('Original interaction requires idle field input');
     this.acceptFieldContact(this.resources.runtime.playerInteract(this.state,x,y));
   }
   talk(){
-    if(this.phaseValue!=='field'||this.cursor)throw new Error('Original keyboard interaction requires idle field input');
+    if(!this.fieldInputReady)throw new Error('Original keyboard interaction requires idle field input');
     this.acceptFieldContact(this.resources.runtime.playerTalk(this.state));
   }
   mouseMove(x:number,y:number){
-    if(this.phaseValue!=='field'||this.cursor)throw new Error('Original mouse movement requires idle field input');
+    if(!this.fieldInputReady)throw new Error('Original mouse movement requires idle field input');
     const dir=this.resources.runtime.mouseDirection(this.state,x,y);
     if(dir!==undefined)this.tick(dir);
   }
   /** Input is not replayed on resuming the remainder of a sweep.
    * No clock increment until its final actor has completed. */
   tick(direction?:PathDirection){
-    if(this.phaseValue!=='field')throw new Error('Field input requires idle field phase');
+    if(this.phaseValue!=='field'||this.itemMode)throw new Error('Field input requires idle field phase without item menu');
     this.recent=[];
     try{
       let state=this.state;const prior:MapwWorldEvent[]=[];
@@ -504,8 +643,16 @@ export class OriginalGameSession{
     if(this.chna)this.chna.sampleMouseButtons(buttons);
   }
   advance(choice?:number){
+    if(this.itemTutorial&&this.phaseValue==='script'){
+      if(choice!==undefined)throw new Error('Original field tutorial is not a choice');
+      try{const e=this.itemTutorial.owner.advance();if(e.kind==='end')this.finishFieldItemTutorial();}
+      catch(error){this.stop(error);}
+      return;
+    }
     if(!this.chna||this.phaseValue==='stopped')throw new Error('No active original script');
     try{
+      if(this.combat?.battlePresentationEvent){this.combat.advanceBattlePresentation();return;}
+      if(this.combat?.timedCallbackEvent){this.combat.advanceTimedInterlude();return;}
       const e=this.chna.event;
       if(e?.kind==='movie')this.accept(this.chna.advanceMovieFrame());
       else if(e?.kind==='map-image')this.accept(this.chna.advanceMapImageFrame());
@@ -519,10 +666,15 @@ export class OriginalGameSession{
   }
   beginBattle(){
     if(!this.chna||this.combat||this.phaseValue==='stopped')throw new Error('No fresh battle request');
-    this.combat=this.chna.beginBattle(this.resources.battleResources);this.battleAudioCursor=0;this.streamedBattleAudio=[];return this.combat;
+    const request=this.chna.event;
+    const timed=request?.kind==='battle'&&request.interlude?.counter?{kind:'serial-host' as const}:undefined;
+    this.combat=this.chna.beginBattle(this.resources.battleResources,timed,
+      this.displayWorld.chnaPresentation?.screenTextStyle??this.resources.initialScreenTextStyle);this.battleAudioCursor=0;this.streamedBattleAudio=[];return this.combat;
   }
   resumeBattle(){
     if(!this.chna||!this.combat||this.phaseValue==='stopped')throw new Error('No owned battle');
+    if(this.combat.battlePresentationEvent)throw new Error('Original battle presentation still owns battle continuation');
+    if(this.combat.battleCallbackPending)throw new Error('Original timed callback still owns battle continuation');
     this.collectBattleAudio();
     const e=this.chna.resumeBattle();this.combat=undefined;this.accept(e);
   }

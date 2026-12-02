@@ -8,6 +8,7 @@ from pathlib import Path
 import sys, os, hashlib, json, time
 
 html,archive,result=map(Path,sys.argv[1:4])
+expected_build=int(sys.argv[4]) if len(sys.argv)>4 else 146
 report={"scope":"Browser-visible local file import, original boot title, new game, normal input/auto clock, diagnostics separation and issue report. Original assets external."}
 def digest(page):
     pixels=page.locator("#screen").evaluate("(c)=>Array.from(c.getContext('2d').getImageData(0,0,320,200).data)")
@@ -135,7 +136,7 @@ with sync_playwright() as p:
     page.screenshot(path=str(result.with_suffix(".field.png")))
     with page.expect_download(timeout=10000) as d:page.locator("#report").click()
     issue=json.loads(Path(d.value.path()).read_text())
-    assert issue["format"]=="OpenTunTown-player-issue" and issue["build"]==146
+    assert issue["format"]=="OpenTunTown-player-issue" and issue["build"]==expected_build
     a=issue["audio"]
     assert a["archive"]=={"wav":580,"xmi":99},a
     assert a["counters"]["samples"]>0 and a["counters"]["notes"]>0,a

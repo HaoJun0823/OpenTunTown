@@ -56,10 +56,17 @@ export interface ScriptTrace{
   chapter:number;offset:number;opcode:number;detail:string;
 }
 export type BattleActionRequest='frame-required'|'hit-required'|'cleanup-required';
+export type SharedBattleActionResume=BattleActionRequest|'advanced'|{
+  kind:'advanced';flags:number[];variables:number[];randomCursor:number;
+}|{
+  // Ordinary action numeric RNG remains with BattleRuntime. A
+  // nested 5A/5B/5D continuation can still expose the new globals.
+  kind:'registers';next:BattleActionRequest|'advanced';flags:number[];variables:number[];
+};
 export type VMEvent =
   | {kind:'dialogue';instruction:DialogueInstruction;text:string;presentation?:{timer?:number;skipPause?:boolean}}
   | {kind:'choice';options:{label:string;target:number}[]}
-  | {kind:'wait';ticks:number;frame?:'draw'|'update';requiresWorldUpdate?:true;inputInterruptible?:true;demo?:{index:number;count:number}}
+  | {kind:'wait';ticks:number;frame?:'draw'|'update'|'present';requiresWorldUpdate?:true;inputInterruptible?:true;demo?:{index:number;count:number}}
   | {kind:'movie';archive:number;start:number;count:number;nextFrame:number;remaining:number}
   | {kind:'map-image';archive:number;start:number;count:number;nextFrame:number;remaining:number}
   | {kind:'battle-action';opcode:number;request:BattleActionRequest}
@@ -71,7 +78,7 @@ export interface ChnaWorldService{
   /** Optional distinct phase-15 battle action owner. No field
    * session may acknowledge these native loops as ordinary waits. */
   battleAction?(opcode:number,args:number[]):BattleActionRequest|'advanced';
-  resumeBattleAction?(request:BattleActionRequest):BattleActionRequest|'advanced';
+  resumeBattleAction?(request:BattleActionRequest,state:ScriptState,randomCursor?:number):SharedBattleActionResume;
   beginMovie?(args:number[]):void;
   /** 6F owns a finite original EXE-derived image sequence.
    * A wait is acknowledged by the host, not a field update. */
@@ -96,8 +103,8 @@ export interface ChnaWorldService{
   elapsedTime?():{hours:number;minutes:number};
   worldTime?():{hour:number;minute:number};
   completedBattle?(request:Extract<VMEvent,{kind:'battle'}>):{outcome:1|2;inventory:ScriptState['inventory'];rngCursor:number;flags?:number[];variables?:number[]};
-  battleReward?(opcode:0x46|0x48,state:ScriptState,randomCursor?:number):number;
-  battleDefeat?(opcode:0x47|0x25,state:ScriptState,randomCursor?:number):void;
+  battleReward?(opcode:0x46|0x48,state:ScriptState,randomCursor?:number):{money:number;audio?:ScriptState['audio']};
+  battleDefeat?(opcode:0x47|0x25,state:ScriptState,randomCursor?:number):ScriptState['audio']|undefined;
   dialoguePresentation?():{timer?:number;skipPause?:boolean};
   dialogueAcknowledged?(instruction:DialogueInstruction):void;
   readonly sceneId:number;
@@ -458,6 +465,7 @@ export class ScriptVM {
             const detail=this.options.worldService.command(opcode,i.operands,this.snapshot,this.randomCursor);
             if(detail!==undefined){
               record(detail);
+              if(opcode===0x71)return this.pending={kind:'wait',ticks:0,frame:'present'};
               if([0x0e,0x0f,0x1e].includes(opcode))
                 return this.pending={kind:'wait',ticks:0,frame:opcode===0x1e?'update':'draw',requiresWorldUpdate:true};
               continue;
@@ -499,7 +507,7 @@ export class ScriptVM {
           }
           case 0x46:{
             if(this.options.worldService?.battleReward){
-              state.money=this.options.worldService.battleReward(0x46,this.snapshot,this.randomCursor);
+              state.money=this.options.worldService.battleReward(0x46,this.snapshot,this.randomCursor).money;
               record('Original shared victory reward preparation');break;
             }
             if((!this.preview&&!this.commitArmed)||!this.settlement?.reward||this.rewardPrepared||this.rewardApplied)
@@ -511,7 +519,8 @@ export class ScriptVM {
           }
           case 0x48:{
             if(this.options.worldService?.battleReward){
-              state.money=this.options.worldService.battleReward(0x48,this.snapshot,this.randomCursor);
+              const q=this.options.worldService.battleReward(0x48,this.snapshot,this.randomCursor);
+              state.money=q.money;if(q.audio)state.audio=structuredClone(q.audio);
               record('Original shared victory reward and bounded restoration');break;
             }
             const r=this.settlement?.reward;
@@ -547,7 +556,8 @@ export class ScriptVM {
           }
           case 0x25:{
             if(this.options.worldService?.battleDefeat){
-              this.options.worldService.battleDefeat(0x25,this.snapshot,this.randomCursor);
+              const audio=this.options.worldService.battleDefeat(0x25,this.snapshot,this.randomCursor);
+              if(audio)state.audio=structuredClone(audio);
               record('Original shared defeat restoration');break;
             }
             if(this.preview&&this.lossPrepared){
@@ -577,7 +587,8 @@ export class ScriptVM {
             if(this.options.worldService?.transition){
               try{
                 const result=this.options.worldService.transition(i.operands,this.snapshot,this.randomCursor);
-                if(result.audio)state.audio={current:result.audio.slice(),saved:state.audio?.saved?.slice()};
+                // Formal @14FA4 copies the destination bank to the restore bank.
+                if(result.audio)state.audio={current:result.audio.slice(),saved:result.audio.slice()};
                 record('Original shared scene load -> '+this.options.worldService.sceneId);
                 if(b===0x474f)this.jump(d);
                 break;
@@ -832,7 +843,7 @@ export class ScriptVM {
    * owner. The host cannot pass an arbitrary win/loss payload. */
   resumeSharedBattle():VMEvent{
     const e=this.pending,svc=this.options.worldService;
-    if(e?.kind!=='battle'||e.special||!svc?.completedBattle||!this.options.random)
+    if(e?.kind!=='battle'||!svc?.completedBattle||!this.options.random)
       throw new Error('No shared ordinary battle pending');
     const r=svc.completedBattle(e);
     const next=cloneScriptState({...this.draft,inventory:r.inventory,...(r.flags?{flags:r.flags}:{}),...(r.variables?{variables:r.variables}:{})});
@@ -893,8 +904,21 @@ export class ScriptVM {
   advanceBattleAction():VMEvent{
     const e=this.pending,service=this.options.worldService;
     if(e?.kind!=='battle-action'||!service?.resumeBattleAction)throw new Error('No owned original battle action continuation');
-    const q=service.resumeBattleAction(e.request);
-    if(q!=='advanced')return this.pending={...e,request:q};
+    const q=service.resumeBattleAction(e.request,this.snapshot,this.randomCursor);
+    if(typeof q==='object'&&q.kind==='registers'){
+      if(!['advanced','frame-required','hit-required','cleanup-required'].includes(q.next))
+        throw new Error('Invalid shared battle register continuation');
+      this.draft=cloneScriptState({...this.draft,flags:q.flags,variables:q.variables});
+      if(q.next!=='advanced')return this.pending={...e,request:q.next};
+    }else if(typeof q==='object'){
+      // A nested battle-global frame may execute autonomous MAPW.
+      // Validate both projections before replacing the CHNA cursor's
+      // registers. The legacy phase15 string-only owner is unchanged.
+      if(q.kind!=='advanced'||!this.options.random)throw new Error('Original battle frame requires shared RNG');
+      const draft=cloneScriptState({...this.draft,flags:q.flags,variables:q.variables});
+      const random=new OriginalRandom(this.options.random.stream,q.randomCursor);
+      this.draft=draft;this.random=random;
+    }else if(q!=='advanced')return this.pending={...e,request:q};
     this.pending=undefined;return this.run();
   }
   advanceMovieFrame():VMEvent{

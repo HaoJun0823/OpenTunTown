@@ -1,3 +1,4 @@
+import {originalFieldRowStarts} from './OriginalEdgeFootprint.js';
 import type {TileGrid} from '../graphics/MapGraphics.js';
 import type {PathDirection} from './CinematicPath.js';
 import {offsetToTile} from './SceneCatalog.js';
@@ -7,13 +8,15 @@ export interface FieldProbe{allowed:boolean;flags:number;cell?:number}
 /** @27DD5..27E8E: row-major live footprint. bit27 always stops,
  * bit25 records the contact even when strictEntity is off, bit31
  * is terrain. The last soft bit25 cell is retained only if the
- * entire footprint passes. Web bounds intentionally disallow wrapping. */
+ * entire footprint passes. Native footprint reads are linear within
+ * each row, not a rectangular x-bound. Anchor and allocation bounds
+ * remain mandatory in the modern host. */
 export function probeOriginalField(grid:TileGrid,x:number,y:number,width:number,height:number,strictEntity:boolean):FieldProbe{
- if(![x,y,width,height].every(Number.isSafeInteger)||width<1||height<1||
-    x<0||y<0||x+width>grid.width||y+height>grid.height)return {allowed:false,flags:0};
+ const rows=originalFieldRowStarts(grid,x,y,width,height);
+ if(!rows)return {allowed:false,flags:0};
  let soft:FieldProbe|undefined;
- for(let yy=y;yy<y+height;yy++)for(let xx=x;xx<x+width;xx++){
-   const i=yy*grid.width+xx,v=grid.cells[i]>>>0,cell=grid.dataOffset+4*i;
+ for(const start of rows)for(let dx=0;dx<width;dx++){
+   const i=start+dx,v=grid.cells[i]>>>0,cell=grid.dataOffset+4*i;
    if(v&0x08000000)return {allowed:false,flags:v,cell};
    if(v&0x02000000){
      if((v&0x80000000)||strictEntity)return {allowed:false,flags:v,cell};

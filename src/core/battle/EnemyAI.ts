@@ -3,7 +3,7 @@ import {OriginalRandom,type RandomDraw} from './OriginalRandom.js';
 export interface EnemyStock {itemId:number;count:number}
 export type StockGroup='first'|'second'|'recovery';
 export interface EnemyAIProfile {
-  hp:number;maxHp:number;behaviorWord:number;normalAction:number;
+  hp:number;maxHp:number;nativeHpReset?:true;behaviorWord:number;normalAction:number;
   stocks:readonly EnemyStock[];
 }
 interface DecisionBase {draws:RandomDraw[];nextCursor:number;trace:string[]}
@@ -32,7 +32,7 @@ export function consumeEnemyStock(stocks:readonly EnemyStock[],decision:Extract<
  * the caller's cursor until the host accepts the decision.
  */
 export function planEnemyAction(p:EnemyAIProfile,rng:OriginalRandom):EnemyDecision{
-  if(!Number.isSafeInteger(p.hp)||!Number.isSafeInteger(p.maxHp)||p.hp<1||p.hp>p.maxHp||p.maxHp>0xffffffff||
+  if(!Number.isSafeInteger(p.hp)||!Number.isSafeInteger(p.maxHp)||p.hp<1||p.hp>0xffffffff||p.maxHp<1||!p.nativeHpReset&&p.hp>p.maxHp||p.maxHp>0xffffffff||
     !Number.isSafeInteger(p.behaviorWord)||p.behaviorWord<0||p.behaviorWord>0xffffffff||
     !Number.isSafeInteger(p.normalAction)||p.normalAction<0||p.normalAction>65535||
     p.stocks.length!==7||p.stocks.some(s=>!Number.isSafeInteger(s.count)||s.count<0||s.count>65535||

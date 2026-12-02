@@ -765,3 +765,161 @@ request；30285纯DEC/restore2、302AB继承EBX与
 145存档回归通过。182P/3D，399入口/223核验调用。
 无真实CD、完整70/09/71、DOS差分或完整自然通关。
 详见MIGRATION-146.md。
+
+
+## Batch 147
+
+本地IDA元数据指纹核验1313函数，401登记入口/225核验调用，394唯一归属、7未解析；完整导出不入发行包。09已绑定战斗物理槽低字节符号扩展；71 field buffer移位与独立present，未知尾3字节保留unknown而仅host显示保留前像素。156E0释放位按原条件清除。184P/1D，不是游戏完成率。最终923核心、1165依赖零违规、独立HTML及6次真实诊断滚动通过；最后显示位修复前47固定战斗/11地图存档/146媒体专项通过。自然回归仅开场通过后超时，浏览器与DOS/CD未复验。70正计数仍阻塞；下一门槛为真实嵌套战斗callback及更长自然链。详见MIGRATION-147.md。
+
+
+## Batch 148 — 定时战斗的回调不是普通地图脚本
+
+症状：正计数70的正式入口仍阻塞。证据：原回调首条位置写通过，下一条类型字0x0305无法容纳于packed byte；原1F814附近写CEF9 dword，另一回调目标为实际战斗槽。根因：live actor所有权和类型列尚不完整。修复：独立嵌套生命周期、共享地图路径池及帧同步服务；未知处继续显式停止。验证：930核心断言及原始前缀诊断。仍待真实外层/5C/完整回调。详见 [Batch148](MIGRATION-148.md)。
+
+
+## Batch 149 — live type宽度及战斗camera
+
+症状：实际回调4174写0305时失败；初步通过后发现53步数因场景camera误用而改变。证据：1F81C全dword写，15218仅pack时截断，1CD4C/12A86/2FC56全值比较；20D4A读取实际BF59。根因：live列、packed列和battle camera owner混用。修复：分离暂态类型、显式共享物理ID/路径池/内层帧；要求battle camera一致。验证：实际两组回调各68内帧并正常@@，937核心及固定回归通过。仍非真实正计数调度。详见 [Batch149](MIGRATION-149.md)。
+
+
+## Batch 150 — 原外层尾部寄存器与回调发布
+
+症状：149独立回调不能继续正式战斗。证据：30153/1F3CC写EBX=4；常规30163/30194不改变EBX；回调正常@@恢复。根因：计数边界、freeze、脚本与numeric owner未接通，8B2A来源仍缺。修复：显式诊断carrier在已提交scan后暂停，同一物理actor/map/path、脚本/背包/RNG预验收后回接原战斗。验证：真实缩短计数两组完整败北返回并提交；完整600早败，失效8B2A及教程fail closed。详见 [Batch150](MIGRATION-150.md)。
+
+
+## Batch 151 — 主派发8B2A与passive效果
+
+症状：长计数到599扫描后因phase5效果未拥有而停；之前serial动作导致8B2A无效。证据：31CC0只在主非零phase写物理偏移，2FC7E排除该槽，2FCA7仅GF。根因：主派发与内GF寄存器、效果计时/动画的所有权混淆。修复：实际main scan latch、被动效果冻结/独立GF/原timer提交、允许释放后的物理slot。验证：完整600计数诊断到@@，原效果恢复并推进至609。仍不宣称完整原并发。详见 [Batch151](MIGRATION-151.md)。
+
+
+## Batch 151 — 真倒计时中的效果派发与内层GF
+
+症状：完整600诊断到599后出现活动type7效果，5C拒绝；旧初始8B2A也不能一直沿用。证据：31CC0仅非零主派发写8B2A，2FC7E按offset排除，2FC56对type7只走31E71；实际最后phase5槽123。根因：最后主派发及效果flags/GF与数值timer未分离。修复：主扫描提交证据、被动phase5真实载体/冻结、内帧GF-only及预验收发布。验证：完整600/599实际扫描，12动作/939 continuations，回调68帧正常@@，续战609扫描且效果恢复。正式guard保留。详见 [Batch151](MIGRATION-151.md)。
+
+
+## Batch 152 — 首战教程及连续图像释放
+
+症状：首次战斗没有原教程；正计数诊断要求预置flag56；Batch151自然开场第二图像释放报错。证据：30169/3017E调用原0205，CHNA5/17实际6C/14/41/0F/6C/41/@@；20C66无bit0门槛，156E0可清bits0/1。根因：外层嵌套presentation owner缺失，旧51 guard错误。修复：首扫描后的只呈现脚本暂停、真实字体panel和正常@@发布；51仅保留真实image owner/cache refresh guard。验证：949核心，两组原教程/败北提交及重复跳过，完整开场越过旧停止点，固定/完整600回归通过。详见 [Batch152](MIGRATION-152.md)。
+
+
+## Batch 153 — 正式定时入口及敌方群体恢复
+
+症状：正70只能显式诊断、回调后低HP恢复被旧guard拒绝。证据：2F2C0 mode1、30305..30339作用域、31CC0与实际caller、353BB/353D1恢复覆盖FALL及356DA无area mod5。根因：播放器nested event/尾部和原恢复目标侧所有权未接通。修复：normal serial-host正计数carrier、真实首教程续计数、音频/对话/内帧接续、明确opaque和派发证据、FALL phase11恢复。验证：原solo早败及增强队伍真600/真胜利提交、真实恢复命中、951核心/47固定/151/152回归。仍非DOS并发或自然主线全程。详见 [Batch153](MIGRATION-153.md)。
+
+
+## Batch 154 — 返基地原GF零足迹及field边界
+
+症状：自然首胜后原197/电影/TS511之后在CHNA1+3C6B的1C停止。证据：2812E无条件写packed GF足迹，27DEF允许零；3004F复制至临时slot4，GF405/3A原恢复。原27E07/21E0A每行是连续dword读取并按stride递增。根因：过严零footprint/矩形边界guard。修复：脚本owned独立主角双零姿态与有界连续行span，仍禁止未owned移动/越界；原路径不跳过。验证：真实202→201→197→511正常@@，任务63/flag504/原数值恢复，1637 checkpoint往返；954核心/47固定。自然前缀为修改前回归，后段修改后验证。详见 [Batch154](MIGRATION-154.md)。
+
+
+## Batch 155 — 正常PDA物品所有权
+
+症状：自然主线首胜返基地后缺正常研究/补给/装备入口。证据：26573 flag52、265F3/271BC/24AA7三原help calls，6E111/6E0F5原零bank、26704/26862原CP、277FB原repeat、24CAB属性。根因：已有纯数值service仅在冻结兼容host被接续，正常world/script/battle与checkpoint缺field menu owner。修复：原教程事务、稳定field menu、原资源开发/装备调用、v1可选持久bank。验证：真实基地3CP→2、520→320、11绷带，装备守恒，原checkpoint重载、实际Chromium、自然ORC14双幸存胜利且bank保持。后续ORC13已进入未完成，不宣称247。详见 [Batch155](MIGRATION-155.md)。
+
+
+## Batch 156 — 原演出type2随行槽进入战斗与原返回
+
+症状：实际原247完整演出后1F/ORC2阻塞roster/live-slot mismatch；接通入口后动作返回又拒绝persistent live type edit。证据：原2F5AC排除type3，2FFC3/300E8主角投影及交换，33969真实归type0，348DF..348EF恢复type17。根因：把exploration type17误作唯一活跃身份、事务不承认已绑定2→0。修复：保留原绑定type2/17，允许已绑定party返回type0，其他永久编辑继续拒绝；不改剧情或数值。验证：真实ORC13胜利、原247/ORC2双幸存胜利及506，实际库存与成长提交；956核心。详见 [Batch156](MIGRATION-156.md)。
+
+
+## Batch 157 — 组合入口与Alpha收敛
+
+症状：正式PDA缺组合；旧覆盖统计滞后。证据：原25131/25180/25186、2531A、25463..2549D与真实MAPZ。根因：纯配方service未接正式owner。修复：flag50独立解锁、原49教程、菜单原子交换；按实际材料列首匹配。验证：519原配方双序、等级/数量、两次正式合成与checkpoint、957核心；415和621原固定探针重跑。尚缺原特殊菜单状态与全自然通关，按共享根因集中收敛。详见 [Batch157](MIGRATION-157.md)。
+
+
+## Batch 158 — 原自动sample分派独立与媒体探针
+
+症状：4个实际剧情样本在自动音效处错误落旧base scope；另3个旧探针缺媒体owner。证据：20A19/2103C独立于20F8F、真实WAV及V0039。根因：49/5F误绑movie callback，旧探针非完整host。修复：正常共享分派/实际资源验证，扩展可选全服务探针并按类型确认。验证：4组无movie正常@@/18 sample请求，原23组7结束/14 scratch/2预算；55归档18604帧全解码，958核心/47固定。详见 [Batch158](MIGRATION-158.md)。
+
+
+## Batch 159 — 固定探针的队伍上下文与菜单退出
+
+症状：158剩余14组52落slot190，2组固定选择预算到期。证据：实际CHNA 52选择器及43招募见证、SM/ORC/MAPA原资源。根因：空队伍及重复第一项并非合法完整游戏上下文；非寻路指令未实现。措施：仅扩展诊断工具，原43/activateParty装配显式上下文、按实际菜单选择、可选原战斗续演。验证：14组10@@/4合法battle，2菜单@@；ORC7实际胜利/ORC53实际败北均@@，958核心/47固定。未修改引擎、无新的播放器发行；保留raw越界及formal7帧保护。详见 [Batch159](MIGRATION-159.md)。
+
+
+## Batch 160 — 原主角字幕所有权与自然任务65/250
+
+症状：真实七猪任务交付后，原250渐长主角字幕触发60字节保护。证据：12BB5/12BD9仅EB19预扫，12A36/12A72 ABC1直接2DF85。根因：把地图caption扫描限制误用于独立主角。修复：分离owner、map无有效终止窗口不画而不拒绝事务、独立正常文本按真实glyph裁剪。验证：7实际字幕、961核心、自然248/250完整提交，2982帧/64和68/524，493原199及checkpoint精确恢复。详见 [Batch160](MIGRATION-160.md)。
+
+
+## Batch 161 — 终止门户与自然改装再战
+
+症状：实际222(310,23)接触261/portal223/216重叠，旧fieldRegionHits错误拒绝后续匹配行。证据：原15355..1548C终止门户直接RET，脚本与镜头回152DB。修复：仅执行首portal及之前可达行，未知可达行仍保护。实际从radio自然存档重跑，七次换图进实验室、199三分支/993普通idle/强化伞装备、六次返程、247再战胜利517，5345帧/双Lv5；962核心、47固定、145存档。详见 [Batch161](MIGRATION-161.md)。
+
+## Batch162 — 自然训练与战果路径
+
+真实5345→5616阿吉训练，6108返程，6348近战存档；旧250/ORC4胜利后52停，修复原结果owner后6356/521/record63完整提交，双Lv7；6419进入300。下一实际障碍6600/cell16168 bit28无MAPA匹配。详见 [MIGRATION-162.md](MIGRATION-162.md)。
+
+## Batch163 — 空匹配区域与战斗共享全局bank
+
+原152DB→152E3无匹配正常返回，实际16168复跑成功；34998/2FBC1/2FBCC同一全局flags/variables，修复普通动作帧间同步及无CHNA body/携带回程保留。实际ORC15/16/17三胜，flag704真实写/清，6638进入306。详见 [MIGRATION-163.md](MIGRATION-163.md)。
+
+## Batch164 — 室内隐藏与特殊GF输入
+
+原148B6..14971只隐藏跟随槽，不隐藏独立主角；特殊GF>23保留原号，idle清PC。基础审计322→616正常；实际博物馆接受/捕获，交付在CHNA2B缺音频配置处保留阻塞。详见 [MIGRATION-164.md](MIGRATION-164.md)。
+
+## Batch165 — 音频恢复与空区域
+
+原14FA4..14FB6正常换图复制当前音乐至恢复bank，TS跳过。修复正式room/portal/CHNA提交；原2B恢复成功，小鸡交付123与后续猜数122。203第8行原逆序范围保持不匹配，621基础审计617 field。详见 [MIGRATION-165.md](MIGRATION-165.md)。
+
+## Batch166 — 胜利分支与结局FA头像
+
+ORC22胜利后0F无需前置52/53，复用完成的native result bank且yield前可见。原15章54025带FA头像；1F106/2E061参数投影至临时电影画面，原delta不变。46旧成功+22修复共47胜利请求；独立结局50989→55176/6E正常，3535帧/12图。详见 [MIGRATION-166.md](MIGRATION-166.md)。
+
+
+### Batch 167
+TS恢复及成长零项已接入；原63战果恢复成功，败北@@提交，胜利后原50883路径仍需正确前置演员上下文。原62的F6地图特效及action62/84080000尚未迁移。参见 `docs/MIGRATION-167.md` 与机器报告。自然通关验收未提升。
+
+
+### Batch 168
+F6/F5地图tint owner、原敌方phase15物理普通攻击、先放置后GF新几何检查。原291招募四伙伴并诊断加载893，CHNA15/48291完整前奏→ORC62→ORC63→55176/6E连续通过，3535电影帧，存档往返。诊断属性增强，不冒充自然通关。参见 `docs/MIGRATION-168.md` 与机器报告。下一阶段集中自然主线集成。
+
+### Batch 169
+自然新游戏17阶段重放至306/frame6638，实际继续307/frame6656；ORC5在frame6683触发，item127/action50零基础威力脚本暂阻塞。单草稿地图扫描通过676帧等价验证。详见 [MIGRATION-169](MIGRATION-169.md)。
+
+
+## Batch 170
+
+Native enemy zero-power phase15 stock actions now complete their real script without a fabricated numeric hit. Natural ORC5 witness: action50/item127, 43 callbacks, stock 2->1, no hit, cleanup successful. Phase11 special HP/stock writes are evidence only; pending HP semantics and natural material acquisition remain open. See MIGRATION-170.md and validation/natural-grass-170.json.
+
+## Batch 171
+
+Original GF1455/actor560 and GF1359/actor364 phase11 HP resets migrated with separate pending/trailing columns and atomic enemy stock clearing. Natural material route accepts the museum quest without unnecessary migrating resident conversations, completes capture/delivery and Ilona's number puzzle, and combines the original materials 122/123 into item124. 990 core, 47 fixed battles, 11 checkpoints and 23 rejection cases. See MIGRATION-171.md and validation/special-stock-171.json plus natural-materials-171.json. Full natural campaign and exact DOS comparison remain open.
+
+## Batch 172
+
+Natural contact recruit563 and original region322/CHNA0A slot199 register. Natural ORC6 victory via reusable item124, 3 survivors before original departure; scene306/frame7802/record79. 992 core, 47 fixed, 11 checkpoint, 23 rejects. See MIGRATION-172.md and validation/natural-middle-172.json. Segmented continuation, not full playthrough.
+
+## Batch 173
+
+Native field GF FA sets cursor bit29, no ordinary field damage callback; retains guards on unsupported effects. Natural scene301/258 recruits562, returns480, 477/135 activates record88, 344/330 recruits563 and activates record89. Frame9011, four party members. 994 core, 47 fixed, 11 checkpoint, 23 rejects. See MIGRATION-173.md and validation/natural-middle-173.json. Segmented natural campaign; no new battle or DOS parity claim.
+
+
+## Batch 174 — Northern campaign
+
+Natural scene364 ref339 and scene366 ref127/ref124 complete; ORC7/31 victories, scene105 frame9544 genuine checkpoint. Pointer approach radius corrected in verification driver only. Scene105 ref129 reaches ORC19; outcome unverified due to timeout. 994 core tests and 1205 imports with zero violations. See MIGRATION-174.md.
+
+
+## Batch 175 — ORC19/34 and path pool copy
+
+Actual ORC19/34 victories, scene81 ref131 and genuine frame9669 checkpoint. Explicit isolated path-pool copying preserves residual bytes and cursors; three natural segment reports and checkpoints match baseline. 996 core tests, 47 fixed battle commits, 1205 architecture imports zero violations. See MIGRATION-175.md.
+
+
+## Batch 176 — Natural northern campaign and timed victory
+
+ORC8, ORC20 and timed ORC9 actual victories; shared phase11 live caster carrier fix; natural callback at scan599, 123 commands/68 inner frames; task91, frame10060. 997 core tests, 47 fixed commits, 1205 architecture imports zero violations. See MIGRATION-176.md.
+
+
+## Batch 177 — Natural northern campaign conclusion
+
+Actual ORC21 victory and complete result CHNA; shared bounded live follower field12 write retained through inverse-swapped restoration; genuine scene399/frame10166, task92, two level12 members. 999 offline core tests, 47 fixed commits, 1205 architecture imports zero violations. See MIGRATION-177.md.
+
+
+## Batch 178 — White Brow and Cat King
+
+Natural region420, task92->93, member562 returns. Actor551/ref428 executes 72 dialogues and 998 movie events, recruits553 and commits task94; scene154/frame11320. Alternative original portals avoid unresolved route-budget boundaries and repeated ORC22. No core change; 999 offline core tests, 1205 imports zero violations. See MIGRATION-178.md.
+
+
+## Batch 179 — Cat King pursuit and production history
+
+Natural ORC23/39/24 victories, ref433/435, scene519/frame11747; PDA first aid and bandage manufacture; lifetime repeat metadata cap corrected using native produced-bit evidence, actual repeat count99->119. 1000 core tests, 1205 imports zero violations. See MIGRATION-179.md.

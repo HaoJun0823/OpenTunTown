@@ -11,7 +11,18 @@ describe('Original live field contact scan',()=>{
   expect(probeOriginalField(g,2,3,3,1,true)).toEqual({allowed:false,flags:0x02000001,cell:pos(2,3)});
   g.cells[34]=0x80000000;expect(probeOriginalField(g,2,3,3,1,false)).toEqual({allowed:false,flags:0x80000000,cell:pos(4,3)});
   g.cells[33]=0x08000000;expect(probeOriginalField(g,2,3,3,1,false)).toEqual({allowed:false,flags:0x08000000,cell:pos(3,3)});
-  expect(probeOriginalField(g,9,3,2,1,false)).toEqual({allowed:false,flags:0});
+  expect(probeOriginalField(g,10,3,2,1,false)).toEqual({allowed:false,flags:0});
+  expect(probeOriginalField(g,9,9,2,1,false)).toEqual({allowed:false,flags:0});
+ });
+ it('reads the contiguous footprint across a row without moving the anchor out of bounds',()=>{
+  const g=grid();
+  expect(probeOriginalField(g,9,3,2,2,false)).toEqual({allowed:true,flags:0});
+  g.cells[40]=0x08000000;
+  expect(probeOriginalField(g,9,3,2,2,false)).toEqual({allowed:false,flags:0x08000000,cell:pos(0,4)});
+  g.cells[40]=0;
+  g.cells[50]=0x02000000;
+  expect(probeOriginalField(g,9,3,2,2,false)).toEqual({allowed:true,flags:0x02000000,cell:pos(0,5)});
+  expect(probeOriginalField(g,9,3,2,2,true)).toEqual({allowed:false,flags:0x02000000,cell:pos(0,5)});
  });
  it('scans center through distance four, then the native orthogonal probes in order',()=>{
   const g=grid(),lead={offset:pos(4,5),width:1,height:1};

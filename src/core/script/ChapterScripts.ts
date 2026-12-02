@@ -212,7 +212,7 @@ export function inspectScript(chapter:ChapterScripts,start:number,maxInstruction
       case 6:count=0;name='Apply palette';break;
       case 7:count=1;name='Set runtime value 575F1';break;
       case 8:count=3;name='Set runtime values 57601/57605/5760D';break;
-      case 9:count=2+(chapter.word(p)&0x8000?1:0);name='Set entity position values';break;
+      case 9:count=2+(chapter.word(p)&0x8000?1:0);name='Set independent screen-base registers';break;
       case 10:count=1+(chapter.word(p)&0x8000?1:0);name='Set entity conversation script';break;
       case 0x0f:count=0;name='Draw current frame';break;
       case 0x12:count=1;name='Queue camera Y target';break;
@@ -317,7 +317,7 @@ export function inspectScript(chapter:ChapterScripts,start:number,maxInstruction
       case 0x6d:count=0;name='Set battle actor status bit';break;
       case 0x6e:count=0;name='Exit script stack to main loop';break;
       case 0x6f:count=0;name='Display demo image sequence';break;
-      case 0x71:count=0;name='Copy framebuffer and load palette';break;
+      case 0x71:count=0;name='Copy indexed framebuffer and present';break;
       case 0x72:count=1;name='Load numbered movie image';break;
       case 0x73:count=2;name='Remove actor skill';break;
       case 0x74:count=2;name='Validate original CD track count or jump';break;

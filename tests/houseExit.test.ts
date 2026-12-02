@@ -1,7 +1,7 @@
 import {describe,it,expect} from 'vitest';
 import {planHouseWalk} from '../src/compat/campaign/scene/HouseExitPath.js';
 import {GhostBehaviorProgram} from '../src/compat/campaign/scene/GhostFollow445.js';
-import {readSceneTriggers,type TriggerRegion} from '../src/core/scene/SceneTriggers.js';
+import {readSceneTriggers,containsTile,type TriggerRegion} from '../src/core/scene/SceneTriggers.js';
 import type {SceneCatalog,SceneEntry} from '../src/core/scene/SceneCatalog.js';
 import type {TileGrid} from '../src/core/graphics/MapGraphics.js';
 const grid=():TileGrid=>({width:8,height:5,dataOffset:20,cells:new Uint32Array(40)});
@@ -35,6 +35,22 @@ describe('Bounded original-region route projection',()=>{
    const r=readSceneTriggers(cat,{} as SceneEntry,g)[0];
    expect([r.left,r.right,r.top,r.bottom]).toEqual([3,6,1,1]);
  });
+ it('preserves reversed native bounds as empty rows instead of normalizing or rejecting them',()=>{
+   const g=grid(),at=(x:number,y:number)=>g.dataOffset+4*(y*g.width+x);
+   const cat={regionWords:()=>[
+     {startOffset:at(5,1),endOffset:at(2,3),word:0x08000001},
+     {startOffset:at(1,3),endOffset:at(6,1),word:0x08000002},
+     {startOffset:at(1,1),endOffset:at(2,2),word:0x08000003}
+   ]} as unknown as SceneCatalog;
+   const r=readSceneTriggers(cat,{} as SceneEntry,g);
+   expect(r.map(a=>a.index)).toEqual([0,1,2]);
+   expect([r[0].left,r[0].right,r[1].top,r[1].bottom]).toEqual([5,2,3,1]);
+   for(let y=0;y<g.height;y++)for(let x=0;x<g.width;x++){
+     expect(containsTile(r[0],x,y)).toBe(false);expect(containsTile(r[1],x,y)).toBe(false);
+   }
+   expect(containsTile(r[2],2,2)).toBe(true);
+ });
+
 });
 describe('Original MAPW445 directory and relative loop',()=>{
  it('reads both original signed relative targets and exact path/loop boundaries',()=>{

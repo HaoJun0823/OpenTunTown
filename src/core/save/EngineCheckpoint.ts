@@ -1,3 +1,4 @@
+import type {DevelopmentState} from '../item/PdaDevelopment.js';
 import {SceneWorld} from '../scene/SceneWorld.js';
 import {offsetToTile} from '../scene/SceneCatalog.js';
 import {CinematicCamera} from '../scene/CinematicCamera.js';
@@ -14,11 +15,13 @@ export const MAX_ENGINE_CHECKPOINT=16*1024*1024;
 export interface EngineCheckpointState{
  mode:'boot'|'diagnostic';world:MapwWorldState;script:ScriptState;frames:number;
  completed:{scene:number;reference:number;cause:string}[];
+ development?:DevelopmentState;
 }
 type SerializedWorld=Omit<MapwWorldState,'world'>;
 interface EngineCheckpointPayload{
  mode:EngineCheckpointState['mode'];state:SerializedWorld;script:ScriptState;frames:number;
  completed:EngineCheckpointState['completed'];
+ development?:DevelopmentState;
  edits:ReturnType<SceneWorld['exportEdits']>;
  music:ReturnType<SceneWorld['exportHuntMusic']>;
 }
@@ -62,9 +65,9 @@ export function decodeEngineCheckpoint(text:string,source:string):unknown{
  plainTree(e.payload);
  return e.payload;
 }
-const worldKeys=new Set(['entryId','globals','actors','detachedPathSlots','pathPool','lookupScratch','leader','randomCursor','viewportX','patches',
+const worldKeys=new Set(['entryId','globals','actors','detachedPathSlots','pathPool','lookupScratch','regionConversation','leader','randomCursor','viewportX','patches',
  'savedInteractionDirection','chnaInput','activeChapter','chnaLead','chnaCaptions','chnaLeadHidden','chnaRestoredLead','chnaCamera',
- 'chnaSweepPhase','packedSweeps','chnaControls','elapsedSubtick','worldSubtick','chnaPalette','chnaParty','chnaAudio','chnaPresentation']);
+ 'chnaSweepPhase','packedSweeps','chnaControls','elapsedSubtick','worldSubtick','chnaPalette','chnaTint','chnaParty','chnaAudio','chnaPresentation']);
 function assertIdle(w:MapwWorldState){
  check(!w.pendingScript&&!w.fieldRegion&&!w.resumeProximity&&!w.interactionFacing&&!w.chnaLoads&&!w.chnaTemporaryLead,
    'suspended original owner');
@@ -81,6 +84,11 @@ export function restoreEngineCheckpoint(text:string,source:string,res:OriginalGa
  check(obj(p.state)&&Object.keys(p.state).every(k=>worldKeys.has(k)),'world fields');
  check(!p.script?.battle,'legacy battle journal');
  const script=cloneScriptState(p.script);
+ if(p.development!==undefined){
+   res.developmentCatalog.validate(p.development);
+   check(script.flags.includes(52)&&script.flags.includes(53),'development tutorial ownership');
+   check(!p.development.produced.length||script.flags.includes(54),'manufacturing tutorial ownership');
+ }
  const world=SceneWorld.fromEdits(res.catalog,p.edits);
  check(Array.isArray(p.music)&&p.music.length<=res.catalog.ids.length,'header music edits');
  const music=new Set<number>();
@@ -101,6 +109,7 @@ export function restoreEngineCheckpoint(text:string,source:string,res:OriginalGa
    JSON.stringify(g.variables)===JSON.stringify(script.variables),'shared script/global registers');
  check(uint(g.worldTime.hour)&&uint(g.worldTime.minute,59)&&uint(g.elapsedTime.hours)&&uint(g.elapsedTime.minutes,59)&&uint(g.mapFlags),'world time/flags');
  check(g.palette.base.length===3&&g.palette.target.length===3&&[...g.palette.base,...g.palette.target].every(v=>uint(v,65535))&&uint(g.palette.transition,255),'world tone registers');
+ check(w.chnaTint===undefined||Array.isArray(w.chnaTint)&&w.chnaTint.length===6&&w.chnaTint.every(n=>uint(n,255)),'GF tint registers');
  const pal=w.chnaPalette!;
  check(obj(pal)&&[pal.current,pal.reference,pal.fadeBase,...(pal.saved?[pal.saved]:[])].every(a=>Array.isArray(a)&&a.length===768&&a.every(n=>uint(n,63)))&&uint(pal.renderControl,255),'VGA palette');
  check(!!w.chnaControls&&uint(w.chnaControls.control,255)&&
@@ -108,6 +117,7 @@ export function restoreEngineCheckpoint(text:string,source:string,res:OriginalGa
  check(!!w.chnaInput&&!!w.lookupScratch,'input/lookup registers');
  validateOriginalInput(w.chnaInput!);
  check(Object.values(w.lookupScratch!).every(n=>uint(n)),'lookup scratch');
+ check(w.regionConversation===undefined||uint(w.regionConversation,0x7fff),'region conversation register');
  check(uint(w.savedInteractionDirection)&&!!w.chnaPresentation,'presentation registers');
  validateChnaParty(w.chnaParty!);
  const lead=w.chnaLead!,anchor=w.leader!;
@@ -132,6 +142,7 @@ export function restoreEngineCheckpoint(text:string,source:string,res:OriginalGa
  frame(lead.frame);if(lead.cursor)cursor(lead.cursor);
  const actor=(a:MapwLiveActor)=>{
    check(obj(a)&&typeof a.prepared==='boolean'&&uint(a.remainingDelay,255),'live actor');
+   check(a.renderFlags===undefined||a.renderFlags===0x20000&&!!a.pose,'GF render flags');
    check(a.variant===undefined||[0,2,4].includes(a.variant),'GF variant');
    check(a.battleMapPhase2===undefined||a.battleMapPhase2===true,'GF battle map variant');
    check([a.pathSlot,a.stalePathSlot].every(v=>v===undefined||uint(v,39))&&[a.target,a.contactWord].every(v=>v===undefined||uint(v)),'actor path/contact registers');
@@ -163,7 +174,8 @@ export function restoreEngineCheckpoint(text:string,source:string,res:OriginalGa
  // seedChna with no new inputs forks the current shared owner,
  // not seedRoom. No missing register is silently reinitialized.
  const state=res.runtime.seedChna(w,undefined,undefined);
- return {mode:p.mode,world:state,script,frames:p.frames,completed:structuredClone(p.completed)};
+ return {mode:p.mode,world:state,script,frames:p.frames,completed:structuredClone(p.completed),
+   ...(p.development!==undefined?{development:structuredClone(p.development)}:{})};
 }
 import {writeEntitySection,type EntityRecord} from '../scene/EntityRecords.js';
 function validateCheckpointRecord(record:EntityRecord,position:number){writeEntitySection({records:[record],prefixValues:[position]});}
@@ -171,7 +183,8 @@ export function saveEngineCheckpoint(s:EngineCheckpointState,source:string,res:O
  assertIdle(s.world);
  const {world,...state}=s.world;
  const payload:EngineCheckpointPayload={mode:s.mode,state,script:cloneScriptState(s.script),frames:s.frames,completed:structuredClone(s.completed),
-   edits:world.exportEdits(),music:world.exportHuntMusic()};
+   edits:world.exportEdits(),music:world.exportHuntMusic(),
+   ...(s.development!==undefined?{development:structuredClone(s.development)}:{})};
  const text=encodeEngineCheckpoint(payload,source);
  // The writer must never issue a file its matching reader rejects.
  restoreEngineCheckpoint(text,source,res);

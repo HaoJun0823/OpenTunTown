@@ -2,21 +2,22 @@ import type {OriginalGameResources} from './OriginalGame.js';
 import type {MapwWorldState} from './MapwWorldRuntime.js';
 import {originalSpriteMode,blitOriginalSprite} from '../graphics/OriginalSpriteRaster.js';
 import {originalPanelIndex,originalStockMenuGlyphs} from '../battle/OriginalStockMenu.js';
-import {readDialogue} from '../script/ChapterScripts.js';
+import {readDialogue,type DialogueInstruction} from '../script/ChapterScripts.js';
 import {originalHitBarGlyphs,originalStatusGlyphs} from '../battle/OriginalBattleHud.js';
 import {originalHitGlyphs} from '../battle/OriginalHitNumbers.js';
 import {orderBattleVisualActors,originalBattleSpriteOrigin,type OriginalBattleVisualFrame} from '../battle/OriginalBattleView.js';
 import type {AnimationCursor,AnimationFrame} from './Animation.js';
 import type {IndexedMovieFrame} from '../graphics/MovieArchive.js';
-import {paintScreenText,projectActorCaption,blitActorCaption,type ScreenTextLayer} from '../graphics/ScreenText.js';
+import {projectMoviePortrait,paintScreenText,projectActorCaption,blitActorCaption,type ScreenTextLayer} from '../graphics/ScreenText.js';
 import {movieRgba} from '../graphics/MovieArchive.js';
+import type {OriginalScrollFrame} from '../graphics/OriginalIndexedScroll.js';
 import {blitIndexedFrame} from '../graphics/SpriteArchive.js';
 import {offsetToTile} from './SceneCatalog.js';
 import {composeScene} from './SceneGraphics.js';
 
 /** Indexed preview from the live shared world, not a second world
  * simulation. Only validated, prepared GF poses are drawn. */
-export function renderOriginalGameFrame(resources:OriginalGameResources,s:MapwWorldState,movie?:IndexedMovieFrame,layers:readonly ScreenTextLayer[]=[],fieldOverlays=true){
+export function renderOriginalGameFrame(resources:OriginalGameResources,s:MapwWorldState,movie?:IndexedMovieFrame,layers:readonly ScreenTextLayer[]=[],fieldOverlays=true,scroll?:OriginalScrollFrame,movieDialogue?:DialogueInstruction){
   const entry=s.world.entry(s.entryId),map=resources.loadMap(entry);
   const palette=Uint8Array.from(s.chnaPalette?.current??map.tiles.palette6);
   const rgba=(indices:Uint8Array)=>{
@@ -27,25 +28,53 @@ export function renderOriginalGameFrame(resources:OriginalGameResources,s:MapwWo
     }
     return pixels;
   };
-  if(movie)return {rgba:rgba(movie.indices),mode:'movie' as const,drawn:0,unprepared:0};
+  if(scroll)return {rgba:rgba(scroll.indices),mode:'scroll' as const,drawn:0,unprepared:0,unknownPixels:scroll.unknownIndices.length};
+  if(movie){
+    let indices=movie.indices;
+    if(movieDialogue?.opcode===0x4f&&movieDialogue.portraitWords.length){
+      const p=projectMoviePortrait(movieDialogue);
+      // @20BCD saves the original movie framebuffer before drawing
+      // the transient dialogue; never feed the portrait into deltas.
+      indices=indices.slice();
+      blitOriginalSprite(indices,320,200,resources.frame(p.spriteId,p.frameIndex),p.x,p.y,
+        {kind:'normal',flipX:p.flipX},map.lookup,palette);
+    }
+    return {rgba:rgba(indices),mode:'movie' as const,drawn:0,unprepared:0};
+  }
   const p=s.chnaPresentation;
   if(p?.mapImageArchive!==undefined&&p.mapImageIndex!==undefined)
     return {rgba:rgba(resources.loadMapImages(p.mapImageArchive).frame(p.mapImageIndex)),mode:'map-image' as const,drawn:0,unprepared:0};
+  const field=composeOriginalFieldFrame(resources,s,fieldOverlays);
+  return {rgba:rgba(field.indexed),mode:'map' as const,drawn:field.drawn,unprepared:field.unprepared,overlays:field.overlays};
+}
+
+/** Same indexed field compositor used by the host and the scroll
+ * owner. The snapshot is taken at a real shared frame boundary. */
+export function composeOriginalFieldFrame(resources:OriginalGameResources,s:MapwWorldState,fieldOverlays=true){
+  const entry=s.world.entry(s.entryId),map=resources.loadMap(entry);
   const v={x:(s.chnaCamera?.x??0)*8,y:(s.chnaCamera?.y??0)*8,width:320,height:200};
-  const actors:{slot:number;offset:number;frame:AnimationFrame;cursor?:AnimationCursor}[]=[];let unprepared=0,overlays=0;
+  const actors:{slot:number;offset:number;frame:AnimationFrame;cursor?:AnimationCursor;renderFlags?:number}[]=[];let unprepared=0,overlays=0;
   for(const [slot,r] of entry.entities.records.entries()){
     if(!r.field00||[3,8,9,10,11,13,14].includes(r.field08)||slot<5&&slot>=(s.chnaParty?.count??0)&&!(slot===4&&s.chnaTemporaryLead))continue;
     const f=s.actors[slot]?.pose;
     if(!f){unprepared++;continue;}
-    actors.push({slot,offset:entry.entities.prefixValues[slot],frame:f,cursor:s.actors[slot]?.cursor});
+    actors.push({slot,offset:entry.entities.prefixValues[slot],frame:f,cursor:s.actors[slot]?.cursor,renderFlags:s.actors[slot]?.renderFlags});
   }
   if(s.leader&&s.chnaLead&&!s.chnaLeadHidden&&!s.chnaTemporaryLead)
     actors.push({slot:-1,offset:s.leader.offset,frame:s.chnaLead.frame,cursor:s.chnaLead.cursor});
   actors.sort((a,b)=>a.offset-b.offset||a.slot-b.slot);
+  const palette=Uint8Array.from(s.chnaPalette?.current??map.tiles.palette6);
   const indexed=composeScene(map,v,pixels=>{
     for(const a of actors){
       const p=offsetToTile(map.grid,a.offset),f=a.frame;
-      blitIndexedFrame(pixels,v.width,v.height,resources.frame(f.spriteId,f.frameIndex),
+      if(a.renderFlags){
+        const screenX=p.x*8-v.x,screenY=p.y*8-v.y;
+        const mode=originalSpriteMode({screenX,screenY,footprintWidth:f.footprintWidth,frameWord:f.frameWord,renderFlags:a.renderFlags},map.grid,{x:v.x/8,y:v.y/8});
+        const q=blitOriginalSprite(pixels,v.width,v.height,resources.frame(f.spriteId,f.frameIndex),
+          screenX+f.offsetX-(f.frameWord&0x800?128:0),screenY+f.offsetY-(f.frameWord&0x1000?128:0),
+          mode,map.lookup,palette,s.chnaTint??resources.initialBattleTint);
+        if(q.partial)throw new Error(q.partial);
+      }else blitIndexedFrame(pixels,v.width,v.height,resources.frame(f.spriteId,f.frameIndex),
         p.x*8+f.offsetX-v.x,p.y*8+f.offsetY-v.y,
         map.lookup.length>=256?map.lookup.subarray(0,256):undefined,f.flipX);
       // Original 13670 renders trailing FE records after the base
@@ -60,19 +89,19 @@ export function renderOriginalGameFrame(resources:OriginalGameResources,s:MapwWo
       if(caption&&(a.slot===-1||r&&![7,12,17].includes(r.field08))){
         if(!resources.chainFont)throw new Error('Original CHAIN.DSK required for actor caption');
         const glyphs=projectActorCaption(caption,p.x*8+f.offsetX-v.x,p.y*8+f.offsetY-v.y,
-          s.chnaPresentation?.screenTextStyle??resources.initialScreenTextStyle);
+          s.chnaPresentation?.screenTextStyle??resources.initialScreenTextStyle,a.slot===-1?'independent':'map');
         blitActorCaption(pixels,v.width,v.height,resources.chainFont,glyphs);
       }
     }
   });
-  return {rgba:rgba(indexed),mode:'map' as const,drawn:actors.length,unprepared,overlays};
+  return {indexed,drawn:actors.length,unprepared,overlays};
 }
 
 /** Draw a committed/staged visual snapshot, not exploration poses
  * substituted for combat. Background map and palette are still the
  * original installation. This is an indexed presentation preview;
  * native tint/remap/blend modes are consumed; exact row interleave remains partial. */
-export function renderOriginalBattleFrame(resources:OriginalGameResources,s:MapwWorldState,view:OriginalBattleVisualFrame){
+export function renderOriginalBattleFrame(resources:OriginalGameResources,s:MapwWorldState,view:OriginalBattleVisualFrame,layers:readonly ScreenTextLayer[]=[]){
   const entry=s.world.entry(s.entryId),map=resources.loadMap(entry);
   const v={x:view.camera.x*8,y:view.camera.y*8,width:320,height:200};
   const palette=Uint8Array.from(view.palette?.current??s.chnaPalette?.current??map.tiles.palette6);
@@ -147,5 +176,10 @@ export function renderOriginalBattleFrame(resources:OriginalGameResources,s:Mapw
   }
   // 350B4 draws the target corner sprites after the menu pass.
   for(const g of view.targetMarkers??[])if(menuGlyph(indexed,g))targetGlyphs++;
-  return {rgba:movieRgba(indexed,palette),mode:'battle' as const,drawn:view.actors.length,unprepared:0,rasterModes,mappedPixels,hitGlyphs,barGlyphs,statusGlyphs,commandGlyphs,stockGlyphs,stockNames,targetGlyphs,rowPhaseAfter:rowPhase,partial};
+  const rgba=movieRgba(indexed,palette);
+  if(layers.length){
+    if(!resources.chainFont)throw new Error('Original battle screen text CHAIN.DSK missing');
+    paintScreenText(rgba,palette,resources.chainFont,layers);
+  }
+  return {rgba,mode:'battle' as const,drawn:view.actors.length,unprepared:0,rasterModes,mappedPixels,hitGlyphs,barGlyphs,statusGlyphs,commandGlyphs,stockGlyphs,stockNames,targetGlyphs,rowPhaseAfter:rowPhase,partial};
 }

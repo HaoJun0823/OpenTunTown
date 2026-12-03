@@ -37,6 +37,22 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def validate_source_ref(ref, root, key):
+    """An exact source anchor must stay on its documented line.
+    Mapping-only references remain descriptive, not certified locations.
+    """
+    path = root / ref["path"]
+    require(path.is_file(), "Missing source reference " + key + " " + ref["path"])
+    lines = path.read_text(encoding="utf-8").splitlines()
+    if "line" in ref:
+        require(integer(ref["line"]) and 1 <= ref["line"] <= len(lines), "Stale source line " + key)
+        require(isinstance(ref.get("anchor"), str) and bool(ref["anchor"]), "Missing exact anchor " + key)
+        require(ref["anchor"] in lines[ref["line"]-1], "Stale source anchor " + key + " " + ref["anchor"])
+    elif "anchor" in ref:
+        require(isinstance(ref["anchor"], str) and bool(ref["anchor"]) and any(ref["anchor"] in line for line in lines),
+                "Stale source anchor " + key + " " + str(ref["anchor"]))
+
+
 def validate(exe, matrix, registry, root=ROOT):
     require(sha256(exe) == registry["native"]["sha256"], "Native EXE fingerprint differs from audited build")
     require(sha256(exe) == matrix["baseline"]["native_sha256"], "Matrix fingerprint mismatch")
@@ -61,13 +77,13 @@ def validate(exe, matrix, registry, root=ROOT):
             require(row["audit_status"] in ("unreviewed","decoded","partial","implemented","verified","replaced","excluded"), "Invalid status " + key)
             require(bool(row["current_ts_implementation"]), "Missing implementation/decoder reference " + key)
             for ref in row["current_ts_implementation"]:
-                lines = (root / ref["path"]).read_text(encoding="utf-8").splitlines()
-                require(1 <= ref["line"] <= len(lines), "Stale source line " + key)
-                require(ref["anchor"] in lines[ref["line"]-1], "Stale source anchor " + key + " " + ref["anchor"])
+                validate_source_ref(ref, root, key)
     addresses = {x["entry_address"]: x for x in registry["entries"]}
     require(len(addresses) == len(registry["entries"]), "Duplicate native entry")
     registered = []
     for addr, item in addresses.items():
+        for ref in item["implementation_refs"]:
+            validate_source_ref(ref, root, addr)
         for key in item["dispatch_entries"]:
             require(key in ids and ids[key]["handler_entry"] == addr, "Wrong registry mapping " + key)
             registered.append(key)
@@ -79,6 +95,8 @@ def validate(exe, matrix, registry, root=ROOT):
         "dispatch_entries": len(entries),
         "distinct_dispatch_entries": len({x["handler_entry"] for x in entries}),
         "known_native_entries": len(addresses),
+        "matrix_source_refs": sum(len(row["current_ts_implementation"]) for row in entries),
+        "registry_source_refs": sum(len(row["implementation_refs"]) for row in addresses.values()),
         "documented_dependencies": len(registry["documented_dependencies"]),
         "status": {mode: dict(collections.Counter(x["audit_status"] for x in entries if x["dispatcher"] == mode)) for mode in TABLES},
         "ida_function_count": None,

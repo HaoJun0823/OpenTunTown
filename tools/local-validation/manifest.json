@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "baselineBatch": 189,
+  "baselineBatch": 190,
   "seeds": {
     "181": {
       "filename": "OpenTunTown-Batch181-natural-checkpoint.json",
@@ -835,29 +835,6 @@
       "quick": false
     },
     {
-      "id": "phase16",
-      "title": "phase16 原被动/回调",
-      "group": "战斗",
-      "cmd": [
-        "$NODE",
-        "tools/verify-phase16-126.mjs",
-        "{game}",
-        "{report}"
-      ],
-      "needs": [
-        "node",
-        "game",
-        "game-save"
-      ],
-      "deps": [
-        "core-build"
-      ],
-      "report": true,
-      "rule": "phase16",
-      "timeout": 900,
-      "quick": false
-    },
-    {
       "id": "phase10",
       "title": "phase10 入队/控制流程",
       "group": "战斗",
@@ -878,6 +855,27 @@
       "report": true,
       "rule": "assertions",
       "timeout": 900,
+      "quick": false
+    },
+    {
+      "id": "phase16",
+      "title": "原 phase16 迟滞与30D6F返回语义（当前48组试验的专项验收）",
+      "group": "战斗",
+      "cmd": [
+        "$NODE",
+        "tools/verify-phase16-current-190.mjs",
+        "{case:phase10}",
+        "{report}"
+      ],
+      "needs": [
+        "node"
+      ],
+      "deps": [
+        "phase10"
+      ],
+      "report": true,
+      "rule": "phase16-current",
+      "timeout": 120,
       "quick": false
     },
     {
@@ -1536,11 +1534,11 @@
     },
     {
       "id": "interlude-148",
-      "title": "过场及回退148",
+      "title": "原定时回调正向前缀：完整类型字、GF及真实5C暂停边界",
       "group": "影音/界面",
       "cmd": [
         "$NODE",
-        "tools/verify-interlude-148.mjs",
+        "tools/verify-interlude-prefix-190.mjs",
         "{game}",
         "{report}"
       ],
@@ -1552,7 +1550,7 @@
         "core-build"
       ],
       "report": true,
-      "rule": "assertions",
+      "rule": "interlude-prefix",
       "timeout": 900,
       "quick": false
     },
@@ -2216,7 +2214,7 @@
     },
     {
       "id": "finale-sustained",
-      "title": "终局持续战斗及原动作62",
+      "title": "单人成员诊断：终局持续战斗及演出（保留缺失成员上下文的失败见证）",
       "group": "结局专项",
       "cmd": [
         "$NODE",
@@ -2224,6 +2222,32 @@
         "{game}",
         "{report}",
         "50205",
+        "--sustained"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "finale",
+      "timeout": 7200,
+      "quick": false,
+      "expectedOutcome": 2
+    },
+    {
+      "id": "finale-sustained-party",
+      "title": "完整五人诊断：终局持续战斗及全部结局演出",
+      "group": "结局专项",
+      "cmd": [
+        "$NODE",
+        "tools/verify-final-battles-168.mjs",
+        "{game}",
+        "{report}",
+        "50205",
+        "--party",
         "--sustained"
       ],
       "needs": [
@@ -21482,6 +21506,15 @@
     {
       "script": "tools/verify-web-victory.mjs",
       "reason": "历史/替代诊断入口；未独立核准为当前发布验收契约，不能从其他用例通过推定其通过。"
+    },
+    {
+      "script": "tools/verify-phase16-126.mjs",
+      "reason": "Batch126 的额外返回RNG断言已由Batch132原EXE 30D6F/30D89函数边界证据纠正；当前调度phase10真实48组与phase16新专项合同，旧脚本及报告保留。"
+    },
+    {
+      "script": "tools/verify-interlude-148.mjs",
+      "reason": "Batch148的预期阻塞已由Batch149迁移；当前正向前缀验证完整live type、packed byte和5C，另保留完整149回调。旧脚本及报告保留。"
     }
-  ]
+  ],
+  "historicalSeedBatch": 189
 }

@@ -42,4 +42,17 @@ class Contracts(unittest.TestCase):
         m.write_json(self.report,{"cases":[{"scene":7,"result":"stopped","reason":"unknown","raw":[1,2]}],"traceTail":[{"opcode":21,"offset":42}]})
         q=m.failure_evidence(self.report)
         self.assertEqual(q["partialRows"][0]["scene"],7);self.assertNotIn("raw",q["partialRows"][0])
+    def test_current_phase16_contract(self):
+        data={"trials":48,"delay":30,"retreat":18,"delayFrames":1500,"delayReturnDraws":0,"retreatReturnDraws":0}
+        self.assertEqual(self.result("phase16-current",data),"PASS")
+        self.assertEqual(self.result("phase16-current",{**data,"delayReturnDraws":1}),"FAIL")
+
+    def test_interlude_prefix_not_complete_callback(self):
+        data={"prefixVerified":True,"liveType":773,"packedType":3,"commands":[1,2,3],
+              "event":{"kind":"battle-action","opcode":92,"request":"frame-required"},
+              "callbackCompleted":False,"originalWorldUnchanged":True,"incompleteFinishRejected":True,"wrongOwnerRejected":True}
+        self.assertEqual(self.result("interlude-prefix",data),"PASS")
+        self.assertEqual(self.result("interlude-prefix",{**data,"liveType":5}),"FAIL")
+        self.assertEqual(self.result("interlude-prefix",{**data,"callbackCompleted":True}),"FAIL")
+
 if __name__=="__main__":unittest.main()

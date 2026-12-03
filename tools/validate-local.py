@@ -309,6 +309,14 @@ def evaluate(c,report,log,expected_outputs):
         metrics.update(data["totals"])
         pending=[r for r in data["results"] if r.get("kind")!="completed"]
         if pending:return bad("PARTIAL","部分道具动作不适用于该诊断或被阻塞",pending)
+    elif rule=="phase16-current":
+        metrics.update({k:data[k] for k in ("trials","delay","retreat","delayFrames","delayReturnDraws","retreatReturnDraws")})
+        if data["trials"]!=48 or data["delay"]+data["retreat"]!=48 or not data["delay"] or not data["retreat"] or data["delayReturnDraws"] or data["retreatReturnDraws"]:
+            return bad("FAIL","当前迟滞/撤退返回合同不满足")
+    elif rule=="interlude-prefix":
+        metrics.update(prefixVerified=data["prefixVerified"],liveType=data["liveType"],packedType=data["packedType"],commands=len(data["commands"]),event=data["event"],callbackCompleted=data["callbackCompleted"])
+        if not data["prefixVerified"] or data["liveType"]!=0x0305 or data["packedType"]!=3 or data["callbackCompleted"] or not data["originalWorldUnchanged"] or not data["incompleteFinishRejected"] or not data["wrongOwnerRejected"]:
+            return bad("FAIL","定时回调前缀或暂停所有权合同不满足")
     elif rule=="phase16":
         rows=data["results"];metrics.update(rows=len(rows),finished=sum(bool(r.get("finished")) for r in rows))
         pending=[r for r in rows if not r.get("finished")]

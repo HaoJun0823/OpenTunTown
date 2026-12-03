@@ -292,3 +292,7 @@ MAPW 审计覆盖两个原行为文件及全33项布局；383个MAPA静态引用
 ## 本地离线验收（189-r1）
 
 见 [本地验收手册](LOCAL-VALIDATION.md) 与 [测试 AI 指令](LOCAL-AI-INSTRUCTIONS.md)。默认运行当前完整验收计划，结果按独立用例记录。
+
+
+### Batch190 反馈修复版
+已有189-r1本地环境可用修复覆盖包，见 [验收指南](LOCAL-VALIDATION.md) 第7节。专项入口 `RUN-RETEST-190.cmd`；全量入口 `RUN-VALIDATION.cmd`。保持原版资源和自然存档不变，使用新报告目录。

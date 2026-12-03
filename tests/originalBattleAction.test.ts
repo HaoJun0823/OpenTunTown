@@ -465,7 +465,8 @@ describe('Shared original stock flag and effect-pool semantics',()=>{
    const q=new OriginalBattleActionOwner(rt,{...stockAction(),flags:0xa00a0000,field10:3},rng).hit(s);
    expect(q.numeric!.hits[0].result.status).toEqual({kind:'gauge-reduce',selector:3,roll:1,before:800,after:100});
    expect(q.numeric!.profiles[1].actor.gauge).toBe(100);expect(q.actors[0].phaseWord>>>16).toBe(0);
-   expect(q.numeric!.effectPool.effects.length).toBe(0);expect(q.numeric!.effectPool.events.length).toBe(0);
+   const pool=q.numeric?.effectPool;if(!pool)throw new Error('Expected native effect pool');
+    expect(pool.effects.length).toBe(0);expect(pool.events.length).toBe(0);
    expect(s.numeric!.profiles[1].actor.gauge).toBe(800);
  });
 });
@@ -1147,7 +1148,8 @@ describe('Original 3226D and phase18 anonymous effect rows',()=>{
    rt.allocateImpact(s,1,2,target,8,[0,2],frames,sounds);
    expect(s.impacts.map(x=>x.poolSlot)).toEqual([1,3]);expect(s.liveSlots[1].type).toBe(20);
    syncOriginalEffectSlots(s.liveSlots,[{poolSlot:0}]);expect(s.liveSlots[1].type).toBe(20);
-   expect(()=>syncOriginalEffectSlots(s.liveSlots,[{poolSlot:1}])).toThrow();
+   const liveSlots=s.liveSlots;if(!liveSlots)throw new Error('Expected live combat slots');
+    expect(()=>syncOriginalEffectSlots(liveSlots,[{poolSlot:1}])).toThrow();
    rt.sweepImpact(s,1,frames,sounds);expect(s.impacts.map(x=>x.poolSlot)).toEqual([3]);
    expect(s.liveSlots[1].type).toBe(3);expect(s.liveSlots[1].id).toBe(undefined);
    rt.allocateImpact(s,1,2,target,8,[0,2],frames,sounds);

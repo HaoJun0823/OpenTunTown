@@ -783,7 +783,7 @@ describe('Native CHNA 27 packed map lifecycle',()=>{
    const dest=Array.from({length:10},(_,i)=>30+i);
    expect(q.script?.audio).toEqual({current:dest,saved:dest});
    expect(q.world.state.chnaAudio).toEqual(q.script?.audio);
-   expect(vm.events.filter(e=>e.kind==='presentation-request'&&e.service==='music-configure').map(e=>e.words)).toEqual([dest,temporary,dest]);
+   expect(vm.events.flatMap(e=>e.kind==='presentation-request'&&e.service==='music-configure'?[e.words]:[])).toEqual([dest,temporary,dest]);
  });
  it('TS preserves both audio arrays; BN still packs old records but skips native exit presentation',()=>{
    const ts=fixture([[0x27,12,0x5354,0x4040]]);
@@ -1566,7 +1566,7 @@ describe('Native CHNA five-slot party and presentation services',()=>{
    expect(vm.resumeBattle().kind).toBe('end');const q=vm.finish();
    expect(q.world.kind).toBe('advanced');expect(record(q.world.state,0).field12).toBe(0);
    expect(record(q.world.state,0).field20).toBe(0);
-   expect(q.world.state.chnaParty?.followers[0].behavior).toBe(0);
+   expect(q.world.state.chnaParty?.followers?.[0]?.behavior).toBe(0);
    expect(vm.events.filter(e=>e.kind==='battle-result-behavior')).toEqual([{kind:'battle-result-behavior',slot:0,id:9,program:0}]);
    expect(b.result()).toEqual(settled);expect(record(s,0).field12).toBe(0);
  });

@@ -1,0 +1,267 @@
+{
+  "batch": 190,
+  "entries": 246,
+  "focusedCounts": {
+    "PASS": 8,
+    "INFO": 1
+  },
+  "coreTests": 1010,
+  "registryTests": 7,
+  "coordinatorTests": 15,
+  "fullPartyFinale": {
+    "scope": "Original scene893 and explicit CHNA15 request offset; diagnostic lead (HP12000 and attack4001/171 for victory only), no assigned result, no synthetic actors. Not natural campaign reachability.",
+    "sustained": true,
+    "fullParty": true,
+    "scene": 893,
+    "ref": 50205,
+    "phase": "field",
+    "reason": "",
+    "events": {
+      "battle": 2,
+      "dialogue": 49,
+      "wait": 561,
+      "movie": 3535
+    },
+    "final": {
+      "checkpoint": true,
+      "money": 705,
+      "party": [
+        {
+          "id": 26,
+          "level": 13,
+          "hp": 0,
+          "mp": 25
+        },
+        {
+          "id": 566,
+          "level": 23,
+          "hp": 0,
+          "mp": 35
+        },
+        {
+          "id": 600,
+          "level": 30,
+          "hp": 0,
+          "mp": 50
+        },
+        {
+          "id": 543,
+          "level": 21,
+          "hp": 0,
+          "mp": 40
+        },
+        {
+          "id": 1,
+          "level": 27,
+          "hp": 12113,
+          "mp": 74
+        }
+      ],
+      "roundtrip": true,
+      "bytes": 623185
+    },
+    "trace": [
+      {
+        "chapter": 15,
+        "offset": 55136,
+        "opcode": 17,
+        "detail": "Var 0 == 32: false"
+      },
+      {
+        "chapter": 15,
+        "offset": 55144,
+        "opcode": 2,
+        "detail": "Original shared CHNA 0x2"
+      },
+      {
+        "chapter": 15,
+        "offset": 55152,
+        "opcode": 20,
+        "detail": "Original timer wait 20"
+      },
+      {
+        "chapter": 15,
+        "offset": 55156,
+        "opcode": 24,
+        "detail": "Var 0: 31 -> 32"
+      },
+      {
+        "chapter": 15,
+        "offset": 55160,
+        "opcode": 16,
+        "detail": "Jump -> 0xd760"
+      },
+      {
+        "chapter": 15,
+        "offset": 55136,
+        "opcode": 17,
+        "detail": "Var 0 == 32: true"
+      },
+      {
+        "chapter": 15,
+        "offset": 55164,
+        "opcode": 20,
+        "detail": "Original timer wait 1"
+      },
+      {
+        "chapter": 15,
+        "offset": 55168,
+        "opcode": 38,
+        "detail": "Original shared CHNA 0x26"
+      },
+      {
+        "chapter": 15,
+        "offset": 55170,
+        "opcode": 62,
+        "detail": "Original shared CHNA 0x3e"
+      },
+      {
+        "chapter": 15,
+        "offset": 55172,
+        "opcode": 77,
+        "detail": "Original shared CHNA 0x4d"
+      },
+      {
+        "chapter": 15,
+        "offset": 55174,
+        "opcode": 89,
+        "detail": "Original shared CHNA 0x59"
+      },
+      {
+        "chapter": 15,
+        "offset": 55176,
+        "opcode": 110,
+        "detail": "Original nonreturning main-loop escape"
+      }
+    ],
+    "battles": [
+      {
+        "encounter": 62,
+        "outcome": 2,
+        "actions": 48,
+        "ticks": 2247,
+        "restored": true,
+        "reward": {
+          "money": 105,
+          "totalExperience": 600,
+          "experiencePerSurvivor": 600,
+          "creativePoints": 100,
+          "survivors": 1
+        },
+        "action62Witnesses": 12
+      },
+      {
+        "encounter": 63,
+        "outcome": 2,
+        "actions": 43,
+        "ticks": 2391,
+        "restored": true,
+        "reward": {
+          "money": 100,
+          "totalExperience": 600,
+          "experiencePerSurvivor": 600,
+          "creativePoints": 10,
+          "survivors": 1
+        },
+        "action62Witnesses": 0
+      }
+    ],
+    "pictures": 12,
+    "portraits": 1
+  },
+  "singleMemberFinale": {
+    "phase": "stopped",
+    "reason": "Error: Error: Original slot190 raw search origin outside decoded map",
+    "context": {
+      "scene": 893,
+      "count": 0,
+      "liveParty": [
+        {
+          "id": 0,
+          "type": 3
+        },
+        {
+          "id": 0,
+          "type": 3
+        },
+        {
+          "id": 0,
+          "type": 3
+        },
+        {
+          "id": 0,
+          "type": 3
+        },
+        {
+          "id": 1,
+          "type": 0
+        }
+      ],
+      "required": [
+        {
+          "id": 600,
+          "slots": []
+        },
+        {
+          "id": 26,
+          "slots": []
+        },
+        {
+          "id": 566,
+          "slots": []
+        },
+        {
+          "id": 543,
+          "slots": []
+        }
+      ],
+      "scratch": {
+        "position": 0,
+        "target": 0,
+        "screenX": 0,
+        "offsetX": 0,
+        "direction": 0,
+        "previousDirection": 0,
+        "animation": 0,
+        "screenY": 0,
+        "footprint": 0,
+        "type": 0,
+        "occupancy": 0,
+        "behavior": 0,
+        "behaviorPc": 0,
+        "pathDescriptor": 0,
+        "animationCursor": 0,
+        "flags": 0
+      },
+      "trace": [
+        {
+          "chapter": 15,
+          "offset": 50865,
+          "opcode": 28,
+          "detail": "Original shared CHNA 0x1c"
+        },
+        {
+          "chapter": 15,
+          "offset": 50871,
+          "opcode": 28,
+          "detail": "Original shared CHNA 0x1c"
+        },
+        {
+          "chapter": 15,
+          "offset": 50877,
+          "opcode": 56,
+          "detail": "Original shared CHNA 0x38"
+        },
+        {
+          "chapter": 15,
+          "offset": 50883,
+          "opcode": 82,
+          "detail": "Error: Error: Original slot190 raw search origin outside decoded map"
+        }
+      ]
+    }
+  },
+  "standardTypecheck": "blocked missing vite/client",
+  "standardVitest": "blocked executable",
+  "fullPlan": "not rerun"
+}

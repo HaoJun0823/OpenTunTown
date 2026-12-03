@@ -3,6 +3,7 @@ import copy
 import importlib.util
 import pathlib
 import unittest
+import tempfile
 
 p=pathlib.Path(__file__).with_name("audit-native-registry.py")
 spec=importlib.util.spec_from_file_location("audit_native_registry",p)
@@ -50,6 +51,28 @@ class RegistryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"Invalid function chunk"):
             m.attach_ida(self.export,self.registry)
 
+
+    def test_exact_source_ref_and_stale_line(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=pathlib.Path(d)
+            (root/"owner.ts").write_text("first\ncase 1:\nlast\n",encoding="utf-8")
+            ref={"path":"owner.ts","line":2,"anchor":"case 1:"}
+            m.validate_source_ref(ref,root,"test")
+            with self.assertRaisesRegex(ValueError,"Stale source anchor"):
+                m.validate_source_ref({**ref,"line":1},root,"test")
+            with self.assertRaisesRegex(ValueError,"Stale source line"):
+                m.validate_source_ref({**ref,"line":0},root,"test")
+
+    def test_descriptive_refs_without_line(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=pathlib.Path(d)
+            (root/"owner.ts").write_text("function owner() {}\n",encoding="utf-8")
+            m.validate_source_ref({"path":"owner.ts","mapping":"projection"},root,"test")
+            m.validate_source_ref({"path":"owner.ts","anchor":"owner()","mapping":"projection"},root,"test")
+            with self.assertRaisesRegex(ValueError,"Stale source anchor"):
+                m.validate_source_ref({"path":"owner.ts","anchor":"missing()"},root,"test")
+            with self.assertRaisesRegex(ValueError,"Missing source reference"):
+                m.validate_source_ref({"path":"absent.ts"},root,"test")
 
 if __name__=="__main__":
     unittest.main()

@@ -1,0 +1,581 @@
+#!/usr/bin/env python3
+"""OpenTunTown offline validation coordinator. Python 3.10+, stdlib only."""
+from __future__ import annotations
+import argparse, collections, datetime, hashlib, importlib.util, json, os, platform, re
+import shutil, signal, subprocess, sys, time, traceback, zipfile
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parent.parent
+MANIFEST=ROOT/"tools/local-validation/manifest.json"
+M=json.loads(MANIFEST.read_text(encoding="utf-8"))
+CASES=M["cases"]
+BY_ID={c["id"]:c for c in CASES}
+OK={"PASS","INFO"}
+TERMINAL={"PASS","INFO","FAIL","BLOCKED","TIMEOUT","PARTIAL","DIFFERENCE","UNVERIFIED"}
+MAX_ISSUES=1500
+
+def sha(p):
+    h=hashlib.sha256()
+    with p.open("rb") as f:
+        for block in iter(lambda:f.read(1024*1024),b""):h.update(block)
+    return h.hexdigest()
+
+def tree_digest(directory):
+    if not directory.is_dir() or directory.is_symlink():return None
+    h=hashlib.sha256();files=[f for f in directory.rglob("*") if f.is_file() and not f.is_symlink()]
+    if not files:return None
+    for f in sorted(files):h.update((f.relative_to(directory).as_posix()+"\\0"+sha(f)+"\\n").encode())
+    return h.hexdigest()
+
+def read_json(p):
+    return json.loads(p.read_text(encoding="utf-8-sig"))
+
+def write_json(p,x):
+    p.parent.mkdir(parents=True,exist_ok=True)
+    tmp=p.with_name(p.name+".tmp")
+    tmp.write_text(json.dumps(x,ensure_ascii=False,indent=2,default=str)+"\n",encoding="utf-8")
+    os.replace(tmp,p)
+
+def check_manifest():
+    assert len(BY_ID)==len(CASES),"Duplicate case IDs"
+    seen=set()
+    for c in CASES:
+        assert re.fullmatch(r"[a-z0-9][a-z0-9-]*",c["id"]),c["id"]
+        assert set(c["deps"])<=seen,("Invalid dependency order",c["id"],c["deps"])
+        assert c["timeout"]>0
+        for a in c["cmd"]:
+            if a.startswith("tools/"):assert (ROOT/a).is_file(),a
+            for dep in re.findall(r"\{case:([^}]+)\}",a):
+                assert dep in c["deps"],(c["id"],dep)
+        seen.add(c["id"])
+
+def cli():
+    a=argparse.ArgumentParser(description=__doc__)
+    a.add_argument("--config",default=str(ROOT/"validation.local.json"))
+    a.add_argument("--game-dir",help="Explicit original CHS TunTown directory (not an arbitrary disk search)")
+    a.add_argument("--game-zip",help="Original CHS ZIP; optional when game-dir supplied")
+    a.add_argument("--checkpoints-dir",help="Directory containing the provided checkpoint bundle")
+    a.add_argument("--ida-export",help="Optional original IDA metadata JSON")
+    a.add_argument("--chromium",help="Installed Chromium/Chrome/Edge executable")
+    a.add_argument("--out",help="Empty new report directory, or previous directory with --resume")
+    a.add_argument("--profile",choices=["full","quick"],default=None)
+    a.add_argument("--only",action="append",default=[],help="Exact case ID; dependencies automatically included. Repeat for multiple.")
+    a.add_argument("--list",action="store_true")
+    a.add_argument("--resume",action="store_true")
+    a.add_argument("--timeout-scale",type=float,default=None)
+    a.add_argument("--include-failure-logs",action="store_true",help="Add capped raw failed-case logs to feedback ZIP; review before sharing")
+    return a.parse_args()
+
+def local_path(value,base=ROOT):
+    if not value:return None
+    p=Path(os.path.expandvars(os.path.expanduser(str(value))))
+    return (p if p.is_absolute() else base/p).resolve()
+
+def resolve_game(value):
+    if not value:return None,"未提供 --game-dir"
+    needed=["MAPA.EXE","MAPZ.EXE","MAP/SMMAP.LSK","WSK/WSK.LSK","TunTown.EXE","ORC.EXE","MAPW.EXE","MAPWA.EXE","CHAIN.DSK","CHNA1.EXE"]
+    candidates=[value,value/"TunTown",value/"CHS/TunTown",value/"CHT/TunTown"]
+    found=list(dict.fromkeys(x.resolve() for x in candidates if all((x/n).is_file() for n in needed)))
+    if len(found)==1:return found[0],""
+    if len(found)>1:return None,"目录包含多个原版根，请明确选择 CHS/TunTown（不要混合 CHS/CHT）"
+    return None,"原版目录不完整或路径错误，需 "+", ".join(needed)
+
+def resource_paths(game):
+    # Match the actual loader's canonical file set, plus read-only SM/MA
+    # fixtures and original files used by other existing resource tools.
+    if not game:return []
+    return sorted([f for f in game.rglob("*") if f.is_file() and not f.is_symlink()
+        and f.suffix.upper() in {".EXE",".LSK",".WSK",".PCX",".DSK",".SAV"}],
+        key=lambda f:f.relative_to(game).as_posix().upper())
+
+def zip_input(game,dest):
+    # Only original-install paths accepted by selectOriginalInstall.
+    patterns=(r"(MAPA|MAPZ|MAPW|MAPWA|ORC|TUNTOWN|CHNA[0-9A-Z])\.EXE",
+        r"CHAIN\.DSK",r"MAP/SMMAP\.LSK",r"WSK/(WSK\.LSK|MENU\.WSK)",
+        r"WAV/WAV\.LSK",r"XMI/XMI\.LSK",r"MVE/(V\d{4}\.LSK|S\d{4}\.PCX)",
+        r"DEMO/[A-Z0-9_]{1,8}\.PCX")
+    chosen=[]
+    for f in resource_paths(game):
+        rel=f.relative_to(game).as_posix()
+        if any(re.fullmatch(pattern,rel.upper()) for pattern in patterns):chosen.append((f,rel))
+    assert chosen,"No canonical original resources"
+    tmp=dest.with_suffix(".tmp.zip")
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    with zipfile.ZipFile(tmp,"w",compression=zipfile.ZIP_STORED,allowZip64=True) as z:
+        for f,rel in chosen:z.write(f,rel)
+    os.replace(tmp,dest)
+    return dest
+
+def toolchain(config,chromium):
+    node=shutil.which("node")
+    ts_local=ROOT/"node_modules/typescript/bin/tsc"
+    candidates=[ts_local]
+    tsc=shutil.which("tsc")
+    if tsc:
+        real=Path(tsc).resolve()
+        if real.name=="tsc":candidates.append(real)
+        candidates += [Path(tsc).parent/"node_modules/typescript/bin/tsc",Path(tsc).parent.parent/"lib/node_modules/typescript/bin/tsc"]
+    if os.getenv("APPDATA"):candidates.append(Path(os.environ["APPDATA"])/"npm/node_modules/typescript/bin/tsc")
+    if node:candidates.append(Path(node).parent/"node_modules/typescript/bin/tsc")
+    compiler=next((x for x in candidates if x.is_file() and (x.parent.parent/"package.json").is_file()),None)
+    env=os.environ.copy()
+    env.pop("FORCE_COLOR",None)
+    env.update({"PYTHONUTF8":"1","PYTHONIOENCODING":"utf-8","npm_config_offline":"true","npm_config_audit":"false",
+        "npm_config_fund":"false","PIP_NO_INDEX":"1","PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD":"1","CI":"true","NO_COLOR":"1"})
+    if compiler:
+        env["NODE_PATH"]=os.pathsep.join(filter(None,[str(compiler.parent.parent.parent),env.get("NODE_PATH")]))
+        # Standalone builder uses global tsc when local package is absent.
+        # On Windows require the normal local npm installation for that
+        # fallback rather than invoke a shell script using execFileSync.
+        if os.name!="nt" and tsc:env["TSC"]=tsc
+    playwright=importlib.util.find_spec("playwright") is not None
+    browsers=[chromium] if chromium else [local_path(os.getenv("CHROMIUM_PATH")),Path("/usr/bin/chromium"),
+        *[Path(x) for n in ("chromium","chromium-browser","google-chrome","msedge","chrome") if (x:=shutil.which(n))]]
+    if not chromium:
+        for var in ("ProgramFiles","ProgramFiles(x86)","LOCALAPPDATA"):
+            if os.getenv(var):
+                base=Path(os.environ[var])
+                browsers += [base/"Google/Chrome/Application/chrome.exe",base/"Microsoft/Edge/Application/msedge.exe"]
+        browsers += [Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"),Path("/Applications/Chromium.app/Contents/MacOS/Chromium")]
+        if playwright:
+            try:
+                q=subprocess.run([sys.executable,"-c","from playwright.sync_api import sync_playwright\nwith sync_playwright() as p: print(p.chromium.executable_path)"],capture_output=True,text=True,timeout=12,env=env)
+                if q.returncode==0:browsers.append(Path(q.stdout.strip()))
+            except (OSError,subprocess.TimeoutExpired):pass
+    browser=next((x.resolve() for x in browsers if x and x.is_file()),None)
+    if browser:env["CHROMIUM_PATH"]=str(browser)
+    ts_require=bool(compiler and node)
+    version=""
+    if node:
+        try:version=subprocess.check_output([node,"--version"],text=True,timeout=10).strip()
+        except (OSError,subprocess.SubprocessError):pass
+    ready={"node":bool(node),"typescript":bool(node and compiler),"ts-require":ts_require,
+        "ts-local":bool(node and ts_local.is_file()),"vite":(ROOT/"node_modules/vite/bin/vite.js").is_file(),
+        "vite-types":(ROOT/"node_modules/vite/client.d.ts").is_file(),"vitest":(ROOT/"node_modules/vitest/vitest.mjs").is_file(),
+        "browser":bool(browser and playwright)}
+    reasons={"node":"缺少 Node.js（建议22 LTS）","typescript":"缺少 TypeScript 编译器",
+        "ts-require":"缺少离线核心测试所需 TypeScript","ts-local":"架构审计需本地 node_modules/typescript",
+        "vite":"缺少本地 Vite","vite-types":"缺少本地 vite/client 类型定义","vitest":"缺少本地 Vitest",
+        "browser":"缺少 Python Playwright 或 Chromium/Chrome/Edge 浏览器"}
+    return node,compiler,env,ready,reasons,{"node":version,"python":platform.python_version(),"platform":platform.platform(),
+        "typescript":str(compiler) if compiler else None,"playwright":playwright,"browser":str(browser) if browser else None}
+
+def pick_cases(a,profile):
+    if a.only:
+        wanted=set()
+        def visit(id):
+            if id not in BY_ID:raise ValueError("Unknown case "+id)
+            if id in wanted:return
+            wanted.add(id)
+            for dep in BY_ID[id]["deps"]:visit(dep)
+        for id in a.only:visit(id)
+        return [c for c in CASES if c["id"] in wanted]
+    return [c for c in CASES if profile=="full" or c["quick"]]
+
+def terminate(p):
+    if p.poll() is not None:return
+    try:
+        if os.name=="nt":
+            subprocess.run(["taskkill","/T","/F","/PID",str(p.pid)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=15)
+        else:os.killpg(p.pid,signal.SIGKILL)
+    except (OSError,subprocess.SubprocessError):p.kill()
+    try:p.wait(timeout=15)
+    except subprocess.TimeoutExpired:p.kill();p.wait()
+
+def execute(cmd,log,seconds,env):
+    with log.open("wb") as f:
+        f.write(("COMMAND "+json.dumps(cmd,ensure_ascii=False)+"\n").encode("utf-8"));f.flush()
+        kw={"start_new_session":True} if os.name!="nt" else {"creationflags":subprocess.CREATE_NEW_PROCESS_GROUP}
+        try:p=subprocess.Popen(cmd,cwd=ROOT,env=env,stdout=f,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL,**kw)
+        except OSError as e:return None,"BLOCKED",str(e)
+        try:return p.wait(timeout=seconds),None,None
+        except subprocess.TimeoutExpired:
+            terminate(p);return None,"TIMEOUT",f"超出单项执行上限 {seconds} 秒；已结束子进程"
+        except KeyboardInterrupt:
+            terminate(p);raise
+
+def tail(path,n=24000):
+    if not path.is_file():return ""
+    with path.open("rb") as f:
+        f.seek(max(0,path.stat().st_size-n));return f.read().decode("utf-8",errors="replace")
+
+def compact_row(r):
+    if not isinstance(r,dict):return {"value":str(r)[:500]}
+    keys=("scene","header","slot","reference","ref","expectedEncounter","encounter","result","phase","outcome","commit","committed","entry","reason","error","waitKind","opcode","chapter","offset","ticks","executed","ordinary","tries","action","item","skill","cursor","kind","blocker","finished","file","import","target")
+    out={k:r[k] if isinstance(r[k],(str,int,float,bool,type(None))) else str(r[k])[:1500] for k in keys if k in r}
+    if isinstance(r.get("blocked"),dict):out["blocked"]={k:v for k,v in r["blocked"].items() if k in ("reason","opcode","chapter","offset","slot","kind")}
+    trace=r.get("trace")
+    if isinstance(trace,list):out["traceTail"]=[{k:x[k] for k in ("chapter","offset","opcode","detail") if k in x} for x in trace[-5:] if isinstance(x,dict)]
+    elif isinstance(trace,dict):out["trace"]=trace
+    if isinstance(r.get("request"),dict):out["request"]={k:v for k,v in r["request"].items() if k in ("encounterId","reference","sceneId","returnScript","kind")}
+    return out
+
+def failure_evidence(report):
+    if not report.is_file():return {}
+    try:data=read_json(report)
+    except (OSError,ValueError):return {"reportUnreadable":True}
+    if isinstance(data,list):rows=data
+    elif isinstance(data,dict):
+        rows=[]
+        for name in ("cases","results","fixed","details","blocks","summary","battles","invalid","errors"):
+            if isinstance(data.get(name),list):rows+=data[name]
+    else:return {}
+    selected=[]
+    for r in rows:
+        if not isinstance(r,dict):continue
+        q=r.get("shared") or {}
+        if (r.get("error") or r.get("reason") or r.get("blocked") or r.get("blocker") or r.get("committed") is False or r.get("commit") is False or r.get("result") in ("stopped","blocked","error","probe-error","seed-error") or q.get("result") in ("stopped","blocked","error")):
+            row=compact_row(r)
+            if isinstance(q,dict) and q.get("reason"):row["sharedReason"]=str(q["reason"])[:2000]
+            selected.append(row)
+    result={"partialRows":selected[:MAX_ISSUES],"rowsRead":len(rows)}
+    if isinstance(data,dict):
+        result["terminal"]=compact_row(data)
+        result["counts"]={k:data[k] for k in ("counts","totals") if isinstance(data.get(k),dict)}
+        if isinstance(data.get("final"),dict):result["final"]={k:data["final"][k] for k in ("point","records","money","cp") if k in data["final"]}
+        result["traceTail"]=[compact_row(x) for x in (data.get("traceTail") or [])[-8:] if isinstance(x,dict)]
+    return result
+
+def evaluate(c,report,log,expected_outputs):
+    """Process exit0 is necessary, not sufficient. Each aggregate has its
+    own completeness contract; inventory/paused cases are not gameplay PASS."""
+    rule=c["rule"]
+    data=read_json(report) if c["report"] else None
+    issues=[];metrics={}
+    def bad(status,msg,rows=()):
+        return status,msg,metrics,[compact_row(r) for r in rows][:MAX_ISSUES]
+    if rule=="inventory":
+        if not isinstance(data,(dict,list)):return bad("FAIL","无有效清点结果")
+        return "INFO","清点/有界探针完成，不等于所有分支通过",{"records":len(data)},[]
+    if rule=="tap":
+        text=tail(log,120000)
+        counts={k:int(v) for k,v in re.findall(r"(?m)^# (tests|pass|fail|cancelled|skipped|todo) (\d+)\s*$",text)}
+        if not counts.get("tests") or counts.get("pass")!=counts["tests"] or counts.get("fail",0)!=0:return bad("FAIL","核心断言计数不满足全通过")
+        metrics.update(counts)
+    elif rule in ("architecture","orc-catalog"):
+        # These tools emit one JSON object after the COMMAND header.
+        with log.open("r",encoding="utf-8",errors="replace") as f: text=f.read().split("\n",1)[1]
+        obj,_=json.JSONDecoder().raw_decode(text[text.index("{"):])
+        if rule=="architecture":
+            metrics["imports"]=obj["imports"];metrics["violations"]=len(obj["violations"])
+            if obj["violations"]:return bad("FAIL","存在架构违规",obj["violations"])
+        else:
+            metrics.update({k:obj[k] for k in ("directoryEntries","supportedEncounters","actionCount","bindings")})
+            if obj["supportedEncounters"]!=172 or obj["actionCount"]!=150:return bad("DIFFERENCE","ORC 目录数量与 CHS 基线不一致")
+    elif rule=="map-load":
+        metrics.update(headers=data["headers"],invalid=len(data["invalid"]),emptyRows=len(data["emptyRows"]))
+        if data["invalid"]:return bad("FAIL","存在地图读取/区域异常",data["invalid"])
+    elif rule=="formal-world":
+        counts=data["counts"];metrics.update(headers=data["headers"],entries=data["entries"],counts=counts)
+        rows=data["cases"]
+        if len(rows)!=data["headers"] or sum(counts.values())!=len(rows):return bad("FAIL","地图清点不完整")
+        stopped=[r for r in rows if r["result"] in ("seed-error","probe-error","stopped")]
+        if stopped:return bad("PARTIAL","部分地图探针停止；其余地图仍已执行",stopped)
+        pending=[r for r in rows if r["result"] in ("paused","event-limit")]
+        if pending:return bad("PARTIAL","合法暂停或事件预算，不是完整地图剧情验证",pending)
+    elif rule=="coverage":
+        sc=data["scenes"];metrics.update(entries=sc["entries"],headers=sc["headers"],battle=data["battle"],regionCounts=data["region"]["counts"])
+        rows=sc["errors"]+sc["invalidPortals"]+[r for r in data["region"]["details"] if r.get("result") in ("stopped","error")]
+        if rows:return bad("PARTIAL","资源清点含失败或未迁移的隔离脚本上下文",rows)
+        return "INFO","静态/隔离清点完成；未覆盖自然所有分支",metrics,[]
+    elif rule=="field-overlays":
+        metrics.update(data["totals"])
+        if data["totals"].get("blocked",0):return bad("PARTIAL","存在尚未执行的覆盖图层绑定",data.get("blocked",[]))
+    elif rule=="enemy-actions":
+        metrics.update(data["totals"])
+        rows=data.get("blocks",[])+[r for r in data.get("summary",[]) if r.get("error") or not r.get("executed")]
+        if rows or not data["totals"].get("executed"):return bad("PARTIAL","部分敌方行动未触发或阻塞",rows)
+    elif rule=="fixed-chna":
+        rows=data["details"];metrics.update(rows=data["rows"],committed=data["committed"],shared=data["shared"],stopReasons=data["stopReasons"])
+        if data["rows"]!=415 or len(rows)!=415:return bad("FAIL","固定 CHNA 请求数量不是415")
+        pending=[]
+        for r in rows:
+            q=r.get("shared") or {}
+            if q.get("result") not in ("end","battle"):
+                pending.append({**{k:r.get(k) for k in ("scene","header","slot","reference")},**{k:q.get(k) for k in ("result","reason","trace") if k in q}})
+        if pending:return bad("PARTIAL","部分固定引用未结束/未到达合法战斗暂停",pending)
+        if any((r.get("shared") or {}).get("result")=="battle" for r in rows):
+            return "INFO","415 条引用探针已达结束或战斗暂停；不代表所有剧情分支",metrics,[]
+    elif rule=="mapw-contact":
+        metrics.update(data["counts"])
+        if data["counts"].get("stoppedScripts",0) or data["counts"].get("blockedActors",0):
+            rows=[r for r in data.get("contactRows",[]) if r.get("blocker")]+[r for r in data.get("requests",[]) if r.get("event")=="stopped"]
+            return bad("PARTIAL","固定 MAPW 角色/碰撞请求中存在阻塞",rows)
+    elif rule=="action-results":
+        rows=data["results"];metrics.update(rows=len(rows),counts=dict(collections.Counter(r.get("result","missing") for r in rows)))
+        pending=[r for r in rows if r.get("result")!="end"]
+        if not rows or pending:return bad("PARTIAL","有界动作探针中存在未结束的动作",pending)
+    elif rule=="carry-catalog":
+        metrics.update(data["totals"])
+        pending=[r for r in data["results"] if r.get("kind")!="completed"]
+        if pending:return bad("PARTIAL","部分道具动作不适用于该诊断或被阻塞",pending)
+    elif rule=="phase16":
+        rows=data["results"];metrics.update(rows=len(rows),finished=sum(bool(r.get("finished")) for r in rows))
+        pending=[r for r in rows if not r.get("finished")]
+        if pending:return bad("PARTIAL","部分 phase16 试验未获得目标见证",pending)
+    elif rule=="fixed-native":
+        rows=data["fixed"];metrics.update(data["totals"])
+        if len(rows)!=47:return bad("FAIL","固定战斗请求数量不是47")
+        pending=[r for r in rows if not r.get("commit")]
+        if pending:return bad("PARTIAL","固定战斗请求未全部结算提交",pending)
+    elif rule=="fixed-victory":
+        rows=data["cases"]
+        metrics.update(expected=c["expectedCount"],executed=len(rows),committed=sum(r.get("committed") is True for r in rows))
+        pending=[r for r in rows if r.get("committed") is not True or r.get("outcome")!=2 or r.get("phase")!="field"]
+        if len(rows)!=c["expectedCount"] or pending:return bad("FAIL","诊断胜利路径未全部获胜并提交",pending)
+    elif rule.startswith("finale"):
+        rows=data["results"];actual=[[r.get("request",{}).get("encounterId"),r.get("outcome"),r.get("restored")] for r in rows]
+        metrics.update(phase=data["phase"],battles=actual,events=data["events"])
+        if rule=="finale":
+            if data["phase"]!="field" or actual!=[[62,2,True],[63,2,True]] or not (data.get("final") or {}).get("roundtrip"):
+                return bad("FAIL","结局诊断双战斗/演出未完整提交",[data,*rows])
+        else:
+            if not any(r.get("outcome")==1 for r in rows):
+                return bad("FAIL","未观察到实际失败结算",[data,*rows])
+            # Defeat is not required to play the victory ending. If the
+            # original result branch is not stable, keep it unverified.
+            if data["phase"]!="field" or not (data.get("final") or {}).get("roundtrip"):
+                return bad("PARTIAL","失败战果已观察，战后恢复仍未完成",[data,*rows])
+    elif rule=="checkpoint":
+        exp=c["expected"];metrics.update(roundtrip=data["roundtrip"],byteIdentical=data["byteIdentical"],after=data["after"]["point"])
+        if not all(data.get(k) for k in ("roundtrip","tamperRejected","idleDeterministic")) or data["inputSha256"]!=exp["sha256"]:
+            return bad("FAIL","真实存档验证合同不满足")
+        if data["initial"]["point"]!=exp["point"] or data["initial"]["records"]!=exp["records"]:
+            return bad("FAIL","存档任务或位置与原存档不符",[data["initial"]])
+        if not data["byteIdentical"]:return bad("DIFFERENCE","读取成功、规范化往返成功，但重导出字节不同（可能为格式迁移）")
+    elif rule=="natural":
+        e=c["expected"];f=data["final"];point=f["point"]
+        battles=[{k:b.get(k) for k in ("encounter","outcome","actions","ticks","reward")} for b in data.get("battles",[])]
+        metrics.update(initial=data.get("initial"),final=point,records=f["records"],battles=battles,completed=data.get("completed"),money=f.get("money"),cp=f.get("cp"))
+        if data.get("phase")!="continued" or data.get("error") or point.get("phase")!="field":
+            return bad("FAIL","自然阶段未在稳定场景结束",[data])
+        if point["scene"]!=e["point"]["scene"] or f["records"]!=e["records"] or [(b["encounter"],b["outcome"]) for b in battles]!=[(b["encounter"],b["outcome"]) for b in e["battles"]]:
+            metrics["expected"]={"point":e["point"],"records":e["records"],"battles":e["battles"]}
+            return bad("FAIL","自然任务、目标地图或实际战果偏离",[data])
+        diff=[]
+        if point!=e["point"]:diff.append("地图帧/坐标")
+        if data["initial"]!=e["initial"]:diff.append("起始帧")
+        for key in ("money","cp","inventory","party"):
+            if e.get(key) is not None and f.get(key)!=e[key]:diff.append(key)
+        if battles!=e["battles"]:diff.append("战斗动作/奖励")
+        if e.get("sha256"):
+            got=sha(expected_outputs[0]);metrics["checkpointSha256"]=got
+            if got!=e["sha256"]:diff.append("末尾存档SHA256")
+        if diff:
+            metrics["differences"]=diff
+            metrics["expected"]={k:e[k] for k in ("point","money","cp","battles","sha256") if k in e}
+            return bad("DIFFERENCE","自然阶段目标完成，但与历史版本的数值/字节基线有差异")
+    elif rule=="browser":
+        if data.get("pageErrors") or data.get("networkRequests"):return bad("FAIL","浏览器产生页面错误或外部网络请求",[data])
+    return "PASS","本用例的现有断言与验收范围通过",metrics,issues
+
+def main():
+    check_manifest()
+    a=cli()
+    if a.list:
+        for c in CASES:print(c["id"],"|",c["group"],"|",c["title"])
+        print(f"{len(CASES)} entries; {len(M['excluded'])} historical tools not scheduled.")
+        return 0
+    cfgpath=local_path(a.config)
+    cfg=read_json(cfgpath) if cfgpath.is_file() else {}
+    if not isinstance(cfg,dict):raise ValueError("Config must be a JSON object")
+    profile=a.profile or cfg.get("profile","full")
+    if profile not in ("quick","full"):raise ValueError("Invalid profile")
+    scale=a.timeout_scale if a.timeout_scale is not None else cfg.get("timeout_scale",1)
+    if not isinstance(scale,(int,float)) or not 0.1<=scale<=20:raise ValueError("timeout-scale must be between 0.1 and 20")
+    selected=pick_cases(a,profile)
+    game,game_error=resolve_game(local_path(a.game_dir or cfg.get("game_dir")))
+    archive=local_path(a.game_zip or cfg.get("game_zip"))
+    seed_dir=local_path(a.checkpoints_dir or cfg.get("checkpoints_dir") or "validation-inputs")
+    ida=local_path(a.ida_export or cfg.get("ida_export"))
+    chromium=local_path(a.chromium or cfg.get("chromium"))
+    out=local_path(a.out) if a.out else ROOT/"validation-runs"/(datetime.datetime.now().strftime("%Y%m%d-%H%M%S")+"-"+str(os.getpid()))
+    if a.resume and not a.out:raise ValueError("--resume requires --out")
+    if out==ROOT or any(d and (out==d or d in out.parents) for d in [ROOT/"src",ROOT/"tools",ROOT/"tests",ROOT/"docs",ROOT/"node_modules",ROOT/".lsk-check",game,seed_dir]):
+        raise ValueError("Unsafe output directory; choose an independent validation-runs directory")
+    if out.exists() and any(out.iterdir()) and not a.resume:raise ValueError("Output directory not empty. Use a fresh --out or --resume")
+    local=out/"local";logs=out/"logs";reports=out/"reports"
+    for d in (out,local,logs,reports):d.mkdir(parents=True,exist_ok=True)
+    player=local/"OpenTunTown-engine-player.html"
+    node,tsc,env,ready,reasons,versions=toolchain(cfg,chromium)
+    ready["game"]=bool(game);reasons["game"]=game_error
+    ready["game-save"]=bool(game and (game/"SAVE/SM0.SAV").is_file());reasons["game-save"]="缺少原版 SAVE/SM0.SAV 诊断种子；不生成伪造存档"
+    ready["ida"]=bool(ida and ida.is_file());reasons["ida"]="未提供可选 IDA JSON 导出"
+    ready["zip"]=bool(archive and archive.is_file());reasons["zip"]="未提供有效原版 ZIP"
+    # Prepare only when a selected case actually needs the ZIP.
+    if not archive and game and any("zip" in c["needs"] for c in selected):
+        try:
+            archive=local/"original-install.local.zip"
+            if not (a.resume and archive.is_file()):zip_input(game,archive)
+            ready["zip"]=True
+        except Exception as e:reasons["zip"]=str(e)
+    seeds={}
+    for batch,meta in M["seeds"].items():
+        f=seed_dir/meta["filename"];seeds[batch]=f
+        ready["seed:"+batch]=f.is_file() and sha(f)==meta["sha256"]
+        reasons["seed:"+batch]="缺少或SHA256不符："+meta["filename"]
+    source_files=[]
+    for name in ("src","tests","tools","docs/engine","docs/validation"):
+        source_files.extend(f for f in (ROOT/name).rglob("*") if f.is_file() and not f.is_symlink() and "__pycache__" not in f.parts and f.suffix not in (".pyc",))
+    source_files.extend(ROOT/n for n in ("package.json","package-lock.json","tsconfig.json","vite.config.ts","engine-player.html"))
+    digest=hashlib.sha256()
+    for f in sorted(set(source_files)):
+        digest.update((f.relative_to(ROOT).as_posix()+"\0"+sha(f)+"\n").encode())
+    fingerprints={"sourceSha256":digest.hexdigest(),"manifestSha256":sha(MANIFEST),"resourceFiles":{f.relative_to(game).as_posix():sha(f) for f in resource_paths(game)},
+        "zipSha256":sha(archive) if archive and archive.is_file() else None,
+        "seeds":{k:sha(f) for k,f in seeds.items() if f.is_file()},"idaSha256":sha(ida) if ida and ida.is_file() else None,
+        "packageLockSha256":sha(ROOT/"package-lock.json")}
+    selected_ids=[c["id"] for c in selected]
+    identity={"baselineBatch":M["baselineBatch"],"fingerprints":fingerprints,"toolchain":versions,
+        "ready":ready,"selected":selected_ids,"profile":profile,"timeoutScale":scale}
+    results={}
+    if a.resume:
+        prev=read_json(out/"results.json")
+        if prev["identity"]!=identity:raise ValueError("Resume refused: source, inputs, environment or selected plan changed; start a new run")
+        for r in prev["results"]:
+            if r["status"] in TERMINAL:
+                for rel,d in r.get("artifactHashes",{}).items():
+                    f=out/rel
+                    if not f.is_file() or sha(f)!=d:raise ValueError("Resume refused: output changed "+rel)
+                results[r["id"]]=r
+        if results.get("core-build",{}).get("status")=="PASS" and results["core-build"].get("compiledTreeSha256")!=tree_digest(ROOT/".lsk-check"):
+            print("Generated compile cache missing/changed; rebuilding core before continuing.",flush=True)
+            del results["core-build"]
+    # Player build number is part of the actual JS issue-report contract.
+    build=re.search(r"\bconst BUILD\s*=\s*(\d+)",(ROOT/"src/player/main.ts").read_text(encoding="utf-8"))
+    build_number=build.group(1) if build else "unknown"
+    values={"game":str(game or ""), "zip":str(archive or ""), "ida":str(ida or ""), "root":str(ROOT),"local":str(local),
+        "out":str(out),"player":str(player),"build-number":build_number}
+    values.update({"seed:"+k:str(f) for k,f in seeds.items()})
+    values.update({"case:"+id:str(reports/(id+".json")) for id in BY_ID})
+    def expand(s,c):
+        return re.sub(r"\{([^}]+)\}",lambda m: str(reports/(c["id"]+".json")) if m.group(1)=="report" else values[m.group(1)],s)
+    def redact(s):
+        for path,label in [(ROOT,"<PROJECT>"),(out,"<RUN>"),(game,"<GAME>"),(archive,"<ZIP>"),(seed_dir,"<SEEDS>"),(Path.home(),"<HOME>")]:
+            if path:s=s.replace(str(path),label)
+        return s
+    def scrub(x):
+        if isinstance(x,str):return redact(x)
+        if isinstance(x,list):return [scrub(v) for v in x]
+        if isinstance(x,dict):return {k:scrub(v) for k,v in x.items()}
+        return x
+    def flush(ended=False):
+        rows=[results.get(c["id"],{"id":c["id"],"title":c["title"],"group":c["group"],"status":"PENDING"}) for c in selected]
+        counts=dict(collections.Counter(r["status"] for r in rows))
+        data={"schema":1,"identity":identity,"complete":ended and not counts.get("PENDING"),"counts":counts,"results":rows,
+              "notSelected":[c["id"] for c in CASES if c["id"] not in selected_ids],"historicalExcluded":M["excluded"]}
+        write_json(out/"results.json",data)
+        issues=[r for r in rows if r["status"] not in OK|{"PENDING"}]
+        write_json(out/"issues.json",issues)
+        lines=["# OpenTunTown 本地验收报告","",f"基线 Batch {M['baselineBatch']} · {profile} · 已记录 {len(results)}/{len(selected)}",
+               "", " | ".join(f"{k}={v}" for k,v in sorted(counts.items())),"",
+               "PASS 仅证明该用例合同；INFO=清点；PARTIAL/DIFFERENCE/BLOCKED/TIMEOUT/UNVERIFIED均不算通过。",
+               "自然结局与 DOS 差分必须单独验证。","", "| 用例 | 分类 | 状态 | 说明 |","|---|---|---|---|"]
+        for r in rows:
+            msg=str(r.get("message","")).replace("|","/").replace("\n"," ")[:260]
+            lines.append(f"| {r['id']} | {r['group']} | {r['status']} | {msg} |")
+        lines+=["","详细原始日志及报告位于本机 logs/、reports/、local/，不自动发送。"]
+        (out/"summary.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
+        if ended:
+            # Feedback contains metadata and compact failure evidence only.
+            # Raw screenshots, checkpoints, original archives and IDA
+            # exports are never collected into this ZIP.
+            bundle=out/"feedback.zip"
+            tmp=out/"feedback.tmp.zip"
+            with zipfile.ZipFile(tmp,"w",zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+                z.writestr("results.json",json.dumps(scrub(data),ensure_ascii=False,indent=2))
+                z.writestr("issues.json",json.dumps(scrub(issues),ensure_ascii=False,indent=2))
+                z.writestr("summary.md",redact("\n".join(lines)+"\n"))
+                if a.include_failure_logs:
+                    for r in issues:
+                        f=logs/(r["id"]+".log")
+                        if f.is_file():z.writestr("failure-logs/"+f.name,redact(tail(f,65536)))
+            os.replace(tmp,bundle)
+    print("OpenTunTown offline validation",len(selected),"entries",flush=True)
+    print("Report directory:",out,flush=True)
+    interrupted=False
+    try:
+        flush()
+        for index,c in enumerate(selected,1):
+            id=c["id"]
+            if id in results:
+                print(f"[{index}/{len(selected)}] {id} {results[id]['status']} (resume)",flush=True);continue
+            t=time.monotonic();print(f"[{index}/{len(selected)}] {id} START",flush=True)
+            r={"id":id,"title":c["title"],"group":c["group"],"status":"PENDING","message":"","metrics":{},"issues":[]}
+            report=reports/(id+".json");log=logs/(id+".log")
+            output_files=[Path(expand(s,c)) for s in c.get("outputs",[])]
+            if c["report"]:output_files=[report,*output_files]
+            deps=[]
+            for dep in c["deps"]:
+                allowed=OK|({"PARTIAL"} if c.get("allow_partial_deps") else set())|({"DIFFERENCE"} if c.get("allow_difference_deps") else set())
+                if results.get(dep,{}).get("status") not in allowed:deps.append(dep+":"+results.get(dep,{}).get("status","missing"))
+            missing=[reasons.get(n,n) for n in c["needs"] if not ready.get(n,False)]
+            if c["rule"]=="manual":
+                r.update(status="UNVERIFIED",message=c["reason"])
+            elif missing or deps:
+                r.update(status="BLOCKED",message="；".join(missing+["前置："+x for x in deps]))
+            else:
+                cmd=[]
+                for token in c["cmd"]:
+                    if token=="$NODE":cmd.append(node)
+                    elif token=="$PYTHON":cmd.append(sys.executable)
+                    elif token=="$TSC":cmd.extend([node,str(tsc)])
+                    else:cmd.append(expand(token,c))
+                r["command"]=cmd;r["log"]=str(log.relative_to(out));r["report"]=str(report.relative_to(out)) if c["report"] else None
+                try:
+                    for f in output_files:
+                        if f.exists():
+                            if f.is_symlink() or not f.is_file():raise ValueError("Unsafe existing output "+str(f))
+                            f.unlink()
+                    if id=="core-build":
+                        cache=ROOT/".lsk-check"
+                        if cache.is_symlink():raise ValueError("Refusing symlinked generated compile folder")
+                        if cache.exists():shutil.rmtree(cache)
+                    rc,status,msg=execute(cmd,log,int(c["timeout"]*scale),env)
+                    r["exitCode"]=rc
+                    if status:r.update(status=status,message=msg)
+                    elif rc!=0:
+                        excerpt=tail(log,18000)
+                        environmental=bool(re.search(r"Cannot find (?:module|package|type definition file)|ERR_MODULE_NOT_FOUND|Permission denied|Executable doesn't exist|ModuleNotFoundError: No module named|Cannot find native binding|ERR_DLOPEN_FAILED|lib.*\.so.*not found",excerpt,re.I))
+                        r.update(status="BLOCKED" if environmental else "FAIL",message="运行环境/依赖错误" if environmental else f"子测试返回非零退出码 {rc}",errorTail=excerpt[-9000:])
+                    elif any(not f.is_file() or not f.stat().st_size for f in output_files):
+                        r.update(status="FAIL",message="退出码为0但缺少必需报告/产物")
+                    else:
+                        # Natural evaluation needs the emitted checkpoint,
+                        # not the report, as its first output argument.
+                        extras=[Path(expand(s,c)) for s in c.get("outputs",[])]
+                        status,msg,metrics,issues=evaluate(c,report,log,extras)
+                        r.update(status=status,message=msg,metrics=metrics,issues=issues)
+                    if r["status"] in ("FAIL","TIMEOUT","BLOCKED"):
+                        try:r["partialEvidence"]=failure_evidence(report)
+                        except Exception as e:r["partialEvidence"]={"readError":str(e)}
+                    if r["status"] not in OK and "errorTail" not in r and log.is_file() and r["status"] not in ("DIFFERENCE","PARTIAL"):
+                        r["errorTail"]=tail(log,9000)
+                    r["artifactHashes"]={str(f.relative_to(out)):sha(f) for f in output_files if f.is_file()}
+                    if id=="core-build" and r["status"]=="PASS":
+                        r["compiledTreeSha256"]=tree_digest(ROOT/".lsk-check")
+                        if not r["compiledTreeSha256"]:r.update(status="FAIL",message="核心编译未生成产物")
+                except KeyboardInterrupt:raise
+                except Exception as e:
+                    r.update(status="FAIL",message="验收合同/编排异常："+str(e),errorTail=traceback.format_exc()[-9000:])
+            r["durationSeconds"]=round(time.monotonic()-t,3)
+            results[id]=r;flush()
+            print(f"[{index}/{len(selected)}] {id} {r['status']} ({r['durationSeconds']}s) {r['message']}",flush=True)
+    except KeyboardInterrupt:
+        interrupted=True
+        print("Interrupted. Completed entries saved; resume with the same arguments and --resume --out.",flush=True)
+    finally:
+        flush(ended=True)
+    counts=collections.Counter(r["status"] for r in results.values())
+    print("SUMMARY",dict(counts),flush=True)
+    print("Feedback ZIP:",out/"feedback.zip",flush=True)
+    if interrupted:return 130
+    if any(counts[k] for k in ("FAIL","TIMEOUT","DIFFERENCE")):return 1
+    if any(counts[k] for k in ("PARTIAL","BLOCKED","UNVERIFIED")):return 2
+    return 0
+
+if __name__=="__main__":
+    try:sys.exit(main())
+    except Exception as e:
+        print("VALIDATION SETUP ERROR:",e,file=sys.stderr)
+        sys.exit(3)

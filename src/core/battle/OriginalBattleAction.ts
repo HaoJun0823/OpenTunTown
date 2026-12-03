@@ -336,6 +336,20 @@ export class OriginalBattleActionRuntime{
     return {kind:'advanced',state:s,sounds,frames};
   }catch(error){return {kind:'blocked',state:source,reason:String(error),sounds:[],frames:[]};}
  }
+ /** CHNA15 live field10: 1F86F writes B5F9 and calls 1C756.
+  * GF progression resets its cursor on a direction change, even
+  * with the same animation; no numeric hit or main scan occurs. */
+ face(source:BattleActionState,slot:number,id:number,direction:number):BattleActionStep{
+   try{
+     if(![0,2,4,6].includes(direction))throw new Error('Invalid original result direction');
+     const s=structuredClone(source),a=s.actors.find(x=>x.slot===slot&&x.id===id);
+     if(!a||a.type===3||phase(a)!==0)throw new Error('Original result direction requires a resident idle battle actor');
+     const frames:AnimationFrame[]=[],sounds:AnimationSound[]=[];
+     a.direction=direction;this.draw(s,a,frames,sounds);
+     if(phase(a)!==0)throw new Error('Original result direction changed unsupported phase');
+     return {kind:'advanced',state:s,frames,sounds};
+   }catch(error){return {kind:'blocked',state:source,reason:String(error),frames:[],sounds:[]};}
+ }
  /** Shared 31EC3 arrival and 31FBD return preparation. */
  private arriveAttack(s:BattleActionState,a:BattleActionActor,frames:AnimationFrame[],sounds:AnimationSound[]){
    a.direction=this.targetDirection(s);

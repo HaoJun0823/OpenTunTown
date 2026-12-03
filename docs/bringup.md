@@ -923,3 +923,41 @@ Natural region420, task92->93, member562 returns. Actor551/ref428 executes 72 di
 ## Batch 179 — Cat King pursuit and production history
 
 Natural ORC23/39/24 victories, ref433/435, scene519/frame11747; PDA first aid and bandage manufacture; lifetime repeat metadata cap corrected using native produced-bit evidence, actual repeat count99->119. 1000 core tests, 1205 imports zero violations. See MIGRATION-179.md.
+
+
+### Batch180 — ORC28 result direction
+
+症状：钢毛战后 CHNA4/10208 停于恢复保护。证据：15/8000/800A/652/4，原1F86F写B5F9并调用1C756，方向变化重置EE39。修复：在结果实时战斗银行中执行受限朝向写入与GF刷新，不绕过恢复事务。验证：原战果一致，CHNA437完整提交，1002核心测试通过。详见 [Batch180](MIGRATION-180.md)。
+
+
+### Batch181 — 战后非战斗演员与撤退演出
+
+ORC29 首次于 CHNA11/18169 停止，第一次补丁仍因角色所有权错误而受保护。392 属于 scene157 非战斗地图槽27，714 属于 ORC29 战斗槽。复用原有地图草稿、共享路径池与GF服务，支持受限 type0 结果写入、显式路径及独立帧延迟。三次战斗报告一致；最终完整提交北区收复及会议剧情，1004核心测试通过。详见 [Batch181](MIGRATION-181.md)。
+
+
+## Batch 183：ORC42败北演出
+症状：CHNA5@56193因当前地图数字头选择器700而阻塞；后续@56665跨bank 55误用原槽4。证据：原MAPA selector700==当前header90140；真实ORC42结果bank主角物理slot2。根因：结果服务遗漏等价header、明确放置、跨bank朝向及隐藏类型。修复：共享结果owner和原路径池，映射sourceSlot至实际live slot，type0/3使用原GF服务，保留remote/unowned保护。验证：实际战斗结果一致，最终52结果绘制帧，任务98提交，存档独立重放完全一致。详见 MIGRATION-183.md。
+
+
+## Batch 184：捕狗队与战后淡出
+CHNA12@35535的15字段0由原1F7CB直接写AC99，保留原GF/路径；CHNA7@41388的02为战后调色板减法，独立于地图实体恢复。ORC44胜利、ORC43败北均实际执行，后者13步淡出到全黑并正常47/25，最终任务102。详见 MIGRATION-184.md。
+
+
+## Batch 185：隐藏队员与音乐盒
+CHNA7@44585隐藏驻留阿吉，旧普通战斗入口误拒绝type3。原2F5AC跳过type3战斗GF但保留五槽数值，348EF恢复随行type17。修复原身份与活动资格分离，隐藏队员保留HP/MP且不分经验或撤退。真实ORC45须选音乐盒对敌，既有3312C/3317C特殊语义接通。独立重放一致，任务104提交；详见 MIGRATION-185.md。
+
+
+## Batch 186：无GF机关的自然验证
+真梦家下水道1733为type16/GF0，field14=33531、field18=0，不能用普通鼠标框命中。原scanFieldContact已具备手动碰撞语义，仅修正验证驱动的引用核对（field18高位未置则field14）。实际763、761独立重放存档一致。没有修改引擎碰撞、地图或剧情。详见 MIGRATION-186.md。
+
+
+## Batch 187：相邻区域的验证路线
+553区域770入口与出口相邻，直接默认向右误出场；实际左移后重新触发通过。578桥上自动最短路线误入577，改用真实左移及776触发。仅新增验证驱动move有界方向输入；无碰撞补丁。对话765内出现原字节转义，暂不猜测修复。详见 MIGRATION-187.md。
+
+
+## Batch 188：长路线执行预算
+两次长路线验证触及外部执行时限，未形成完整报告，废弃中间结果；按原始入口拆为短段重放通过。无需修改碰撞、剧情或战斗。正常制造及猎师交互独立重放存档一致。详见 MIGRATION-188.md。
+
+
+## Batch 189：原入口选择与长路线
+泡泡街自动路线误入商铺1054，先向南移动后正常进入1007；旧基地正门阻塞需原337碰撞触发781，非引擎故障。长枯井路线38秒外部时限中断，拆分后实际ORC102胜利并下井。拒绝记录不计入自然进度。核心未修改。详见 MIGRATION-189.md。

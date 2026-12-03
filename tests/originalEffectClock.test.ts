@@ -28,13 +28,13 @@ describe('Native type7 phase5/22..26 lifecycle',()=>{
    for(const kind of ['gauge-lock','evade-boost','attack-reduce','haste','slow'] as const){
      const a=actor('E0',0),e=effect(kind,1),first=tick([a],[e]);
      const locked=first.effects[0];
-     expect(locked.native?.phaseWord!>>>16).toBe(nativeEffectPhase(kind));
+     expect(locked.native?.phaseWord>>>16).toBe(nativeEffectPhase(kind));
      expect(locked.remaining).toBe(1);expect(locked.native?.locked).toBe(true);
      expect(locked.native?.targetPosition).toBe(a.positionOffset-16);
      expect(nativeEffectLocks(first.effects,'E0')).toBe(1);
      expect(first.roster[0].gauge).toBe(a.gauge);
      const second=tick(first.roster,first.effects,2);
-     expect(second.effects[0].remaining).toBe(0);expect(second.effects[0].native?.phaseWord!>>>16).toBe(5);
+     expect(second.effects[0].remaining).toBe(0);expect(second.effects[0].native?.phaseWord>>>16).toBe(5);
      expect(nativeEffectLocks(second.effects,'E0')).toBe(0);expect(second.events).toEqual([]);
      expect(second.roster[0].gauge).toBe(kind==='gauge-lock'?0:40);
      const third=tick(second.roster,second.effects,3),last=tick(third.roster,third.effects,4);
@@ -48,7 +48,7 @@ describe('Native type7 phase5/22..26 lifecycle',()=>{
    const a=actor('E0',0),e=effect('periodic-hit',2,3);
    const one=tick([a],[e]);expect(one.effects[0].elapsed).toBe(1);expect(one.events).toEqual([]);
    const two=tick(one.roster,one.effects,2),three=tick(two.roster,two.effects,3);
-   expect(three.effects[0].native?.phaseWord!>>>16).toBe(22);expect(three.effects[0].remaining).toBe(2);
+   expect(three.effects[0].native?.phaseWord>>>16).toBe(22);expect(three.effects[0].remaining).toBe(2);
    expect(three.roster[0].hp).toBe(1000);
    const four=tick(three.roster,three.effects,4);
    expect(four.effects[0].remaining).toBe(1);expect(four.effects[0].elapsed).toBe(0);
@@ -58,9 +58,9 @@ describe('Native type7 phase5/22..26 lifecycle',()=>{
  it('waits on original target bit28 without consuming a repeat or allocating another lock',()=>{
    const a=actor('E0',0),e=effect('gauge-lock');
    const blocked=tick([a],[e],1,()=>({...pose(),flags:0x90000000}));
-   expect(blocked.effects[0].elapsed).toBe(1);expect(blocked.effects[0].native?.phaseWord!>>>16).toBe(5);
+   expect(blocked.effects[0].elapsed).toBe(1);expect(blocked.effects[0].native?.phaseWord>>>16).toBe(5);
    expect(blocked.effects[0].remaining).toBe(2);expect(nativeEffectLocks(blocked.effects,'E0')).toBe(0);
-   const q=tick(blocked.roster,blocked.effects,2);expect(q.effects[0].native?.phaseWord!>>>16).toBe(23);
+   const q=tick(blocked.roster,blocked.effects,2);expect(q.effects[0].native?.phaseWord>>>16).toBe(23);
  });
  it('checks periodic cure bits at phase22, but nonperiodic effects retain their actual repeats after a cure',()=>{
    const a=actor('E0',0);a.statusBits=0;

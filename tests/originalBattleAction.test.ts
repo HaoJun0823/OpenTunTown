@@ -48,6 +48,29 @@ function chapters(words:number[]){
 }
 const end=0x4040;
 describe('Original native phase15 action/GF interpreter',()=>{
+ it('writes result actor facing and refreshes GF without mutating the numeric source',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([1,0x444f,2,0x444f,0xffff]),grid,()=>{});
+   const s=seed();s.actors[1].phaseWord=0;
+   const prior=structuredClone(s);
+   const q=rt.face(s,6,7,6);
+   expect(q.kind).toBe('advanced');expect(q.frames.length).toBe(1);
+   expect(q.state.actors[1].direction).toBe(6);
+   expect(q.state.actors[1].hp).toBe(prior.actors[1].hp);
+   expect(q.state.actors[0]).toEqual(prior.actors[0]);expect(s).toEqual(prior);
+   const again=rt.face(q.state,6,7,6);expect(again.kind).toBe('advanced');
+   expect(again.frames[0].frameIndex).toBe(2);
+   const back=rt.face(again.state,6,7,4);expect(back.kind).toBe('advanced');
+   expect(back.frames[0].frameIndex).toBe(1);
+ });
+ it('rejects missing, hidden, active-phase and invalid-direction result targets transactionally',()=>{
+   const rt=new OriginalBattleActionRuntime(catalog([1,0x444f,0xffff]),grid,()=>{});
+   const s=seed();s.actors[1].phaseWord=0;
+   const prior=structuredClone(s);
+   for(const q of [rt.face(s,6,99,4),rt.face(s,6,7,3),rt.face(s,2,1,4),
+      rt.face({...s,actors:s.actors.map(a=>a.slot===6?{...a,type:3}:a)},6,7,4)])
+      expect(q.kind).toBe('blocked');
+   expect(s).toEqual(prior);
+ });
  it('reloads AL into AH only at the original gate and preserves the upper phase',()=>{
    expect(battleAnimationGate(0x000f0002)).toEqual({word:0x000f0202,ready:true});
    expect(battleAnimationGate(0x000f0202)).toEqual({word:0x000f0102,ready:false});
@@ -442,7 +465,7 @@ describe('Shared original stock flag and effect-pool semantics',()=>{
    const q=new OriginalBattleActionOwner(rt,{...stockAction(),flags:0xa00a0000,field10:3},rng).hit(s);
    expect(q.numeric!.hits[0].result.status).toEqual({kind:'gauge-reduce',selector:3,roll:1,before:800,after:100});
    expect(q.numeric!.profiles[1].actor.gauge).toBe(100);expect(q.actors[0].phaseWord>>>16).toBe(0);
-   expect(q.numeric!.effectPool!.effects.length).toBe(0);expect(q.numeric!.effectPool!.events.length).toBe(0);
+   expect(q.numeric!.effectPool.effects.length).toBe(0);expect(q.numeric!.effectPool.events.length).toBe(0);
    expect(s.numeric!.profiles[1].actor.gauge).toBe(800);
  });
 });
@@ -1124,7 +1147,7 @@ describe('Original 3226D and phase18 anonymous effect rows',()=>{
    rt.allocateImpact(s,1,2,target,8,[0,2],frames,sounds);
    expect(s.impacts.map(x=>x.poolSlot)).toEqual([1,3]);expect(s.liveSlots[1].type).toBe(20);
    syncOriginalEffectSlots(s.liveSlots,[{poolSlot:0}]);expect(s.liveSlots[1].type).toBe(20);
-   expect(()=>syncOriginalEffectSlots(s.liveSlots!, [{poolSlot:1}])).toThrow();
+   expect(()=>syncOriginalEffectSlots(s.liveSlots,[{poolSlot:1}])).toThrow();
    rt.sweepImpact(s,1,frames,sounds);expect(s.impacts.map(x=>x.poolSlot)).toEqual([3]);
    expect(s.liveSlots[1].type).toBe(3);expect(s.liveSlots[1].id).toBe(undefined);
    rt.allocateImpact(s,1,2,target,8,[0,2],frames,sounds);

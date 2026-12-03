@@ -266,12 +266,19 @@ export class ChnaWorldSession{
         // 20F8F movie playback. The runtime validates the WAV resource.
         if(!CHNA_SHARED_OPS.includes(op))return undefined;
         if(this.combatPhase==='resolved'||this.combatPhase==='prepared'){
+          // 1F5F2/1F75D: numeric header selectors that resolve to the
+          // active header use the same live columns as selector 8000.
+          // A genuinely remote header is not a live actor selector.
+          if(op===0x15&&args[0]!==0x8000&&
+             this.staged.world.catalog.headerForSelector(args[0])===current().headerOffset)
+            args=[0x8000,...args.slice(1)];
           if(op===0x1c||op===0x56){
             const q=this.combat!.presentation(op,args,request.slot,(slot,dir,gf,prior,evacuated)=>
               runtime.battleMapActorFrame(this.staged,slot,dir,gf,prior,evacuated));
             if(q){
-              const {resultSounds,...presentation}=q;
+              const {resultSounds,mapEvents,...presentation}=q;
               this.history.push({kind:'battle-presentation',opcode:op,...presentation});
+              if(mapEvents)this.history.push(...mapEvents);
               if(resultSounds)for(const sound of resultSounds)this.history.push({kind:'sound',slot:-1,sound});
             }
             return 'Original battle actor GF presentation request';
@@ -281,10 +288,51 @@ export class ChnaWorldSession{
             this.history.push({kind:'battle-result-behavior',...q});
             return 'Original result follower behavior write';
           }
+          if(op===0x15&&args[0]===0x8000&&(args[1]&0x7fff)===10){
+            const {frames,sounds,...edit}=this.combat!.resultActorDirection(args);
+            this.history.push({kind:'battle-result-direction',...edit});
+            for(const frame of frames)this.history.push({kind:'frame',slot:edit.slot,frame});
+            for(const sound of sounds)this.history.push({kind:'sound',slot:edit.slot,sound});
+            return 'Original result actor direction write';
+          }
+          if(op===0x15&&args[0]===0x8000&&(args[1]&0x7fff)===8){
+            const {frames,sounds,mapEvents,...edit}=this.combat!.resultActorType(args);
+            this.history.push({kind:'battle-result-type',...edit});
+            if(mapEvents)this.history.push(...mapEvents);
+            for(const frame of frames)this.history.push({kind:'frame',slot:edit.slot,frame});
+            for(const sound of sounds)this.history.push({kind:'sound',slot:edit.slot,sound});
+            return 'Original result actor type write';
+          }
+          if(op===0x15&&args[0]===0x8000&&args[1]===65535){
+            const q=this.combat!.resultMapPlacement(args);
+            this.history.push(...q.events);
+            return 'Original result map actor placement';
+          }
+          if(op===0x55){
+            const q=this.combat!.resultMapFacing(args);
+            this.history.push(...q.events);
+            return 'Original result map actor horizontal facing';
+          }
+          if(op===2){
+            this.combat!.resultPaletteSubtract(args);
+            this.history.push({kind:'palette',opcode:op,words:args.slice()});
+            return 'Original result palette subtract';
+          }
+          if(op===7){
+            // 1F317 writes the independent presentation delay word.
+            // Preserve the same staged register through 48/25, not
+            // the live combat numeric or field actor bank.
+            if(args.length!==1||!Number.isInteger(args[0])||args[0]<0||args[0]>65535||!this.staged.chnaPresentation)
+              throw new Error('Original result frame delay needs presentation register');
+            this.staged={...this.staged,chnaPresentation:{...this.staged.chnaPresentation,frameDelay:args[0]}};
+            this.history.push({kind:'control',opcode:op,words:args.slice()});
+            return 'Original result presentation delay write';
+          }
           if(op===0x52||op===0x53){
             const q=this.combat!.resultPathCommand(op,args);
-            const {frames,sounds,...path}=q;
+            const {frames,sounds,mapEvents,...path}=q;
             this.history.push({kind:'battle-result-path',opcode:op,...path});
+            if(mapEvents)this.history.push(...mapEvents);
             for(const frame of frames)this.history.push({kind:'frame',slot:q.slot,frame});
             for(const sound of sounds)this.history.push({kind:'sound',slot:q.slot,sound});
             return 'Original result battle actor path';

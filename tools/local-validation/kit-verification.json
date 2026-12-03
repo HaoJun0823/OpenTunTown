@@ -1,0 +1,168 @@
+{
+  "kit": "189-r1",
+  "baselineBatch": 189,
+  "entries": 245,
+  "automatedEntries": 241,
+  "naturalSegments": 115,
+  "historicalExcluded": 199,
+  "coordinatorUnitTests": {
+    "passed": 13,
+    "failed": 0
+  },
+  "runnerSmoke": {
+    "counts": {
+      "PASS": 7,
+      "BLOCKED": 2,
+      "UNVERIFIED": 1
+    },
+    "cases": [
+      {
+        "id": "core-build",
+        "status": "PASS",
+        "message": "本用例的现有断言与验收范围通过",
+        "metrics": {}
+      },
+      {
+        "id": "typecheck",
+        "status": "BLOCKED",
+        "message": "缺少本地 vite/client 类型定义",
+        "metrics": {}
+      },
+      {
+        "id": "vitest",
+        "status": "BLOCKED",
+        "message": "缺少本地 Vitest",
+        "metrics": {}
+      },
+      {
+        "id": "core-tests",
+        "status": "PASS",
+        "message": "本用例的现有断言与验收范围通过",
+        "metrics": {
+          "tests": 1010,
+          "pass": 1010,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      {
+        "id": "architecture",
+        "status": "PASS",
+        "message": "本用例的现有断言与验收范围通过",
+        "metrics": {
+          "imports": 1207,
+          "violations": 0
+        }
+      },
+      {
+        "id": "orc-catalog",
+        "status": "PASS",
+        "message": "本用例的现有断言与验收范围通过",
+        "metrics": {
+          "directoryEntries": 173,
+          "supportedEncounters": 172,
+          "actionCount": 150,
+          "bindings": 748
+        }
+      },
+      {
+        "id": "checkpoint-188",
+        "status": "PASS",
+        "message": "本用例的现有断言与验收范围通过",
+        "metrics": {
+          "roundtrip": true,
+          "byteIdentical": true,
+          "after": {
+            "scene": 201,
+            "p": {
+              "x": 1,
+              "y": 26
+            },
+            "frame": 32595,
+            "phase": "field"
+          }
+        }
+      },
+      {
+        "id": "checkpoint-189",
+        "status": "PASS",
+        "message": "本用例的现有断言与验收范围通过",
+        "metrics": {
+          "roundtrip": true,
+          "byteIdentical": true,
+          "after": {
+            "scene": 197,
+            "p": {
+              "x": 54,
+              "y": 13
+            },
+            "frame": 34789,
+            "phase": "field"
+          }
+        }
+      },
+      {
+        "id": "natural-189-01",
+        "status": "PASS",
+        "message": "本用例的现有断言与验收范围通过",
+        "metrics": {
+          "initial": 32594,
+          "final": {
+            "scene": 202,
+            "p": {
+              "x": 230,
+              "y": 26
+            },
+            "frame": 32595,
+            "phase": "field"
+          },
+          "records": [
+            113,
+            114
+          ],
+          "battles": [],
+          "completed": 1,
+          "money": 2991,
+          "cp": 160
+        }
+      },
+      {
+        "id": "dos-diff",
+        "status": "UNVERIFIED",
+        "message": "需要原版DOSBox自动化/同步基准与实测数据；不能用现代渲染哈希代替原DOS对照。",
+        "metrics": {}
+      }
+    ],
+    "resume": "same identity successfully resumed, no completed cases re-executed"
+  },
+  "additionalObserved": {
+    "playerBuild": "PASS",
+    "registryImporterTests": "PASS",
+    "nativeRegistry": "FAIL: Stale source anchor CHNA:0x01 case 1:",
+    "currentBrowser": {
+      "scope": "Current player imported real late checkpoint; actual UI save, canvas, mobile and zero external requests. Not DOS differential.",
+      "scene": 197,
+      "records": [
+        118
+      ],
+      "canvasSha256": "bc66b90c33279aed494fc92747d8f8236d280126e8535cb4574c71a9c120f264",
+      "checkpoint": true,
+      "pageErrors": [],
+      "networkRequests": [],
+      "mobileNoHorizontalOverflow": true
+    }
+  },
+  "unverified": [
+    "full plan execution",
+    "Windows launcher on actual Windows",
+    "macOS",
+    "full natural ending",
+    "DOS differential"
+  ],
+  "notes": [
+    "The initial larger orchestration smoke was interrupted by the sandbox deadline; a later smaller actual run completed. A JSON parser problem with trailing runtime warnings was corrected before the successful smoke.",
+    "The final coordinator self-tests passed after adding compact failure evidence. No core or test source was changed."
+  ]
+}

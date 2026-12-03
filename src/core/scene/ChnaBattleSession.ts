@@ -1,3 +1,5 @@
+import {originalHorizontalFacing,originalHorizontalFacingX} from './OriginalHorizontalFacing.js';
+import {applyChnaPalette} from './ChnaPalette.js';
 import {OriginalBattlePresentation} from '../battle/OriginalBattlePresentation.js';
 import type {ScreenTextStyle} from '../graphics/ScreenText.js';
 import {originalMainDispatch,type OriginalMainDispatch} from '../battle/OriginalDispatchLatch.js';
@@ -161,10 +163,10 @@ export class ChnaBattleSession{
       throw new Error('Original special gauge/status registers not migrated');
     if(state.chnaLead.id!==p.slots[4].id||
       // 2F5AC skips type3, not every type other than 17. CHNA
-      // may temporarily place a real resident follower in type2
-      // before calling the battle. Keep its original live type;
+      // may temporarily place a resident follower in type2 or hide
+      // it as type3 before battle. Keep its original live type;
       // no roster identity or geometry is inferred from type alone.
-      e.entities.records.slice(0,p.count).some((x,i)=>x.field00!==p.slots[i].id||![2,17].includes(x.field08))||
+      e.entities.records.slice(0,p.count).some((x,i)=>x.field00!==p.slots[i].id||![2,3,17].includes(x.field08))||
       e.entities.records.slice(p.count,5).some(x=>x.field00))
       throw new Error('Ordinary battle roster/live-slot mismatch');
     if(p.slots.some((s,i)=>(i<p.count||i===4)&&(!s.maxHp||!s.level)))
@@ -1000,6 +1002,21 @@ export class ChnaBattleSession{
   private resultChoreography=false;
   private resultPathSlots=new Set<number>();
   private resultBehaviors=new Map<number,{slot:number;id:number;program:number}>();
+  private resultMapSlots=new Set<number>();
+  private resultMapPaths=new Set<number>();
+  private resultMapCommand(opcode:number,args:number[],slot:number){
+    const {source}=this.resultOwner();
+    if(slot<5||this.combatSlots.has(slot)||this.mapFrames.has(slot)||
+       this.entryGeometry?.evacuated.some(a=>a.slot===slot))
+      throw new Error('Original result map command needs a noncombat unpreserved owner');
+    const q=this.worldRuntime!.battleInterludeMapCommand(this.mapDraft!,[...this.combatSlots],opcode,args);
+    if(q.slots.length!==1||q.slots[0]!==slot)throw new Error('Original result map command owner mismatch');
+    // Preserve a single shared path pool across both actor banks.
+    this.mapDraft=q.draft;
+    this.commitResultPose({...source,pathPool:q.draft.state.pathPool??{}});
+    this.resultMapSlots.add(slot);
+    return q.events;
+  }
   get resultFollowerBehaviors(){return [...this.resultBehaviors.values()].map(q=>({...q}));}
   /** 1F824/1F82D/1F833: live D219 write clears E4D9 and
    * FAB9 and releases the F479 allocation. 34587 saves the
@@ -1027,6 +1044,46 @@ export class ChnaBattleSession{
     }
     const edit={slot,id,program};this.resultBehaviors.set(slot,edit);return {...edit};
   }
+  /** The inverse-swapped result bank remains live until 48/25.
+   * Only an explicitly bound ordinary enemy and single-ID current
+   * map field10 edit is owned here; no unreviewed map/party writes. */
+  resultActorDirection(args:number[]){
+    if(args.length!==4||args[0]!==0x8000||(args[1]&0x7fff)!==10||
+       !Number.isInteger(args[2])||args[2]<=0||args[2]>=0x8000||![0,2,4,6].includes(args[3]))
+      throw new Error('Unsupported original result direction operands');
+    const id=args[2],direction=args[3],slot=this.slotIds.findIndex(x=>x===id);
+    if(slot<5||!this.combatSlots.has(slot))throw new Error('Original result direction requires a bound combat enemy');
+    const {bank,source}=this.resultOwner(),q=bank.runtime.face(source,slot,id,direction);
+    if(q.kind!=='advanced')throw new Error(q.kind==='blocked'?q.reason:'Original result direction continuation');
+    this.commitResultPose(q.state);
+    return {slot,id,direction,frames:q.frames,sounds:q.sounds};
+  }
+  /** 1F814/1F81C -> 1CBC9: the result bank still owns live
+   * combat actor type and GF. Only ordinary type0/type3 conversion is
+   * admitted here; other live types and unowned records remain guarded. */
+  resultActorType(args:number[]){
+    if(args.length!==4||args[0]!==0x8000||(args[1]&0x7fff)!==8||
+       !Number.isInteger(args[2])||args[2]<=0||args[2]>=0x8000||![0,3].includes(args[3]))
+      throw new Error('Unsupported original result type operands');
+    const id=args[2],slot=this.slotIds.findIndex(x=>x===id);
+    if(slot<5)throw new Error('Original result type requires a bound actor');
+    if(!this.combatSlots.has(slot)){
+      if(args[3]===3&&!this.resultMapSlots.has(slot))
+        throw new Error('Original result hide requires an explicit noncombat owner');
+      const from=battleMapLiveType(this.mapDraft!,slot);
+      const events=this.resultMapCommand(0x15,[args[0],0x8008,id,args[3]],slot);
+      return {slot,id,from,to:args[3],frames:[],sounds:[],mapEvents:events};
+    }
+    const {bank,source}=this.resultOwner(),actor=source.actors.find(a=>a.slot===slot&&a.id===id);
+    if(!actor||actor.phaseWord>>>16)throw new Error('Original result type requires an idle resident battle actor');
+    const q=bank.runtime.typeEdit(source,id,args[3]);
+    if(q.kind!=='advanced')throw new Error(q.kind==='blocked'?q.reason:'Original result type continuation');
+    const after=q.state.actors.find(a=>a.slot===slot)!;
+    if(after.phaseWord>>>16||q.state.typeEdits?.length!==1)
+      throw new Error('Original result type changed unsupported phase or owner');
+    this.commitResultPose(q.state);
+    return {slot,id,from:actor.type,to:after.type,frames:q.frames,sounds:q.sounds};
+  }
   private resultOwner(){
     this.requireActionBoundary();
     if(!this.snapshot.outcome||!this.nativeFrames||!this.mapDraft||!this.worldRuntime)
@@ -1044,11 +1101,62 @@ export class ChnaBattleSession{
     this.nativeFrames={...bank,actors:q.actors,tint:q.tint};
     this.mapDraft=draft;this.resultChoreography=true;
   }
+  /** 20E80..20F28: use the live screen anchor and signed sprite
+   * offset, including the inverse-mapped numeric party slot.
+   * Only an explicitly owned noncombat source is supported. */
+  resultMapFacing(args:number[]){
+    if(args.length!==2||args.some(n=>!Number.isInteger(n)||n<=0||n>=0x8000))
+      throw new Error('Unsupported original result facing selectors');
+    const [id,target]=args,slot=this.slotIds.findIndex(x=>x===id),other=this.slotIds.findIndex(x=>x===target);
+    if(slot<5||!this.resultMapSlots.has(slot)||other<0)
+      throw new Error('Original result facing requires explicit noncombat source and bound target');
+    const {bank,source}=this.resultOwner(),world=this.mapDraft!.state,entry=world.world.entry(world.entryId);
+    const screen=(index:number,identity:number)=>{
+      if(this.combatSlots.has(index)){
+        const member=index<5?this.snapshot.party.find(a=>a.sourceSlot===index&&a.entityId===identity):undefined;
+        const liveSlot=index<5?(member?nativeCombatSlot(member):-1):index;
+        const actor=source.actors.find(a=>a.id===identity&&a.slot===liveSlot);
+        if(!actor||actor.screenX===undefined)throw new Error('Original result combat facing target missing live screen register');
+        return originalHorizontalFacingX(0,actor.screenX+actor.frame.offsetX,0);
+      }
+      if(!this.resultMapSlots.has(index))throw new Error('Original result facing map target not owned');
+      const pose=world.actors[index]?.pose;
+      if(!pose||!source.screenOrigin)throw new Error('Original result facing map pose missing');
+      const x=bank.runtime.screenBase(entry.entities.prefixValues[index],source.screenOrigin).x;
+      return originalHorizontalFacingX(0,x+pose.offsetX,0);
+    };
+    const direction=originalHorizontalFacing(screen(slot,id),screen(other,target));
+    const events=entry.entities.records[slot].field10===direction?[]:
+      this.resultMapCommand(0x15,[0x8000,0x800a,id,direction],slot);
+    return {slot,id,direction,events};
+  }
+  /** 1F768 -> 1F774: explicit anchor/GF update belongs to the
+   * already established noncombat result owner, not field restore.
+   * Keep its shared path allocation intact. */
+  resultMapPlacement(args:number[]){
+    if(args.length!==5||args[0]!==0x8000||args[1]!==65535||
+       args.some(n=>!Number.isInteger(n)||n<0||n>65535)||args[2]===0||args[2]>=0x8000)
+      throw new Error('Unsupported original result map placement operands');
+    const slot=this.slotIds.findIndex(id=>id===args[2]);
+    if(slot<5||!this.resultMapSlots.has(slot))
+      throw new Error('Original result map placement requires explicit noncombat type owner');
+    return {events:this.resultMapCommand(0x15,args,slot)};
+  }
   resultPathCommand(op:0x52|0x53,args:number[]){
     if(args.length!==(op===0x52?3:1)||args.some(n=>!Number.isInteger(n)||n<0||n>65535)||op===0x52&&args[1]===65535)
       throw new Error('Original result path needs explicit absolute operands');
     const slot=this.slotIds.findIndex(id=>id===args[0]);
-    if(slot<5||!this.combatSlots.has(slot))throw new Error('Original result path requires a live enemy binding');
+    if(slot<5)throw new Error('Original result path requires a live actor binding');
+    if(!this.combatSlots.has(slot)){
+      if(!this.resultMapSlots.has(slot)||op===0x53&&!this.resultMapPaths.has(slot))
+        throw new Error('Original result map path requires an explicit live type and target owner');
+      const entry=this.mapDraft!.state.world.entry(this.mapDraft!.state.entryId),from=entry.entities.prefixValues[slot];
+      const events=this.resultMapCommand(op,args,slot),world=this.mapDraft!.state;
+      const after=world.world.entry(world.entryId),actor=world.actors[slot];
+      this.resultMapPaths.add(slot);
+      return {slot,id:args[0],from,to:after.entities.prefixValues[slot],target:actor.target??after.entities.prefixValues[slot],
+        pathSlot:actor.pathSlot,frames:[],sounds:[],mapEvents:events};
+    }
     const {bank,source}=this.resultOwner();
     const before=source.actors.find(a=>a.slot===slot&&a.id===args[0]);
     if(!before||op===0x53&&!this.resultPathSlots.has(slot))
@@ -1062,6 +1170,8 @@ export class ChnaBattleSession{
   }
   resultPathReached(id:number){
     const slot=this.slotIds.findIndex(x=>x===id),a=this.nativeFrames?.actors.find(a=>a.slot===slot);
+    if(this.resultMapPaths.has(slot))
+      return this.worldRuntime!.battleInterludeMapPathReached(this.mapDraft!,[...this.combatSlots],id);
     if(!this.resultChoreography||!this.resultPathSlots.has(slot)||!a||a.id!==id)
       throw new Error('Original result path comparison requires bound target');
     return a.position===a.target;
@@ -1075,6 +1185,16 @@ export class ChnaBattleSession{
     const view=this.visualFrame(this.nativeScanState(bank.actors,this.mapDraft.state.pathPool??{},bank.tint),this.mapDraft);
     view.rowPhase=bank.rowViewPhase;
     return view;
+  }
+  /** @1F244..1F269 writes only the current DAC bank. The result
+   * screen retains its own palette; the field reload bank is separate.
+   * Validate the complete range before publishing a new result view. */
+  resultPaletteSubtract(args:number[]){
+    if(!this.resultDrawAvailable||!this.mapDraft?.state.chnaPalette)
+      throw new Error('Original result palette requires a completed native battle and palette seed');
+    const palette=applyChnaPalette(this.mapDraft.state.chnaPalette,2,args);
+    this.prepareResultDraw();
+    this.mapDraft={...this.mapDraft!,state:{...this.mapDraft!.state,chnaPalette:palette}};
   }
   prepareResultDraw(){
     // @1F4E0 presents the completed result bank even when no
@@ -1103,6 +1223,13 @@ export class ChnaBattleSession{
     const id=args[0],slot=op===0x1c&&id===65535?currentSlot:this.slotIds.findIndex(x=>x===id);
     if(slot<0||slot>=this.slotIds.length||!this.slotIds[slot])return undefined;
     const actual=this.slotIds[slot];
+    if(this.resultMapSlots.has(slot)){
+      const mapEvents=this.resultMapCommand(op,args,slot);
+      const record=this.mapDraft!.state.world.entry(this.mapDraft!.state.entryId).entities.records[slot];
+      const advances=op===0x1c?0:(this.explicitAnimations.get(slot)?.advances??0)+1;
+      this.explicitAnimations.set(slot,{animation:record.field16,advances});
+      return {id:actual,animation:record.field16,advances,mapEvents};
+    }
     if(this.mapDraft?.slots.includes(slot)){
       // Result-phase CHNA presentation mutates the existing MAPW
       // draft; never insert a second overlay for this slot.
@@ -1149,9 +1276,12 @@ export class ChnaBattleSession{
     const p=structuredClone(this.originalParty),snap=this.snapshot,r=settlement.reward;
     let surviving=0;
     for(let i=0;i<5;i++){
-      const s=p.slots[i],q=settlement.party[i],a=snap.party.find(x=>x.sourceSlot===i),active=i<p.count||i===4;
+      const s=p.slots[i],q=settlement.party[i],a=snap.party.find(x=>x.sourceSlot===i),resident=i<p.count||i===4,
+        active=i===4||i<p.count&&this.phase15Seed.world.world.entry(this.phase15Seed.world.entryId).entities.records[i].field08!==3;
       if(!a||q.sourceSlot!==i||a.active!==active||a.maxHp!==s.maxHp||a.maxMp!==s.maxMp||
-        (active&&(a.entityId!==s.id||a.mp===undefined||a.entityType===3||a.flags&0x200000))||
+        (resident&&(a.entityId!==s.id||a.mp===undefined))||
+        (active&&(a.entityType===3||a.flags&0x200000))||
+        (!active&&(a.entityType!==3||resident&&(a.hp!==s.hp||a.mp!==s.mp)))||
         q.eligible!==alive(a)||!active&&q.eligible)
         throw new Error('Original postbattle slot identity/status mismatch');
       if(active){
@@ -1208,7 +1338,7 @@ export class ChnaBattleSession{
     if(geometry.some((a,i)=>a.sourceSlot!==i))throw new Error('Original inverse retreat slots mismatch');
     const replay=replayOriginalBattleRetreat(grid,geometry,anchor),actors=replay.actors;
     const lead=actors.find(a=>a.sourceSlot===4);
-    if(!lead||actors.length!==p.count+1)throw new Error('Original retreat party geometry mismatch');
+    if(!lead||actors.length!==geometry.filter(a=>a.entityType!==3).length)throw new Error('Original retreat party geometry mismatch');
     const positions=Array<number>(5).fill(anchor);positions[4]=lead.target;
     const followerDirections=Array<number>(4).fill(this.encounter.partyDirection);
     for(const a of actors)if(a.sourceSlot<4)followerDirections[a.sourceSlot]=a.direction;

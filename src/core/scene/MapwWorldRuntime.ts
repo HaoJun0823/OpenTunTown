@@ -160,6 +160,8 @@ export type MapwWorldEvent=
   |{kind:'battle-presentation';opcode:0x1c|0x56;id:number;animation:number;advances:number;
     mapFrame?:BattleMapActorFrame}
   |{kind:'battle-result-behavior';slot:number;id:number;program:number}
+  |{kind:'battle-result-direction';slot:number;id:number;direction:number}
+  |{kind:'battle-result-type';slot:number;id:number;from:number;to:number}
   |{kind:'battle-result-path';opcode:0x52|0x53;slot:number;id:number;from:number;to:number;target:number;pathSlot?:number}
   |{kind:'battle-entry-geometry';encounter:number;geometry:BattleEntryGeometry}
   |{kind:'battle-map-return';encounter:number;geometry:BattleEvacuationReturn}
@@ -906,7 +908,7 @@ class Draft{
       case 0x15:{
         const [selector,field]=args,header=this.header(selector);
         if(header===this.entry.headerOffset&&field!==65535&&field!==9999&&
-          ![6,8,10,11,12,14,16,18,20].includes(field&0x7fff))
+          ![0,6,8,10,11,12,14,16,18,20].includes(field&0x7fff))
           throw new Error('Unverified CHNA live field '+(field&0x7fff));
         this.edit(args);break;
       }
@@ -1143,6 +1145,14 @@ class Draft{
         if(!key||off===9||off>=0x4000)throw new Error('Unmapped live record field '+off);
         // Live arrays are dwords; reject values not representable in
         // the current packed projection rather than silently truncate.
+        if(off===0){
+          // @1F7CB writes AC99 only. Identity is not the WSK id.
+          // Keep all live geometry, GF, behavior and path columns.
+          // Roster/empty-slot reassignment needs a separate owner.
+          if(slot<5||!r.field00||!uint(value,65535)||!value)
+            throw new Error('Original live identity edit needs a resident nonparty entity');
+          r.field00=value;continue;
+        }
         if(off===11){r.field11=value&255;a.remainingDelay=value>>>8;continue;}
         if(off===8){this.setType(slot,value);continue;}
         if(off===10){this.draw(slot,value);continue;}
@@ -1393,7 +1403,7 @@ export class MapwWorldRuntime {
     const sourceSlots=[0,1,4,2,3];
     for(let slot=0;slot<5;slot++){
       const source=sourceSlots[slot];
-      if(source!==4&&source>=p.count)continue;
+      if(source!==4&&(source>=p.count||e.entities.records[source].field08===3))continue;
       const r=e.entities.records[source],position=source===4?state.leader.offset:e.entities.prefixValues[source];
       actors.push({slot,id:p.slots[source].id,type:0,flags:0x80000000,behavior:0,position,
         direction:source===4?lead.direction:r.field10,pixelX:0,pixelY:0});
@@ -1534,7 +1544,8 @@ export class MapwWorldRuntime {
     if(args.some(n=>!uint(n,65535)))throw new Error('Invalid original nested battle map operands');
     let slots:number[];
     if(opcode===0x15){
-      if(a!==0x8000||!(b===65535&&args.length===5||b===0x8008&&args.length===4))
+      if(a!==0x8000||!(b===65535&&args.length===5||
+          (b===0x8008||b===0x800a&&[0,2,4,6].includes(args[3]))&&args.length===4))
         throw new Error('Original interlude map edit form not migrated');
       slots=d.sec.records.flatMap((r,i)=>r.field00===(id&0x7fff)?[i]:[]);
       if(!(id&0x8000))slots=slots.slice(0,1);

@@ -15,7 +15,7 @@ import {ChapterScripts} from '../src/core/script/ChapterScripts.js';
 import {createScriptState} from '../src/core/script/ScriptVM.js';
 import {MapwArchive} from '../src/core/scene/MapwArchive.js';
 import {MapwVM,type MapwGlobals} from '../src/core/scene/MapwVM.js';
-import {MapwWorldRuntime,battleMapLiveType, type MapwWorldState, type MapwWorldEvent} from '../src/core/scene/MapwWorldRuntime.js';
+import {MapwWorldRuntime,battleMapLiveType, type MapwWorldState} from '../src/core/scene/MapwWorldRuntime.js';
 import {SceneCatalog} from '../src/core/scene/SceneCatalog.js';
 import {SceneWorld} from '../src/core/scene/SceneWorld.js';
 import {AnimationCatalog} from '../src/core/scene/Animation.js';
@@ -60,12 +60,17 @@ function catalog(options?:{sceneTransition?:true;destinationFlags?:number;region
  }
  return new SceneCatalog(b);
 }
-function animation(emptyGf=false){
+function animation(emptyGf=false,physical=false){
  const b=new Uint8Array(1800),v=new DataView(b.buffer);
  v.setUint32(0,8,true);b.set([68,79,77,79],4);
  for(let i=0;i<405;i++)v.setUint32(8+4*i,1640,true);
  for(let i=0;i<4;i++)v.setUint32(1640+4*i,1660,true);
  b.set([253,0,11,0,0,0,1,1,0,0,0,0,1,0,79,68,255,255],1660);
+ if(physical){
+   v.setUint32(12,1680,true);
+   for(let i=0;i<4;i++)v.setUint32(1680+4*i,1700,true);
+   b.set([253,0,11,0,0,0,1,1,0,0,0,0,250,0,1,0,79,68,255,255],1700);
+ }
  if(emptyGf){
    v.setUint32(12,1680,true);
    for(let i=0;i<4;i++)v.setUint32(1680+4*i,1700,true);
@@ -133,6 +138,22 @@ describe('Shared MAPW world services',()=>{
    let q=rt.tick(s,5);expect(q.state.world.entry(6).entities.records[5].field11).toBe(9);
    q=rt.tick(q.state,5);expect(q.state.world.entry(6).entities.prefixValues[5]).toBe(pos(4,4));
    expect(s.world.entry(6).entities.prefixValues[5]).toBe(pos(5,5));
+ });
+ it('rebinds an existing nonparty live identity without changing GF, geometry, behavior or the path pool',()=>{
+   const {rt,s}=setup([1],grid,{offset:pos(1,1),width:1,height:1},{viewportX:0});
+   const prior=rt.chnaCommand(s,5,0x52,[7,pos(5,2),0]);
+   expect(prior.kind).toBe('advanced');
+   const before=prior.state,old=structuredClone(record(before,5)),live=structuredClone(before.actors[5]);
+   const q=rt.chnaCommand(before,5,0x15,[0x8000,0,7,1234]);
+   expect(q.kind).toBe('advanced');
+   expect(record(q.state,5)).toEqual({...old,field00:1234});
+   expect(q.state.actors[5]).toEqual(live);expect(q.state.pathPool).toEqual(before.pathPool);
+   expect(offset(q.state,5)).toBe(offset(before,5));expect(record(before,5)).toEqual(old);
+   expect(q.events).toEqual([{kind:'edit',header:132,slots:[5],field:0,value:1234}]);
+   const next=rt.chnaCommand(q.state,5,0x15,[0,14,1234,99]);
+   expect(next.kind).toBe('advanced');expect(record(next.state,5).field14).toBe(99);
+   expect(rt.chnaCommand(q.state,5,0x15,[0x8000,0,1234,0]).kind).toBe('blocked');
+   expect(rt.chnaCommand(q.state,5,0x15,[0x8000,0,0,1234]).kind).toBe('blocked');
  });
  it('switches entity type by original explicit slot rather than actor identity',()=>{
    const {rt,s}=setup([10,0x8006,3,1]);
@@ -762,7 +783,7 @@ describe('Native CHNA 27 packed map lifecycle',()=>{
    const dest=Array.from({length:10},(_,i)=>30+i);
    expect(q.script?.audio).toEqual({current:dest,saved:dest});
    expect(q.world.state.chnaAudio).toEqual(q.script?.audio);
-   expect(vm.events.filter((e):e is Extract<MapwWorldEvent,{kind:'presentation-request'}>=>e.kind==='presentation-request').map(e=>e.words)).toEqual([dest,temporary,dest]);
+   expect(vm.events.filter(e=>e.kind==='presentation-request'&&e.service==='music-configure').map(e=>e.words)).toEqual([dest,temporary,dest]);
  });
  it('TS preserves both audio arrays; BN still packs old records but skips native exit presentation',()=>{
    const ts=fixture([[0x27,12,0x5354,0x4040]]);
@@ -1042,8 +1063,8 @@ describe('Native CHNA five-slot party and presentation services',()=>{
  const player={id:1,animation:23,direction:2,frame};
  const profile=(id:number):RecruitmentResource=>({profile:{entityId:id,level:2,experience:8,field6D871:222,field6D8AD:2,
    hp:23,maxHp:23,mp:6,maxMp:6,base:[9,7,25],calculated:[9,7,25],equipment:[6,6,6,6],actionId:1,effectMask:0},skills:[11,0,6]});
- function fixture(words:number[]){
-   const {rt,s}=setup([1],grid,{offset:pos(2,2),width:1,height:1},{viewportX:0,randomCursor:5052},profile);
+ function fixture(words:number[],physicalGF=false){
+   const {rt,s}=setup([1],grid,{offset:pos(2,2),width:1,height:1},{viewportX:0,randomCursor:5052},profile,catalog(),animation(false,physicalGF));
    s.pendingScript={scene:4,slot:5,reference:0,cause:'instruction'};
    return {rt,s,vm:new ChnaWorldSession(rt,s,script78(words),createScriptState(),{player,party:party(),
      presentation:{fadeStep:4,frameDelay:25},paletteEffects:true})};
@@ -1320,8 +1341,8 @@ describe('Native CHNA five-slot party and presentation services',()=>{
       fields[4]=id===331?2:id===10?3:id===302?4:id===253?5:1;return {id,name:'synthetic',kind:'definition',fields};}} as unknown as ItemCatalog;
    return {catalog,items,registers:{enemyGaugeCap:999,slots:Array.from({length:5},()=>({gaugeCap:999,evadeWord:0,runtimeFlags:0,persistentFlags:0}))}};
  }
- function combatFixture(words:number[],defeat=false,loss=[0x0b,99,1,0x47,0x25,0x4040],follower=false,statusStock=false,mapFlags?:number,mapBehavior=0,mapWords?:number[],mapDelay=0,evacuation=false){
-   const {rt,s}=mapWords?setup(mapWords,grid,{offset:pos(2,2),width:1,height:1},{viewportX:0,randomCursor:5052},profile):fixture([0x4040]),p=party();
+ function combatFixture(words:number[],defeat=false,loss=[0x0b,99,1,0x47,0x25,0x4040],follower=false,statusStock=false,mapFlags?:number,mapBehavior=0,mapWords?:number[],mapDelay=0,evacuation=false,presentation?:{frameDelay:number;defaultFrameDelay:number},physicalGF=false,paletteEffects=false){
+   const {rt,s}=mapWords?setup(mapWords,grid,{offset:pos(2,2),width:1,height:1},{viewportX:0,randomCursor:5052},profile):fixture([0x4040],physicalGF),p=party();
    if(mapWords){
      s.world.editHeader(132).records[4].field08=3;
      s.pendingScript={scene:4,slot:5,reference:0,cause:'instruction'};
@@ -1340,7 +1361,7 @@ describe('Native CHNA five-slot party and presentation services',()=>{
    }
    const ch=new Map([[0,chapter78([words,loss,[0x0b,100,1,0x4040]])]]);
    const initial=createScriptState(100);initial.inventory=statusStock?[{id:253,count:1}]:[{id:331,count:2}];
-   const vm=new ChnaWorldSession(rt,start,ch,initial,{player,party:p,controls:{control:4},...(evacuation?{camera:{x:0,y:0}}:{})});
+   const vm=new ChnaWorldSession(rt,start,ch,initial,{player,party:p,controls:{control:4},...(evacuation?{camera:{x:0,y:0}}:{}),...(presentation?{presentation}:{}),...(paletteEffects?{paletteEffects:true as const}:{})});
    return {vm,s:start,initial,p};
  }
  it('retains a protected enemy map record on victory while awarding the original result',()=>{
@@ -1370,8 +1391,39 @@ describe('Native CHNA five-slot party and presentation services',()=>{
     expect(f.vm.worldDraft.world.entry(4).entities.records[0].field08).toBe(2);
     b.enableNativeFrames();expect(b.nativeFrameSnapshot!.actors.find(x=>x.slot===a.slot)?.type).toBe(2);
     b.advance(1);expect(b.nativeFrameSnapshot!.actors.find(x=>x.slot===a.slot)?.type).toBe(2);
-    const hidden=combatFixture([0x15,0x8000,0x8008,9,3,0x1f,77,1,0x4040],false,undefined,true);
-    expect(hidden.vm.run().kind).toBe('battle');expect(()=>hidden.vm.beginBattle(combatResources())).toThrow();
+ });
+ it('keeps a hidden resident follower in its numeric slot but outside native battle actors and victory growth',()=>{
+   const f=combatFixture([0x15,0x8000,0x8008,9,3,0x1f,77,1,0x46,0x48,0x4040],
+     false,undefined,true,false,undefined,0,undefined,0,false,undefined,true);
+   expect(f.vm.run().kind).toBe('battle');
+   const before=structuredClone(f.vm.worldDraft.chnaParty!.slots[0]);
+   const b=f.vm.beginBattle({...combatResources(),partyBattleAnimations:new Map([[1,2]])});
+   const a=b.snapshot.party.find(x=>x.sourceSlot===0)!;
+   expect(a.entityId).toBe(9);expect(a.active).toBe(false);expect(a.entityType).toBe(3);
+   settleSyntheticResult(b);
+   expect(b.nativeFrameSnapshot!.actors.some(x=>x.id===9)).toBe(false);
+   const result=b.result();expect(result.reward?.survivors).toBe(1);
+   expect(result.party[0].eligible).toBe(false);expect(result.party[0].growth).toBe(undefined);
+   expect(f.vm.resumeBattle().kind).toBe('end');
+   const restored=f.vm.finish().world;expect(restored.kind).toBe('advanced');
+   expect(restored.state.chnaParty?.count).toBe(1);expect(record(restored.state,0).field08).toBe(17);
+   const after=restored.state.chnaParty!.slots[0];
+   expect([after.id,after.hp,after.mp,after.level,after.experience]).toEqual([before.id,before.hp,before.mp,before.level,before.experience]);
+ });
+ it('does not force a hidden resident into the defeat retreat or clear its carried HP/MP',()=>{
+   const f=combatFixture([0x15,0x8000,0x8008,9,3,0x1f,77,1,0x46,0x48,0x4040],
+     true,[0x47,0x25,0x4040],true);
+   expect(f.vm.run().kind).toBe('battle');
+   const before=structuredClone(f.vm.worldDraft.chnaParty!.slots[0]);
+   const b=f.vm.beginBattle(combatResources({defeat:true}));
+   b.advance();b.enemy();expect(b.complete()).toBe(1);
+   const result=b.result();expect(result.party[0].eligible).toBe(false);
+   const retreat=b.defeatPlan(grid);expect(retreat.retreat.actors.map(a=>a.sourceSlot)).toEqual([4]);
+   expect(f.vm.resumeBattle().kind).toBe('end');
+   const restored=f.vm.finish().world;expect(restored.kind).toBe('advanced');expect(record(restored.state,0).field08).toBe(17);
+   expect(restored.state.chnaParty?.slots[0].hp).toBe(before.hp);
+   expect(restored.state.chnaParty?.slots[0].mp).toBe(before.mp);
+   expect(restored.state.chnaParty?.slots[4].hp).toBe(0);
  });
  it('does not invent an initial 8B2A for a due serial-host timer',()=>{
     const {vm}=combatFixture([0x0b,56,1,0x70,2,2,77,1,0x4040]);
@@ -1425,6 +1477,86 @@ describe('Native CHNA five-slot party and presentation services',()=>{
    expect(q.world.state.chnaControls?.control).toBe(4);expect(record(s,5).field08).toBe(0);
    expect(p.slots[4].level).toBe(1);expect(initial.money).toBe(100);expect(()=>vm.finish()).toThrow();
  });
+ it('owns the independent result presentation delay before restoration and resets it on script completion',()=>{
+   const {vm}=combatFixture([0x1f,77,1,7,20,0x46,0x48,0x4040],false,undefined,false,false,undefined,0,undefined,0,false,{frameDelay:12,defaultFrameDelay:12});
+   expect(vm.run().kind).toBe('battle');
+   const b=vm.beginBattle(combatResources());b.advance();b.attack('E0');expect(b.complete()).toBe(2);
+   const settled=b.result();
+   expect(vm.resumeBattle().kind).toBe('end');expect(vm.worldDraft.chnaPresentation?.frameDelay).toBe(20);
+   expect(vm.events.filter(e=>e.kind==='control'&&e.opcode===7)).toEqual([{kind:'control',opcode:7,words:[20]}]);
+   const q=vm.finish();expect(q.world.kind).toBe('advanced');expect(q.world.state.chnaPresentation?.frameDelay).toBe(12);
+   expect(b.result()).toEqual(settled);
+ });
+ it('rejects result type writes without a native owner or with unsupported binding/type',()=>{
+   const {vm,s}=combatFixture([0x1f,77,1,0x46,0x48,0x4040]);
+   vm.run();const b=vm.beginBattle(combatResources());b.advance();b.attack('E0');expect(b.complete()).toBe(2);
+   const settled=b.result();
+   for(const args of [[0x8000,0x8008,7,0],[0x8000,0x8008,7,3],[0x8000,0x8008,1,0],[0x8000,0x8008,0x8007,0]])
+     expect(()=>b.resultActorType(args)).toThrow();
+   expect(b.result()).toEqual(settled);expect(record(s,5).field08).toBe(0);
+   expect(vm.resumeBattle().kind).toBe('end');expect(vm.finish().world.kind).toBe('advanced');
+ });
+
+ function settleSyntheticResult(b:ReturnType<ChnaWorldSession['beginBattle']>){
+   b.enableNativeFrames();
+   for(let n=0;n<20&&!b.snapshot.outcome;n++){
+     b.advance();
+     if(b.snapshot.outcome)break;
+     if(b.snapshot.ready.party)b.scriptedAttack('E0');
+     else if(b.snapshot.ready.enemy)b.scriptedEnemy(true,true);
+     else throw Error('No synthetic ready actor');
+     b.complete();
+   }
+   expect(b.snapshot.outcome).toBe(2);
+ }
+ it('owns result palette subtraction without changing combat settlement or the field reload palette',()=>{
+   const {vm}=combatFixture([0x1f,77,1,2,0,768,5,0x14,20,2,0,768,25,0x14,20,
+     0x46,0x48,0x4040],false,undefined,false,false,undefined,0,undefined,0,false,undefined,true,true);
+   vm.run();const b=vm.beginBattle({...combatResources(),partyBattleAnimations:new Map([[1,2]])});
+   settleSyntheticResult(b);
+   const settled=b.result(),before=structuredClone(vm.worldDraft.chnaPalette);
+   expect(before?.current[0]).toBe(30);
+   expect(vm.resumeBattle().kind).toBe('wait');
+   expect(vm.resultBattleFrame?.palette?.current).toEqual(Array(768).fill(25));
+   const shown=structuredClone(vm.resultBattleFrame);
+   expect(()=>b.resultPaletteSubtract([767,2,5])).toThrow();
+   expect(vm.resultBattleFrame).toEqual(shown);
+   expect(vm.advance().kind).toBe('wait');
+   expect(vm.resultBattleFrame?.palette?.current).toEqual(Array(768).fill(0));
+   expect(vm.advance().kind).toBe('end');
+   expect(vm.finish().world.state.chnaPalette).toEqual(before);
+   expect(b.result()).toEqual(settled);
+ });
+ it('resolves a current header alias and stages result map placement, party-facing and hiding before ordinary restore',()=>{
+   const {vm,s}=combatFixture([0x15,0x8000,0x8008,8,3,0x1f,77,1,
+     0x15,0,0x8008,8,0,0x15,0,65535,8,pos(8,7),0,
+     0x55,8,1,0x15,0,0x8008,8,3,0x46,0x48,0x4040],false,undefined,false,false,undefined,0,undefined,0,false,undefined,true);
+   expect(vm.run().kind).toBe('battle');
+   const b=vm.beginBattle({...combatResources(),partyBattleAnimations:new Map([[1,2]])});
+   settleSyntheticResult(b);
+   const settled=b.result();
+   const resumed=vm.resumeBattle();if(resumed.kind!=='end')throw Error(JSON.stringify(resumed));
+   const placements=vm.events.filter(e=>e.kind==='place');
+   expect(placements.some(e=>e.kind==='place'&&e.slot===6&&e.to===pos(8,7))).toBe(true);
+   expect(vm.events.some(e=>e.kind==='edit'&&e.field===0x800a&&e.value===4&&e.slots[0]===6)).toBe(true);
+   const types=vm.events.filter(e=>e.kind==='battle-result-type');
+   expect(types.map(e=>e.kind==='battle-result-type'?[e.slot,e.from,e.to]:[])).toEqual([[6,3,0],[6,0,3]]);
+   const q=vm.finish();expect(q.world.kind).toBe('advanced');
+   expect(record(q.world.state,6).field08).toBe(3);expect(offset(q.world.state,6)).toBe(pos(7,7));
+   expect(b.result()).toEqual(settled);expect(record(s,6).field08).toBe(0);
+ });
+ it('rejects a genuinely remote result edit and an unowned placement without publishing a partial world',()=>{
+   for(const args of [[2,0x8008,8,0],[0,65535,8,pos(8,7),0]]){
+     const {vm,s}=combatFixture([0x1f,77,1,0x15,...args,0x46,0x48,0x4040],false,undefined,false,false,undefined,0,undefined,0,false,undefined,true);
+     vm.run();const b=vm.beginBattle({...combatResources(),partyBattleAnimations:new Map([[1,2]])});
+     settleSyntheticResult(b);
+     const settled=b.result();
+     expect(vm.resumeBattle().kind).toBe('stopped');
+     expect(vm.events.filter(e=>e.kind==='battle-result-type')).toEqual([]);
+     expect(b.result()).toEqual(settled);expect(record(s,6).field08).toBe(0);
+     expect(()=>vm.finish()).toThrow();
+   }
+ });
  it('retains result-phase follower behavior writes through the ordinary restoration only',()=>{
    const {vm,s}=combatFixture([0x15,0x8000,12,9,1,0x1f,77,1,0x46,0x15,0x8000,12,9,0,0x48,0x4040],false,undefined,true);
    expect(vm.run().kind).toBe('battle');
@@ -1434,7 +1566,7 @@ describe('Native CHNA five-slot party and presentation services',()=>{
    expect(vm.resumeBattle().kind).toBe('end');const q=vm.finish();
    expect(q.world.kind).toBe('advanced');expect(record(q.world.state,0).field12).toBe(0);
    expect(record(q.world.state,0).field20).toBe(0);
-   expect(q.world.state.chnaParty?.followers![0].behavior).toBe(0);
+   expect(q.world.state.chnaParty?.followers[0].behavior).toBe(0);
    expect(vm.events.filter(e=>e.kind==='battle-result-behavior')).toEqual([{kind:'battle-result-behavior',slot:0,id:9,program:0}]);
    expect(b.result()).toEqual(settled);expect(record(s,0).field12).toBe(0);
  });

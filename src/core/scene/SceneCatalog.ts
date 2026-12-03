@@ -116,6 +116,27 @@ export class SceneCatalog {
   }
 }
 /** @0x1C6B0: stored positions are byte offsets into the decoded map grid, not pixel XY. */
+export function originalMapByteAnchor(grid:TileGrid,offset:number){
+  const delta=offset-grid.dataOffset,stride=grid.width*4;
+  if(!Number.isSafeInteger(delta)||delta<0||delta>=grid.cells.length*4||!stride)
+    throw new Error(`Invalid original map byte anchor ${offset}`);
+  const byteX=delta%stride,y=Math.floor(delta/stride);
+  // 1C6D3: unsigned division by row byte stride; remainder * 2
+  // and quotient * 8, NOT rounded tile X.
+  return {byteX,y,pixelX:byteX*2,pixelY:y*8};
+}
+/** Original x86 little-endian DWORD read (1DC30/1D98A).
+ * Bound the read to decoded cells; unknown headers and trailing DOS
+ * allocation bytes are not emulated. Optional projected aligned cell
+ * reader supplies the existing runtime occupancy overlay. */
+export function readOriginalMapDword(grid:TileGrid,offset:number,cell:(index:number)=>number=i=>grid.cells[i]):number{
+  const delta=offset-grid.dataOffset;
+  if(!Number.isSafeInteger(delta)||delta<0||delta+4>grid.cells.length*4)
+    throw new Error(`Original map DWORD outside decoded cells ${offset}`);
+  const index=Math.floor(delta/4),shift=(delta%4)*8;
+  const lo=cell(index)>>>0;
+  return shift?((lo>>>shift)|(cell(index+1)<<(32-shift)))>>>0:lo;
+}
 export function offsetToTile(grid:TileGrid,offset:number):{x:number;y:number}{
   const i=(offset-grid.dataOffset)/4;
   if(!Number.isSafeInteger(i)||i<0||i>=grid.cells.length)throw new Error(`Invalid grid cell offset ${offset}`);

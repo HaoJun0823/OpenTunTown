@@ -296,6 +296,44 @@ def evaluate(c,report,log,expected_outputs):
         if pending:return bad("PARTIAL","部分固定引用未结束/未到达合法战斗暂停",pending)
         if any((r.get("shared") or {}).get("result")=="battle" for r in rows):
             return "INFO","415 条引用探针已达结束或战斗暂停；不代表所有剧情分支",metrics,[]
+    elif rule=="context-chna":
+        rows=data["details"]
+        metrics.update(rows=len(rows),committed=data["committed"],shared=data["shared"])
+        expected=c["expectedRows"]
+        actual=[[r["scene"],r["slot"],r["reference"],(r.get("shared") or {}).get("result"),(r.get("shared") or {}).get("encounter")] for r in rows]
+        if actual!=expected or len(rows)!=data["rows"]:return bad("FAIL","上下文专项样本、终止状态或战斗编号不一致",rows)
+        missing=[r for r in rows if r["shared"]["result"]=="end" and not r["shared"].get("commit")]
+        if missing:return bad("FAIL","剧情结束但未提交",missing)
+        if data["committed"]!=sum(r[3]=="end" for r in expected):return bad("FAIL","上下文专项提交数量不一致")
+        if any(r[3]=="battle" for r in expected):
+            return "INFO","原上下文脚本完成或到达指定战斗请求（未声明通关）",metrics,[]
+    elif rule=="special-battle-192":
+        rows=data["rows"];mode=c["expectedMode"]
+        metrics.update(mode=data.get("mode"),rows=len(rows),actions=sum(r.get("actions",0) for r in rows),ticks=sum(r.get("ticks",0) for r in rows))
+        if data.get("mode")!=mode or [r.get("encounter") for r in rows]!=sorted(c["expectedEncounters"]):
+            return bad("FAIL","原战斗专项样本不完整或模式不一致",rows)
+        if any(r.get("result")!="end" or not r.get("actions") or not r.get("ticks") for r in rows):
+            return bad("FAIL","实际战斗专项未完成",rows)
+        if mode=="special":
+            metrics.update(hidden=sum(len(r.get("hidden",[])) for r in rows),predefeated=sum(len(r.get("predefeated",[])) for r in rows))
+            for r in rows:
+                if not r.get("reward") or not (r.get("hidden") or r.get("predefeated")) or any(a.get("hp")!=a.get("maxHp") or not a.get("flags",0)&4 for a in r.get("predefeated",[])):
+                    return bad("FAIL","特殊状态进入或结果见证不完整",[r])
+        elif mode=="scripted-normal":
+            if any(len(r.get("hits",[]))<3 or any(h.get("action")!=62 or not h.get("frames") or not h.get("callbacks") for h in r["hits"]) for r in rows):
+                return bad("FAIL","脚本普通攻击连续动作见证不完整",rows)
+        else:return bad("FAIL","未知专项模式",rows)
+    elif rule=="action119-live":
+        rows=data["results"];selected=[r for r in rows if r.get("action")==119]
+        metrics.update(data["totals"],action119Executions=len(selected))
+        if data.get("blocks") or any(r.get("error") for r in data["summary"]):
+            return bad("FAIL","真实动作上下文运行阻塞",data.get("blocks",[])+[r for r in data["summary"] if r.get("error")])
+        if {r.get("encounter") for r in selected}!={46,47}:
+            return bad("FAIL","两个原 ORC 绑定均须实际触发动作119",selected)
+        for r in selected:
+            edits=r.get("typeEdits",[])
+            if r.get("actor")!=394 or r.get("item")!=183 or not r.get("decisionCheck") or not r.get("hits") or [(e.get("id"),e.get("from"),e.get("to")) for e in edits]!=[(397,0,7),(397,7,0)]:
+                return bad("FAIL","原联动角色类型往返或数值命中合同不满足",[r])
     elif rule=="mapw-contact":
         metrics.update(data["counts"])
         if data["counts"].get("stoppedScripts",0) or data["counts"].get("blockedActors",0):

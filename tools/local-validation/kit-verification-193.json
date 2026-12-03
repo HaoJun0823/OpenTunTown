@@ -1,0 +1,67 @@
+{
+  "batch": 193,
+  "baseline": 192,
+  "baselineArchiveSha256": "5c3d8e21d5659ea2bffbc65bc86ad8f07efd2342f10c8fe612ca311776de1f97",
+  "scope": "Actual synthetic verification only; no original EXE, CHS or natural checkpoints available.",
+  "sourceChanges": {
+    "bugFix": "Unknown low-byte dialogue token preserved as two bytes; no one-byte rescan.",
+    "diagnostics": [
+      "WSK frame index/count/label",
+      "slot190 raw origin/target/grid dimensions"
+    ]
+  },
+  "verification": {
+    "coreTests": {
+      "passed": 1022,
+      "failed": 0,
+      "added": 5
+    },
+    "coreCompile": "PASS",
+    "standalonePlayerBuild": "PASS",
+    "architecture": {
+      "imports": 1207,
+      "violations": 0
+    },
+    "sourceReferences": {
+      "checked": 1267,
+      "stale": 0,
+      "nativeDispatchRecheck": "NOT RUN"
+    },
+    "coordinatorTests": {
+      "passed": 19,
+      "failed": 0
+    },
+    "privateInputExtractor": "Synthetic fixture PASS; original game not tested",
+    "manifest": {
+      "cases": 262,
+      "fullRun": "NOT RUN"
+    },
+    "standardTypecheck": "BLOCKED: vite/client missing",
+    "viteBuild": "BLOCKED: vite/client missing",
+    "standardVitest": "BLOCKED: vitest not installed",
+    "browser": "NOT RUN",
+    "realGame": "NOT RUN",
+    "naturalCheckpoint": "NOT RUN"
+  },
+  "unresolved": [
+    "Actual CHNA765 interpretation/rendering and real parser compatibility",
+    "Scene7 WSK frame6 from one-frame archive",
+    "Raw slot190 origin outside decoded map",
+    "Historical isolated action/coverage failures",
+    "Natural ending and DOS differential"
+  ],
+  "changedFiles": [
+    "docs/PROJECT_GOALS.md",
+    "docs/bringup.md",
+    "src/core/graphics/SpriteArchive.ts",
+    "src/core/scene/OriginalGame.ts",
+    "src/core/scene/OriginalScratchPath.ts",
+    "src/core/script/ChapterScripts.ts",
+    "tests/graphics.test.ts",
+    "tests/originalPathPool.test.ts",
+    "tests/scripts.test.ts",
+    "tools/local-validation/manifest.json",
+    "tools/collect-repair-inputs-193.py",
+    "docs/MIGRATION-193.md"
+  ]
+}

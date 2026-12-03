@@ -16,7 +16,7 @@ import {createScriptState} from '../src/core/script/ScriptVM.js';
 import {MapwArchive} from '../src/core/scene/MapwArchive.js';
 import {MapwVM,type MapwGlobals} from '../src/core/scene/MapwVM.js';
 import {MapwWorldRuntime,battleMapLiveType, type MapwWorldState} from '../src/core/scene/MapwWorldRuntime.js';
-import {SceneCatalog} from '../src/core/scene/SceneCatalog.js';
+import {SceneCatalog,originalMapByteAnchor,readOriginalMapDword,offsetToTile} from '../src/core/scene/SceneCatalog.js';
 import {SceneWorld} from '../src/core/scene/SceneWorld.js';
 import {AnimationCatalog} from '../src/core/scene/Animation.js';
 import {MapImageArchive} from '../src/core/graphics/MapImageArchive.js';
@@ -1321,7 +1321,7 @@ describe('Native CHNA five-slot party and presentation services',()=>{
    expect(q.events[0].kind).toBe('clock');expect(seed.worldSubtick).toBe(17);
    const missing=rt.chnaCommand(s,5,0x60,[]);expect(missing.kind).toBe('blocked');expect(missing.state).toBe(s);
  });
- function combatResources(options:{defeat?:boolean;area?:boolean;special?:boolean;protectedEnemy?:boolean;mixed?:boolean;status?:'periodic'|'slow';evacuation?:boolean}={}):SharedBattleResources{
+ function combatResources(options:{defeat?:boolean;area?:boolean;special?:boolean;protectedEnemy?:boolean;mixed?:boolean;status?:'periodic'|'slow';evacuation?:boolean;entryDefeated?:boolean;hideDefeated?:boolean}={}):SharedBattleResources{
    const action=(id:number):ActionDefinition=>({id,offset:0,animation:1,basePower:id===1?0:id===4||id===5?1:10,field04:0,field06:0,
      flags:id===1?0x84000000:id===2?0xe2000000:id===3?0xb0080002:id===4?0xa0420000:id===5?0xa0020000:0x80000002,
      field0e:0,field10:id===4?1:id===5?12:0,field14:0});
@@ -1330,7 +1330,7 @@ describe('Native CHNA five-slot party and presentation services',()=>{
      bindings:(options.area?[7,8]:[7]).map((id,i)=>({entityId:id,targetOffset:pos(6,4+i),flags:options.special?4:i?0x1000000:0,
        definition:{offset:0,definitionId:id,name:'synthetic',animation:1,attack:options.defeat?100:1,defense:0,
        gaugeRate:options.defeat?1000:options.mixed?100:options.status?8:1,normalAction:1,actionParameter:1,effectMask:0,hp:options.status?100:2,maxHp:options.status?100:2,
-       rawDwords:Array(8).fill(0),field36:4,field38:12|(options.protectedEnemy?0x4000:0)}}))};
+       rawDwords:Array(8).fill(0),field36:4,field38:12|(options.protectedEnemy?0x4000:0)|(options.entryDefeated&&i===1?0x2000:0)|(options.hideDefeated?0x1000:0)}}))};
    const catalog={encounter:(id:number)=>{if(id!==77)throw new Error('wrong encounter');return enc;},action,
      growth:()=>({rows:()=>[
        {level:1,experience:0,hp:21,mp:5,attack:30,defense:6,rate:80,field0c:0,learnItem:6},
@@ -1382,6 +1382,35 @@ describe('Native CHNA five-slot party and presentation services',()=>{
     expect(f.vm.resumeBattle().kind).toBe('end');
     expect(f.vm.finish().world.state.world.entry(4).entities.records[5]).toEqual(prior);
   });
+ it('keeps predefeated original field38 bit13 HP and gauge, excluding it from living targets and rewards only by original masks',()=>{
+    const f=combatFixture([0x1f,77,1,0x46,0x48,0x4040]);
+    expect(f.vm.run().kind).toBe('battle');
+    const b=f.vm.beginBattle(combatResources({area:true,entryDefeated:true}));
+    const e=b.snapshot.enemies[1];expect(e.flags).toBe(0x80000004);
+    expect(e.hp).toBe(e.maxHp);expect(e.gauge).toBe(499);
+    b.advance(10000);const before=b.snapshot;
+    expect(()=>b.attack('E1')).toThrow();expect(b.snapshot).toEqual(before);
+    b.attack('E0');b.complete();
+    expect(b.snapshot.outcome).toBe(2);
+    const r=b.result();expect(r.reward?.money).toBe(24);expect(r.reward?.totalExperience).toBe(8);
+    expect(r.enemyReset[1].hpBefore).toBe(e.maxHp);
+    expect(f.vm.resumeBattle().kind).toBe('end');
+ });
+ it('hides original bit12 defeated actor in result bank without altering numeric result or field draft',()=>{
+    const f=combatFixture([0x1f,77,1,0x46,0x48,0x4040],
+       false,undefined,false,false,undefined,0,undefined,0,false,undefined,true);
+    expect(f.vm.run().kind).toBe('battle');
+    const b=f.vm.beginBattle({...combatResources({hideDefeated:true}),partyBattleAnimations:new Map([[1,2]])});
+    settleSyntheticResult(b);
+    const prior=b.snapshot,settlement=b.result();
+    const packed=structuredClone(f.vm.worldDraft.world.exportEdits());
+    expect(b.nativeFrameSnapshot!.actors.some(a=>a.id===7&&a.type!==3)).toBe(true);
+    b.prepareResultDraw();
+    expect(b.nativeFrameSnapshot!.actors.find(a=>a.id===7)?.type).toBe(3);
+    expect(b.resultVisualFrame?.actors.some(a=>a.slot===5)).toBe(false);
+    expect(b.snapshot).toEqual(prior);expect(b.result()).toEqual(settlement);
+    expect(f.vm.worldDraft.world.exportEdits()).toEqual(packed);
+ });
  it('binds a script-presented type2 follower to its actual physical battle slot without rewriting the map',()=>{
     const f=combatFixture([0x15,0x8000,0x8008,9,2,0x1f,77,1,0x46,0x48,0x4040],false,undefined,true);
     expect(f.vm.run().kind).toBe('battle');
@@ -2487,5 +2516,33 @@ describe('Original region-root conversation register',()=>{
    expect(rt.chnaCommand({...root,pendingScript:{...root.pendingScript,cause:'system'}},0,0x0a,[7]).kind).toBe('blocked');
    const r=rt.chnaCommand(root,0,0x0a,[0]);expect(r.kind).toBe('advanced');expect(r.state.regionConversation).toBe(0);
    expect(root.regionConversation).toBe(324);
+ });
+});
+
+
+describe('Original byte-addressed MAPW movement and raw proximity',()=>{
+ it('keeps a half-cell actor anchor and native pixel remainder, without relaxing tile validation',()=>{
+   const {rt,s}=setup([12,pos(5,3),0,1]);
+   s.world.editHeader(s.world.entry(s.entryId).headerOffset).prefixValues[5]=pos(2,2)+2;
+   const q=rt.tick(s,5);expect(q.kind).toBe('waiting');
+   expect(offset(q.state)).toBe(pos(3,3)+2);expect(offset(s)).toBe(pos(2,2)+2);
+   expect(originalMapByteAnchor(grid,offset(q.state))).toEqual({byteX:14,y:3,pixelX:28,pixelY:24});
+   expect(()=>offsetToTile(grid,offset(q.state))).toThrow();
+ });
+ it('reads unaligned little-endian collision words and never silently reads past the decoded allocation',()=>{
+   const g={...grid,cells:grid.cells.slice()};g.cells[23]=0x00000000;g.cells[24]=0x00008000;
+   const {rt,s}=setup([12,pos(5,2),0,1],g);
+   s.world.editHeader(s.world.entry(s.entryId).headerOffset).prefixValues[5]=pos(2,2)+2;
+   expect(readOriginalMapDword(g,pos(3,2)+2)).toBe(0x80000000);
+   const q=rt.tick(s,5);expect(q.kind).toBe('waiting');expect(offset(q.state)).toBe(offset(s));
+   expect(q.events.some(e=>e.kind==='collision'&&e.collision==='hard')).toBe(true);
+   expect(()=>readOriginalMapDword(g,pos(9,9)+2)).toThrow();
+ });
+ it('uses the actual raw bit29 in a proximity probe, not rounded tile occupancy',()=>{
+   const g={...grid,cells:grid.cells.slice()};g.cells[12]=0x2000;
+   const {rt,s}=setup([31,1],g);
+   s.world.editHeader(s.world.entry(s.entryId).headerOffset).prefixValues[5]=pos(2,2)+2;
+   const q=rt.tick(s,5);expect(q.kind).toBe('script');
+   expect(q.state.pendingScript?.reference).toBe(42);expect(s.pendingScript).toBe(undefined);
  });
 });

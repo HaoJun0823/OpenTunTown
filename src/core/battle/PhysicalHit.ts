@@ -146,6 +146,11 @@ export function supportsStockHit(action:ActionDefinition,sharedStatus=false):boo
   const flags=(action.flags&0xfff70000)>>>0;
   if(action.id===0)return false;
   if(sharedStatus){
+    // 31162 loads stock power, and 3239A selects physical defense/evasion
+    // by bit26 independently of the phase. Admit the phase11 physical
+    // stock shape (including optional self-target permission); mixed
+    // element, status and healing combinations remain bounded.
+    if(action.animation===11&&action.basePower>0&&(flags&0x84000000)>>>0===0x84000000&&!(flags&~0xa4000000))return true;
     if(supportsStatusHit(action)&&!supportsPhysicalStatusHit(action)||supportsRevivalHit(action)||supportsMpRecoveryHit(action))return true;
     // 3238A..325C4 tests individual bits rather than a switch on
     // observed ORC flag words. bit27 bypasses formation. bit22 has
@@ -202,9 +207,9 @@ function resolveHit(source:HitActor,target:HitActor,action:ActionDefinition,
   if(power!==0){
     t.effectMarker=(t.effectMarker&0x1fffffff)>>>0;
     let heal=false,miss=false;
-    if(mode==='stock'){
-      // @32432..324A6: this subset has no physical bit, so neither
-      // defense subtraction nor the physical evasion draw is executed.
+    if(mode==='stock'&&!(action.flags&0x04000000)){
+      // @32432..324A6: stock without bit26 skips physical defense
+      // subtraction and the physical evasion draw.
       afterDefense=power;amount=power;
       const groups=[[0x02000000,0x02000000],[0x01000000,0x80000],[0x00800000,0x2000],[0x00200000,0x80]];
       for(const [flag,bit] of groups)if(action.flags&flag){

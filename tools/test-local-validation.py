@@ -55,4 +55,41 @@ class Contracts(unittest.TestCase):
         self.assertEqual(self.result("interlude-prefix",{**data,"liveType":5}),"FAIL")
         self.assertEqual(self.result("interlude-prefix",{**data,"callbackCompleted":True}),"FAIL")
 
+    def test_context_requires_exact_commits_and_battle(self):
+        rows=[{"scene":1,"slot":6,"reference":10,"shared":{"result":"end","commit":True}},
+              {"scene":1,"slot":7,"reference":11,"shared":{"result":"battle","encounter":7}}]
+        expected=[[1,6,10,"end",None],[1,7,11,"battle",7]]
+        data={"details":rows,"rows":2,"committed":1,"shared":{"end":1,"battle":1}}
+        self.assertEqual(self.result("context-chna",data,expectedRows=expected),"INFO")
+        self.assertEqual(self.result("context-chna",{**data,"details":rows[:1]},expectedRows=expected),"FAIL")
+        self.assertEqual(self.result("context-chna",{**data,"committed":0},expectedRows=expected),"FAIL")
+        rows[1]["shared"]["encounter"]=8
+        self.assertEqual(self.result("context-chna",data,expectedRows=expected),"FAIL")
+
+    def test_action119_requires_both_real_bindings_and_recovery(self):
+        row={"action":119,"actor":394,"item":183,"decisionCheck":True,"hits":1,
+             "typeEdits":[{"id":397,"from":0,"to":7},{"id":397,"from":7,"to":0}]}
+        data={"results":[{**row,"encounter":46},{**row,"encounter":47}],"summary":[],"blocks":[],"totals":{}}
+        self.assertEqual(self.result("action119-live",data),"PASS")
+        self.assertEqual(self.result("action119-live",{**data,"results":data["results"][:1]}),"FAIL")
+
+    def test_special_battle_contract(self):
+        row={"encounter":54,"result":"end","actions":7,"ticks":184,"reward":{"money":155},
+             "predefeated":[{"hp":20,"maxHp":20,"flags":0x80000004}],"hidden":[]}
+        data={"mode":"special","rows":[row]}
+        args={"expectedMode":"special","expectedEncounters":[54]}
+        self.assertEqual(self.result("special-battle-192",data,**args),"PASS")
+        self.assertEqual(self.result("special-battle-192",data,**{**args,"expectedEncounters":[54,55]}),"FAIL")
+        row["predefeated"][0]["hp"]=0
+        self.assertEqual(self.result("special-battle-192",data,**args),"FAIL")
+
+    def test_scripted_normal_contract(self):
+        row={"encounter":62,"result":"end","actions":9,"ticks":298,
+             "hits":[{"action":62,"frames":17,"callbacks":11} for _ in range(3)]}
+        data={"mode":"scripted-normal","rows":[row]}
+        args={"expectedMode":"scripted-normal","expectedEncounters":[62]}
+        self.assertEqual(self.result("special-battle-192",data,**args),"PASS")
+        row["hits"].pop()
+        self.assertEqual(self.result("special-battle-192",data,**args),"FAIL")
+
 if __name__=="__main__":unittest.main()

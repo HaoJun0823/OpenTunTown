@@ -309,3 +309,24 @@ describe('Original level-gated withdrawal and equipment physical status',()=>{
    expect(failed.status).toEqual({kind:'gauge-lock',selector:7,immune:false,roll:1,applied:false});expect(failed.amount).toBe(40);
  });
 });
+
+describe('Original phase11 physical stock power and defense',()=>{
+ const stock={...action,id:3,animation:11,basePower:55,flags:0xa400001e};
+ it('uses ORC stock power rather than adding attack or drawing party critical',()=>{
+   const s=actor({attack:200}),t=actor({defense:10});
+   const c={...counters(),criticalCounter:13};
+   const hit=resolveStockHit(s,t,stock,rng(9,4),c,undefined,true);
+   expect(hit.power).toBe(55);expect(hit.afterDefense).toBe(45);
+   expect(hit.amount).toBe(50);expect(hit.doubled).toBe(false);
+   expect(hit.random.map(x=>x.divisor)).toEqual([10,11]);
+   expect(hit.counters.criticalCounter).toBe(13);
+   expect(hit.target.shownHp).toBe(50);expect(t.hp).toBe(100);
+ });
+ it('preserves physical evasion and rejects unverified mixed or normal-attack stock shapes',()=>{
+   const hit=resolveStockHit(actor(),actor({evadeWord:0x0a000000}),stock,rng(9),counters(),undefined,true);
+   expect(hit.kind).toBe('miss');expect(hit.random.length).toBe(1);
+   expect(supportsStockHit(stock,false)).toBe(false);
+   expect(supportsStockHit({...stock,animation:15},true)).toBe(false);
+   expect(supportsStockHit({...stock,flags:0xa480001e},true)).toBe(false);
+ });
+});

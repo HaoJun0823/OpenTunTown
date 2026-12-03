@@ -80,7 +80,7 @@ export function readDialogue(data:Uint8Array,start:number,maxBytes=8192):Dialogu
     else if(a&128){
       const text=decoder.decode(Uint8Array.of(a,b));
       add(text.includes('\uFFFD')?'unknown':'text',text,[a,b]);
-    }else {add('unknown',`[${a.toString(16).padStart(2,'0')}]`,[a]);p--;}
+    }else {add('unknown',`[${a.toString(16).padStart(2,'0')} ${b.toString(16).padStart(2,'0')}]`,[a,b]);} // Preserve the native two-byte token boundary; do not resynchronize on its second byte.
   }
   throw new Error('No dialogue terminator within read limit');
 }

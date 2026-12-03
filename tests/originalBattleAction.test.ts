@@ -706,8 +706,11 @@ describe('Original physical phase1/2/3 transaction',()=>{
    s.numeric!.physical={power:8,doubled:false};s.actors[0].phaseWord=1<<16;s.actors[1].frame.footprintWidth=3;
    const q=rt.preparePhysical(s);expect(q.actors[0].target).toBe(at(11,4));
    s.actors[0].actionWord=0x2100f;expect(rt.preparePhysical(s).actors[0].target).toBe(at(7,4));
-   s.enemyDirection=6;expect(()=>rt.preparePhysical(s)).toThrow();
+   s.enemyDirection=6;expect(rt.preparePhysical(s).actors[0].target).toBe(at(0,5));
    s.actors[0].actionWord=0;expect(rt.preparePhysical(s).actors[0].target).toBe(at(18,4));
+   // The byte addition can cross a row, but may not escape the decoded allocation.
+   s.actors[1].position=at(grid.width-1,grid.height-1);
+   expect(()=>rt.preparePhysical(s)).toThrow();
  });
  it('moves to the target, performs one FA at its live cursor, and returns to its home with a released lock',()=>{
    const {s,roster,context}=bridgeFixture([end]);

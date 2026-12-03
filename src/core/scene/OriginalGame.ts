@@ -153,7 +153,7 @@ export class OriginalGameResources{
   frame(id:number,index:number){
     const k=id+':'+index;
     if(!this.frameCache.has(k)){
-      if(!this.spriteCache.has(id))this.spriteCache.set(id,new SpriteArchive(this.wsk.decode(id)));
+      if(!this.spriteCache.has(id))this.spriteCache.set(id,new SpriteArchive(this.wsk.decode(id),`WSK ${id}`));
       this.frameCache.set(k,this.spriteCache.get(id)!.frame(index));
     }
     return this.frameCache.get(k)!;

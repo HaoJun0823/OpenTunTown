@@ -1,3 +1,4 @@
+import {classifyTrigger} from '../.lsk-check/src/core/scene/SceneTriggers.js';
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';
 import {SceneCatalog,offsetToTile} from '../.lsk-check/src/core/scene/SceneCatalog.js';
 import {SceneWorld} from '../.lsk-check/src/core/scene/SceneWorld.js';
@@ -55,6 +56,8 @@ function seed(e,slot,reference,world=new SceneWorld(catalog)){
 const fullServices=process.argv.includes('--full-services');
 const focusArg=process.argv.find(a=>a.startsWith('--cases='));
 const sampleKeys=focusArg?new Set(focusArg.slice(8).split(',').filter(Boolean)):undefined;
+const regionCases=process.argv.includes('--region-cases');
+if(regionCases&&!sampleKeys)throw Error('Region diagnostic requires explicit focused cases');
 const eventBudget=fullServices?3000:128;
 const choicePolicy=process.argv.includes('--last-choice')?'last':'first';
 if(choicePolicy!=='first'&&!sampleKeys)throw Error('Alternate choices require focused cases');
@@ -170,19 +173,23 @@ function execute(session,shared){
 }
 for(const id of catalog.ids){
  const e=catalog.entry(id);if(headers.has(e.headerOffset))continue;headers.add(e.headerOffset);
- for(let slot=5;slot<e.entities.records.length;slot++){
-  const r=e.entities.records[slot],ref=r.field14&0x7fff;
-  if(!r.field00||!ref||ref>=2200||[3,8,9,13,14].includes(r.field08))continue;
+ const selections=regionCases?[...new Set(catalog.regionWords(e).map(r=>classifyTrigger(r.word))
+   .filter(a=>a.kind==='script'&&a.scriptId<2200).map(a=>a.scriptId))].map(ref=>({slot:0,ref,entity:0})):
+   e.entities.records.flatMap((r,slot)=>slot>=5&&r.field00&&(r.field14&0x7fff)&&(r.field14&0x7fff)<2200&&
+      ![3,8,9,13,14].includes(r.field08)?[{slot,ref:r.field14&0x7fff,entity:r.field00}]:[]);
+ for(const {slot,ref,entity} of selections){
   const ad=resolveScriptId(ref,e.headerByte14),ch=chapters.get(ad.chapter);
   if(!ch||ch.word(ch.entryOffset(ad.value))===0x4040)continue;
-  const row={scene:id,header:e.headerOffset,slot,entity:r.field00,reference:ref,chapter:ad.chapter};
+  const row={scene:id,header:e.headerOffset,slot,entity,reference:ref,chapter:ad.chapter};
   if(sampleKeys&&!sampleKeys.has(`${id}/${slot}/${ref}`))continue;
   try{
    const f=seed(e,slot,ref),{player,camera,sweepPhase}=f;let s=f.s;
+   if(regionCases)s.pendingScript.cause='region';
    if(diagnosticParty){const pending=s.pendingScript;delete s.pendingScript;const q=rt.activateParty(s,diagnosticParty,player);assert.equal(q.kind,'advanced',q.reason);s=q.state;s.pendingScript=pending;}
    const before=packed(s);
    const makeScript=()=>({...createScriptState(1000),audio:{current:[...e.musicIds,...e.musicParameters]}});
-   row.baseline=execute(new MapwScriptSession(rt,s,chapters,makeScript(),{player,requestWorldUpdates:true}),false);
+   row.baseline=regionCases?{result:'not-applicable',reason:'Legacy NPC-only preview rejects region actor slot0'}:
+     execute(new MapwScriptSession(rt,s,chapters,makeScript(),{player,requestWorldUpdates:true}),false);
    assert.deepEqual(packed(s),before);
    row.shared=execute(new ChnaWorldSession(rt,s,chapters,makeScript(),{player,camera,sweepPhase,packedSweeps:true,controls:{control:4},elapsedSubtick:0,worldSubtick:0,paletteEffects:true,party:diagnosticParty??partySeed,presentation:presentationSeed,...fullSeed}),true);
    assert.deepEqual(packed(s),before);
@@ -196,8 +203,9 @@ for(const id of catalog.ids){
 const count=key=>rows.reduce((o,r)=>(inc(o,r[key]?.result??'seed-error'),o),{});
 const previous=JSON.parse(fs.readFileSync(new URL('../docs/validation/chna-world-96.json',import.meta.url),'utf8'));
 const expected=sampleKeys?previous.details.filter(r=>sampleKeys.has(`${r.scene}/${r.slot}/${r.reference}`)):previous.details;
-assert.deepEqual(rows.map(r=>[r.scene,r.header,r.slot,r.reference]),expected.map(r=>[r.scene,r.header,r.slot,r.reference]));
-const result={fullServices,eventBudget,choicePolicy,witnesses,settleBattles,lookupScratchSeeded:!!nativeScratch,inputRegistersSeeded:!!nativeInput,scope:'One representative per original header, visible nonempty actor references, original script and GF/WSK; 10:00 empty flags, 1000 money, explicit choice policy, explicit test lead ID1/GF23 at original spawn, camera, RNG5052, phase0; new shared session packed callback enabled, explicit control byte4 and absolute and elapsed subtick0, original map palette and validated WAV archive; explicit empty or original recruit-witness follower seed using original SM0 numeric slots, original hero skill seed, fade step4 test seed; no natural campaign activation or full DOS rendering; optional bounded ordinary-battle settlement only with explicit switch.',
+if(regionCases)assert.deepEqual(rows.map(r=>`${r.scene}/${r.slot}/${r.reference}`).sort(),[...sampleKeys].sort());
+else assert.deepEqual(rows.map(r=>[r.scene,r.header,r.slot,r.reference]),expected.map(r=>[r.scene,r.header,r.slot,r.reference]));
+const result={fullServices,eventBudget,choicePolicy,witnesses,settleBattles,...(regionCases?{regionCases:true}:{}),lookupScratchSeeded:!!nativeScratch,inputRegistersSeeded:!!nativeInput,scope:(regionCases?'Explicit original region request (not natural spatial activation); ':'')+'One representative per original header, visible nonempty actor references, original script and GF/WSK; 10:00 empty flags, 1000 money, explicit choice policy, explicit test lead ID1/GF23 at original spawn, camera, RNG5052, phase0; new shared session packed callback enabled, explicit control byte4 and absolute and elapsed subtick0, original map palette and validated WAV archive; explicit empty or original recruit-witness follower seed using original SM0 numeric slots, original hero skill seed, fade step4 test seed; no natural campaign activation or full DOS rendering; optional bounded ordinary-battle settlement only with explicit switch.',
  headers:headers.size,rows:rows.length,baseline:count('baseline'),previousShared:previous.shared,previousCommitted:previous.committed,shared:count('shared'),
  committed:rows.filter(r=>r.shared?.commit).length,sharedOpTraces:opCounts,committedOpTraces:committedOps,eventCounts,
  improved:rows.filter(r=>r.shared?.result==='end'&&r.baseline?.result!=='end').length,

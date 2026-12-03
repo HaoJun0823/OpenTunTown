@@ -374,8 +374,9 @@ export class OriginalBattleActionRuntime{
    if(!Number.isInteger(width)||width<0||width>255)throw new Error('Original target footprint not seeded');
    let offset=right?-16:width*4;
    if((a.actionWord&65535)===0x100f)offset+=right?-16:24;
-   const p=offsetToTile(this.grid,t.position),x=p.x+offset/4;
-   if(x<0||x>=this.grid.width)throw new Error('Original physical approach crosses map row');
+   // 31117/31125 and 310E0 add/subtract bytes, without a
+   // same-row check. Re-decode the final anchor when moving.
+   // The true allocation boundary still rejects under/overflow.
    a.target=(t.position+offset)>>>0;offsetToTile(this.grid,a.target);
    a.home=a.position;setOriginalBattleVariant(a,4);
    if(s.numeric.physical.doubled)a.actionBits=(a.actionBits|0x10000000)>>>0;
@@ -469,6 +470,26 @@ export class OriginalBattleActionRuntime{
     }
     return {kind:'advanced',state:s,frames,sounds};
   }catch(error){return {kind:'blocked',state:source,reason:String(error),frames:[],sounds:[]};}
+ }
+ /** 30EED..30F27: a defeated active ORC bit12 actor is hidden
+  * in the result bank, then its variant2 GF is refreshed. The
+  * numeric bank, original field restore and reward are separate.
+  * This is the final pose projection, not the preceding 50 scans. */
+ resultDefeatedVisibility(source:BattleActionState,slots:readonly number[]):BattleActionStep{
+   try{
+     if(new Set(slots).size!==slots.length)throw new Error('Duplicate original result visibility slot');
+     const s=structuredClone(source),frames:AnimationFrame[]=[],sounds:AnimationSound[]=[];
+     for(const slot of [...slots].sort((a,b)=>a-b)){
+       const a=s.actors.find(a=>a.slot===slot);
+       if(!a||slot<5||!(a.flags&0x80000000)||!(a.flags&4)||phase(a)!==0)
+         throw new Error('Original result visibility requires defeated idle enemy');
+       a.type=3;const live=s.liveSlots?.find(x=>x.slot===slot);if(live)live.type=3;
+       setOriginalBattleVariant(a,2);
+       this.draw(s,a,frames,sounds);
+       if(phase(a)!==0)throw new Error('Original result visibility changed unsupported phase');
+     }
+     return {kind:'advanced',state:s,frames,sounds};
+   }catch(error){return {kind:'blocked',state:source,reason:String(error),frames:[],sounds:[]};}
  }
  /** Check the original stance GF descriptor before choice commit.
   * Evaluate a copy; first real draw still belongs to main scan. */

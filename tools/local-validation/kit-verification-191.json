@@ -1,0 +1,56 @@
+{
+  "batch": 191,
+  "planEntries": 255,
+  "focusedCounts": {
+    "PASS": 9,
+    "PARTIAL": 1,
+    "INFO": 2
+  },
+  "naturalRegressionCounts": {
+    "PASS": 4
+  },
+  "coreTests": 1015,
+  "coordinatorTests": 17,
+  "fullPlan": "not rerun",
+  "unresolved": [
+    {
+      "issue": "Single-member finale and generic slot190 raw search",
+      "status": "OPEN",
+      "reason": "Missing actual party members demonstrated; unknown DOS allocation outside decoded cells still guarded. Full-party finale evidence is from Batch190, not rerun in 191."
+    },
+    {
+      "issue": "Formal scene7 animation index",
+      "status": "OPEN",
+      "reason": "Frame index out of range persists. No clamping or arbitrary replacement frame."
+    },
+    {
+      "issue": "Formal scene702/738 empty seed",
+      "status": "OPEN",
+      "reason": "Still stopped in bare map diagnostic; 702 actual contextual reference passes. 738 context and native raw path semantics require separate validation."
+    },
+    {
+      "issue": "Enemy ORC special field38 bits 1000/2000",
+      "status": "OPEN",
+      "evidence": [
+        "2F823..2F833: bit2000 sets flag4 on arrival transition",
+        "30EED..30F0D: bit1000 hides defeated actor at result phase"
+      ],
+      "reason": "Need complete entry/result/restore ownership before admitting these states; guard unchanged."
+    },
+    {
+      "issue": "Historical isolated coverage / actions118/120 / enemy-phase11/15",
+      "status": "OPEN/PARTIALLY EXPLAINED",
+      "reason": "Real action119 verified in 46/47. Action62 needs native physical preparation, known positive complete-party finale from 190. Remaining aggregate diagnostics not reclassified or rerun as full PASS."
+    },
+    {
+      "issue": "Phase11 unreferenced actions 4,6,48,95",
+      "status": "UNREFERENCED",
+      "reason": "No MAPZ skill/consumable reference in this probe. Full phase11-stock aggregate deliberately remains PARTIAL."
+    },
+    {
+      "issue": "Browser E2E, natural gap, natural ending, DOS differential, dialogue765",
+      "status": "UNVERIFIED",
+      "reason": "Not part of this focused run; no claim of completion."
+    }
+  ]
+}

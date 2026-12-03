@@ -1093,7 +1093,23 @@ export class ChnaBattleSession{
     // 2FA8B..2FAA8 clears the saved GF and target-lock arrays.
     // No numeric outcome, inventory or reward is changed here.
     if(!this.resultChoreography)for(const a of actors){a.savedAnimation=0;a.targetLocks=0;}
-    return {bank,source:this.nativeScanState(actors,this.mapDraft.state.pathPool??{},bank.tint)};
+    let source=this.nativeScanState(actors,this.mapDraft.state.pathPool??{},bank.tint);
+    if(!this.resultChoreography){
+      // 30EED tests ORC bit12 and live defeat bit before the
+      // result GF refresh. Do not retire the original map record
+      // on defeat or change reward/HP through this presentation.
+      const slots=this.snapshot.enemies.filter(a=>
+        !!(this.encounter.bindings[a.slot].definition.field38&0x1000)&&!!(a.flags&4)&&
+        actors.some(p=>p.slot===nativeCombatSlot(a)&&p.type!==3)).map(nativeCombatSlot);
+      if(slots.length){
+        const q=bank.runtime.resultDefeatedVisibility(source,slots);
+        if(q.kind!=='advanced')throw new Error(q.kind==='blocked'?q.reason:'Original result visibility continuation');
+        // Result draw projection has no action audio callback owner.
+        if(q.sounds.length)throw new Error('Original result visibility GF audio not migrated');
+        source=q.state;
+      }
+    }
+    return {bank,source};
   }
   private commitResultPose(q:BattleActionState){
     const bank=this.nativeFrames!;

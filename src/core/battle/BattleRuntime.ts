@@ -186,8 +186,12 @@ export class BattleRuntime{
     const matches=matchEncounter(encounter,scene);
     if(!matches.length||matches.some(m=>m.index<5)||new Set(matches.map(m=>m.index)).size!==matches.length)
       throw new Error('Encounter requires distinct existing scene enemies');
-    if(this.sharedOrdinary&&matches.some(m=>![0,0x01000000].includes(m.binding.flags)||
-      m.binding.definition.field38&0x3000))throw new Error('Original special battle status/reward field not migrated');
+    if(this.sharedOrdinary&&matches.some(m=>![0,0x01000000].includes(m.binding.flags)))
+      throw new Error('Original special battle binding flags not migrated');
+    // 2F823..2F833 sets defeat bit2 after the enemy reaches its
+    // formation anchor. This runtime starts at projected arrival,
+    // not the preceding path walk. Preserve the ORC HP/gauge columns.
+    // Bit12 is a separate result-phase visibility policy (30EED).
     if(matches.some(m=>m.binding.flags!==0)&&!this.ordinaryContact)throw new Error('Special encounter status flags not migrated');
     this.rng=new OriginalRandom(stream,cursor);
     const projected=projectSavedParty(save,this.rng,encounter,this.sharedOrdinary);
@@ -199,7 +203,8 @@ export class BattleRuntime{
         actionId:d.normalAction,actionParameter:d.actionParameter,effectMask:d.effectMask,
         evadeWord:d.rawDwords[0],gauge:g.gauge}),key,side:'enemy' as const,slot,
         entityId:binding.entityId,entityType:0,active:true,sceneEntityIndex:index,
-        gaugeRate:d.gaugeRate,gaugeCap:READY_GAUGE,positionOffset:binding.targetOffset,effectMarker:d.field36,...(d.field38&0x8000?{statusGuard:d.field38&0x8000}:{}),stocks:unpackEnemyStocks(d.rawDwords),...(binding.flags===0x01000000?{formationBack:true as const}:{})};
+        gaugeRate:d.gaugeRate,gaugeCap:READY_GAUGE,positionOffset:binding.targetOffset,effectMarker:d.field36,...(d.field38&0x8000?{statusGuard:d.field38&0x8000}:{}),stocks:unpackEnemyStocks(d.rawDwords),...(binding.flags===0x01000000?{formationBack:true as const}:{}),
+        ...(this.sharedOrdinary&&(d.field38&0x2000)?{flags:0x80000004}:{})};
     });
     for(const actor of [...this.party,...this.enemies].filter(a=>a.active)){
       this.baseRates.set(actor.key,actor.gaugeRate);this.baseAttacks.set(actor.key,actor.attack);this.baseEvades.set(actor.key,actor.evadeWord);

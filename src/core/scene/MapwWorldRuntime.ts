@@ -29,7 +29,7 @@ import {copyOriginalPathPool,originalPoolBusy,originalPoolFree,writeOriginalPath
 import {CinematicCamera,type CinematicCameraState} from './CinematicCamera.js';
 import {MapwVM,type MapwGlobals,type MapwStep,type MapwOperandPatch} from './MapwVM.js';
 import {SceneWorld} from './SceneWorld.js';
-import {offsetToTile,type SceneEntry} from './SceneCatalog.js';
+import {offsetToTile,originalMapByteAnchor,readOriginalMapDword,type SceneEntry} from './SceneCatalog.js';
 import type {EntityRecord,EntitySection} from './EntityRecords.js';
 import {readEntitySection,writeEntitySection} from './EntityRecords.js';
 import type {TileGrid} from '../graphics/MapGraphics.js';
@@ -311,7 +311,22 @@ class Draft{
    * reads beyond the decoded grid are not emulated. */
   proximity(slot:number){
     const {r}=this.actor(slot),{width,height}=this.footprint(slot);
-    const p=offsetToTile(this.grid,this.sec.prefixValues[slot]);
+    const raw=this.sec.prefixValues[slot];
+    if((raw-this.grid.dataOffset)%4){
+      originalMapByteAnchor(this.grid,raw);
+      const stride=this.grid.width*4,limit=this.grid.dataOffset+this.grid.cells.length*4;
+      // 1D935/1D98A use raw byte addresses, including unaligned DWORDs.
+      // Do not reinterpret bit29 as the aligned tile's leader flag.
+      for(let y=0;y<height+3;y++)for(let x=0;x<width+3;x++){
+        const at=raw-stride-4+y*stride+x*4;
+        if(at>=limit)return false;
+        if(readOriginalMapDword(this.grid,at,i=>this.projectedCell(this.grid,i))&0x20000000){
+          this.request(slot,r.field14,'proximity');return true;
+        }
+      }
+      return false;
+    }
+    const p=offsetToTile(this.grid,raw);
     for(let y=p.y-1;y<p.y+height+2;y++)for(let x=p.x-1;x<p.x+width+2;x++)
       if(this.leaderAt(x,y)){this.request(slot,r.field14,'proximity');return true;}
     return false;
@@ -447,8 +462,52 @@ class Draft{
   /** @1D9C6..1DB42: vertical first; the horizontal attempt may
    * succeed after a vertical obstruction. A later obstruction keeps
    * an accepted vertical displacement but does not advance animation. */
+  private projectedCell(grid:TileGrid,index:number){
+    const word=grid.cells[index];
+    return (word|(this.leaderAt(index%grid.width,Math.floor(index/grid.width))?0x20000000:0))>>>0;
+  }
+  /** 1D9C6 uses the byte remainder of BC39, not a tile index.
+   * Preserve residue across +/- stride and +/-4. Raw collision
+   * reads use the same projected grid as aligned movement; no
+   * arbitrary header or trailing allocation access is allowed. */
+  private directRaw(slot:number,target:number,g:TileGrid){
+    const {r,a}=this.actor(slot),start=this.sec.prefixValues[slot],p=originalMapByteAnchor(g,start),goal=originalMapByteAnchor(g,target);
+    const {width,height}=this.footprint(slot),stride=g.width*4;
+    a.target=target;let blocked=false,leaderBlocked=false;
+    const attempt=(byteX:number,y:number,dir:PathDirection)=>{
+      const next=g.dataOffset+y*stride+byteX;
+      let collision:'hard'|'leader'|'clear'='clear',hit=false;
+      if(byteX<0||byteX>=stride||y<0||y>=g.height)collision='hard';
+      else if(!this.battleMap&&width&&height){
+        const contact=a.contactWord??r.field18;
+        scan:for(let dy=0;dy<height;dy++)for(let dx=0;dx<width;dx++){
+          const word=readOriginalMapDword(g,next+dy*stride+dx*4,i=>this.projectedCell(g,i));
+          if(word&0x80000000){collision='hard';break scan;}
+          if(word&0x20000000){
+            hit=true;
+            if(r.field08!==16&&r.field08!==17&&!(contact&0x20000000)){
+              collision='leader';break scan;
+            }
+          }
+        }
+        if(collision==='clear'&&!hit&&a.contactWord!==undefined)a.contactWord=contact&0x0fffffff;
+      }
+      if(collision!=='clear'){
+        this.events.push({kind:'collision',slot,target:next,collision});blocked=true;leaderBlocked=collision==='leader';return;
+      }
+      blocked=false;leaderBlocked=false;p.byteX=byteX;p.y=y;this.move(slot,next,dir,false);
+    };
+    if(p.y!==goal.y){const dy=Math.sign(goal.y-p.y);attempt(p.byteX,p.y+dy,dy<0?0:2);}
+    if(p.byteX!==goal.byteX){const dx=Math.sign(goal.byteX-p.byteX);attempt(p.byteX+dx*4,p.y,dx<0?4:6);}
+    if(!blocked)this.draw(slot,r.field10);
+    else if(leaderBlocked)this.onCollision(slot);
+    return !blocked&&this.sec.prefixValues[slot]===target;
+  }
   direct(slot:number,target:number){
-    const {r,a}=this.actor(slot),g=this.hardGrid(slot),p=offsetToTile(g,this.sec.prefixValues[slot]),goal=offsetToTile(g,target);
+    const {r,a}=this.actor(slot),g=this.hardGrid(slot);
+    if((this.sec.prefixValues[slot]-g.dataOffset)%4||(target-g.dataOffset)%4)
+      return this.directRaw(slot,target,g);
+    const p=offsetToTile(g,this.sec.prefixValues[slot]),goal=offsetToTile(g,target);
     this.footprint(slot);a.target=target;let blocked=false,leaderBlocked=false;
     const attempt=(x:number,y:number,dir:PathDirection)=>{
       const next=g.dataOffset+4*(y*g.width+x);

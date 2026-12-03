@@ -86,6 +86,6 @@ describe('Native reserved scratch raw path state',()=>{
  });
  it('rejects unsafe raw origin searches instead of emulating unspecified DOS memory',()=>{
    const s=scratch(),pool:OriginalPathPool={};
-   expect(()=>searchOriginalScratchPath(s,pool,grid,at(3,3),0,0)).toThrow();expect(pool).toEqual({});
+   expect(()=>searchOriginalScratchPath(s,pool,grid,at(3,3),0,0)).toThrow(`origin=0, target=${at(3,3)}, dataOffset=20, width=12, height=10`);expect(pool).toEqual({});
  });
 });

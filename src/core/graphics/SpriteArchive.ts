@@ -23,7 +23,7 @@ export class SpriteArchive {
   private readonly offsets: number[] = [];
   private readonly ends = new Map<number, number>();
 
-  constructor(private readonly bytes: Uint8Array) {
+  constructor(private readonly bytes: Uint8Array, private readonly label = 'sprite archive') {
     if (bytes.length === 0) return;
     const v = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
     const sentinel = bytes.length - 4;
@@ -48,7 +48,7 @@ export class SpriteArchive {
   get count(): number { return this.offsets.length; }
 
   frame(index: number, options: FrameOptions = {}): IndexedFrame {
-    if (!Number.isInteger(index) || index < 0 || index >= this.count) throw new RangeError('Frame index out of range');
+    if (!Number.isInteger(index) || index < 0 || index >= this.count) throw new RangeError(`Frame index out of range: ${this.label}, requested ${index}, frame count ${this.count}`);
     const offset = this.offsets[index];
     const end = this.ends.get(offset)!;
     return decodeSpriteFrame(this.bytes.subarray(offset,end), options);

@@ -41,7 +41,7 @@ export function searchOriginalScratchPath(s:OriginalLookupScratch,pool:OriginalP
  if(free===undefined){place(s,grid,target,viewportX,viewportY);return {allocated:false,found:false,attempts:0};}
  // Searching from outside decoded grid would need raw DOS map
  // allocation contents, including the header. Do not invent a path.
- try{offsetToTile(grid,s.position);}catch{throw new Error('Original slot190 raw search origin outside decoded map');}
+ try{offsetToTile(grid,s.position);}catch{throw new Error(`Original slot190 raw search origin outside decoded map: origin=${s.position}, target=${target}, dataOffset=${grid.dataOffset}, width=${grid.width}, height=${grid.height}`);}
  const q=planOriginalMarkedPath(grid,s.position,target,0,0,true,{zeroFootprintPass:true});
  s.target=target;s.behaviorPc=4;
  writeOriginalPathBuffer(pool,free,q.rawBytes);

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "baselineBatch": 190,
+  "baselineBatch": 193,
   "seeds": {
     "181": {
       "filename": "OpenTunTown-Batch181-natural-checkpoint.json",
@@ -20708,6 +20708,611 @@
       "timeout": 900,
       "quick": false,
       "reason": "需要原版对话控制语义及实际显示对照。"
+    },
+    {
+      "id": "context-chna-early122",
+      "title": "原招募/菜单上下文专项 early122",
+      "group": "剧情上下文",
+      "cmd": [
+        "$NODE",
+        "tools/verify-chna-world-97.mjs",
+        "{game}",
+        "{report}",
+        "--native-scratch",
+        "--native-input",
+        "--full-services",
+        "--cases=122/62/124,122/63/124,122/65/127,122/66/127",
+        "--party-witness=200/26/5/28802,498/52/1/31570,344/11/7/22354"
+      ],
+      "needs": [
+        "node",
+        "game",
+        "game-save"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "context-chna",
+      "timeout": 1200,
+      "quick": false,
+      "expectedRows": [
+        [
+          122,
+          62,
+          124,
+          "end",
+          null
+        ],
+        [
+          122,
+          63,
+          124,
+          "end",
+          null
+        ],
+        [
+          122,
+          65,
+          127,
+          "battle",
+          7
+        ],
+        [
+          122,
+          66,
+          127,
+          "battle",
+          7
+        ]
+      ]
+    },
+    {
+      "id": "context-chna-early523",
+      "title": "原招募/菜单上下文专项 early523",
+      "group": "剧情上下文",
+      "cmd": [
+        "$NODE",
+        "tools/verify-chna-world-97.mjs",
+        "{game}",
+        "{report}",
+        "--native-scratch",
+        "--native-input",
+        "--full-services",
+        "--cases=523/10/430,523/11/432",
+        "--party-witness=200/26/5/28802,498/52/1/31570,155/15/7/46066"
+      ],
+      "needs": [
+        "node",
+        "game",
+        "game-save"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "context-chna",
+      "timeout": 1200,
+      "quick": false,
+      "expectedRows": [
+        [
+          523,
+          10,
+          430,
+          "end",
+          null
+        ],
+        [
+          523,
+          11,
+          432,
+          "end",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "context-chna-late680",
+      "title": "原招募/菜单上下文专项 late680",
+      "group": "剧情上下文",
+      "cmd": [
+        "$NODE",
+        "tools/verify-chna-world-97.mjs",
+        "{game}",
+        "{report}",
+        "--native-scratch",
+        "--native-input",
+        "--full-services",
+        "--cases=680/9/1228",
+        "--party-witness=201/35/12/43067,201/31/7/35918,56/62/12/27446"
+      ],
+      "needs": [
+        "node",
+        "game",
+        "game-save"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "context-chna",
+      "timeout": 1200,
+      "quick": false,
+      "expectedRows": [
+        [
+          680,
+          9,
+          1228,
+          "end",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "context-chna-late702",
+      "title": "原招募/菜单上下文专项 late702",
+      "group": "剧情上下文",
+      "cmd": [
+        "$NODE",
+        "tools/verify-chna-world-97.mjs",
+        "{game}",
+        "{report}",
+        "--native-scratch",
+        "--native-input",
+        "--full-services",
+        "--cases=702/9/1230,702/10/1230",
+        "--party-witness=201/35/12/43067"
+      ],
+      "needs": [
+        "node",
+        "game",
+        "game-save"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "context-chna",
+      "timeout": 1200,
+      "quick": false,
+      "expectedRows": [
+        [
+          702,
+          9,
+          1230,
+          "end",
+          null
+        ],
+        [
+          702,
+          10,
+          1230,
+          "end",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "context-chna-late704",
+      "title": "原招募/菜单上下文专项 late704",
+      "group": "剧情上下文",
+      "cmd": [
+        "$NODE",
+        "tools/verify-chna-world-97.mjs",
+        "{game}",
+        "{report}",
+        "--native-scratch",
+        "--native-input",
+        "--full-services",
+        "--cases=704/7/1233",
+        "--party-witness=201/31/7/35918,552/10/7/54881"
+      ],
+      "needs": [
+        "node",
+        "game",
+        "game-save"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "context-chna",
+      "timeout": 1200,
+      "quick": false,
+      "expectedRows": [
+        [
+          704,
+          7,
+          1233,
+          "end",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "context-chna-late734",
+      "title": "原招募/菜单上下文专项 late734",
+      "group": "剧情上下文",
+      "cmd": [
+        "$NODE",
+        "tools/verify-chna-world-97.mjs",
+        "{game}",
+        "{report}",
+        "--native-scratch",
+        "--native-input",
+        "--full-services",
+        "--cases=734/10/1231,734/11/1231",
+        "--party-witness=201/35/12/43067,552/10/7/54881,201/31/7/35918,56/62/12/27446"
+      ],
+      "needs": [
+        "node",
+        "game",
+        "game-save"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "context-chna",
+      "timeout": 1200,
+      "quick": false,
+      "expectedRows": [
+        [
+          734,
+          10,
+          1231,
+          "battle",
+          53
+        ],
+        [
+          734,
+          11,
+          1231,
+          "battle",
+          53
+        ]
+      ]
+    },
+    {
+      "id": "context-chna-late9881280",
+      "title": "原招募/菜单上下文专项 late9881280",
+      "group": "剧情上下文",
+      "cmd": [
+        "$NODE",
+        "tools/verify-chna-world-97.mjs",
+        "{game}",
+        "{report}",
+        "--native-scratch",
+        "--native-input",
+        "--full-services",
+        "--cases=988/6/1404,1280/6/1407",
+        "--party-witness=201/31/7/35918,552/10/7/54881,56/62/12/27446"
+      ],
+      "needs": [
+        "node",
+        "game",
+        "game-save"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "context-chna",
+      "timeout": 1200,
+      "quick": false,
+      "expectedRows": [
+        [
+          988,
+          6,
+          1404,
+          "end",
+          null
+        ],
+        [
+          1280,
+          6,
+          1407,
+          "end",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "context-chna-menu-last",
+      "title": "原招募/菜单上下文专项 menu-last",
+      "group": "剧情上下文",
+      "cmd": [
+        "$NODE",
+        "tools/verify-chna-world-97.mjs",
+        "{game}",
+        "{report}",
+        "--native-scratch",
+        "--native-input",
+        "--full-services",
+        "--cases=353/7/315,1040/7/1540",
+        "--last-choice"
+      ],
+      "needs": [
+        "node",
+        "game",
+        "game-save"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "context-chna",
+      "timeout": 1200,
+      "quick": false,
+      "expectedRows": [
+        [
+          353,
+          7,
+          315,
+          "end",
+          null
+        ],
+        [
+          1040,
+          7,
+          1540,
+          "end",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "action119-live-roster",
+      "title": "肉丸保龄球真实双角色ORC动作",
+      "group": "战斗上下文",
+      "cmd": [
+        "$NODE",
+        "tools/verify-enemy-phase15-121.mjs",
+        "{game}",
+        "{report}",
+        "119"
+      ],
+      "needs": [
+        "node",
+        "game",
+        "game-save"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "action119-live",
+      "timeout": 1800,
+      "quick": false
+    },
+    {
+      "id": "special-battle-192-01",
+      "title": "特殊ORC状态连续战斗及结果姿态 1/5",
+      "group": "战斗上下文",
+      "cmd": [
+        "$NODE",
+        "tools/verify-special-battle-192.mjs",
+        "{game}",
+        "{report}",
+        "special",
+        "54,55,58,59,148"
+      ],
+      "needs": [
+        "node",
+        "game",
+        "game-save"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "special-battle-192",
+      "timeout": 1800,
+      "quick": false,
+      "expectedEncounters": [
+        54,
+        55,
+        58,
+        59,
+        148
+      ],
+      "expectedMode": "special"
+    },
+    {
+      "id": "special-battle-192-02",
+      "title": "特殊ORC状态连续战斗及结果姿态 2/5",
+      "group": "战斗上下文",
+      "cmd": [
+        "$NODE",
+        "tools/verify-special-battle-192.mjs",
+        "{game}",
+        "{report}",
+        "special",
+        "149,150,152,154,155"
+      ],
+      "needs": [
+        "node",
+        "game",
+        "game-save"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "special-battle-192",
+      "timeout": 1800,
+      "quick": false,
+      "expectedEncounters": [
+        149,
+        150,
+        152,
+        154,
+        155
+      ],
+      "expectedMode": "special"
+    },
+    {
+      "id": "special-battle-192-03",
+      "title": "特殊ORC状态连续战斗及结果姿态 3/5",
+      "group": "战斗上下文",
+      "cmd": [
+        "$NODE",
+        "tools/verify-special-battle-192.mjs",
+        "{game}",
+        "{report}",
+        "special",
+        "157,159,160,162,163"
+      ],
+      "needs": [
+        "node",
+        "game",
+        "game-save"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "special-battle-192",
+      "timeout": 1800,
+      "quick": false,
+      "expectedEncounters": [
+        157,
+        159,
+        160,
+        162,
+        163
+      ],
+      "expectedMode": "special"
+    },
+    {
+      "id": "special-battle-192-04",
+      "title": "特殊ORC状态连续战斗及结果姿态 4/5",
+      "group": "战斗上下文",
+      "cmd": [
+        "$NODE",
+        "tools/verify-special-battle-192.mjs",
+        "{game}",
+        "{report}",
+        "special",
+        "165,169,170,171,172"
+      ],
+      "needs": [
+        "node",
+        "game",
+        "game-save"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "special-battle-192",
+      "timeout": 1800,
+      "quick": false,
+      "expectedEncounters": [
+        165,
+        169,
+        170,
+        171,
+        172
+      ],
+      "expectedMode": "special"
+    },
+    {
+      "id": "special-battle-192-05",
+      "title": "特殊ORC状态连续战斗及结果姿态 5/5",
+      "group": "战斗上下文",
+      "cmd": [
+        "$NODE",
+        "tools/verify-special-battle-192.mjs",
+        "{game}",
+        "{report}",
+        "special",
+        "156,158"
+      ],
+      "needs": [
+        "node",
+        "game",
+        "game-save"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "special-battle-192",
+      "timeout": 1800,
+      "quick": false,
+      "expectedEncounters": [
+        156,
+        158
+      ],
+      "expectedMode": "special"
+    },
+    {
+      "id": "scripted-normal-192",
+      "title": "原脚本普通攻击62连续运行",
+      "group": "战斗上下文",
+      "cmd": [
+        "$NODE",
+        "tools/verify-special-battle-192.mjs",
+        "{game}",
+        "{report}",
+        "scripted-normal",
+        "62"
+      ],
+      "needs": [
+        "node",
+        "game",
+        "game-save"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "special-battle-192",
+      "timeout": 900,
+      "quick": false,
+      "expectedEncounters": [
+        62
+      ],
+      "expectedMode": "scripted-normal"
+    },
+    {
+      "id": "context-region-738",
+      "title": "场景738原四随从区域剧情1232",
+      "group": "剧情上下文",
+      "cmd": [
+        "$NODE",
+        "tools/verify-chna-world-97.mjs",
+        "{game}",
+        "{report}",
+        "--native-scratch",
+        "--native-input",
+        "--full-services",
+        "--region-cases",
+        "--cases=738/0/1232",
+        "--party-witness=56/62/12/27446,201/35/12/43067,552/10/7/54881,201/31/7/35918"
+      ],
+      "needs": [
+        "node",
+        "game",
+        "game-save"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "context-chna",
+      "timeout": 1200,
+      "quick": false,
+      "expectedRows": [
+        [
+          738,
+          0,
+          1232,
+          "end",
+          null
+        ]
+      ]
     }
   ],
   "excluded": [

@@ -1,0 +1,140 @@
+{
+  "batch": 192,
+  "planEntries": 262,
+  "newCaseContracts": [
+    {
+      "id": "special-battle-192-01",
+      "status": "PASS",
+      "metrics": {
+        "mode": "special",
+        "rows": 5,
+        "actions": 25,
+        "ticks": 720,
+        "hidden": 4,
+        "predefeated": 3
+      }
+    },
+    {
+      "id": "special-battle-192-02",
+      "status": "PASS",
+      "metrics": {
+        "mode": "special",
+        "rows": 5,
+        "actions": 33,
+        "ticks": 884,
+        "hidden": 10,
+        "predefeated": 0
+      }
+    },
+    {
+      "id": "special-battle-192-03",
+      "status": "PASS",
+      "metrics": {
+        "mode": "special",
+        "rows": 5,
+        "actions": 72,
+        "ticks": 1637,
+        "hidden": 24,
+        "predefeated": 0
+      }
+    },
+    {
+      "id": "special-battle-192-04",
+      "status": "PASS",
+      "metrics": {
+        "mode": "special",
+        "rows": 5,
+        "actions": 46,
+        "ticks": 1076,
+        "hidden": 13,
+        "predefeated": 0
+      }
+    },
+    {
+      "id": "special-battle-192-05",
+      "status": "PASS",
+      "metrics": {
+        "mode": "special",
+        "rows": 2,
+        "actions": 22,
+        "ticks": 539,
+        "hidden": 4,
+        "predefeated": 0
+      }
+    },
+    {
+      "id": "scripted-normal-192",
+      "status": "PASS",
+      "metrics": {
+        "mode": "scripted-normal",
+        "rows": 1,
+        "actions": 9,
+        "ticks": 298
+      }
+    },
+    {
+      "id": "context-region-738",
+      "status": "PASS",
+      "metrics": {
+        "rows": 1,
+        "committed": 1,
+        "shared": {
+          "end": 1
+        }
+      }
+    }
+  ],
+  "coreTests": 1017,
+  "coordinatorTests": 19,
+  "specialBattle": {
+    "cases": 22,
+    "victories": 22,
+    "actions": 198,
+    "ticks": 4856,
+    "hidden": 55,
+    "predefeated": 3
+  },
+  "fullPlan": "not rerun",
+  "unresolved": [
+    {
+      "issue": "Raw slot190 search with origin outside decoded map",
+      "status": "OPEN",
+      "evidence": "Native 1DCF6 derives unsigned row/column and manipulates raw memory; decoded-cell bounds remain. Missing-actor cases 702 and 738 now have separately passing recruitment-witness contexts, but arbitrary raw allocation semantics are not migrated."
+    },
+    {
+      "issue": "Scene7 GF9 / WSK10 source mismatch",
+      "status": "SOURCE-MISMATCH / DOS BEHAVIOR UNVERIFIED",
+      "evidence": "Original record slot7/id10/GF9; all four directions request WSK10 index6, archive has count1. No arbitrary frame replacement, skip, or guessed clamp. Actual intended field activation and native out-of-range behavior unverified."
+    },
+    {
+      "issue": "CHNA765 text bytes",
+      "status": "SOURCE-MISMATCH / DOS BEHAVIOR UNVERIFIED",
+      "evidence": "Original chapter7 dialogue offset51180..51264 contains apparent 1C/56/00 instruction words embedded before the actual $$ terminator. No missing terminator invented; no execution of apparent text-embedded code."
+    },
+    {
+      "issue": "Old isolation corpus",
+      "status": "PARTIAL",
+      "evidence": "Actions118/120 and enemy-phase15 retain previous isolated context contracts. Actual action119 previously passed real roster, action62 now passes continuous owner. Enemy-phase11 122 encounters / 358 executed / 121 with executions; ORC7 no phase11 selected, ORC62 legacy probe still blocked3. Final full aggregates not reclassified."
+    },
+    {
+      "issue": "Unreferenced phase11 actions 4/6/48/95",
+      "status": "UNREFERENCED",
+      "evidence": "68 referenced actions actually end; no MAPZ reference for four in this test."
+    },
+    {
+      "issue": "Full native result timing and map restore",
+      "status": "PARTIAL",
+      "evidence": "22 special-state victories validate bounded result pose and unchanged numeric rewards/source field draft, not exact preceding 50 native scans, defeat/special presentation all branches or complete DOS restore. Synthetic initial-defeat test commits normal field restore."
+    },
+    {
+      "issue": "Full natural campaign/ending, all browser E2E, DOS differential, full 262-entry plan",
+      "status": "UNVERIFIED",
+      "evidence": "Latest natural seed189 byte-identical roundtrip and deterministic idle; no progression in this batch. Full Windows plan not rerun."
+    },
+    {
+      "issue": "Standard typecheck/Vite/Vitest",
+      "status": "ENVIRONMENT-BLOCKED",
+      "evidence": "Missing vite/client, vitest executable permission denied. Offline core 1017 and standalone player pass."
+    }
+  ]
+}

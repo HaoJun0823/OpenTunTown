@@ -12,7 +12,7 @@ import {projectMoviePortrait,paintScreenText,projectActorCaption,blitActorCaptio
 import {movieRgba} from '../graphics/MovieArchive.js';
 import type {OriginalScrollFrame} from '../graphics/OriginalIndexedScroll.js';
 import {blitIndexedFrame} from '../graphics/SpriteArchive.js';
-import {offsetToTile} from './SceneCatalog.js';
+import {originalMapByteAnchor} from './SceneCatalog.js';
 import {composeScene} from './SceneGraphics.js';
 
 /** Indexed preview from the live shared world, not a second world
@@ -66,29 +66,29 @@ export function composeOriginalFieldFrame(resources:OriginalGameResources,s:Mapw
   const palette=Uint8Array.from(s.chnaPalette?.current??map.tiles.palette6);
   const indexed=composeScene(map,v,pixels=>{
     for(const a of actors){
-      const p=offsetToTile(map.grid,a.offset),f=a.frame;
+      const p=originalMapByteAnchor(map.grid,a.offset),f=a.frame;
       if(a.renderFlags){
-        const screenX=p.x*8-v.x,screenY=p.y*8-v.y;
+        const screenX=p.pixelX-v.x,screenY=p.pixelY-v.y;
         const mode=originalSpriteMode({screenX,screenY,footprintWidth:f.footprintWidth,frameWord:f.frameWord,renderFlags:a.renderFlags},map.grid,{x:v.x/8,y:v.y/8});
         const q=blitOriginalSprite(pixels,v.width,v.height,resources.frame(f.spriteId,f.frameIndex),
           screenX+f.offsetX-(f.frameWord&0x800?128:0),screenY+f.offsetY-(f.frameWord&0x1000?128:0),
           mode,map.lookup,palette,s.chnaTint??resources.initialBattleTint);
         if(q.partial)throw new Error(q.partial);
       }else blitIndexedFrame(pixels,v.width,v.height,resources.frame(f.spriteId,f.frameIndex),
-        p.x*8+f.offsetX-v.x,p.y*8+f.offsetY-v.y,
+        p.pixelX+f.offsetX-v.x,p.pixelY+f.offsetY-v.y,
         map.lookup.length>=256?map.lookup.subarray(0,256):undefined,f.flipX);
       // Original 13670 renders trailing FE records after the base
       // sprite, with independent offsets from the same screen base.
       if(fieldOverlays&&a.cursor)for(const o of resources.animations.fieldOverlays(a.cursor)){
         blitIndexedFrame(pixels,v.width,v.height,resources.frame(f.spriteId,o.frameIndex),
-          p.x*8+o.offsetX-v.x,p.y*8+o.offsetY-v.y,
+          p.pixelX+o.offsetX-v.x,p.pixelY+o.offsetY-v.y,
           map.lookup.length>=256?map.lookup.subarray(0,256):undefined,o.flipX);
         overlays++;
       }
       const caption=s.chnaCaptions?.[a.slot],r=entry.entities.records[a.slot];
       if(caption&&(a.slot===-1||r&&![7,12,17].includes(r.field08))){
         if(!resources.chainFont)throw new Error('Original CHAIN.DSK required for actor caption');
-        const glyphs=projectActorCaption(caption,p.x*8+f.offsetX-v.x,p.y*8+f.offsetY-v.y,
+        const glyphs=projectActorCaption(caption,p.pixelX+f.offsetX-v.x,p.pixelY+f.offsetY-v.y,
           s.chnaPresentation?.screenTextStyle??resources.initialScreenTextStyle,a.slot===-1?'independent':'map');
         blitActorCaption(pixels,v.width,v.height,resources.chainFont,glyphs);
       }

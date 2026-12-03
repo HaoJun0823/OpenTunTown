@@ -32,6 +32,12 @@ describe('WSK / ITEM sprite format',()=>{
     expect([...a.frame(2).indices]).toEqual([5,6]);
   });
   it('supports an empty block',()=>expect(new SpriteArchive(bytes()).count).toBe(0));
+  it('reports the requested resource and frame count without substituting a frame',()=>{
+    const a=new SpriteArchive(bytes(...words(8,14),1,0,2,0,9,8,255,255,255,255),'WSK test');
+    expect(a.count).toBe(1);
+    expect(()=>a.frame(6)).toThrow('WSK test, requested 6, frame count 1');
+    expect([...a.frame(0).indices]).toEqual([9,8]);
+  });
   it('distinguishes raw opaque and color-key preview modes',()=>{
     const b=bytes(1,0,2,0,0xfe,0xfd);
     expect([...decodeSpriteFrame(b).kinds]).toEqual([0,1]);

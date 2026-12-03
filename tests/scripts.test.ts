@@ -41,6 +41,29 @@ describe('CHNA original script addressing and inspection',()=>{
     expect(t.text).toBe('一 \n1. [变量 A]');
     expect(t.nextOffset).toBe(13);expect(t.autoClose).toBe(true);
   });
+  it('keeps unknown low-byte words intact instead of reinterpreting the second byte as a control',()=>{
+    const t=readDialogue(bytes(0,0x43,0x01,0x20,0xa4,0x40,36,36),0);
+    expect(t.tokens).toEqual([
+      {kind:'unknown',value:'[00 43]',raw:[0,0x43]},
+      {kind:'unknown',value:'[01 20]',raw:[1,0x20]},
+      {kind:'text',value:'一',raw:[0xa4,0x40]}]);
+    expect(t.nextOffset).toBe(8);
+  });
+  it('does not mistake an overlapping dollar pair for a native terminator',()=>{
+    const t=readDialogue(bytes(0,36,36,36,42,42),0);
+    expect(t.tokens).toEqual([{kind:'unknown',value:'[00 24]',raw:[0,36]}]);
+    expect(t.nextOffset).toBe(6);expect(t.autoClose).toBe(true);
+  });
+  it('keeps the next CHNA opcode aligned after unknown text words',()=>{
+    const c=chapter(bytes(0x1b,0,8,0,2,0,0,0x43,0,36,36,36,0x1c,0,1,0,14,0,64,64));
+    const i=inspectScript(c,3400);
+    expect(i.map(x=>x.kind)).toEqual(['dialogue','command','end']);
+    expect(i[0].nextOffset).toBe(3412);
+    if(i[0].kind==='dialogue')expect(i[0].value.dialogue.tokens.map(t=>t.raw)).toEqual([[0,0x43],[0,36]]);
+  });
+  it('does not silently resynchronize a truncated unknown word',()=>{
+    expect(()=>readDialogue(bytes(0,36,36),0)).toThrow('Truncated text token');
+  });
   it('rejects missing text terminator',()=>expect(()=>readDialogue(bytes(0xa4,0x40),0)).toThrow());
   it('reads a dialogue instruction then a six-byte state command and script end',()=>{
     const c=chapter(bytes(0x1b,0,8,0,2,0,0xa4,0x40,36,36,0x1c,0,1,0,14,0,64,64));

@@ -1,0 +1,307 @@
+{
+  "batch": 196,
+  "baselineBatch": 195,
+  "baselineArchiveSha256": "c465a598e5e3b811091ad3c67d9192d855e8bc133dd811801bc5630fdbf8e578",
+  "scope": "Actual core fallback tests, original resource branch proof and isolated original CHNA commands, indexed digit reference comparison. Not DOS runtime or natural campaign replay.",
+  "coreTests": {
+    "passed": 1040,
+    "failed": 0,
+    "baselinePassed": 1034,
+    "added": 6
+  },
+  "coreCompile": "PASS",
+  "standaloneBuild": "PASS",
+  "architecture": {
+    "scope": "Static module dependency directions, not full semantic generality or DOM-global proof",
+    "counts": {
+      "compat": 64,
+      "core": 133,
+      "frontend": 12
+    },
+    "imports": 1211,
+    "edges": {
+      "compat -> core": 414,
+      "compat -> compat": 146,
+      "core -> core": 535,
+      "frontend -> core": 88,
+      "frontend -> frontend": 9,
+      "frontend -> compat": 18,
+      "frontend -> external": 1
+    },
+    "violations": []
+  },
+  "registry": {
+    "dispatch_entries": 185,
+    "distinct_dispatch_entries": 176,
+    "known_native_entries": 401,
+    "matrix_source_refs": 491,
+    "registry_source_refs": 777,
+    "documented_dependencies": 225,
+    "status": {
+      "CHNA": {
+        "partial": 119
+      },
+      "MAPW_LIVE": {
+        "partial": 33
+      },
+      "MAPW_PACKED": {
+        "partial": 33
+      }
+    },
+    "ida_function_count": null,
+    "ida_export_status": "unavailable"
+  },
+  "coordinatorTests": {
+    "passed": 19,
+    "failed": 0
+  },
+  "privateVerification": {
+    "scope": "Original resources; isolated CHNA52 calls, control-flow proof only; not DOS memory execution or full finale.",
+    "filesVerified": 14,
+    "exeSha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+    "finale": {
+      "scene": 893,
+      "chapter": 15,
+      "proof": {
+        "kind": "raw-target-unreachable",
+        "originX": 60,
+        "originY": 6710886,
+        "maxDepth": 499,
+        "minRawOffset": -319596,
+        "maxRawOffset": 396,
+        "residualMemory": "unmodeled"
+      },
+      "searches": [
+        {
+          "selector": 600,
+          "allocated": true,
+          "found": false,
+          "attempts": null,
+          "proof": {
+            "kind": "raw-target-unreachable",
+            "originX": 60,
+            "originY": 6710886,
+            "maxDepth": 499,
+            "minRawOffset": -319596,
+            "maxRawOffset": 396,
+            "residualMemory": "unmodeled"
+          },
+          "position": 14076,
+          "target": 14076,
+          "descriptor": 0,
+          "busy": 0
+        },
+        {
+          "selector": 26,
+          "allocated": true,
+          "found": true,
+          "attempts": 0,
+          "position": 14076,
+          "target": 14076,
+          "descriptor": 256,
+          "busy": 1
+        },
+        {
+          "selector": 566,
+          "allocated": true,
+          "found": true,
+          "attempts": 0,
+          "position": 14076,
+          "target": 14076,
+          "descriptor": 256,
+          "busy": 1
+        },
+        {
+          "selector": 543,
+          "allocated": true,
+          "found": true,
+          "attempts": 0,
+          "position": 14076,
+          "target": 14076,
+          "descriptor": 256,
+          "busy": 1
+        }
+      ],
+      "commands": [
+        {
+          "offset": 50883,
+          "selector": 600,
+          "events": [
+            {
+              "kind": "path-search",
+              "slot": 190,
+              "target": 14076,
+              "found": false,
+              "attempts": null,
+              "proof": {
+                "kind": "raw-target-unreachable",
+                "originX": 60,
+                "originY": 6710886,
+                "maxDepth": 499,
+                "minRawOffset": -319596,
+                "maxRawOffset": 396,
+                "residualMemory": "unmodeled"
+              }
+            },
+            {
+              "kind": "place",
+              "slot": 190,
+              "from": 0,
+              "to": 14076,
+              "reason": "search-failed"
+            }
+          ],
+          "position": 14076
+        },
+        {
+          "offset": 50891,
+          "selector": 26,
+          "events": [
+            {
+              "kind": "path-search",
+              "slot": 190,
+              "target": 14076,
+              "found": true,
+              "attempts": 0
+            }
+          ],
+          "position": 14076
+        },
+        {
+          "offset": 50899,
+          "selector": 566,
+          "events": [
+            {
+              "kind": "path-search",
+              "slot": 190,
+              "target": 14076,
+              "found": true,
+              "attempts": 0
+            }
+          ],
+          "position": 14076
+        },
+        {
+          "offset": 50907,
+          "selector": 543,
+          "events": [
+            {
+              "kind": "path-search",
+              "slot": 190,
+              "target": 14076,
+              "found": true,
+              "attempts": 0
+            }
+          ],
+          "position": 14076
+        }
+      ],
+      "wholeEnding": "NOT RUN",
+      "residualMemory": "unmodeled"
+    },
+    "mapProjections": [
+      {
+        "scene": 7,
+        "goal": 17296,
+        "proof": {
+          "kind": "raw-target-unreachable",
+          "originX": 59,
+          "originY": 8947848,
+          "maxDepth": 499,
+          "minRawOffset": -239752,
+          "maxRawOffset": 240,
+          "residualMemory": "unmodeled"
+        }
+      },
+      {
+        "scene": 702,
+        "goal": 4012,
+        "proof": {
+          "kind": "raw-target-unreachable",
+          "originX": 20,
+          "originY": 26843545,
+          "maxDepth": 499,
+          "minRawOffset": -79916,
+          "maxRawOffset": 76,
+          "residualMemory": "unmodeled"
+        }
+      },
+      {
+        "scene": 738,
+        "goal": 4012,
+        "proof": {
+          "kind": "raw-target-unreachable",
+          "originX": 20,
+          "originY": 26843545,
+          "maxDepth": 499,
+          "minRawOffset": -79916,
+          "maxRawOffset": 76,
+          "residualMemory": "unmodeled"
+        }
+      },
+      {
+        "scene": 893,
+        "goal": 19212,
+        "proof": {
+          "kind": "raw-target-unreachable",
+          "originX": 60,
+          "originY": 6710886,
+          "maxDepth": 499,
+          "minRawOffset": -319596,
+          "maxRawOffset": 396,
+          "residualMemory": "unmodeled"
+        }
+      }
+    ],
+    "diagnostic": {
+      "scene": 7,
+      "slot": 7,
+      "values": [
+        10,
+        9,
+        0,
+        28
+      ],
+      "rows": 11,
+      "digits": 10,
+      "ink": 15,
+      "background": 0,
+      "pixelsChanged": 3280,
+      "rasterSha256": "69e5198dfa96c03931656f2ffc5e4f04253766a0e133db05286d1922caeec455",
+      "nativeMessageWait": "NOT IMPLEMENTED",
+      "bottomRow": "clipped at host height"
+    }
+  },
+  "batch194PrivateRegression": "PASS",
+  "batch195PrivateRegression": "PASS",
+  "finaleVerifierSyntax": "PASS",
+  "manifestCases": 262,
+  "manifestExecuted": false,
+  "changedFiles": [
+    "docs/MIGRATION-196.md",
+    "docs/PROJECT_GOALS.md",
+    "docs/bringup.md",
+    "docs/engine/function-registry.json",
+    "docs/engine/opcode-matrix.json",
+    "src/core/graphics/OriginalDiagnosticDigits.ts",
+    "src/core/graphics/SpriteArchive.ts",
+    "src/core/scene/MapwWorldRuntime.ts",
+    "src/core/scene/OriginalGame.ts",
+    "src/core/scene/OriginalGameFrame.ts",
+    "src/core/scene/OriginalScratchPath.ts",
+    "src/player/main.ts",
+    "tests/graphics.test.ts",
+    "tests/mapwWorldRuntime.test.ts",
+    "tests/originalPathPool.test.ts",
+    "tools/local-validation/kit-verification-196.json",
+    "tools/local-validation/manifest.json",
+    "tools/verify-final-battles-168.mjs",
+    "tools/verify-repair-inputs-196.mjs"
+  ],
+  "limitations": [
+    "Raw scratch search failure projection proves a return branch only; exact search attempts, intermediate map-header marks, other heap writes and residual buffer bytes are not reproduced.",
+    "Original numeric field diagnostic uses startup ink/background and clips y=200; conditional message/input wait, runtime debug ink, exact native pass order and unsafe pointer extent remain unresolved.",
+    "Four original ending path commands advanced in an isolated real-resource context, not a full single-person or five-person ending replay.",
+    "Complete original installation, standard Vite/Vitest/browser, natural checkpoint replay, DOS differential and 262-case full plan not run."
+  ]
+}

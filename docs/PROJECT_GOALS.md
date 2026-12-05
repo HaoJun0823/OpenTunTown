@@ -701,3 +701,66 @@ F6/F5地图tint owner、原敌方phase15物理普通攻击、先放置后GF新�
 
 ## Batch193 文本边界与未闭合缺陷定位
 依据既有原双字节token取证修复未知低位字节重扫，5项新增合成断言，1022核心通过；WSK及slot190错误定位增强。真实765、场景7、通用slot190仍待原资源验证；原262项计划保留，未重新执行真实游戏回归。见 MIGRATION-193.md。
+
+
+Batch 194: see `docs/MIGRATION-194.md` for the original resource fragment verification, formatted dialogue correction and bounded field draw diagnostics. Full scene execution, pointer extent and raw slot190 memory remain open.
+
+Batch195: ordered lazy pointer scan, byte-exact facing coordinates and zero-footprint raw scratch stepping; see `docs/MIGRATION-195.md`. Nonzero-distance raw DOS search and natural ending remain open.
+
+Batch196: see `docs/MIGRATION-196.md` for a bounded proof of the raw slot190 search failure branch and original numeric field diagnostics. Residual memory, conditional diagnostic wait and complete ending remain unverified.
+
+Batch197: raw native pointer header reads, direct text controls, original diagnostic gate/raster and isolated CHNA53 continuation witnesses; see `docs/MIGRATION-197.md`. Mid-draw wait, raw out-of-block reads and complete finale remain open.
+
+Batch198: actual CHNA15 path loop through temporary lead restoration passes a real-resource geometry-only fixture; native ordinary glyph shadow writes and style bit1 corrected. See `docs/MIGRATION-198.md`. Full ending and debug mid-draw continuation remain unverified.
+
+Batch199: native direct-text clipping, bounded full-glyph outline and indexed 6C panel rendering. See `docs/MIGRATION-199.md` and `tools/collect-repair-inputs-199.py` for the explicit missing-resource supplement. No full ending or debug-wait completion claim.
+
+Batch200: supplied full original CHS resources match all prior private hashes. Both sustained finale diagnostics complete, real panel/scene7 and clipped outline rendering verified; first natural victory reached, old idle-only postbattle raster oracle still fails. See `docs/MIGRATION-200.md`.
+
+Batch201: exact Batch192/200 natural first-battle state differential; the 56-pixel idle-only raster difference is fully reproduced by native vs historical caption shadow. Independent dual raster oracle passes, strict natural opening restored, Chromium browser main/field-item/combination verified. See `docs/MIGRATION-201.md`.
+
+Batch202: actual pristine prefix 17/17, missing middle natural bridge 51/51, 17 battles won, ten historical checkpoint hashes exact; original Batch181 seed regenerated and natural-182-01 passed. Explicit generated endpoint contract replaces the manual gap. See `docs/MIGRATION-202.md`.
+
+Batch203: optional exact generated-seed dependency plan; actual late49/115 through natural-186-04, four historical boundary hashes exact. New current continuous ORC62 phase11/15 contracts pass, legacy retained. See `docs/MIGRATION-203.md`.
+
+
+Batch204：当前清单325项；真实自然进度任务119、场景477、第35287帧。旧基地身份事务及电影锚点修复见 `docs/MIGRATION-204.md`。不将历史通过结果等同于最终补丁完整重跑，不宣称自然结局已完成。
+
+
+Batch205：正式清单353项；28段新增自然路线、6场实际胜利、任务130/场景56/frame39052。生产引擎未修改。详见 `docs/MIGRATION-205.md`；不要将本轮产物合同验证称为完整353项重跑。
+
+
+Batch206：清单375项，新增22段实际自然路线、10场胜利；任务134/135，场景979，第46016帧。生产引擎未修改，未完成自然结局。见 `docs/MIGRATION-206.md`。
+
+
+Batch207：清单389项，真实任务137/138、场景202/frame48868；原版CHNA live field26无操作语义修复，14段自然路线和6场胜利。详见 `docs/MIGRATION-207.md`；自然结局未完成。
+
+
+Batch208：清单415项，26段实际自然路线、8场胜利，魔法与治疗术教学及企业救援完成；真实任务145/scene738/frame56217。生产引擎未修改。见 `docs/MIGRATION-208.md`；自然结局未完成。
+
+
+Batch209：清单436项；21段自然路线、1场实际胜利；完成红珊瑚、汤米及金属板剧情，乘船抵达不毛岛并进入金字塔。真实任务151/scene1272/frame58162，ORC90战前补给存档。生产引擎未修改，ORC90尚未自然获胜。见 `docs/MIGRATION-209.md`。
+
+
+Batch210：清单443项；7段实际自然路线、4场胜利；完成金字塔宝石、玩具师伏击及原版剧情瞬间传送，任务153/154、scene987/frame60283。仅验收驱动新增可配置战斗预算，生产引擎未修改。详见 `docs/MIGRATION-210.md`。自由选择PDA传送、自然结局仍未验收。
+
+
+Batch211：清单451项；新增8段自然路线、ORC54/55真实胜利；修复mask2保留地图演员战后路径所有权和原版宽类型写入的恢复投影。任务157、scene307/frame62725。详见 `docs/MIGRATION-211.md`。自然结局、全量验收与DOS差分仍待验证。
+
+
+Batch212：清单458项；新增7段真实路线/战斗恢复及PDA装备操作。ORC56胜利，ORC57两次合法败北，任务仍157。按原EXE 30417/30454补齐连续战斗全败数值HP清零；原安装目录结构修正后新旧播放器实际浏览器验收通过。当前scene364/frame68178全员满HP/MP，详见 `docs/MIGRATION-212.md`。ORC57胜利、自然结局、全量验收及DOS差分仍待完成。
+
+
+Batch213：清单468项；新增10段真实补给/探索/装备阶段，修复原type1普通交互及商店选择提交，技能16/135真实执行。两种装备状态共六次ORC57战败（独立试验，不计入主线续接），任务157仍未完成。最新scene364/frame70485满HP/MP装备存档；详见 `docs/MIGRATION-213.md`。
+
+
+Batch214：清单478项；新增10段真实材料拾取、PDA研发、战斗及续接阶段。修复匿名type7原料标记渲染与实际鼠标交互。7份原料、401CP研发99万能绷带与99宙斯之雷，ORC57以25动作/1305主扫描实际胜利，正式任务158。最新scene364/frame75515，补给99但HP未满。见 `docs/MIGRATION-214.md`。全量验收、历史画面哈希与DOS差分仍待验证。
+
+
+Batch215：清单489项；11段真实自然续接，ORC168/172/59/166/60五场实际胜利；天狼星与走狗原版入队、皮果及教堂完整演出、火山预警提交任务162/163。修复CHNA49原无法识别音效请求误中止剧情，保持严格PCM解码；最新森林scene746/frame78227满状态乐乐、三种高级补给99。下一阻塞CHNAE/30572真实放置足迹越界，未绕过。详见 `docs/MIGRATION-215.md`。
+
+
+Batch216：清单502项；13段真实续接，ORC61/124两场胜利；修复隐藏type3角色原版边界放置与type0剧情队友战斗接入，33次森林洞穴门户过渡，完成火山避难演出并提交任务164。最新鬼屋中庭scene481/frame79816。详见 `docs/MIGRATION-216.md`。全量验收及自然终局仍待完成。
+
+
+Batch217：自然主线已实际通关。新增14段真实续接，ORC148/165/62/63四战胜利；元素吸收适应仅修改验收工具，生产源码不变。ORC62/63自然决战各26/27动作，原版结局3535电影事件并实际提交0x6E；独立重跑报告及存档字节一致。正式清单516项，累计382段自然路线/准备。通关存档scene893/frame84817，原版保留任务167。详见 `docs/MIGRATION-217.md`。后续为全量验收及遗留差分，不宣称全功能等价。

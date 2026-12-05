@@ -116,8 +116,14 @@ with sync_playwright() as p:
     else:raise AssertionError("New game did not reach native confirmation: "+visible_status(page))
     assert "场景 8" in visible_status(page)
     panel_hash=digest(page)
-    assert panel_hash=="084916bd2831a5962c595ac0abfbce96314544648db961d1011bacf323cf13d4",panel_hash
-    report["newGame"]={"originalPanel":panel_hash,"dialogueConfirmations":dialogues,"autoMoviesAndWaits":True}
+    # Batch199 indexed panel and Batch198 glyph write order. The new
+    # hash is independently reproduced by verifyNativePanelFrame in the
+    # pristine natural opening replay (raw CHAIN, original MENU.WSK,
+    # actual map indices and palette). Keep the old preview hash visible.
+    legacy_panel="084916bd2831a5962c595ac0abfbce96314544648db961d1011bacf323cf13d4"
+    assert panel_hash=="275d13f9c137a6689dc5e2d4b63576518d2cc881a01e743652c2b7501a89eac4",panel_hash
+    report["newGame"]={"originalPanel":panel_hash,"legacyPreviewPanel":legacy_panel,
+        "dialogueConfirmations":dialogues,"autoMoviesAndWaits":True}
     page.screenshot(path=str(result.with_suffix(".panel.png")))
     print("normal new-game opening",report["newGame"],flush=True)
     # Confirmation enters the actual game, now advancing ordinary frames.

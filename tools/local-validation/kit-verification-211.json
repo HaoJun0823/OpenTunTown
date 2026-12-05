@@ -1,0 +1,301 @@
+{
+  "batch": 211,
+  "baselineBatch": 210,
+  "scope": "Natural task153/154 to task157; generalized preserved map result owner fix.",
+  "coreTests": {
+    "passed": 1062,
+    "failed": 0,
+    "mode": "offline node core adapter",
+    "compile": true
+  },
+  "coordinatorTests": {
+    "passed": 26,
+    "failed": 0
+  },
+  "architecture": {
+    "scope": "Static module dependency directions, not full semantic generality or DOM-global proof",
+    "counts": {
+      "compat": 64,
+      "core": 135,
+      "frontend": 12
+    },
+    "imports": 1221,
+    "edges": {
+      "compat -> core": 414,
+      "compat -> compat": 146,
+      "core -> core": 545,
+      "frontend -> core": 88,
+      "frontend -> frontend": 9,
+      "frontend -> compat": 18,
+      "frontend -> external": 1
+    },
+    "violations": []
+  },
+  "formalToolchain": {
+    "typecheck": {
+      "returnCode": 2,
+      "logTail": "\n> opentuntown@0.0.0 typecheck\n> tsc --noEmit\n\nerror TS2688: Cannot find type definition file for 'vite/client'.\n  The file is in the program because:\n    Entry point of type library 'vite/client' specified in compilerOptions\n"
+    },
+    "vitest": {
+      "returnCode": 127,
+      "logTail": "\n> opentuntown@0.0.0 test\n> vitest run\n\nsh: 1: vitest: Permission denied\n"
+    },
+    "build": {
+      "returnCode": 2,
+      "logTail": "\n> opentuntown@0.0.0 build\n> tsc --noEmit && vite build\n\nerror TS2688: Cannot find type definition file for 'vite/client'.\n  The file is in the program because:\n    Entry point of type library 'vite/client' specified in compilerOptions\n"
+    }
+  },
+  "browser": {
+    "status": "failed",
+    "returnCode": 1,
+    "logTail": "fact_tool/generated/interface/models.py\", line 32861, in bring_to_front\n  File \"/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py\", line 764, in __call__\n  File \"/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py\", line 175, in call\nartifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.\nTraceback (most recent call last):\n  File \u001b[35m\"/mnt/data/batch210-work/tools/verify-local-browser.py\"\u001b[0m, line \u001b[35m19\u001b[0m, in \u001b[35m<module>\u001b[0m\n    \u001b[31mexpect(page.get_by_role(\"button\",name=\"开始游戏\",exact=True)).to_be_visible(tim\u001b[0m\u001b[1;31meout=120000)\n    \u001b[0m\u001b[31m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\u001b[0m\u001b[1;31m^^^^^^^^^^^^^^^^\u001b[0m\n  File \u001b[35m\"/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py\"\u001b[0m, line \u001b[35m20529\u001b[0m, in \u001b[35mto_be_visible\u001b[0m\n    \u001b[31mself._sync\u001b[0m\u001b[1;31m(self._impl_obj.to_be_visible(visible=visible, timeout=timeout))\u001b[0m\n    \u001b[31m~~~~~~~~~~\u001b[0m\u001b[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\u001b[0m\n  File \u001b[35m\"/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py\"\u001b[0m, line \u001b[35m115\u001b[0m, in \u001b[35m_sync\u001b[0m\n    return \u001b[31mtask.result\u001b[0m\u001b[1;31m()\u001b[0m\n           \u001b[31m~~~~~~~~~~~\u001b[0m\u001b[1;31m^^\u001b[0m\n  File \u001b[35m\"/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_assertions.py\"\u001b[0m, line \u001b[35m765\u001b[0m, in \u001b[35mto_be_visible\u001b[0m\n    await self._expect_impl(\n    ...<5 lines>...\n    )\n  File \u001b[35m\"/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_assertions.py\"\u001b[0m, line \u001b[35m85\u001b[0m, in \u001b[35m_expect_impl\u001b[0m\n    raise AssertionError(\n        f\"{out_message}\\nActual value: {actual}{error_message} {format_call_log(result.get('log'))}\"\n    )\n\u001b[1;35mAssertionError\u001b[0m: \u001b[35mLocator expected to be visible\nActual value: None\nError: element(s) not found \nCall log:\n  - Expect \"to_be_visible\" with timeout 120000ms\n  - waiting for get_by_role(\"button\", name=\"开始游戏\", exact=True)\n\u001b[0m\n"
+  },
+  "player": {
+    "rebuilt": true,
+    "sha256": "65ca345d2a84bbad0fab5531c87b12857bc7b98f6d0aa97090c8ff71a4e3d501"
+  },
+  "productionSourcesChanged": [
+    "src/core/scene/MapwWorldRuntime.ts",
+    "src/core/scene/ChnaBattleSession.ts"
+  ],
+  "manifestEntries": 451,
+  "manifestEvaluation": [
+    {
+      "id": "natural-211-01",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 60283,
+        "final": {
+          "scene": 202,
+          "p": {
+            "x": 230,
+            "y": 26
+          },
+          "frame": 60476,
+          "phase": "field"
+        },
+        "records": [
+          153,
+          154
+        ],
+        "battles": [],
+        "completed": 23,
+        "money": 5786,
+        "cp": 542,
+        "checkpointSha256": "dc5f264d806b3d6f858e13015cb6232a48533a82eb4e5c9952d6af338a38fb2f"
+      }
+    },
+    {
+      "id": "natural-211-02",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 60476,
+        "final": {
+          "scene": 335,
+          "p": {
+            "x": 11,
+            "y": 20
+          },
+          "frame": 61084,
+          "phase": "field"
+        },
+        "records": [
+          153,
+          154
+        ],
+        "battles": [],
+        "completed": 81,
+        "money": 5786,
+        "cp": 542,
+        "checkpointSha256": "61698ef4a23d231212a736058f5373aedb5db725959cdc9eb295a12f18ea8380"
+      }
+    },
+    {
+      "id": "natural-211-03",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 61084,
+        "final": {
+          "scene": 338,
+          "p": {
+            "x": 19,
+            "y": 23
+          },
+          "frame": 61131,
+          "phase": "field"
+        },
+        "records": [
+          153,
+          154
+        ],
+        "battles": [],
+        "completed": 0,
+        "money": 5786,
+        "cp": 542,
+        "checkpointSha256": "868849fe613348fbabd6e54596f8047dffd22a71f49ee0bebc72737d06bf6e1a"
+      }
+    },
+    {
+      "id": "natural-211-04",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 61131,
+        "final": {
+          "scene": 334,
+          "p": {
+            "x": 177,
+            "y": 19
+          },
+          "frame": 61146,
+          "phase": "field"
+        },
+        "records": [
+          155
+        ],
+        "battles": [
+          {
+            "encounter": 54,
+            "outcome": 2,
+            "actions": 129,
+            "ticks": 4208,
+            "reward": {
+              "money": 155,
+              "totalExperience": 116,
+              "experiencePerSurvivor": 29,
+              "creativePoints": 15,
+              "survivors": 4
+            }
+          }
+        ],
+        "completed": 1,
+        "money": 5941,
+        "cp": 557,
+        "checkpointSha256": "78cff2ec963291007ecc8954f0b3dcb41d6b0b899497176ad2fddc15f05a75d4"
+      }
+    },
+    {
+      "id": "natural-211-05",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 61146,
+        "final": {
+          "scene": 597,
+          "p": {
+            "x": 3,
+            "y": 23
+          },
+          "frame": 61829,
+          "phase": "field"
+        },
+        "records": [
+          155
+        ],
+        "battles": [],
+        "completed": 180,
+        "money": 5941,
+        "cp": 557,
+        "checkpointSha256": "61124ecc4d712ec9cd217a7099a4a8bcb60937150d58a92552ff61ed90559a5a"
+      }
+    },
+    {
+      "id": "natural-211-06",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 61829,
+        "final": {
+          "scene": 597,
+          "p": {
+            "x": 12,
+            "y": 22
+          },
+          "frame": 61830,
+          "phase": "field"
+        },
+        "records": [
+          156
+        ],
+        "battles": [],
+        "completed": 1,
+        "money": 5941,
+        "cp": 557,
+        "checkpointSha256": "613c032082e37243ce255615b3c45b1317f5bad1233358a4cebe690a23ea8927"
+      }
+    },
+    {
+      "id": "natural-211-07",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 61830,
+        "final": {
+          "scene": 307,
+          "p": {
+            "x": 146,
+            "y": 22
+          },
+          "frame": 62697,
+          "phase": "field"
+        },
+        "records": [
+          156
+        ],
+        "battles": [],
+        "completed": 145,
+        "money": 5941,
+        "cp": 557,
+        "checkpointSha256": "9dd552c76bef5b7e3513108adf21cb1be968233f22b3a88909fca65c1063a9f3"
+      }
+    },
+    {
+      "id": "natural-211-08",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 62697,
+        "final": {
+          "scene": 307,
+          "p": {
+            "x": 104,
+            "y": 22
+          },
+          "frame": 62725,
+          "phase": "field"
+        },
+        "records": [
+          157
+        ],
+        "battles": [
+          {
+            "encounter": 55,
+            "outcome": 2,
+            "actions": 13,
+            "ticks": 462,
+            "reward": {
+              "money": 55,
+              "totalExperience": 32,
+              "experiencePerSurvivor": 8,
+              "creativePoints": 10,
+              "survivors": 4
+            }
+          }
+        ],
+        "completed": 5,
+        "money": 5996,
+        "cp": 567,
+        "checkpointSha256": "7cf0cb9ec450c2e7c000f6aeab846b6a30f34fd8e879740de2dae162d58f91f0"
+      }
+    }
+  ],
+  "generatedSeedPlanValidation": true,
+  "limitations": [
+    "Only the two battle stages were independently replayed under the final code; six other stages accepted from pre-fix actual executions.",
+    "Formal Vite/Vitest and full451 acceptance, native DOS differential and natural ending are not established.",
+    "Result map actor coverage remains bounded to verified owner and opcode contracts."
+  ]
+}

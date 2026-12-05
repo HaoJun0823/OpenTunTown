@@ -20,6 +20,9 @@ import {BattleCatalog} from '../battle/BattleCatalog.js';
 import {GrowthCatalog} from '../battle/GrowthCatalog.js';
 import {ItemCatalog} from '../item/ItemCatalog.js';
 import {readOriginalLeData} from '../resource/OriginalLeData.js';
+import {fingerprint} from '../save/WebCheckpoint.js';
+import {readOriginalDiagnosticDigits,type OriginalDiagnosticDigits} from '../graphics/OriginalDiagnosticDigits.js';
+import {readOriginalDrawDiagnostic,type OriginalDrawDiagnosticData} from '../graphics/OriginalDrawDiagnostic.js';
 import {readOriginalLookupScratch} from './OriginalLookupScratch.js';
 import {readPartyBattleAnimations} from '../battle/PartyBattleAnimations.js';
 import {readOriginalInputRegisters,type OriginalInputRegisters} from './OriginalInputRegisters.js';
@@ -28,7 +31,7 @@ import {engineResourceIdentity,restoreEngineCheckpoint,saveEngineCheckpoint,type
 import {readOriginalScriptRegisters,SM_BASE,SM_LENGTH} from '../save/DosSave.js';
 import {readWorldRecoveryClock} from '../time/WorldRecoveryClock.js';
 import {ChainFont} from '../graphics/ChainFont.js';
-import type {ScreenTextStyle} from '../graphics/ScreenText.js';
+import {originalScreenTextStyle,type ScreenTextStyle} from '../graphics/ScreenText.js';
 import {originalPcxPath,readOriginalDemoImages,decodeOriginalPcx} from '../graphics/OriginalPcx.js';
 import {MapImageArchive} from '../graphics/MapImageArchive.js';
 import {LskArchive} from '../resource/LskArchive.js';
@@ -39,7 +42,7 @@ import {readOriginalStockMenuTables} from '../battle/OriginalStockMenu.js';
 import {readOriginalCommandMenuTables} from '../battle/OriginalCommandMenu.js';
 import {readOriginalRowDisplacement,type OriginalRowDisplacement} from '../graphics/OriginalRowDisplacement.js';
 import {decodeOriginalMenuSprites} from '../graphics/OriginalMenuSprites.js';
-import {SpriteArchive,type IndexedFrame} from '../graphics/SpriteArchive.js';
+import {SpriteArchive,type IndexedFrame,type NativeFieldDrawRejection} from '../graphics/SpriteArchive.js';
 import {loadSceneMap,type SceneMap} from './SceneGraphics.js';
 import {ChapterScripts,chapterFilename} from '../script/ChapterScripts.js';
 import {cloneScriptState,type ScriptState,type VMEvent} from '../script/ScriptVM.js';
@@ -62,6 +65,8 @@ export class OriginalGameResources{
   readonly initialScreenTextStyle:ScreenTextStyle;
   readonly initialBattleTint:BattleTintRegisters;
   readonly hitNumberOffsets:number[];
+  readonly diagnosticDigits:OriginalDiagnosticDigits;
+  readonly drawDiagnostic:OriginalDrawDiagnosticData;
   readonly rowDisplacement:OriginalRowDisplacement;
   readonly menuSprites?:SpriteArchive;
   private readonly initial:Uint8Array;
@@ -92,6 +97,11 @@ export class OriginalGameResources{
     this.initial=readOriginalLeData(exe,SM_BASE,SM_LENGTH);
     this.demoImages=readOriginalDemoImages(exe);
     this.initialLookupScratch=readOriginalLookupScratch(exe);
+    this.diagnosticDigits=readOriginalDiagnosticDigits(exe);
+    // The normal player has no mid-draw DOS debug continuation.
+    // Keep startup data for the diagnostic description; an explicit
+    // SETUP-enabled raster is tested through the separate service.
+    this.drawDiagnostic=readOriginalDrawDiagnostic(exe);
     this.initialInput=readOriginalInputRegisters(exe);
     this.initialSavedDirection=new DataView(readOriginalLeData(exe,0x52303,4).buffer).getUint32(0,true);
     // Original 2C17F/F6: three byte maxima and three dword factors.
@@ -103,7 +113,7 @@ export class OriginalGameResources{
     this.hitNumberOffsets=Array.from({length:15},(_,i)=>dv.getInt16(2*i,true));
     if(files.has('MENU.WSK'))this.menuSprites=decodeOriginalMenuSprites(this.require('MENU.WSK'));
     const textStyle=readOriginalLeData(exe,0x58120,3);
-    this.initialScreenTextStyle={ink:textStyle[0],shadow:textStyle[1],plain:!!(textStyle[2]&1)};
+    this.initialScreenTextStyle=originalScreenTextStyle(textStyle[0],textStyle[1],textStyle[2]);
     if(files.has('CHAIN.DSK'))this.chainFont=new ChainFont(this.require('CHAIN.DSK'));
     const word=(address:number)=>new DataView(readOriginalLeData(exe,address,4).buffer).getUint32(0,true);
     // Original initialized media registers. No fabricated CD probe.
@@ -120,8 +130,14 @@ export class OriginalGameResources{
     const vm=new MapwVM(new MapwArchive(this.require('MAPW.EXE')),new MapwArchive(this.require('MAPWA.EXE'),'MAPWA'));
     this.runtime=new MapwWorldRuntime(vm,{loadGrid:e=>this.loadMap(e).grid,
       loadPalette:e=>Array.from(this.loadMap(e).tiles.palette6),animations:this.animations,
-      validateFrame:f=>this.frame(f.spriteId,f.frameIndex),frameSize:f=>this.frame(f.spriteId,f.frameIndex),randomStream:readRandomStream(exe),
+      validateFrame:f=>this.frame(f.spriteId,f.frameIndex),
+      validateFieldFrame:f=>this.fieldSprite(f.spriteId,f.frameIndex),
+      // Compatibility identity of the audited EXE (not authentication).
+      // Never assume this raw heap layout for a different build.
+      projectProvenScratchFailure:fingerprint(exe)==='6c117-e429b23b',
+      frameSize:f=>this.sprite(f.spriteId).nativePointerExtent(f.frameIndex),randomStream:readRandomStream(exe),
       sampleInfo:id=>{if(!waves)throw new Error('Original WAV.LSK required');return waves.sample(id).info;},
+      automaticSampleRequestInfo:id=>{if(!waves)throw new Error('Original WAV.LSK required');return waves.automaticRequestInfo(id);},
       recruitment:(id,override)=>recruitment.profile(id,override)});
     this.battleResources={catalog:new BattleCatalog(orc),items,registers:readOrdinaryBattleRegisters(this.initial),partyBattleAnimations:readPartyBattleAnimations(exe),
       rowRaster:{wave:this.rowDisplacement,frameInfo:f=>this.frame(f.spriteId,f.frameIndex)},commandMenuTables:readOriginalCommandMenuTables(exe),stockMenuTables:readOriginalStockMenuTables(exe)};
@@ -150,13 +166,20 @@ export class OriginalGameResources{
     const key=e.headerOffset;if(!this.mapCache.has(key))this.mapCache.set(key,loadSceneMap(this.mapArchive,e));
     return this.mapCache.get(key)!;
   }
+  private sprite(id:number){
+    if(!this.spriteCache.has(id))this.spriteCache.set(id,new SpriteArchive(this.wsk.decode(id),`WSK ${id}`));
+    return this.spriteCache.get(id)!;
+  }
   frame(id:number,index:number){
     const k=id+':'+index;
-    if(!this.frameCache.has(k)){
-      if(!this.spriteCache.has(id))this.spriteCache.set(id,new SpriteArchive(this.wsk.decode(id),`WSK ${id}`));
-      this.frameCache.set(k,this.spriteCache.get(id)!.frame(index));
-    }
+    if(!this.frameCache.has(k))this.frameCache.set(k,this.sprite(id).frame(index));
     return this.frameCache.get(k)!;
+  }
+  /** Distinct from strict frame/extent/battle APIs. The native field
+   * draw may return via its diagnostic path without decoding a sprite. */
+  fieldSprite(id:number,index:number):{kind:'frame';frame:IndexedFrame}|({kind:'rejected'}&NativeFieldDrawRejection){
+    const q=this.sprite(id).nativeFieldDrawRejection(index);
+    return q?{kind:'rejected',...q}:{kind:'frame',frame:this.frame(id,index)};
   }
   /** Initialized EXE numeric fields, not a modified SM0. Skill-list
    * offsets are checked against decoded recruitment row boundaries. */

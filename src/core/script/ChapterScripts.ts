@@ -53,11 +53,13 @@ export interface TextToken{kind:'text'|'newline'|'page'|'format'|'variable'|'cho
 export interface DialogueText{tokens:TextToken[];text:string;nextOffset:number;autoClose:boolean}
 const decoder=new TextDecoder('big5');
 /** @0x2DF85 and @0x2E2C0–0x2E575:
- * space is single-byte; remaining tokens are read in two-byte pairs.
+ * Space is single-byte; otherwise the reader initially fetches two bytes.
+ * Direct word readers keep both. Formatted panels at @2E43D instead
+ * DEC ESI for an unrecognized low lead, discarding only that lead.
  * $$ terminates; ## line break; %%/&& page controls; Cx/Mx formatting.
  * 01..09 mark menu selection positions; 0A etc are runtime substitutions.
  */
-export function readDialogue(data:Uint8Array,start:number,maxBytes=8192):DialogueText{
+export function readDialogue(data:Uint8Array,start:number,maxBytes=8192,mode:'word'|'panel'|'direct'='word'):DialogueText{
   if(!Number.isSafeInteger(start)||start<0||start>=data.length)throw new RangeError('Invalid text offset');
   const tokens:TextToken[]=[];let p=start;
   const limit=Math.min(data.length,start+maxBytes);
@@ -68,11 +70,18 @@ export function readDialogue(data:Uint8Array,start:number,maxBytes=8192):Dialogu
     if(p>=limit)throw new Error('Truncated text token');
     const b=data[p++];
     if(a===36&&b===36){
-      const autoClose=data[p]===42&&data[p+1]===42;
+      const autoClose=mode!=='direct'&&data[p]===42&&data[p+1]===42;
       if(autoClose)p+=2;
       return {tokens,text:tokens.filter(t=>t.kind!=='format').map(t=>t.value).join(''),nextOffset:p,autoClose};
     }
     if(a===35&&b===35)add('newline','\n');
+    else if(mode==='direct'){
+      // 2DF85 forwards every non-##/$$ pair to 2DD40.
+      // C/M are handled there; other pairs (even missing Big5
+      // codes) select the CHAIN glyph or its index-zero fallback.
+      if(a===67||a===77)add('format','',[a,b]);
+      else add('text',decoder.decode(Uint8Array.of(a,b)),[a,b]);
+    }
     else if((a===37&&b===37)||(a===38&&b===38))add('page','\n\n');
     else if(a===67||a===77)add('format','',[a,b]);
     else if(a===48&&b>=49&&b<=57)add('choice',`${b-48}. `,[a,b]);
@@ -80,7 +89,13 @@ export function readDialogue(data:Uint8Array,start:number,maxBytes=8192):Dialogu
     else if(a&128){
       const text=decoder.decode(Uint8Array.of(a,b));
       add(text.includes('\uFFFD')?'unknown':'text',text,[a,b]);
-    }else {add('unknown',`[${a.toString(16).padStart(2,'0')} ${b.toString(16).padStart(2,'0')}]`,[a,b]);} // Preserve the native two-byte token boundary; do not resynchronize on its second byte.
+    }else if(mode==='panel'){
+      // @2E43D applies only to non-C/M/0 low lead bytes.
+      // 0x30 with an unreviewed operand would index native registers
+      // outside our bounded choice/variable projection.
+      if(a===48)throw new Error('Unreviewed original panel 0x30 operand');
+      --p;
+    }else {add('unknown',`[${a.toString(16).padStart(2,'0')} ${b.toString(16).padStart(2,'0')}]`,[a,b]);}
   }
   throw new Error('No dialogue terminator within read limit');
 }
@@ -120,22 +135,14 @@ export function inspectScript(chapter:ChapterScripts,start:number,maxInstruction
       const width=chapter.word(p),lines=chapter.word(p+2);p+=4;
       const portraitWords:number[]=[];
       if(chapter.word(p)===0x4641){p+=2;for(let k=0;k<4;k++,p+=2)portraitWords.push(chapter.word(p));}
-      const dialogue=readDialogue(chapter.data,p);p=dialogue.nextOffset;
+      const dialogue=readDialogue(chapter.data,p,8192,'panel');p=dialogue.nextOffset;
       out.push({kind:'dialogue',value:{opcode,offset,speaker:'screen',screenPosition:{x,y},movieDelay:delay,
         width,lines:lines&0x7fff,flags:flags|(lines&0x8000),portraitWords,dialogue},nextOffset:p});continue;
     }
     if(opcode===0x6c){
       const x=chapter.word(p),y=chapter.word(p+2),w=chapter.word(p+4),h=chapter.word(p+6);
       p+=8;
-      const start=p;let end=start;
-      while(end+1<chapter.data.length&&end-start<8192){
-        if(chapter.data[end]===32){end++;continue;}
-        if(chapter.data[end]===36&&chapter.data[end+1]===36)break;
-        end+=2;
-      }
-      if(end+1>=chapter.data.length||end-start>=8192)throw new Error('Menu panel terminator missing');
-      const dialogue=readDialogue(chapter.data.subarray(0,end+2),start);
-      p=end+2;
+      const dialogue=readDialogue(chapter.data,p,8192,'direct');p=dialogue.nextOffset;
       out.push({kind:'dialogue',value:{opcode,offset,speaker:'screen',screenPosition:{x,y},panelSize:{width:w,height:h},
         width:w,lines:h,flags:0,portraitWords:[],dialogue},nextOffset:p});continue;
     }
@@ -147,7 +154,7 @@ export function inspectScript(chapter:ChapterScripts,start:number,maxInstruction
       const width=chapter.word(p),lines=chapter.word(p+2);p+=4;
       const portraitWords:number[]=[];
       if(chapter.word(p)===0x4641){p+=2;for(let k=0;k<4;k++,p+=2)portraitWords.push(chapter.word(p));}
-      const dialogue=readDialogue(chapter.data,p);p=dialogue.nextOffset;
+      const dialogue=readDialogue(chapter.data,p,8192,'panel');p=dialogue.nextOffset;
       out.push({kind:'dialogue',value:{opcode,offset,speaker:opcode===0?'current-entity':opcode===0x1b?'player':opcode===0x35?'screen':'selected-entity',
         ...(screenPosition?{screenPosition}:{}),
         entitySelector,width,lines:lines&0x7fff,flags:lines&0x8000,portraitWords,dialogue},nextOffset:p});continue;
@@ -165,17 +172,11 @@ export function inspectScript(chapter:ChapterScripts,start:number,maxInstruction
     // This renderer consumes single-byte spaces and two-byte glyphs;
     // no dialogue portrait or ** auto-close suffix is read.
     if(opcode===0x5e){
-      const x=chapter.word(p),y=chapter.word(p+2);p+=4;const start=p;
-      let end=start;
-      while(end+1<chapter.data.length){
-        if(chapter.data[end]===32){end++;continue;}
-        if(chapter.data[end]===36&&chapter.data[end+1]===36)break;
-        end+=2;
-      }
-      if(end+1>=chapter.data.length||end-start>8192)throw new Error('Direct text terminator missing');
-      const dialogue=readDialogue(chapter.data.subarray(0,end+2),start);
-      out.push({kind:'command',opcode,offset,operands:[x,y],name:'Draw direct positioned text',caption:{dx:x,dy:y,text:dialogue},nextOffset:end+2});
-      p=end+2;continue;
+      const x=chapter.word(p),y=chapter.word(p+2);p+=4;
+      const dialogue=readDialogue(chapter.data,p,8192,'direct');
+      p=dialogue.nextOffset;
+      out.push({kind:'command',opcode,offset,operands:[x,y],name:'Draw direct positioned text',caption:{dx:x,dy:y,text:dialogue},nextOffset:p});
+      continue;
     }
     // @1FE46 stores a pointer to signed x/y and inline formatted text.
     // The command itself consumes the raw $$ terminator (not **).
@@ -184,7 +185,7 @@ export function inspectScript(chapter:ChapterScripts,start:number,maxInstruction
       const start=p+6;let end=start;
       while(end+1<chapter.data.length&&end-start<8192&&(chapter.data[end]!==36||chapter.data[end+1]!==36))end++;
       if(end+1>=chapter.data.length||end-start>=8192)throw new Error('Caption terminator missing');
-      const text=readDialogue(chapter.data.subarray(0,end+2),start);
+      const text=readDialogue(chapter.data.subarray(0,end+2),start,8192,'direct');
       p=end+2;out.push({kind:'command',opcode,offset,operands:[selector],caption:{dx,dy,text},name:'Set entity caption',nextOffset:p});continue;
     }
     // @0x1FB52 and @0x1FD83: menu count, then N u16 script addresses.

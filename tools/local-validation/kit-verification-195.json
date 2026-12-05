@@ -1,0 +1,202 @@
+{
+  "batch": 195,
+  "baselineBatch": 194,
+  "baselineArchiveSha256": "de9c1112a909c06d134eef5a1b1d20dff8414daf2deedd5bef7de14dc311ae09",
+  "scope": "Actual fallback core tests, native dispatch and source registry checks, architecture, private resource static graph and isolated scratch probes.",
+  "coreTests": {
+    "passed": 1034,
+    "failed": 0,
+    "baselinePassed": 1027,
+    "added": 7
+  },
+  "coreCompile": "PASS",
+  "standaloneBuild": "PASS",
+  "architecture": {
+    "scope": "Static module dependency directions, not full semantic generality or DOM-global proof",
+    "counts": {
+      "compat": 64,
+      "core": 132,
+      "frontend": 12
+    },
+    "imports": 1207,
+    "edges": {
+      "compat -> core": 414,
+      "compat -> compat": 146,
+      "core -> core": 531,
+      "frontend -> core": 88,
+      "frontend -> frontend": 9,
+      "frontend -> compat": 18,
+      "frontend -> external": 1
+    },
+    "violations": []
+  },
+  "registry": {
+    "dispatch_entries": 185,
+    "distinct_dispatch_entries": 176,
+    "known_native_entries": 401,
+    "matrix_source_refs": 491,
+    "registry_source_refs": 776,
+    "documented_dependencies": 225,
+    "status": {
+      "CHNA": {
+        "partial": 119
+      },
+      "MAPW_LIVE": {
+        "partial": 33
+      },
+      "MAPW_PACKED": {
+        "partial": 33
+      }
+    },
+    "ida_function_count": null,
+    "ida_export_status": "unavailable"
+  },
+  "coordinatorTests": {
+    "passed": 19,
+    "failed": 0
+  },
+  "privateVerification": {
+    "scope": "Original fragments + isolated explicitly seeded scratch operations; not a DOS runtime trace or full scene/ending replay",
+    "filesVerified": 14,
+    "graph": {
+      "chapters": [
+        {
+          "chapter": 7,
+          "roots": 101,
+          "complete": 77,
+          "missingOnly": 24,
+          "other": 0
+        },
+        {
+          "chapter": 12,
+          "roots": 45,
+          "complete": 43,
+          "missingOnly": 2,
+          "other": 0
+        },
+        {
+          "chapter": 15,
+          "roots": 101,
+          "complete": 101,
+          "missingOnly": 0,
+          "other": 0
+        },
+        {
+          "chapter": 1,
+          "roots": 294,
+          "complete": 290,
+          "missingOnly": 4,
+          "other": 0
+        },
+        {
+          "chapter": 2,
+          "roots": 124,
+          "complete": 116,
+          "missingOnly": 8,
+          "other": 0
+        }
+      ],
+      "roots": 665,
+      "complete": 627,
+      "missingOnly": 38,
+      "otherIssues": []
+    },
+    "scratch": [
+      {
+        "scene": 7,
+        "stride": 480,
+        "rawGridDataOffset": 20,
+        "originDword": 12,
+        "sameAddress": "PASS",
+        "explicitSharedPath": "PASS",
+        "fullPool": "PASS",
+        "unknownSearch": "GUARDED"
+      },
+      {
+        "scene": 702,
+        "stride": 160,
+        "rawGridDataOffset": 16,
+        "originDword": 8,
+        "sameAddress": "PASS",
+        "explicitSharedPath": "PASS",
+        "fullPool": "PASS",
+        "unknownSearch": "GUARDED"
+      },
+      {
+        "scene": 738,
+        "stride": 160,
+        "rawGridDataOffset": 16,
+        "originDword": 8,
+        "sameAddress": "PASS",
+        "explicitSharedPath": "PASS",
+        "fullPool": "PASS",
+        "unknownSearch": "GUARDED"
+      },
+      {
+        "scene": 893,
+        "stride": 640,
+        "rawGridDataOffset": 16,
+        "originDword": 8,
+        "sameAddress": "PASS",
+        "explicitSharedPath": "PASS",
+        "fullPool": "PASS",
+        "unknownSearch": "GUARDED"
+      }
+    ],
+    "endingWitness": {
+      "scene": 893,
+      "chapter": 15,
+      "offset": 50883,
+      "selectors": [
+        600,
+        26,
+        566,
+        543
+      ],
+      "target": 14076,
+      "origin": 0,
+      "originDword": 8,
+      "unsignedOrigin": {
+        "x": 60,
+        "y": 6710886
+      },
+      "goal": {
+        "x": 155,
+        "y": 21
+      },
+      "firstNegativeYRead": {
+        "relativeByteOffset": -640,
+        "entry": "0x1DED3",
+        "condition": "pristine slot, unmodified raw header and available pool; not observed in DOS"
+      },
+      "status": "BLOCKED: missing runtime pre-map DWORD; not a proven search outcome"
+    }
+  },
+  "batch194PrivateRegression": "PASS",
+  "manifestCases": 262,
+  "manifestExecuted": false,
+  "changedFiles": [
+    "docs/MIGRATION-195.md",
+    "docs/PROJECT_GOALS.md",
+    "docs/bringup.md",
+    "docs/engine/function-registry.json",
+    "docs/engine/opcode-matrix.json",
+    "src/core/scene/MapwWorldRuntime.ts",
+    "src/core/scene/OriginalActorPointer.ts",
+    "src/core/scene/OriginalHorizontalFacing.ts",
+    "src/core/scene/OriginalPathPool.ts",
+    "src/core/scene/OriginalScratchPath.ts",
+    "tests/mapwWorldRuntime.test.ts",
+    "tests/originalPathPool.test.ts",
+    "tools/local-validation/kit-verification-195.json",
+    "tools/local-validation/manifest.json",
+    "tools/verify-repair-inputs-195.mjs"
+  ],
+  "limitations": [
+    "Complete installation and native DOS runtime not available.",
+    "The unsafe native pointer extent read remains guarded if reached; original diagnostic overlay not reproduced.",
+    "Nonzero-distance raw slot190 search remains guarded; historical single-party finale failure not resolved.",
+    "Original resource probes use explicit diagnostic contexts, not native differential or natural story execution.",
+    "Full standard Vite/Vitest, browser, natural save replay and 262-case plan not run."
+  ]
+}

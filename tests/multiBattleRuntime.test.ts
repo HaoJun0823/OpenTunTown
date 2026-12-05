@@ -1,6 +1,6 @@
 import type {ItemCatalog} from '../src/core/item/ItemCatalog.js';
 import {describe,expect,it} from 'vitest';
-import {BattleRuntime,alive,checkOutcome,outcomeRoute,projectSavedParty} from '../src/core/battle/BattleRuntime.js';
+import {BattleRuntime,alive,checkOutcome,applyOriginalPartyDefeatScan,outcomeRoute,projectSavedParty} from '../src/core/battle/BattleRuntime.js';
 import {OriginalRandom} from '../src/core/battle/OriginalRandom.js';
 import type {BattleCatalog,EncounterDefinition,EnemyDefinition,ActionDefinition} from '../src/core/battle/BattleCatalog.js';
 import type {DosSave} from '../src/core/save/DosSave.js';
@@ -91,6 +91,22 @@ describe('Multi-actor runtime',()=>{
     const b=r.attackEnemy();expect(b.target).toBe('P0');
     expect(r.complete()).toBe(1);expect(r.advance(1000)).toBe(0);
     expect(()=>r.attackEnemy()).toThrow();
+  });
+  it('clears numeric HP in native defeat-scan order without rewriting the display or live survivor',()=>{
+    const s=make().snapshot;
+    const rows=s.party.map(a=>({...a}));
+    rows[0].flags=(rows[0].flags|4)>>>0;rows[0].hp=12;rows[0].shownHp=0;
+    const survivor=rows.findIndex((a,i)=>i>0&&alive(a));expect(survivor>0).toBe(true);
+    const live={...rows[survivor]};
+    const later=rows[survivor+1];later.flags=(later.flags|4)>>>0;later.hp=9;
+    applyOriginalPartyDefeatScan(rows);
+    expect(rows[0].hp).toBe(0);expect(rows[0].shownHp).toBe(0);
+    expect(rows[survivor]).toEqual(live);expect(later.hp).toBe(9);
+    rows[survivor].flags=(rows[survivor].flags|4)>>>0;
+    applyOriginalPartyDefeatScan(rows);
+    expect(later.hp).toBe(0);
+    expect(rows[survivor].hp).toBe(0);
+    expect(s.party[0].hp).toBe(20);
   });
   it('recognizes both original outcome codes and predicts the correct return route without executing it',()=>{
     const r=make(),s=r.snapshot;

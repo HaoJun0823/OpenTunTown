@@ -38,6 +38,100 @@ class Contracts(unittest.TestCase):
         class A:only=["natural-189-02"]
         ids=[x["id"] for x in m.pick_cases(A,"full")]
         self.assertIn("core-build",ids);self.assertIn("checkpoint-188",ids);self.assertIn("natural-189-01",ids);self.assertNotIn("natural-189-03",ids)
+    def test_natural_continuation_exact_witness(self):
+        point={"scene":477,"p":{"x":94,"y":22},"frame":35287,"phase":"field"}
+        final={"point":point,"records":[119],"money":3651,"cp":232}
+        witness={"inputSha256":"a"*64,"stage":"s:784,inspect",
+                 "scripts":[{"scene":163,"reference":784,"cause":"region"}],
+                 "eventCounts":{"movie":498,"wait":235,"dialogue":132,"battle":1}}
+        data={"phase":"continued","initial":35244,"final":final,"battles":[],**witness}
+        expected={"point":point,"records":[119],"battles":[],"initial":35244,**witness}
+        self.assertEqual(self.result("natural",data,expected=expected),"PASS")
+        for key in witness:
+            self.assertEqual(self.result("natural",{**data,key:None},expected=expected),"FAIL")
+
+    def test_natural_terminal_requires_actual_main_loop_exit(self):
+        point={"scene":893,"p":{"x":113,"y":21},"frame":84817,"phase":"field"}
+        battle={"encounter":63,"outcome":2,"actions":27,"ticks":639,"reward":{}}
+        data={"phase":"continued","initial":84705,"final":{"point":point,"records":[167]},"battles":[battle]}
+        witness={"exits":[{"kind":"control","opcode":110,"words":[]}],"point":point}
+        expected={"point":point,"records":[167],"initial":84705,"battles":[battle],"terminalWitness":witness}
+        self.assertEqual(self.result("natural",data,expected=expected),"FAIL")
+        self.log.write_text("terminal-witness invalid")
+        self.assertEqual(self.result("natural",data,expected=expected),"FAIL")
+        self.log.write_text("terminal-witness "+json.dumps({**witness,"exits":[]})+"\n")
+        self.assertEqual(self.result("natural",data,expected=expected),"FAIL")
+        line="terminal-witness "+json.dumps(witness)+"\n"
+        self.log.write_text(line+line)
+        self.assertEqual(self.result("natural",data,expected=expected),"FAIL")
+        self.log.write_text(line)
+        self.assertEqual(self.result("natural",data,expected=expected),"PASS")
+    def test_natural_stock_witness(self):
+        point={"scene":660,"p":{"x":29,"y":22},"frame":38701,"phase":"field"}
+        skill={"kind":"learned-skill","id":17,"use":{"mpBefore":53,"mpAfter":33}}
+        battle={"encounter":120,"outcome":2,"actions":117,"ticks":3114,"reward":{}}
+        data={"phase":"continued","initial":38700,"final":{"point":point,"records":[122]},
+              "battles":[{**battle,"skills":[skill]}],"menuOperations":[]}
+        expected={"point":point,"records":[122],"initial":38700,"battles":[battle],
+                  "battleSkills":[[skill]],"menuOperations":[]}
+        self.assertEqual(self.result("natural",data,expected=expected),"PASS")
+        self.assertEqual(self.result("natural",{**data,"battles":[{**battle,"skills":[]}]},expected=expected),"FAIL")
+        self.assertEqual(self.result("natural",{**data,"menuOperations":[{"kind":"make"}]},expected=expected),"FAIL")
+
+    def test_generated_natural_bridge_dependency_closure(self):
+        class A:only=["natural-gap-164-181"]
+        ids=[x["id"] for x in m.pick_cases(A,"full")]
+        self.assertEqual(ids[-1],"natural-gap-164-181")
+        self.assertIn("natural-opening",ids)
+        self.assertIn("natural-west",ids)
+        self.assertIn("natural-171-materials",ids)
+        self.assertIn("natural-181-finale-prefix",ids)
+        self.assertNotIn("checkpoint-181",ids)
+        self.assertNotIn("natural-182-01",ids)
+        self.assertEqual(sum(x in ids for x in [c["id"] for c in m.CASES if c["group"]=="自然中期"]),52)
+
+    def test_generated_seed_plan(self):
+        original=json.loads(json.dumps(m.CASES))
+        plan=m.generated_seed_plan(m.CASES,m.M["seeds"])
+        self.assertEqual(m.CASES,original)
+        by={c["id"]:c for c in plan}
+        self.assertEqual(set(by),set(m.BY_ID))
+        seen=set()
+        for c in plan:
+            self.assertLessEqual(set(c["deps"]),seen)
+            self.assertFalse(any(n.startswith("seed:") for n in c["needs"]))
+            self.assertFalse(any("{seed:" in a for a in c["cmd"]))
+            seen.add(c["id"])
+        self.assertIn("natural-181-finale-prefix",by["checkpoint-181"]["deps"])
+        self.assertIn("checkpoint-181",by["natural-182-01"]["deps"])
+        self.assertIn("natural-182-08",by["checkpoint-182"]["deps"])
+        self.assertIn("checkpoint-189",by["browser-late-save"]["deps"])
+        for c in plan:
+            if c["id"].startswith("checkpoint-"):
+                self.assertEqual(c.get("expected"),m.BY_ID[c["id"]].get("expected"))
+        self.assertNotIn("allow_difference_deps",by["natural-182-01"])
+        self.assertIn("{case:natural-181-finale-prefix}.continued.checkpoint",by["natural-182-01"]["cmd"])
+        bad=json.loads(json.dumps(m.M["seeds"]))
+        bad["181"]["sha256"]="0"*64
+        with self.assertRaisesRegex(ValueError,"generated seed 181"):
+            m.generated_seed_plan(m.CASES,bad)
+
+    def test_generated_seed_dependency_closure(self):
+        old_cases,old_by=m.CASES,m.BY_ID
+        try:
+            m.CASES=m.generated_seed_plan(old_cases,m.M["seeds"])
+            m.BY_ID={c["id"]:c for c in m.CASES}
+            m.check_manifest()
+            class A:only=["browser-late-save"]
+            ids=[c["id"] for c in m.pick_cases(A,"full")]
+            self.assertIn("natural-opening",ids)
+            self.assertIn("natural-181-finale-prefix",ids)
+            self.assertIn("natural-189-24",ids)
+            self.assertIn("checkpoint-189",ids)
+            self.assertEqual(ids[-1],"browser-late-save")
+            self.assertEqual(sum(bool(__import__("re").fullmatch(r"natural-18[2-9]-\d+",x)) for x in ids),115)
+        finally:m.CASES,m.BY_ID=old_cases,old_by
+
     def test_partial_report_evidence(self):
         m.write_json(self.report,{"cases":[{"scene":7,"result":"stopped","reason":"unknown","raw":[1,2]}],"traceTail":[{"opcode":21,"offset":42}]})
         q=m.failure_evidence(self.report)
@@ -54,6 +148,40 @@ class Contracts(unittest.TestCase):
         self.assertEqual(self.result("interlude-prefix",data),"PASS")
         self.assertEqual(self.result("interlude-prefix",{**data,"liveType":5}),"FAIL")
         self.assertEqual(self.result("interlude-prefix",{**data,"callbackCompleted":True}),"FAIL")
+
+    def test_natural_named_completion_label(self):
+        point={"scene":328,"p":{"x":39,"y":17},"frame":6726,"phase":"field"}
+        final={"point":point,"records":[63],"money":581,"cp":61}
+        data={"phase":"quest-accepted","initial":6638,"final":final,"battles":[]}
+        expected={"point":point,"records":[63],"battles":[],"initial":6638,
+                  "money":581,"cp":61}
+        self.assertEqual(self.result("natural",data,expected=expected),"FAIL")
+        expected={**expected,"phase":"quest-accepted"}
+        self.assertEqual(self.result("natural",data,expected=expected),"PASS")
+        self.assertEqual(self.result("natural",{**data,"phase":"partial"},expected=expected),"FAIL")
+        self.assertEqual(self.result("natural",{**data,"error":"test"},expected=expected),"FAIL")
+        self.assertEqual(self.result("natural",{**data,"initial":6639},expected=expected),"DIFFERENCE")
+        exact={**expected,"flags":[713],"variables":[0,1],"elapsed":{"hours":3,"minutes":10}}
+        full={**data,"final":{**final,"flags":[713],"variables":[0,1],"elapsed":{"hours":3,"minutes":10}}}
+        self.assertEqual(self.result("natural",full,expected=exact),"PASS")
+        self.assertEqual(self.result("natural",{**full,"final":{**full["final"],"flags":[]}},expected=exact),"DIFFERENCE")
+        self.assertEqual(self.result("natural",{**full,"final":{**full["final"],"variables":[0,2]}},expected=exact),"DIFFERENCE")
+        self.assertEqual(self.result("natural",{**data,"final":{**final,"point":{**point,"scene":329}}},expected=expected),"FAIL")
+
+    def test_enemy_current_physical_contract(self):
+        normal={"encounter":62,"action":62,"phase":15,"hits":1,"frames":17,"callbacks":11,
+                "stockUnchanged":True,"decisionCheck":True}
+        stock={"encounter":62,"action":65,"hits":1,"frames":20,"callbacks":11,"decisionCheck":True}
+        data={"currentPhysical":True,"stockPhase":11,"blocks":[],"totals":{"blocked":0,"encounters":1,"executed":3},
+              "summary":[{"encounter":62,"executed":3}],
+              "normalScripted":[dict(normal) for _ in range(11)],
+              "results":[dict(stock) for _ in range(3)]}
+        args={"expectedPhase":11,"expectedStockCount":3,"expectedNormalCount":11,"expectedStockAction":65}
+        self.assertEqual(self.result("enemy-current-physical",data,**args),"PASS")
+        self.assertEqual(self.result("enemy-current-physical",{**data,"blocks":[{"encounter":62}]},**args),"FAIL")
+        self.assertEqual(self.result("enemy-current-physical",{**data,"stockPhase":15},**args),"FAIL")
+        data["normalScripted"][0]["stockUnchanged"]=False
+        self.assertEqual(self.result("enemy-current-physical",data,**args),"FAIL")
 
     def test_context_requires_exact_commits_and_battle(self):
         rows=[{"scene":1,"slot":6,"reference":10,"shared":{"result":"end","commit":True}},

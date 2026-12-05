@@ -55,6 +55,7 @@ def cli():
     a.add_argument("--game-dir",help="Explicit original CHS TunTown directory (not an arbitrary disk search)")
     a.add_argument("--game-zip",help="Original CHS ZIP; optional when game-dir supplied")
     a.add_argument("--checkpoints-dir",help="Directory containing the provided checkpoint bundle")
+    a.add_argument("--generated-seeds",action="store_true",help="Rebuild historical seeds through the natural chain; require exact archived hashes, without external checkpoint files")
     a.add_argument("--ida-export",help="Optional original IDA metadata JSON")
     a.add_argument("--chromium",help="Installed Chromium/Chrome/Edge executable")
     a.add_argument("--out",help="Empty new report directory, or previous directory with --resume")
@@ -159,6 +160,50 @@ def toolchain(config,chromium):
         "browser":"缺少 Python Playwright 或 Chromium/Chrome/Edge 浏览器"}
     return node,compiler,env,ready,reasons,{"node":version,"python":platform.python_version(),"platform":platform.platform(),
         "typescript":str(compiler) if compiler else None,"playwright":playwright,"browser":str(browser) if browser else None}
+
+def generated_seed_plan(cases,seeds):
+    """Opt-in dependency graph: every archived seed must originate
+    from a successful natural stage with the same pinned SHA-256.
+    No fallback to a different saved state or unverified partial output."""
+    source={}
+    for batch,meta in seeds.items():
+        matches=[c for c in cases if c["id"].startswith("natural-") and
+                 c.get("rule")=="natural" and
+                 c.get("expected",{}).get("sha256")==meta["sha256"] and
+                 c.get("outputs")==["{report}.continued.checkpoint"]]
+        if len(matches)!=1:raise ValueError("Missing or ambiguous generated seed "+batch)
+        source[batch]=matches[0]["id"]
+    transformed=[]
+    for old in cases:
+        c=json.loads(json.dumps(old))
+        refs=set(re.findall(r"\{seed:([^}]+)\}"," ".join(c["cmd"])))
+        for batch in sorted(refs):
+            producer=source[batch]
+            c["cmd"]=[s.replace("{seed:"+batch+"}","{case:"+producer+"}.continued.checkpoint") for s in c["cmd"]]
+            c["needs"]=[n for n in c["needs"] if n!="seed:"+batch]
+            if producer not in c["deps"]:c["deps"].append(producer)
+            # The original independent checkpoint contract remains a
+            # required exact-hash/integrity gate for every consumer.
+            gate="checkpoint-"+batch
+            if c["id"]!=gate and gate not in c["deps"]:c["deps"].append(gate)
+        if refs:
+            # Historical seed identity is non-negotiable. A DIFFERENCE
+            # at a generating boundary cannot be treated as a seed.
+            c.pop("allow_difference_deps",None)
+            c.pop("allow_partial_deps",None)
+        transformed.append(c)
+    by_id={c["id"]:c for c in transformed}
+    ordered=[];done=set();active=set()
+    def visit(id):
+        if id in done:return
+        if id in active:raise ValueError("Generated seed dependency cycle: "+id)
+        if id not in by_id:raise ValueError("Missing generated seed dependency: "+id)
+        active.add(id)
+        c=by_id[id]
+        for dep in c["deps"]:visit(dep)
+        active.remove(id);done.add(id);ordered.append(c)
+    for c in transformed:visit(c["id"])
+    return ordered
 
 def pick_cases(a,profile):
     if a.only:
@@ -281,6 +326,24 @@ def evaluate(c,report,log,expected_outputs):
     elif rule=="field-overlays":
         metrics.update(data["totals"])
         if data["totals"].get("blocked",0):return bad("PARTIAL","存在尚未执行的覆盖图层绑定",data.get("blocked",[]))
+    elif rule=="enemy-current-physical":
+        normal=data.get("normalScripted",[]);stock=data.get("results",[]);summary=data.get("summary",[])
+        metrics.update(data.get("totals",{}),normalScripted=len(normal),stockPhase=data.get("stockPhase"))
+        if (data.get("currentPhysical") is not True or data.get("stockPhase")!=c["expectedPhase"] or
+            data.get("blocks")!=[] or data.get("totals",{}).get("blocked")!=0 or
+            data.get("totals",{}).get("encounters")!=1 or
+            data.get("totals",{}).get("executed")!=c["expectedStockCount"] or
+            len(summary)!=1 or summary[0].get("encounter")!=62 or summary[0].get("error") or
+            summary[0].get("executed")!=c["expectedStockCount"] or
+            len(stock)!=c["expectedStockCount"] or len(normal)!=c["expectedNormalCount"]):
+            return bad("FAIL","当前ORC62连续普通攻击/库存动作合同不满足",summary)
+        if any(r.get("encounter")!=62 or r.get("action")!=62 or r.get("phase")!=15 or
+               r.get("stockUnchanged") is not True or r.get("decisionCheck") is not True or
+               min(r.get("frames",0),r.get("callbacks",0),r.get("hits",0))<1 for r in normal):
+            return bad("FAIL","原普通动作62未完整执行或错误消耗库存",normal)
+        if any(r.get("encounter")!=62 or r.get("action")!=c["expectedStockAction"] or
+               r.get("decisionCheck") is not True or min(r.get("frames",0),r.get("callbacks",0),r.get("hits",0))<1 for r in stock):
+            return bad("FAIL","原库存动作证据不完整",stock)
     elif rule=="enemy-actions":
         metrics.update(data["totals"])
         rows=data.get("blocks",[])+[r for r in data.get("summary",[]) if r.get("error") or not r.get("executed")]
@@ -393,15 +456,32 @@ def evaluate(c,report,log,expected_outputs):
         e=c["expected"];f=data["final"];point=f["point"]
         battles=[{k:b.get(k) for k in ("encounter","outcome","actions","ticks","reward")} for b in data.get("battles",[])]
         metrics.update(initial=data.get("initial"),final=point,records=f["records"],battles=battles,completed=data.get("completed"),money=f.get("money"),cp=f.get("cp"))
-        if data.get("phase")!="continued" or data.get("error") or point.get("phase")!="field":
+        if data.get("phase")!=e.get("phase","continued") or data.get("error") or point.get("phase")!="field":
             return bad("FAIL","自然阶段未在稳定场景结束",[data])
+        for key in ("inputSha256","stage","scripts","eventCounts","menuOperations"):
+            if key in e and data.get(key)!=e[key]:
+                metrics["witnessMismatch"]=key
+                return bad("FAIL","自然续接输入或原版剧情事件合同不符")
+        if "terminalWitness" in e:
+            try:
+                rows=[json.loads(line.split(" ",1)[1]) for line in log.read_text(encoding="utf-8",errors="strict").splitlines()
+                      if line.startswith("terminal-witness ")]
+            except (OSError,UnicodeError,ValueError):
+                return bad("FAIL","缺少有效的原版主循环退出证据")
+            if (len(rows)!=1 or rows[0]!=e["terminalWitness"] or
+                rows[0].get("exits")!=[{"kind":"control","opcode":110,"words":[]}]):
+                return bad("FAIL","自然结局0x6E实际提交证据不符")
+            metrics["terminalMainLoopExit"]=True
+        if "battleSkills" in e and [b.get("skills",[]) for b in data.get("battles",[])]!=e["battleSkills"]:
+            metrics["witnessMismatch"]="battleSkills"
+            return bad("FAIL","自然战斗技能、MP或道具使用证据不符")
         if point["scene"]!=e["point"]["scene"] or f["records"]!=e["records"] or [(b["encounter"],b["outcome"]) for b in battles]!=[(b["encounter"],b["outcome"]) for b in e["battles"]]:
             metrics["expected"]={"point":e["point"],"records":e["records"],"battles":e["battles"]}
             return bad("FAIL","自然任务、目标地图或实际战果偏离",[data])
         diff=[]
         if point!=e["point"]:diff.append("地图帧/坐标")
         if data["initial"]!=e["initial"]:diff.append("起始帧")
-        for key in ("money","cp","inventory","party"):
+        for key in ("money","cp","inventory","party","flags","variables","elapsed","equipment","calculated","action"):
             if e.get(key) is not None and f.get(key)!=e[key]:diff.append(key)
         if battles!=e["battles"]:diff.append("战斗动作/奖励")
         if e.get("sha256"):
@@ -416,8 +496,13 @@ def evaluate(c,report,log,expected_outputs):
     return "PASS","本用例的现有断言与验收范围通过",metrics,issues
 
 def main():
+    global CASES,BY_ID
     check_manifest()
     a=cli()
+    if a.generated_seeds:
+        CASES=generated_seed_plan(CASES,M["seeds"])
+        BY_ID={c["id"]:c for c in CASES}
+        check_manifest()
     if a.list:
         for c in CASES:print(c["id"],"|",c["group"],"|",c["title"])
         print(f"{len(CASES)} entries; {len(M['excluded'])} historical tools not scheduled.")
@@ -456,7 +541,7 @@ def main():
             ready["zip"]=True
         except Exception as e:reasons["zip"]=str(e)
     seeds={}
-    for batch,meta in M["seeds"].items():
+    for batch,meta in (() if a.generated_seeds else M["seeds"].items()):
         f=seed_dir/meta["filename"];seeds[batch]=f
         ready["seed:"+batch]=f.is_file() and sha(f)==meta["sha256"]
         reasons["seed:"+batch]="缺少或SHA256不符："+meta["filename"]
@@ -473,7 +558,7 @@ def main():
         "packageLockSha256":sha(ROOT/"package-lock.json")}
     selected_ids=[c["id"] for c in selected]
     identity={"baselineBatch":M["baselineBatch"],"fingerprints":fingerprints,"toolchain":versions,
-        "ready":ready,"selected":selected_ids,"profile":profile,"timeoutScale":scale}
+        "ready":ready,"selected":selected_ids,"profile":profile,"timeoutScale":scale,"generatedSeeds":a.generated_seeds}
     results={}
     if a.resume:
         prev=read_json(out/"results.json")

@@ -65,3 +65,6 @@ Batch88接通有界共享restoreOrdinaryBattle，原败北lead取数值post47位
 
 ## Batch 97 原撤退与装备物理效果
 原selector6等级/免疫及实时retreat byte OR10、原phase16/10及header[5]数值路径，通用胜败/奖励恢复；selector7由MAPZ装备268/270 fields[11]真实绑定ORC40，原物理HP伤害加phase23。原场景192共241行动、4胜1败5@@、两装备效果生命周期，13撤退36延迟。642核心测试、885依赖，旧回归不变。12选择器已有观察数值形状，仍非完整并发/持久状态。详见 MIGRATION-97.md。
+
+
+Batch211：原 CHNAG/31269..31309 证实已有mask2演员在战后执行GF、52/53、21及类型字0303。复用既有battle map draft与path pool；仅绑定当前保存槽，不放开nested interlude/战斗槽检查。保留CEF9完整live word，mask2恢复投影按15212/15218写AL。实际scene307的ORC55胜利后自然提交任务157；核心新增所有权回归。见 MIGRATION-211.md。

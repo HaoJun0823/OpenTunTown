@@ -54,12 +54,35 @@ describe('CHNA original script addressing and inspection',()=>{
     expect(t.tokens).toEqual([{kind:'unknown',value:'[00 24]',raw:[0,36]}]);
     expect(t.nextOffset).toBe(6);expect(t.autoClose).toBe(true);
   });
-  it('keeps the next CHNA opcode aligned after unknown text words',()=>{
-    const c=chapter(bytes(0x1b,0,8,0,2,0,0,0x43,0,36,36,36,0x1c,0,1,0,14,0,64,64));
+  it('uses the native panel DEC ESI path before a valid format, glyph and terminator',()=>{
+    const c=chapter(bytes(0x1b,0,8,0,2,0,0,0x43,0x12,0x02,0xa4,0x40,0,36,36,0x1c,0,1,0,14,0,64,64));
     const i=inspectScript(c,3400);
     expect(i.map(x=>x.kind)).toEqual(['dialogue','command','end']);
-    expect(i[0].nextOffset).toBe(3412);
-    if(i[0].kind==='dialogue')expect(i[0].value.dialogue.tokens.map(t=>t.raw)).toEqual([[0,0x43],[0,36]]);
+    expect(i[0].nextOffset).toBe(3415);
+    if(i[0].kind==='dialogue'){
+      expect(i[0].value.dialogue.tokens.map(t=>t.raw)).toEqual([[0x43,0x12],[0xa4,0x40]]);
+      expect(i[0].value.dialogue.text).toBe('一');
+    }
+  });
+  it('does not rescan low-lead bytes in direct word text',()=>{
+    const t=readDialogue(bytes(0,0x43,0x12,0xa4,0x40,0x01,36,36),0);
+    expect(t.tokens.map(t=>t.raw)).toEqual([[0,0x43],[0x12,0xa4],[0x40,0x01]]);
+    expect(t.nextOffset).toBe(8);
+  });
+  it('resynchronizes the panel after ignored binary bytes without executing them',()=>{
+    const t=readDialogue(bytes(0xa4,0x40,0x1c,0,0x56,0,0x07,0,0xa4,0x40,36,36,42,42),0,8192,'panel');
+    expect(t.text).toBe('一一');
+    expect(t.nextOffset).toBe(14);
+    expect(t.autoClose).toBe(true);
+  });
+  it('keeps direct-word and panel terminator decisions separate',()=>{
+    const input=bytes(0,36,36,36,42,42);
+    expect(readDialogue(input,0,8192,'panel').nextOffset).toBe(3);
+    expect(readDialogue(input,0).nextOffset).toBe(6);
+  });
+  it('keeps unsupported panel variable indices and truncated low-lead input bounded',()=>{
+    expect(()=>readDialogue(bytes(48,0,36,36),0,8192,'panel')).toThrow('Unreviewed original panel');
+    expect(()=>readDialogue(bytes(0,0),0,8192,'panel')).toThrow('Truncated text token');
   });
   it('does not silently resynchronize a truncated unknown word',()=>{
     expect(()=>readDialogue(bytes(0,36,36),0)).toThrow('Truncated text token');

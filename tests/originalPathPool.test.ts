@@ -1,7 +1,7 @@
 import {describe,it,expect} from 'vitest';
 import {copyOriginalPathPool,writeOriginalPathBuffer,freeOriginalPathBuffer,readOriginalPathStep,commitOriginalPathStep,originalPoolFree,originalPoolBusy,resetOriginalPathPool,type OriginalPathPool} from '../src/core/scene/OriginalPathPool.js';
 import {planOriginalMarkedPath} from '../src/core/scene/OriginalMarkedPath.js';
-import {searchOriginalScratchPath,stepOriginalScratchPath} from '../src/core/scene/OriginalScratchPath.js';
+import {searchOriginalScratchPath,stepOriginalScratchPath,proveRawScratchSearchFailure} from '../src/core/scene/OriginalScratchPath.js';
 import type {OriginalLookupScratch} from '../src/core/scene/OriginalEntityLookup.js';
 const grid={width:12,height:10,dataOffset:20,cells:new Uint32Array(120)};
 const at=(x:number,y:number)=>20+4*(12*y+x);
@@ -83,6 +83,75 @@ describe('Native reserved scratch raw path state',()=>{
    stepOriginalScratchPath(s,pool,grid,0,0);expect(s.position).toBe(at(4,3));expect(pool[2]!.cursor).toBe(1);
    stepOriginalScratchPath(s,pool,grid,0,0);expect(s.position).toBe(at(5,3));
    stepOriginalScratchPath(s,pool,grid,0,0);expect(s.pathDescriptor).toBe(3<<8);expect(pool[2]!.busy).toBe(true);
+ });
+ it('executes same-address raw scratch searches without dereferencing a fake tile',()=>{
+   const s=scratch(),pool:OriginalPathPool={};
+   expect(searchOriginalScratchPath(s,pool,grid,0,0,0)).toEqual({allocated:true,found:true,attempts:0});
+   expect(s.position).toBe(0);expect(s.target).toBe(0);expect(s.behaviorPc).toBe(4);
+   expect(s.pathDescriptor).toBe(256);expect(pool[0]!.bytes?.[0]).toBe(255);
+   stepOriginalScratchPath(s,pool,grid,0,0);
+   expect(s.pathDescriptor).toBe(256);expect(pool[0]!.busy).toBe(true);
+   expect(s.screenX).toBe((((0-grid.dataOffset)>>>0)%(grid.width*4))*2);
+   expect(s.screenY).toBe((Math.floor(((0-grid.dataOffset)>>>0)/(grid.width*4))*8)>>>0);
+ });
+ it('uses raw wrapping addresses and independent screen registers for a zero-footprint carrier',()=>{
+   const s=scratch(),pool:OriginalPathPool={};
+   s.position=0;s.target=at(4,4);s.screenX=8;s.screenY=0;s.behaviorPc=4;s.pathDescriptor=256;
+   writeOriginalPathBuffer(pool,0,[8,4,255]);
+   stepOriginalScratchPath(s,pool,grid,0,0);
+   expect(s.position).toBe((-grid.width*4-4)>>>0);
+   expect(s.screenX).toBe(0);expect(s.screenY).toBe(0xfffffff8);
+   expect(s.occupancy).toBe(s.position);expect(s.direction).toBe(4);expect(s.behaviorPc).toBe(2);
+   expect(pool[0]!.cursor).toBe(2);
+   expect(()=>readOriginalPathStep({...pool,0:{...pool[0]!,cursor:0}},0,grid,0)).toThrow();
+   stepOriginalScratchPath(s,pool,grid,0,0);
+   expect(s.position).toBe(at(4,4));expect(s.pathDescriptor).toBe(0);expect(pool[0]!.busy).toBe(false);
+ });
+ it('consumes FF in the same offscreen call rather than rechecking the arrived target',()=>{
+   const s=scratch(),pool:OriginalPathPool={};
+   s.position=at(2,2);s.target=at(3,2);s.screenX=512;s.screenY=16;s.behaviorPc=4;s.pathDescriptor=256;
+   writeOriginalPathBuffer(pool,0,[6,255]);
+   stepOriginalScratchPath(s,pool,grid,0,0);
+   expect(s.position).toBe(at(3,2));expect(s.pathDescriptor).toBe(0);
+   expect(pool[0]!.busy).toBe(false);expect(s.screenX).toBe(24);
+   expect(s.behaviorPc).toBe(2);
+ });
+ it('places a raw scratch target on a genuinely full pool without attempting a search',()=>{
+   const s=scratch(),pool:OriginalPathPool={};
+   for(let i=0;i<40;i++)writeOriginalPathBuffer(pool,i,[255]);
+   expect(searchOriginalScratchPath(s,pool,grid,0xfffffff8,0,0).allocated).toBe(false);
+   expect(s.position).toBe(0xfffffff8);expect(s.target).toBe(0);expect(s.occupancy).toBe(s.position);
+   expect(originalPoolBusy(pool).length).toBe(40);
+ });
+ it('keeps stale descriptor cancellation transactional on an unknown raw search',()=>{
+   const s=scratch(),pool:OriginalPathPool={};
+   writeOriginalPathBuffer(pool,0,[6,255]);s.pathDescriptor=256;s.behaviorPc=8;s.target=12;
+   const before=structuredClone({s,pool});
+   expect(()=>searchOriginalScratchPath(s,pool,grid,at(3,3),0,0)).toThrow();
+   expect({s,pool}).toEqual(before);
+ });
+ it('proves the failure branch for the actual final-map geometry without claiming DOS residual memory',()=>{
+   const g={width:160,height:30,dataOffset:16,cells:new Uint32Array(4800)},s=scratch(),pool:OriginalPathPool={};
+   const proof=proveRawScratchSearchFailure(g,0,14076);
+   expect(proof).toEqual({kind:'raw-target-unreachable',originX:60,originY:6710886,maxDepth:499,minRawOffset:-319596,maxRawOffset:396,residualMemory:'unmodeled'});
+   const before=structuredClone(s);
+   expect(()=>searchOriginalScratchPath(s,pool,g,14076,0,0)).toThrow();expect(s).toEqual(before);
+   const q=searchOriginalScratchPath(s,pool,g,14076,0,0,true);
+   expect(q).toEqual({allocated:true,found:false,attempts:null,proof});
+   expect(s.position).toBe(14076);expect(s.target).toBe(14076);expect(s.behaviorPc).toBe(4);
+   expect(s.pathDescriptor).toBe(0);expect(s.screenX).toBe(1240);expect(s.screenY).toBe(168);
+   expect(originalPoolBusy(pool)).toEqual([]);expect(pool[0]!.bytes).toBe(undefined);
+   expect(searchOriginalScratchPath(s,pool,g,14076,0,0,true)).toEqual({allocated:true,found:true,attempts:0});
+ });
+ it('does not prove failure for a potentially reachable raw target or an out-of-allocation read',()=>{
+   const g={width:160,height:30,dataOffset:16,cells:new Uint32Array(4800)};
+   expect(proveRawScratchSearchFailure(g,0,16)).toBe(undefined);
+   expect(proveRawScratchSearchFailure(g,1,14076)).toBe(undefined);
+   expect(proveRawScratchSearchFailure({...g,heightFlags:0x08000000},0,14076)).toBe(undefined);
+   const wide={width:200,height:30,dataOffset:16,cells:new Uint32Array(6000)};
+   expect(proveRawScratchSearchFailure(wide,0,14076)).toBe(undefined);
+   const s=scratch(),pool:OriginalPathPool={};
+   expect(()=>searchOriginalScratchPath(s,pool,g,16,0,0,true)).toThrow();expect(s).toEqual(scratch());expect(pool).toEqual({});
  });
  it('rejects unsafe raw origin searches instead of emulating unspecified DOS memory',()=>{
    const s=scratch(),pool:OriginalPathPool={};

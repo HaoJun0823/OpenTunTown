@@ -26,6 +26,18 @@ describe('Original WAV PCM samples',()=>{
     expect(a.count).toBe(3);expect(a.sample(2).info.bitsPerSample).toBe(16);
     expect(()=>a.sample(0)).toThrow();expect(()=>a.sample(4)).toThrow();expect(()=>a.sample(3)).toThrow();
   });
+  it('preserves bounded unrecognized native automatic requests without pretending they are PCM',()=>{
+    const unknown=new Uint8Array(4776).fill(126),bad=wave();new DataView(bad.buffer).setUint32(4,65535,true);
+    const voc=new Uint8Array(32);tag(voc,0,'Creative');
+    const long=new Uint8Array(44+40000);long.set(wave().subarray(0,44));
+    const lv=new DataView(long.buffer);lv.setUint32(4,long.length-8,true);lv.setUint32(40,40000,true);
+    const a=new WaveArchive(archive(wave(),unknown,bad,voc,new Uint8Array(32769),Uint8Array.of(1),long));
+    expect(a.automaticRequestInfo(1)).toEqual({kind:'pcm',info:inspectWave(wave())});
+    expect(a.automaticRequestInfo(2)).toEqual({kind:'native-unrecognized',archiveBytes:4776});
+    expect(()=>a.sample(2)).toThrow();
+    expect(a.automaticRequestInfo(7)).toEqual({kind:'pcm',info:inspectWave(long)});
+    for(const id of [0,3,4,5,6,8])expect(()=>a.automaticRequestInfo(id)).toThrow();
+  });
   it('rejects truncated RIFF, invalid rate, compressed format and missing data',()=>{
     expect(()=>inspectWave(wave().slice(0,45))).toThrow();
     const a=wave();new DataView(a.buffer).setUint32(24,0,true);expect(()=>inspectWave(a)).toThrow();

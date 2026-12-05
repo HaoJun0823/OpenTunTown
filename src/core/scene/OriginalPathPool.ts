@@ -47,7 +47,11 @@ export function resetOriginalPathPool(pool:OriginalPathPool):OriginalPathPool{
  return copy;
 }
 export type OriginalRawPathStep={kind:'end'}|{kind:'move';offset:number;direction:PathDirection;cells:number[];cursor:number};
-export function readOriginalPathStep(pool:OriginalPathPool,slot:number,grid:TileGrid,position:number):OriginalRawPathStep{
+/** Decode the buffer and pairing rule independently of actor geometry.
+ * 1D10F applies relative byte/pixel arithmetic; ordinary actors still
+ * require the checked grid projection below. */
+export type OriginalPathLegs={kind:'end'}|{kind:'move';directions:PathDirection[];cursor:number};
+export function readOriginalPathLegs(pool:OriginalPathPool,slot:number):OriginalPathLegs{
  checkedSlot(slot);
  const b=pool[slot];
  if(!b?.bytes)throw new Error('Native path buffer bytes unavailable');
@@ -61,23 +65,25 @@ export function readOriginalPathStep(pool:OriginalPathPool,slot:number,grid:Tile
  if(first===255)return {kind:'end'};
  const valid=(v:number)=>[2,4,6,8].includes(v);
  if(!valid(first))throw new Error('Unknown native direction byte');
+ const direction=(d:number):PathDirection=>d===8?0:d as PathDirection;
+ const directions=[direction(first)];
+ const second=bytes[i],vertical=(d:number)=>d===2||d===8;
+ if(valid(second)&&vertical(first)!==vertical(second)){directions.push(direction(second));i++;}
+ return {kind:'move',directions,cursor:i};
+}
+export function readOriginalPathStep(pool:OriginalPathPool,slot:number,grid:TileGrid,position:number):OriginalRawPathStep{
+ const q=readOriginalPathLegs(pool,slot);
+ if(q.kind==='end')return q;
  const p=offsetToTile(grid,position),cells:number[]=[];
- let direction:PathDirection=0;
- const leg=(d:number)=>{
-   if(d===8){p.y--;direction=0;}else if(d===2){p.y++;direction=2;}
-   else if(d===4){p.x--;direction=4;}else if(d===6){p.x++;direction=6;}
+ for(const d of q.directions){
+   if(d===0)p.y--;else if(d===2)p.y++;else if(d===4)p.x--;else p.x++;
    if(p.x<0||p.x>=grid.width||p.y<0||p.y>=grid.height)
      throw new Error('Native relative path step outside decoded map');
    cells.push(grid.dataOffset+4*(p.y*grid.width+p.x));
- };
- leg(first);
- const second=bytes[i],vertical=(d:number)=>d===2||d===8;
- // The second byte must be immediately adjacent; zero bytes break
- // pairing, even though the next invocation skips them.
- if(valid(second)&&vertical(first)!==vertical(second)){leg(second);i++;}
- return {kind:'move',offset:cells[cells.length-1],direction,cells,cursor:i};
+ }
+ return {kind:'move',offset:cells[cells.length-1],direction:q.directions[q.directions.length-1],cells,cursor:q.cursor};
 }
-export function commitOriginalPathStep(pool:OriginalPathPool,slot:number,step:Extract<OriginalRawPathStep,{kind:'move'}>){
+export function commitOriginalPathStep(pool:OriginalPathPool,slot:number,step:{cursor:number}){
  const b=pool[slot];
  if(!b?.bytes||!Number.isInteger(step.cursor)||step.cursor<=b.cursor||step.cursor>=NATIVE_PATH_BYTES)
    throw new Error('Invalid native path cursor update');

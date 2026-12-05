@@ -5,7 +5,7 @@
 import type {PathDirection} from './CinematicPath.js';
 export interface ActorPointerBox{slot:number;x:number;y:number;width:number;height:number}
 export function originalPointerOrigin(n:number){return (n>>>0)>=0xffffffeb?0:n>>>0;}
-export function pickOriginalActor(boxes:readonly ActorPointerBox[],x:number,y:number){
+export function pickOriginalActor(boxes:Iterable<ActorPointerBox>,x:number,y:number){
  if(!Number.isSafeInteger(x)||!Number.isSafeInteger(y)||x<0||x>=320||y<0||y>=200)
    throw new Error('Pointer outside original 320x200 scene');
  for(const b of boxes){

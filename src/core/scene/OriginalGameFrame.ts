@@ -1,4 +1,5 @@
 import type {OriginalGameResources} from './OriginalGame.js';
+import {isOriginalFieldMarker,originalFieldMarkerCursor,originalFieldMarkerAnchor} from './OriginalFieldMarker.js';
 import type {MapwWorldState} from './MapwWorldRuntime.js';
 import {originalSpriteMode,blitOriginalSprite} from '../graphics/OriginalSpriteRaster.js';
 import {originalPanelIndex,originalStockMenuGlyphs} from '../battle/OriginalStockMenu.js';
@@ -8,10 +9,12 @@ import {originalHitGlyphs} from '../battle/OriginalHitNumbers.js';
 import {orderBattleVisualActors,originalBattleSpriteOrigin,type OriginalBattleVisualFrame} from '../battle/OriginalBattleView.js';
 import type {AnimationCursor,AnimationFrame} from './Animation.js';
 import type {IndexedMovieFrame} from '../graphics/MovieArchive.js';
-import {projectMoviePortrait,paintScreenText,projectActorCaption,blitActorCaption,type ScreenTextLayer} from '../graphics/ScreenText.js';
+import {projectMoviePortrait,paintIndexedScreenText,projectActorCaption,blitActorCaption,type ScreenTextLayer} from '../graphics/ScreenText.js';
 import {movieRgba} from '../graphics/MovieArchive.js';
 import type {OriginalScrollFrame} from '../graphics/OriginalIndexedScroll.js';
-import {blitIndexedFrame} from '../graphics/SpriteArchive.js';
+import {blitIndexedFrame,type NativeFieldDrawRejection} from '../graphics/SpriteArchive.js';
+import {originalFieldOffsetDiagnosticValues,paintOriginalFieldOffsetDiagnostic} from '../graphics/OriginalDiagnosticDigits.js';
+import {planOriginalDrawDiagnostic} from '../graphics/OriginalDrawDiagnostic.js';
 import {originalMapByteAnchor} from './SceneCatalog.js';
 import {composeScene} from './SceneGraphics.js';
 
@@ -20,15 +23,17 @@ import {composeScene} from './SceneGraphics.js';
 export function renderOriginalGameFrame(resources:OriginalGameResources,s:MapwWorldState,movie?:IndexedMovieFrame,layers:readonly ScreenTextLayer[]=[],fieldOverlays=true,scroll?:OriginalScrollFrame,movieDialogue?:DialogueInstruction){
   const entry=s.world.entry(s.entryId),map=resources.loadMap(entry);
   const palette=Uint8Array.from(s.chnaPalette?.current??map.tiles.palette6);
+  const screenTextPartial:string[]=[];
   const rgba=(indices:Uint8Array)=>{
-    const pixels=movieRgba(indices,palette);
-    if(layers.length){
-      if(!resources.chainFont)throw new Error('Original CHAIN.DSK required for screen text');
-      paintScreenText(pixels,palette,resources.chainFont,layers);
-    }
-    return pixels;
+    if(!layers.length)return movieRgba(indices,palette);
+    if(!resources.chainFont)throw new Error('Original CHAIN.DSK required for screen text');
+    // Never alter owned movie/scroll/map-image delta buffers.
+    const pixels=indices.slice();
+    const q=paintIndexedScreenText(pixels,palette,resources.chainFont,layers,resources.menuSprites,map.lookup);
+    screenTextPartial.push(...q.partial);
+    return movieRgba(pixels,palette);
   };
-  if(scroll)return {rgba:rgba(scroll.indices),mode:'scroll' as const,drawn:0,unprepared:0,unknownPixels:scroll.unknownIndices.length};
+  if(scroll)return {rgba:rgba(scroll.indices),screenTextPartial,mode:'scroll' as const,drawn:0,unprepared:0,unknownPixels:scroll.unknownIndices.length};
   if(movie){
     let indices=movie.indices;
     if(movieDialogue?.opcode===0x4f&&movieDialogue.portraitWords.length){
@@ -39,13 +44,13 @@ export function renderOriginalGameFrame(resources:OriginalGameResources,s:MapwWo
       blitOriginalSprite(indices,320,200,resources.frame(p.spriteId,p.frameIndex),p.x,p.y,
         {kind:'normal',flipX:p.flipX},map.lookup,palette);
     }
-    return {rgba:rgba(indices),mode:'movie' as const,drawn:0,unprepared:0};
+    return {rgba:rgba(indices),screenTextPartial,mode:'movie' as const,drawn:0,unprepared:0};
   }
   const p=s.chnaPresentation;
   if(p?.mapImageArchive!==undefined&&p.mapImageIndex!==undefined)
-    return {rgba:rgba(resources.loadMapImages(p.mapImageArchive).frame(p.mapImageIndex)),mode:'map-image' as const,drawn:0,unprepared:0};
+    return {rgba:rgba(resources.loadMapImages(p.mapImageArchive).frame(p.mapImageIndex)),screenTextPartial,mode:'map-image' as const,drawn:0,unprepared:0};
   const field=composeOriginalFieldFrame(resources,s,fieldOverlays);
-  return {rgba:rgba(field.indexed),mode:'map' as const,drawn:field.drawn,unprepared:field.unprepared,overlays:field.overlays};
+  return {rgba:rgba(field.indexed),screenTextPartial,mode:'map' as const,drawn:field.drawn,unprepared:field.unprepared,overlays:field.overlays,rejectedFrames:field.rejectedFrames};
 }
 
 /** Same indexed field compositor used by the host and the scroll
@@ -55,32 +60,55 @@ export function composeOriginalFieldFrame(resources:OriginalGameResources,s:Mapw
   const v={x:(s.chnaCamera?.x??0)*8,y:(s.chnaCamera?.y??0)*8,width:320,height:200};
   const actors:{slot:number;offset:number;frame:AnimationFrame;cursor?:AnimationCursor;renderFlags?:number}[]=[];let unprepared=0,overlays=0;
   for(const [slot,r] of entry.entities.records.entries()){
-    if(!r.field00||[3,8,9,10,11,13,14].includes(r.field08)||slot<5&&slot>=(s.chnaParty?.count??0)&&!(slot===4&&s.chnaTemporaryLead))continue;
-    const f=s.actors[slot]?.pose;
+    const marker=isOriginalFieldMarker(r);
+    if((!r.field00&&!marker)||[3,8,9,10,11,13,14].includes(r.field08)||slot<5&&slot>=(s.chnaParty?.count??0)&&!(slot===4&&s.chnaTemporaryLead))continue;
+    const markerCursor=marker&&!s.actors[slot]?.pose?originalFieldMarkerCursor(r,resources.animations):undefined;
+    const f=s.actors[slot]?.pose??markerCursor?.frame;
     if(!f){unprepared++;continue;}
-    actors.push({slot,offset:entry.entities.prefixValues[slot],frame:f,cursor:s.actors[slot]?.cursor,renderFlags:s.actors[slot]?.renderFlags});
+    actors.push({slot,offset:entry.entities.prefixValues[slot],frame:f,cursor:s.actors[slot]?.cursor??markerCursor,renderFlags:s.actors[slot]?.renderFlags});
   }
   if(s.leader&&s.chnaLead&&!s.chnaLeadHidden&&!s.chnaTemporaryLead)
     actors.push({slot:-1,offset:s.leader.offset,frame:s.chnaLead.frame,cursor:s.chnaLead.cursor});
   actors.sort((a,b)=>a.offset-b.offset||a.slot-b.slot);
   const palette=Uint8Array.from(s.chnaPalette?.current??map.tiles.palette6);
+  const rejectedFrames:({slot:number;spriteId:number;frameIndex:number;numericDiagnostic:boolean;diagnostic:ReturnType<typeof planOriginalDrawDiagnostic>}&NativeFieldDrawRejection)[]=[];
+  const reject=(pixels:Uint8Array,slot:number,spriteId:number,frameIndex:number,q:NativeFieldDrawRejection)=>{
+    const r=entry.entities.records[slot],numericDiagnostic=q.entry===0x21541&&slot>=5&&!!r;
+    if(numericDiagnostic)paintOriginalFieldOffsetDiagnostic(pixels,resources.diagnosticDigits,originalFieldOffsetDiagnosticValues(r.field00,r.field16,slot));
+    const diagnostic=planOriginalDrawDiagnostic(resources.drawDiagnostic,q.entry);
+    rejectedFrames.push({slot,spriteId,frameIndex,...q,numericDiagnostic,diagnostic});
+  };
+  let drawn=0;
   const indexed=composeScene(map,v,pixels=>{
     for(const a of actors){
-      const p=originalMapByteAnchor(map.grid,a.offset),f=a.frame;
-      if(a.renderFlags){
+      const marker=a.slot>=5&&isOriginalFieldMarker(entry.entities.records[a.slot]);
+      const p=(marker?originalFieldMarkerAnchor:originalMapByteAnchor)(map.grid,a.offset),f=a.frame;
+      const image=resources.fieldSprite(f.spriteId,f.frameIndex);
+      if(image.kind==='rejected'){
+        reject(pixels,a.slot,f.spriteId,f.frameIndex,image);
+      }else if(a.renderFlags){
         const screenX=p.pixelX-v.x,screenY=p.pixelY-v.y;
         const mode=originalSpriteMode({screenX,screenY,footprintWidth:f.footprintWidth,frameWord:f.frameWord,renderFlags:a.renderFlags},map.grid,{x:v.x/8,y:v.y/8});
-        const q=blitOriginalSprite(pixels,v.width,v.height,resources.frame(f.spriteId,f.frameIndex),
+        const q=blitOriginalSprite(pixels,v.width,v.height,image.frame,
           screenX+f.offsetX-(f.frameWord&0x800?128:0),screenY+f.offsetY-(f.frameWord&0x1000?128:0),
           mode,map.lookup,palette,s.chnaTint??resources.initialBattleTint);
         if(q.partial)throw new Error(q.partial);
-      }else blitIndexedFrame(pixels,v.width,v.height,resources.frame(f.spriteId,f.frameIndex),
-        p.pixelX+f.offsetX-v.x,p.pixelY+f.offsetY-v.y,
-        map.lookup.length>=256?map.lookup.subarray(0,256):undefined,f.flipX);
+        drawn++;
+      }else{
+        blitIndexedFrame(pixels,v.width,v.height,image.frame,
+          p.pixelX+f.offsetX-v.x,p.pixelY+f.offsetY-v.y,
+          map.lookup.length>=256?map.lookup.subarray(0,256):undefined,f.flipX);
+        drawn++;
+      }
       // Original 13670 renders trailing FE records after the base
       // sprite, with independent offsets from the same screen base.
       if(fieldOverlays&&a.cursor)for(const o of resources.animations.fieldOverlays(a.cursor)){
-        blitIndexedFrame(pixels,v.width,v.height,resources.frame(f.spriteId,o.frameIndex),
+        const overlay=resources.fieldSprite(f.spriteId,o.frameIndex);
+        if(overlay.kind==='rejected'){
+          reject(pixels,a.slot,f.spriteId,o.frameIndex,overlay);
+          continue;
+        }
+        blitIndexedFrame(pixels,v.width,v.height,overlay.frame,
           p.pixelX+o.offsetX-v.x,p.pixelY+o.offsetY-v.y,
           map.lookup.length>=256?map.lookup.subarray(0,256):undefined,o.flipX);
         overlays++;
@@ -94,7 +122,7 @@ export function composeOriginalFieldFrame(resources:OriginalGameResources,s:Mapw
       }
     }
   });
-  return {indexed,drawn:actors.length,unprepared,overlays};
+  return {indexed,drawn,unprepared,overlays,rejectedFrames};
 }
 
 /** Draw a committed/staged visual snapshot, not exploration poses
@@ -176,10 +204,11 @@ export function renderOriginalBattleFrame(resources:OriginalGameResources,s:Mapw
   }
   // 350B4 draws the target corner sprites after the menu pass.
   for(const g of view.targetMarkers??[])if(menuGlyph(indexed,g))targetGlyphs++;
-  const rgba=movieRgba(indexed,palette);
   if(layers.length){
     if(!resources.chainFont)throw new Error('Original battle screen text CHAIN.DSK missing');
-    paintScreenText(rgba,palette,resources.chainFont,layers);
+    const q=paintIndexedScreenText(indexed,palette,resources.chainFont,layers,menu,map.lookup);
+    for(const reason of q.partial)missing(reason);
   }
+  const rgba=movieRgba(indexed,palette);
   return {rgba,mode:'battle' as const,drawn:view.actors.length,unprepared:0,rasterModes,mappedPixels,hitGlyphs,barGlyphs,statusGlyphs,commandGlyphs,stockGlyphs,stockNames,targetGlyphs,rowPhaseAfter:rowPhase,partial};
 }

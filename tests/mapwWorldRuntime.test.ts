@@ -1,3 +1,4 @@
+import {originalFieldMarkerAnchor} from '../src/core/scene/OriginalFieldMarker.js';
 import {seedNativeEffect,type BattleStatusEffect} from '../src/core/battle/BattleEffectPool.js';
 import {stageOriginalInterludeFrame} from '../src/core/scene/OriginalInterludeFrame.js';
 import {originalCombatSlots} from '../src/core/battle/OriginalCombatSlots.js';
@@ -475,6 +476,20 @@ describe('Shared CHNA scene transaction',()=>{
    expect(()=>bad.finish()).toThrow();
    expect(s.pendingScript?.reference).toBe(0);
  });
+ it('continues a native unrecognized automatic audio request without creating a playable sample',()=>{
+   const {rt,s}=setup([1]);s.pendingScript={scene:4,slot:5,reference:0,cause:'instruction'};
+   const audioRt=new MapwWorldRuntime(rt.vm,{loadGrid:()=>grid,animations:animation(),validateFrame:()=>{},
+     sampleInfo:()=>{throw new Error('Strict PCM must not be requested');},
+     automaticSampleRequestInfo:id=>{
+       if(id!==7)throw new Error('Unknown test sample');
+       return {kind:'native-unrecognized',archiveBytes:4776};
+     }});
+   const vm=new ChnaWorldSession(audioRt,s,script78([0x49,7,1,0x0b,42,1,0x4040]),createScriptState(),{presentation:{frameDelay:25}});
+   expect(vm.run().kind).toBe('end');
+   expect(vm.events.filter(e=>e.kind==='presentation-request')).toEqual([{kind:'presentation-request',opcode:0x49,words:[7,1],service:'sample-play'}]);
+   const done=vm.finish();expect(done.world.kind).toBe('advanced');expect(done.script?.flags).toEqual([42]);
+   expect(s.globals.flags).toEqual([]);
+ });
  it('uses native CHNA type update without MAPW type-change animation, then shares explicit GF cursor',()=>{
    const {s,vm}=session([1,2,0x1c,65535,2,0x56,7,0x0b,42,1,0x4040]);
    expect(vm.run().kind).toBe('end');
@@ -485,6 +500,30 @@ describe('Shared CHNA scene transaction',()=>{
    const done=vm.finish();expect(done.world.kind).toBe('advanced');
    expect(done.world.state.globals.flags).toEqual([42]);expect(done.world.state.actors[5].cursor?.steps).toBe(3);
    expect(()=>vm.finish()).toThrow();
+ });
+ it('consumes native CHNA live field26 as a no-op without changing actor or path state',()=>{
+   const {rt,s}=session([0x4040]);
+   const header=s.world.entry(s.entryId).headerOffset;
+   s.world.editHeader(header).records[6].field00=7;
+   for(const [selector,slots] of [[7,[5]],[0x8007,[5,6]]] as const){
+     const q=rt.chnaCommand(s,5,0x15,[0x8000,26,selector,4]);
+     expect(q.kind).toBe('advanced');
+     expect(q.state.world.entry(s.entryId).entities).toEqual(s.world.entry(s.entryId).entities);
+     expect(q.state.actors).toEqual(s.actors);
+     expect(q.state.pathPool).toEqual(s.pathPool);
+     expect(q.events).toEqual([{kind:'edit',header,slots,field:26,value:4,nativeNoop:true}]);
+   }
+   expect(rt.chnaCommand(s,5,0x15,[2,26,7,4]).kind).toBe('blocked');
+   expect(rt.chnaCommand(s,5,0x15,[0x8000,0x401a,7,4]).kind).toBe('blocked');
+   expect(rt.chnaCommand(s,5,0x15,[0x8000,24,7,4]).kind).toBe('blocked');
+ });
+ it('continues original CHNA after an ignored live field26 operand',()=>{
+   const {s,vm}=session([0x15,0x8000,26,0x8007,4,0x0b,42,1,0x4040]);
+   expect(vm.run().kind).toBe('end');
+   expect(vm.events[0]).toEqual({kind:'edit',header:s.world.entry(s.entryId).headerOffset,slots:[5],field:26,value:4,nativeNoop:true});
+   const done=vm.finish().world;
+   expect(done.kind).toBe('advanced');expect(done.state.globals.flags).toEqual([42]);
+   expect(record(done.state)).toEqual(record(s));
  });
  it('shares explicit slot reference edit and original remote packed transfer, retaining destination anchor',()=>{
    const {s,vm}=session([0x0a,0x8005,77,0x15,2,0x800b,7,9,0x17,0,7,2,7,0x4040]);
@@ -1097,6 +1136,59 @@ describe('Native CHNA five-slot party and presentation services',()=>{
    expect(record(q.state,0).field08).toBe(17);expect(record(q.state,5).field08).toBe(3);
    expect(offset(q.state,0)).toBe(offset(s,5));expect(record(s,5).field08).toBe(0);expect(s.chnaParty).toBe(undefined);
  });
+ it('temporarily aliases a recruited live follower to rename its hidden original record',()=>{
+   const {rt,s}=fixture([0x4040]);
+   const seed=rt.seedChna(s,player,undefined,0,{party:party()});
+   const recruited=rt.chnaCommand(seed,5,0x43,[7,1]);
+   expect(recruited.kind).toBe('advanced');
+   const original=recruited.state,roster=structuredClone(original.chnaParty);
+   // A second hidden resident may still carry the original ID, just
+   // as in the native CHNA12/3562 sequence.
+   original.world.editHeader(original.world.entry(original.entryId).headerOffset).records[6].field00=7;
+   original.world.editHeader(original.world.entry(original.entryId).headerOffset).records[6].field08=3;
+   const a=rt.chnaCommand(original,5,0x15,[0x8000,0,7,99]);
+   expect(a.kind).toBe('advanced');expect(rt.hasFollowerIdentityAlias(a.state)).toBe(true);
+   expect(record(a.state,0).field00).toBe(99);expect(record(a.state,5).field00).toBe(7);
+   expect(a.state.chnaParty).toEqual(roster);expect(a.state.actors).toEqual(original.actors);
+   expect(rt.chnaFrame(a.state,false).kind).toBe('blocked');
+   expect(rt.completeChna(a.state,1).kind).toBe('blocked');
+   expect(rt.chnaCommand(a.state,5,0x15,[0x8000,0,99,98]).kind).toBe('blocked');
+   expect(rt.chnaCommand(a.state,5,0x1c,[7,1]).kind).toBe('blocked');
+   const b=rt.chnaCommand(a.state,5,0x15,[0x8000,0,7,337]);
+   expect(b.kind).toBe('advanced');expect(record(b.state,5).field00).toBe(337);
+   expect(record(b.state,6).field00).toBe(7);
+   const c=rt.chnaCommand(b.state,5,0x15,[0x8000,0,99,7]);
+   expect(c.kind).toBe('advanced');expect(rt.hasFollowerIdentityAlias(c.state)).toBe(false);
+   expect(c.state.chnaParty).toEqual(roster);expect(c.state.actors).toEqual(original.actors);
+   expect(c.state.pathPool).toEqual(original.pathPool);expect(offset(c.state,0)).toBe(offset(original,0));
+   expect(record(original,0).field00).toBe(7);expect(record(original,5).field00).toBe(7);
+   expect(rt.completeChna(c.state,1).kind).toBe('advanced');
+ });
+ it('blocks a live follower alias at the next non-identity CHNA instruction',()=>{
+   const {s,vm}=fixture([0x43,7,1,0x15,0x8000,0,7,99,0x4040]);
+   const e=vm.run();expect(e.kind).toBe('stopped');if(e.kind!=='stopped')throw Error();
+   expect(e.reason.includes('temporary follower identity alias')).toBe(true);
+   expect(s.chnaParty).toBe(undefined);expect(record(s,5).field08).toBe(0);
+   expect(()=>vm.finish()).toThrow();
+ });
+ it('commits the contiguous original alias/rename/restore sequence through CHNA',()=>{
+   const {vm}=fixture([0x43,7,1,0x15,0x8000,0,7,99,0x15,0x8000,0,7,337,
+     0x15,0x8000,0,99,7,0x4040]);
+   expect(vm.run().kind).toBe('end');const q=vm.finish().world;
+   expect(q.kind).toBe('advanced');expect(record(q.state,0).field00).toBe(7);
+   expect(record(q.state,5).field00).toBe(337);expect(record(q.state,5).field08).toBe(3);
+   expect(q.state.chnaParty?.slots[0].id).toBe(7);expect(q.state.chnaParty?.slots[0].hp).toBe(23);
+ });
+ it('keeps multiple live aliases through the original chained GF preparation and recruitment',()=>{
+   const {vm}=fixture([0x43,7,1,0x15,0x8000,0,7,99,0x15,0x8000,0,7,9,
+     0x15,0x8000,16,9,1,0x43,9,1,0x15,0x8000,0,9,98,
+     0x15,0x8000,0,9,337,0x15,0x8000,0,99,7,0x15,0x8000,0,98,9,0x4040]);
+   expect(vm.run().kind).toBe('end');const q=vm.finish().world;
+   expect(q.kind).toBe('advanced');expect(q.state.chnaParty?.count).toBe(2);
+   expect(q.state.chnaParty?.slots.slice(0,2).map(x=>x.id)).toEqual([7,9]);
+   expect([record(q.state,0).field00,record(q.state,1).field00,record(q.state,5).field00]).toEqual([7,9,337]);
+   expect(q.state.chnaParty?.slots.slice(0,2).map(x=>x.hp)).toEqual([23,23]);
+ });
  it('recruits an arrived map actor without copying or releasing its source terminator lease',()=>{
    const {rt,s}=fixture([0x4040]),seed=rt.seedChna(s,player,undefined,0,{party:party()});
    const search=rt.chnaCommand(seed,5,0x52,[7,pos(5,2),0]);
@@ -1420,6 +1512,16 @@ describe('Native CHNA five-slot party and presentation services',()=>{
     expect(f.vm.worldDraft.world.entry(4).entities.records[0].field08).toBe(2);
     b.enableNativeFrames();expect(b.nativeFrameSnapshot!.actors.find(x=>x.slot===a.slot)?.type).toBe(2);
     b.advance(1);expect(b.nativeFrameSnapshot!.actors.find(x=>x.slot===a.slot)?.type).toBe(2);
+ });
+ it('binds a script-presented type0 follower to its actual physical battle slot without rewriting the map',()=>{
+    const f=combatFixture([0x15,0x8000,0x8008,9,0,0x1f,77,1,0x46,0x48,0x4040],false,undefined,true);
+    expect(f.vm.run().kind).toBe('battle');
+    const b=f.vm.beginBattle({...combatResources(),partyBattleAnimations:new Map([[1,1],[9,1]])});
+    const a=b.snapshot.party.find(x=>x.sourceSlot===0)!;
+    expect(a.active).toBe(true);expect(a.entityId).toBe(9);expect(a.entityType).toBe(0);
+    expect(f.vm.worldDraft.world.entry(4).entities.records[0].field08).toBe(0);
+    b.enableNativeFrames();expect(b.nativeFrameSnapshot!.actors.find(x=>x.slot===a.slot)?.type).toBe(0);
+    b.advance(1);expect(b.nativeFrameSnapshot!.actors.find(x=>x.slot===a.slot)?.type).toBe(0);
  });
  it('keeps a hidden resident follower in its numeric slot but outside native battle actors and victory growth',()=>{
    const f=combatFixture([0x15,0x8000,0x8008,9,3,0x1f,77,1,0x46,0x48,0x4040],
@@ -1762,7 +1864,32 @@ describe('Native CHNA five-slot party and presentation services',()=>{
     expect(()=>cmd(d,0x52,[8,65535,0])).toThrow();
     expect(record(d.state,5)).toEqual(record(base.state,5));expect(record(s,6).field08).toBe(3);
   });
- it('stages 5C GF and MAPW together, synchronizes live registers and rejects inconsistent banks',()=>{
+   it('keeps preserved result actors in their existing map bank through CHNA path and wide type writes',()=>{
+    const {rt,s}=setup([3,pos(9,9),0,7,1],grid,{offset:pos(2,2),width:1,height:1},{viewportX:0,randomCursor:5052});
+    const r=s.world.editHeader(132).records[6];r.field09=3;r.field12=1;r.field08=16;
+    const base=rt.battleMapSweep(rt.beginBattleMapActors(s,[4,5],4)!,5052).draft;
+    const before=rt.battleMapOverlays(base);
+    expect(before[0].actor.pathSlot).toBe(0);
+    const cmd=(d:typeof base,op:number,args:number[])=>rt.battleInterludeMapCommand(d,[4,5],op,args,6).draft;
+    expect(()=>rt.battleInterludeMapCommand(base,[4,5],0x52,[8,pos(9,7),0])).toThrow();
+    expect(()=>rt.battleInterludeMapCommand(base,[4,5],0x52,[8,pos(9,7),0],5)).toThrow();
+    expect(()=>rt.battleInterludeMapCommand(base,[4,5,6],0x52,[8,pos(9,7),0],6)).toThrow();
+    let d=cmd(base,0x52,[8,pos(9,7),0]);
+    expect(record(d.state,6).field12).toBe(0);
+    expect(d.slots).toEqual([6]);expect(d.ticks).toBe(base.ticks);
+    for(let i=0;i<10&&!rt.battleInterludeMapPathReached(d,[4,5],8,6);i++)d=cmd(d,0x53,[8]);
+    expect(rt.battleInterludeMapPathReached(d,[4,5],8,6)).toBe(true);
+    expect(offset(d.state,6)).toBe(pos(9,7));
+    d=cmd(d,0x15,[0x8000,0x8008,8,0x0303]);
+    expect(battleMapLiveType(d,6)).toBe(0x0303);
+    expect(record(d.state,6).field08).toBe(16);
+    expect(rt.battleMapOverlays(d)[0].record.field08).toBe(3);
+    expect(rt.battleMapOverlays(d)[0].position).toBe(pos(9,7));
+    expect(rt.battleMapOverlays(base)).toEqual(before);
+    expect(record(s,6).field08).toBe(16);
+    expect(record(s,6).field12).toBe(1);
+  });
+it('stages 5C GF and MAPW together, synchronizes live registers and rejects inconsistent banks',()=>{
    const {vm}=combatFixture([0x1f,77,1,0x46,0x48,0x4040],false,undefined,false,false,3,1,[14,99,1,22,0,12,1]);
    vm.run();const resources={...combatResources(),partyBattleAnimations:new Map([[1,1]])};
    const battle=vm.beginBattle(resources);battle.enableNativeFrames();
@@ -2051,6 +2178,59 @@ describe('Shared field owner primitives',()=>{
   expect(m.advanceWorldFrame()).toEqual({kind:'wait',ticks:1});expect(m.screenText.length).toBe(0);
   expect(m.advance().kind).toBe('end');
  });
+ it('exposes a proven raw search result instead of inventing a walked path',()=>{
+   const g={width:160,height:30,dataOffset:16,cells:new Uint32Array(4800)};
+   const {rt,s}=setup([1],g);
+   const res=(rt as unknown as {res:{projectProvenScratchFailure?:boolean}}).res;
+   s.lookupScratch={position:0,target:0,screenX:0,offsetX:0,direction:0,previousDirection:0,animation:0,screenY:0,footprint:0,type:0,occupancy:0,behavior:0,behaviorPc:0,pathDescriptor:0,animationCursor:0,flags:0};
+   expect(rt.chnaCommand(s,5,0x52,[600,14076,0]).kind).toBe('blocked');
+   res.projectProvenScratchFailure=true;
+   const q=rt.chnaCommand(s,5,0x52,[600,14076,0]);
+   expect(q.kind).toBe('advanced');expect(q.state.lookupScratch?.position).toBe(14076);
+   const event=q.events.find(e=>e.kind==='path-search');
+   if(!event||event.kind!=='path-search')throw Error('missing path result');
+   expect(event.found).toBe(false);expect(event.attempts).toBe(null);expect(event.proof?.kind).toBe('raw-target-unreachable');
+   expect(q.events.some(e=>e.kind==='move')).toBe(false);
+   expect(q.events.some(e=>e.kind==='place'&&e.reason==='search-failed')).toBe(true);
+   expect(s.lookupScratch.position).toBe(0);
+ });
+ it('stops reading frame extents after the first native pointer hit',()=>{
+   const {rt,state}=seeded([1]);
+   const p=rt.prepare(rt.prepare(state,5).state,6).state;
+   // Model a later native frame read that is outside the supplied archive.
+   p.actors[6].pose!.spriteId=999;
+   const res=(rt as unknown as {res:{frameSize:(f:{spriteId:number})=>{width:number;height:number}}}).res;
+   const reads:number[]=[];
+   res.frameSize=f=>{reads.push(f.spriteId);if(f.spriteId===999)throw Error('later frame extent unavailable');return {width:24,height:32};};
+   expect(rt.pointerTarget(p,10,10)?.slot).toBe(5);
+   expect(reads).toEqual([11]);reads.length=0;
+   expect(rt.playerInteract(p,10,10).kind).toBe('script');
+   expect(reads).toEqual([11]);reads.length=0;
+   expect(()=>rt.pointerTarget(p,300,190)).toThrow('later frame extent unavailable');
+   expect(reads).toEqual([11,999]);
+ });
+ it('accepts native raw pointer WORD extents independently of the drawing limit',()=>{
+   const {rt,state}=seeded([1]);
+   const p=rt.prepare(state,5).state;
+   const res=(rt as unknown as {res:{frameSize:()=>{width:number;height:number}}}).res;
+   res.frameSize=()=>({width:65535,height:65535});
+   expect(rt.pointerTarget(p,319,199)?.slot).toBe(5);
+   res.frameSize=()=>({width:0,height:0});
+   expect(rt.pointerTarget(p,10,10)?.slot).toBe(5);
+   res.frameSize=()=>({width:65536,height:1});
+   expect(()=>rt.pointerTarget(p,10,10)).toThrow('Invalid original pointer frame extent');
+ });
+ it('retains an unaligned actor byte anchor in pointer selection and contact',()=>{
+   const {rt,state}=seeded([1]),e=state.world.editHeader(132);
+   e.prefixValues[5]=pos(5,2)+3;e.records[5].field08=5;e.records[5].field14=0x8000;
+   const p=rt.prepare(state,5).state;
+   // 5 tiles + 3 bytes -> 46px, not 40px; pointer tolerance starts at 36.
+   expect(rt.pointerTarget(p,35,16)).toBe(undefined);
+   expect(rt.pointerTarget(p,36,16)?.slot).toBe(5);
+   const q=rt.playerInteract(p,36,16);
+   expect(q.kind).toBe('script');expect(q.state.pendingScript?.slot).toBe(5);
+   expect(q.state.world.entry(q.state.entryId).entities.prefixValues[5]).toBe(pos(5,2)+3);
+ });
  it('uses a live pointer slot and low15 conversation word, then restores actor facing after @@',()=>{
   const {rt,state}=seeded([1]);
   const r=state.world.editHeader(132).records[5];r.field14=0x8000;r.field10=6;
@@ -2064,6 +2244,43 @@ describe('Shared field owner primitives',()=>{
   expect(q.state.leader?.offset).toBe(p.leader?.offset);expect(p.pendingScript).toBe(undefined);
   expect(q.state.interactionFacing?.direction).toBe(6);
   expect(rt.playerInteract(q.state,10,10).kind).toBe('blocked');
+  const m=new ChnaWorldSession(rt,q.state,script78([0x0a,77,0x4040]),createScriptState());
+  expect(m.run().kind).toBe('end');const result=m.finish().world;
+  expect(result.kind).toBe('advanced');expect(record(result.state).field14).toBe(77);
+  expect(record(result.state).field10).toBe(6);expect(result.state.interactionFacing).toBe(undefined);
+  expect(record(p).field14).toBe(0x8000);
+ });
+ it('projects an off-grid static marker using native unsigned DIV without relaxing map-cell bounds',()=>{
+  const g:TileGrid={width:40,height:25,dataOffset:16,cells:new Uint32Array(1000)};
+  expect(originalFieldMarkerAnchor(g,6656)).toEqual({byteX:80,y:41,pixelX:160,pixelY:328});
+  expect(()=>originalMapByteAnchor(g,6656)).toThrow();
+  expect(()=>originalFieldMarkerAnchor(g,15)).toThrow();
+ });
+ it('projects an anonymous static high-bit field marker and hides only the clicked physical slot',()=>{
+  const {rt,s}=setup([1],grid,{offset:pos(2,2),width:1,height:1},{viewportX:0,randomCursor:5052},undefined,catalog(),animation(true));
+  const state=rt.seedChna(s,player,{x:0,y:0},0,{party,packedSweeps:true,controls:{control:4},elapsedSubtick:0,worldSubtick:0});
+  const e=state.world.editHeader(132),r=e.records[5];
+  Object.assign(r,{field00:0,field08:7,field12:0,field14:0x8000,field16:2,field18:0,field06:0});
+  expect(state.actors[5].pose).toBe(undefined);
+  expect(rt.pointerTarget(state,10,10)).toEqual({slot:5,id:0,type:7,reference:0});
+  expect(state.actors[5].pose).toBe(undefined);
+  const q=rt.playerInteract(state,10,10);
+  expect(q.kind).toBe('script');expect(q.state.pendingScript).toEqual({scene:4,slot:5,reference:0,cause:'interaction'});
+  const m=new ChnaWorldSession(rt,q.state,script78([1,3,0x4040]),createScriptState());
+  expect(m.run().kind).toBe('end');
+  const result=m.finish().world;expect(result.kind).toBe('advanced');
+  expect(record(result.state).field08).toBe(3);
+  expect(record(state).field08).toBe(7);expect(record(result.state,6)).toEqual(record(state,6));
+  expect(rt.pointerTarget(result.state,10,10)).toBe(undefined);
+ });
+ it('opens ordinary type1 pointer conversations through the same native facing and script owner',()=>{
+  const {rt,state}=seeded([1]);
+  const r=state.world.editHeader(132).records[5];r.field08=1;r.field14=0x8000;r.field10=6;
+  const p=rt.prepare(state,5).state;
+  expect(rt.pointerTarget(p,10,10)).toEqual({slot:5,id:7,type:1,reference:0});
+  const q=rt.playerInteract(p,10,10);
+  expect(q.kind).toBe('script');expect(q.state.pendingScript).toEqual({scene:4,slot:5,reference:0,cause:'interaction'});
+  expect(q.state.leader?.offset).toBe(p.leader?.offset);expect(q.state.interactionFacing?.direction).toBe(6);
   const m=new ChnaWorldSession(rt,q.state,script78([0x0a,77,0x4040]),createScriptState());
   expect(m.run().kind).toBe('end');const result=m.finish().world;
   expect(result.kind).toBe('advanced');expect(record(result.state).field14).toBe(77);
@@ -2372,6 +2589,19 @@ describe('Native live position edit with shared path descriptors',()=>{
    const stop=rt.chnaCommand(bad,5,0x15,[0x8000,65535,7,pos(9,2),0]);
    expect(stop.kind).toBe('blocked');expect(stop.state).toBe(bad);
    expect(stop.events).toEqual([]);
+ });
+ it('allows hidden native live-edit staging across the row edge within allocation only',()=>{
+   const {rt,s}=setup([1]);
+   const r=s.world.editHeader(132).records[5];r.field08=3;r.field16=0;r.field06=0x0401;
+   const q=rt.chnaCommand(s,5,0x15,[0x8000,65535,7,pos(8,2),0]);
+   expect(q.kind).toBe('advanced');expect(offset(q.state)).toBe(pos(8,2));
+   expect(record(q.state).field08).toBe(3);expect(record(q.state).field06).toBe(0x0401);
+   expect(offset(s)).not.toBe(pos(8,2));
+   const bad=rt.chnaCommand(q.state,5,0x15,[0x8000,65535,7,pos(9,grid.height-1),0]);
+   expect(bad.kind).toBe('blocked');expect(bad.state).toBe(q.state);
+   const active=q.state.world.fork();active.editHeader(132).records[5].field08=0;
+   const activeState={...q.state,world:active};
+   expect(rt.chnaCommand(activeState,5,0x15,[0x8000,65535,7,pos(8,2),0]).kind).toBe('blocked');
  });
  it('stores F6 globally, F5 only in the owning live frame, without changing packed records or inputs',()=>{
    const b=new Uint8Array(1800),v=new DataView(b.buffer);

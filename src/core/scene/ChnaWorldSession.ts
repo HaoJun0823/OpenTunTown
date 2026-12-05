@@ -1,6 +1,6 @@
 import {originalMapLoadRenderControl} from './ChnaPalette.js';
 import {OriginalIndexedScroll,type OriginalScrollFrame} from '../graphics/OriginalIndexedScroll.js';
-import {projectMoviePortrait,projectScreenText,type ScreenTextLayer,type ScreenTextStyle} from '../graphics/ScreenText.js';
+import {projectMoviePortrait,projectScreenText,validMovieDialogueAnchor,type ScreenTextLayer,type ScreenTextStyle} from '../graphics/ScreenText.js';
 import type {MapImageArchive} from '../graphics/MapImageArchive.js';
 import {MovieArchive,type IndexedMovieFrame} from '../graphics/MovieArchive.js';
 import {ChnaBattleSession,type SharedBattleResources,type OrdinaryVictoryPlan,type OrdinaryDefeatPlan} from './ChnaBattleSession.js';
@@ -42,9 +42,12 @@ export class ChnaWorldSession{
     const sync=(s:ScriptState,rng?:number):MapwWorldState=>({...this.staged,
       globals:{...this.staged.globals,flags:s.flags.slice(),variables:s.variables.slice()},
       ...(rng===undefined?{}:{randomCursor:rng})});
+    let followerAliasPending=runtime.hasFollowerIdentityAlias(this.staged);
     const accept=(q:MapwWorldResult)=>{
       if(q.kind==='blocked')throw new Error(q.reason);
       this.staged=q.state;this.history.push(...q.events);
+      if(followerAliasPending||q.events.some(e=>e.kind==='edit'&&(e.field&0x7fff)===0))
+        followerAliasPending=runtime.hasFollowerIdentityAlias(this.staged);
     };
     const requireRestored=()=>{
       if(this.combatPhase)throw new Error('Original battle restoration must finish before world services');
@@ -66,6 +69,10 @@ export class ChnaWorldSession{
       this.invalidateScroll();this.movie=undefined;this.movieImage=structuredClone(frame);this.screenLayers=[];
     };
     const service:ChnaWorldService={
+      beforeInstruction:i=>{
+        if(followerAliasPending&&!(i.kind==='command'&&runtime.canContinueFollowerIdentityAlias(this.staged,i.opcode,i.operands)))
+          throw new Error('Original temporary follower identity alias must be restored before leaving the identity/recruitment transaction');
+      },
       chapterChanged:()=>{this.staged={...this.staged,chnaCaptions:undefined};},
       ...(seed.screenTextStyle?{
         setActorCaption:(selector,caption,s,rng)=>{
@@ -112,8 +119,7 @@ export class ChnaWorldSession{
       }:{}),
       ...(seed.loadMovie?{
         movieDialogue:i=>{
-          if(!this.movieImage||!i.screenPosition||i.screenPosition.x>=320||i.screenPosition.y>=200||
-             i.width<1||i.width>40||i.lines<1||i.lines>12)return false;
+          if(!this.movieImage||!validMovieDialogueAnchor(i))return false;
           if(i.portraitWords.length){
             if(!seed.validateMoviePortrait)return false;
             const portrait=projectMoviePortrait(i);

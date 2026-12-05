@@ -1,0 +1,352 @@
+{
+  "batch": 214,
+  "baselineBatch": 213,
+  "scope": "Natural material pickups and PDA development; actual ORC57 victory and task158 commit.",
+  "coreTests": {
+    "passed": 1066,
+    "failed": 0,
+    "mode": "offline node core adapter",
+    "compile": true
+  },
+  "coordinatorTests": {
+    "passed": 26,
+    "failed": 0
+  },
+  "architecture": {
+    "scope": "Static module dependency directions, not full semantic generality or DOM-global proof",
+    "counts": {
+      "compat": 64,
+      "core": 136,
+      "frontend": 12
+    },
+    "imports": 1226,
+    "edges": {
+      "compat -> core": 414,
+      "compat -> compat": 146,
+      "core -> core": 550,
+      "frontend -> core": 88,
+      "frontend -> frontend": 9,
+      "frontend -> compat": 18,
+      "frontend -> external": 1
+    },
+    "violations": []
+  },
+  "formalToolchain": {
+    "typecheck": {
+      "returnCode": 2,
+      "logTail": "\n> opentuntown@0.0.0 typecheck\n> tsc --noEmit\n\nerror TS2688: Cannot find type definition file for 'vite/client'.\n  The file is in the program because:\n    Entry point of type library 'vite/client' specified in compilerOptions\n"
+    },
+    "vitest": {
+      "returnCode": 127,
+      "logTail": "\n> opentuntown@0.0.0 test\n> vitest run\n\nsh: 1: vitest: Permission denied\n"
+    },
+    "build": {
+      "returnCode": 2,
+      "logTail": "\n> opentuntown@0.0.0 build\n> tsc --noEmit && vite build\n\nerror TS2688: Cannot find type definition file for 'vite/client'.\n  The file is in the program because:\n    Entry point of type library 'vite/client' specified in compilerOptions\n"
+    }
+  },
+  "browser": {
+    "scope": "Current player imported real late checkpoint; actual UI save, canvas, mobile and zero external requests. Not DOS differential.",
+    "scene": 364,
+    "records": [
+      158
+    ],
+    "canvasSha256": "e25e8c663bc5c825d87cd9db38216f0c61ec90f34db1015ce9758d13c0f245f5",
+    "checkpoint": true,
+    "pageErrors": [],
+    "networkRequests": [],
+    "mobileNoHorizontalOverflow": true
+  },
+  "markerBrowser": {
+    "status": "partial/unverified",
+    "returnCode": 1,
+    "initialFailure": "Scene137 out-of-grid marker anchor6656 blocked initial render.",
+    "anchorFix": "Original 1C6C2..1C6F6 unsigned DIV coordinate projection, no cell dereference; static marker only.",
+    "afterFix": "Pre-pickup checkpoint imported and canvas displayed; actual click at60,52 made save disabled, but separate UI probe did not complete its expected Continue-button sequence. Pickup through browser not claimed.",
+    "logTail": "Element ordering requires an owning element collection.\ncanvas bounds {'x': 71, 'y': 0.25, 'width': 958, 'height': 598.75}\nafter click False 已读取进度 · 当前已暂停。点击继续游戏恢复时钟。\nTraceback (most recent call last):\n  File \u001b[35m\"/mnt/data/batch214-logs/verify-marker-browser.local.py\"\u001b[0m, line \u001b[35m35\u001b[0m, in \u001b[35m<module>\u001b[0m\n    \u001b[31mexpect(button).to_be_visible\u001b[0m\u001b[1;31m(timeout=5000)\u001b[0m\n    \u001b[31m~~~~~~~~~~~~~~~~~~~~~~~~~~~~\u001b[0m\u001b[1;31m^^^^^^^^^^^^^^\u001b[0m\n  File \u001b[35m\"/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py\"\u001b[0m, line \u001b[35m20529\u001b[0m, in \u001b[35mto_be_visible\u001b[0m\n    \u001b[31mself._sync\u001b[0m\u001b[1;31m(self._impl_obj.to_be_visible(visible=visible, timeout=timeout))\u001b[0m\n    \u001b[31m~~~~~~~~~~\u001b[0m\u001b[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\u001b[0m\n  File \u001b[35m\"/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py\"\u001b[0m, line \u001b[35m115\u001b[0m, in \u001b[35m_sync\u001b[0m\n    return \u001b[31mtask.result\u001b[0m\u001b[1;31m()\u001b[0m\n           \u001b[31m~~~~~~~~~~~\u001b[0m\u001b[1;31m^^\u001b[0m\n  File \u001b[35m\"/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_assertions.py\"\u001b[0m, line \u001b[35m765\u001b[0m, in \u001b[35mto_be_visible\u001b[0m\n    await self._expect_impl(\n    ...<5 lines>...\n    )\n  File \u001b[35m\"/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_assertions.py\"\u001b[0m, line \u001b[35m85\u001b[0m, in \u001b[35m_expect_impl\u001b[0m\n    raise AssertionError(\n        f\"{out_message}\\nActual value: {actual}{error_message} {format_call_log(result.get('log'))}\"\n    )\n\u001b[1;35mAssertionError\u001b[0m: \u001b[35mLocator expected to be visible\nActual value: None\nError: element(s) not found \nCall log:\n  - Expect \"to_be_visible\" with timeout 5000ms\n  - waiting for get_by_role(\"button\", name=\"继续\", exact=True)\n\u001b[0m\n"
+  },
+  "player": {
+    "rebuilt": true,
+    "sha256": "5f35f239531d79a3e87a52fd6525d554960bfe8e9421e7016f90b3e24c3a1094"
+  },
+  "manifestEntries": 478,
+  "manifestEvaluation": [
+    {
+      "id": "natural-214-01",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 70485,
+        "final": {
+          "scene": 137,
+          "p": {
+            "x": 18,
+            "y": 23
+          },
+          "frame": 71035,
+          "phase": "field"
+        },
+        "records": [
+          157
+        ],
+        "battles": [],
+        "completed": 18,
+        "money": 3556,
+        "cp": 577,
+        "checkpointSha256": "af982e5d0b2acd2f768a783d3ce8b340bb917f15552a692e92c8aa1deb279159"
+      }
+    },
+    {
+      "id": "natural-214-02",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 71035,
+        "final": {
+          "scene": 137,
+          "p": {
+            "x": 18,
+            "y": 23
+          },
+          "frame": 71037,
+          "phase": "field"
+        },
+        "records": [
+          157
+        ],
+        "battles": [],
+        "completed": 2,
+        "money": 3556,
+        "cp": 577,
+        "checkpointSha256": "9ea0bc0d53293c8149d94b252eb6753e9bf3b05ea1c7a46ead83e0c00f394554"
+      }
+    },
+    {
+      "id": "natural-214-03",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 71037,
+        "final": {
+          "scene": 137,
+          "p": {
+            "x": 18,
+            "y": 23
+          },
+          "frame": 71037,
+          "phase": "field"
+        },
+        "records": [
+          157
+        ],
+        "battles": [],
+        "completed": 0,
+        "money": 3556,
+        "cp": 472,
+        "checkpointSha256": "1f9b349208f17c44883f5d02b6b4c698ae0cd96bb2e1b48ab2c11ff509e54ecd"
+      }
+    },
+    {
+      "id": "natural-214-04",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 71037,
+        "final": {
+          "scene": 512,
+          "p": {
+            "x": 18,
+            "y": 23
+          },
+          "frame": 71139,
+          "phase": "field"
+        },
+        "records": [
+          157
+        ],
+        "battles": [],
+        "completed": 1,
+        "money": 3556,
+        "cp": 472,
+        "checkpointSha256": "944fbda032b835b4873a4a5041ab7ef31c96d78c2649fbcad312ad2ea9e429b1"
+      }
+    },
+    {
+      "id": "natural-214-05",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 71139,
+        "final": {
+          "scene": 112,
+          "p": {
+            "x": 1,
+            "y": 23
+          },
+          "frame": 71382,
+          "phase": "field"
+        },
+        "records": [
+          157
+        ],
+        "battles": [],
+        "completed": 20,
+        "money": 3556,
+        "cp": 472,
+        "checkpointSha256": "50fe1d971cc38340566a2da35e8aa2fbf4c49cdec47c6812017a3bd5bbe1268a"
+      }
+    },
+    {
+      "id": "natural-214-06",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 71382,
+        "final": {
+          "scene": 516,
+          "p": {
+            "x": 32,
+            "y": 33
+          },
+          "frame": 72049,
+          "phase": "field"
+        },
+        "records": [
+          157
+        ],
+        "battles": [],
+        "completed": 103,
+        "money": 3556,
+        "cp": 472,
+        "checkpointSha256": "1acac8ceaefa47c3a0844488a8d166c56267bc84d22c2041053aca391c2597e4"
+      }
+    },
+    {
+      "id": "natural-214-07",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 72049,
+        "final": {
+          "scene": 516,
+          "p": {
+            "x": 32,
+            "y": 33
+          },
+          "frame": 72049,
+          "phase": "field"
+        },
+        "records": [
+          157
+        ],
+        "battles": [],
+        "completed": 0,
+        "money": 3556,
+        "cp": 176,
+        "checkpointSha256": "a60bc7148e9da037b78f861fd098ca6b34a43046ed3111566efaf041389c43ae"
+      }
+    },
+    {
+      "id": "natural-214-08",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 72049,
+        "final": {
+          "scene": 364,
+          "p": {
+            "x": 1,
+            "y": 22
+          },
+          "frame": 72922,
+          "phase": "field"
+        },
+        "records": [
+          157
+        ],
+        "battles": [],
+        "completed": 307,
+        "money": 3556,
+        "cp": 176,
+        "checkpointSha256": "85adc259b3fe43216e7acdd225d3480cf8b1b20c8646a3cb6a64fcf6a2206a68"
+      }
+    },
+    {
+      "id": "natural-214-09",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 72922,
+        "final": {
+          "scene": 364,
+          "p": {
+            "x": 182,
+            "y": 23
+          },
+          "frame": 73115,
+          "phase": "field"
+        },
+        "records": [
+          158
+        ],
+        "battles": [
+          {
+            "encounter": 57,
+            "outcome": 2,
+            "actions": 25,
+            "ticks": 1305,
+            "reward": {
+              "money": 90,
+              "totalExperience": 50,
+              "experiencePerSurvivor": 25,
+              "creativePoints": 15,
+              "survivors": 2
+            }
+          }
+        ],
+        "completed": 5,
+        "money": 3646,
+        "cp": 191,
+        "checkpointSha256": "da2e6e20446e8a35bc950d4ba4db9724447a61be3aaedf8e5f7922b49c4605cc"
+      }
+    },
+    {
+      "id": "natural-214-10",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 73115,
+        "final": {
+          "scene": 364,
+          "p": {
+            "x": 182,
+            "y": 23
+          },
+          "frame": 75515,
+          "phase": "field"
+        },
+        "records": [
+          158
+        ],
+        "battles": [],
+        "completed": 0,
+        "money": 3646,
+        "cp": 191,
+        "checkpointSha256": "36dd5bed645c4f5b8431abe4834330892c07c4c3e29d3613097409d63d9856a5"
+      }
+    }
+  ],
+  "generatedSeedPlanValidation": true,
+  "limitations": [
+    "Static marker support is bounded; full native type7 scheduling and cursor animation not established.",
+    "Seven pickups; ten accepted preparation/story/recovery stages, not ten completed quests.",
+    "Only three independent scoped repeats; full478, historical canvas checks and DOS differential remain unverified.",
+    "Formal Vite/Vitest unavailable. Actual task158 checkpoint HP is not full.",
+    "Separate marker UI pickup test did not finish; core actual pickup and latest checkpoint browser passed. Off-grid marker projection is bounded to read-only drawing/hit-test coordinates."
+  ],
+  "productionSourcesChanged": [
+    "src/core/scene/OriginalFieldMarker.ts",
+    "src/core/scene/MapwWorldRuntime.ts",
+    "src/core/scene/OriginalGameFrame.ts"
+  ]
+}

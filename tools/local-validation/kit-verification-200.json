@@ -1,0 +1,1980 @@
+{
+  "batch": 200,
+  "baselineBatch": 199,
+  "baselineArchiveSha256": "736e05d9846e4199b9276fb8d2bab38c53c8f4707fca207cb93d54a92e9838a8",
+  "scope": "Original CHS full-resource targeted engine verification; not native DOS execution or complete 263-case acceptance.",
+  "originalInputs": {
+    "exeSha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+    "previousFilesMatched": 14,
+    "fragmentChecks": {
+      "fragments/WSK-10.block": true,
+      "fragments/SMMAP-1.block": true,
+      "fragments/SMMAP-1005.block": true,
+      "fragments/SMMAP-1077.block": true,
+      "fragments/SMMAP-1185.block": true
+    },
+    "selectedFiles": 123,
+    "chapters": 15
+  },
+  "coreTests": {
+    "passed": 1054,
+    "failed": 0,
+    "baselinePassed": 1054,
+    "updatedTests": "clipped outline native word/pointer regression"
+  },
+  "coreCompile": "PASS",
+  "standaloneBuild": "PASS",
+  "architecture": {
+    "scope": "Static module dependency directions, not full semantic generality or DOM-global proof",
+    "counts": {
+      "compat": 64,
+      "core": 135,
+      "frontend": 12
+    },
+    "imports": 1221,
+    "edges": {
+      "compat -> core": 414,
+      "compat -> compat": 146,
+      "core -> core": 545,
+      "frontend -> core": 88,
+      "frontend -> frontend": 9,
+      "frontend -> compat": 18,
+      "frontend -> external": 1
+    },
+    "violations": []
+  },
+  "registry": {
+    "dispatch_entries": 185,
+    "distinct_dispatch_entries": 176,
+    "known_native_entries": 401,
+    "matrix_source_refs": 491,
+    "registry_source_refs": 777,
+    "documented_dependencies": 225,
+    "status": {
+      "CHNA": {
+        "partial": 119
+      },
+      "MAPW_LIVE": {
+        "partial": 33
+      },
+      "MAPW_PACKED": {
+        "partial": 33
+      }
+    },
+    "ida_function_count": null,
+    "ida_export_status": "unavailable"
+  },
+  "coordinatorTests": {
+    "passed": 19,
+    "failed": 0
+  },
+  "finale": {
+    "single": {
+      "scope": "Original scene893 and explicit CHNA15 request offset; diagnostic lead (HP12000 and attack4001/171 for victory only), no assigned result, no synthetic actors. Not natural campaign reachability.",
+      "phase": "field",
+      "reason": "",
+      "ack": 4140,
+      "events": {
+        "battle": 2,
+        "dialogue": 49,
+        "wait": 554,
+        "movie": 3535
+      },
+      "final": {
+        "checkpoint": true,
+        "money": 705,
+        "party": [
+          {
+            "id": 435,
+            "level": 1,
+            "hp": 21,
+            "mp": 5
+          },
+          {
+            "id": 29,
+            "level": 1,
+            "hp": 21,
+            "mp": 5
+          },
+          {
+            "id": 1651,
+            "level": 1,
+            "hp": 21,
+            "mp": 5
+          },
+          {
+            "id": 482,
+            "level": 1,
+            "hp": 21,
+            "mp": 5
+          },
+          {
+            "id": 1,
+            "level": 27,
+            "hp": 12113,
+            "mp": 74
+          }
+        ],
+        "roundtrip": true,
+        "bytes": 611384
+      },
+      "completed": [
+        {
+          "scene": 893,
+          "reference": 50205,
+          "cause": "system"
+        }
+      ],
+      "rawScratchProjections": [
+        {
+          "kind": "path-search",
+          "slot": 190,
+          "target": 14076,
+          "found": false,
+          "attempts": null,
+          "proof": {
+            "kind": "raw-target-unreachable",
+            "originX": 60,
+            "originY": 6710886,
+            "maxDepth": 499,
+            "minRawOffset": -319596,
+            "maxRawOffset": 396,
+            "residualMemory": "unmodeled"
+          }
+        }
+      ],
+      "screenTextFrames": [],
+      "battles": [
+        {
+          "encounter": 62,
+          "outcome": 2,
+          "restored": true,
+          "actions": 32,
+          "ticks": 2244
+        },
+        {
+          "encounter": 63,
+          "outcome": 2,
+          "restored": true,
+          "actions": 31,
+          "ticks": 2057
+        }
+      ],
+      "pictures": 12,
+      "portraits": 1,
+      "lastTrace": {
+        "chapter": 15,
+        "offset": 55176,
+        "opcode": 110,
+        "detail": "Original nonreturning main-loop escape"
+      },
+      "exitCode": 0
+    },
+    "fiveMember": {
+      "scope": "Original scene893 and explicit CHNA15 request offset; diagnostic lead (HP12000 and attack4001/171 for victory only), no assigned result, no synthetic actors. Not natural campaign reachability.",
+      "phase": "field",
+      "reason": "",
+      "ack": 4147,
+      "events": {
+        "battle": 2,
+        "dialogue": 49,
+        "wait": 561,
+        "movie": 3535
+      },
+      "final": {
+        "checkpoint": true,
+        "money": 705,
+        "party": [
+          {
+            "id": 26,
+            "level": 13,
+            "hp": 0,
+            "mp": 25
+          },
+          {
+            "id": 566,
+            "level": 23,
+            "hp": 0,
+            "mp": 35
+          },
+          {
+            "id": 600,
+            "level": 30,
+            "hp": 0,
+            "mp": 50
+          },
+          {
+            "id": 543,
+            "level": 21,
+            "hp": 0,
+            "mp": 40
+          },
+          {
+            "id": 1,
+            "level": 27,
+            "hp": 12113,
+            "mp": 74
+          }
+        ],
+        "roundtrip": true,
+        "bytes": 623185
+      },
+      "completed": [
+        {
+          "scene": 893,
+          "reference": 50205,
+          "cause": "system"
+        }
+      ],
+      "rawScratchProjections": [],
+      "screenTextFrames": [],
+      "battles": [
+        {
+          "encounter": 62,
+          "outcome": 2,
+          "restored": true,
+          "actions": 48,
+          "ticks": 2247
+        },
+        {
+          "encounter": 63,
+          "outcome": 2,
+          "restored": true,
+          "actions": 43,
+          "ticks": 2391
+        }
+      ],
+      "pictures": 12,
+      "portraits": 1,
+      "lastTrace": {
+        "chapter": 15,
+        "offset": 55176,
+        "opcode": 110,
+        "detail": "Original nonreturning main-loop escape"
+      },
+      "exitCode": 0
+    }
+  },
+  "rendering": {
+    "scope": "Actual original WSK, MENU.WSK, CHAIN, SMMAP and CHNA resources; independent bounded raster comparison, not DOS trace. Panel probes use actual scene893 background, not the natural scene for each panel.",
+    "selectedFiles": 123,
+    "chapters": 15,
+    "setupDebugByte": 0,
+    "graphStats": {
+      "roots": 1469,
+      "complete": 1469,
+      "issues": 0
+    },
+    "scene7": [
+      {
+        "frame": 0,
+        "phase": "field",
+        "drawn": 1,
+        "rejected": [],
+        "indexedSha256": "4920bf6d1185b360403d807f1fd11fc0d8ddee45680e2cd73d7d0dad3fa2048d"
+      },
+      {
+        "frame": 1,
+        "phase": "field",
+        "drawn": 6,
+        "rejected": [
+          {
+            "slot": 7,
+            "spriteId": 10,
+            "frameIndex": 6,
+            "kind": "rejected",
+            "offset": 4264624126,
+            "entry": 136513,
+            "numericDiagnostic": true,
+            "diagnostic": {
+              "entry": 136513,
+              "message": "二號有錯誤！",
+              "enabled": false,
+              "requiresInput": false,
+              "origin": {
+                "x": 68,
+                "y": 100
+              },
+              "inputRegister": 25591,
+              "resetValue": 0,
+              "acceptedValue": 1
+            }
+          }
+        ],
+        "indexedSha256": "25983d89659a5f3f0bed1bf1a1a8c0d943741111d858365884504264e1859acd"
+      },
+      {
+        "frame": 2,
+        "phase": "field",
+        "drawn": 6,
+        "rejected": [
+          {
+            "slot": 7,
+            "spriteId": 10,
+            "frameIndex": 6,
+            "kind": "rejected",
+            "offset": 4264624126,
+            "entry": 136513,
+            "numericDiagnostic": true,
+            "diagnostic": {
+              "entry": 136513,
+              "message": "二號有錯誤！",
+              "enabled": false,
+              "requiresInput": false,
+              "origin": {
+                "x": 68,
+                "y": 100
+              },
+              "inputRegister": 25591,
+              "resetValue": 0,
+              "acceptedValue": 1
+            }
+          }
+        ],
+        "indexedSha256": "25983d89659a5f3f0bed1bf1a1a8c0d943741111d858365884504264e1859acd"
+      },
+      {
+        "frame": 3,
+        "phase": "field",
+        "drawn": 6,
+        "rejected": [
+          {
+            "slot": 7,
+            "spriteId": 10,
+            "frameIndex": 6,
+            "kind": "rejected",
+            "offset": 4264624126,
+            "entry": 136513,
+            "numericDiagnostic": true,
+            "diagnostic": {
+              "entry": 136513,
+              "message": "二號有錯誤！",
+              "enabled": false,
+              "requiresInput": false,
+              "origin": {
+                "x": 68,
+                "y": 100
+              },
+              "inputRegister": 25591,
+              "resetValue": 0,
+              "acceptedValue": 1
+            }
+          }
+        ],
+        "indexedSha256": "25983d89659a5f3f0bed1bf1a1a8c0d943741111d858365884504264e1859acd"
+      },
+      {
+        "frame": 4,
+        "phase": "field",
+        "drawn": 6,
+        "rejected": [
+          {
+            "slot": 7,
+            "spriteId": 10,
+            "frameIndex": 6,
+            "kind": "rejected",
+            "offset": 4264624126,
+            "entry": 136513,
+            "numericDiagnostic": true,
+            "diagnostic": {
+              "entry": 136513,
+              "message": "二號有錯誤！",
+              "enabled": false,
+              "requiresInput": false,
+              "origin": {
+                "x": 68,
+                "y": 100
+              },
+              "inputRegister": 25591,
+              "resetValue": 0,
+              "acceptedValue": 1
+            }
+          }
+        ],
+        "indexedSha256": "25983d89659a5f3f0bed1bf1a1a8c0d943741111d858365884504264e1859acd"
+      },
+      {
+        "frame": 5,
+        "phase": "field",
+        "drawn": 6,
+        "rejected": [
+          {
+            "slot": 7,
+            "spriteId": 10,
+            "frameIndex": 6,
+            "kind": "rejected",
+            "offset": 4264624126,
+            "entry": 136513,
+            "numericDiagnostic": true,
+            "diagnostic": {
+              "entry": 136513,
+              "message": "二號有錯誤！",
+              "enabled": false,
+              "requiresInput": false,
+              "origin": {
+                "x": 68,
+                "y": 100
+              },
+              "inputRegister": 25591,
+              "resetValue": 0,
+              "acceptedValue": 1
+            }
+          }
+        ],
+        "indexedSha256": "25983d89659a5f3f0bed1bf1a1a8c0d943741111d858365884504264e1859acd"
+      },
+      {
+        "frame": 6,
+        "phase": "field",
+        "drawn": 6,
+        "rejected": [
+          {
+            "slot": 7,
+            "spriteId": 10,
+            "frameIndex": 6,
+            "kind": "rejected",
+            "offset": 4264624126,
+            "entry": 136513,
+            "numericDiagnostic": true,
+            "diagnostic": {
+              "entry": 136513,
+              "message": "二號有錯誤！",
+              "enabled": false,
+              "requiresInput": false,
+              "origin": {
+                "x": 68,
+                "y": 100
+              },
+              "inputRegister": 25591,
+              "resetValue": 0,
+              "acceptedValue": 1
+            }
+          }
+        ],
+        "indexedSha256": "2d4253ff9fdb5b25560a9dbfb3b5a3eb8893d422e1fb0e97fa53863278fed21b"
+      },
+      {
+        "frame": 7,
+        "phase": "field",
+        "drawn": 6,
+        "rejected": [
+          {
+            "slot": 7,
+            "spriteId": 10,
+            "frameIndex": 6,
+            "kind": "rejected",
+            "offset": 4264624126,
+            "entry": 136513,
+            "numericDiagnostic": true,
+            "diagnostic": {
+              "entry": 136513,
+              "message": "二號有錯誤！",
+              "enabled": false,
+              "requiresInput": false,
+              "origin": {
+                "x": 68,
+                "y": 100
+              },
+              "inputRegister": 25591,
+              "resetValue": 0,
+              "acceptedValue": 1
+            }
+          }
+        ],
+        "indexedSha256": "2d4253ff9fdb5b25560a9dbfb3b5a3eb8893d422e1fb0e97fa53863278fed21b"
+      },
+      {
+        "frame": 8,
+        "phase": "field",
+        "drawn": 6,
+        "rejected": [
+          {
+            "slot": 7,
+            "spriteId": 10,
+            "frameIndex": 6,
+            "kind": "rejected",
+            "offset": 4264624126,
+            "entry": 136513,
+            "numericDiagnostic": true,
+            "diagnostic": {
+              "entry": 136513,
+              "message": "二號有錯誤！",
+              "enabled": false,
+              "requiresInput": false,
+              "origin": {
+                "x": 68,
+                "y": 100
+              },
+              "inputRegister": 25591,
+              "resetValue": 0,
+              "acceptedValue": 1
+            }
+          }
+        ],
+        "indexedSha256": "2d4253ff9fdb5b25560a9dbfb3b5a3eb8893d422e1fb0e97fa53863278fed21b"
+      },
+      {
+        "frame": 9,
+        "phase": "field",
+        "drawn": 6,
+        "rejected": [
+          {
+            "slot": 7,
+            "spriteId": 10,
+            "frameIndex": 6,
+            "kind": "rejected",
+            "offset": 4264624126,
+            "entry": 136513,
+            "numericDiagnostic": true,
+            "diagnostic": {
+              "entry": 136513,
+              "message": "二號有錯誤！",
+              "enabled": false,
+              "requiresInput": false,
+              "origin": {
+                "x": 68,
+                "y": 100
+              },
+              "inputRegister": 25591,
+              "resetValue": 0,
+              "acceptedValue": 1
+            }
+          }
+        ],
+        "indexedSha256": "2d4253ff9fdb5b25560a9dbfb3b5a3eb8893d422e1fb0e97fa53863278fed21b"
+      },
+      {
+        "frame": 10,
+        "phase": "field",
+        "drawn": 6,
+        "rejected": [
+          {
+            "slot": 7,
+            "spriteId": 10,
+            "frameIndex": 6,
+            "kind": "rejected",
+            "offset": 4264624126,
+            "entry": 136513,
+            "numericDiagnostic": true,
+            "diagnostic": {
+              "entry": 136513,
+              "message": "二號有錯誤！",
+              "enabled": false,
+              "requiresInput": false,
+              "origin": {
+                "x": 68,
+                "y": 100
+              },
+              "inputRegister": 25591,
+              "resetValue": 0,
+              "acceptedValue": 1
+            }
+          }
+        ],
+        "indexedSha256": "2d4253ff9fdb5b25560a9dbfb3b5a3eb8893d422e1fb0e97fa53863278fed21b"
+      },
+      {
+        "frame": 11,
+        "phase": "field",
+        "drawn": 6,
+        "rejected": [
+          {
+            "slot": 7,
+            "spriteId": 10,
+            "frameIndex": 6,
+            "kind": "rejected",
+            "offset": 4264624126,
+            "entry": 136513,
+            "numericDiagnostic": true,
+            "diagnostic": {
+              "entry": 136513,
+              "message": "二號有錯誤！",
+              "enabled": false,
+              "requiresInput": false,
+              "origin": {
+                "x": 68,
+                "y": 100
+              },
+              "inputRegister": 25591,
+              "resetValue": 0,
+              "acceptedValue": 1
+            }
+          }
+        ],
+        "indexedSha256": "2d4253ff9fdb5b25560a9dbfb3b5a3eb8893d422e1fb0e97fa53863278fed21b"
+      }
+    ],
+    "menuBorderFrames": [
+      {
+        "index": 296,
+        "width": 8,
+        "height": 8,
+        "format": "MT",
+        "lookupPixels": 0
+      },
+      {
+        "index": 297,
+        "width": 8,
+        "height": 8,
+        "format": "MT",
+        "lookupPixels": 0
+      },
+      {
+        "index": 298,
+        "width": 8,
+        "height": 8,
+        "format": "MT",
+        "lookupPixels": 0
+      },
+      {
+        "index": 299,
+        "width": 8,
+        "height": 8,
+        "format": "MT",
+        "lookupPixels": 0
+      },
+      {
+        "index": 300,
+        "width": 8,
+        "height": 8,
+        "format": "MT",
+        "lookupPixels": 0
+      },
+      {
+        "index": 301,
+        "width": 8,
+        "height": 8,
+        "format": "MT",
+        "lookupPixels": 0
+      },
+      {
+        "index": 302,
+        "width": 8,
+        "height": 8,
+        "format": "MT",
+        "lookupPixels": 0
+      },
+      {
+        "index": 303,
+        "width": 8,
+        "height": 8,
+        "format": "MT",
+        "lookupPixels": 0
+      }
+    ],
+    "panels": [
+      {
+        "chapter": 1,
+        "offset": 3414,
+        "rect": {
+          "x": 16,
+          "y": 40,
+          "width": 288,
+          "height": 96
+        },
+        "borderTiles": 92,
+        "glyphs": 27,
+        "indexedSha256": "5d365ad88be502169011aa2694832f13e7e72997e1b1c10fab5bddd2be1d881b",
+        "rgbaSha256": "a0656363ed007ff1e8cf56835c0c3e47c83b144a91387d51b5221b6b380ac9f6"
+      },
+      {
+        "chapter": 1,
+        "offset": 3581,
+        "rect": {
+          "x": 16,
+          "y": 40,
+          "width": 288,
+          "height": 96
+        },
+        "borderTiles": 92,
+        "glyphs": 27,
+        "indexedSha256": "5d365ad88be502169011aa2694832f13e7e72997e1b1c10fab5bddd2be1d881b",
+        "rgbaSha256": "dbb5b77525b6f2c4e22c3386d500b122d06c4a24a71bb6df290ce7e16a351427"
+      },
+      {
+        "chapter": 1,
+        "offset": 3512,
+        "rect": {
+          "x": 16,
+          "y": 40,
+          "width": 288,
+          "height": 96
+        },
+        "borderTiles": 92,
+        "glyphs": 8,
+        "indexedSha256": "5d365ad88be502169011aa2694832f13e7e72997e1b1c10fab5bddd2be1d881b",
+        "rgbaSha256": "00243f39cb5a2cc5f3e85cbf54dfc6956b4a6f2eb4f3a97045655b3e50e82f8c"
+      },
+      {
+        "chapter": 1,
+        "offset": 3679,
+        "rect": {
+          "x": 16,
+          "y": 40,
+          "width": 288,
+          "height": 96
+        },
+        "borderTiles": 92,
+        "glyphs": 8,
+        "indexedSha256": "5d365ad88be502169011aa2694832f13e7e72997e1b1c10fab5bddd2be1d881b",
+        "rgbaSha256": "00243f39cb5a2cc5f3e85cbf54dfc6956b4a6f2eb4f3a97045655b3e50e82f8c"
+      },
+      {
+        "chapter": 11,
+        "offset": 27811,
+        "rect": {
+          "x": 16,
+          "y": 40,
+          "width": 288,
+          "height": 128
+        },
+        "borderTiles": 100,
+        "glyphs": 40,
+        "indexedSha256": "b9e250bae4b5ed7dba1a44d195b203924c30d20510452ef430e68c81227aae64",
+        "rgbaSha256": "a06d419366f50c9adaa9391deff9f5108696d2e6fb652322b1ccaaf0aab235f9"
+      },
+      {
+        "chapter": 11,
+        "offset": 27939,
+        "rect": {
+          "x": 16,
+          "y": 40,
+          "width": 288,
+          "height": 96
+        },
+        "borderTiles": 92,
+        "glyphs": 8,
+        "indexedSha256": "5d365ad88be502169011aa2694832f13e7e72997e1b1c10fab5bddd2be1d881b",
+        "rgbaSha256": "00243f39cb5a2cc5f3e85cbf54dfc6956b4a6f2eb4f3a97045655b3e50e82f8c"
+      },
+      {
+        "chapter": 5,
+        "offset": 11043,
+        "rect": {
+          "x": 16,
+          "y": 10,
+          "width": 288,
+          "height": 176
+        },
+        "borderTiles": 112,
+        "glyphs": 117,
+        "indexedSha256": "7007114a514b0e3bd41f7a6dec94204f20d393f30c3aa8dab9996e51e737aa52",
+        "rgbaSha256": "afa114262ab0446fe16c8734907e4f90abd64b40ccadf0f5d1abc63c1c78133f"
+      },
+      {
+        "chapter": 5,
+        "offset": 19193,
+        "rect": {
+          "x": 16,
+          "y": 16,
+          "width": 288,
+          "height": 128
+        },
+        "borderTiles": 100,
+        "glyphs": 85,
+        "indexedSha256": "557a70ca895518a6c99097bb7788ae60f41e4e7ab5ed882921e71119e1453506",
+        "rgbaSha256": "9f6ea8cd3cb7189f9bf4b2ef38111b99467d397944da263b1bbfab1fded35ddb"
+      },
+      {
+        "chapter": 5,
+        "offset": 29654,
+        "rect": {
+          "x": 16,
+          "y": 16,
+          "width": 288,
+          "height": 176
+        },
+        "borderTiles": 112,
+        "glyphs": 120,
+        "indexedSha256": "206874d911cd7ab34915629747dc2a0e5e0e915faff51b9f3548918af17524d4",
+        "rgbaSha256": "cd5f0111f2a14c745347d5e583003a373e9f439feaafd6c46baedf6ad093f150"
+      },
+      {
+        "chapter": 5,
+        "offset": 29956,
+        "rect": {
+          "x": 16,
+          "y": 4,
+          "width": 288,
+          "height": 192
+        },
+        "borderTiles": 116,
+        "glyphs": 134,
+        "indexedSha256": "3982e098b406b22e296cb693b20a7c593d7d1d2e84d639eef2c03ed0d0bb57aa",
+        "rgbaSha256": "6347a160c2ac6703aaf3dba349aa7bfef3a375d08937c864ed4d482e606a1aa2"
+      },
+      {
+        "chapter": 5,
+        "offset": 30290,
+        "rect": {
+          "x": 16,
+          "y": 20,
+          "width": 288,
+          "height": 128
+        },
+        "borderTiles": 100,
+        "glyphs": 86,
+        "indexedSha256": "0454b4f6db2a278eeae809ec77b4c7363dbbd7795c75aefc5fa38808f84d6d85",
+        "rgbaSha256": "0bbe2107a861b3e12988f1e218cc0a5e998023d669b22f6bc362ef7265c8e5a9"
+      },
+      {
+        "chapter": 5,
+        "offset": 30516,
+        "rect": {
+          "x": 16,
+          "y": 12,
+          "width": 288,
+          "height": 176
+        },
+        "borderTiles": 112,
+        "glyphs": 117,
+        "indexedSha256": "f64b0846cc5857f0fb0c13b495807561699f3bec81704d69218d4d3616be5a74",
+        "rgbaSha256": "46a42d0f09b2b40a6b8a8101cc6f48ebbd9b796527b29d8d8666a7b11c2304d5"
+      },
+      {
+        "chapter": 5,
+        "offset": 30816,
+        "rect": {
+          "x": 16,
+          "y": 12,
+          "width": 288,
+          "height": 160
+        },
+        "borderTiles": 108,
+        "glyphs": 89,
+        "indexedSha256": "55f4df58dfaa09bf05186c83cb0057221f64e6f901861fa67eaf74e3d1b6db16",
+        "rgbaSha256": "44b90a7b52404b61acff3a7cc3f8b52aabcb068ba64a5e16f8a6cebabbe2e6b8"
+      },
+      {
+        "chapter": 5,
+        "offset": 31052,
+        "rect": {
+          "x": 16,
+          "y": 4,
+          "width": 288,
+          "height": 192
+        },
+        "borderTiles": 116,
+        "glyphs": 117,
+        "indexedSha256": "3982e098b406b22e296cb693b20a7c593d7d1d2e84d639eef2c03ed0d0bb57aa",
+        "rgbaSha256": "e387a88f0d416a9ceac36155ce5b4e730c476c447db354b306c3d118731f87bc"
+      },
+      {
+        "chapter": 5,
+        "offset": 31368,
+        "rect": {
+          "x": 16,
+          "y": 4,
+          "width": 288,
+          "height": 192
+        },
+        "borderTiles": 116,
+        "glyphs": 105,
+        "indexedSha256": "3982e098b406b22e296cb693b20a7c593d7d1d2e84d639eef2c03ed0d0bb57aa",
+        "rgbaSha256": "da8eb5182cfac55f7f26a539271ee22c3c8e76ca04c600e7ae09af0af1fc3bb0"
+      },
+      {
+        "chapter": 5,
+        "offset": 31642,
+        "rect": {
+          "x": 16,
+          "y": 12,
+          "width": 288,
+          "height": 176
+        },
+        "borderTiles": 112,
+        "glyphs": 115,
+        "indexedSha256": "f64b0846cc5857f0fb0c13b495807561699f3bec81704d69218d4d3616be5a74",
+        "rgbaSha256": "e5a38c6e378475eaa636eae84765693cde50af7a840d4b24331d5ac49d7ded2e"
+      },
+      {
+        "chapter": 5,
+        "offset": 31934,
+        "rect": {
+          "x": 16,
+          "y": 12,
+          "width": 288,
+          "height": 176
+        },
+        "borderTiles": 112,
+        "glyphs": 134,
+        "indexedSha256": "f64b0846cc5857f0fb0c13b495807561699f3bec81704d69218d4d3616be5a74",
+        "rgbaSha256": "1b4b94a0767797b627e294d9b524c71f3f34e730dabd2979ad1c0194cbd32168"
+      },
+      {
+        "chapter": 5,
+        "offset": 32266,
+        "rect": {
+          "x": 16,
+          "y": 16,
+          "width": 288,
+          "height": 160
+        },
+        "borderTiles": 108,
+        "glyphs": 105,
+        "indexedSha256": "59b7a3c5609cf89c4f312a714bada91e91761c0f193ad13bc7d062b317d6f60f",
+        "rgbaSha256": "a5e51fd71fe8c5653d12526202752f4b39a6d1872713ca63d3cb0f0ecbd8a6ca"
+      },
+      {
+        "chapter": 5,
+        "offset": 32536,
+        "rect": {
+          "x": 16,
+          "y": 16,
+          "width": 288,
+          "height": 176
+        },
+        "borderTiles": 112,
+        "glyphs": 104,
+        "indexedSha256": "206874d911cd7ab34915629747dc2a0e5e0e915faff51b9f3548918af17524d4",
+        "rgbaSha256": "60f26f72c94c6b6b2867ca2ed42443695cfebfee85647c7988f984df002bc4a8"
+      },
+      {
+        "chapter": 5,
+        "offset": 32808,
+        "rect": {
+          "x": 16,
+          "y": 12,
+          "width": 288,
+          "height": 176
+        },
+        "borderTiles": 112,
+        "glyphs": 105,
+        "indexedSha256": "f64b0846cc5857f0fb0c13b495807561699f3bec81704d69218d4d3616be5a74",
+        "rgbaSha256": "13889211b7e7b1b9b3d5db95f6882d100c1d9b83ad2ff5afb85ae848b741d84c"
+      },
+      {
+        "chapter": 5,
+        "offset": 33074,
+        "rect": {
+          "x": 16,
+          "y": 32,
+          "width": 288,
+          "height": 128
+        },
+        "borderTiles": 100,
+        "glyphs": 52,
+        "indexedSha256": "8e59cb1de03b476f4e9a245720505f01a7877db8a74bad1691dc717d90787b1c",
+        "rgbaSha256": "80a6de8dd6aceb8ea4e6d4be0060e2b643523a2bf69c055651ed3e320945d3ae"
+      },
+      {
+        "chapter": 5,
+        "offset": 33240,
+        "rect": {
+          "x": 16,
+          "y": 24,
+          "width": 288,
+          "height": 128
+        },
+        "borderTiles": 100,
+        "glyphs": 59,
+        "indexedSha256": "57e01d0f7d6f9da85af0da4d31dbbe362f0af50b3ccd911b584a56465c007c53",
+        "rgbaSha256": "ba98511b7442707372a12b058b9a359c7c1330884cb2f9646c84c582310e25a0"
+      },
+      {
+        "chapter": 5,
+        "offset": 33408,
+        "rect": {
+          "x": 16,
+          "y": 12,
+          "width": 288,
+          "height": 176
+        },
+        "borderTiles": 112,
+        "glyphs": 99,
+        "indexedSha256": "f64b0846cc5857f0fb0c13b495807561699f3bec81704d69218d4d3616be5a74",
+        "rgbaSha256": "d3b253890ddbbef53fa1c05edb87e21781b43d295c4231eb163e67a499b85cc8"
+      },
+      {
+        "chapter": 5,
+        "offset": 33670,
+        "rect": {
+          "x": 16,
+          "y": 12,
+          "width": 288,
+          "height": 176
+        },
+        "borderTiles": 112,
+        "glyphs": 99,
+        "indexedSha256": "f64b0846cc5857f0fb0c13b495807561699f3bec81704d69218d4d3616be5a74",
+        "rgbaSha256": "f29fac06b2a0e37ce9819d3a27c3208324fbda947d94955122b61c09b7563c07"
+      },
+      {
+        "chapter": 5,
+        "offset": 33932,
+        "rect": {
+          "x": 12,
+          "y": 16,
+          "width": 288,
+          "height": 176
+        },
+        "borderTiles": 112,
+        "glyphs": 76,
+        "indexedSha256": "df7e22aefe28fff6fa41f061a329f9407722041725439641cea62453d60b888c",
+        "rgbaSha256": "084f65affb15e5d13c3c25b6c10cca50c96506bd2b638e0dd99d6120177d5b37"
+      },
+      {
+        "chapter": 5,
+        "offset": 34164,
+        "rect": {
+          "x": 16,
+          "y": 36,
+          "width": 288,
+          "height": 96
+        },
+        "borderTiles": 92,
+        "glyphs": 45,
+        "indexedSha256": "27f9d401dea113b3ad0493b0d3b083ae233a7a04aaa4cc70d1bd52920fa9fd42",
+        "rgbaSha256": "58ebe1f734fea8b5670c7ad30e9b0c53f2d7f0797ba7bbf036f3611c46f249fd"
+      },
+      {
+        "chapter": 5,
+        "offset": 34298,
+        "rect": {
+          "x": 16,
+          "y": 36,
+          "width": 288,
+          "height": 112
+        },
+        "borderTiles": 96,
+        "glyphs": 56,
+        "indexedSha256": "93b0c78402c795a1d41454045e3b4c6516e2aa1614d0bf3f0c102f2a049f8b0e",
+        "rgbaSha256": "914421bfef1a964226f4f8aa20d2c0fee6529bd51a3b52b034913cfb2a94489e"
+      },
+      {
+        "chapter": 15,
+        "offset": 52393,
+        "rect": {
+          "x": 16,
+          "y": 40,
+          "width": 288,
+          "height": 96
+        },
+        "borderTiles": 92,
+        "glyphs": 21,
+        "indexedSha256": "5d365ad88be502169011aa2694832f13e7e72997e1b1c10fab5bddd2be1d881b",
+        "rgbaSha256": "9fbac986cdf5cc4f8c676635fe9e0e616799f98c8dce639d847509fdd2bb31b9"
+      },
+      {
+        "chapter": 15,
+        "offset": 52476,
+        "rect": {
+          "x": 16,
+          "y": 40,
+          "width": 288,
+          "height": 96
+        },
+        "borderTiles": 92,
+        "glyphs": 8,
+        "indexedSha256": "5d365ad88be502169011aa2694832f13e7e72997e1b1c10fab5bddd2be1d881b",
+        "rgbaSha256": "00243f39cb5a2cc5f3e85cbf54dfc6956b4a6f2eb4f3a97045655b3e50e82f8c"
+      }
+    ],
+    "outline": [
+      {
+        "entry": 136513,
+        "x": 310,
+        "y": 100,
+        "glyphs": 1,
+        "discardedOutsideWrites": 0,
+        "sha256": "1e8805c5289eeae12e5151d257d138a2c5fcea7aa0eae9636d0d6cb8801f1315"
+      },
+      {
+        "entry": 136513,
+        "x": 68,
+        "y": 192,
+        "glyphs": 6,
+        "discardedOutsideWrites": 0,
+        "sha256": "a586a81a8e829a6c4ddb8915a1b9e6a9748dc6053c5b7f97b2ed544bea480c3a"
+      },
+      {
+        "entry": 136513,
+        "x": 310,
+        "y": 192,
+        "glyphs": 1,
+        "discardedOutsideWrites": 0,
+        "sha256": "c4e02bb8828cb31f50d04ffe08e6be4fdf69266829cb058e4d8be06005b7ea2f"
+      },
+      {
+        "entry": 136513,
+        "x": 318,
+        "y": 198,
+        "glyphs": 1,
+        "discardedOutsideWrites": 0,
+        "sha256": "a91f0ec5c973d445c9772f251812ee63bdbee475e62da9b22f45d61d0f716296"
+      },
+      {
+        "entry": 136678,
+        "x": 310,
+        "y": 100,
+        "glyphs": 1,
+        "discardedOutsideWrites": 0,
+        "sha256": "a21a66c9294b3cd06505674a8f80cec423d84e189875eb3ce7329fd38de4c363"
+      },
+      {
+        "entry": 136678,
+        "x": 68,
+        "y": 192,
+        "glyphs": 4,
+        "discardedOutsideWrites": 0,
+        "sha256": "606d00f00d0caec0f1beb4433daca796524689b782a16f47cce7938bca0b0022"
+      },
+      {
+        "entry": 136678,
+        "x": 310,
+        "y": 192,
+        "glyphs": 1,
+        "discardedOutsideWrites": 0,
+        "sha256": "f86e15123649e0dcd8858d3b32607306873ee4149004c2035856271cff19afd9"
+      },
+      {
+        "entry": 136678,
+        "x": 318,
+        "y": 198,
+        "glyphs": 1,
+        "discardedOutsideWrites": 0,
+        "sha256": "a91f0ec5c973d445c9772f251812ee63bdbee475e62da9b22f45d61d0f716296"
+      }
+    ]
+  },
+  "formalWorld": {
+    "scope": "Formal OriginalGameSession diagnosticRoom; one original entry per unique MAPA header; skip non-field preconditions; idle then right, <=64 dialogue/wait acknowledgements per input; no save, task, position, battle outcome or RNG injection; choices and battles left paused. No natural reachability, all alias spawns, or DOS equivalence claim.",
+    "headers": 621,
+    "entries": 1495,
+    "counts": {
+      "field": 619,
+      "paused": 1,
+      "event-limit": 1
+    }
+  },
+  "formalWorldNonField": [
+    {
+      "scene": 672,
+      "header": 316674,
+      "spawn": 15276,
+      "result": "paused",
+      "reason": "battle",
+      "waitKind": "battle",
+      "inputs": 2,
+      "events": 0,
+      "frameCount": 1,
+      "steps": [
+        {
+          "input": "idle",
+          "phase": "field",
+          "frame": 1
+        },
+        {
+          "input": 6,
+          "phase": "script",
+          "frame": 1
+        }
+      ],
+      "trace": {
+        "chapter": 16,
+        "offset": 3588,
+        "opcode": 31
+      },
+      "request": {
+        "scene": 672,
+        "slot": 7,
+        "reference": 1604,
+        "cause": "collision"
+      },
+      "completed": []
+    },
+    {
+      "scene": 738,
+      "header": 114792,
+      "spawn": 3240,
+      "result": "event-limit",
+      "reason": "64 acknowledged events per input",
+      "waitKind": "wait",
+      "inputs": 2,
+      "events": 64,
+      "frameCount": 1,
+      "steps": [
+        {
+          "input": "idle",
+          "phase": "field",
+          "frame": 1
+        },
+        {
+          "input": 6,
+          "phase": "script",
+          "frame": 1
+        }
+      ],
+      "trace": {
+        "chapter": 12,
+        "offset": 49551,
+        "opcode": 15
+      },
+      "request": {
+        "scene": 738,
+        "slot": 0,
+        "reference": 1232,
+        "cause": "region"
+      },
+      "completed": []
+    }
+  ],
+  "originalContextWitnesses": {
+    "context-chna-early122": {
+      "shared": {
+        "end": 2,
+        "battle": 2
+      },
+      "stopReasons": {}
+    },
+    "context-chna-early523": {
+      "shared": {
+        "end": 2
+      },
+      "stopReasons": {}
+    },
+    "context-chna-late680": {
+      "shared": {
+        "end": 1
+      },
+      "stopReasons": {}
+    },
+    "context-chna-late702": {
+      "shared": {
+        "end": 2
+      },
+      "stopReasons": {}
+    },
+    "context-chna-late704": {
+      "shared": {
+        "end": 1
+      },
+      "stopReasons": {}
+    },
+    "context-chna-late734": {
+      "shared": {
+        "battle": 2
+      },
+      "stopReasons": {}
+    },
+    "context-chna-late9881280": {
+      "shared": {
+        "end": 2
+      },
+      "stopReasons": {}
+    },
+    "context-chna-menu-last": {
+      "shared": {
+        "end": 2
+      },
+      "stopReasons": {}
+    },
+    "context-region-738": {
+      "shared": {
+        "end": 1
+      },
+      "stopReasons": {}
+    }
+  },
+  "originalContextTotals": {
+    "end": 13,
+    "battle": 4
+  },
+  "emptyPartyWitness": {
+    "rows": 415,
+    "shared": {
+      "end": 351,
+      "battle": 48,
+      "stopped": 14,
+      "event-limit": 2
+    },
+    "committed": 351,
+    "stopReasons": {
+      "Error: Error: Original slot190 raw search origin outside decoded map: origin=0, target=30168, dataOffset=20, width=320, height=35": 2,
+      "Error: Error: Original slot190 raw search origin outside decoded map: origin=0, target=29632, dataOffset=20, width=320, height=35": 2,
+      "event-limit": 2,
+      "Error: Error: Original slot190 raw search origin outside decoded map: origin=0, target=2376, dataOffset=16, width=80, height=25": 2,
+      "Error: Error: Original slot190 raw search origin outside decoded map: origin=0, target=11288, dataOffset=8040, width=40, height=25": 1,
+      "Error: Error: Original slot190 raw search origin outside decoded map: origin=0, target=3568, dataOffset=16, width=40, height=25": 2,
+      "Error: Error: Original slot190 raw search origin outside decoded map: origin=0, target=3784, dataOffset=16, width=40, height=25": 1,
+      "Error: Error: Original slot190 raw search origin outside decoded map: origin=0, target=3868, dataOffset=16, width=40, height=25": 2,
+      "Error: Error: Original slot190 raw search origin outside decoded map: origin=0, target=36200, dataOffset=16, width=288, height=44": 1,
+      "Error: Error: Original slot190 raw search origin outside decoded map: origin=0, target=2316, dataOffset=16, width=40, height=30": 1
+    }
+  },
+  "phase11Stock": {
+    "scope": "Actual ORC phase11 MAPZ references in real CHNA encounter2; explicit high-HP/MP and skill/inventory diagnostic fixture; bounded GF action transaction not native phase dispatcher or natural ownership.",
+    "counts": {
+      "end": 68,
+      "unreferenced": 4
+    },
+    "totals": {
+      "actions": 72,
+      "frames": 2620,
+      "callbacks": 1649,
+      "hits": 82,
+      "mp": 6,
+      "allocated": 15
+    }
+  },
+  "enemyPhase11": {
+    "encounters": 122,
+    "executed": 358,
+    "encountersExecuted": 121,
+    "actions": [
+      23,
+      24,
+      25,
+      26,
+      29,
+      32,
+      33,
+      37,
+      38,
+      65,
+      90,
+      91,
+      92,
+      97,
+      98,
+      111,
+      112,
+      121,
+      133,
+      134,
+      137
+    ],
+    "blocked": 3,
+    "frames": 19651,
+    "hits": 358,
+    "callbacks": 6504
+  },
+  "enemyPhase15": {
+    "encounters": 38,
+    "executed": 113,
+    "encountersExecuted": 38,
+    "actions": [
+      30,
+      31,
+      35,
+      49,
+      51,
+      61,
+      63,
+      67,
+      70,
+      72,
+      74,
+      75,
+      79,
+      83,
+      106,
+      118,
+      120,
+      146,
+      147,
+      149
+    ],
+    "blocked": 3,
+    "frames": 43176,
+    "hits": 113,
+    "callbacks": 23061
+  },
+  "mapwContact": {
+    "activeContactActors": 40,
+    "requests": 2,
+    "battles": 2,
+    "stoppedScripts": 0,
+    "blockedActors": 0,
+    "hiddenContacts": 6
+  },
+  "specialBattles": {
+    "count": 22,
+    "ended": 22,
+    "rows": [
+      {
+        "encounter": 54,
+        "scene": 300,
+        "result": "end",
+        "predefeated": [
+          {
+            "id": 396,
+            "hp": 20,
+            "maxHp": 20,
+            "flags": 2147483652,
+            "gauge": 499,
+            "slot": 88
+          }
+        ],
+        "hidden": [],
+        "actions": 7,
+        "ticks": 184,
+        "reward": {
+          "money": 155,
+          "totalExperience": 116,
+          "experiencePerSurvivor": 116,
+          "creativePoints": 15,
+          "survivors": 1
+        }
+      },
+      {
+        "encounter": 55,
+        "scene": 10,
+        "result": "end",
+        "predefeated": [],
+        "hidden": [
+          6002
+        ],
+        "actions": 6,
+        "ticks": 191,
+        "reward": {
+          "money": 55,
+          "totalExperience": 32,
+          "experiencePerSurvivor": 32,
+          "creativePoints": 10,
+          "survivors": 1
+        }
+      },
+      {
+        "encounter": 58,
+        "scene": 989,
+        "result": "end",
+        "predefeated": [
+          {
+            "id": 1315,
+            "hp": 20,
+            "maxHp": 20,
+            "flags": 2147483652,
+            "gauge": 750,
+            "slot": 21
+          }
+        ],
+        "hidden": [],
+        "actions": 1,
+        "ticks": 38,
+        "reward": {
+          "money": 35,
+          "totalExperience": 27,
+          "experiencePerSurvivor": 27,
+          "creativePoints": 10,
+          "survivors": 1
+        }
+      },
+      {
+        "encounter": 59,
+        "scene": 368,
+        "result": "end",
+        "predefeated": [
+          {
+            "id": 1315,
+            "hp": 20,
+            "maxHp": 20,
+            "flags": 2147483652,
+            "gauge": 540,
+            "slot": 37
+          }
+        ],
+        "hidden": [],
+        "actions": 5,
+        "ticks": 139,
+        "reward": {
+          "money": 65,
+          "totalExperience": 52,
+          "experiencePerSurvivor": 52,
+          "creativePoints": 20,
+          "survivors": 1
+        }
+      },
+      {
+        "encounter": 148,
+        "scene": 10,
+        "result": "end",
+        "predefeated": [],
+        "hidden": [
+          6000,
+          6001,
+          6002
+        ],
+        "actions": 6,
+        "ticks": 168,
+        "reward": {
+          "money": 45,
+          "totalExperience": 26,
+          "experiencePerSurvivor": 26,
+          "creativePoints": 4,
+          "survivors": 1
+        }
+      },
+      {
+        "encounter": 149,
+        "scene": 10,
+        "result": "end",
+        "predefeated": [],
+        "hidden": [
+          6003,
+          6005,
+          6006
+        ],
+        "actions": 7,
+        "ticks": 190,
+        "reward": {
+          "money": 60,
+          "totalExperience": 36,
+          "experiencePerSurvivor": 36,
+          "creativePoints": 6,
+          "survivors": 1
+        }
+      },
+      {
+        "encounter": 150,
+        "scene": 200,
+        "result": "end",
+        "predefeated": [],
+        "hidden": [
+          6007,
+          6008
+        ],
+        "actions": 7,
+        "ticks": 187,
+        "reward": {
+          "money": 45,
+          "totalExperience": 26,
+          "experiencePerSurvivor": 26,
+          "creativePoints": 4,
+          "survivors": 1
+        }
+      },
+      {
+        "encounter": 152,
+        "scene": 10,
+        "result": "end",
+        "predefeated": [],
+        "hidden": [
+          6003,
+          6004
+        ],
+        "actions": 3,
+        "ticks": 68,
+        "reward": {
+          "money": 30,
+          "totalExperience": 18,
+          "experiencePerSurvivor": 18,
+          "creativePoints": 3,
+          "survivors": 1
+        }
+      },
+      {
+        "encounter": 154,
+        "scene": 10,
+        "result": "end",
+        "predefeated": [],
+        "hidden": [
+          6000,
+          6003
+        ],
+        "actions": 8,
+        "ticks": 218,
+        "reward": {
+          "money": 85,
+          "totalExperience": 50,
+          "experiencePerSurvivor": 50,
+          "creativePoints": 6,
+          "survivors": 1
+        }
+      },
+      {
+        "encounter": 155,
+        "scene": 10,
+        "result": "end",
+        "predefeated": [],
+        "hidden": [
+          6002
+        ],
+        "actions": 8,
+        "ticks": 221,
+        "reward": {
+          "money": 80,
+          "totalExperience": 54,
+          "experiencePerSurvivor": 54,
+          "creativePoints": 8,
+          "survivors": 1
+        }
+      },
+      {
+        "encounter": 157,
+        "scene": 122,
+        "result": "end",
+        "predefeated": [],
+        "hidden": [
+          6006,
+          6007,
+          6000,
+          6001
+        ],
+        "actions": 14,
+        "ticks": 335,
+        "reward": {
+          "money": 130,
+          "totalExperience": 74,
+          "experiencePerSurvivor": 74,
+          "creativePoints": 12,
+          "survivors": 1
+        }
+      },
+      {
+        "encounter": 159,
+        "scene": 10,
+        "result": "end",
+        "predefeated": [],
+        "hidden": [
+          6006,
+          6000,
+          6001,
+          6004
+        ],
+        "actions": 12,
+        "ticks": 268,
+        "reward": {
+          "money": 90,
+          "totalExperience": 66,
+          "experiencePerSurvivor": 66,
+          "creativePoints": 8,
+          "survivors": 1
+        }
+      },
+      {
+        "encounter": 160,
+        "scene": 10,
+        "result": "end",
+        "predefeated": [],
+        "hidden": [
+          6006,
+          6000,
+          6001,
+          6002,
+          6003,
+          6005
+        ],
+        "actions": 15,
+        "ticks": 318,
+        "reward": {
+          "money": 125,
+          "totalExperience": 78,
+          "experiencePerSurvivor": 78,
+          "creativePoints": 10,
+          "survivors": 1
+        }
+      },
+      {
+        "encounter": 162,
+        "scene": 274,
+        "result": "end",
+        "predefeated": [],
+        "hidden": [
+          6010,
+          6011,
+          6008,
+          6004
+        ],
+        "actions": 13,
+        "ticks": 335,
+        "reward": {
+          "money": 150,
+          "totalExperience": 84,
+          "experiencePerSurvivor": 84,
+          "creativePoints": 8,
+          "survivors": 1
+        }
+      },
+      {
+        "encounter": 163,
+        "scene": 274,
+        "result": "end",
+        "predefeated": [],
+        "hidden": [
+          6009,
+          6011,
+          6004,
+          6005,
+          6006,
+          6007
+        ],
+        "actions": 18,
+        "ticks": 381,
+        "reward": {
+          "money": 160,
+          "totalExperience": 96,
+          "experiencePerSurvivor": 96,
+          "creativePoints": 12,
+          "survivors": 1
+        }
+      },
+      {
+        "encounter": 165,
+        "scene": 157,
+        "result": "end",
+        "predefeated": [],
+        "hidden": [
+          8006,
+          6001,
+          8007,
+          8011
+        ],
+        "actions": 18,
+        "ticks": 381,
+        "reward": {
+          "money": 145,
+          "totalExperience": 94,
+          "experiencePerSurvivor": 94,
+          "creativePoints": 15,
+          "survivors": 1
+        }
+      },
+      {
+        "encounter": 169,
+        "scene": 10,
+        "result": "end",
+        "predefeated": [],
+        "hidden": [
+          6200,
+          6202
+        ],
+        "actions": 7,
+        "ticks": 168,
+        "reward": {
+          "money": 54,
+          "totalExperience": 8,
+          "experiencePerSurvivor": 8,
+          "creativePoints": 12,
+          "survivors": 1
+        }
+      },
+      {
+        "encounter": 170,
+        "scene": 10,
+        "result": "end",
+        "predefeated": [],
+        "hidden": [
+          6202,
+          6206
+        ],
+        "actions": 7,
+        "ticks": 191,
+        "reward": {
+          "money": 57,
+          "totalExperience": 16,
+          "experiencePerSurvivor": 16,
+          "creativePoints": 12,
+          "survivors": 1
+        }
+      },
+      {
+        "encounter": 171,
+        "scene": 10,
+        "result": "end",
+        "predefeated": [],
+        "hidden": [
+          6202,
+          6204,
+          6200
+        ],
+        "actions": 7,
+        "ticks": 168,
+        "reward": {
+          "money": 47,
+          "totalExperience": 8,
+          "experiencePerSurvivor": 8,
+          "creativePoints": 12,
+          "survivors": 1
+        }
+      },
+      {
+        "encounter": 172,
+        "scene": 10,
+        "result": "end",
+        "predefeated": [],
+        "hidden": [
+          6202,
+          6204
+        ],
+        "actions": 7,
+        "ticks": 168,
+        "reward": {
+          "money": 52,
+          "totalExperience": 8,
+          "experiencePerSurvivor": 8,
+          "creativePoints": 12,
+          "survivors": 1
+        }
+      },
+      {
+        "encounter": 156,
+        "scene": 10,
+        "result": "end",
+        "predefeated": [],
+        "hidden": [
+          6002,
+          6003
+        ],
+        "actions": 11,
+        "ticks": 271,
+        "reward": {
+          "money": 75,
+          "totalExperience": 56,
+          "experiencePerSurvivor": 56,
+          "creativePoints": 8,
+          "survivors": 1
+        }
+      },
+      {
+        "encounter": 158,
+        "scene": 10,
+        "result": "end",
+        "predefeated": [],
+        "hidden": [
+          6004,
+          6005
+        ],
+        "actions": 11,
+        "ticks": 268,
+        "reward": {
+          "money": 95,
+          "totalExperience": 63,
+          "experiencePerSurvivor": 63,
+          "creativePoints": 8,
+          "survivors": 1
+        }
+      }
+    ]
+  },
+  "scriptedNormal62": {
+    "scope": "Real original binding, explicit compatible map and diagnostic high-defense lead; continuous native frames, actual actions, no outcome injection; final result pose only, not full DOS result timing",
+    "mode": "scripted-normal",
+    "rows": [
+      {
+        "encounter": 62,
+        "scene": 10,
+        "result": "end",
+        "hits": [
+          {
+            "source": "E0",
+            "action": 62,
+            "amount": 0,
+            "frames": 17,
+            "callbacks": 11
+          },
+          {
+            "source": "E0",
+            "action": 62,
+            "amount": 12,
+            "frames": 19,
+            "callbacks": 11
+          },
+          {
+            "source": "E0",
+            "action": 62,
+            "amount": 6,
+            "frames": 19,
+            "callbacks": 11
+          }
+        ],
+        "actions": 9,
+        "ticks": 298
+      }
+    ]
+  },
+  "action119": {
+    "encounters": 2,
+    "executed": 24,
+    "encountersExecuted": 2,
+    "actions": [
+      106,
+      118,
+      119,
+      120
+    ],
+    "blocked": 0,
+    "frames": 3191,
+    "hits": 24,
+    "callbacks": 1770
+  },
+  "naturalOpening": {
+    "status": "PARTIAL",
+    "command": [
+      "$NODE",
+      "tools/verify-original-native-battle-123.mjs",
+      "{game}",
+      "{report}",
+      "--continuous",
+      "--visual-134",
+      "--resumable",
+      "--checkpoint-145",
+      "--export-local-checkpoint"
+    ],
+    "firstRun": "old guide panel digest mismatch",
+    "secondRun": "old sign caption digest mismatch",
+    "thirdRun": "independent natural guide panel and sign caption raster comparisons passed, first battle victory completed; historical idle-only counterfactual image digest differs",
+    "victory": {
+      "actions": 10,
+      "frames": 828,
+      "callbacks": 259,
+      "money": 520,
+      "random": 164,
+      "render": {
+        "stage": "post-victory",
+        "actual": "d5d06d7d1fed915ced26fae8e04afcccf378cdf5c3145da67d0d45ffd76e81eb",
+        "expected": "227089b824434b85fc2a77aab7989a04be478dcde297a4b826f17e7b848e47a2"
+      }
+    },
+    "legacyIdleOnly": {
+      "actual": "3028845798037b2bed535d0305ce643113ae2dc898d3c60506785166a81798ee",
+      "expected": "227089b824434b85fc2a77aab7989a04be478dcde297a4b826f17e7b848e47a2"
+    },
+    "changedRasterBaselines": [
+      {
+        "kind": "guide panel",
+        "old": "93bb4b532897bcf8de879e968fe27d5143968ab2ad03d0a00d489d339ebdc63c",
+        "new": "51edbb1c88ddc36054614a9e885a5c1443a624292fb4e11381979cbfc1f87b4f",
+        "independentReference": "PASS"
+      },
+      {
+        "kind": "sign caption",
+        "old": "9bd87c6fb4d6f9677d0b0b50688ecae4d23d29270ca0c6d2902a011a88987742",
+        "new": "7b73021bbd886d11b9fb80f41c284c3b82b786490dad6aefa340861198358427",
+        "independentReference": "PASS"
+      }
+    ],
+    "legacyPostVictoryOracle": "retained unchanged; cause not established; full opening acceptance not passed",
+    "exitCode": 1,
+    "acceptanceStatus": "FAIL"
+  },
+  "previousPrivateChecks": {
+    "194": "PASS",
+    "195": "PASS",
+    "196": "PASS",
+    "197": "PASS",
+    "198": "PASS",
+    "199": "PASS"
+  },
+  "manifestCases": 263,
+  "manifestExecuted": false,
+  "changedFiles": [
+    "docs/MIGRATION-200.md",
+    "docs/PROJECT_GOALS.md",
+    "docs/bringup.md",
+    "src/core/graphics/ScreenText.ts",
+    "tests/screenText.test.ts",
+    "tools/local-validation/kit-verification-200.json",
+    "tools/local-validation/manifest.json",
+    "tools/verify-final-battles-168.mjs",
+    "tools/verify-original-native-battle-123.mjs",
+    "tools/verify-rendering-200.mjs"
+  ],
+  "limitations": [
+    "No native DOS trace; raw search branch projection retains unmodeled residual writes.",
+    "Actual setup debug byte0; debug mid-draw wait/resume not implemented.",
+    "Original empty-party and simplified attack isolation failures preserved; real contextual counterparts verified.",
+    "Natural opening first victory reached; legacy idle-only postbattle raster assertion remains FAIL; root cause unresolved. No full natural campaign or late seed replay.",
+    "Formal Vite/Vitest/browser unavailable or not executed. Only targeted cases, not full acceptance."
+  ]
+}

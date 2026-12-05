@@ -1,0 +1,444 @@
+{
+  "batch": 215,
+  "baselineBatch": 214,
+  "scope": "Natural tasks158–163, five genuine victories, Sirius recruitment, full church sequence and forest approach. Bounded automatic audio request correction.",
+  "coreTests": {
+    "passed": 1068,
+    "failed": 0,
+    "mode": "offline node core adapter",
+    "compile": true
+  },
+  "coordinatorTests": {
+    "passed": 26,
+    "failed": 0
+  },
+  "architecture": {
+    "scope": "Static module dependency directions, not full semantic generality or DOM-global proof",
+    "counts": {
+      "compat": 64,
+      "core": 136,
+      "frontend": 12
+    },
+    "imports": 1226,
+    "edges": {
+      "compat -> core": 414,
+      "compat -> compat": 146,
+      "core -> core": 550,
+      "frontend -> core": 88,
+      "frontend -> frontend": 9,
+      "frontend -> compat": 18,
+      "frontend -> external": 1
+    },
+    "violations": []
+  },
+  "formalToolchain": {
+    "typecheck": {
+      "returnCode": 2,
+      "logTail": "\n> opentuntown@0.0.0 typecheck\n> tsc --noEmit\n\nerror TS2688: Cannot find type definition file for 'vite/client'.\n  The file is in the program because:\n    Entry point of type library 'vite/client' specified in compilerOptions\n"
+    },
+    "vitest": {
+      "returnCode": 127,
+      "logTail": "\n> opentuntown@0.0.0 test\n> vitest run\n\nsh: 1: vitest: Permission denied\n"
+    },
+    "build": {
+      "returnCode": 2,
+      "logTail": "\n> opentuntown@0.0.0 build\n> tsc --noEmit && vite build\n\nerror TS2688: Cannot find type definition file for 'vite/client'.\n  The file is in the program because:\n    Entry point of type library 'vite/client' specified in compilerOptions\n"
+    }
+  },
+  "browser": {
+    "scope": "Current player imported real late checkpoint; actual UI save, canvas, mobile and zero external requests. Not DOS differential.",
+    "scene": 746,
+    "records": [
+      162,
+      163
+    ],
+    "canvasSha256": "38924a283fae9a620bbe5903638302e1c713b5e87ea0bc9e2096f92891463fbc",
+    "checkpoint": true,
+    "pageErrors": [],
+    "networkRequests": [],
+    "mobileNoHorizontalOverflow": true
+  },
+  "player": {
+    "rebuilt": true,
+    "sha256": "b08e9b6eb76ecfd27721509947f6c4532d3a6f654e142d1b4be9d00d26d80759"
+  },
+  "productionSourcesChanged": [
+    "src/core/resource/WaveArchive.ts",
+    "src/core/scene/MapwWorldRuntime.ts",
+    "src/core/scene/OriginalGame.ts"
+  ],
+  "manifestEntries": 489,
+  "manifestEvaluation": [
+    {
+      "id": "natural-215-01",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 75515,
+        "final": {
+          "scene": 368,
+          "p": {
+            "x": 276,
+            "y": 25
+          },
+          "frame": 76566,
+          "phase": "field"
+        },
+        "records": [
+          158
+        ],
+        "battles": [
+          {
+            "encounter": 168,
+            "outcome": 2,
+            "actions": 15,
+            "ticks": 649,
+            "reward": {
+              "money": 15,
+              "totalExperience": 6,
+              "experiencePerSurvivor": 3,
+              "creativePoints": 9,
+              "survivors": 2
+            }
+          }
+        ],
+        "completed": 218,
+        "money": 3661,
+        "cp": 200,
+        "checkpointSha256": "22b540d43f3ebda01166b61537b1d048cfdf44fd93f56d0f8fa79c852dd6b426"
+      }
+    },
+    {
+      "id": "natural-215-02",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 76566,
+        "final": {
+          "scene": 368,
+          "p": {
+            "x": 247,
+            "y": 27
+          },
+          "frame": 76601,
+          "phase": "field"
+        },
+        "records": [
+          158
+        ],
+        "battles": [
+          {
+            "encounter": 172,
+            "outcome": 2,
+            "actions": 10,
+            "ticks": 285,
+            "reward": {
+              "money": 52,
+              "totalExperience": 8,
+              "experiencePerSurvivor": 2,
+              "creativePoints": 12,
+              "survivors": 3
+            }
+          }
+        ],
+        "completed": 3,
+        "money": 3713,
+        "cp": 212,
+        "checkpointSha256": "7802e243815df07097b4ac42db7b54461c7b4ee2d7415f03f22aa98a1c309887"
+      }
+    },
+    {
+      "id": "natural-215-03",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 76601,
+        "final": {
+          "scene": 368,
+          "p": {
+            "x": 146,
+            "y": 25
+          },
+          "frame": 76686,
+          "phase": "field"
+        },
+        "records": [
+          159
+        ],
+        "battles": [
+          {
+            "encounter": 59,
+            "outcome": 2,
+            "actions": 3,
+            "ticks": 59,
+            "reward": {
+              "money": 65,
+              "totalExperience": 52,
+              "experiencePerSurvivor": 26,
+              "creativePoints": 20,
+              "survivors": 2
+            }
+          }
+        ],
+        "completed": 8,
+        "money": 3778,
+        "cp": 232,
+        "checkpointSha256": "178d4443262aceda1caaee0f8e49275638643a64821b0e6b5547bb7373330f73"
+      }
+    },
+    {
+      "id": "natural-215-04",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 76686,
+        "final": {
+          "scene": 476,
+          "p": {
+            "x": 1,
+            "y": 21
+          },
+          "frame": 77140,
+          "phase": "field"
+        },
+        "records": [
+          159
+        ],
+        "battles": [
+          {
+            "encounter": 166,
+            "outcome": 2,
+            "actions": 18,
+            "ticks": 1032,
+            "reward": {
+              "money": 15,
+              "totalExperience": 6,
+              "experiencePerSurvivor": 6,
+              "creativePoints": 9,
+              "survivors": 1
+            }
+          }
+        ],
+        "completed": 48,
+        "money": 3793,
+        "cp": 241,
+        "checkpointSha256": "a796412147b98ad13f64848b907e8a390eabbd81eb08aa53885207b68b744237"
+      }
+    },
+    {
+      "id": "natural-215-05",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 77140,
+        "final": {
+          "scene": 476,
+          "p": {
+            "x": 30,
+            "y": 21
+          },
+          "frame": 77174,
+          "phase": "field"
+        },
+        "records": [
+          160
+        ],
+        "battles": [],
+        "completed": 1,
+        "money": 3793,
+        "cp": 241,
+        "checkpointSha256": "ba5a951175e75c12df780d6a69938b5f5bf100d7c6583243e25be8fbbd80c3a6"
+      }
+    },
+    {
+      "id": "natural-215-06",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 77174,
+        "final": {
+          "scene": 519,
+          "p": {
+            "x": 6,
+            "y": 8
+          },
+          "frame": 77816,
+          "phase": "field"
+        },
+        "records": [
+          160
+        ],
+        "battles": [],
+        "completed": 81,
+        "money": 3793,
+        "cp": 241,
+        "checkpointSha256": "a579eed4161888896471dea8e5f23838486e3972468195d8815bd4ec000e418f"
+      }
+    },
+    {
+      "id": "natural-215-07",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 77816,
+        "final": {
+          "scene": 519,
+          "p": {
+            "x": 181,
+            "y": 19
+          },
+          "frame": 77973,
+          "phase": "field"
+        },
+        "records": [
+          161
+        ],
+        "battles": [
+          {
+            "encounter": 60,
+            "outcome": 2,
+            "actions": 5,
+            "ticks": 179,
+            "reward": {
+              "money": 70,
+              "totalExperience": 44,
+              "experiencePerSurvivor": 14,
+              "creativePoints": 0,
+              "survivors": 3
+            }
+          }
+        ],
+        "completed": 8,
+        "money": 3863,
+        "cp": 241,
+        "checkpointSha256": "4c907d5b4ddd9e616ab4be1060e74793d6d7f54155e08b7106895a08ce2278e6"
+      }
+    },
+    {
+      "id": "natural-215-08",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 77973,
+        "final": {
+          "scene": 287,
+          "p": {
+            "x": 1,
+            "y": 23
+          },
+          "frame": 78124,
+          "phase": "field"
+        },
+        "records": [
+          161
+        ],
+        "battles": [],
+        "completed": 43,
+        "money": 3863,
+        "cp": 241,
+        "checkpointSha256": "e7a097163c047d169c37b960664eed5e04cd7a73b53665bf078dcdb04f16d8e2"
+      }
+    },
+    {
+      "id": "natural-215-09",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 78124,
+        "final": {
+          "scene": 368,
+          "p": {
+            "x": 276,
+            "y": 25
+          },
+          "frame": 78131,
+          "phase": "field"
+        },
+        "records": [
+          162,
+          163
+        ],
+        "battles": [],
+        "completed": 1,
+        "money": 3863,
+        "cp": 241,
+        "checkpointSha256": "af12041bbe6823fd9961e226c8591186f494e689b4274cbb4ee99b676092707b"
+      }
+    },
+    {
+      "id": "natural-215-10",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 78131,
+        "final": {
+          "scene": 742,
+          "p": {
+            "x": 17,
+            "y": 23
+          },
+          "frame": 78160,
+          "phase": "field"
+        },
+        "records": [
+          162,
+          163
+        ],
+        "battles": [],
+        "completed": 3,
+        "money": 3863,
+        "cp": 241,
+        "checkpointSha256": "3227946793a82e99c38ec78858746d6e743268d1634eff438390baccaaf930d6"
+      }
+    },
+    {
+      "id": "natural-215-11",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 78160,
+        "final": {
+          "scene": 746,
+          "p": {
+            "x": 36,
+            "y": 10
+          },
+          "frame": 78227,
+          "phase": "field"
+        },
+        "records": [
+          162,
+          163
+        ],
+        "battles": [],
+        "completed": 2,
+        "money": 3863,
+        "cp": 241,
+        "checkpointSha256": "916fc2fa32e3ebae20e4d01cfd48970363c36753e5e8f1b8e29c31d8bbc58d0a"
+      }
+    }
+  ],
+  "generatedSeedPlanValidation": true,
+  "newBlocker": {
+    "scene": 746,
+    "reference": 1450,
+    "chapter": 14,
+    "offset": 30572,
+    "opcode": 21,
+    "operandsPrefix": [
+      488,
+      65535,
+      543,
+      1768
+    ],
+    "error": "CHNA placement footprint outside decoded map",
+    "resolved": false,
+    "stableCheckpointSha256": "916fc2fa32e3ebae20e4d01cfd48970363c36753e5e8f1b8e29c31d8bbc58d0a"
+  },
+  "limitations": [
+    "Task162/163 remain active; scene746 native placement blocker remains unresolved.",
+    "Only four scoped independent repeats and two route-prefix comparisons; no full489 replay or DOS differential.",
+    "WAV388 is unplayable under strict PCM; no sample replacement or full AIL timing claim. Browser latest checkpoint passed, not church audio playback or marker-specific UI.",
+    "Formal Vite/Vitest unavailable."
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "batch": 199,
+  "baselineBatch": 198,
+  "baselineArchiveSha256": "a7e3b09e24318b53c5c01e9fe9028379711304b9c5529ced2465d7eced4a7af5",
+  "scope": "Offline core regression, direct text clipping, full-size outline and indexed 6C panel. Not full original runtime or native DOS execution.",
+  "coreTests": {
+    "passed": 1054,
+    "failed": 0,
+    "baselinePassed": 1048,
+    "added": 6
+  },
+  "coreCompile": "PASS",
+  "standaloneBuild": "PASS",
+  "architecture": {
+    "scope": "Static module dependency directions, not full semantic generality or DOM-global proof",
+    "counts": {
+      "compat": 64,
+      "core": 135,
+      "frontend": 12
+    },
+    "imports": 1221,
+    "edges": {
+      "compat -> core": 414,
+      "compat -> compat": 146,
+      "core -> core": 545,
+      "frontend -> core": 88,
+      "frontend -> frontend": 9,
+      "frontend -> compat": 18,
+      "frontend -> external": 1
+    },
+    "violations": []
+  },
+  "registry": {
+    "dispatch_entries": 185,
+    "distinct_dispatch_entries": 176,
+    "known_native_entries": 401,
+    "matrix_source_refs": 491,
+    "registry_source_refs": 777,
+    "documented_dependencies": 225,
+    "status": {
+      "CHNA": {
+        "partial": 119
+      },
+      "MAPW_LIVE": {
+        "partial": 33
+      },
+      "MAPW_PACKED": {
+        "partial": 33
+      }
+    },
+    "ida_function_count": null,
+    "ida_export_status": "unavailable"
+  },
+  "coordinatorTests": {
+    "passed": 19,
+    "failed": 0
+  },
+  "privateVerification": {
+    "scope": "Real EXE defaults, CHAIN font bytes and actual CHNA6C rectangles; synthetic framebuffer/palette; no original MENU.WSK pixels or native DOS trace",
+    "filesVerified": 14,
+    "fontCount": 2714,
+    "defaultLimits": [
+      320,
+      200
+    ],
+    "raster": [
+      {
+        "entry": 136513,
+        "flags": 1,
+        "x": 68,
+        "y": 100,
+        "glyphs": 6,
+        "changedPixels": 911,
+        "sha256": "4bbf91bd5c3398e4374ba8306f93e92e543204f7a319a451345c36ae73efc8ca"
+      },
+      {
+        "entry": 136513,
+        "flags": 0,
+        "x": 310,
+        "y": 192,
+        "glyphs": 1,
+        "changedPixels": 16,
+        "sha256": "4535bcf286b3d0aa8bcb6bfbb108921380e0bbebb15e91e17a7f649637156178"
+      },
+      {
+        "entry": 136513,
+        "flags": 2,
+        "x": 310,
+        "y": 192,
+        "glyphs": 1,
+        "changedPixels": 7,
+        "sha256": "bf3fdc9b26abdb07f83a6fef5c058ea1d27a8df07cd36cf683b06c9969e336e0"
+      },
+      {
+        "entry": 136678,
+        "flags": 1,
+        "x": 68,
+        "y": 100,
+        "glyphs": 4,
+        "changedPixels": 645,
+        "sha256": "56474dff2112b02f52fc1e949a66b3cdaf371fcdea8887c9b4e5eae5d85777f3"
+      },
+      {
+        "entry": 136678,
+        "flags": 0,
+        "x": 310,
+        "y": 192,
+        "glyphs": 1,
+        "changedPixels": 41,
+        "sha256": "9f5df586509ec9a33334b99b0b429b25533b61dd8391278dd8ee505623d319bf"
+      },
+      {
+        "entry": 136678,
+        "flags": 2,
+        "x": 310,
+        "y": 192,
+        "glyphs": 1,
+        "changedPixels": 19,
+        "sha256": "6ccb3e72db03db7300cd43cf81db0e5ef6f8ec92acac3211a8d8c57dbf7f1734"
+      }
+    ],
+    "panelRows": [
+      {
+        "chapter": 15,
+        "offset": 52393,
+        "rect": {
+          "x": 16,
+          "y": 40,
+          "width": 288,
+          "height": 96
+        },
+        "expectedBorderTiles": 92,
+        "fillSha256": "79129bde21393bbe8aea914c5798bb195efda261ba63a5bbc2c1661614cf389f",
+        "glyphCount": 21
+      },
+      {
+        "chapter": 15,
+        "offset": 52476,
+        "rect": {
+          "x": 16,
+          "y": 40,
+          "width": 288,
+          "height": 96
+        },
+        "expectedBorderTiles": 92,
+        "fillSha256": "79129bde21393bbe8aea914c5798bb195efda261ba63a5bbc2c1661614cf389f",
+        "glyphCount": 8
+      },
+      {
+        "chapter": 1,
+        "offset": 3414,
+        "rect": {
+          "x": 16,
+          "y": 40,
+          "width": 288,
+          "height": 96
+        },
+        "expectedBorderTiles": 92,
+        "fillSha256": "79129bde21393bbe8aea914c5798bb195efda261ba63a5bbc2c1661614cf389f",
+        "glyphCount": 27
+      },
+      {
+        "chapter": 1,
+        "offset": 3581,
+        "rect": {
+          "x": 16,
+          "y": 40,
+          "width": 288,
+          "height": 96
+        },
+        "expectedBorderTiles": 92,
+        "fillSha256": "79129bde21393bbe8aea914c5798bb195efda261ba63a5bbc2c1661614cf389f",
+        "glyphCount": 27
+      },
+      {
+        "chapter": 1,
+        "offset": 3512,
+        "rect": {
+          "x": 16,
+          "y": 40,
+          "width": 288,
+          "height": 96
+        },
+        "expectedBorderTiles": 92,
+        "fillSha256": "79129bde21393bbe8aea914c5798bb195efda261ba63a5bbc2c1661614cf389f",
+        "glyphCount": 8
+      },
+      {
+        "chapter": 1,
+        "offset": 3679,
+        "rect": {
+          "x": 16,
+          "y": 40,
+          "width": 288,
+          "height": 96
+        },
+        "expectedBorderTiles": 92,
+        "fillSha256": "79129bde21393bbe8aea914c5798bb195efda261ba63a5bbc2c1661614cf389f",
+        "glyphCount": 8
+      }
+    ],
+    "menuBorder": "NOT RUN: original MENU.WSK absent"
+  },
+  "staticGraphRegression": {
+    "chapters": [
+      {
+        "chapter": 7,
+        "roots": 101,
+        "complete": 77,
+        "missingOnly": 24,
+        "other": 0
+      },
+      {
+        "chapter": 12,
+        "roots": 45,
+        "complete": 43,
+        "missingOnly": 2,
+        "other": 0
+      },
+      {
+        "chapter": 15,
+        "roots": 101,
+        "complete": 101,
+        "missingOnly": 0,
+        "other": 0
+      },
+      {
+        "chapter": 1,
+        "roots": 294,
+        "complete": 290,
+        "missingOnly": 4,
+        "other": 0
+      },
+      {
+        "chapter": 2,
+        "roots": 124,
+        "complete": 116,
+        "missingOnly": 8,
+        "other": 0
+      }
+    ],
+    "roots": 665,
+    "complete": 627,
+    "missingOnly": 38,
+    "otherIssues": []
+  },
+  "previousPrivateChecks": {
+    "194": "PASS",
+    "195": "PASS",
+    "196": "PASS",
+    "197": "PASS",
+    "198": "PASS"
+  },
+  "collectorTest": {
+    "status": "PASS",
+    "scope": "Original EXE/MAPA and synthetic archives; six selected resource entries, optional setup byte only"
+  },
+  "manifestCases": 262,
+  "manifestExecuted": false,
+  "changedFiles": [
+    "docs/MIGRATION-199.md",
+    "docs/PROJECT_GOALS.md",
+    "docs/bringup.md",
+    "docs/engine/function-registry.json",
+    "docs/engine/opcode-matrix.json",
+    "src/core/battle/OriginalStockMenu.ts",
+    "src/core/graphics/ChainFont.ts",
+    "src/core/graphics/OriginalDrawDiagnostic.ts",
+    "src/core/graphics/OriginalTextPanel.ts",
+    "src/core/graphics/ScreenText.ts",
+    "src/core/scene/OriginalGameFrame.ts",
+    "src/player/main.ts",
+    "tests/screenText.test.ts",
+    "tools/collect-repair-inputs-199.py",
+    "tools/local-validation/kit-verification-199.json",
+    "tools/local-validation/manifest.json",
+    "tools/verify-repair-inputs-199.mjs"
+  ],
+  "limitations": [
+    "No full installation, formal Vite/Vitest/browser or natural replay.",
+    "Actual MENU.WSK missing; border tile order and synthetic pixel composition tested, real border sprites not tested.",
+    "Actual startup text flags zero. Full-glyph outline verified with explicit flags; clipped outline and nondefault clip registers remain partial.",
+    "Native VGA direct-display persistence and actor-caption clipping are bounded host projections.",
+    "Diagnostic wait/keyboard resume and actual SETUP.SAV integration remain unimplemented.",
+    "Full finale/postbattle state and DOS raw heap residual writes remain unverified."
+  ]
+}

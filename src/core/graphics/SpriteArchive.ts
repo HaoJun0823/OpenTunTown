@@ -14,6 +14,9 @@ export interface IndexedFrame {
   kinds: Uint8Array;
   trailingBytes: number;
 }
+export type NativeFieldDrawRejection=
+ |{offset:number;entry:0x21541}
+ |{offset:number;entry:0x215e6;height:number;width?:number};
 export interface FrameOptions {
   /** Raw 存在不透明及色键两种绘制路径；默认按色键 FE 预览。 */
   rawColorKey?: number | null;
@@ -46,6 +49,42 @@ export class SpriteArchive {
     sorted.forEach((offset,i) => this.ends.set(offset, sorted[i+1] ?? sentinel));
   }
   get count(): number { return this.offsets.length; }
+
+  /** @2B333..2B341 reads a raw DWORD before checking 0x30000.
+   * Even a non-directory index can fetch bytes inside the loaded block.
+   * Return the evidenced diagnostic branch only if that DWORD is present.
+   * Do not emulate neighboring allocation memory or treat pixel bytes
+   * as a valid frame. The actual diagnostic overlay is a separate owner. */
+  nativeFieldDrawRejection(index:number):NativeFieldDrawRejection|undefined {
+    if(!Number.isSafeInteger(index)||index<0||index>=this.bytes.length/4||index*4+4>this.bytes.length)
+      return undefined;
+    const v=new DataView(this.bytes.buffer,this.bytes.byteOffset,this.bytes.byteLength);
+    const offset=v.getUint32(index*4,true);
+    if(offset>0x30000)return {offset,entry:0x21541};
+    // 2B349 checks height first, then width at 2B35B.
+    // Only project a branch whose exact input word is available.
+    if(offset+2>this.bytes.length)return undefined;
+    const height=v.getUint16(offset,true);
+    if(height>200)return {offset,entry:0x215e6,height};
+    if(offset+4>this.bytes.length)return undefined;
+    const width=v.getUint16(offset+2,true);
+    if(width>320)return {offset,entry:0x215e6,height,width};
+    return undefined;
+  }
+
+  /** 2D472..2D481: the mouse scan reads the raw table DWORD and
+   * the height/width WORDs, not pixels, sentinel extent or the draw
+   * routine's 30000h and 320x200 rejection gates.
+   * Only read within the supplied decoded archive allocation. */
+  nativePointerExtent(index:number):{width:number;height:number} {
+    if(!Number.isSafeInteger(index)||index<0||index*4+4>this.bytes.length)
+      throw new RangeError(`Original pointer offset DWORD unavailable: ${this.label}, frame ${index}`);
+    const v=new DataView(this.bytes.buffer,this.bytes.byteOffset,this.bytes.byteLength);
+    const offset=v.getUint32(index*4,true);
+    if(offset+4>this.bytes.length)
+      throw new RangeError(`Original pointer extent outside decoded block: ${this.label}, frame ${index}, offset 0x${offset.toString(16)}`);
+    return {height:v.getUint16(offset,true),width:v.getUint16(offset+2,true)};
+  }
 
   frame(index: number, options: FrameOptions = {}): IndexedFrame {
     if (!Number.isInteger(index) || index < 0 || index >= this.count) throw new RangeError(`Frame index out of range: ${this.label}, requested ${index}, frame count ${this.count}`);

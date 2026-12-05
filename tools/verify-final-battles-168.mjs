@@ -47,7 +47,7 @@ if(win){party.slots[4].hp=party.slots[4].maxHp=12000;party.slots[4].base[0]=sust
 game.state={...world,activeChapter:15,chnaParty:party,pendingScript:{scene,slot:0,reference:ref,cause:'system'}};
 game.script=script;
 const results=[],events={},frames=[],audio=[],pictures=[],portraits=[],blockers=[];
-const pictureKeys=new Set();
+const pictureKeys=new Set(),scriptOwners=new Set(),screenTextKeys=new Set(),screenTextFrames=[];
 let owner,ack=0,trace=[];
 const resultOwners=[];
 try{
@@ -89,7 +89,7 @@ try{
      }
      const q=b.result();row.outcome=q.outcome;row.ticks=b.snapshot.ticks;row.reward=q.reward;
      console.log('outcome',JSON.stringify({enc:e.encounterId,outcome:q.outcome,ticks:row.ticks,actions:row.actions.length}));
-     owner=game.chna;const eventStart=owner.events.length;resultOwners.push({row,owner,eventStart});game.resumeBattle();
+     owner=game.chna;scriptOwners.add(owner);const eventStart=owner.events.length;resultOwners.push({row,owner,eventStart});game.resumeBattle();
      row.afterAudio=owner.scriptDraft.audio;
      row.growth=q.party?.filter(x=>x.eligible).map(x=>({slot:x.sourceSlot,growth:x.growth}));
      row.restoredMoney=owner.scriptDraft.money;
@@ -102,7 +102,17 @@ try{
      if(row.restored&&e.special)assert(!row.returnEvents.some(x=>x.kind==='presentation-request'&&x.service==='music-configure'));
      console.log('return',JSON.stringify({restored:row.restored,phase:game.phase,reason:game.reason,trace:row.trace.slice(-3)}));
    }else{
-     owner=game.chna;
+     owner=game.chna;if(owner)scriptOwners.add(owner);
+     const layers=game.screenText,layerKey=JSON.stringify(layers);
+     if(layers.length&&!screenTextKeys.has(layerKey)){
+       const movie=game.movieFrame,original=movie?.indices.slice();
+       const frame=renderOriginalGameFrame(res,game.displayWorld,movie,layers,true,game.scrollFrame);
+       assert.deepEqual(frame.screenTextPartial,[]);
+       if(movie)assert.deepEqual(movie.indices,original);
+       screenTextKeys.add(layerKey);
+       screenTextFrames.push({mode:frame.mode,layers:layers.length,panels:layers.filter(l=>l.panel).length,
+         glyphs:layers.reduce((n,l)=>n+l.glyphs.length,0),sha256:createHash('sha256').update(frame.rgba).digest('hex')});
+     }
      if(e.kind==='movie'&&e.nextFrame===e.start)frames.push({id:e.archive,start:e.start,count:e.count});
      if(e.kind==='dialogue'&&e.instruction.portraitWords.length&&game.movieFrame){
        const frame=game.movieFrame,original=frame.indices.slice();
@@ -137,7 +147,8 @@ if(game.phase==='field'){
    final.roundtrip=true;final.bytes=text.length;
  }
 }
-const r={scope:'Original scene893 and explicit CHNA15 request offset; diagnostic lead (HP12000 and attack4001/171 for victory only), no assigned result, no synthetic actors. Not natural campaign reachability.',sustained,fullParty,recruits,scene,ref,win,phase:game.phase,reason:game.reason??blockers.join('; '),ack,results,events,frames,audio,pictures,portraits,final,trace:trace.length?trace:game.trace.slice(-20),completed:game.completedScripts};
+const rawScratchProjections=[...scriptOwners].flatMap(o=>o.events.filter(e=>e.kind==='path-search'&&e.proof));
+const r={rawScratchProjections,screenTextFrames,scope:'Original scene893 and explicit CHNA15 request offset; diagnostic lead (HP12000 and attack4001/171 for victory only), no assigned result, no synthetic actors. Not natural campaign reachability.',sustained,fullParty,recruits,scene,ref,win,phase:game.phase,reason:game.reason??blockers.join('; '),ack,results,events,frames,audio,pictures,portraits,final,trace:trace.length?trace:game.trace.slice(-20),completed:game.completedScripts};
 fs.writeFileSync(out,JSON.stringify(r,null,2)+'\n');
 console.log('final',JSON.stringify({...r,results:r.results.map(x=>({...x,actions:x.actions.length,trace:x.trace?.slice(-3)})),audio:undefined,frames:undefined}));
 
@@ -151,4 +162,10 @@ if(fullParty&&[48291,50205].includes(ref)&&win){
 }
 if(sustained&&ref===50205&&win){
  assert(results.some(b=>b.request.encounterId===62&&b.restored&&b.actions.some(a=>a.actionId===62&&a.decision==='normal'&&a.power>0)));
+ assert.equal(r.phase,'field',r.reason);
+ assert.deepEqual(results.map(b=>[b.request.encounterId,b.outcome,b.restored]),[[62,2,true],[63,2,true]]);
+ assert.equal(events.movie,3535);assert.equal(events.dialogue,49);
+ assert.equal(pictures.length,12);assert.equal(portraits.length,1);
+ assert.equal(r.trace.at(-1)?.opcode,0x6e);assert(r.final?.roundtrip);
+ assert.equal(events.wait,fullParty?561:554);
 }

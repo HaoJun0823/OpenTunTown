@@ -1,0 +1,1360 @@
+{
+  "batch": 201,
+  "baselineBatch": 200,
+  "baselineArchiveSha256": "1135c766b15494f1a45b2364b2f33e75e2ca144664317aef96acd96f66b4cb1f",
+  "scope": "Verification-contract repair and original-resource natural/browser replay; no production engine source changes, no native DOS execution.",
+  "originalExeSha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+  "crossVersionStateComparison": {
+    "baselineBatch": 192,
+    "currentBatch": 200,
+    "originalResourceIdentity": "same CHS installation",
+    "oldExitCode": 0,
+    "oldStrictCurrentExitCode": 1,
+    "comparedStateFields": [
+      "captions",
+      "entry",
+      "fork",
+      "overlays",
+      "party",
+      "pathPool",
+      "script",
+      "victory",
+      "world"
+    ],
+    "structuredStateEqual": true,
+    "stateSha256": "17ee7231883ca50fefdd123da7a6798f4f01d8de67f7288d911273a42ccb080a",
+    "entityRowsPerSnapshot": [
+      88,
+      88,
+      88
+    ],
+    "worldEditCount": 279,
+    "pathPoolEntries": 6,
+    "rasterDifference": {
+      "slot": 87,
+      "nativeHash": "3028845798037b2bed535d0305ce643113ae2dc898d3c60506785166a81798ee",
+      "legacyHash": "227089b824434b85fc2a77aab7989a04be478dcde297a4b826f17e7b848e47a2",
+      "changedPixels": 56,
+      "bounds": [
+        196,
+        111,
+        241,
+        125
+      ]
+    },
+    "historicalReferencePreserved": true,
+    "scope": "Recorded entry/victory/idle-only state fields, not entire DOS heap or all campaign states."
+  },
+  "naturalOpening": {
+    "status": "PASS",
+    "frameClock": {
+      "idleSweeps": 577,
+      "actionSweeps": 259,
+      "preservedSlots": [
+        17,
+        18,
+        19,
+        28,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "exactReplay": true,
+      "restoreMatches": true,
+      "idleOnlyDigest": "3028845798037b2bed535d0305ce643113ae2dc898d3c60506785166a81798ee",
+      "idleCaptionEvidence": {
+        "slot": 87,
+        "nativeHash": "3028845798037b2bed535d0305ce643113ae2dc898d3c60506785166a81798ee",
+        "legacyHash": "227089b824434b85fc2a77aab7989a04be478dcde297a4b826f17e7b848e47a2",
+        "changedPixels": 56,
+        "bounds": [
+          196,
+          111,
+          241,
+          125
+        ]
+      },
+      "terminalDisplayUpdates": 19,
+      "legacyIdleReferenceSweeps": 558,
+      "continuous": {
+        "idleUpdates": 577,
+        "idleDraws": 469,
+        "actionUpdates": 259,
+        "actionDraws": 828,
+        "sounds": 20
+      }
+    },
+    "renderChecks": [
+      {
+        "stage": "post-victory",
+        "actual": "d5d06d7d1fed915ced26fae8e04afcccf378cdf5c3145da67d0d45ffd76e81eb",
+        "expected": "227089b824434b85fc2a77aab7989a04be478dcde297a4b826f17e7b848e47a2",
+        "matched": false
+      },
+      {
+        "stage": "continued-field",
+        "actual": "f8898419a65702b17a3ad3d2dbe59e07ccd0453bd63afdd889cc14fc752c7327",
+        "expected": "6de39ace2685062a2b51a61a68ee4093a1ae4e090372668e1023b3a337beea1c",
+        "matched": false
+      }
+    ],
+    "checkpoints": {
+      "checkpoints": [
+        {
+          "label": "opening complete",
+          "scene": 8,
+          "frames": 0,
+          "completed": 4,
+          "bytes": 954562,
+          "rng": 0,
+          "party": 0,
+          "edits": 273,
+          "activePaths": 3,
+          "digest": "5e67e611dc71ccfe8574c0b03c83a8738db93cc7f48e6e1211c5f5bb889db3a7",
+          "identical": true,
+          "replaced": true
+        },
+        {
+          "label": "cross-map field",
+          "scene": 477,
+          "frames": 700,
+          "completed": 79,
+          "bytes": 966272,
+          "rng": 0,
+          "party": 0,
+          "edits": 277,
+          "activePaths": 0,
+          "digest": "9e9f2db911dd05d02241e4fdf58ec73a54f476227c34f268e06b650800bc148b",
+          "identical": true,
+          "replaced": true
+        },
+        {
+          "label": "recruited party",
+          "scene": 202,
+          "frames": 1446,
+          "completed": 171,
+          "bytes": 994069,
+          "rng": 0,
+          "party": 0,
+          "edits": 279,
+          "activePaths": 2,
+          "digest": "afb3906be71fdf1dbe95af14e8a328f6ff1e63329ac8f7edfa94505153022db2",
+          "identical": true,
+          "replaced": true
+        },
+        {
+          "label": "victory continued field",
+          "scene": 202,
+          "frames": 1532,
+          "completed": 187,
+          "bytes": 996837,
+          "rng": 164,
+          "party": 1,
+          "edits": 279,
+          "activePaths": 3,
+          "digest": "f8898419a65702b17a3ad3d2dbe59e07ccd0453bd63afdd889cc14fc752c7327",
+          "identical": true,
+          "replaced": true
+        }
+      ],
+      "additionalReplay": 4,
+      "battleSaveRejected": true
+    },
+    "reportSha256": "f928d7541c6fc1dc097968bbbecbe19a84996bf01972027a48b9f09cc753a270"
+  },
+  "naturalChain": {
+    "passed": 17,
+    "failed": 0,
+    "stages": [
+      {
+        "id": "natural-opening",
+        "status": "PASS",
+        "reportSha256": "f928d7541c6fc1dc097968bbbecbe19a84996bf01972027a48b9f09cc753a270",
+        "checkpoints": [
+          {
+            "name": "ott201-natural-opening.json.checkpoint",
+            "bytes": 996837,
+            "sha256": "44ac6fd407ad1b98d4992a4d013e26c73bd6dfe5fa71c7f45a21011f2edd26ef"
+          }
+        ],
+        "endpoint": {}
+      },
+      {
+        "id": "natural-base",
+        "status": "PASS",
+        "reportSha256": "1b713eb447706503946da23843ed6db4d2124d97d0d50f10a53e1d79e7dc25e7",
+        "checkpoints": [
+          {
+            "name": "ott201-natural-base.json.checkpoint",
+            "bytes": 984843,
+            "sha256": "859b8b8e515ac50b6409546b9486582fc50920728e1720311669577c0863eab1"
+          }
+        ],
+        "steps": 124,
+        "scriptCount": 21,
+        "frames": 104,
+        "endpoint": {
+          "scene": 511,
+          "frame": 1636,
+          "phase": "field"
+        }
+      },
+      {
+        "id": "natural-items",
+        "status": "PASS",
+        "reportSha256": "da1848134760c457cfa2c4549e8a84ac1d005c48979acfcc47d43d2175fa3006",
+        "checkpoints": [
+          {
+            "name": "ott201-natural-items.json.checkpoint",
+            "bytes": 985409,
+            "sha256": "a56c1f5604176304d2762cca362e6bb40f4898075dd766ff101967a4bc6e06ac"
+          }
+        ],
+        "endpoint": {
+          "cp": 2,
+          "money": 320
+        }
+      },
+      {
+        "id": "natural-supply",
+        "status": "PASS",
+        "reportSha256": "0204b016ab33a29067b43ed94bf960834bdcad9866aefb917eff09177065e6b2",
+        "checkpoints": [
+          {
+            "name": "ott201-natural-supply.json.checkpoint",
+            "bytes": 1008001,
+            "sha256": "67df5686fcc01c112a2e1e5c362f1284e16111c13b2b156730ae7c1a49675406"
+          }
+        ],
+        "steps": 351,
+        "frames": 302,
+        "endpoint": {}
+      },
+      {
+        "id": "natural-street",
+        "status": "PASS",
+        "reportSha256": "9fd00bc3b643b313497e683568c53235ba48fbea880ad44e7f5a57208cd6ea8c",
+        "checkpoints": [
+          {
+            "name": "ott201-natural-street.json.checkpoint",
+            "bytes": 1007424,
+            "sha256": "b7628e83575c60b69b8058148dcc85df58ebd87625029975cb28a5be8f320a94"
+          }
+        ],
+        "steps": 106,
+        "frames": 92,
+        "endpoint": {}
+      },
+      {
+        "id": "natural-plot",
+        "status": "PASS",
+        "reportSha256": "9a6cc92749fb5ef03033977e8a0c75a26d83605755e32d36ef93175cc69ac985",
+        "checkpoints": [
+          {
+            "name": "ott201-natural-plot.json.checkpoint",
+            "bytes": 1014039,
+            "sha256": "8a39bc540fe0e91c939112c95f956ad9f7461582aef717eb02bc22cdc718702b"
+          }
+        ],
+        "steps": 41,
+        "frames": 37,
+        "endpoint": {}
+      },
+      {
+        "id": "natural-road",
+        "status": "PASS",
+        "reportSha256": "dcc78d45d797fa58b254607c0f53ec171215df8594d8bf5b2def8d34768ba69f",
+        "checkpoints": [
+          {
+            "name": "ott201-natural-road.json.captured.checkpoint",
+            "bytes": 1103126,
+            "sha256": "86aaa7d760133fc7e6057cab91855111eabeeaa8615857c52bb70b787c56bc6a"
+          },
+          {
+            "name": "ott201-natural-road.json.hunt.checkpoint",
+            "bytes": 1017095,
+            "sha256": "0ffeb9c18d52c2b683c6ed0c54f7061e712814ebfb4dddf090171971b2564f9a"
+          },
+          {
+            "name": "ott201-natural-road.json.plot248.checkpoint",
+            "bytes": 1084321,
+            "sha256": "2e2fe7339d9af2959c2a10e7c9011e601ea503ad7e8624d659ece8496cef9aba"
+          },
+          {
+            "name": "ott201-natural-road.json.radio.checkpoint",
+            "bytes": 1088007,
+            "sha256": "a3aa96f286fcdc4b8138dc84189274100d3bff126db82746ceaa21d6c3fe98dd"
+          },
+          {
+            "name": "ott201-natural-road.json.road.checkpoint",
+            "bytes": 1016086,
+            "sha256": "40822e095020deb6cf0948e08132c17c19e46614887bf491a06dc00ace947361"
+          },
+          {
+            "name": "ott201-natural-road.json.wire.checkpoint",
+            "bytes": 1038121,
+            "sha256": "597eefdbee4aa83802a6be7e08fb11a46908a9cbefdc2a85e4c5fb03e1dd4ae4"
+          }
+        ],
+        "phase": "radio-complete",
+        "steps": 1104,
+        "completed": 192,
+        "endpoint": {
+          "point": {
+            "scene": 222,
+            "p": {
+              "x": 153,
+              "y": 22
+            },
+            "frame": 2982,
+            "phase": "field"
+          },
+          "records": [
+            64,
+            68
+          ],
+          "money": 378,
+          "elapsed": {
+            "hours": 0,
+            "minutes": 55
+          }
+        },
+        "battles": []
+      },
+      {
+        "id": "natural-lab",
+        "status": "PASS",
+        "reportSha256": "d6ff285bda538a9f36be2fbb3e61d8f6c6daeb91d43214ac77ad23f74ca0a45e",
+        "checkpoints": [
+          {
+            "name": "ott201-natural-lab.json.equipped.checkpoint",
+            "bytes": 1031574,
+            "sha256": "1dcd1d354e8aa59320dad9ce31b04558f53e4ab4d1499bf5295aeed6d6277932"
+          },
+          {
+            "name": "ott201-natural-lab.json.scene201.checkpoint",
+            "bytes": 1031564,
+            "sha256": "d566e02e931d7aaf55dfce2a49e1b752bce8eea593b07cbd62d66bad88af3ad2"
+          },
+          {
+            "name": "ott201-natural-lab.json.scene223.checkpoint",
+            "bytes": 1041050,
+            "sha256": "64b8b606606b1cbcd72445ff6dc2b4696b169b20c56132e4cbe021e5008a6753"
+          },
+          {
+            "name": "ott201-natural-lab.json.scene476.checkpoint",
+            "bytes": 1028896,
+            "sha256": "6858c59d9e91424bc0096d421795360e6136ac29594315664130ffee78ea4d21"
+          },
+          {
+            "name": "ott201-natural-lab.json.scene478.checkpoint",
+            "bytes": 1030155,
+            "sha256": "a46baf3882b93fa958e4d0aebf13f8d2435f499923b1b2d7976d30c78801aac5"
+          },
+          {
+            "name": "ott201-natural-lab.json.scene480.checkpoint",
+            "bytes": 1031199,
+            "sha256": "ff6419b846fca20f2b24d0a7b08bfe2897f1870d90443209fdb5bffd42572b2b"
+          },
+          {
+            "name": "ott201-natural-lab.json.scene484.checkpoint",
+            "bytes": 1030452,
+            "sha256": "0b24364bf8ece4db26eef8bc4d4e595f741ec0f849f77cd829368ffb49afd68c"
+          },
+          {
+            "name": "ott201-natural-lab.json.scene493.checkpoint",
+            "bytes": 1031131,
+            "sha256": "eb855884656316b1135b37acd1682d72025adacd2a4669efe4f597272e92f943"
+          },
+          {
+            "name": "ott201-natural-lab.json.upgrade-early.checkpoint",
+            "bytes": 1031592,
+            "sha256": "473b31f1bfbc3c8ac412b50becb2d9c1e725b52c53d63fca005d45dd85da5602"
+          },
+          {
+            "name": "ott201-natural-lab.json.upgrade-ready.checkpoint",
+            "bytes": 1031327,
+            "sha256": "984068380cb5b40791469c798208b13f91998a28529f38ce5268e063cce62d99"
+          },
+          {
+            "name": "ott201-natural-lab.json.upgrade-reward.checkpoint",
+            "bytes": 1031593,
+            "sha256": "901f6164e4565cb6b3f0d2d8ce6cf6d0e2f402d2bcbe3ed063dd1b592737f0df"
+          },
+          {
+            "name": "ott201-natural-lab.json.upgrade-start.checkpoint",
+            "bytes": 1031470,
+            "sha256": "ce1a3a1c47712c855e5a0af1b05b3eddf1a28b9efa11f9283c0b4b0045f95a8b"
+          }
+        ],
+        "phase": "lab-complete",
+        "steps": 1971,
+        "completed": 196,
+        "endpoint": {
+          "point": {
+            "scene": 493,
+            "p": {
+              "x": 2,
+              "y": 19
+            },
+            "frame": 4765,
+            "phase": "field"
+          },
+          "records": [
+            68
+          ],
+          "money": 397,
+          "elapsed": {
+            "hours": 1,
+            "minutes": 0
+          },
+          "cp": 18
+        },
+        "battles": [
+          {
+            "encounter": 13,
+            "outcome": 2,
+            "actions": 37,
+            "ticks": 1819
+          }
+        ]
+      },
+      {
+        "id": "natural-lab-return",
+        "status": "PASS",
+        "reportSha256": "a27912415a4aaf13f5a712e086c1e16efd2d96079728c4dcfb2de5db0bbaa26b",
+        "checkpoints": [
+          {
+            "name": "ott201-natural-lab-return.json.scene202.checkpoint",
+            "bytes": 1046661,
+            "sha256": "f7daab5471d2f327eec592ccaadb46f914806a2bba5a45cca378731cef46020b"
+          },
+          {
+            "name": "ott201-natural-lab-return.json.scene477.checkpoint",
+            "bytes": 1033844,
+            "sha256": "435ccbf42c04d928e0dd1c989373be8f0cc0ec73b7e648dd443c8ea4d8594469"
+          },
+          {
+            "name": "ott201-natural-lab-return.json.scene479.checkpoint",
+            "bytes": 1031187,
+            "sha256": "3d7c73fde008df64e2d4a571a096392ffbad7679e83190f5947c446c62a0a5ca"
+          },
+          {
+            "name": "ott201-natural-lab-return.json.scene481.checkpoint",
+            "bytes": 1031246,
+            "sha256": "9711a6ee92474a3d344e71405fafa0566bfbfe339e4030351726a1e776934b88"
+          },
+          {
+            "name": "ott201-natural-lab-return.json.scene485.checkpoint",
+            "bytes": 1031801,
+            "sha256": "b12fbdaac77c9e3165a19a132a1163d26d5195b8d2ccd433775afe333fe2d104"
+          },
+          {
+            "name": "ott201-natural-lab-return.json.scene495.checkpoint",
+            "bytes": 1030747,
+            "sha256": "4e998ee340e463712e6a5003adbd955ea7267ee6660660714c2f4b47042fbf86"
+          }
+        ],
+        "phase": "return-complete",
+        "steps": 425,
+        "completed": 35,
+        "endpoint": {
+          "point": {
+            "scene": 202,
+            "p": {
+              "x": 230,
+              "y": 26
+            },
+            "frame": 5158,
+            "phase": "field"
+          },
+          "records": [
+            68
+          ],
+          "money": 397,
+          "elapsed": {
+            "hours": 1,
+            "minutes": 23
+          },
+          "cp": 18
+        },
+        "battles": []
+      },
+      {
+        "id": "natural-rematch",
+        "status": "PASS",
+        "reportSha256": "993e53b86c17feb3b479c4ad90602ca1d2ef0f80f8ab5a565e83dd9472207ad0",
+        "checkpoints": [
+          {
+            "name": "ott201-natural-rematch.json.rematch-victory.checkpoint",
+            "bytes": 1056458,
+            "sha256": "d5de7149154115752bd2692fc33cb65615d04524af272ac654bb29a4ca7dc39e"
+          }
+        ],
+        "phase": "rematch-complete",
+        "steps": 217,
+        "completed": 30,
+        "endpoint": {
+          "point": {
+            "scene": 202,
+            "p": {
+              "x": 56,
+              "y": 24
+            },
+            "frame": 5345,
+            "phase": "field"
+          },
+          "records": [
+            68
+          ],
+          "money": 454,
+          "elapsed": {
+            "hours": 1,
+            "minutes": 36
+          },
+          "cp": 31
+        },
+        "battles": [
+          {
+            "encounter": 12,
+            "outcome": 2,
+            "actions": 15,
+            "ticks": 723
+          },
+          {
+            "encounter": 14,
+            "outcome": 2,
+            "actions": 15,
+            "ticks": 709
+          },
+          {
+            "encounter": 2,
+            "outcome": 2,
+            "actions": 23,
+            "ticks": 1410
+          }
+        ]
+      },
+      {
+        "id": "natural-training",
+        "status": "PASS",
+        "reportSha256": "049a23917d4d5bb4e937189ed2d48e4c7024b26ef83bc68a82f907ff5167ffcd",
+        "checkpoints": [
+          {
+            "name": "ott201-natural-training.json.scene201.checkpoint",
+            "bytes": 1037709,
+            "sha256": "82e0e9d2dff4935c7b12a889be244d122bc60e4cdbaec7e6d90a3cf8aae9125a"
+          },
+          {
+            "name": "ott201-natural-training.json.scene476.checkpoint",
+            "bytes": 1035450,
+            "sha256": "2c696d570b8eefd89f04e91104709f0ce8b74f4a41ba1829b295b3e9be142105"
+          },
+          {
+            "name": "ott201-natural-training.json.trained.checkpoint",
+            "bytes": 1036414,
+            "sha256": "a236fac7904d89bcd52b4fa934c5c5ea1c0b0a2a64477118277e868017eb38be"
+          }
+        ],
+        "phase": "training-complete",
+        "steps": 319,
+        "completed": 52,
+        "endpoint": {
+          "point": {
+            "scene": 481,
+            "p": {
+              "x": 55,
+              "y": 16
+            },
+            "frame": 5616,
+            "phase": "field"
+          },
+          "records": [
+            68
+          ],
+          "money": 454,
+          "elapsed": {
+            "hours": 1,
+            "minutes": 55
+          },
+          "cp": 31
+        },
+        "battles": []
+      },
+      {
+        "id": "natural-duel-road",
+        "status": "PASS",
+        "reportSha256": "a2f2f10867e92c75069d2581d81db6c02584c3f05508e3c1187e818f2de8b5d9",
+        "checkpoints": [
+          {
+            "name": "ott201-natural-duel-road.json.scene202.checkpoint",
+            "bytes": 1049544,
+            "sha256": "7f07088244bfc35824ae7cb03f4c5d9390aaa3be70c2284f78d11bb4398e4067"
+          },
+          {
+            "name": "ott201-natural-duel-road.json.scene222.checkpoint",
+            "bytes": 1050098,
+            "sha256": "adfb4f4b0846b5b5aac4e7fb56e0c70b5b01628237eeed083d3a5659dc1ab7c3"
+          },
+          {
+            "name": "ott201-natural-duel-road.json.scene477.checkpoint",
+            "bytes": 1039048,
+            "sha256": "4fad8f6eccbb467736c5a092786dbd51ed8cb95217508044efb93bf2bae4400b"
+          },
+          {
+            "name": "ott201-natural-duel-road.json.scene479.checkpoint",
+            "bytes": 1036306,
+            "sha256": "4cdbd307c4379c0dfc8992e4c0b5a4be81ed206c06a740201e12cde3b022368c"
+          }
+        ],
+        "phase": "road-complete",
+        "steps": 563,
+        "completed": 74,
+        "endpoint": {
+          "point": {
+            "scene": 222,
+            "p": {
+              "x": 307,
+              "y": 26
+            },
+            "frame": 6108,
+            "phase": "field"
+          },
+          "records": [
+            68
+          ],
+          "money": 508,
+          "elapsed": {
+            "hours": 2,
+            "minutes": 28
+          },
+          "cp": 40
+        },
+        "battles": [
+          {
+            "encounter": 11,
+            "outcome": 2,
+            "actions": 9,
+            "ticks": 453
+          },
+          {
+            "encounter": 14,
+            "outcome": 2,
+            "actions": 21,
+            "ticks": 1083
+          },
+          {
+            "encounter": 13,
+            "outcome": 2,
+            "actions": 32,
+            "ticks": 1532
+          }
+        ]
+      },
+      {
+        "id": "natural-duel-approach",
+        "status": "PASS",
+        "reportSha256": "a5f5a505bde1d30499878bab13c47c4071644adab2104bee452e3c88601fcdfd",
+        "checkpoints": [
+          {
+            "name": "ott201-natural-duel-approach.json.near-duel.checkpoint",
+            "bytes": 1105734,
+            "sha256": "df451069eea2b67889c33e9c7e5fbbf2270b91cd0540b60bbe8ee390fe91b28b"
+          }
+        ],
+        "phase": "approach-complete",
+        "steps": 260,
+        "completed": 20,
+        "endpoint": {
+          "point": {
+            "scene": 222,
+            "p": {
+              "x": 75,
+              "y": 22
+            },
+            "frame": 6348,
+            "phase": "field"
+          },
+          "records": [
+            68
+          ],
+          "money": 508,
+          "elapsed": {
+            "hours": 2,
+            "minutes": 44
+          },
+          "cp": 40
+        },
+        "battles": []
+      },
+      {
+        "id": "natural-duel",
+        "status": "PASS",
+        "reportSha256": "8370079619a62d1175848be4b72a61bad9bc6f0b3eeb729733918404f729e57a",
+        "checkpoints": [
+          {
+            "name": "ott201-natural-duel.json.duel-victory.checkpoint",
+            "bytes": 1104369,
+            "sha256": "d6c9b284af3043f72c5ea81387efcfdd9743a766e1a68fa5d6cead53a4b58565"
+          }
+        ],
+        "phase": "duel-victory",
+        "steps": 9,
+        "completed": 1,
+        "endpoint": {
+          "point": {
+            "scene": 222,
+            "p": {
+              "x": 63,
+              "y": 24
+            },
+            "frame": 6356,
+            "phase": "field"
+          },
+          "records": [
+            63
+          ],
+          "money": 543,
+          "elapsed": {
+            "hours": 2,
+            "minutes": 44
+          },
+          "cp": 50
+        },
+        "battles": [
+          {
+            "encounter": 4,
+            "outcome": 2,
+            "actions": 35,
+            "ticks": 2055
+          }
+        ]
+      },
+      {
+        "id": "natural-field-entry",
+        "status": "PASS",
+        "reportSha256": "f9715b105b17795e93669fbcbc12b7cf3b03852b6c8255879830300117a9d39c",
+        "checkpoints": [
+          {
+            "name": "ott201-natural-field-entry.json.scene300.checkpoint",
+            "bytes": 1059678,
+            "sha256": "c13924668f8d3ac22192bda7a5979bb37d89ccb18f6ebe86de120a6447f713d8"
+          }
+        ],
+        "phase": "field-entry-complete",
+        "steps": 126,
+        "completed": 67,
+        "endpoint": {
+          "point": {
+            "scene": 300,
+            "p": {
+              "x": 196,
+              "y": 19
+            },
+            "frame": 6419,
+            "phase": "field"
+          },
+          "records": [
+            63
+          ],
+          "money": 543,
+          "elapsed": {
+            "hours": 2,
+            "minutes": 47
+          },
+          "cp": 50
+        },
+        "battles": []
+      },
+      {
+        "id": "natural-cats",
+        "status": "PASS",
+        "reportSha256": "1d7bc98ed561983693f39c2798bc68dcd9330f3b02f3c9ad38d1cbcf0bfc2c15",
+        "checkpoints": [
+          {
+            "name": "ott201-natural-cats.json.cats-complete.checkpoint",
+            "bytes": 1105429,
+            "sha256": "3e91ca2a2c221dd957133d7705293e4f90e39e49266672900628c50e150152fa"
+          },
+          {
+            "name": "ott201-natural-cats.json.victory15.checkpoint",
+            "bytes": 1098549,
+            "sha256": "9f89b7819981fd5e6982df05b77ddf1f0a5c0a862393ffc9fb3a63b9b9ef7578"
+          },
+          {
+            "name": "ott201-natural-cats.json.victory16.checkpoint",
+            "bytes": 1105105,
+            "sha256": "798486e01d0d621097d6cfbaae4b86e85220c1e90a7d47f37ad1b8651cd01766"
+          },
+          {
+            "name": "ott201-natural-cats.json.victory17.checkpoint",
+            "bytes": 1105429,
+            "sha256": "3e91ca2a2c221dd957133d7705293e4f90e39e49266672900628c50e150152fa"
+          }
+        ],
+        "phase": "cats-complete",
+        "steps": 208,
+        "completed": 28,
+        "endpoint": {
+          "point": {
+            "scene": 300,
+            "p": {
+              "x": 36,
+              "y": 21
+            },
+            "frame": 6599,
+            "phase": "field"
+          },
+          "records": [
+            63
+          ],
+          "money": 581,
+          "elapsed": {
+            "hours": 3,
+            "minutes": 0
+          },
+          "cp": 61
+        },
+        "battles": [
+          {
+            "encounter": 15,
+            "outcome": 2,
+            "actions": 17,
+            "ticks": 882
+          },
+          {
+            "encounter": 16,
+            "outcome": 2,
+            "actions": 9,
+            "ticks": 457
+          },
+          {
+            "encounter": 17,
+            "outcome": 2,
+            "actions": 17,
+            "ticks": 872
+          }
+        ]
+      },
+      {
+        "id": "natural-west",
+        "status": "PASS",
+        "reportSha256": "c260b74f77b8c8af530bf08b0039cb8f7e9d69f79497890e6b7ed4c0b815269a",
+        "checkpoints": [
+          {
+            "name": "ott201-natural-west.json.scene306.checkpoint",
+            "bytes": 1054369,
+            "sha256": "31e2adf5ecc91fc27c3fa61fb4443ae41cf4fc6d1e9fa33928d0a1b4251e5e59"
+          }
+        ],
+        "phase": "highway-entry",
+        "steps": 62,
+        "completed": 28,
+        "endpoint": {
+          "point": {
+            "scene": 306,
+            "p": {
+              "x": 146,
+              "y": 20
+            },
+            "frame": 6638,
+            "phase": "field"
+          },
+          "records": [
+            63
+          ],
+          "money": 581,
+          "elapsed": {
+            "hours": 3,
+            "minutes": 6
+          },
+          "cp": 61
+        },
+        "battles": []
+      }
+    ],
+    "checkpointArtifacts": 46,
+    "final": {
+      "point": {
+        "scene": 306,
+        "p": {
+          "x": 146,
+          "y": 20
+        },
+        "frame": 6638,
+        "phase": "field"
+      },
+      "flags": [
+        40,
+        42,
+        46,
+        50,
+        51,
+        52,
+        53,
+        54,
+        56,
+        119,
+        141,
+        142,
+        143,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        156,
+        157,
+        158,
+        159,
+        172,
+        173,
+        179,
+        185,
+        186,
+        229,
+        236,
+        248,
+        280,
+        281,
+        307,
+        309,
+        310,
+        311,
+        319,
+        390,
+        504,
+        506,
+        509,
+        510,
+        511,
+        514,
+        516,
+        517,
+        521,
+        524,
+        701,
+        722,
+        747,
+        788,
+        821,
+        980,
+        981,
+        982,
+        983,
+        984,
+        985,
+        994,
+        995,
+        1002,
+        1012,
+        1013,
+        1014,
+        1018,
+        1019,
+        1026,
+        1078
+      ],
+      "records": [
+        63
+      ],
+      "variables": [
+        10,
+        39,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inventory": [
+        {
+          "id": 331,
+          "count": 47
+        }
+      ],
+      "money": 581,
+      "party": [
+        {
+          "id": 435,
+          "hp": 55,
+          "maxHp": 55,
+          "level": 8,
+          "mp": 17,
+          "maxMp": 17,
+          "skills": [
+            11,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 1,
+          "hp": 65,
+          "maxHp": 65,
+          "level": 8,
+          "mp": 27,
+          "maxMp": 27,
+          "skills": [
+            9,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "elapsed": {
+        "hours": 3,
+        "minutes": 6
+      },
+      "equipment": [
+        155,
+        218,
+        6,
+        6,
+        0
+      ],
+      "calculated": [
+        22,
+        15,
+        26
+      ],
+      "action": 13,
+      "cp": 61
+    }
+  },
+  "browser": {
+    "browser-main-v2": {
+      "status": "PASS",
+      "scope": "Browser-visible local file import, original boot title, new game, normal input/auto clock, diagnostics separation and issue report. Original assets external.",
+      "audioTitle": {
+        "oscillators": 25,
+        "analysers": 1,
+        "nonzeroOutput": true,
+        "originalTrack": 8
+      },
+      "text": {
+        "nativePixelFontSizes": [
+          {
+            "width": 113.99791231732777,
+            "height": 40,
+            "font": 13.000016701461377,
+            "fits": true
+          },
+          {
+            "width": 113.99791231732777,
+            "height": 40,
+            "font": 14.999983298538622,
+            "fits": true
+          },
+          {
+            "width": 113.99791231732777,
+            "height": 40,
+            "font": 11.000016701461377,
+            "fits": true
+          }
+        ],
+        "repoLink": true
+      },
+      "title": {
+        "auto": true,
+        "hash": "164b5c241d6e2358ff9ee04c072636f1994eb91e54ef525bbf93d1b85ec63362",
+        "seconds": 3.88,
+        "debugHidden": true
+      },
+      "newGame": {
+        "originalPanel": "275d13f9c137a6689dc5e2d4b63576518d2cc881a01e743652c2b7501a89eac4",
+        "legacyPreviewPanel": "084916bd2831a5962c595ac0abfbce96314544648db961d1011bacf323cf13d4",
+        "dialogueConfirmations": 60,
+        "autoMoviesAndWaits": true
+      },
+      "audioOpening": {
+        "snapshot": {
+          "state": "suspended",
+          "muted": false,
+          "paused": true,
+          "volume": 0.62,
+          "archive": {
+            "wav": 580,
+            "xmi": 99
+          },
+          "track": 2,
+          "playlist": [
+            {
+              "id": 2,
+              "repeats": 255
+            }
+          ],
+          "channels": [],
+          "activeVoices": 8,
+          "counters": {
+            "musicTracks": 10,
+            "notes": 299,
+            "samples": 29,
+            "stops": 8,
+            "dropped": 0
+          },
+          "warnings": []
+        },
+        "webAudioEvidence": {
+          "oscillators": 265,
+          "buffers": 63,
+          "pcmNonzero": 63
+        }
+      },
+      "field": {
+        "scene": 8,
+        "automaticUpdates": true,
+        "pauseStable": true,
+        "frames": 6,
+        "issueReport": true
+      },
+      "checkpoint": {
+        "savedBytes": 954429,
+        "frame": 6,
+        "scene": 8,
+        "pixelHash": "df2a8e4aa6900f8fcaea5d538371a5b4a9d56bd079b995d7921e8604aadecb98",
+        "invalidImportPreserved": true,
+        "titleContinue": true,
+        "sameExport": true,
+        "pausedAfterLoad": true
+      },
+      "hitDisplaySetting": {
+        "default": "numbers",
+        "toggle": "bars",
+        "restored": "numbers"
+      },
+      "battleClock": {
+        "default": "wait",
+        "toggle": "active",
+        "restored": "wait"
+      },
+      "diagnostics": {
+        "separate": true,
+        "manualMode": true,
+        "originalRegionRoute": "202 -> 264 -> 201"
+      },
+      "returnTitle": {
+        "hash": "164b5c241d6e2358ff9ee04c072636f1994eb91e54ef525bbf93d1b85ec63362",
+        "mobileNoHorizontalOverflow": true
+      },
+      "pageErrors": [],
+      "networkRequests": []
+    },
+    "browser-field-items": {
+      "status": "PASS",
+      "scope": "Actual local original resources and genuine base checkpoint, modern field-item controls and original panels",
+      "tutorials": 3,
+      "research": true,
+      "manufacture": true,
+      "repeat": true,
+      "equipment": true,
+      "checkpoint": true,
+      "pageErrors": [],
+      "networkRequests": []
+    },
+    "browser-combination": {
+      "status": "PASS",
+      "scope": "Real original resources, explicit local diagnostic checkpoint, original help panel and modern combination controls",
+      "tutorial": true,
+      "combination": true,
+      "levelGate": true,
+      "checkpoint": true,
+      "pageErrors": [],
+      "networkRequests": []
+    }
+  },
+  "browserHistoricalPanelFailure": {
+    "legacyExpected": "084916bd2831a5962c595ac0abfbce96314544648db961d1011bacf323cf13d4",
+    "actualAndIndependentReference": "275d13f9c137a6689dc5e2d4b63576518d2cc881a01e743652c2b7501a89eac4",
+    "initialExitCode": 1,
+    "revisedExitCode": 0
+  },
+  "fieldCombination": {
+    "status": "PASS",
+    "batch": 157,
+    "scope": "Actual original resource recipe table and real original field menu tutorial; explicit local diagnostic room511 with flag50 and materials, not natural campaign arrival.",
+    "table": {
+      "rows": 1072,
+      "unique": 520,
+      "conflicts": 37,
+      "selectable": 519,
+      "allSelectableBothOrders": 519
+    },
+    "tutorial": {
+      "reference": 513,
+      "flag": 49,
+      "events": [
+        {
+          "ticks": 600,
+          "input": false,
+          "glyphs": 115,
+          "digest": "b28a424928ffb88abf324e7cb0e1aa0ddb6f596008b4942e4064b776377a7028"
+        },
+        {
+          "ticks": 55555,
+          "input": true,
+          "glyphs": 115,
+          "digest": "b28a424928ffb88abf324e7cb0e1aa0ddb6f596008b4942e4064b776377a7028"
+        }
+      ]
+    },
+    "initialInventory": [
+      {
+        "id": 450,
+        "count": 3
+      },
+      {
+        "id": 451,
+        "count": 2
+      },
+      {
+        "id": 452,
+        "count": 1
+      }
+    ],
+    "finalInventory": [
+      {
+        "id": 450,
+        "count": 1
+      },
+      {
+        "id": 452,
+        "count": 1
+      },
+      {
+        "id": 150,
+        "count": 2
+      }
+    ],
+    "level": 1,
+    "money": 500,
+    "creativePoints": 0,
+    "unchangedTimeAndRandom": true,
+    "checkpointRoundtrip": true,
+    "illegalOperationsRejected": true
+  },
+  "coreTests": {
+    "passed": 1054,
+    "failed": 0,
+    "baselinePassed": 1054,
+    "runner": "node fallback"
+  },
+  "coreCompile": "PASS",
+  "standaloneBuild": "PASS",
+  "standaloneByteIdenticalTo200": true,
+  "architecture": {
+    "scope": "Static module dependency directions, not full semantic generality or DOM-global proof",
+    "counts": {
+      "compat": 64,
+      "core": 135,
+      "frontend": 12
+    },
+    "imports": 1221,
+    "edges": {
+      "compat -> core": 414,
+      "compat -> compat": 146,
+      "core -> core": 545,
+      "frontend -> core": 88,
+      "frontend -> frontend": 9,
+      "frontend -> compat": 18,
+      "frontend -> external": 1
+    },
+    "violations": []
+  },
+  "registry": {
+    "dispatch_entries": 185,
+    "distinct_dispatch_entries": 176,
+    "known_native_entries": 401,
+    "matrix_source_refs": 491,
+    "registry_source_refs": 777,
+    "documented_dependencies": 225,
+    "status": {
+      "CHNA": {
+        "partial": 119
+      },
+      "MAPW_LIVE": {
+        "partial": 33
+      },
+      "MAPW_PACKED": {
+        "partial": 33
+      }
+    },
+    "ida_function_count": null,
+    "ida_export_status": "unavailable"
+  },
+  "coordinatorTests": {
+    "passed": 19,
+    "failed": 0
+  },
+  "manifestCases": 263,
+  "manifestExecuted": false,
+  "changedFiles": [
+    "docs/MIGRATION-201.md",
+    "docs/PROJECT_GOALS.md",
+    "docs/bringup.md",
+    "tools/local-validation/kit-verification-201.json",
+    "tools/local-validation/manifest.json",
+    "tools/verify-original-native-battle-123.mjs",
+    "tools/verify-player-visual-146.py"
+  ],
+  "limitations": [
+    "No production source changed; earlier core fixes remain Batch200.",
+    "No native DOS differential, arbitrary heap residual emulation or debug mid-draw wait implementation.",
+    "Historical direct post-victory/continued hashes still reported unmatched; exact old idle-only counterfactual independently reconstructed.",
+    "All 17 early natural cases passed; no replay of later gap/115 late-stage cases or full natural ending this batch.",
+    "Formal Vite/Vitest dependencies unavailable. Browser late-save case not run; historical late checkpoint attachments absent.",
+    "Original assets, saved checkpoint bytes and local browser screenshots not included."
+  ]
+}

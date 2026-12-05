@@ -1,0 +1,418 @@
+{
+  "batch": 197,
+  "baselineBatch": 196,
+  "baselineArchiveSha256": "1ea0821edbc8830e7f0119bfaae53312fa752d6640da2ee2c7a255a7af361e30",
+  "scope": "Offline core regression, isolated actual original CHNA52/53 operands, raw WSK extent and diagnostic text raster. Not natural gameplay or native DOS execution.",
+  "coreTests": {
+    "passed": 1045,
+    "failed": 0,
+    "baselinePassed": 1040,
+    "added": 5
+  },
+  "coreCompile": "PASS",
+  "standaloneBuild": "PASS",
+  "architecture": {
+    "scope": "Static module dependency directions, not full semantic generality or DOM-global proof",
+    "counts": {
+      "compat": 64,
+      "core": 134,
+      "frontend": 12
+    },
+    "imports": 1217,
+    "edges": {
+      "compat -> core": 414,
+      "compat -> compat": 146,
+      "core -> core": 541,
+      "frontend -> core": 88,
+      "frontend -> frontend": 9,
+      "frontend -> compat": 18,
+      "frontend -> external": 1
+    },
+    "violations": []
+  },
+  "registry": {
+    "dispatch_entries": 185,
+    "distinct_dispatch_entries": 176,
+    "known_native_entries": 401,
+    "matrix_source_refs": 491,
+    "registry_source_refs": 777,
+    "documented_dependencies": 225,
+    "status": {
+      "CHNA": {
+        "partial": 119
+      },
+      "MAPW_LIVE": {
+        "partial": 33
+      },
+      "MAPW_PACKED": {
+        "partial": 33
+      }
+    },
+    "ida_function_count": null,
+    "ida_export_status": "unavailable"
+  },
+  "coordinatorTests": {
+    "passed": 19,
+    "failed": 0
+  },
+  "privateVerification": {
+    "scope": "Isolated original resource commands and raster checks; no full ending, native DOS execution or SETUP file supplied",
+    "filesVerified": 14,
+    "exeSha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+    "ending": {
+      "scene": 893,
+      "initialization": [
+        {
+          "offset": 50883,
+          "selector": 600,
+          "events": [
+            {
+              "kind": "path-search",
+              "slot": 190,
+              "target": 14076,
+              "found": false,
+              "attempts": null,
+              "proof": {
+                "kind": "raw-target-unreachable",
+                "originX": 60,
+                "originY": 6710886,
+                "maxDepth": 499,
+                "minRawOffset": -319596,
+                "maxRawOffset": 396,
+                "residualMemory": "unmodeled"
+              }
+            },
+            {
+              "kind": "place",
+              "slot": 190,
+              "from": 0,
+              "to": 14076,
+              "reason": "search-failed"
+            }
+          ],
+          "position": 14076
+        },
+        {
+          "offset": 50891,
+          "selector": 26,
+          "events": [
+            {
+              "kind": "path-search",
+              "slot": 190,
+              "target": 14076,
+              "found": true,
+              "attempts": 0
+            }
+          ],
+          "position": 14076
+        },
+        {
+          "offset": 50899,
+          "selector": 566,
+          "events": [
+            {
+              "kind": "path-search",
+              "slot": 190,
+              "target": 14076,
+              "found": true,
+              "attempts": 0
+            }
+          ],
+          "position": 14076
+        },
+        {
+          "offset": 50907,
+          "selector": 543,
+          "events": [
+            {
+              "kind": "path-search",
+              "slot": 190,
+              "target": 14076,
+              "found": true,
+              "attempts": 0
+            }
+          ],
+          "position": 14076
+        }
+      ],
+      "stepResults": [
+        {
+          "repetition": 0,
+          "offset": 50917,
+          "selector": 566,
+          "from": 14076,
+          "to": 14076,
+          "descriptor": 256,
+          "busy": true
+        },
+        {
+          "repetition": 0,
+          "offset": 50921,
+          "selector": 26,
+          "from": 14076,
+          "to": 14076,
+          "descriptor": 256,
+          "busy": true
+        },
+        {
+          "repetition": 0,
+          "offset": 50925,
+          "selector": 543,
+          "from": 14076,
+          "to": 14076,
+          "descriptor": 256,
+          "busy": true
+        },
+        {
+          "repetition": 0,
+          "offset": 50929,
+          "selector": 600,
+          "from": 14076,
+          "to": 14076,
+          "descriptor": 256,
+          "busy": true
+        },
+        {
+          "repetition": 1,
+          "offset": 50917,
+          "selector": 566,
+          "from": 14076,
+          "to": 14076,
+          "descriptor": 256,
+          "busy": true
+        },
+        {
+          "repetition": 1,
+          "offset": 50921,
+          "selector": 26,
+          "from": 14076,
+          "to": 14076,
+          "descriptor": 256,
+          "busy": true
+        },
+        {
+          "repetition": 1,
+          "offset": 50925,
+          "selector": 543,
+          "from": 14076,
+          "to": 14076,
+          "descriptor": 256,
+          "busy": true
+        },
+        {
+          "repetition": 1,
+          "offset": 50929,
+          "selector": 600,
+          "from": 14076,
+          "to": 14076,
+          "descriptor": 256,
+          "busy": true
+        },
+        {
+          "repetition": 2,
+          "offset": 50917,
+          "selector": 566,
+          "from": 14076,
+          "to": 14076,
+          "descriptor": 256,
+          "busy": true
+        },
+        {
+          "repetition": 2,
+          "offset": 50921,
+          "selector": 26,
+          "from": 14076,
+          "to": 14076,
+          "descriptor": 256,
+          "busy": true
+        },
+        {
+          "repetition": 2,
+          "offset": 50925,
+          "selector": 543,
+          "from": 14076,
+          "to": 14076,
+          "descriptor": 256,
+          "busy": true
+        },
+        {
+          "repetition": 2,
+          "offset": 50929,
+          "selector": 600,
+          "from": 14076,
+          "to": 14076,
+          "descriptor": 256,
+          "busy": true
+        }
+      ],
+      "followingInstructions": [
+        {
+          "offset": 50933,
+          "opcode": 15,
+          "operands": []
+        },
+        {
+          "offset": 50935,
+          "opcode": 33,
+          "operands": [
+            1,
+            50945
+          ]
+        }
+      ],
+      "temporaryLead39": "NOT RUN",
+      "loopCondition": "NOT RUN",
+      "wholeEnding": "NOT RUN"
+    },
+    "pointer": {
+      "validFrame": {
+        "height": 64,
+        "width": 48
+      },
+      "unsafeIndices": [
+        {
+          "index": 6,
+          "offset": 4264624126,
+          "guard": "PASS"
+        },
+        {
+          "index": 7,
+          "offset": 4294848767,
+          "guard": "PASS"
+        },
+        {
+          "index": 8,
+          "offset": 285212208,
+          "guard": "PASS"
+        },
+        {
+          "index": 9,
+          "offset": 16777982,
+          "guard": "PASS"
+        },
+        {
+          "index": 10,
+          "offset": 419431678,
+          "guard": "PASS"
+        }
+      ]
+    },
+    "diagnostic": {
+      "initialDebugByte": 0,
+      "explicitGateTest": "synthetic setup byte13",
+      "cases": [
+        {
+          "entry": 136513,
+          "message": "二號有錯誤！",
+          "codes": [
+            42055,
+            47289,
+            42675,
+            49145,
+            47998,
+            41289
+          ],
+          "changedPixels": 644,
+          "sha256": "4afb87c36de3687d90b6f1c393d09fa7f1b130b34c3dc9525d41e0681cdff1aa",
+          "defaultGate": "silent",
+          "explicitDebugGate": "requiresInput",
+          "suppressedGate": "silent"
+        },
+        {
+          "entry": 136678,
+          "message": "有錯誤！",
+          "codes": [
+            42675,
+            49145,
+            47998,
+            41289
+          ],
+          "changedPixels": 462,
+          "sha256": "6b46423beedf21876f3bc4b3bb02d6295998c25f8993d8adce337b50eefe2f61",
+          "defaultGate": "silent",
+          "explicitDebugGate": "requiresInput",
+          "suppressedGate": "silent"
+        }
+      ],
+      "midDrawSuspendResume": "NOT IMPLEMENTED"
+    }
+  },
+  "staticGraphRegression": {
+    "chapters": [
+      {
+        "chapter": 7,
+        "roots": 101,
+        "complete": 77,
+        "missingOnly": 24,
+        "other": 0
+      },
+      {
+        "chapter": 12,
+        "roots": 45,
+        "complete": 43,
+        "missingOnly": 2,
+        "other": 0
+      },
+      {
+        "chapter": 15,
+        "roots": 101,
+        "complete": 101,
+        "missingOnly": 0,
+        "other": 0
+      },
+      {
+        "chapter": 1,
+        "roots": 294,
+        "complete": 290,
+        "missingOnly": 4,
+        "other": 0
+      },
+      {
+        "chapter": 2,
+        "roots": 124,
+        "complete": 116,
+        "missingOnly": 8,
+        "other": 0
+      }
+    ],
+    "roots": 665,
+    "complete": 627,
+    "missingOnly": 38,
+    "otherIssues": []
+  },
+  "previousPrivateChecks": {
+    "194": "PASS",
+    "195": "PASS",
+    "196": "PASS"
+  },
+  "manifestCases": 262,
+  "manifestExecuted": false,
+  "changedFiles": [
+    "docs/MIGRATION-197.md",
+    "docs/PROJECT_GOALS.md",
+    "docs/bringup.md",
+    "docs/engine/function-registry.json",
+    "docs/engine/opcode-matrix.json",
+    "src/core/graphics/OriginalDrawDiagnostic.ts",
+    "src/core/graphics/SpriteArchive.ts",
+    "src/core/scene/MapwWorldRuntime.ts",
+    "src/core/scene/OriginalGame.ts",
+    "src/core/scene/OriginalGameFrame.ts",
+    "src/core/script/ChapterScripts.ts",
+    "src/player/main.ts",
+    "tests/graphics.test.ts",
+    "tests/mapwWorldRuntime.test.ts",
+    "tests/screenText.test.ts",
+    "tools/local-validation/kit-verification-197.json",
+    "tools/local-validation/manifest.json",
+    "tools/verify-repair-inputs-197.mjs"
+  ],
+  "limitations": [
+    "No complete original installation, standard Vite/Vitest/browser or full natural replay.",
+    "The actual SETUP.SAV was not provided. Normal game uses EXE initial debug byte; independent gate/raster checks use a synthetic byte. Mid-draw input wait and resume remain unimplemented.",
+    "Pointer extent reads outside the decoded WSK allocation are still guarded. Sprite archive directory validation remains strict.",
+    "Direct raw parser corrected; general clipping, outline mode and panel texture still partial.",
+    "Isolated 12 path step calls are not the original complete loop. CHNA39,0F,21 and complete ending not executed.",
+    "Batch196 scratch result proof does not reproduce exact residual heap marks or search attempts."
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "batch": 194,
+  "baselineBatch": 193,
+  "scope": "Actual core, architecture, native dispatch and private original fragment checks; no full game replay",
+  "coreTests": {
+    "passed": 1027,
+    "failed": 0,
+    "baselinePassed": 1022
+  },
+  "coreCompile": "passed",
+  "standaloneBuild": "passed",
+  "architecture": {
+    "imports": 1207,
+    "violations": 0
+  },
+  "registry": {
+    "dispatch_entries": 185,
+    "distinct_dispatch_entries": 176,
+    "known_native_entries": 401,
+    "matrix_source_refs": 491,
+    "registry_source_refs": 776,
+    "documented_dependencies": 225,
+    "status": {
+      "CHNA": {
+        "partial": 119
+      },
+      "MAPW_LIVE": {
+        "partial": 33
+      },
+      "MAPW_PACKED": {
+        "partial": 33
+      }
+    },
+    "ida_function_count": null,
+    "ida_export_status": "unavailable"
+  },
+  "coordinatorTests": {
+    "passed": 19,
+    "failed": 0
+  },
+  "privateVerification": {
+    "scope": "Private original resource fragments; no complete install, native execution, or natural replay",
+    "filesVerified": 14,
+    "exeSha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+    "scene7": {
+      "frameCount": 1,
+      "directions": [
+        {
+          "direction": 0,
+          "frames": [
+            {
+              "index": 6,
+              "offset": 4264624126,
+              "entry": 136513
+            },
+            {
+              "index": 7,
+              "offset": 4294848767,
+              "entry": 136513
+            },
+            {
+              "index": 8,
+              "offset": 285212208,
+              "entry": 136513
+            },
+            {
+              "index": 6,
+              "offset": 4264624126,
+              "entry": 136513
+            },
+            {
+              "index": 9,
+              "offset": 16777982,
+              "entry": 136513
+            },
+            {
+              "index": 10,
+              "offset": 419431678,
+              "entry": 136513
+            }
+          ]
+        },
+        {
+          "direction": 2,
+          "frames": [
+            {
+              "index": 6,
+              "offset": 4264624126,
+              "entry": 136513
+            },
+            {
+              "index": 7,
+              "offset": 4294848767,
+              "entry": 136513
+            },
+            {
+              "index": 8,
+              "offset": 285212208,
+              "entry": 136513
+            },
+            {
+              "index": 6,
+              "offset": 4264624126,
+              "entry": 136513
+            },
+            {
+              "index": 9,
+              "offset": 16777982,
+              "entry": 136513
+            },
+            {
+              "index": 10,
+              "offset": 419431678,
+              "entry": 136513
+            }
+          ]
+        },
+        {
+          "direction": 4,
+          "frames": [
+            {
+              "index": 6,
+              "offset": 4264624126,
+              "entry": 136513
+            },
+            {
+              "index": 7,
+              "offset": 4294848767,
+              "entry": 136513
+            },
+            {
+              "index": 8,
+              "offset": 285212208,
+              "entry": 136513
+            },
+            {
+              "index": 6,
+              "offset": 4264624126,
+              "entry": 136513
+            },
+            {
+              "index": 9,
+              "offset": 16777982,
+              "entry": 136513
+            },
+            {
+              "index": 10,
+              "offset": 419431678,
+              "entry": 136513
+            }
+          ]
+        },
+        {
+          "direction": 6,
+          "frames": [
+            {
+              "index": 6,
+              "offset": 4264624126,
+              "entry": 136513
+            },
+            {
+              "index": 7,
+              "offset": 4294848767,
+              "entry": 136513
+            },
+            {
+              "index": 8,
+              "offset": 285212208,
+              "entry": 136513
+            },
+            {
+              "index": 6,
+              "offset": 4264624126,
+              "entry": 136513
+            },
+            {
+              "index": 9,
+              "offset": 16777982,
+              "entry": 136513
+            },
+            {
+              "index": 10,
+              "offset": 419431678,
+              "entry": 136513
+            }
+          ]
+        }
+      ],
+      "animationServiceFrames": [
+        6,
+        7,
+        8,
+        6,
+        9,
+        10,
+        6,
+        7,
+        8,
+        6,
+        9,
+        10
+      ],
+      "strictPrepareStillBlocked": true,
+      "diagnosticOverlay": "not reproduced",
+      "pointerExtent": "strict/unresolved"
+    },
+    "dialogue765": {
+      "entryOffset": 50574,
+      "start": 51186,
+      "nextOffset": 51264,
+      "wordUnknown": 8,
+      "panelUnknown": 0,
+      "textSha256": "8be808f91c1873440a8dbe6450309ed107cf615756808bfaaf6617095c4f18b1",
+      "nextOpcode": 28
+    },
+    "scratch190": {
+      "zeroRegisters": 16,
+      "maps": [
+        {
+          "scene": 7,
+          "width": 120,
+          "height": 36,
+          "dataOffset": 20,
+          "stride": 480,
+          "initialPosition": 0,
+          "unsignedY": 8947848,
+          "unsignedX": 59,
+          "firstNegativeYProbe": -480
+        },
+        {
+          "scene": 702,
+          "width": 40,
+          "height": 25,
+          "dataOffset": 16,
+          "stride": 160,
+          "initialPosition": 0,
+          "unsignedY": 26843545,
+          "unsignedX": 20,
+          "firstNegativeYProbe": -160
+        },
+        {
+          "scene": 738,
+          "width": 40,
+          "height": 25,
+          "dataOffset": 16,
+          "stride": 160,
+          "initialPosition": 0,
+          "unsignedY": 26843545,
+          "unsignedX": 20,
+          "firstNegativeYProbe": -160
+        },
+        {
+          "scene": 893,
+          "width": 160,
+          "height": 30,
+          "dataOffset": 16,
+          "stride": 640,
+          "initialPosition": 0,
+          "unsignedY": 6710886,
+          "unsignedX": 60,
+          "firstNegativeYProbe": -640
+        }
+      ],
+      "status": "raw DOS pre-map memory remains unknown; no path substitution"
+    }
+  },
+  "manifestCases": 262,
+  "manifestExecuted": false,
+  "changedFiles": [
+    "docs/MIGRATION-194.md",
+    "docs/PROJECT_GOALS.md",
+    "docs/bringup.md",
+    "docs/engine/function-registry.json",
+    "docs/engine/opcode-matrix.json",
+    "docs/formats/CHNA.md",
+    "docs/formats/SPRITE.md",
+    "src/core/graphics/SpriteArchive.ts",
+    "src/core/scene/MapwWorldRuntime.ts",
+    "src/core/scene/OriginalGame.ts",
+    "src/core/scene/OriginalGameFrame.ts",
+    "src/core/script/ChapterScripts.ts",
+    "src/player/main.ts",
+    "tests/graphics.test.ts",
+    "tests/scripts.test.ts",
+    "tools/local-validation/kit-verification-194.json",
+    "tools/local-validation/manifest.json",
+    "tools/verify-repair-inputs-194.mjs"
+  ],
+  "limitations": [
+    "No complete original installation or natural checkpoint in the private bundle",
+    "No complete Vite/Vitest or browser run",
+    "No DOS runtime differential",
+    "Scene7 diagnostic overlay and native invalid pointer extent remain unimplemented",
+    "Slot190 search from raw out-of-grid position remains guarded"
+  ]
+}

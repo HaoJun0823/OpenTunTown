@@ -77,6 +77,16 @@ export function checkOutcome(party:readonly RuntimeActor[],enemies:readonly Runt
   if(!enemies.some(remaining))outcome=2;
   return outcome;
 }
+/** @30417..3045E: the five physical party rows are scanned in order.
+ * Defeat bit4 zeroes the actual HP register; a remaining row returns
+ * early. Keep this side effect separate from the pure outcome probe.
+ * The continuous result owner calls it only at a settled full defeat. */
+export function applyOriginalPartyDefeatScan(party:readonly RuntimeActor[]){
+  for(const a of party){
+    if(a.flags&4){a.hp=0;continue;}
+    if(a.entityType!==3&&!a.nativeExit&&!(a.flags&0x200000))return;
+  }
+}
 /** @1FB3A..1FB4C reads the result word, skips its script call iff
  * byte_5898B==2. This only predicts the route, not DOS cleanup. */
 export function outcomeRoute(code:1|2,returnScript:number){
@@ -297,6 +307,10 @@ export class BattleRuntime{
    * the unimplemented intervening GF animation frames. */
   private refreshOutcome(){
     this.code=this.enemies.some(a=>a.nativeExit)||this.terminalDrainRequired()?0:checkOutcome(this.party,this.enemies);
+    // At a published full defeat the native 3040D scan has visited
+    // every party row. A non-revival group heal may have left numeric
+    // HP on a bit4 row; 30454 clears it before the 47/25 restore.
+    if(this.nativeHpDisplay&&this.code===1)applyOriginalPartyDefeatScan(this.party);
   }
   private advanceStatusEffects(){
     if(!this.statusEffects.length)return;

@@ -10,7 +10,7 @@ import {applyVerifiedVictory,cloneBattleProgress,type WebBattleProgress} from '.
 import type {BattleSettlement} from '../battle/BattleSettlement.js';
 import {SceneScriptDraft,type SceneScriptContext,type SceneScriptSnapshot} from '../scene/SceneWorld.js';
 import type {ActorCaption,ScreenTextRequest} from '../graphics/ScreenText.js';
-import {ChapterScripts,inspectScript,resolveScriptId,type DialogueInstruction} from './ChapterScripts.js';
+import {ChapterScripts,inspectScript,resolveScriptId,type DialogueInstruction,type ScriptInstruction} from './ChapterScripts.js';
 
 /** Experiment state, not the DOS save format. Original fields:
  * money @6CA1E, packed flags @6D38D, dword variables @6D455,
@@ -74,6 +74,8 @@ export type VMEvent =
   | {kind:'end';state:ScriptState;previewOnly?:true;returnMode?:'main-loop'}
   | {kind:'stopped';reason:string};
 export interface ChnaWorldService{
+  /** Optional guard on a contiguous live-register transaction. */
+  beforeInstruction?(instruction:ScriptInstruction):void;
   command(opcode:number,args:number[],state:ScriptState,randomCursor?:number):string|undefined;
   /** Optional distinct phase-15 battle action owner. No field
    * session may acknowledge these native loops as ordinary waits. */
@@ -344,6 +346,7 @@ export class ScriptVM {
         if(!i)throw new Error('Missing decoded instruction');
         const record=(detail:string)=>this.history.push({chapter,offset,opcode,detail});
         if(i.kind==='unsupported'){record(i.reason);return this.stop(`Unsupported opcode 0x${opcode.toString(16)} at chapter ${chapter}:0x${offset.toString(16)}`);}
+        this.options.worldService?.beforeInstruction?.(i);
         this.pc=i.nextOffset;
         if(i.kind==='end'){
           record('@@');

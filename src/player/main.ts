@@ -245,6 +245,9 @@ function render(){
  }
  for(const l of layers)message.push(l.text);
  if(frame.unprepared)message.push('未初始化可见演员 '+frame.unprepared+'（仅绘制已验证姿态）');
+ if('screenTextPartial' in frame)for(const reason of frame.screenTextPartial??[])message.push('绘制预览缺口：'+reason);
+ if(frame.mode==='map'&&frame.rejectedFrames?.length)for(const q of frame.rejectedFrames)
+   message.push(`原绘制拒绝 @${q.entry.toString(16)}：slot ${q.slot} / WSK ${q.spriteId} frame ${q.frameIndex} / 0x${q.offset.toString(16)}（${q.numericDiagnostic?'已绘制原数值诊断':'无已验证数值诊断'}；${q.diagnostic.enabled?'原版需确认：'+q.diagnostic.message+'（中途等待未迁移）':'EXE 初始配置不显示错误文本'}）`);
  const loc=s.world.entry(s.entryId).name;
  get('game-context').textContent=session.mode==='diagnostic'?'独立地图诊断 · '+loc:session.phase==='menu'?'阿猫阿狗 · 开始游戏':session.phase==='field'?loc:session.phase==='stopped'?'原引擎停止':e?.kind==='battle'?'战斗 · '+loc:'冒险进行中';
  get('player').dataset.phase=session.phase;get('player').dataset.mode=session.mode;

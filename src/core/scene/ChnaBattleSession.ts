@@ -163,10 +163,10 @@ export class ChnaBattleSession{
       throw new Error('Original special gauge/status registers not migrated');
     if(state.chnaLead.id!==p.slots[4].id||
       // 2F5AC skips type3, not every type other than 17. CHNA
-      // may temporarily place a resident follower in type2 or hide
+      // may temporarily present a resident follower in type0 or type2, or hide
       // it as type3 before battle. Keep its original live type;
       // no roster identity or geometry is inferred from type alone.
-      e.entities.records.slice(0,p.count).some((x,i)=>x.field00!==p.slots[i].id||![2,3,17].includes(x.field08))||
+      e.entities.records.slice(0,p.count).some((x,i)=>x.field00!==p.slots[i].id||![0,2,3,17].includes(x.field08))||
       e.entities.records.slice(p.count,5).some(x=>x.field00))
       throw new Error('Ordinary battle roster/live-slot mismatch');
     if(p.slots.some((s,i)=>(i<p.count||i===4)&&(!s.maxHp||!s.level)))
@@ -1008,8 +1008,9 @@ export class ChnaBattleSession{
     const {source}=this.resultOwner();
     if(slot<5||this.combatSlots.has(slot)||this.mapFrames.has(slot)||
        this.entryGeometry?.evacuated.some(a=>a.slot===slot))
-      throw new Error('Original result map command needs a noncombat unpreserved owner');
-    const q=this.worldRuntime!.battleInterludeMapCommand(this.mapDraft!,[...this.combatSlots],opcode,args);
+      throw new Error('Original result map command needs a bound noncombat map owner');
+    const preserved=this.mapDraft!.slots.includes(slot);
+    const q=this.worldRuntime!.battleInterludeMapCommand(this.mapDraft!,[...this.combatSlots],opcode,args,preserved?slot:undefined);
     if(q.slots.length!==1||q.slots[0]!==slot)throw new Error('Original result map command owner mismatch');
     // Preserve a single shared path pool across both actor banks.
     this.mapDraft=q.draft;
@@ -1059,14 +1060,20 @@ export class ChnaBattleSession{
     return {slot,id,direction,frames:q.frames,sounds:q.sounds};
   }
   /** 1F814/1F81C -> 1CBC9: the result bank still owns live
-   * combat actor type and GF. Only ordinary type0/type3 conversion is
-   * admitted here; other live types and unowned records remain guarded. */
+   * combat actor type and GF. Combat/detached type edits retain the
+   * ordinary 0/3 contract; an explicitly bound preserved result actor
+   * retains the native word until its packed restore. */
   resultActorType(args:number[]){
     if(args.length!==4||args[0]!==0x8000||(args[1]&0x7fff)!==8||
-       !Number.isInteger(args[2])||args[2]<=0||args[2]>=0x8000||![0,3].includes(args[3]))
+       !Number.isInteger(args[2])||args[2]<=0||args[2]>=0x8000||!Number.isInteger(args[3])||args[3]<0||args[3]>65535)
       throw new Error('Unsupported original result type operands');
     const id=args[2],slot=this.slotIds.findIndex(x=>x===id);
     if(slot<5)throw new Error('Original result type requires a bound actor');
+    // 1F81C writes the complete live word. Only the existing mask2
+    // result owner may use a wider type; the combat and detached
+    // map bridges retain their original narrow type contract.
+    if(![0,3].includes(args[3])&&(!this.resultMapSlots.has(slot)||!this.mapDraft?.slots.includes(slot)))
+      throw new Error('Unsupported original result type operands');
     if(!this.combatSlots.has(slot)){
       if(args[3]===3&&!this.resultMapSlots.has(slot))
         throw new Error('Original result hide requires an explicit noncombat owner');
@@ -1164,7 +1171,7 @@ export class ChnaBattleSession{
     const slot=this.slotIds.findIndex(id=>id===args[0]);
     if(slot<5)throw new Error('Original result path requires a live actor binding');
     if(!this.combatSlots.has(slot)){
-      if(!this.resultMapSlots.has(slot)||op===0x53&&!this.resultMapPaths.has(slot))
+      if((!this.resultMapSlots.has(slot)&&!this.mapDraft?.slots.includes(slot))||op===0x53&&!this.resultMapPaths.has(slot))
         throw new Error('Original result map path requires an explicit live type and target owner');
       const entry=this.mapDraft!.state.world.entry(this.mapDraft!.state.entryId),from=entry.entities.prefixValues[slot];
       const events=this.resultMapCommand(op,args,slot),world=this.mapDraft!.state;
@@ -1187,7 +1194,7 @@ export class ChnaBattleSession{
   resultPathReached(id:number){
     const slot=this.slotIds.findIndex(x=>x===id),a=this.nativeFrames?.actors.find(a=>a.slot===slot);
     if(this.resultMapPaths.has(slot))
-      return this.worldRuntime!.battleInterludeMapPathReached(this.mapDraft!,[...this.combatSlots],id);
+      return this.worldRuntime!.battleInterludeMapPathReached(this.mapDraft!,[...this.combatSlots],id,this.mapDraft!.slots.includes(slot)?slot:undefined);
     if(!this.resultChoreography||!this.resultPathSlots.has(slot)||!a||a.id!==id)
       throw new Error('Original result path comparison requires bound target');
     return a.position===a.target;

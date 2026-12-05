@@ -1,4 +1,5 @@
 import {readOriginalLeData} from '../resource/OriginalLeData.js';
+import {panelIndex} from '../graphics/OriginalTextPanel.js';
 export type StockTab=0|1|2;
 export const STOCK_MENU_ROWS=6,STOCK_MENU_CAPACITY=50;
 export interface StockMenuEntry{
@@ -95,8 +96,7 @@ export function originalStockTargetEligible(sourceKey:string,target:{key:string;
  * derive R+2G+B luminance in VGA 6-bit space, SUB in AL and
  * clamp unsigned wrap to the category's palette upper byte. */
 export function originalPanelIndex(index:number,palette:Uint8Array,upper:number){
- const p=index*3,light=(palette[p]+2*palette[p+1]+palette[p+2])>>>5;
- return Math.min(upper,(upper-light)&255);
+ return panelIndex(index,palette,upper);
 }
 export interface StockMenuGlyph{frameIndex:number;x:number;y:number;foreground?:true}
 export function originalStockMenuGlyphs(view:StockMenuView,t:OriginalStockMenuTables):StockMenuGlyph[]{

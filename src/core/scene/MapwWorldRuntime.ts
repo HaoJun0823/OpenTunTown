@@ -1,6 +1,7 @@
+import {isOriginalFieldMarker,originalFieldMarkerCursor,originalFieldMarkerAnchor} from './OriginalFieldMarker.js';
 import {originalFieldRowStarts} from './OriginalEdgeFootprint.js';
 import {probeOriginalField,scanOriginalFieldContact,originalContactSlot} from './OriginalFieldContact.js';
-import {originalChnaTypeWord,validateOriginalLiveType} from '../battle/OriginalLiveType.js';
+import {originalChnaTypeWord,originalPackedTypeByte,validateOriginalLiveType} from '../battle/OriginalLiveType.js';
 import {pickOriginalActor,originalTalkFacing,originalMouseDirections,type ActorPointerBox} from './OriginalActorPointer.js';
 import {projectActorCaption,type ActorCaption,type ScreenTextStyle} from '../graphics/ScreenText.js';
 import {markInitialOccupancy} from './SceneGraphics.js';
@@ -11,7 +12,7 @@ import type {EncounterDefinition} from '../battle/BattleCatalog.js';
 import {OriginalBattleActionRuntime,type BattleActionActor} from '../battle/OriginalBattleAction.js';
 import type {RuntimeActor} from '../battle/BattleRuntime.js';
 import {nativeCombatSlot} from '../battle/Phase15Stock.js';
-import type {WaveInfo} from '../resource/WaveArchive.js';
+import type {WaveInfo,AutomaticSampleRequestInfo} from '../resource/WaveArchive.js';
 import type {OrdinaryRestorePlan,OrdinaryDefeatPlan} from './ChnaBattleSession.js';
 import {restoreBattleClockControl} from '../time/WorldRecoveryClock.js';
 import {tickWorldRecovery,type RecoveryPulse,type WorldRecoveryClock} from '../time/WorldRecoveryClock.js';
@@ -19,11 +20,11 @@ import {exchangeInventory,validateInventory,type ItemStack} from '../item/Invent
 import {validateChnaParty,partyIndex,restoreParty,replacePartyEquipment,insertPartySkill,makeRecruitedSlot,dismissPartySlot,type ChnaPartyState,type RecruitmentResource,type RecruitmentOverride} from './ChnaParty.js';
 import {applyChnaPalette,createChnaPalette,originalMapLoadRenderControl,type ChnaPaletteState} from './ChnaPalette.js';
 import {stepPackedMapw} from './PackedMapw.js';
-import {originalHorizontalFacingX,originalHorizontalFacing} from './OriginalHorizontalFacing.js';
+import {originalHorizontalFacingPixelX,originalHorizontalFacing} from './OriginalHorizontalFacing.js';
 import {lookupOriginalMap,lookupOriginalPartyFirst,ORIGINAL_LOOKUP_SCRATCH_SLOT,type OriginalLookupScratch} from './OriginalEntityLookup.js';
 import {setOriginalInputMode,validateOriginalInput,originalInputBranch,type OriginalInputRegisters} from './OriginalInputRegisters.js';
 import {removeSkillSlot} from '../battle/SkillSlots.js';
-import {searchOriginalScratchPath,stepOriginalScratchPath} from './OriginalScratchPath.js';
+import {searchOriginalScratchPath,stepOriginalScratchPath,type RawScratchFailureProof} from './OriginalScratchPath.js';
 import {clearOriginalPath,validateOriginalPathCarrier} from './OriginalPathLeases.js';
 import {copyOriginalPathPool,originalPoolBusy,originalPoolFree,writeOriginalPathBuffer,freeOriginalPathBuffer,resetOriginalPathPool,readOriginalPathStep,commitOriginalPathStep,type OriginalPathPool} from './OriginalPathPool.js';
 import {CinematicCamera,type CinematicCameraState} from './CinematicCamera.js';
@@ -66,7 +67,7 @@ export interface BattleMapDraft{
   state:MapwWorldState;slots:number[];ticks:number;
   /** CEF9 overrides for explicitly edited noncombat live slots.
    * The packed records retain their original type bytes. This bank
-   * is transient and must not enter a field checkpoint or restore. */
+   * is transient; only preserved result actors are packed to AL on restore. */
   liveTypes?:Readonly<Record<number,number>>;
 }
 export function battleMapLiveType(draft:BattleMapDraft,slot:number){
@@ -174,7 +175,7 @@ export type MapwWorldEvent=
   |{kind:'scene-load';from:number;to:number;raw:number;mode:'ordinary'|'GO'|'BN'|'TS'|'MT';sourceHeader:number;destinationHeader:number;sceneChapter:number;spawn:number;direction:number;hiddenLead:boolean;hiddenFollowers:boolean;exitPresentation:boolean;packedTargets:number;releasedPaths:number;music:'replace'|'preserve';paletteWords?:number[]}
   |{kind:'type';slot:number;type:number}
   |{kind:'sound';slot:number;sound:AnimationSound}
-  |{kind:'path-search';slot:number;target:number;found:boolean;attempts:number}
+  |{kind:'path-search';slot:number;target:number;found:boolean;attempts:number|null;proof?:RawScratchFailureProof}
   |{kind:'random';slot:number;draw:RandomDraw}
   |{kind:'move';slot:number;from:number;to:number;direction:number}
   |{kind:'place';slot:number;from:number;to:number;reason:'search-failed'|'pool-exhausted'|'path-end'|'explicit-target'|'live-edit'}
@@ -182,7 +183,7 @@ export type MapwWorldEvent=
   |{kind:'collision';slot:number;target:number;collision:'hard'|'leader'}
   |{kind:'script';request:MapwScriptRequest}
   |{kind:'patch';patch:MapwOperandPatch}
-  |{kind:'edit';header:number;slots:number[];field:number;value:number}
+  |{kind:'edit';header:number;slots:number[];field:number;value:number;nativeNoop?:true}
   |{kind:'header-edit';header:number;offset:number;value:number}
   |{kind:'transfer';from:number;to:number;sourceSlot:number;destinationSlot:number};
 export interface MapwWorldResult{
@@ -193,9 +194,15 @@ export interface MapwWorldResources{
   loadGrid:(entry:SceneEntry)=>TileGrid;
   loadPalette?:(entry:SceneEntry)=>readonly number[];
   sampleInfo?:(id:number)=>WaveInfo;
+  automaticSampleRequestInfo?:(id:number)=>AutomaticSampleRequestInfo;
   recruitment?:(id:number,override?:RecruitmentOverride)=>RecruitmentResource;
   animations:AnimationCatalog;
   validateFrame:(frame:AnimationFrame)=>void;
+  /** Field-only native draw diagnostics do not invalidate the GF cursor. */
+  validateFieldFrame?:(frame:AnimationFrame)=>void;
+  /** Original 4MiB allocation and map+50000h are verified for the
+   * installed engine; allow proven search-result projection only. */
+  projectProvenScratchFailure?:boolean;
   frameSize?:(frame:AnimationFrame)=>{width:number;height:number};
   randomStream?:Uint8Array;
 }
@@ -351,7 +358,7 @@ class Draft{
     const unsupportedFlags=this.battleMap?step.cursor.flags:step.cursor.flags&~0x20000000;
     if(this.battleMap&&(step.skippedBattleWords.length||step.sounds.length)||unsupportedFlags||f.tileOffsetX||f.tileOffsetY)
       throw new Error('Original linked/tile-shift or animation flag effect not yet integrated');
-    this.res.validateFrame(f);
+    (this.battleMap?this.res.validateFrame:(this.res.validateFieldFrame??this.res.validateFrame))(f);
     if(!uint(f.footprintWidth,255)||!uint(f.footprintHeight,255))throw new Error('Invalid GF geometry');
     r.field02=f.frameWord;r.field06=(f.footprintWidth<<8)|f.footprintHeight;
     r.signed04=f.offsetY;r.signed05=f.offsetX;
@@ -688,7 +695,15 @@ class Draft{
     // 1F774/205B3 do not cancel F479 or its shared path buffer.
     if(redraw)this.draw(slot,r.field10);
     const {width,height}=this.footprint(slot);
-    if(p.x+width>this.grid.width||p.y+height>this.grid.height)throw new Error('CHNA placement footprint outside decoded map');
+    // 1F774 stores the anchor; 1CD4C returns before installing
+    // occupancy for type3. A hidden resident may be staged across
+    // a row edge before the subsequent explicit show/path commands.
+    // Keep the complete footprint inside the decoded allocation and
+    // retain the ordinary rectangular guard for other placements.
+    const hiddenStaging=reason==='live-edit'&&slot>=5&&r.field08===3&&
+      !!originalFieldRowStarts(this.grid,p.x,p.y,width,height);
+    if(!hiddenStaging&&(p.x+width>this.grid.width||p.y+height>this.grid.height))
+      throw new Error('CHNA placement footprint outside decoded map');
     this.events.push({kind:'place',slot,from,to:target,reason});
   }
   /** @20C7F/20470 disable autonomous MAPW, free old path, then
@@ -696,16 +711,16 @@ class Draft{
    * fallback places at the explicit target when search cannot allocate
    * or produce a path. Never invent a target or report a walked route. */
   scriptPathSearch(slot:number,target:number){
-    offsetToTile(this.grid,target);
     if(slot===ORIGINAL_LOOKUP_SCRATCH_SLOT){
       const s=this.state.lookupScratch!;
       const from=s.position;
-      const q=searchOriginalScratchPath(s,this.pool(),this.hardGrid(slot),target,this.state.viewportX??0,(this.state.chnaCamera?.y??0)*8);
+      const q=searchOriginalScratchPath(s,this.pool(),this.hardGrid(slot),target,this.state.viewportX??0,(this.state.chnaCamera?.y??0)*8,this.res.projectProvenScratchFailure===true);
       this.syncPoolViews();
-      if(q.allocated)this.events.push({kind:'path-search',slot,target,found:q.found,attempts:q.attempts});
+      if(q.allocated)this.events.push({kind:'path-search',slot,target,found:q.found,attempts:q.attempts,...(q.proof?{proof:q.proof}:{})});
       if(!q.found)this.events.push({kind:'place',slot,from,to:s.position,reason:q.allocated?'search-failed':'pool-exhausted'});
       return;
     }
+    offsetToTile(this.grid,target);
     const {r,a}=this.actor(slot);
     r.field12=0;this.cancelPath(slot);
     // 20CBB/2049B prescan: no call to 1DCF6 if all busy.
@@ -967,9 +982,9 @@ class Draft{
       case 0x15:{
         const [selector,field]=args,header=this.header(selector);
         if(header===this.entry.headerOffset&&field!==65535&&field!==9999&&
-          ![0,6,8,10,11,12,14,16,18,20].includes(field&0x7fff))
+          ![0,6,8,10,11,12,14,16,18,20,26].includes(field&0x7fff))
           throw new Error('Unverified CHNA live field '+(field&0x7fff));
-        this.edit(args);break;
+        this.edit(args,true);break;
       }
       case 0x17:this.transfer(args);break;
       case 0x1c:case 0x56:{
@@ -1009,10 +1024,10 @@ class Draft{
           }
           if(target.bank==='independent'){
             if(!this.state.leader||!this.state.chnaLead)throw new Error('CHNA facing leader pose required');
-            return originalHorizontalFacingX(offsetToTile(this.grid,this.state.leader.offset).x,this.state.chnaLead.frame.offsetX,this.state.viewportX!);
+            return originalHorizontalFacingPixelX(originalMapByteAnchor(this.grid,this.state.leader.offset).pixelX,this.state.chnaLead.frame.offsetX,this.state.viewportX!);
           }
           const {r,a}=this.actor(target.slot);
-          return originalHorizontalFacingX(offsetToTile(this.grid,this.sec.prefixValues[target.slot]).x,a.pose?.offsetX??r.signed05,this.state.viewportX!);
+          return originalHorizontalFacingPixelX(originalMapByteAnchor(this.grid,this.sec.prefixValues[target.slot]).pixelX,a.pose?.offsetX??r.signed05,this.state.viewportX!);
         };
         const d=originalHorizontalFacing(x(from),x(to));
         if(from.miss){
@@ -1081,9 +1096,16 @@ class Draft{
         }else if(op===0x49){
           // @20A19 selects an available sample channel. Emit the
           // original one-based sample request, not a fabricated channel.
-          const info=this.res.sampleInfo?.(a);
-          if(!info||args.length!==2||!a||!args.every(n=>uint(n,65535))||!info.dataBytes)
-            throw new Error('Original automatic sample needs bounded WAV resource');
+          if(args.length!==2||!a||!args.every(n=>uint(n,65535)))
+            throw new Error('Invalid original automatic sample operands');
+          const request=this.res.automaticSampleRequestInfo?.(a);
+          const accepted=request===undefined?!!this.res.sampleInfo?.(a).dataBytes:
+            request.kind==='pcm'?!!request.info.dataBytes:
+              uint(request.archiveBytes,0x8000)&&request.archiveBytes>=12;
+          if(!accepted)throw new Error('Original automatic sample needs bounded archive resource');
+          // Unknown native file type produces a null handle. Emit the
+          // original request; the WebAudio PCM owner reports the
+          // unplayable sample rather than blocking CHNA or faking audio.
           this.events.push({kind:'presentation-request',opcode:op,words:args.slice(),service:'sample-play'});
         }else if(op===0x5f){
           const info=this.res.sampleInfo?.(a);
@@ -1177,7 +1199,7 @@ class Draft{
   /** @1F5E3: first or all matching records; remote writes are byte
    * addressed, current-map writes use the original live-field dispatch.
    * 270F supports the verified first music word; other raw offsets and auxiliary array selectors remain blocked. */
-  edit(args:number[]){
+  edit(args:number[],allowFollowerAlias=false){
     const [selector,field,actor,value,high]=args,header=this.header(selector),live=header===this.entry.headerOffset;
     if(field===9999){
       // 1F611 writes a word to header+third operand before live/packed
@@ -1190,8 +1212,29 @@ class Draft{
     for(let i=0;i<sec.records.length;i++)if(sec.records[i].field00===(actor&0x7fff)){
       slots.push(i);if(!(actor&0x8000))break;
     }
+    const nativeNoop=live&&allowFollowerAlias&&(field&0x7fff)===26;
     for(const slot of slots){
       if(live){
+        // @1F7BC..1F8FB: field 0x1A matches none of the native
+        // live-array cases, and bit14 is clear. The original
+        // dispatcher consumes the operand and returns unchanged.
+        // This is not a packed-record write beyond offset21.
+        if(nativeNoop)continue;
+        if((field&0x7fff)===0&&slot<4&&allowFollowerAlias){
+          // 1F71D searches AC99 in physical slot order, including
+          // active followers. 1F7CB writes AC99 only, not the
+          // persistent roster/statistics owner. A contiguous CHNA
+          // identity-edit sequence may temporarily expose a hidden
+          // resident with the same ID. Do not migrate arbitrary
+          // persistent roster identity changes through this service.
+          const p=this.state.chnaParty,r=sec.records[slot],canonical=p?.slots[slot].id;
+          if(!this.state.pendingScript||!p||slot>=p.count||!canonical||!r.field00||
+             actor&0x8000||!uint(value,0x7fff)||!value||
+             r.field00!==canonical&&value!==canonical||
+             value!==canonical&&value!==r.field00&&sec.records.some((q,i)=>i!==slot&&q.field00===value))
+            throw new Error('Unsupported original temporary follower identity alias');
+          r.field00=value;continue;
+        }
         const {r,a}=this.actor(slot);
         if(field===65535){
           // 1F768 -> 1F774 -> 1CBC9: replace the anchor and
@@ -1240,7 +1283,7 @@ class Draft{
         sec.records[slot]=readEntitySection(bytes,0,1).records[0];
       }
     }
-    this.events.push({kind:'edit',header,slots,field,value:field===65535?dword(value,high):value});
+    this.events.push({kind:'edit',header,slots,field,value:field===65535?dword(value,high):value,...(nativeNoop?{nativeNoop:true}:{})});
   }
   /** @1D3C7..1D5D4: copy seven packed behavioral fields, hide the
    * source, do NOT copy the target record's position/identity/geometry.
@@ -1285,9 +1328,30 @@ export class MapwWorldRuntime {
       return {kind:'advanced',state:d.state,events:d.events,slot,opcode:0x23};
     }catch(error){return {kind:'blocked',state,events:[],slot,opcode:0x23,reason:String(error)};}
   }
+  hasFollowerIdentityAlias(state:MapwWorldState):boolean{
+    const p=state.chnaParty;
+    if(!p?.count)return false;
+    const records=state.world.entry(state.entryId).entities.records;
+    return p.slots.slice(0,p.count).some((a,i)=>records[i]?.field00!==a.id);
+  }
+  canContinueFollowerIdentityAlias(state:MapwWorldState,opcode:number,args:number[]):boolean{
+    if(opcode===0x43)return true;
+    if(opcode!==0x15||args.length!==4)return false;
+    const e=state.world.entry(state.entryId),[selector,field,id]=args;
+    if(selector!==0x8000&&state.world.catalog.headerForSelector(selector)!==e.headerOffset)return false;
+    if((field&0x7fff)===0)return true;
+    if((field&0x7fff)!==16)return false;
+    // The original chained recruitment sequence prepares the
+    // newly renamed nonparty source's GF before copying it.
+    const matches=e.entities.records.flatMap((r,i)=>r.field00===(id&0x7fff)?[i]:[]);
+    return (id&0x8000?matches:matches.slice(0,1)).every(i=>i>=5);
+  }
   chnaCommand(state:MapwWorldState,slot:number,opcode:number,args:number[]):MapwWorldResult{
     try{
-      const d=new Draft(state,this.res);d.scriptCommand(slot,opcode,args);writeEntitySection(d.sec);
+      const d=new Draft(state,this.res);
+      if(this.hasFollowerIdentityAlias(state)&&!this.canContinueFollowerIdentityAlias(state,opcode,args))
+        throw new Error('Original temporary follower identity alias must be restored before other world services');
+      d.scriptCommand(slot,opcode,args);writeEntitySection(d.sec);
       return {kind:'advanced',state:d.state,events:d.events,slot,opcode};
     }catch(error){return {kind:'blocked',state,events:[],slot,opcode,reason:String(error)};}
   }
@@ -1593,11 +1657,12 @@ export class MapwWorldRuntime {
    * This uses the same live map draft and forty-slot path pool as
    * 2FBCC, not a second field world. The caller must exclude the
    * physical party/combat slots (including a combatant hidden later).
-   * Restrict to ordinary non-autonomous records: evacuated actors,
-   * preserved MAPW owners, slot190 and the combat bank require their
-   * own live column bridge. 52/53 do not consume an outer tick.
+   * Nested interludes remain restricted to ordinary non-autonomous
+   * records. An explicitly bound result-phase mask2 slot may reuse
+   * its existing live draft; the other owners stay excluded.
+   * 52/53 do not consume an outer tick.
    */
-  battleInterludeMapCommand(draft:BattleMapDraft,reservedSlots:readonly number[],opcode:number,args:number[]){
+  battleInterludeMapCommand(draft:BattleMapDraft,reservedSlots:readonly number[],opcode:number,args:number[],resultOwnerSlot?:number){
     const d=new Draft(draft.state,this.res,true,new Set(draft.slots),draft.liveTypes);
     const [a,b,id]=args;
     if(args.some(n=>!uint(n,65535)))throw new Error('Invalid original nested battle map operands');
@@ -1618,8 +1683,15 @@ export class MapwWorldRuntime {
         throw new Error('Original interlude path selector not migrated');
       const q=d.mapSelection(a);slots=q.miss?[]:[q.slot];
     }else throw new Error('Original interlude map opcode not owned');
-    if(!slots.length||slots.some(i=>i<5||reservedSlots.includes(i)||draft.slots.includes(i)||
-      !d.sec.records[i].field00||d.sec.records[i].field09||d.sec.records[i].field12))
+    // A result-phase explicit path can operate on an existing mask2
+    // MAPW owner. Keep that exact physical slot in the same draft:
+    // 20C7F clears its behavior and releases the previous path.
+    // Do not relax the independent nested-interlude ownership guard.
+    const preservedResult=resultOwnerSlot!==undefined;
+    if(preservedResult&&(slots.length!==1||slots[0]!==resultOwnerSlot||!draft.slots.includes(resultOwnerSlot)))
+      throw new Error('Original result preserved map owner mismatch');
+    if(!slots.length||slots.some(i=>i<5||reservedSlots.includes(i)||!d.sec.records[i].field00||
+      (preservedResult?!(d.sec.records[i].field09&2):draft.slots.includes(i)||!!d.sec.records[i].field09||!!d.sec.records[i].field12)))
       throw new Error('Original interlude requires explicitly bound noncombat map record');
     let liveTypes=draft.liveTypes;
     if(opcode===0x15&&b===0x8008){
@@ -1640,17 +1712,20 @@ export class MapwWorldRuntime {
     writeEntitySection(d.sec);
     return {draft:{...draft,state:d.state,...(liveTypes?{liveTypes}: {})},events:d.events,slots};
   }
-  battleInterludeMapPathReached(draft:BattleMapDraft,reservedSlots:readonly number[],id:number){
+  battleInterludeMapPathReached(draft:BattleMapDraft,reservedSlots:readonly number[],id:number,resultOwnerSlot?:number){
     const d=new Draft(draft.state,this.res,true,new Set(draft.slots),draft.liveTypes),q=d.mapSelection(id);
-    if(q.miss||q.slot<5||reservedSlots.includes(q.slot)||draft.slots.includes(q.slot)||
-       d.sec.records[q.slot].field09||d.sec.records[q.slot].field12)
+    const preservedResult=resultOwnerSlot!==undefined;
+    if(q.miss||q.slot<5||reservedSlots.includes(q.slot)||
+       (preservedResult?q.slot!==resultOwnerSlot||!draft.slots.includes(q.slot)||!(d.sec.records[q.slot].field09&2):
+        draft.slots.includes(q.slot)||!!d.sec.records[q.slot].field09||!!d.sec.records[q.slot].field12))
       throw new Error('Original interlude path comparison needs noncombat map owner');
     return (d.state.actors[q.slot].target??0)===d.sec.prefixValues[q.slot];
   }
   battleMapOverlays(draft:BattleMapDraft):BattleMapActorOverlay[]{
     const e=draft.state.world.entry(draft.state.entryId);
     return draft.slots.map(slot=>({slot,id:e.entities.records[slot].field00,header:e.headerOffset,
-      position:e.entities.prefixValues[slot],record:{...e.entities.records[slot]},actor:structuredClone(draft.state.actors[slot])}));
+      position:e.entities.prefixValues[slot],record:{...e.entities.records[slot],
+        field08:originalPackedTypeByte(battleMapLiveType(draft,slot))},actor:structuredClone(draft.state.actors[slot])}));
   }
   /** Original 1F9B1/20F5B on a noncombat map slot in battle.
    * 2FEF7 sets the enemy-side direction even on noncombat slots.
@@ -1867,19 +1942,23 @@ export class MapwWorldRuntime {
    * This is not the draw-depth order or a static MAPA anchor selection.
    * The verified visible nonparty subset excludes hidden/event-only actors.
    * No preview-only actor whitelist or adjacency rule. */
-  private pointerBoxes(d:Draft):ActorPointerBox[]{
+  private *pointerBoxes(d:Draft):IterableIterator<ActorPointerBox>{
     if(!this.res.frameSize||!d.state.chnaCamera)throw new Error('Original pointer needs actual frame extents and camera');
-    const {x,y}=d.state.chnaCamera,boxes:ActorPointerBox[]=[];
+    // 2D43A..2D575 returns at the first hit. Do not dereference
+    // later frame extents before the current rectangle is tested.
+    const {x,y}=d.state.chnaCamera;
     for(const [slot,r] of d.sec.records.entries()){
-      if(slot<5||!r.field00||!r.field14||[3,7,8,9,10,11,13,14].includes(r.field08))continue;
-      const f=d.state.actors[slot]?.pose;
+      const marker=isOriginalFieldMarker(r);
+      if(slot<5||!r.field14||(!marker&&(!r.field00||[3,7,8,9,10,11,13,14].includes(r.field08))))continue;
+      const f=d.state.actors[slot]?.pose??originalFieldMarkerCursor(r,this.res.animations)?.frame;
       if(!f)continue;
-      const p=offsetToTile(d.grid,d.sec.prefixValues[slot]),size=this.res.frameSize(f);
-      if(!uint(size.width,320)||!uint(size.height,200)||!size.width||!size.height)
+      const p=(marker?originalFieldMarkerAnchor:originalMapByteAnchor)(d.grid,d.sec.prefixValues[slot]),size=this.res.frameSize(f);
+      // 2D477/2D47D read unsigned WORDs. Unlike 2B349/2B35B,
+      // pointer rectangle arithmetic has no render-size guard.
+      if(!uint(size.width,65535)||!uint(size.height,65535))
         throw new Error('Invalid original pointer frame extent');
-      boxes.push({slot,x:(p.x-x)*8+f.offsetX,y:(p.y-y)*8+f.offsetY,...size});
+      yield {slot,x:p.pixelX-x*8+f.offsetX,y:p.pixelY-y*8+f.offsetY,...size};
     }
-    return boxes;
   }
   pointerTarget(state:MapwWorldState,x:number,y:number){
     if(state.pendingScript||state.fieldRegion||state.chnaTemporaryLead||state.chnaLeadHidden)return undefined;
@@ -1897,12 +1976,16 @@ export class MapwWorldRuntime {
         throw new Error('Original interaction requires idle independent lead');
       const d=new Draft(state,this.res),slot=pickOriginalActor(this.pointerBoxes(d),x,y);
       if(slot===undefined)return {kind:'advanced',state,events:[],slot:-1};
-      const {a}=d.actor(slot),p=d.state.chnaLead!,c=d.state.chnaCamera!,
-        l=offsetToTile(d.grid,d.state.leader!.offset),n=offsetToTile(d.grid,d.sec.prefixValues[slot]);
+      const {r,a}=d.actor(slot);
+      // Anonymous high-bit pickup uses the same live slot and native
+      // facing/CHNA path as 6B/6C. Initialize only the selected marker.
+      if(isOriginalFieldMarker(r)&&!a.pose){d.draw(slot,r.field10);a.prepared=true;}
+      const p=d.state.chnaLead!,c=d.state.chnaCamera!,
+        l=originalMapByteAnchor(d.grid,d.state.leader!.offset),n=originalMapByteAnchor(d.grid,d.sec.prefixValues[slot]);
       const dir=originalTalkFacing(
-        {x:(l.x-c.x)*8,y:(l.y-c.y)*8,offsetX:p.frame.offsetX,offsetY:p.frame.offsetY},
-        {x:(n.x-c.x)*8,y:(n.y-c.y)*8,offsetX:a.pose!.offsetX,offsetY:a.pose!.offsetY});
-      if(![0,2,5,16,24].includes(d.sec.records[slot].field08))throw new Error('Original pointer actor type not migrated: '+d.sec.records[slot].field08);
+        {x:l.pixelX-c.x*8,y:l.pixelY-c.y*8,offsetX:p.frame.offsetX,offsetY:p.frame.offsetY},
+        {x:n.pixelX-c.x*8,y:n.pixelY-c.y*8,offsetX:a.pose!.offsetX,offsetY:a.pose!.offsetY});
+      if(!isOriginalFieldMarker(r)&&![0,1,2,5,16,24].includes(r.field08))throw new Error('Original pointer actor type not migrated: '+d.sec.records[slot].field08);
       const reference=d.sec.records[slot].field14&0x7fff;
       d.events.push({kind:'pointer-contact',scene:d.entry.id,slot,reference,x,y});
       return this.openFieldContact(d,slot,dir,reference,'interaction');
@@ -1910,8 +1993,8 @@ export class MapwWorldRuntime {
   }
   private openFieldContact(d:Draft,slot:number,dir:PathDirection,reference:number,cause:'interaction'|'collision'):MapwWorldResult{
     const {r,a}=d.actor(slot),c=d.state.chnaCamera!,
-      l=offsetToTile(d.grid,d.state.leader!.offset),n=offsetToTile(d.grid,d.sec.prefixValues[slot]);
-    if(![0,2,5,16,19,22,24].includes(r.field08))
+      l=originalMapByteAnchor(d.grid,d.state.leader!.offset),n=originalMapByteAnchor(d.grid,d.sec.prefixValues[slot]);
+    if(!isOriginalFieldMarker(r)&&![0,1,2,5,16,19,22,24].includes(r.field08))
       throw new Error('Original field-contact actor type not migrated: '+r.field08);
     // The native footprint dispatcher does not require a WSK image:
     // zero-GF hard contact records can own scripts. Their signed
@@ -1924,8 +2007,8 @@ export class MapwWorldRuntime {
     // direction but bypass the automatic turn and GF restart.
     // Their script (e.g. a mechanism) owns the animation.
     if(r.field08!==5&&r.field08!==24){
-      const actorX=originalHorizontalFacingX(n.x,a.pose?.offsetX??r.signed05,c.x*8),
-        leadX=originalHorizontalFacingX(l.x,d.state.chnaLead!.frame.offsetX,c.x*8);
+      const actorX=originalHorizontalFacingPixelX(n.pixelX,a.pose?.offsetX??r.signed05,c.x*8),
+        leadX=originalHorizontalFacingPixelX(l.pixelX,d.state.chnaLead!.frame.offsetX,c.x*8);
       d.draw(slot,actorX>=leadX?4:6);
     }
     d.request(slot,reference,cause);writeEntitySection(d.sec);
@@ -2226,6 +2309,7 @@ export class MapwWorldRuntime {
     const slot=state.pendingScript?.slot??-1;
     try{
       if(!state.pendingScript)throw new Error('CHNA frame requires suspended parent request');
+      if(this.hasFollowerIdentityAlias(state))throw new Error('Original temporary follower identity alias must be restored before drawing');
       const d=new Draft(state,this.res);
       if(!update)return {kind:'advanced',state:d.state,events:d.events,slot};
       const count=d.state.chnaParty?.count??0;
@@ -2254,6 +2338,7 @@ export class MapwWorldRuntime {
     try{
       if(!state.pendingScript||slot<5&&state.pendingScript.cause!=='system'&&state.pendingScript.cause!=='region')throw new Error('No suspended CHNA parent');
       if(state.chnaTemporaryLead)throw new Error('CHNA temporary lead must be restored before commit');
+      if(this.hasFollowerIdentityAlias(state))throw new Error('Original temporary follower identity alias must be restored before commit');
       const d=new Draft(state,this.res);d.state.activeChapter=activeChapter;
       // @@ does not clear native slot4. A new map load replaces it.
       delete d.state.pendingScript;

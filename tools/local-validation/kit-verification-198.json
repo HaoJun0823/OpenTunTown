@@ -1,0 +1,1039 @@
+{
+  "batch": 198,
+  "baselineBatch": 197,
+  "baselineArchiveSha256": "f24da3597e0beac016d859f982b77bc55bb26709ab49a720744368bc8b707fa2",
+  "scope": "Offline core regression, actual CHNA15 geometry-only loop from original spawn and native glyph store-order correction. Not full original postbattle replay or DOS execution.",
+  "coreTests": {
+    "passed": 1048,
+    "failed": 0,
+    "baselinePassed": 1045,
+    "added": 3
+  },
+  "coreCompile": "PASS",
+  "standaloneBuild": "PASS",
+  "architecture": {
+    "scope": "Static module dependency directions, not full semantic generality or DOM-global proof",
+    "counts": {
+      "compat": 64,
+      "core": 134,
+      "frontend": 12
+    },
+    "imports": 1217,
+    "edges": {
+      "compat -> core": 414,
+      "compat -> compat": 146,
+      "core -> core": 541,
+      "frontend -> core": 88,
+      "frontend -> frontend": 9,
+      "frontend -> compat": 18,
+      "frontend -> external": 1
+    },
+    "violations": []
+  },
+  "registry": {
+    "dispatch_entries": 185,
+    "distinct_dispatch_entries": 176,
+    "known_native_entries": 401,
+    "matrix_source_refs": 491,
+    "registry_source_refs": 777,
+    "documented_dependencies": 225,
+    "status": {
+      "CHNA": {
+        "partial": 119
+      },
+      "MAPW_LIVE": {
+        "partial": 33
+      },
+      "MAPW_PACKED": {
+        "partial": 33
+      }
+    },
+    "ida_function_count": null,
+    "ida_export_status": "unavailable"
+  },
+  "coordinatorTests": {
+    "passed": 19,
+    "failed": 0
+  },
+  "privateVerification": {
+    "scope": "Original CHNA script control flow and real MAPA/MAPZ/grid, explicit scene-spawn geometry fixture; WSK pixel validation deferred, no full ending or DOS trace",
+    "filesVerified": 14,
+    "exeSha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+    "finale": {
+      "scene": 893,
+      "start": 50877,
+      "fixture": "original scene spawn; not postbattle anchor",
+      "startPosition": 13460,
+      "target": 14076,
+      "waits": 154,
+      "leadSteps": 154,
+      "scratchSteps": 616,
+      "backEdges": 153,
+      "arrivalChecks": 158,
+      "falseLeadChecks": 153,
+      "trueChecks": [
+        {
+          "chapter": 15,
+          "offset": 50935,
+          "opcode": 33,
+          "detail": "Original shared path arrival 1: true"
+        },
+        {
+          "chapter": 15,
+          "offset": 50945,
+          "opcode": 33,
+          "detail": "Original shared path arrival 566: true"
+        },
+        {
+          "chapter": 15,
+          "offset": 50955,
+          "opcode": 33,
+          "detail": "Original shared path arrival 26: true"
+        },
+        {
+          "chapter": 15,
+          "offset": 50965,
+          "opcode": 33,
+          "detail": "Original shared path arrival 543: true"
+        },
+        {
+          "chapter": 15,
+          "offset": 50975,
+          "opcode": 33,
+          "detail": "Original shared path arrival 600: true"
+        }
+      ],
+      "pathSearches": [
+        {
+          "kind": "path-search",
+          "slot": 4,
+          "target": 14076,
+          "found": true,
+          "attempts": 308
+        },
+        {
+          "kind": "path-search",
+          "slot": 190,
+          "target": 14076,
+          "found": false,
+          "attempts": null,
+          "proof": {
+            "kind": "raw-target-unreachable",
+            "originX": 60,
+            "originY": 6710886,
+            "maxDepth": 499,
+            "minRawOffset": -319596,
+            "maxRawOffset": 396,
+            "residualMemory": "unmodeled"
+          }
+        },
+        {
+          "kind": "path-search",
+          "slot": 190,
+          "target": 14076,
+          "found": true,
+          "attempts": 0
+        },
+        {
+          "kind": "path-search",
+          "slot": 190,
+          "target": 14076,
+          "found": true,
+          "attempts": 0
+        },
+        {
+          "kind": "path-search",
+          "slot": 190,
+          "target": 14076,
+          "found": true,
+          "attempts": 0
+        }
+      ],
+      "positions": [
+        {
+          "position": 13464,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13468,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13472,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13476,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13480,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13484,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13488,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13492,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13496,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13500,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13504,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13508,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13512,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13516,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13520,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13524,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13528,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13532,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13536,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13540,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13544,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13548,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13552,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13556,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13560,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13564,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13568,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13572,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13576,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13580,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13584,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13588,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13592,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13596,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13600,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13604,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13608,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13612,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13616,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13620,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13624,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13628,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13632,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13636,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13640,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13644,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13648,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13652,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13656,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13660,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13664,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13668,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13672,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13676,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13680,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13684,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13688,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13692,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13696,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13700,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13704,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13708,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13712,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13716,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13720,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13724,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13728,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13732,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13736,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13740,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13744,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13748,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13752,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13756,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13760,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13764,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13768,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13772,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13776,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13780,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13784,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13788,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13792,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13796,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13800,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13804,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13808,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13812,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13816,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13820,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13824,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13828,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13832,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13836,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13840,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13844,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13848,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13852,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13856,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13860,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13864,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13868,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13872,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13876,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13880,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13884,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13888,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13892,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13896,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13900,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13904,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13908,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13912,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13916,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13920,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13924,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13928,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13932,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13936,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13940,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13944,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13948,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13952,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13956,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13960,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13964,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13968,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13972,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13976,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13980,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13984,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13988,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13992,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 13996,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 14000,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 14004,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 14008,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 14012,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 14016,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 14020,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 14024,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 14028,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 14032,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 14036,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 14040,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 14044,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 14048,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 14052,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 14056,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 14060,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 14064,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 14068,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 14072,
+          "target": 14076,
+          "scratch": 14076
+        },
+        {
+          "position": 14076,
+          "target": 14076,
+          "scratch": 14076
+        }
+      ],
+      "restoredLead": {
+        "offset": 14076,
+        "width": 3,
+        "height": 1
+      },
+      "restoredSlot": 14076,
+      "unverifiedWskFrames": [
+        "1:0",
+        "1:1",
+        "1:14",
+        "1:2",
+        "1:3",
+        "1:4",
+        "1:5",
+        "1:6",
+        "1:7"
+      ],
+      "renderedFrames": 0,
+      "terminal": {
+        "kind": "stopped",
+        "reason": "Error: Error: Explicit original VGA palette seed required"
+      },
+      "terminalReason": "intentionally absent VGA palette seed; loop and lead restoration already completed",
+      "fullEnding": "NOT RUN"
+    },
+    "raster": {
+      "cases": [
+        {
+          "entry": 136513,
+          "message": "二號有錯誤！",
+          "changedPixels": 644,
+          "indexedSha256": "4afb87c36de3687d90b6f1c393d09fa7f1b130b34c3dc9525d41e0681cdff1aa",
+          "rgbaSha256": "eaa0850a9ec861bb052d713d3fdd83c206229a0719552ac34fbf84d4a4c57655"
+        },
+        {
+          "entry": 136678,
+          "message": "有錯誤！",
+          "changedPixels": 462,
+          "indexedSha256": "6b46423beedf21876f3bc4b3bb02d6295998c25f8993d8adce337b50eefe2f61",
+          "rgbaSha256": "622de33e12568c4bfaeabdfa8f8cf1c13e9260352415be1ee31b0b8e5775e8a7"
+        }
+      ],
+      "reference": "independent native-order CHAIN word renderer; synthetic palette only for RGBA comparison"
+    }
+  },
+  "staticGraphRegression": {
+    "chapters": [
+      {
+        "chapter": 7,
+        "roots": 101,
+        "complete": 77,
+        "missingOnly": 24,
+        "other": 0
+      },
+      {
+        "chapter": 12,
+        "roots": 45,
+        "complete": 43,
+        "missingOnly": 2,
+        "other": 0
+      },
+      {
+        "chapter": 15,
+        "roots": 101,
+        "complete": 101,
+        "missingOnly": 0,
+        "other": 0
+      },
+      {
+        "chapter": 1,
+        "roots": 294,
+        "complete": 290,
+        "missingOnly": 4,
+        "other": 0
+      },
+      {
+        "chapter": 2,
+        "roots": 124,
+        "complete": 116,
+        "missingOnly": 8,
+        "other": 0
+      }
+    ],
+    "roots": 665,
+    "complete": 627,
+    "missingOnly": 38,
+    "otherIssues": []
+  },
+  "previousPrivateChecks": {
+    "194": "PASS",
+    "195": "PASS",
+    "196": "PASS",
+    "197": "PASS"
+  },
+  "manifestCases": 262,
+  "manifestExecuted": false,
+  "changedFiles": [
+    "docs/MIGRATION-198.md",
+    "docs/PROJECT_GOALS.md",
+    "docs/bringup.md",
+    "src/core/graphics/OriginalDrawDiagnostic.ts",
+    "src/core/graphics/ScreenText.ts",
+    "src/core/scene/OriginalGame.ts",
+    "tests/screenText.test.ts",
+    "tools/local-validation/kit-verification-198.json",
+    "tools/local-validation/manifest.json",
+    "tools/verify-repair-inputs-198.mjs"
+  ],
+  "limitations": [
+    "No complete original installation, formal Vite/Vitest/browser or full natural replay.",
+    "Loop starts at original scene spawn, not known postbattle state. Nine required WSK1 frames explicitly lack pixel validation. Zero rendered frames. Palette service deliberately absent; no full ending commit.",
+    "Original raw heap writes and residual buffer bytes remain unmodeled; prior bounded result projection unchanged.",
+    "Glyph shadow write order corrected; general edge clipping, bit0 outline, panel textures and diagnostic mid-draw pause/resume remain partial.",
+    "Actual SETUP.SAV is not supplied or integrated into the full player."
+  ]
+}

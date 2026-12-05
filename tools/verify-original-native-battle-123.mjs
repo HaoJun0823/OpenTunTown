@@ -8,9 +8,112 @@ const files=new Map(selected.files.filter(f=>!f.name.endsWith('.SAV')).map(f=>[f
 const res=new OriginalGameResources(files),initial=res.initialRegisters();
 
 import {alive} from '../.lsk-check/src/core/battle/BattleRuntime.js';
-import {renderOriginalGameFrame,renderOriginalBattleFrame} from '../.lsk-check/src/core/scene/OriginalGameFrame.js';
+import {renderOriginalGameFrame,renderOriginalBattleFrame,composeOriginalFieldFrame} from '../.lsk-check/src/core/scene/OriginalGameFrame.js';
 import {createHash} from 'node:crypto';
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+// Batch200: compare the real natural 6C frame against a separate
+// indexed renderer. Preserve nonvisual historical assertions.
+function verifyNativePanelFrame(game,layer){
+ const w=game.displayWorld,map=res.loadMap(w.world.entry(w.entryId)),p=w.chnaPresentation;
+ const src=game.scrollFrame?.indices??game.movieFrame?.indices??
+   (p?.mapImageArchive!==undefined&&p.mapImageIndex!==undefined?res.loadMapImages(p.mapImageArchive).frame(p.mapImageIndex):composeOriginalFieldFrame(res,w).indexed);
+ const dst=src.slice(),palette=Uint8Array.from(w.chnaPalette?.current??map.tiles.palette6);
+ const {x,y,width,height}=layer.panel;
+ for(let yy=y;yy<y+height;yy++)for(let xx=x;xx<x+width;xx++){
+   const at=yy*320+xx,k=dst[at]*3;
+   dst[at]=127-Math.floor((palette[k]+2*palette[k+1]+palette[k+2])/32);
+ }
+ const tile=(id,xx,yy)=>{
+   const f=res.menuSprites.frame(id);
+   for(let row=0;row<f.height;row++)for(let col=0;col<f.width;col++){
+     const at=(yy+row)*320+xx+col,k=row*f.width+col;
+     if(f.kinds[k]===1)dst[at]=f.indices[k];else if(f.kinds[k]===2)dst[at]=map.lookup[dst[at]];
+   }
+ };
+ const cols=width>>>3,rows=height>>>3;
+ if(width>=24&&height>=24){
+   tile(296,x,y);for(let i=1;i<cols-1;i++)tile(297,x+8*i,y);tile(298,x+8*(cols-1),y);
+   for(let i=1;i<rows-1;i++)tile(300,x+8*(cols-1),y+8*i);
+   tile(303,x+8*(cols-1),y+8*(rows-1));
+   for(let i=1;i<rows-1;i++)tile(299,x,y+8*i);
+   tile(301,x,y+8*(rows-1));for(let i=1;i<cols-1;i++)tile(302,x+8*i,y+8*(rows-1));
+ }
+ const raw=files.get('CHAIN.DSK'),v=new DataView(raw.buffer,raw.byteOffset,raw.byteLength),count=v.getUint16(0,true);
+ for(const g of layer.glyphs){
+   assert(!g.outline);
+   let index=0;for(let i=0;i<count;i++)if(v.getUint16(2+i*2,false)===g.code){index=i;break;}
+   for(let row=0;row<Math.min(15,199-g.y);row++){
+     const word=v.getUint16(2+count*2+30*index+row*2,false);
+     for(let col=0;col<Math.min(16,319-g.x);col++)if(word&(0x8000>>>col)){
+       const at=(g.y+row)*320+g.x+col;dst[at]=g.ink;
+       if(!g.plain){dst[at+1]=g.shadow;dst[at+320]=g.shadow;dst[at+321]=g.shadow;}
+     }
+   }
+ }
+ const expected=new Uint8ClampedArray(256000);
+ for(let i=0;i<64000;i++){
+   const k=dst[i]*3;for(let c=0;c<3;c++)expected[4*i+c]=Math.round(palette[k+c]*255/63);
+   expected[4*i+3]=255;
+ }
+ const actual=renderOriginalGameFrame(res,w,game.movieFrame,[layer],true,game.scrollFrame);
+ assert.deepEqual(actual.screenTextPartial,[]);assert.deepEqual(actual.rgba,expected);
+ return hash(expected);
+}
+// A bounded reference for the observed, unobscured, single-caption
+// witnesses. Do not replace a legacy oracle with a newly observed hash.
+// Reconstruct its historical diagonal-only shadow on the SAME state.
+function verifyNaturalSignFrame(w,slot,fieldOverlays=true){
+ const e=w.world.entry(w.entryId),m=res.loadMap(e),pose=w.actors[slot].pose,c=w.chnaCaptions[slot];
+ assert.deepEqual(Object.keys(w.chnaCaptions),[String(slot)]);
+ const offset=e.entities.prefixValues[slot]-m.grid.dataOffset,stride=m.grid.width*4;
+ let x=(offset%stride)*2+pose.offsetX-w.chnaCamera.x*8+c.dx,
+   y=Math.floor(offset/stride)*8+pose.offsetY-w.chnaCamera.y*8+c.dy;
+ const left=x,style={...(w.chnaPresentation?.screenTextStyle??res.initialScreenTextStyle)};
+ const raw=files.get('CHAIN.DSK'),v=new DataView(raw.buffer,raw.byteOffset,raw.byteLength),count=v.getUint16(0,true);
+ const a=composeOriginalFieldFrame(res,{...w,chnaCaptions:undefined},fieldOverlays).indexed;
+ const legacy=a.slice();
+ const put=(target,xx,yy,color)=>{if(xx>=0&&xx<320&&yy>=0&&yy<200)target[yy*320+xx]=color;};
+ for(const t of c.text.tokens){
+   if(t.kind==='newline'){x=left;y+=16;continue;}
+   if(t.kind==='format'){if(t.raw[0]===67)style.ink=t.raw[1];else if(t.raw[0]===77)style.shadow=t.raw[1];else throw Error('Unexpected sign format');continue;}
+   if(t.value===' '&&!t.raw){x+=8;continue;}
+   assert.equal(t.kind,'text');assert(t.raw?.length===2);assert(!style.outline);
+   const code=t.raw[0]*256+t.raw[1];let index=0;
+   for(let i=0;i<count;i++)if(v.getUint16(2+i*2,false)===code){index=i;break;}
+   const bits=[];
+   for(let row=0;row<15;row++){
+     const word=v.getUint16(2+count*2+30*index+2*row,false);
+     for(let col=0;col<16;col++)if(word&(0x8000>>>col))bits.push([x+col,y+row]);
+   }
+   for(const [xx,yy] of bits){
+     put(a,xx,yy,style.ink);
+     if(!style.plain){put(a,xx+1,yy,style.shadow);put(a,xx,yy+1,style.shadow);put(a,xx+1,yy+1,style.shadow);}
+   }
+   if(!style.plain)for(const [xx,yy] of bits)put(legacy,xx+1,yy+1,style.shadow);
+   for(const [xx,yy] of bits)put(legacy,xx,yy,style.ink);
+   x+=16;
+ }
+ assert.deepEqual(composeOriginalFieldFrame(res,w,fieldOverlays).indexed,a,'Natural sign raster reference');
+ const palette=Uint8Array.from(w.chnaPalette?.current??m.tiles.palette6);
+ const rgba=indices=>{
+   const result=new Uint8ClampedArray(256000);
+   for(let i=0;i<64000;i++){
+     const k=indices[i]*3;for(let j=0;j<3;j++)result[4*i+j]=Math.round(palette[k+j]*255/63);
+     result[4*i+3]=255;
+   }return result;
+ };
+ const nativeRgba=rgba(a),legacyRgba=rgba(legacy);
+ assert.deepEqual(renderOriginalGameFrame(res,w,undefined,[],fieldOverlays).rgba,nativeRgba);
+ let changedPixels=0,minX=320,minY=200,maxX=-1,maxY=-1;
+ for(let k=0;k<64000;k++){
+   if([0,1,2].some(j=>nativeRgba[k*4+j]!==legacyRgba[k*4+j])){
+     changedPixels++;const xx=k%320,yy=Math.floor(k/320);
+     minX=Math.min(minX,xx);minY=Math.min(minY,yy);maxX=Math.max(maxX,xx);maxY=Math.max(maxY,yy);
+   }
+ }
+ return {slot,nativeHash:hash(nativeRgba),legacyHash:hash(legacyRgba),changedPixels,
+   bounds:changedPixels?[minX,minY,maxX,maxY]:null};
+}
 const visual134=process.argv.includes('--visual-134'),resumable=process.argv.includes('--resumable'),visualEvidence={opening:[],field:[],battle:[]},streamEvidence=[];
 function overlayEvidence(list){
  if(!visual134)return;
@@ -106,7 +209,7 @@ while(b.phase==='boot'&&newSteps<5000){
    assert.equal(layer.opcode,0x6c);assert.deepEqual(layer.panel,{x:16,y:10,width:288,height:176});
    assert.equal(layer.glyphs.length,117);
    assert(layer.glyphs.every(g=>res.chainFont.glyph(g.code,false)));
-   const digest=hash(renderOriginalGameFrame(res,b.displayWorld,b.movieFrame,b.screenText).rgba);
+   const digest=verifyNativePanelFrame(b,layer);
    assert.equal(b.committedWorld.entryId,5); // not yet committed
    if(!panel){assert.deepEqual(e,{kind:'wait',ticks:600});panel={rectangle:layer.panel,glyphs:layer.glyphs.length,digest};}
    else{assert.deepEqual(e,{kind:'wait',ticks:55555,inputInterruptible:true});assert.equal(digest,panel.digest);confirmation=e.ticks;}
@@ -245,7 +348,7 @@ if(guideSelected){
      assert.equal(b.screenText.length,1);const layer=b.screenText[0];
      assert.equal(layer.opcode,0x6c);assert.deepEqual(layer.panel,{x:16,y:16,width:288,height:128});
      assert(layer.glyphs.every(g=>res.chainFont.glyph(g.code,false)));
-     const digest=hash(renderOriginalGameFrame(res,b.displayWorld,b.movieFrame,b.screenText).rgba);
+     const digest=verifyNativePanelFrame(b,layer);
      assert.equal(b.committedWorld.entryId,8);
      if(!guidePanel){assert.deepEqual(ev,{kind:'wait',ticks:600});guidePanel={rectangle:layer.panel,glyphs:layer.glyphs.length,digest};}
      else{assert.deepEqual(ev,{kind:'wait',ticks:55555,inputInterruptible:true});assert.equal(digest,guidePanel.digest);}
@@ -261,7 +364,7 @@ assert.equal(guideEventCount,1131);assert.equal(guideResult.phase,'field',b.reas
 assert.equal(guideResult.scene,502);assert.equal(guideResult.committedScene,502);
 assert.equal(guideResult.completed.length,9);assert.deepEqual(b.completedScripts.at(-1),{scene:8,reference:504,cause:'interaction'});
 assert.deepEqual(guideKinds,{wait:260,dialogue:121,movie:750});
-assert.deepEqual(guidePanel,{rectangle:{x:16,y:16,width:288,height:128},glyphs:85,digest:'93bb4b532897bcf8de879e968fe27d5143968ab2ad03d0a00d489d339ebdc63c'});
+assert.deepEqual(guidePanel,{rectangle:{x:16,y:16,width:288,height:128},glyphs:85,digest:'51edbb1c88ddc36054614a9e885a5c1443a624292fb4e11381979cbfc1f87b4f'});
 assert.equal(b.screenText.length,0);assert.equal(b.event,undefined);
 const recruited=b.committedWorld,entry=recruited.world.entry(502),party=recruited.chnaParty;
 assert.equal(recruited.chnaTemporaryLead,undefined);assert.equal(recruited.pendingScript,undefined);
@@ -496,6 +599,10 @@ function action(d,talk=false){
      const evidence={point:point(),captions:w.chnaCaptions,events,camera:w.chnaCamera,
        digest:hash(renderOriginalGameFrame(res,b.displayWorld).rgba),
        without:hash(renderOriginalGameFrame(res,{...b.displayWorld,chnaCaptions:undefined}).rgba)};
+     // This natural sign has no later occluding sprite in its text area.
+     // Independent comparison must succeed before accepting its revised
+     // native shadow raster digest.
+     verifyNaturalSignFrame(w,16);
      streetCaptions.push(evidence);
      console.log('native caption evidence',JSON.stringify(evidence));
    }
@@ -664,7 +771,7 @@ const sign=streetResult.captionEvidence[0];
 assert.equal(sign.point.frame,741);assert.equal(sign.captions[16].dx,56);assert.equal(sign.captions[16].dy,14);
 assert.equal(sign.events[0].selector,315);assert.deepEqual(sign.events[0].targets,[16]);
 assert.equal(sign.captions[16].text.tokens.length,6);
-assert.equal(sign.digest,'9bd87c6fb4d6f9677d0b0b50688ecae4d23d29270ca0c6d2902a011a88987742');
+assert.equal(sign.digest,'7b73021bbd886d11b9fb80f41c284c3b82b786490dad6aefa340861198358427');
 assert.notEqual(sign.digest,sign.without);assert.equal(b.committedWorld.chnaCaptions,undefined);
 console.log('street result',JSON.stringify({...streetResult,steps:streetResult.steps.length}));
 
@@ -970,7 +1077,15 @@ const fork=res.runtime.seedChna(winWorld,undefined,undefined);
 const section=fork.world.editHeader(fork.world.entry(fork.entryId).headerOffset);
 for(const a of counterfactual){section.records[a.slot]=structuredClone(a.record);section.prefixValues[a.slot]=a.position;fork.actors[a.slot]=structuredClone(a.actor);}
 const idleOnlyDigest=hash(renderOriginalGameFrame(res,fork,undefined,[],false).rgba);
-assert.equal(idleOnlyDigest,renderChecks[0].expected);
+// Batch201: state replay is unchanged; the caption raster was revised
+// at Batch198. Both the native full framebuffer and the historical
+// idle-only framebuffer must match independently, using the same fork.
+const idleCaptionEvidence=verifyNaturalSignFrame(fork,87,false);
+assert.equal(idleCaptionEvidence.nativeHash,idleOnlyDigest);
+assert.equal(idleCaptionEvidence.legacyHash,renderChecks[0].expected);
+assert.equal(idleCaptionEvidence.changedPixels,56);
+assert.deepEqual(idleCaptionEvidence.bounds,[196,111,241,125]);
+console.log('idle-only native/legacy caption comparison',JSON.stringify(idleCaptionEvidence));
 const continued=[];
 for(const d of [undefined,6,6,4,undefined]){
  const q=action(d),w=b.committedWorld,e=w.world.entry(w.entryId);
@@ -1007,7 +1122,7 @@ if(checkpoint145){
 }
 naturalBattle.nativeJournals=nativeJournals;
 naturalBattle.frameClock={idleSweeps:journal.filter(s=>s.clock==='idle').length,actionSweeps:journal.filter(s=>s.clock==='action').length,
- preservedSlots:counterfactual.map(a=>a.slot),exactReplay:true,restoreMatches:true,idleOnlyDigest,terminalDisplayUpdates,
+ preservedSlots:counterfactual.map(a=>a.slot),exactReplay:true,restoreMatches:true,idleOnlyDigest,idleCaptionEvidence,terminalDisplayUpdates,
  legacyIdleReferenceSweeps:558,
  ...(clock?{continuous:{idleUpdates:clock.idleUpdates,idleDraws:clock.idleDraws,actionUpdates:clock.actionUpdates,actionDraws:clock.actionDraws,sounds:clock.sounds.length}}:{})};
 if(process.argv.includes('--local-frame-evidence'))fs.writeFileSync(process.argv[3]+'.local.json',
@@ -1029,8 +1144,8 @@ console.log(JSON.stringify({actions:nativeJournals.length,frames:nativeJournals.
 if(numericDiagnostic||process.argv.includes('--require-legacy-render'))
  assert(naturalBattle.renderChecks.every(r=>r.matched),'Natural postbattle render differs from Batch112 reference');
 // Native mode has additional actor updates; the independent replay,
-// exact restore, and idle-only legacy render counterfactual above
-// must pass. The two legacy hash comparisons remain reported, not
+// exact restore, and independent native + historical idle-only
+// caption raster counterfactuals above must pass. The two legacy hash comparisons remain reported, not
 // relabeled as matches or used as an invented DOS oracle.
 
 // Optional local handoff for the next natural route. Not a fixture

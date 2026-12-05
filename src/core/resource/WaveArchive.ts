@@ -28,10 +28,27 @@ export function inspectWave(b:Uint8Array):WaveInfo{
   return {channels:format.channels,sampleRate:format.sampleRate,bitsPerSample:format.bitsPerSample,dataOffset,dataBytes,
     duration:dataBytes/(format.sampleRate*format.align),riffBytes:limit};
 }
+export type AutomaticSampleRequestInfo=
+  |{kind:'pcm';info:WaveInfo}
+  |{kind:'native-unrecognized';archiveBytes:number};
 export class WaveArchive{
   private readonly archive:LskArchive;
   constructor(bytes:Uint8Array){this.archive=new LskArchive(bytes);}
   get count(){return this.archive.count;}
+  /** @20A19 uses a 0x8000-byte channel buffer. 39743 tests
+   * Creative (VOC) and WAVE; 39780..39798 returns null for an
+   * unrecognized type. 38EA0/38EB0 guard null handles. Preserve
+   * this request without inventing a PCM header, rate or samples.
+   * Other file formats, malformed WAVE, archive errors and unsafe
+   * buffer sizes remain explicit failures. */
+  automaticRequestInfo(id:number):AutomaticSampleRequestInfo{
+    if(!Number.isSafeInteger(id)||id<1||id>this.count)throw new RangeError('Sound ID outside original WAV archive');
+    const bytes=this.archive.decode(id-1);
+    if(four(bytes,0)==='RIFF'||four(bytes,8)==='WAVE')return {kind:'pcm',info:inspectWave(bytes)};
+    if(bytes.length<12||bytes.length>0x8000)throw new Error('Invalid unrecognized automatic sample buffer size');
+    if(four(bytes,0)==='Crea'&&four(bytes,4)==='tive')throw new Error('Original VOC playback not migrated');
+    return {kind:'native-unrecognized',archiveBytes:bytes.length};
+  }
   /** @20A7D..20A89 maps the original one-based ID to LSK index ID-1. */
   sample(id:number){
     if(!Number.isSafeInteger(id)||id<1||id>this.count)throw new RangeError('Sound ID outside original WAV archive');

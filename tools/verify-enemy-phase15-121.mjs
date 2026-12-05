@@ -77,11 +77,18 @@ function advanceScript(m,event,max=128){
 
 // Real original encounter resources, explicit encounter-entry test
 // request and strong low-attack party seed; not a natural story route.
-const results=[],blocks=[],summary=[];
-const onlyAction=process.argv[4]===undefined?undefined:Number(process.argv[4]);
+const results=[],blocks=[],summary=[],normalScripted=[];
+const actionArg=process.argv.slice(4).find(a=>!a.startsWith('--'));
+const onlyAction=actionArg===undefined?undefined:Number(actionArg);
+if(onlyAction!==undefined)assert(Number.isSafeInteger(onlyAction)&&onlyAction>=0);
+const currentPhysical=process.argv.includes('--current-physical');
+const encounterArg=process.argv.find(a=>a.startsWith('--encounter='));
+const onlyEncounter=encounterArg===undefined?undefined:Number(encounterArg.slice(12));
+if(onlyEncounter!==undefined)assert(Number.isSafeInteger(onlyEncounter)&&onlyEncounter>0);
 const multi=process.argv.includes('--multi'),wantedCount=onlyAction===undefined?3:12;
 const candidates=[];
 for(let i=1;i<bc.encounterCount;i++){
+ if(onlyEncounter!==undefined&&i!==onlyEncounter)continue;
  const enc=bc.encounter(i);
  if(!enc.bindings.some(b=>b.definition.rawDwords.slice(1).some(w=>{
    if(!(w>>>16))return false;
@@ -130,14 +137,15 @@ for(const {maps,enc} of candidates){
    let pair;
    try{pair=make(e,enc,cursor);}catch(e){error=String(e);break;}
    const {b,s}=pair,world=packed(s);
+   if(currentPhysical)b.enableNativeFrames();
    for(let n=0;n<(onlyAction===undefined?60:160)&&!b.snapshot.outcome;n++){
      b.advance(10000);const before=b.snapshot;
      if(before.outcome)break;
-     if(before.ready.party){b.attack(before.enemies.find(alive).key);b.complete();ordinary++;continue;}
+     if(before.ready.party){const target=before.enemies.find(alive).key;if(currentPhysical)b.scriptedAttack(target);else b.attack(target);b.complete();ordinary++;continue;}
      if(!before.ready.enemy)break;
      const sw=b.mapActorSweeps.length;
      let q;
-     try{q=b.scriptedEnemy();}catch(e){error=String(e);break;}
+     try{q=currentPhysical?b.scriptedEnemy(true,true):b.scriptedEnemy();}catch(e){error=String(e);break;}
      tries++;
      if(q.kind==='blocked'){
        const after=b.snapshot,strip=a=>{const {blocked,ready,...rest}=a;return rest;};
@@ -146,7 +154,24 @@ for(const {maps,enc} of candidates){
        error=q.blocked.reason;break;
      }
      const a=q.action,after=b.snapshot;
-     if(a.phase15){
+     if(currentPhysical&&a.phase15&&!a.stockUse){
+       const actor=before.enemies.find(x=>x.key===a.source),now=after.enemies.find(x=>x.key===a.source);
+       assert(actor&&now);
+       const decision=planEnemyAction({hp:actor.hp,maxHp:actor.maxHp,nativeHpReset:actor.nativeHpReset,
+         behaviorWord:actor.evadeWord,normalAction:actor.actionId,stocks:actor.stocks},
+         new OriginalRandom(randomStream,before.rngCursor));
+       assert.equal(decision.kind,'normal');assert.deepEqual(a.decision,decision);
+       assert.deepEqual(now.stocks,actor.stocks);
+       assert.equal(after.actions,before.actions+1);
+       assert.equal(after.rngCursor,a.phase15.state.numeric.rngCursor);
+       assert(a.phase15.state.numeric.hits.every(h=>h.source===actor.sceneEntityIndex));
+       assert.equal(b.mapActorSweeps.length-sw,a.phase15.state.frameUpdates??0);
+       assert.deepEqual(packed(s),world);
+       normalScripted.push({scene:e.id,encounter:enc.id,actor:actor.entityId,action:decision.actionId,
+         phase:a.phase15.phase,hits:a.phase15.state.numeric.hits.length,frames:a.phase15.frames.length,
+         callbacks:a.phase15.callbacks,stockUnchanged:true,decisionCheck:true,cursor});
+       ordinary++;
+     }else if(a.phase15&&(!currentPhysical||a.phase15.phase===15&&a.stockUse)){
        const actor=before.enemies.find(a0=>a0.key===a.source),now=after.enemies.find(a0=>a0.key===a.source);
        assert.equal(after.actions,before.actions+1);assert.equal(after.rngCursor,a.phase15.state.numeric.rngCursor);
        assert(a.stockUse);assert.equal(a.stockUse.before-a.stockUse.after,1);
@@ -188,5 +213,5 @@ for(const {maps,enc} of candidates){
 const totals={encounters:candidates.length,executed:results.length,encountersExecuted:summary.filter(x=>x.executed).length,
  actions:[...new Set(results.map(x=>x.action))].sort((a,b)=>a-b),blocked:blocks.length,frames:results.reduce((n,r)=>n+r.frames,0),
  hits:results.reduce((n,r)=>n+r.hits,0),callbacks:results.reduce((n,r)=>n+r.callbacks,0)};
-fs.writeFileSync(process.argv[3],JSON.stringify({scope:'Actual ORC encounter and stock decision, original map bindings and GF resources; explicitly seeded battle request, high-defense/low-attack lead. Bounded serial phase15 only. Not natural campaign or DOS differential.',totals,results,blocks,summary},null,2)+'\n');
+fs.writeFileSync(process.argv[3],JSON.stringify({scope:(currentPhysical?'Actual ORC encounter with continuous native frame/action owner; original stock and normal decisions independently checked. Diagnostic seeded party, not natural battle or DOS differential.':'Actual ORC encounter and stock decision, original map bindings and GF resources; explicitly seeded battle request, high-defense/low-attack lead. Bounded serial phase15 only. Not natural campaign or DOS differential.'),totals,results,blocks,summary,...(currentPhysical?{currentPhysical:true,stockPhase:15,normalScripted}:{})},null,2)+'\n');
 console.log(JSON.stringify(totals));assert(results.length>0);if(onlyAction!==undefined)assert(results.some(r=>r.action===onlyAction),'Selected original action did not occur');

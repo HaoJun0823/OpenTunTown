@@ -17,6 +17,16 @@ export class ChainFont{
       if(!this.codes.has(code))this.codes.set(code,i);
     }
   }
+  /** 2DEAF..2DEC3: the outline's second pass rewinds 32 bytes
+   * after consuming 30, so its first WORD precedes the glyph.
+   * Index zero reads the final code-table WORD, not invented zeros. */
+  nativeWords(code:number,firstRow:number,count:number):Uint16Array{
+    const index=this.codes.get(code)??0,p=this.pixelsOffset+index*30+firstRow*2;
+    if(!Number.isInteger(firstRow)||!Number.isInteger(count)||count<1||count>16||p<0||p+count*2>this.bytes.length)
+      throw new RangeError('Native CHAIN word read outside supplied font');
+    const v=new DataView(this.bytes.buffer,this.bytes.byteOffset,this.bytes.byteLength);
+    return Uint16Array.from({length:count},(_,i)=>v.getUint16(p+i*2,false));
+  }
   glyph(code:number,fallback=true):Uint8Array|undefined{
     const index=this.codes.get(code)??(fallback?0:undefined);
     if(index===undefined)return undefined;

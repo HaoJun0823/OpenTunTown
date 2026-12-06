@@ -36,3 +36,30 @@ export function originalFieldMarkerAnchor(grid:TileGrid,offset:number){
  const byteX=delta%stride,y=Math.floor(delta/stride);
  return {byteX,y,pixelX:byteX*2,pixelY:y*8};
 }
+
+/** Host presentation of the proven WSK1025/frame0 placeholder only.
+ * It is a solid index255 rectangle; keep its native cursor/extent for
+ * pointer ownership. Do not classify normal pink artwork as transparent. */
+export function isOriginalMarkerPlaceholder(r:EntityRecord,pose:{spriteId:number;frameIndex:number},image:{width:number;height:number;format:string;indices:Uint8Array;kinds:Uint8Array}){
+ return isOriginalFieldMarker(r)&&r.field16===1256&&pose.spriteId===1025&&pose.frameIndex===0&&
+   image.format==='MT'&&image.width===17&&image.height===13&&image.indices.length===221&&image.kinds.length===221&&
+   image.indices.every(x=>x===255)&&image.kinds.every(x=>x===1);
+}
+/** Indexed miniature pickup glint. Palette index is chosen from the
+ * original reference palette so fades still follow the current palette.
+ * Keep the marker centered on the original clickable rectangle. */
+export function paintModernFieldMarker(pixels:Uint8Array,width:number,height:number,left:number,top:number,palette:Uint8Array){
+ const nearest=(r:number,g:number,b:number)=>{
+   let best=0,score=Infinity;
+   for(let i=0;i<253;i++){
+     const d=(palette[3*i]-r)**2+(palette[3*i+1]-g)**2+(palette[3*i+2]-b)**2;
+     if(d<score){best=i;score=d;}
+   }return best;
+ };
+ const dark=nearest(9,9,7),gold=nearest(63,49,13),light=nearest(63,62,44);
+ const pattern=['...d...','..dld..','.dlgld.','dlgggld','.dlgld.','..dld..','...d...'];
+ for(let y=0;y<7;y++)for(let x=0;x<7;x++){
+   const c=pattern[y][x],dx=left+5+x,dy=top+3+y;
+   if(c!=='.'&&dx>=0&&dy>=0&&dx<width&&dy<height)pixels[dy*width+dx]=c==='d'?dark:c==='l'?light:gold;
+ }
+}

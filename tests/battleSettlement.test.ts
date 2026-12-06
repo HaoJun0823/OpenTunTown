@@ -115,3 +115,33 @@ describe('Original party reaction is not an enemy withdrawal reward route',()=>{
    expect(projectBattleSettlement(s,encounter,undefined,'shared-ordinary').reward?.totalExperience).toBe(2);
  });
 });
+
+
+describe('Optional player victory assists',()=>{
+ it('preserves every original result with default 1x settings',()=>{
+   const {s,encounter}=sample(),g=new GrowthCatalog(growthFile());
+   expect(projectBattleSettlement(s,encounter,g,'shared-ordinary',{experience:1,money:1,creative:1,moneyBefore:100,creativeBefore:3}))
+    .toEqual(projectBattleSettlement(s,encounter,g,'shared-ordinary'));
+ });
+ it('boosts only victory rewards, recomputes native growth and leaves source unchanged',()=>{
+   const {s,encounter}=sample(),g=new GrowthCatalog(growthFile()),before=structuredClone(s);
+   const r=projectBattleSettlement(s,encounter,g,'shared-ordinary',{experience:3,money:2,creative:5,moneyBefore:100,creativeBefore:3});
+   expect(r.reward).toEqual({money:40,totalExperience:12,experiencePerSurvivor:6,creativePoints:15,survivors:2});
+   expect(r.party[4].growth?.levelAfter).toBe(2);expect(s).toEqual(before);
+   expect(projectBattleSettlement(s,encounter,g,'shared-ordinary',{experience:3,money:2,creative:5,moneyBefore:100,creativeBefore:3})).toEqual(r);
+ });
+ it('caps extra reward at original supported money, XP growth and creative limits',()=>{
+   const {s,encounter}=sample();
+   s.party[0].effectMarker=19997;
+   const r=projectBattleSettlement(s,encounter,new GrowthCatalog(growthFile()),'shared-ordinary',
+    {experience:5,money:5,creative:5,moneyBefore:99996,creativeBefore:0xfffffffd});
+   expect(r.reward).toEqual({money:3,totalExperience:6,experiencePerSurvivor:3,creativePoints:2,survivors:2});
+   expect(r.party[0].growth?.experienceAfter).toBe(20000);
+ });
+ it('never awards a defeat and rejects invalid multipliers',()=>{
+   const {s,encounter}=sample();s.outcome=1;for(const a of s.party)a.flags|=4;
+   const policy={experience:5,money:5,creative:5,moneyBefore:0,creativeBefore:0} as const;
+   expect(projectBattleSettlement(s,encounter,undefined,'shared-ordinary',policy).reward).toBe(undefined);
+   expect(()=>projectBattleSettlement(s,encounter,undefined,'shared-ordinary',{...policy,money:4 as 5})).toThrow();
+ });
+});

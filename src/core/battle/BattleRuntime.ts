@@ -11,7 +11,7 @@ import {iterateOriginalStock,drainOriginalAction,type OriginalActionBoundary,typ
 import {isReviewedFieldEncounter} from './FieldEncounterScope.js';
 import {projectWithdrawal,type RetreatPlan,type WithdrawalTransition} from './EnemyWithdrawal.js';
 import {exchangeInventory,validateInventory,type ItemStack} from '../item/InventoryExchange.js';
-import {projectBattleSettlement,type BattleReplayCommand} from './BattleSettlement.js';
+import {projectBattleSettlement,type BattleRewardPolicy,type BattleReplayCommand} from './BattleSettlement.js';
 import {planEnemyAction,unpackEnemyStocks,consumeEnemyStock,type EnemyDecision,type EnemyStock} from './EnemyAI.js';
 import type {ItemCatalog} from '../item/ItemCatalog.js';
 import type {BattleCatalog,EncounterDefinition,ActionDefinition} from './BattleCatalog.js';
@@ -222,8 +222,8 @@ export class BattleRuntime{
         throw new Error('Nonordinary action or HP in roster');
     }
   }
-  settlement(){
-    const r=projectBattleSettlement(this.snapshot,this.catalog.encounter(this.encounterId),this.catalog.growth(),this.sharedOrdinary?'shared-ordinary':'legacy');
+  settlement(policy?:BattleRewardPolicy){
+    const r=projectBattleSettlement(this.snapshot,this.catalog.encounter(this.encounterId),this.catalog.growth(),this.sharedOrdinary?'shared-ordinary':'legacy',policy);
     if(!this.sharedOrdinary&&(this.sceneId===202&&this.encounterId===2||this.sceneId===222&&this.encounterId===4||this.ordinaryContact)&&this.replayable&&this.replayCommands.length===this.count)
       r.replayCommands=structuredClone(this.replayCommands);
     return r;

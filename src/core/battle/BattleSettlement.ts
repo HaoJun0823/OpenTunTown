@@ -25,11 +25,17 @@ export interface BattleSettlement{
   replayCommands?:BattleReplayCommand[];
   reward?:{money:number;totalExperience:number;experiencePerSurvivor:number;creativePoints:number;survivors:number};
 }
+export type RewardMultiplier=1|2|3|5;
+export interface BattleRewardOptions{experience:RewardMultiplier;money:RewardMultiplier;creative:RewardMultiplier}
+export interface BattleRewardPolicy extends BattleRewardOptions{moneyBefore:number;creativeBefore:number}
+export function validateBattleRewardOptions(p:BattleRewardOptions){
+ if(![p.experience,p.money,p.creative].every(n=>[1,2,3,5].includes(n)))throw new Error('Invalid optional reward multiplier');
+}
 const surviving=(a:RuntimeActor)=>a.entityType!==3&&!(a.flags&0x200004);
 /** @30EBB enemy HP reset, @2FA10 inverse slot swaps, @2FA42
  * survivor count, @33E04 sums, @33F74 division and monetary reward.
  * Immutable projection; not a serialized DOS state or complete cleanup. */
-export function projectBattleSettlement(s:SettlementInput,encounter:EncounterDefinition,growth?:GrowthCatalog,mode:'legacy'|'shared-ordinary'='legacy'):BattleSettlement{
+export function projectBattleSettlement(s:SettlementInput,encounter:EncounterDefinition,growth?:GrowthCatalog,mode:'legacy'|'shared-ordinary'='legacy',policy?:BattleRewardPolicy):BattleSettlement{
   if(s.pending||s.blocked||!s.outcome||s.encounterId!==encounter.id||s.party.length!==5||s.enemies.length!==encounter.bindings.length||!s.actions)
     throw new Error('Battle has no completed settlement');
   if(s.outcome===1&&s.party.some(surviving)||s.outcome===2&&s.enemies.some(surviving))
@@ -60,6 +66,26 @@ export function projectBattleSettlement(s:SettlementInput,encounter:EncounterDef
     },0);
     reward={money,totalExperience,experiencePerSurvivor:Math.floor(totalExperience/survivors),
       creativePoints:encounter.rawHeader[6]>>>0,survivors};
+  }
+  // Optional modern assist, applied once to the pure victory projection.
+  // Do not change original enemy definitions, random draws or stock.
+  // Only boost up to the original 20000 growth boundary; keep the
+  // unmodified original reward if it already exceeds that boundary.
+  if(policy){
+    validateBattleRewardOptions(policy);
+    if(mode!=='shared-ordinary'||!Number.isSafeInteger(policy.moneyBefore)||policy.moneyBefore<0||policy.moneyBefore>99999||
+      !Number.isSafeInteger(policy.creativeBefore)||policy.creativeBefore<0||policy.creativeBefore>0xffffffff)throw new Error('Invalid optional reward ledger');
+    if(reward){
+      const base=reward.experiencePerSurvivor;
+      const room=Math.max(0,Math.min(...ordered.filter(surviving).map(a=>20000-(a.effectMarker&65535))));
+      const per=policy.experience===1?base:Math.max(base,Math.min(base*policy.experience,room));
+      if(policy.experience!==1&&per!==base){
+        reward.totalExperience=per*survivors+(reward.totalExperience%survivors);
+        reward.experiencePerSurvivor=per;
+      }
+      if(policy.money!==1)reward.money=Math.min(reward.money*policy.money,99999-policy.moneyBefore);
+      if(policy.creative!==1)reward.creativePoints=Math.min(reward.creativePoints*policy.creative,0xffffffff-policy.creativeBefore);
+    }
   }
   const party=ordered.map((a,i):SettlementPartySlot=>({
     sourceSlot:i,entityId:a.entityId,eligible:surviving(a),hp:a.hp,maxHp:a.maxHp,

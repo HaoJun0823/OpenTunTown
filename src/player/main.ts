@@ -12,9 +12,16 @@ import {OriginalAudioPlayer} from './OriginalAudioPlayer.js';
 import type {OriginalBattleVisualFrame} from '../core/battle/OriginalBattleView.js';
 import {animationAudioCue} from '../core/scene/OriginalAudio.js';
 
-const BUILD=169;
+import {scale2xRgba} from './DisplayFilters.js';
+import {checkPlayerInstall} from './PlayerInstallPreflight.js';
+import type {BattleRewardOptions,RewardMultiplier} from '../core/battle/BattleSettlement.js';
+
 const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
+const BUILD=Number(get('build-version').dataset.build);
 const canvas=get<HTMLCanvasElement>('screen'),ctx=canvas.getContext('2d')!;
+const filtered=get<HTMLCanvasElement>('filtered-screen'),filteredCtx=filtered.getContext('2d')!;
+const filterBuffer=new Uint8ClampedArray(640*400*4);
+if(!Number.isSafeInteger(BUILD)||BUILD<1)throw new Error('Invalid player build identity');
 const overlay=get('screen-dialogue'),actions=get('actions'),dialogue=get('dialogue'),board=get('battle-board'),
  status=get('status'),notice=get('notice'),rooms=get<HTMLSelectElement>('rooms'),manualInput=get<HTMLInputElement>('manual'),
  folder=get<HTMLInputElement>('folder'),zip=get<HTMLInputElement>('zip'),boot=get<HTMLButtonElement>('boot'),
@@ -42,6 +49,55 @@ get<HTMLInputElement>('volume').oninput=e=>audio.setVolume(Number((e.target as H
 applyTextSize();
 window.setInterval(()=>audio.pump(),50);
 let resources:OriginalGameResources|undefined,session:OriginalGameSession|undefined;
+type DisplayFilter='pixel'|'scale2x'|'smooth'|'crt';
+type MarkerStyle='subtle'|'native';
+const preferenceKey='OpenTunTown.player.preferences.v1';
+const defaults=()=>({filter:'pixel' as DisplayFilter,markers:'subtle' as MarkerStyle,rewards:{experience:1,money:1,creative:1} as BattleRewardOptions});
+let preferences=defaults();
+try{
+ const p=JSON.parse(localStorage.getItem(preferenceKey)??'null');
+ if(p){
+   if(['pixel','scale2x','smooth','crt'].includes(p.filter))preferences.filter=p.filter;
+   if(['subtle','native'].includes(p.markers))preferences.markers=p.markers;
+   for(const key of ['experience','money','creative'] as const){
+     if([1,2,3,5].includes(p.rewards?.[key]))preferences.rewards[key]=p.rewards[key];
+   }
+ }
+}catch{/* file origins/private browsing may prohibit persistence */}
+function persistPreferences(){try{localStorage.setItem(preferenceKey,JSON.stringify(preferences));}catch{/* optional device persistence */}}
+function applyRewardPreferences(){
+ if(resources)resources.battleResources.rewardOptions={...preferences.rewards};
+}
+function paintFilter(rgba?:Uint8ClampedArray){
+ canvas.parentElement!.dataset.filter=preferences.filter;
+ filtered.hidden=preferences.filter!=='scale2x';
+ if(!filtered.hidden){
+   scale2xRgba(rgba??ctx.getImageData(0,0,320,200).data,320,200,filterBuffer);
+   filteredCtx.putImageData(new ImageData(filterBuffer,640,400),0,0);
+ }
+}
+function syncPreferences(){
+ get<HTMLSelectElement>('display-filter').value=preferences.filter;
+ get<HTMLSelectElement>('material-markers').value=preferences.markers;
+ for(const key of ['experience','money','creative'] as const)get<HTMLSelectElement>('reward-'+key).value=String(preferences.rewards[key]);
+ applyRewardPreferences();paintFilter();
+}
+get<HTMLSelectElement>('display-filter').onchange=e=>{
+ preferences.filter=(e.target as HTMLSelectElement).value as DisplayFilter;persistPreferences();paintFilter();
+};
+get<HTMLSelectElement>('material-markers').onchange=e=>{
+ preferences.markers=(e.target as HTMLSelectElement).value as MarkerStyle;persistPreferences();
+ if(session&&resources&&!busy)try{render();}catch(err){showError(err);}
+};
+for(const key of ['experience','money','creative'] as const)get<HTMLSelectElement>('reward-'+key).onchange=e=>{
+ preferences.rewards[key]=Number((e.target as HTMLSelectElement).value) as RewardMultiplier;
+ persistPreferences();applyRewardPreferences();record('下一场胜利收益设置 '+JSON.stringify(preferences.rewards));
+};
+get('reset-settings').onclick=()=>{
+ preferences=defaults();persistPreferences();syncPreferences();
+ if(session&&resources&&!busy)try{render();}catch(err){showError(err);}
+};
+syncPreferences();
 function syncHitDisplay(){
  const button=get<HTMLButtonElement>('hit-display');
  button.disabled=!resources||!!session?.battle||busy;
@@ -71,7 +127,7 @@ function advanceBattlePlayback(){
 let installLabel='',sequence=0;
 const journal:{n:number;time:string;intent:string;before?:object;after?:object;error?:string}[]=[];
 const heldKeys=new Map<string,PathDirection>();
-let canvasPointerHeld=false;
+let canvasPointerHeld=false,touchMoveMode=false;
 const options={allMovies:true,excludeSaves:true} as const;
 const yieldUI=()=>new Promise<void>(resolve=>setTimeout(resolve,0));
 const hex=(n:number)=>'0x'+n.toString(16).toUpperCase();
@@ -120,9 +176,10 @@ function renderFailure(){
  status.textContent=(failed??'未知错误')+'\n'+JSON.stringify(position(),null,2);
 }
 function showGame(visible:boolean){
+ if(!visible){setImmersive(false);if(document.fullscreenElement)void document.exitFullscreen().catch(()=>{});}
  get('loader').hidden=visible;get('player').hidden=!visible;get('toolbar').hidden=!visible;
  get('checkpoint-status').hidden=true;
- get('help').hidden=!visible;get('audio-strip').hidden=!visible;get('developer-toggle').hidden=!visible;
+ get('help').hidden=!visible;get('audio-strip').hidden=!visible;get('player-settings').hidden=!visible;get('developer-toggle').hidden=!visible;
  developer.hidden=!visible;if(!visible)developer.open=false;
 }
 function resetSession(){
@@ -229,10 +286,11 @@ function render(){
  saveProgress.disabled=!session.checkpointAvailable||!!failed||!!battlePlayback.length;
  loadProgress.disabled=!resources;
  const s=session.displayWorld,e=session.event,layers=session.screenText,view=shownBattleFrame??session.battle?.battleVisualFrame??session.resultBattleFrame;
- const frame=view?renderOriginalBattleFrame(resources,s,view,layers):renderOriginalGameFrame(resources,s,session.movieFrame,layers,true,session.scrollFrame,e?.kind==='dialogue'?e.instruction:undefined);
+ const frame=view?renderOriginalBattleFrame(resources,s,view,layers):renderOriginalGameFrame(resources,s,session.movieFrame,layers,true,session.scrollFrame,e?.kind==='dialogue'?e.instruction:undefined,preferences.markers);
  get('player').dataset.renderMode=frame.mode;
  get('player').dataset.playback=session.battle?.actionRunning?'continuation':battlePlayback.length?'action':'idle';
  ctx.putImageData(new ImageData(new Uint8ClampedArray(frame.rgba),320,200),0,0);
+ paintFilter(frame.rgba);
  const p=s.chnaParty!.slots[4],c=s.globals.worldTime;
  const message=[session.mode==='boot'?'原启动':'独立地图诊断',
    '场景 '+s.entryId+' · '+s.world.entry(s.entryId).name,'时间 '+c.hour+':'+String(c.minute).padStart(2,'0'),
@@ -255,6 +313,7 @@ function render(){
  get('clock-label').textContent=session.phase==='menu'?'':session.phase==='field'?
    'HP '+p.hp+'/'+p.maxHp+' · '+session.displayScript.money+' 元 · '+time:time;
  get('pause').textContent=paused?'继续游戏':'暂停';
+ get('quick-pause').textContent=paused?'▶':'Ⅱ';
  get('speed').textContent='加速演出：'+(fast?'开':'关');
  get('help').hidden=session.phase==='menu';
  get('field-controls').hidden=session.phase!=='field'||manual||!!failed||session.fieldItemMenuOpen;
@@ -267,13 +326,13 @@ function render(){
    updateActions('failed',()=>{});
  }else if(session.phase==='menu'){
    showTitle();
-   message.push('原标题菜单；新游戏可选，原存档选择尚未迁移。');
+   message.push('原标题菜单；可开始游戏或读取 OpenTunTown 本地进度。原 DOS 存档不兼容。');
    updateActions('menu:'+manual,()=>{
      if(manual){actionButton(session!.titleMenu!.labels[0],()=>session!.selectTitle(0),true);
-       actionButton(session!.titleMenu!.labels[1],()=>{},false,true);}
-     else setDialogue('选择「'+session!.titleMenu!.labels[0]+'」开始新游戏。继续旅程暂未开放。');
+       actionButton(session!.titleMenu!.labels[1],chooseCheckpoint);}
+     else setDialogue('选择「'+session!.titleMenu!.labels[0]+'」开始新游戏，或选择继续旅程读取本地进度。');
    });
-   if(!manual)setDialogue('选择「'+session.titleMenu!.labels[0]+'」开始新游戏。继续旅程暂未开放。');
+   if(!manual)setDialogue('选择「'+session.titleMenu!.labels[0]+'」开始新游戏，或选择继续旅程读取本地进度。');
  }else if(session.phase==='field'&&session.fieldItemMenu){
    const menu=session.fieldItemMenu;
    message.push('PDA · 现代操作面板（原数值规则） · '+menu.creativePoints+' 创意点 · '+menu.money+' 元');
@@ -531,14 +590,15 @@ async function loadInstallation(label:string,read:()=>Promise<{name:string;blob:
  ctx.clearRect(0,0,canvas.width,canvas.height);
  try{
    loadStatus('读取游戏资源…');
-   const source=await read(),data=new Map<string,Uint8Array>();let n=0;
+   const source=await read();checkPlayerInstall(source);
+   const data=new Map<string,Uint8Array>();let n=0;
    for(const f of source){loadStatus('读取原资源 '+(++n)+'/'+source.length+' · '+f.name,n,source.length);
      data.set(f.name,new Uint8Array(await f.blob.arrayBuffer()));}
    const loaded=new OriginalGameResources(data);
    for(const id of loaded.catalog.ids){
      const en=loaded.catalog.entry(id),o=document.createElement('option');o.value=String(id);o.textContent=id+' · '+en.name;rooms.append(o);
    }
-   resources=loaded;audio.setResources(loaded);rooms.value='200';boot.disabled=diagnostic.disabled=false;
+   resources=loaded;applyRewardPreferences();audio.setResources(loaded);rooms.value='200';boot.disabled=diagnostic.disabled=false;
    await bootToTitle();showGame(true);render();canvas.focus({preventScroll:true});
  }catch(err){
    if(resources&&session){showGame(true);showError(err);renderFailure();}
@@ -563,7 +623,7 @@ function checkpointStatus(text:string){
 }
 function chooseCheckpoint(){
  if(busy||!resources)return;
- checkpointInput.value='';checkpointInput.click();
+ clearHeld();checkpointInput.value='';checkpointInput.click();
 }
 loadProgress.onclick=chooseCheckpoint;
 saveProgress.onclick=()=>{
@@ -633,16 +693,22 @@ get('pause').onclick=()=>{
  paused=!paused;audio.setPaused(paused);previewAuto=false;clearHeld();record(paused?'暂停':'继续游戏');render();
 };
 get('speed').onclick=()=>{fast=!fast;get('speed').textContent='加速演出：'+(fast?'开':'关');};
+function setImmersive(value:boolean){
+ get('player').classList.toggle('immersive',value);document.body.classList.toggle('immersive-mode',value);
+}
+get('quick-pause').onclick=()=>get('pause').click();
+get('quick-fullscreen').onclick=()=>get('fullscreen').click();
 get('fullscreen').onclick=()=>{
- // Fullscreen includes the dialogue/choice panel, not only the image.
- const p=get('player');
- if(document.fullscreenElement)void document.exitFullscreen().catch(e=>showError(e));
- else if(p.requestFullscreen)void p.requestFullscreen().catch(e=>{notice.hidden=false;notice.textContent='全屏不可用：'+String(e);});
+ const p=get('player');clearHeld();
+ if(p.classList.contains('immersive')){setImmersive(false);return;}
+ if(document.fullscreenElement){void document.exitFullscreen().catch(()=>setImmersive(false));return;}
+ if(p.requestFullscreen)void p.requestFullscreen().catch(()=>setImmersive(true));
+ else setImmersive(true);
 };
 function reportData(){
  const s=session,w=s?.displayWorld,b=s?.battle?.snapshot;
  return {format:'OpenTunTown-player-issue',build:BUILD,created:new Date().toISOString(),installation:installLabel,
-   browser:navigator.userAgent,mode:s?.mode,manual,paused,position:position(),failure:failed??s?.reason,audio:audio.snapshot(),visualPlayback:{index:playbackIndex,length:battlePlayback.length,continuation:!!s?.battle?.actionRunning,mode:get('player').dataset.renderMode},
+   browser:navigator.userAgent,mode:s?.mode,manual,paused,position:position(),failure:failed??s?.reason,audio:audio.snapshot(),preferences:structuredClone(preferences),displayCache:resources?.displayCacheStats(),visualPlayback:{index:playbackIndex,length:battlePlayback.length,continuation:!!s?.battle?.actionRunning,mode:get('player').dataset.renderMode},
    event:s?.event,trace:s?.trace.slice(-120),recentWorldEvents:s?.events.slice(-80),
    committedScripts:s?.completedScripts.slice(-100),inputJournal:journal.slice(),
    world:w?{scene:w.entryId,leader:w.leader,camera:w.chnaCamera,randomCursor:w.randomCursor,globals:w.globals,
@@ -697,7 +763,7 @@ canvas.addEventListener('click',e=>{
    else if(x>=99&&x<=212&&y>=97&&y<117)chooseCheckpoint();
  }else if(session!.phase==='field'){
    if(!session!.fieldInputReady)perform('续接地图帧',()=>session!.tick(),false);
-   if(session!.fieldInputReady)perform('左键 '+x+','+y,()=>session!.interact(x,y));
+   if(session!.fieldInputReady){if(touchMoveMode)perform('点击移动 '+x+','+y,()=>session!.mouseMove(x,y));else perform('左键 '+x+','+y,()=>session!.interact(x,y));}
  }else if(session!.battle?.commandMenuSnapshot){
    perform('原菜单图标 '+x+','+y,()=>session!.battle!.selectCommandMenu(x,y));
  }else if(session!.battle?.stockMenuSnapshot){
@@ -745,13 +811,27 @@ get('talk').onclick=()=>{
    if(!manual)canvas.focus({preventScroll:true});
  }
 };
+get('touch-mode').onclick=()=>{
+ touchMoveMode=!touchMoveMode;get('touch-mode').textContent=touchMoveMode?'点击：移动':'点击：交谈';
+ get('touch-mode').setAttribute('aria-pressed',String(touchMoveMode));clearHeld();
+};
 for(const b of Array.from(document.querySelectorAll<HTMLButtonElement>('[data-dir]'))){
- b.onclick=()=>move(Number(b.dataset.dir) as PathDirection);
+ const dir=Number(b.dataset.dir) as PathDirection;
+ b.addEventListener('pointerdown',e=>{
+   if(e.button!==0||!canInput()||session!.phase!=='field')return;
+   e.preventDefault();b.setPointerCapture(e.pointerId);move(dir);
+   if(canInput()&&session!.phase==='field'&&!manual)heldKeys.set('pointer:'+e.pointerId,dir);
+ });
+ const release=(e:PointerEvent)=>heldKeys.delete('pointer:'+e.pointerId);
+ b.addEventListener('pointerup',release);b.addEventListener('pointercancel',release);b.addEventListener('lostpointercapture',release);
+ // Keyboard/assistive technology activation has no preceding pointerdown.
+ b.onclick=e=>{if(e.detail===0)move(dir);};
 }
 const directions:Record<string,PathDirection>={ArrowUp:0,ArrowDown:2,ArrowLeft:4,ArrowRight:6,w:0,s:2,a:4,d:6};
 window.addEventListener('keydown',e=>{
  if(!session||busy||e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.key==='Escape'){
+   if(get('player').classList.contains('immersive')){e.preventDefault();setImmersive(false);return;}
    if(session.fieldItemMenu&&session.phase==='field'){e.preventDefault();perform('关闭PDA',()=>session!.closeFieldItems());return;}
    if(canInput()&&(session.battle?.commandMenuSnapshot||session.battle?.selectedCommand)){
      e.preventDefault();perform('取消原菜单',()=>{
@@ -808,6 +888,7 @@ function autoStep(){
    const dir=Array.from(heldKeys.values()).at(-1);
    const before=dir===undefined?undefined:position();
    session.tick(dir);audio.dispatch(session.drainAudio());
+    if(session.phase!=='field')heldKeys.clear();
    // Only keep an input journal, not millions of idle frames.
    if(dir!==undefined||session.phase!=='field')record(dir===undefined?'自动地图更新':'持续移动 '+dir,before);
  }else if(e?.kind==='movie'||e?.kind==='map-image'||e?.kind==='wait'&&!e.inputInterruptible){

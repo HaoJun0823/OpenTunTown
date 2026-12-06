@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "baselineBatch": 222,
+  "baselineBatch": 224,
   "seeds": {
     "181": {
       "filename": "OpenTunTown-Batch181-natural-checkpoint.json",
@@ -185677,6 +185677,110 @@
       "report": true,
       "rule": "enemy-context-coverage",
       "timeout": 120,
+      "quick": false
+    },
+    {
+      "id": "material-marker-player-223",
+      "title": "真实历史存档的材料占位图元显示修正",
+      "group": "玩家体验",
+      "cmd": [
+        "$NODE",
+        "tools/verify-player-marker-223.mjs",
+        "{game}",
+        "{seed:181}",
+        "{report}"
+      ],
+      "needs": [
+        "node",
+        "game",
+        "seed:181"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "assertions",
+      "timeout": 600,
+      "quick": false
+    },
+    {
+      "id": "reward-assist-223",
+      "title": "实际开局战斗可选经验金钱创意点倍率及存档",
+      "group": "玩家体验",
+      "cmd": [
+        "$NODE",
+        "tools/verify-original-native-battle-123.mjs",
+        "{game}",
+        "{report}",
+        "--continuous",
+        "--visual-134",
+        "--resumable",
+        "--checkpoint-145",
+        "--export-local-checkpoint",
+        "--reward-assist-223"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "assertions",
+      "timeout": 1800,
+      "quick": false
+    },
+    {
+      "id": "browser-experience-223",
+      "title": "触屏长按、滤镜、占位修正、设置及存档回归",
+      "group": "玩家体验",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-experience-223.py",
+        "{player}",
+        "{zip}",
+        "{seed:181}",
+        "{report}",
+        "{build-number}"
+      ],
+      "needs": [
+        "browser",
+        "zip",
+        "seed:181"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "material-marker-player-223"
+      ],
+      "report": true,
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "display-cache-224",
+      "title": "621原地图缓存淘汰与真实存档绘制确定性",
+      "group": "玩家体验",
+      "cmd": [
+        "$NODE",
+        "tools/verify-display-cache-224.mjs",
+        "{game}",
+        "{seed:181}",
+        "{report}"
+      ],
+      "needs": [
+        "node",
+        "game",
+        "seed:181"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "assertions",
+      "timeout": 1200,
       "quick": false
     }
   ],

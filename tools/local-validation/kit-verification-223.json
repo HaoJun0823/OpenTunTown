@@ -1,0 +1,189 @@
+{
+  "batch": 223,
+  "baselineBatch": 222,
+  "scope": "User-reported pink placeholder, version, resource purchase prompt, mobile controls, visual filters, optional battle victory reward assists, corrected save/load guidance.",
+  "manifestEntries": 527,
+  "evaluations": [
+    {
+      "id": "natural-opening",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "4752e87f4d1ab1a08d38df7e5d9c123dbcda2868194c7634fb4cf46d16aeeefa"
+    },
+    {
+      "id": "natural-214-02",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 71035,
+        "final": {
+          "scene": 137,
+          "p": {
+            "x": 18,
+            "y": 23
+          },
+          "frame": 71037,
+          "phase": "field"
+        },
+        "records": [
+          157
+        ],
+        "battles": [],
+        "completed": 2,
+        "money": 3556,
+        "cp": 577,
+        "checkpointSha256": "9ea0bc0d53293c8149d94b252eb6753e9bf3b05ea1c7a46ead83e0c00f394554"
+      },
+      "issues": [],
+      "reportSha256": "e4183f91e8df65f8eca7b01812db34604b16dccd3edd62da552c9bfa422ca3e0"
+    },
+    {
+      "id": "material-marker-player-223",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "a6421afd7aabaaa11f67fc4a46fee511fa805a408de7d7b21873d9b14797de84"
+    },
+    {
+      "id": "reward-assist-223",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "e1909d7ef479484dca92c12a42277680224746d2bccda2f3e1ee619d62a8222a"
+    },
+    {
+      "id": "browser-experience-223",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "0c5ffc1ec23893f46478f04bc580ecd7584746d1b9114b6baa21e4066951ae48"
+    },
+    {
+      "id": "browser-main",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "d7227a2381527650b281fd04ac9717fce51d3b69d3126c1ac9fd30a8a7862532"
+    }
+  ],
+  "rewardAssist": {
+    "scope": "Actual natural first battle with explicit modern reward assist, not native 1x baseline",
+    "options": {
+      "experience": 3,
+      "money": 2,
+      "creative": 5
+    },
+    "actions": 10,
+    "ticks": 577,
+    "rng": 164,
+    "reward": {
+      "money": 40,
+      "totalExperience": 12,
+      "experiencePerSurvivor": 6,
+      "creativePoints": 15,
+      "survivors": 2
+    },
+    "money": 540,
+    "creativePoints": 15,
+    "party": [
+      {
+        "id": 435,
+        "experience": 6,
+        "level": 2
+      },
+      {
+        "id": 1,
+        "experience": 6,
+        "level": 2
+      }
+    ],
+    "records": [
+      62
+    ],
+    "checkpointRoundtrip": true
+  },
+  "defaultOpeningExactSha256": "44ac6fd407ad1b98d4992a4d013e26c73bd6dfe5fa71c7f45a21011f2edd26ef",
+  "browserUX": {
+    "scope": "Actual Chromium touch/mobile, filters, marker raster, player preference controls, unchanged loaded save and report build. No full DOS parity.",
+    "build": 223,
+    "scene": 156,
+    "pinkBefore": 442,
+    "pinkAfter": 0,
+    "nativeCanvasSha256": "fed6876cfc937af3131bfb526a7dc72de6ccf080fb266df7073890b09928df4a",
+    "subtleCanvasSha256": "23b136084149a81d2ff96e26d9ecb347d715aa3f3f57b4cb5d5eb45fbddf4703",
+    "filters": [
+      "pixel",
+      "scale2x",
+      "smooth",
+      "crt"
+    ],
+    "originalCanvasUnchangedByFilter": true,
+    "saveUnchangedBySettings": true,
+    "rewardControls": true,
+    "resetSettings": true,
+    "viewports": [
+      [
+        320,
+        700
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        844,
+        390
+      ]
+    ],
+    "touchRepeat": 8,
+    "touchRelease": true,
+    "pageErrors": [],
+    "networkRequests": []
+  },
+  "coreTests": {
+    "passed": 1078,
+    "failed": 0,
+    "mode": "offline node core adapter",
+    "compile": true
+  },
+  "coordinatorTests": 32,
+  "releaseReviewTests": 5,
+  "registryTests": 7,
+  "nativeLedgerRelocatedReferences": {
+    "docs/engine/function-registry.json": 53,
+    "docs/engine/opcode-matrix.json": 46
+  },
+  "architecture": {
+    "scope": "Static module dependency directions, not full semantic generality or DOM-global proof",
+    "counts": {
+      "compat": 64,
+      "core": 136,
+      "frontend": 13
+    },
+    "imports": 1228,
+    "edges": {
+      "compat -> core": 414,
+      "compat -> compat": 146,
+      "core -> core": 550,
+      "frontend -> core": 89,
+      "frontend -> frontend": 10,
+      "frontend -> compat": 18,
+      "frontend -> external": 1
+    },
+    "violations": []
+  },
+  "playerSha256": "c1544a7ef6b1e357f75390e040e4a23a47d77af2030a1cba684614bdb70ad5cc",
+  "limitations": [
+    "User reports prior local full suite passed; newest full report not independently inspected. Batch223 scoped tests only, not full527 or DOS parity.",
+    "Exact placeholder raster is addressed; other pink art retained. Core native diagnostic rendering remains available. Other rendering discrepancies may exist.",
+    "Scale2x is real edge-aware filter, not xBR. Optional rewards capped by original supported ledger/growth bounds, default 1x exact; timed/special battle variants not exhaustively retested.",
+    "Chromium touch emulation passed; no iOS hardware test or exhaustive landscape/fullscreen test. Local file navigation blocked by environment, established in-memory HTML harness used; browser-origin persistence not independently tested.",
+    "Formal Vite/Vitest dependencies absent in this environment. Save checkpoints remain ordinary stable field boundary only; original DOS SAV not supported."
+  ]
+}

@@ -1,5 +1,5 @@
 import type {OriginalGameResources} from './OriginalGame.js';
-import {isOriginalFieldMarker,originalFieldMarkerCursor,originalFieldMarkerAnchor} from './OriginalFieldMarker.js';
+import {isOriginalFieldMarker,originalFieldMarkerCursor,originalFieldMarkerAnchor,isOriginalMarkerPlaceholder,paintModernFieldMarker} from './OriginalFieldMarker.js';
 import type {MapwWorldState} from './MapwWorldRuntime.js';
 import {originalSpriteMode,blitOriginalSprite} from '../graphics/OriginalSpriteRaster.js';
 import {originalPanelIndex,originalStockMenuGlyphs} from '../battle/OriginalStockMenu.js';
@@ -20,7 +20,7 @@ import {composeScene} from './SceneGraphics.js';
 
 /** Indexed preview from the live shared world, not a second world
  * simulation. Only validated, prepared GF poses are drawn. */
-export function renderOriginalGameFrame(resources:OriginalGameResources,s:MapwWorldState,movie?:IndexedMovieFrame,layers:readonly ScreenTextLayer[]=[],fieldOverlays=true,scroll?:OriginalScrollFrame,movieDialogue?:DialogueInstruction){
+export function renderOriginalGameFrame(resources:OriginalGameResources,s:MapwWorldState,movie?:IndexedMovieFrame,layers:readonly ScreenTextLayer[]=[],fieldOverlays=true,scroll?:OriginalScrollFrame,movieDialogue?:DialogueInstruction,materialMarkers:'native'|'subtle'='native'){
   const entry=s.world.entry(s.entryId),map=resources.loadMap(entry);
   const palette=Uint8Array.from(s.chnaPalette?.current??map.tiles.palette6);
   const screenTextPartial:string[]=[];
@@ -49,13 +49,13 @@ export function renderOriginalGameFrame(resources:OriginalGameResources,s:MapwWo
   const p=s.chnaPresentation;
   if(p?.mapImageArchive!==undefined&&p.mapImageIndex!==undefined)
     return {rgba:rgba(resources.loadMapImages(p.mapImageArchive).frame(p.mapImageIndex)),screenTextPartial,mode:'map-image' as const,drawn:0,unprepared:0};
-  const field=composeOriginalFieldFrame(resources,s,fieldOverlays);
+  const field=composeOriginalFieldFrame(resources,s,fieldOverlays,materialMarkers);
   return {rgba:rgba(field.indexed),screenTextPartial,mode:'map' as const,drawn:field.drawn,unprepared:field.unprepared,overlays:field.overlays,rejectedFrames:field.rejectedFrames};
 }
 
 /** Same indexed field compositor used by the host and the scroll
  * owner. The snapshot is taken at a real shared frame boundary. */
-export function composeOriginalFieldFrame(resources:OriginalGameResources,s:MapwWorldState,fieldOverlays=true){
+export function composeOriginalFieldFrame(resources:OriginalGameResources,s:MapwWorldState,fieldOverlays=true,materialMarkers:'native'|'subtle'='native'){
   const entry=s.world.entry(s.entryId),map=resources.loadMap(entry);
   const v={x:(s.chnaCamera?.x??0)*8,y:(s.chnaCamera?.y??0)*8,width:320,height:200};
   const actors:{slot:number;offset:number;frame:AnimationFrame;cursor?:AnimationCursor;renderFlags?:number}[]=[];let unprepared=0,overlays=0;
@@ -86,6 +86,9 @@ export function composeOriginalFieldFrame(resources:OriginalGameResources,s:Mapw
       const image=resources.fieldSprite(f.spriteId,f.frameIndex);
       if(image.kind==='rejected'){
         reject(pixels,a.slot,f.spriteId,f.frameIndex,image);
+       }else if(materialMarkers==='subtle'&&marker&&isOriginalMarkerPlaceholder(entry.entities.records[a.slot],f,image.frame)){
+        paintModernFieldMarker(pixels,v.width,v.height,p.pixelX+f.offsetX-v.x,p.pixelY+f.offsetY-v.y,map.tiles.palette6);
+        drawn++;
       }else if(a.renderFlags){
         const screenX=p.pixelX-v.x,screenY=p.pixelY-v.y;
         const mode=originalSpriteMode({screenX,screenY,footprintWidth:f.footprintWidth,frameWord:f.frameWord,renderFlags:a.renderFlags},map.grid,{x:v.x/8,y:v.y/8});

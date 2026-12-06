@@ -985,6 +985,8 @@ const frameEvidence=w=>{
   records:e.entities.records.map((r,i)=>({slot:i,position:e.entities.prefixValues[i],record:r,actor:w.actors[i]}))};
 };
 const entryWorld=b.displayWorld,entryEvidence=frameEvidence(entryWorld);
+const rewardAssist=process.argv.includes('--reward-assist-223');
+if(rewardAssist)res.battleResources.rewardOptions={experience:3,money:2,creative:5};
 const naturalCombat=b.beginBattle(),naturalInitial=naturalCombat.snapshot,naturalActions=[],nativeJournals=[];
 if(continuous)naturalCombat.enableNativeFrames(visual134);
 if(visual134){
@@ -1069,7 +1071,7 @@ if(continuous){
 }
 const naturalSettlement=naturalCombat.result();
 assert.equal(naturalSettlement.outcome,2);assert.equal(naturalSettlement.actions,10);assert.equal(naturalSettlement.rngCursor,164);
-assert.deepEqual(naturalSettlement.reward,{money:20,totalExperience:4,experiencePerSurvivor:2,creativePoints:3,survivors:2});
+assert.deepEqual(naturalSettlement.reward,rewardAssist?{money:40,totalExperience:12,experiencePerSurvivor:6,creativePoints:15,survivors:2}:{money:20,totalExperience:4,experiencePerSurvivor:2,creativePoints:3,survivors:2});
 assert.deepEqual(naturalActions,[{"source":"P0","target":"E1","kind":"damage","amount":5},{"source":"E1","target":"P2","kind":"damage","amount":2},{"source":"P2","target":"E1","kind":"damage","amount":8},{"source":"E0","target":"P0","kind":"damage","amount":4},{"source":"P0","target":"E1","kind":"damage","amount":5},{"source":"P2","target":"E0","kind":"damage","amount":7},{"source":"P2","target":"E0","kind":"damage","amount":7},{"source":"P0","target":"E0","kind":"damage","amount":4},{"source":"E0","target":"P0","kind":"damage","amount":3},{"source":"P2","target":"E0","kind":"damage","amount":7}]);
 assert.equal(b.committedScript.money,battleBefore.money);
 const journal=naturalCombat.mapActorSweeps,clock=naturalCombat.nativeFrameSnapshot;
@@ -1107,6 +1109,27 @@ assert.equal(b.phase,'field',b.reason);assert.equal(b.frameCount,1529);
 assert.equal(b.committedWorld.leader.offset,24156);
 assert.deepEqual(b.completedScripts.at(-1),{scene:202,reference:242,cause:'region'});
 assert.deepEqual(naturalAfterKinds,{dialogue:3});assert.equal(naturalAfterCount,3);
+if(rewardAssist){
+ assert.equal(b.committedScript.money,540);assert.deepEqual(b.committedScript.recordIds,[62]);
+ const w=b.committedWorld,party=w.chnaParty;
+ assert.equal(party.creativePoints,15);
+ for(const i of [0,4]){
+   const a=party.slots[i],g=naturalSettlement.party[i].growth;
+   assert.equal(a.experience,g.experienceAfter);assert.equal(a.experience,6);assert.equal(a.level,g.levelAfter);
+ }
+ assert.equal(w.randomCursor,164);
+ const settled={scope:'Actual natural first battle with explicit modern reward assist, not native 1x baseline',options:res.battleResources.rewardOptions,
+    actions:naturalActions.length,ticks:naturalCombat.snapshot.ticks,rng:164,reward:naturalSettlement.reward,
+    money:b.committedScript.money,creativePoints:party.creativePoints,party:[0,4].map(i=>({id:party.slots[i].id,experience:party.slots[i].experience,level:party.slots[i].level})),records:b.committedScript.recordIds};
+ // Save only after the actual ordinary field boundary.
+ for(const d of [undefined,6,6,4,undefined])action(d);
+ assert(b.checkpointAvailable);
+ const save=b.exportCheckpoint(),loaded=res.restoreCheckpoint(save,resumable);
+ assert.equal(loaded.exportCheckpoint(),save);
+ assert.equal(loaded.committedScript.money,540);assert.equal(loaded.committedWorld.chnaParty.creativePoints,15);
+ settled.checkpointRoundtrip=true;
+ fs.writeFileSync(process.argv[3],JSON.stringify(settled,null,2)+'\n');console.log('reward-assist',JSON.stringify(settled));process.exit(0);
+}
 assert.equal(b.committedScript.money,520);assert.deepEqual(b.committedScript.recordIds,[62]);
 assert(b.committedScript.flags.includes(525));assert(!b.committedScript.flags.includes(315));if(continuous)assert(b.committedScript.flags.includes(56));
 const winWorld=b.committedWorld;

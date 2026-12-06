@@ -1,3 +1,15 @@
+# Batch224 Beta 当前验收说明
+
+当前清单528项。公开测试版的实际验收范围见 [RELEASE-224.md](RELEASE-224.md)。完整本机回归仍采用 `RUN-VALIDATION.cmd --profile full --generated-seeds --game-dir <原版目录> --out validation-runs/release-224`，请换成实际路径，不能沿用旧批次断点。先执行 `tools/release-check.py preflight`。新增缓存淘汰合同；旧版回归与PARTIAL/UNVERIFIED语义保持。反馈请保留实际报告，不修改期望值。
+
+---
+
+# Batch223 当前玩家体验修订
+
+当前清单527项；见 [PLAYER-223.md](PLAYER-223.md)。新增材料占位、可选收益及触屏浏览器3项合同。旧222完整生成种子流程仍可使用，但选择新输出目录 release-223，不使用旧断点。用户已报告前版全量通过，本次先以实际修改专项为准，不要求为读取旧存档重新开始游戏。
+
+---
+
 # Batch 222 当前发布验收（优先于以下历史说明）
 
 本次使用 [RELEASE-222.md](RELEASE-222.md) 的完整生成种子模式，524项。先预检，再运行一次 `--profile full --generated-seeds`，完成后审阅并回传 feedback.zip。旧版默认历史存档模式只在明确要求时使用。

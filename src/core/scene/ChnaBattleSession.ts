@@ -28,7 +28,7 @@ import {nativeEffectLocks} from '../battle/BattleEffectPool.js';
 import {advanceOriginalHitDisplay,type OriginalHitDisplayMode} from '../battle/OriginalHitDisplay.js';
 import {planOriginalEffectTick} from '../battle/OriginalEffectClock.js';
 import type {BattleTintRegisters,AnimationSound,AnimationFrame} from './Animation.js';
-import type {BattleSettlement} from '../battle/BattleSettlement.js';
+import {validateBattleRewardOptions,type BattleSettlement,type BattleRewardOptions,type BattleRewardPolicy} from '../battle/BattleSettlement.js';
 import {copyOriginalPathPool,freeOriginalPathBuffer,type OriginalPathPool} from './OriginalPathPool.js';
 import {calculateEquipment,type ItemCatalog,type StatTriplet} from '../item/ItemCatalog.js';
 import {insertGrowthSkillSlot} from '../battle/SkillSlots.js';
@@ -59,7 +59,7 @@ export function readOrdinaryBattleRegisters(sm:Uint8Array):OrdinaryBattleRegiste
     runtimeFlags:w(0x5fdd9+4*i),persistentFlags:w(0x6d899+4*i),...(w(0x67499+4*i)?{statusGuard:w(0x67499+4*i)}:{})})),enemyGaugeCap:w(0x63619+5*4),hitDisplayMode:(sm[0x6ca22-SM_BASE]&0x40)?'bars':'numbers'};
 }
 export interface SharedBattleResources{catalog:BattleCatalog;items:ItemCatalog;registers:OrdinaryBattleRegisters;
-  partyBattleAnimations?:ReadonlyMap<number,number>;rowRaster?:OriginalBattleRowRaster;commandMenuTables?:OriginalCommandMenuTables;stockMenuTables?:OriginalStockMenuTables}
+  partyBattleAnimations?:ReadonlyMap<number,number>;rowRaster?:OriginalBattleRowRaster;commandMenuTables?:OriginalCommandMenuTables;stockMenuTables?:OriginalStockMenuTables;rewardOptions?:BattleRewardOptions}
 export interface OrdinaryRestorePlan{
   sceneId:number;encounterId:number;party:ChnaPartyState;settlement:BattleSettlement;
   positions:number[];direction:number;capturedControl:number;
@@ -75,6 +75,7 @@ export interface OrdinaryDefeatPlan extends OrdinaryRestorePlan{
  * before 46/48. Native choreography is not implied by numeric actions. */
 export class ChnaBattleSession{
   private readonly engine:BattleRuntime;
+  private readonly rewardPolicy?:BattleRewardPolicy;
   private readonly originalParty:ChnaPartyState;
   private readonly encounter:EncounterDefinition;
   private readonly capturedControl:number;
@@ -155,6 +156,11 @@ export class ChnaBattleSession{
        !state.chnaLead||!state.leader||state.chnaTemporaryLead||state.chnaLeadHidden||
        state.randomCursor===undefined)throw new Error('Ordinary battle requires original scene, bound party, RNG and control registers');
     validateChnaParty(p);
+    if(resources.rewardOptions){
+      validateBattleRewardOptions(resources.rewardOptions);
+      if(Object.values(resources.rewardOptions).some(n=>n!==1))
+        this.rewardPolicy={...resources.rewardOptions,moneyBefore:script.money,creativeBefore:p.creativePoints};
+    }
     const e=state.world.entry(state.entryId),r=resources.registers;
     this.hitDisplayMode=r.hitDisplayMode??'numbers';this.rowRaster=resources.rowRaster;this.commandMenuTables=resources.commandMenuTables;this.stockMenuTables=resources.stockMenuTables;
     if(r.slots.length!==5||r.enemyGaugeCap!==999||r.slots.some(s=>s.gaugeCap!==999||
@@ -995,7 +1001,7 @@ export class ChnaBattleSession{
     else this.reconcileCommandOwner();
     return result;
   }
-  result(){this.requireActionBoundary();return this.engine.settlement();}
+  result(){this.requireActionBoundary();return this.engine.settlement(this.rewardPolicy);}
   /** @1F9B1 / @20F5A use original live lookup after inverse
    * battle slot swaps. Preserve explicit GF requests separately from
    * the battle-entry world. No DOS combat animation is claimed. */

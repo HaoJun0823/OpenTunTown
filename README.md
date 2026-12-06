@@ -2,7 +2,7 @@
 
 大宇资讯 1998 年 DOS 游戏《阿猫阿狗》（TunTown）的现代跨平台引擎语义重实现。**原始文件驱动游戏内容，不逐个重写剧情。**
 
-> Batch 222 发布候选版：自然结局已实际完成并曾由本机复现；前期种子精确重建，主要固定/区域/库存上下文专项已补齐。当前524项正式验收清单，待锁定工具链及完整生成种子运行。见 [发布验收](RELEASE-222.md) 与 [本批交接](docs/MIGRATION-222.md)。项目地址：https://github.com/HaoJun0823/OpenTunTown
+> Batch 224 Beta：公开测试版候选。默认模式开局、材料拾取、长时世界更新及最终结局精确复验；解码缓存、导入校验、移动端输入、版本号和发布说明已收尾。使用独立播放器游玩；见 [Beta 224 发行说明](RELEASE-224.md) 与 [本批交接](docs/MIGRATION-224.md)。项目地址：https://github.com/HaoJun0823/OpenTunTown
 
 项目目标与验收原则见 [docs/PROJECT_GOALS.md](docs/PROJECT_GOALS.md)，协作规范见 [AGENTS.md](AGENTS.md)。
 

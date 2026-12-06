@@ -8,7 +8,7 @@ m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 class ReleaseTests(unittest.TestCase):
     def test_generated_plan(self):
         plan,by,chain=m.generated_plan()
-        self.assertEqual(len(plan),524)
+        self.assertEqual(len(plan),528)
         self.assertEqual(len(chain),393)
         self.assertEqual(sum(k.startswith("natural-") and k!=m.GAP for k in chain),382)
         self.assertTrue({f"checkpoint-{i}" for i in range(181,190)}<=chain)

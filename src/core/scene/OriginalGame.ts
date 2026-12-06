@@ -35,6 +35,7 @@ import {originalScreenTextStyle,type ScreenTextStyle} from '../graphics/ScreenTe
 import {originalPcxPath,readOriginalDemoImages,decodeOriginalPcx} from '../graphics/OriginalPcx.js';
 import {MapImageArchive} from '../graphics/MapImageArchive.js';
 import {LskArchive} from '../resource/LskArchive.js';
+import {DisplayResourceCache} from '../resource/DisplayResourceCache.js';
 import {WaveArchive} from '../resource/WaveArchive.js';
 import {XmiArchive} from '../resource/XmiArchive.js';
 import {animationAudioCue,originalAudioCue,type OriginalAudioCue} from './OriginalAudio.js';
@@ -77,10 +78,10 @@ export class OriginalGameResources{
   private readonly media:{mode:number;currentCode:number;acceptedCode:number};
   private readonly mapArchive:LskArchive;
   private readonly wsk:LskArchive;
-  private readonly imageCache=new Map<number,MapImageArchive>();
-  private readonly mapCache=new Map<number,SceneMap>();
-  private readonly spriteCache=new Map<number,SpriteArchive>();
-  private readonly frameCache=new Map<string,IndexedFrame>();
+  private readonly imageCache=new DisplayResourceCache<number,MapImageArchive>(4,8*1024*1024);
+  private readonly mapCache=new DisplayResourceCache<number,SceneMap>(32,16*1024*1024);
+  private readonly spriteCache=new DisplayResourceCache<number,SpriteArchive>(128,8*1024*1024);
+  private readonly frameCache=new DisplayResourceCache<string,IndexedFrame>(1024,8*1024*1024);
   private readonly files:ReadonlyMap<string,Uint8Array>;
   private checkpointIdentity?:string;
   private developmentCache?:PdaDevelopmentCatalog;
@@ -158,22 +159,37 @@ export class OriginalGameResources{
     return this.demoImages.map((e,i)=>({frame:decodeOriginalPcx(this.require(e.path),i),delayTicks:e.delayTicks}));
   }
   loadMovie(id:number){return this.require('V'+String(id).padStart(4,'0')+'.LSK');}
+  /** Retained decoded-resource payload estimates for a player issue
+   * report; no game-state, allocation identity or RNG dependency. */
+  displayCacheStats(){
+    return {images:this.imageCache.snapshot(),maps:this.mapCache.snapshot(),
+      sprites:this.spriteCache.snapshot(),frames:this.frameCache.snapshot()};
+  }
   loadMapImages(id:number){
-    if(!this.imageCache.has(id))this.imageCache.set(id,new MapImageArchive(this.mapArchive.decode(id),this.mapArchive.decode(id+1)));
-    return this.imageCache.get(id)!;
+    return this.imageCache.getOrCreate(id,()=>{
+      const tiles=this.mapArchive.decode(id),grids=this.mapArchive.decode(id+1);
+      return {value:new MapImageArchive(tiles,grids),bytes:tiles.byteLength+grids.byteLength};
+    });
   }
   loadMap(e:SceneEntry){
-    const key=e.headerOffset;if(!this.mapCache.has(key))this.mapCache.set(key,loadSceneMap(this.mapArchive,e));
-    return this.mapCache.get(key)!;
+    return this.mapCache.getOrCreate(e.headerOffset,()=>{
+      const value=loadSceneMap(this.mapArchive,e),buffers=new Set<ArrayBufferLike>();
+      for(const view of [value.tiles.pixels,value.tiles.palette6,value.tiles.metadata,value.grid.cells,
+        value.background?.cells,value.foreground?.cells,value.lookup])if(view)buffers.add(view.buffer);
+      const bytes=[...buffers].reduce((n,b)=>n+b.byteLength,0)+8*(value.overlays.length+(value.foregroundOverlays?.length??0));
+      return {value,bytes};
+    });
   }
   private sprite(id:number){
-    if(!this.spriteCache.has(id))this.spriteCache.set(id,new SpriteArchive(this.wsk.decode(id),`WSK ${id}`));
-    return this.spriteCache.get(id)!;
+    return this.spriteCache.getOrCreate(id,()=>{
+      const raw=this.wsk.decode(id);return {value:new SpriteArchive(raw,`WSK ${id}`),bytes:raw.byteLength};
+    });
   }
   frame(id:number,index:number){
-    const k=id+':'+index;
-    if(!this.frameCache.has(k))this.frameCache.set(k,this.sprite(id).frame(index));
-    return this.frameCache.get(k)!;
+    return this.frameCache.getOrCreate(id+':'+index,()=>{
+      const value=this.sprite(id).frame(index);
+      return {value,bytes:value.indices.byteLength+value.kinds.byteLength};
+    });
   }
   /** Distinct from strict frame/extent/battle APIs. The native field
    * draw may return via its diagnostic path without decoding a sprite. */

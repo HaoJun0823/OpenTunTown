@@ -33,7 +33,7 @@ partySeed.count=0;partySeed.followers=[];
 const presentationSeed={defaultFrameDelay:new DataView(sm.buffer,sm.byteOffset,sm.byteLength).getUint32(4,true),frameDelay:new DataView(sm.buffer,sm.byteOffset,sm.byteLength).getUint32(4,true),fadeStep:4,cursorGuard:false,cursorEnabled:true,hudSuppressed:false,paletteCurrent:[128,128,128]};
 import {WaveArchive} from '../.lsk-check/src/core/resource/WaveArchive.js';
 const waves=new WaveArchive(read('WAV/WAV.LSK'));
-const rt=new MapwWorldRuntime(vm,{loadGrid,sampleInfo:id=>waves.sample(id).info,loadPalette:e=>Array.from(loadMap(e).tiles.palette6),animations,validateFrame,randomStream,recruitment:(id,override)=>recruitmentCatalog.profile(id,override)});
+let rt=new MapwWorldRuntime(vm,{loadGrid,sampleInfo:id=>waves.sample(id).info,loadPalette:e=>Array.from(loadMap(e).tiles.palette6),animations,validateFrame,randomStream,recruitment:(id,override)=>recruitmentCatalog.profile(id,override)});
 const globals={flags:[],variables:Array(15).fill(0),worldTime:{hour:10,minute:0},elapsedTime:{hours:0,minutes:0},mapFlags:0,palette:{base:[128,128,128],target:[128,128,128],transition:0}};
 
 
@@ -54,11 +54,15 @@ function seed(e,slot,reference,world=new SceneWorld(catalog)){
  return {s,player:{id:1,animation:23,direction,frame,cursor:step.cursor},camera,sweepPhase:0};
 }
 const fullServices=process.argv.includes('--full-services');
+const currentOwner=process.argv.includes('--current-owner');
+if(currentOwner&&!fullServices)throw Error('Current owner requires full services');
+const eventBudgetArg=process.argv.find(a=>a.startsWith('--event-budget='));
 const focusArg=process.argv.find(a=>a.startsWith('--cases='));
 const sampleKeys=focusArg?new Set(focusArg.slice(8).split(',').filter(Boolean)):undefined;
 const regionCases=process.argv.includes('--region-cases');
 if(regionCases&&!sampleKeys)throw Error('Region diagnostic requires explicit focused cases');
-const eventBudget=fullServices?3000:128;
+const eventBudget=eventBudgetArg?Number(eventBudgetArg.slice(15)):fullServices?3000:128;
+assert(Number.isSafeInteger(eventBudget)&&eventBudget>=128&&eventBudget<=20000);
 const choicePolicy=process.argv.includes('--last-choice')?'last':'first';
 if(choicePolicy!=='first'&&!sampleKeys)throw Error('Alternate choices require focused cases');
 const partyArg=process.argv.find(a=>a.startsWith('--party-witness='));
@@ -101,6 +105,7 @@ if(fullServices){
  const root=process.argv[2],walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);
  const selected=selectOriginalInstall(walk(root).map(p=>({path:path.relative(root,p),value:p})),{allMovies:true,excludeSaves:true});
  const resources=new OriginalGameResources(new Map(selected.files.map(f=>[f.name,new Uint8Array(fs.readFileSync(f.value))])));
+ if(currentOwner)rt=resources.runtime;
  battleResources=resources.battleResources;
  fullSeed={loadMovie:id=>resources.loadMovie(id),loadPcx:id=>resources.loadPcx(id),loadDemoImages:()=>resources.loadDemoImages(),
   loadMapImages:id=>resources.loadMapImages(id),resetDisplayResources:()=>resources.resetDisplayResources(),
@@ -205,7 +210,7 @@ const previous=JSON.parse(fs.readFileSync(new URL('../docs/validation/chna-world
 const expected=sampleKeys?previous.details.filter(r=>sampleKeys.has(`${r.scene}/${r.slot}/${r.reference}`)):previous.details;
 if(regionCases)assert.deepEqual(rows.map(r=>`${r.scene}/${r.slot}/${r.reference}`).sort(),[...sampleKeys].sort());
 else assert.deepEqual(rows.map(r=>[r.scene,r.header,r.slot,r.reference]),expected.map(r=>[r.scene,r.header,r.slot,r.reference]));
-const result={fullServices,eventBudget,choicePolicy,witnesses,settleBattles,...(regionCases?{regionCases:true}:{}),lookupScratchSeeded:!!nativeScratch,inputRegistersSeeded:!!nativeInput,scope:(regionCases?'Explicit original region request (not natural spatial activation); ':'')+'One representative per original header, visible nonempty actor references, original script and GF/WSK; 10:00 empty flags, 1000 money, explicit choice policy, explicit test lead ID1/GF23 at original spawn, camera, RNG5052, phase0; new shared session packed callback enabled, explicit control byte4 and absolute and elapsed subtick0, original map palette and validated WAV archive; explicit empty or original recruit-witness follower seed using original SM0 numeric slots, original hero skill seed, fade step4 test seed; no natural campaign activation or full DOS rendering; optional bounded ordinary-battle settlement only with explicit switch.',
+const result={fullServices,...(currentOwner?{currentOwner:true}:{}),eventBudget,choicePolicy,witnesses,settleBattles,...(regionCases?{regionCases:true}:{}),lookupScratchSeeded:!!nativeScratch,inputRegistersSeeded:!!nativeInput,scope:(regionCases?'Explicit original region request (not natural spatial activation); ':'')+'One representative per original header, visible nonempty actor references, original script and GF/WSK; 10:00 empty flags, 1000 money, explicit choice policy, explicit test lead ID1/GF23 at original spawn, camera, RNG5052, phase0; new shared session packed callback enabled, explicit control byte4 and absolute and elapsed subtick0, original map palette and validated WAV archive; explicit empty or original recruit-witness follower seed using original SM0 numeric slots, original hero skill seed, fade step4 test seed; no natural campaign activation or full DOS rendering; optional bounded ordinary-battle settlement only with explicit switch.',
  headers:headers.size,rows:rows.length,baseline:count('baseline'),previousShared:previous.shared,previousCommitted:previous.committed,shared:count('shared'),
  committed:rows.filter(r=>r.shared?.commit).length,sharedOpTraces:opCounts,committedOpTraces:committedOps,eventCounts,
  improved:rows.filter(r=>r.shared?.result==='end'&&r.baseline?.result!=='end').length,

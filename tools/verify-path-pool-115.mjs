@@ -52,12 +52,33 @@ for(const [header,scene] of headers){
 }
 assert.equal(totals.passed+totals.noTarget+totals.failedSearch,headers.size);
 const scratchCases=[];
+const expectedRawFailure=new Map([
+ [552,{kind:'raw-target-unreachable',originX:20,originY:26843545,maxDepth:499,minRawOffset:-79916,maxRawOffset:76,residualMemory:'unmodeled'}],
+ [680,{kind:'raw-target-unreachable',originX:14,originY:26843495,maxDepth:499,minRawOffset:-79892,maxRawOffset:100,residualMemory:'unmodeled'}]
+]);
 for(const scene of [200,552,680]){
  const seed=res.seedRoom(scene).world,e=res.catalog.entry(scene),g=res.loadMap(e).grid;
  assert(Object.values(seed.lookupScratch).every(v=>v===0));
  const ids=new Set(e.entities.records.map(r=>r.field00));let missing=65534;while(ids.has(missing))missing--;
+ const pristine=structuredClone(seed.lookupScratch),poolBefore=structuredClone(seed.pathPool);
  const bad=rt.chnaCommand(seed,5,0x52,[missing,e.spawnOffset&65535,e.spawnOffset>>>16]);
- assert.equal(bad.kind,'blocked');assert.equal(bad.state,seed);assert(bad.reason.includes('raw search origin'));
+ const proof=expectedRawFailure.get(scene);
+ if(proof){
+   assert.equal(bad.kind,'advanced',bad.reason);
+   assert.deepEqual(bad.events,[
+     {kind:'path-search',slot:190,target:e.spawnOffset,found:false,attempts:null,proof},
+     {kind:'place',slot:190,from:0,to:e.spawnOffset,reason:'search-failed'}
+   ]);
+   const p=offsetToTile(g,e.spawnOffset),s=bad.state.lookupScratch;
+   assert.deepEqual(s,{...pristine,position:e.spawnOffset,target:e.spawnOffset,occupancy:e.spawnOffset,
+     screenX:(p.x*8-(seed.viewportX??0))>>>0,screenY:(p.y*8-(seed.chnaCamera?.y??0)*8)>>>0,behaviorPc:4});
+   assert.deepEqual(originalPoolBusy(bad.state.pathPool),[]);
+   assert.deepEqual(bad.state.pathPool[0],{busy:false,cursor:0});
+ }else{
+   assert.equal(bad.kind,'blocked');assert.equal(bad.state,seed);assert(bad.reason.includes('raw search origin'));
+   assert.deepEqual(bad.events,[]);
+ }
+ assert.deepEqual(seed.lookupScratch,pristine);assert.deepEqual(seed.pathPool,poolBefore);
  // Explicit fixture representing a full original pool, not a natural
  // campaign state. The 52 prescan goes directly to native placement.
  const s=structuredClone(seed.lookupScratch);
@@ -80,7 +101,7 @@ for(const scene of [200,552,680]){
  assert(rt.chnaPathReached(state,missing));assert.equal(state.actors.length,seed.actors.length);
  const arrived=rt.chnaCommand(state,5,0x53,[missing]);assert.equal(arrived.kind,'advanced',arrived.reason);
  assert.equal(arrived.state.lookupScratch.pathDescriptor,4<<8);assert.equal(arrived.state.pathPool[3].busy,true);
- scratchCases.push({scene,origin:0,placed:e.spawnOffset,target,steps:count,descriptor:arrived.state.lookupScratch.pathDescriptor,cursor:arrived.state.pathPool[3].cursor,busy:originalPoolBusy(arrived.state.pathPool).length});
+ scratchCases.push({scene,origin:0,rawSearch:proof?{kind:'proven-failure',proof}:{kind:'blocked',reason:bad.reason},placed:e.spawnOffset,target,steps:count,descriptor:arrived.state.lookupScratch.pathDescriptor,cursor:arrived.state.pathPool[3].cursor,busy:originalPoolBusy(arrived.state.pathPool).length});
 }
-const report={scope:'One bounded 1x1 path from each original map-header spawn to a nearby candidate; replay raw bytes against the same marked planner projection (not independent DOS differential). Three actual EXE scratch seeds with explicit synthetic full-pool state and valid placement/search; no campaign progress.',totals,cases,scratchCases};
+const report={scope:'One bounded 1x1 path from each original map-header spawn to a nearby candidate; replay raw bytes against the same marked planner projection (not independent DOS differential). Three actual EXE scratch seeds, two exact proven failure projections (residual memory unmodeled), one rejected unknown origin; explicit synthetic full-pool state and valid placement/search; no campaign progress.',totals,cases,scratchCases};
 fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({totals,scratchCases},null,2));

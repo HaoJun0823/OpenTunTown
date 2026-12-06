@@ -1,0 +1,144 @@
+{
+  "batch": 218,
+  "baselineBatch": 217,
+  "scope": "Local feedback regression: exact anchor repair, path branch proof, TS test narrowing, historical marker raster witnesses and new-game three-stage prefix.",
+  "fixedContracts": [
+    {
+      "id": "native-registry",
+      "status": "PASS",
+      "returnCode": 0,
+      "reportSha256": "0d25f07a6795117954cfedf38145338f1e8448774b87dd065896e9afa046cbbc",
+      "outputSha256": {},
+      "metrics": {}
+    },
+    {
+      "id": "path-pool",
+      "status": "PASS",
+      "returnCode": 0,
+      "reportSha256": "388fcb96388bcb690d046bb09e1e88a2bcdd8334b229a0a5a8ef0e3b08376284",
+      "outputSha256": {},
+      "metrics": {}
+    },
+    {
+      "id": "natural-opening",
+      "status": "PASS",
+      "returnCode": 0,
+      "reportSha256": "4752e87f4d1ab1a08d38df7e5d9c123dbcda2868194c7634fb4cf46d16aeeefa",
+      "outputSha256": {
+        "natural-opening.json.checkpoint": "44ac6fd407ad1b98d4992a4d013e26c73bd6dfe5fa71c7f45a21011f2edd26ef"
+      },
+      "metrics": {}
+    },
+    {
+      "id": "natural-base",
+      "status": "PASS",
+      "returnCode": 0,
+      "reportSha256": "1b713eb447706503946da23843ed6db4d2124d97d0d50f10a53e1d79e7dc25e7",
+      "outputSha256": {
+        "natural-base.json.checkpoint": "859b8b8e515ac50b6409546b9486582fc50920728e1720311669577c0863eab1"
+      },
+      "metrics": {}
+    },
+    {
+      "id": "natural-items",
+      "status": "PASS",
+      "returnCode": 0,
+      "reportSha256": "659189a351410d9c698692682c1d1c99377aca57fc60d91736083b0bc21c6c57",
+      "outputSha256": {
+        "natural-items.json.checkpoint": "a56c1f5604176304d2762cca362e6bb40f4898075dd766ff101967a4bc6e06ac"
+      },
+      "metrics": {}
+    }
+  ],
+  "typecheckFix": {
+    "file": "tests/scripts.test.ts",
+    "oldDiagnostic": "TS2339 nextOffset on unsupported ScriptInstruction",
+    "targetedStrictTsc": {
+      "returnCode": 2,
+      "output": "tests/scripts.test.ts(1,34): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.\n"
+    },
+    "formalPass": false
+  },
+  "registry": {
+    "dispatch_entries": 185,
+    "distinct_dispatch_entries": 176,
+    "known_native_entries": 401,
+    "matrix_source_refs": 491,
+    "registry_source_refs": 777,
+    "documented_dependencies": 225,
+    "status": {
+      "CHNA": {
+        "partial": 119
+      },
+      "MAPW_LIVE": {
+        "partial": 33
+      },
+      "MAPW_PACKED": {
+        "partial": 33
+      }
+    },
+    "ida_function_count": null,
+    "ida_export_status": "unavailable"
+  },
+  "coreTests": {
+    "passed": 1070,
+    "failed": 0,
+    "mode": "offline node core adapter",
+    "compile": true
+  },
+  "coordinatorTests": {
+    "passed": 27,
+    "failed": 0
+  },
+  "registryTests": {
+    "passed": 7,
+    "failed": 0
+  },
+  "architecture": {
+    "scope": "Static module dependency directions, not full semantic generality or DOM-global proof",
+    "counts": {
+      "compat": 64,
+      "core": 136,
+      "frontend": 12
+    },
+    "imports": 1226,
+    "edges": {
+      "compat -> core": 414,
+      "compat -> compat": 146,
+      "core -> core": 550,
+      "frontend -> core": 88,
+      "frontend -> frontend": 9,
+      "frontend -> compat": 18,
+      "frontend -> external": 1
+    },
+    "violations": []
+  },
+  "formalToolchain": {
+    "typecheck": {
+      "returnCode": 2,
+      "logTail": "\n> opentuntown@0.0.0 typecheck\n> tsc --noEmit\n\nerror TS2688: Cannot find type definition file for 'vite/client'.\n  The file is in the program because:\n    Entry point of type library 'vite/client' specified in compilerOptions\n"
+    },
+    "vitest": {
+      "returnCode": 127,
+      "logTail": "\n> opentuntown@0.0.0 test\n> vitest run\n\nsh: 1: vitest: Permission denied\n"
+    },
+    "build": {
+      "returnCode": 2,
+      "logTail": "\n> opentuntown@0.0.0 build\n> tsc --noEmit && vite build\n\nerror TS2688: Cannot find type definition file for 'vite/client'.\n  The file is in the program because:\n    Entry point of type library 'vite/client' specified in compilerOptions\n"
+    }
+  },
+  "player": {
+    "rebuilt": true,
+    "sha256": "bfe607e0b8aed4013747663eebbbdaf6ffdd06772af5b2d897e8c802e56cfc99",
+    "identicalTo217": true
+  },
+  "manifestEntries": 516,
+  "generatedSeedPlanValidation": true,
+  "limitations": [
+    "Three of the four former FAIL cases actually rerun PASS; typecheck source fix not formal PASS because dependencies missing.",
+    "Only the fresh opening/base/items prefix rerun, remaining generated seed chain and full516 not executed.",
+    "Two historical live postbattle framebuffer comparisons remain unmatched under earlier native-mode policy; old idle-only caption reference independently verified.",
+    "Eight PARTIAL historical probes and browser/audio/DOS differential remain open.",
+    "The earlier temporary run was regenerated after loss of temporary workspace; only final persisted reports and independently reproduced opening checkpoint accepted."
+  ]
+}

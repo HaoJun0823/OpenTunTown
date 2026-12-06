@@ -7,6 +7,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
+import os from 'node:os';
+import assert from 'node:assert/strict';
 import {SceneCatalog} from '../.lsk-check/src/core/scene/SceneCatalog.js';
 import {LskArchive} from '../.lsk-check/src/core/resource/LskArchive.js';
 import {loadSceneMap} from '../.lsk-check/src/core/scene/SceneGraphics.js';
@@ -62,4 +64,24 @@ const report={scope:'Supplied CHS build. Fixed initial state and first option; i
   scenes:{entries:catalog.ids.length,headers:unique.size,gridKeys:gridCache.size,decodedRegionHeaders:unique.size-errors.length,errors,regionsByKind,uniquePortalTargets:portalTargets.size,invalidPortals:portalEdges.filter(e=>!e.valid),portalEdges},
   vm,npc:{...npcSummary,stops},region:{policy:'One original header/reference pair, empty flags/inventory, 1000 money, original audio, isolated VM, camera bounds only; no invented actor or full live event context.',cases:regionCases.length,counts:resultCounts,stopReasons:regionStopReasons,details:regionCases},
   battle:{ordinaryDefinitions:encounters,entityBindings:bindings,actionDefinitions:actions,continuousVictoryKeys:['202/1','202/2','202/2@517','222/4']}};
+if(process.argv.includes('--current-regions')){
+ const stopped=regionCases.filter(r=>r.result==='stopped'||r.result==='error');
+ const key=r=>`${r.scene}/0/${r.reference}`;
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'ott-region-audit-')),out=path.join(dir,'current.json');
+ try{
+   assert(stopped.length>0);
+   execFileSync(process.execPath,[path.join(here,'verify-chna-world-97.mjs'),root,out,
+     '--native-scratch','--native-input','--full-services','--current-owner','--region-cases',
+     '--cases='+stopped.map(key).join(','),'--event-budget=12000'],{encoding:'utf8',maxBuffer:32*1024*1024});
+   const current=JSON.parse(fs.readFileSync(out,'utf8'));
+   assert.equal(current.currentOwner,true);
+   assert.deepEqual(current.details.map(key).sort(),stopped.map(key).sort());
+   const rows=current.details.map(r=>({scene:r.scene,header:r.header,reference:r.reference,
+      result:r.shared.result,reason:r.shared.reason,encounter:r.shared.encounter,committed:r.shared.commit,
+      events:r.shared.events,eventKinds:r.shared.eventKinds}));
+   assert(rows.every(r=>r.result!=='end'||r.committed===true));
+   report.currentRegionProbe={scope:'Same original region references previously stopped in isolated compatibility VM; explicit empty-party original seed and first choice, current runtime services. Not natural activation or all branches.',
+      rows,counts:current.shared,committed:current.committed,legacyStops:stopped.length};
+ }finally{fs.rmSync(dir,{recursive:true,force:true});}
+}
 const text=JSON.stringify(report,null,2)+'\n';if(process.argv[3])fs.writeFileSync(process.argv[3],text);else process.stdout.write(text);

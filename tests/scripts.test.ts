@@ -58,11 +58,10 @@ describe('CHNA original script addressing and inspection',()=>{
     const c=chapter(bytes(0x1b,0,8,0,2,0,0,0x43,0x12,0x02,0xa4,0x40,0,36,36,0x1c,0,1,0,14,0,64,64));
     const i=inspectScript(c,3400);
     expect(i.map(x=>x.kind)).toEqual(['dialogue','command','end']);
+    if(i[0].kind!=='dialogue')throw new Error('Expected native panel dialogue');
     expect(i[0].nextOffset).toBe(3415);
-    if(i[0].kind==='dialogue'){
-      expect(i[0].value.dialogue.tokens.map(t=>t.raw)).toEqual([[0x43,0x12],[0xa4,0x40]]);
-      expect(i[0].value.dialogue.text).toBe('一');
-    }
+    expect(i[0].value.dialogue.tokens.map(t=>t.raw)).toEqual([[0x43,0x12],[0xa4,0x40]]);
+    expect(i[0].value.dialogue.text).toBe('一');
   });
   it('does not rescan low-lead bytes in direct word text',()=>{
     const t=readDialogue(bytes(0,0x43,0x12,0xa4,0x40,0x01,36,36),0);

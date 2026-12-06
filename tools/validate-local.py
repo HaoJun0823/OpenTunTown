@@ -320,12 +320,69 @@ def evaluate(c,report,log,expected_outputs):
         if pending:return bad("PARTIAL","合法暂停或事件预算，不是完整地图剧情验证",pending)
     elif rule=="coverage":
         sc=data["scenes"];metrics.update(entries=sc["entries"],headers=sc["headers"],battle=data["battle"],regionCounts=data["region"]["counts"])
-        rows=sc["errors"]+sc["invalidPortals"]+[r for r in data["region"]["details"] if r.get("result") in ("stopped","error")]
-        if rows:return bad("PARTIAL","资源清点含失败或未迁移的隔离脚本上下文",rows)
+        legacy=[r for r in data["region"]["details"] if r.get("result") in ("stopped","error")]
+        current=data.get("currentRegionProbe")
+        if current is not None:
+            key=lambda r:(r["scene"],r["header"],r["reference"])
+            samples=current["rows"]
+            counts=dict(collections.Counter(r["result"] for r in samples))
+            if (len(samples)!=len(legacy) or sorted(map(key,samples))!=sorted(map(key,legacy)) or
+                current.get("legacyStops")!=len(legacy) or counts!=current.get("counts") or
+                current.get("committed")!=counts.get("end",0) or
+                any(r["result"]=="end" and r.get("committed") is not True or
+                    r["result"]=="battle" and (type(r.get("encounter")) is not int or r["encounter"]<1) for r in samples)):
+                return bad("FAIL","现行区域上下文清点合同不完整",samples)
+            metrics.update(currentRegionCounts=counts,legacyStoppedRegions=len(legacy))
+            legacy=[r for r in samples if r["result"] not in ("end","battle")]
+        rows=sc["errors"]+sc["invalidPortals"]+legacy
+        if rows:return bad("PARTIAL","资源清点仍含失败或未完成的隔离脚本上下文",rows)
         return "INFO","静态/隔离清点完成；未覆盖自然所有分支",metrics,[]
     elif rule=="field-overlays":
         metrics.update(data["totals"])
         if data["totals"].get("blocked",0):return bad("PARTIAL","存在尚未执行的覆盖图层绑定",data.get("blocked",[]))
+    elif rule=="enemy-context-coverage":
+        for name,expected,pending in (("phase11",122,[7,62]),("phase15",38,[62])):
+            q=data.get(name,{});recovered=q.get("recovered",[])
+            metrics[name]=q
+            if (q.get("encounters")!=expected or q.get("covered")!=expected or
+                q.get("originalPending")!=pending or sorted(r.get("encounter",0) for r in recovered)!=pending or
+                q.get("legacyBlocks")!=3 or any(min(r.get("executed",0),r.get("frames",0),r.get("hits",0),r.get("callbacks",0))<1 for r in recovered) or
+                any(r.get("encounter")==62 and r.get("normalScripted",0)<1 for r in recovered)):
+                return bad("FAIL","敌方跨上下文库存清点不完整",recovered)
+        return "INFO","原库存战斗样本均有实际动作见证；保留历史阻塞，不代表所有AI分支或战斗结算",metrics,[]
+    elif rule=="enemy-recovery-current":
+        rows=data.get("results",[]);trace=data.get("recoveryTrace",[]);summary=data.get("summary",[])
+        recovery=[r for r in trace if r.get("kind")=="recovery"]
+        attacks=[r for r in trace if r.get("kind")=="party-attack"]
+        metrics.update(data.get("totals",{}),recovery=len(recovery),partyAttacks=len(attacks))
+        if (data.get("currentPhysical") is not True or data.get("stockPhase")!=11 or
+            data.get("recoveryAttack")!=30 or data.get("blocks")!=[] or len(rows)!=1 or
+            len(summary)!=1 or summary[0].get("encounter")!=7 or summary[0].get("error") or
+            len(recovery)!=1 or len(attacks)!=4):
+            return bad("FAIL","ORC7恢复动作或实际攻击前缀不完整",summary)
+        r=rows[0];h=recovery[0];d=h.get("decision",{})
+        if (any(r.get(k)!=value for k,value in {"encounter":7,"actor":471,"action":57,"item":134,"target":"FALL","hits":3,"frames":62,"callbacks":17,"decisionCheck":True}.items()) or
+            any(h.get(k)!=value for k,value in {"actor":471,"hpBefore":10,"maxHp":55,"hpAfter":39,"target":"FALL","stockBefore":{"itemId":134,"count":1},"stockAfter":{"itemId":134,"count":0}}.items()) or
+            d.get("kind")!="stock" or d.get("group")!="recovery" or d.get("index")!=5 or
+            d.get("itemId")!=134 or d.get("before")!=1 or d.get("after")!=0 or
+            r.get("temporary",{}).get("released") is not True or
+            [a.get("hpBefore") for a in attacks]!=[55,44,33,22] or
+            [a.get("hpAfter") for a in attacks]!=[44,33,22,10] or
+            any(a.get("target")!=471 or a.get("hpBefore",0)-a.get("hpAfter",0)!=a.get("amount") for a in attacks)):
+            return bad("FAIL","ORC7低HP恢复、三目标和库存见证不一致",trace)
+        metrics.update(hpBefore=h["hpBefore"],hpAfter=h["hpAfter"],stock=134,action=57)
+    elif rule=="region-context-coverage":
+        rows=data.get("recovered",[]);legacy=data.get("legacyCounts",{});current=data.get("currentCounts",{});counts=data.get("counts",{})
+        metrics.update(rows=data.get("rows"),legacyCounts=legacy,currentCounts=current,counts=counts,recovered=len(rows))
+        keys=[(r.get("scene"),r.get("header"),r.get("reference")) for r in rows]
+        if (data.get("rows")!=302 or sum(legacy.values())!=302 or
+            sum(current.values())!=legacy.get("stopped",0)+legacy.get("error",0) or
+            len(rows)!=current.get("stopped",0)+current.get("error",0) or
+            len(keys)!=len(set(keys)) or any(not all(type(x) is int for x in k) for k in keys) or
+            any(r.get("result")!="end" or r.get("committed") is not True or not r.get("recruits") for r in rows) or
+            counts!={"end":legacy.get("end",0)+current.get("end",0)+len(rows),"battle":current.get("battle",0)} or sum(counts.values())!=302):
+            return bad("FAIL","302区域跨上下文合同不完整",rows)
+        return "INFO","302条区域引用均有一个有界诊断执行见证；保留原隔离停止和战斗暂停",metrics,[]
     elif rule=="enemy-current-physical":
         normal=data.get("normalScripted",[]);stock=data.get("results",[]);summary=data.get("summary",[])
         metrics.update(data.get("totals",{}),normalScripted=len(normal),stockPhase=data.get("stockPhase"))
@@ -359,6 +416,20 @@ def evaluate(c,report,log,expected_outputs):
         if pending:return bad("PARTIAL","部分固定引用未结束/未到达合法战斗暂停",pending)
         if any((r.get("shared") or {}).get("result")=="battle" for r in rows):
             return "INFO","415 条引用探针已达结束或战斗暂停；不代表所有剧情分支",metrics,[]
+    elif rule=="fixed-context-coverage":
+        counts=data.get("counts",{});default=data.get("defaultCounts",{});recovered=data.get("recovered",[])
+        metrics.update(rows=data.get("rows"),counts=counts,defaultCounts=default,recovered=len(recovered))
+        keys=[(r.get("scene"),r.get("header"),r.get("slot"),r.get("reference")) for r in recovered]
+        if (data.get("rows")!=415 or sum(default.values())!=415 or set(counts)!={"end","battle"} or
+            sum(counts.values())!=415 or len(recovered)!=len(set(keys)) or
+            default.get("end",0)+default.get("battle",0)+len(recovered)!=415 or
+            any(not all(type(x) is int for x in k) for k in keys) or
+            any(r.get("context") not in ("last-choice","original-recruit-witness") or
+                not (r.get("result")=="end" and r.get("committed") is True or
+                     r.get("result")=="battle" and type(r.get("encounter")) is int and r["encounter"]>0) for r in recovered) or
+            any(counts[k]!=default.get(k,0)+sum(r["result"]==k for r in recovered) for k in counts)):
+            return bad("FAIL","415条跨上下文见证合同不完整",recovered)
+        return "INFO","每条固定引用至少有一个合法诊断上下文；保留原默认上下文停止，不代表全分支或通关",metrics,[]
     elif rule=="context-chna":
         rows=data["details"]
         metrics.update(rows=len(rows),committed=data["committed"],shared=data["shared"])

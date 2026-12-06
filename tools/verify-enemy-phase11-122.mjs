@@ -85,7 +85,11 @@ const currentPhysical=process.argv.includes('--current-physical');
 const encounterArg=process.argv.find(a=>a.startsWith('--encounter='));
 const onlyEncounter=encounterArg===undefined?undefined:Number(encounterArg.slice(12));
 if(onlyEncounter!==undefined)assert(Number.isSafeInteger(onlyEncounter)&&onlyEncounter>0);
-const multi=process.argv.includes('--multi'),wantedCount=onlyAction===undefined?3:12;
+const recoveryArg=process.argv.find(a=>a.startsWith('--recovery-attack='));
+const recoveryAttack=recoveryArg===undefined?undefined:Number(recoveryArg.slice('--recovery-attack='.length));
+if(recoveryAttack!==undefined)assert(currentPhysical&&onlyEncounter!==undefined&&onlyAction===undefined&&Number.isInteger(recoveryAttack)&&recoveryAttack>0&&recoveryAttack<=100);
+const recoveryTrace=[];
+const multi=process.argv.includes('--multi'),wantedCount=recoveryAttack!==undefined?1:onlyAction===undefined?3:12;
 const candidates=[];
 for(let i=1;i<bc.encounterCount;i++){
  if(onlyEncounter!==undefined&&i!==onlyEncounter)continue;
@@ -111,7 +115,7 @@ function make(e,enc,cursor){
  const f=seed(e,e.entities.records.findIndex((r,i)=>i>=5&&r.field00!==0),0x1000);
  f.s.activeChapter=e.headerByte14;
  const p=multi?readPartyRegisters(sm,[recruitmentCatalog.profile(435).skills,[],[],[],readEmptyHeroSkillSlots(sm)]):structuredClone(partySeed),lead=p.slots[4];
- for(const a of p.slots.filter((a,i)=>i===4||i<p.count))Object.assign(a,{hp:10000,maxHp:10000,base:[0,10000,80],calculated:[0,10000,80]});
+ for(const a of p.slots.filter((a,i)=>i===4||i<p.count))Object.assign(a,{hp:10000,maxHp:10000,base:[recoveryAttack??0,10000,recoveryAttack===undefined?80:10],calculated:[recoveryAttack??0,10000,recoveryAttack===undefined?80:10]});
  if(multi){
    const request=f.s.pendingScript;delete f.s.pendingScript;
    const q=rt.activateParty(f.s,p,f.player);assert.equal(q.kind,'advanced',q.reason);
@@ -141,7 +145,18 @@ for(const {maps,enc} of candidates){
    for(let n=0;n<(onlyAction===undefined?60:160)&&!b.snapshot.outcome;n++){
      b.advance(10000);const before=b.snapshot;
      if(before.outcome)break;
-     if(before.ready.party){const target=before.enemies.find(alive).key;if(currentPhysical)b.scriptedAttack(target);else b.attack(target);b.complete();ordinary++;continue;}
+     if(before.ready.party){
+       const live=before.enemies.filter(alive);
+       let target=live[0];
+       if(recoveryAttack!==undefined){
+         const carrier=live.find(a=>a.stocks.slice(5).some(s=>s.count&&bc.action(items.definition(s.itemId).fields[4]).animation===11));
+         if(carrier&&carrier.hp>Math.floor(carrier.maxHp/3))target=carrier;
+         else if(carrier)target=live.find(a=>a.key!==carrier.key)??carrier;
+       }
+       const turn=currentPhysical?b.scriptedAttack(target.key):b.attack(target.key);
+       if(recoveryAttack!==undefined)recoveryTrace.push({kind:'party-attack',cursor,actor:before.ready.party,target:target.entityId,hpBefore:target.hp,hpAfter:b.snapshot.enemies.find(a=>a.key===target.key).hp,maxHp:target.maxHp,amount:turn.result.amount});
+       b.complete();ordinary++;continue;
+     }
      if(!before.ready.enemy)break;
      const sw=b.mapActorSweeps.length;
      let q;
@@ -178,9 +193,20 @@ for(const {maps,enc} of candidates){
        const decision=planEnemyAction({hp:actor.hp,maxHp:actor.maxHp,behaviorWord:actor.evadeWord,normalAction:actor.actionId,stocks:actor.stocks},
          new OriginalRandom(randomStream,before.rngCursor));
        assert.equal(decision.kind,'stock');assert.deepEqual(a.decision,decision);
+       if(recoveryAttack!==undefined){
+         assert.equal(decision.group,'recovery');
+         assert(actor.hp<=Math.floor(actor.maxHp/3));
+         recoveryTrace.push({kind:'recovery',cursor,actor:actor.entityId,hpBefore:actor.hp,maxHp:actor.maxHp,hpAfter:now.hp,decision,stockBefore:actor.stocks[decision.index],stockAfter:now.stocks[decision.index],target:a.target});
+       }
        assert.deepEqual(now.stocks,consumeEnemyStock(actor.stocks,decision));
-       if(a.target==='ABCD')assert.equal(a.targetDraw,undefined);
-       else assert.deepEqual(a.targetDraw,new OriginalRandom(randomStream,decision.nextCursor).draw(5));
+       const selectedDefinition=bc.action(a.stockUse.actionId);
+       if(selectedDefinition.flags&0x10000000){
+         const group=decision.group==='recovery'&&(selectedDefinition.flags&0x02000000)?'FALL':'ABCD';
+         assert.equal(a.target,group);assert.equal(a.targetDraw,undefined);
+       }else{
+         assert.notEqual(a.target,'ABCD');assert.notEqual(a.target,'FALL');
+         assert.deepEqual(a.targetDraw,new OriginalRandom(randomStream,decision.nextCursor).draw(5));
+       }
        const bank=a.phase15.state.liveSlots,baseCount=e.entities.records.length;
        assert.equal(bank.length,baseCount+20);
        const temp=a.phase15.temporary;
@@ -217,5 +243,5 @@ for(const {maps,enc} of candidates){
 const totals={encounters:candidates.length,executed:results.length,encountersExecuted:summary.filter(x=>x.executed).length,
  actions:[...new Set(results.map(x=>x.action))].sort((a,b)=>a-b),blocked:blocks.length,frames:results.reduce((n,r)=>n+r.frames,0),
  hits:results.reduce((n,r)=>n+r.hits,0),callbacks:results.reduce((n,r)=>n+r.callbacks,0)};
-fs.writeFileSync(process.argv[3],JSON.stringify({scope:(currentPhysical?'Actual ORC encounter with continuous native frame/action owner; original stock and normal decisions independently checked. Diagnostic seeded party, not natural battle or DOS differential.':'Actual ORC encounter and stock decision, original map bindings and GF resources; explicitly seeded battle request, high-defense/low-attack lead. Bounded serial phase11 stock path; phase15 can also execute in the same formal session. Not natural campaign or DOS differential.'),totals,results,blocks,summary,...(currentPhysical?{currentPhysical:true,stockPhase:11,normalScripted}:{})},null,2)+'\n');
+fs.writeFileSync(process.argv[3],JSON.stringify({scope:(currentPhysical?'Actual ORC encounter with continuous native frame/action owner; original stock and normal decisions independently checked. Diagnostic seeded party, not natural battle or DOS differential.':'Actual ORC encounter and stock decision, original map bindings and GF resources; explicitly seeded battle request, high-defense/low-attack lead. Bounded serial phase11 stock path; phase15 can also execute in the same formal session. Not natural campaign or DOS differential.'),totals,results,blocks,summary,...(currentPhysical?{currentPhysical:true,stockPhase:11,normalScripted}:{}),...(recoveryAttack!==undefined?{recoveryAttack,recoveryTrace}:{} )},null,2)+'\n');
 console.log(JSON.stringify(totals));assert(results.length>0);if(onlyAction!==undefined)assert(results.some(r=>r.action===onlyAction),'Selected original action did not occur');

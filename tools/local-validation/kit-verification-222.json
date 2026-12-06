@@ -1,0 +1,338 @@
+{
+  "batch": 222,
+  "scope": "Release smoke executed on Batch221 manifest with unchanged engine and test contracts; release review tooling and instructions added afterward.",
+  "smokeBaselineBatch": 221,
+  "smokeCounts": {
+    "PASS": 12,
+    "BLOCKED": 3
+  },
+  "smokeCases": [
+    {
+      "id": "core-build",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "durationSeconds": 6.63
+    },
+    {
+      "id": "typecheck",
+      "status": "BLOCKED",
+      "message": "缺少本地 vite/client 类型定义",
+      "metrics": {},
+      "durationSeconds": 0.0
+    },
+    {
+      "id": "vitest",
+      "status": "BLOCKED",
+      "message": "缺少本地 Vitest",
+      "metrics": {},
+      "durationSeconds": 0.0
+    },
+    {
+      "id": "core-tests",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "tests": 1070,
+        "pass": 1070,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "durationSeconds": 8.688
+    },
+    {
+      "id": "architecture",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "imports": 1226,
+        "violations": 0
+      },
+      "durationSeconds": 1.233
+    },
+    {
+      "id": "vite-build",
+      "status": "BLOCKED",
+      "message": "缺少本地 Vite；缺少本地 vite/client 类型定义；前置：typecheck:BLOCKED",
+      "metrics": {},
+      "durationSeconds": 0.0
+    },
+    {
+      "id": "player-build",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "durationSeconds": 4.97
+    },
+    {
+      "id": "install-zip",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "durationSeconds": 2.926
+    },
+    {
+      "id": "field-combination",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "durationSeconds": 2.828
+    },
+    {
+      "id": "natural-opening",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "durationSeconds": 38.966
+    },
+    {
+      "id": "natural-base",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "durationSeconds": 6.818
+    },
+    {
+      "id": "browser-main",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "durationSeconds": 57.12
+    },
+    {
+      "id": "browser-combination",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "durationSeconds": 12.144
+    },
+    {
+      "id": "browser-field-items",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "durationSeconds": 16.082
+    },
+    {
+      "id": "browser-late-save",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "durationSeconds": 13.998
+    }
+  ],
+  "browserReports": {
+    "browser-main": {
+      "scope": "Browser-visible local file import, original boot title, new game, normal input/auto clock, diagnostics separation and issue report. Original assets external.",
+      "audioTitle": {
+        "oscillators": 25,
+        "analysers": 1,
+        "nonzeroOutput": true,
+        "originalTrack": 8
+      },
+      "text": {
+        "nativePixelFontSizes": [
+          {
+            "width": 113.99791231732777,
+            "height": 40,
+            "font": 13.000016701461377,
+            "fits": true
+          },
+          {
+            "width": 113.99791231732777,
+            "height": 40,
+            "font": 14.999983298538622,
+            "fits": true
+          },
+          {
+            "width": 113.99791231732777,
+            "height": 40,
+            "font": 11.000016701461377,
+            "fits": true
+          }
+        ],
+        "repoLink": true
+      },
+      "title": {
+        "auto": true,
+        "hash": "164b5c241d6e2358ff9ee04c072636f1994eb91e54ef525bbf93d1b85ec63362",
+        "seconds": 5.15,
+        "debugHidden": true
+      },
+      "newGame": {
+        "originalPanel": "275d13f9c137a6689dc5e2d4b63576518d2cc881a01e743652c2b7501a89eac4",
+        "legacyPreviewPanel": "084916bd2831a5962c595ac0abfbce96314544648db961d1011bacf323cf13d4",
+        "dialogueConfirmations": 60,
+        "autoMoviesAndWaits": true
+      },
+      "audioOpening": {
+        "snapshot": {
+          "state": "suspended",
+          "muted": false,
+          "paused": true,
+          "volume": 0.62,
+          "archive": {
+            "wav": 580,
+            "xmi": 99
+          },
+          "track": 2,
+          "playlist": [
+            {
+              "id": 2,
+              "repeats": 255
+            }
+          ],
+          "channels": [],
+          "activeVoices": 10,
+          "counters": {
+            "musicTracks": 10,
+            "notes": 324,
+            "samples": 29,
+            "stops": 8,
+            "dropped": 0
+          },
+          "warnings": []
+        },
+        "webAudioEvidence": {
+          "oscillators": 288,
+          "buffers": 65,
+          "pcmNonzero": 65
+        }
+      },
+      "field": {
+        "scene": 8,
+        "automaticUpdates": true,
+        "pauseStable": true,
+        "frames": 9,
+        "issueReport": true
+      },
+      "checkpoint": {
+        "savedBytes": 954536,
+        "frame": 9,
+        "scene": 8,
+        "pixelHash": "9addc62f2fe14bbf6af7a59d82127754f7a53a8c5730cd1e7c56b4796d967ef5",
+        "invalidImportPreserved": true,
+        "titleContinue": true,
+        "sameExport": true,
+        "pausedAfterLoad": true
+      },
+      "hitDisplaySetting": {
+        "default": "numbers",
+        "toggle": "bars",
+        "restored": "numbers"
+      },
+      "battleClock": {
+        "default": "wait",
+        "toggle": "active",
+        "restored": "wait"
+      },
+      "diagnostics": {
+        "separate": true,
+        "manualMode": true,
+        "originalRegionRoute": "202 -> 264 -> 201"
+      },
+      "returnTitle": {
+        "hash": "164b5c241d6e2358ff9ee04c072636f1994eb91e54ef525bbf93d1b85ec63362",
+        "mobileNoHorizontalOverflow": true
+      },
+      "pageErrors": [],
+      "networkRequests": []
+    },
+    "browser-combination": {
+      "scope": "Real original resources, explicit local diagnostic checkpoint, original help panel and modern combination controls",
+      "tutorial": true,
+      "combination": true,
+      "levelGate": true,
+      "checkpoint": true,
+      "pageErrors": [],
+      "networkRequests": []
+    },
+    "browser-field-items": {
+      "scope": "Actual local original resources and genuine base checkpoint, modern field-item controls and original panels",
+      "tutorials": 3,
+      "research": true,
+      "manufacture": true,
+      "repeat": true,
+      "equipment": true,
+      "checkpoint": true,
+      "pageErrors": [],
+      "networkRequests": []
+    },
+    "browser-late-save": {
+      "scope": "Current player imported real late checkpoint; actual UI save, canvas, mobile and zero external requests. Not DOS differential.",
+      "scene": 197,
+      "records": [
+        118
+      ],
+      "canvasSha256": "bc66b90c33279aed494fc92747d8f8236d280126e8535cb4574c71a9c120f264",
+      "checkpoint": true,
+      "pageErrors": [],
+      "networkRequests": [],
+      "mobileNoHorizontalOverflow": true
+    }
+  },
+  "finalCheckpointBrowser": {
+    "scope": "Current player imported real late checkpoint; actual UI save, canvas, mobile and zero external requests. Not DOS differential.",
+    "scene": 893,
+    "records": [
+      167
+    ],
+    "canvasSha256": "142c908d55643b8596389d5fa2f5c928ecb6a8221460ef5f70553c46ded405ad",
+    "checkpoint": true,
+    "pageErrors": [],
+    "networkRequests": [],
+    "mobileNoHorizontalOverflow": true
+  },
+  "preflight": {
+    "scope": "Preflight only; file presence/version checks are not actual compilation or browser tests.",
+    "baselineBatch": 221,
+    "ready": false,
+    "missing": [
+      "缺少本地 Vite",
+      "缺少本地 vite/client 类型定义",
+      "缺少本地 Vitest",
+      "pixi.js: expected 8.23.0, installed None",
+      "typescript: expected 5.9.3, installed 5.8.3",
+      "vite: expected 7.3.8, installed None",
+      "vitest: expected 3.2.7, installed None"
+    ],
+    "versions": {
+      "node": "v22.16.0",
+      "python": "3.13.5",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "typescript": "/mnt/data/batch222-work/node_modules/typescript/bin/tsc",
+      "playwright": true,
+      "browser": "/usr/bin/chromium"
+    },
+    "directDependencies": {
+      "pixi.js": {
+        "locked": "8.23.0",
+        "installed": null
+      },
+      "typescript": {
+        "locked": "5.9.3",
+        "installed": "5.8.3"
+      },
+      "vite": {
+        "locked": "7.3.8",
+        "installed": null
+      },
+      "vitest": {
+        "locked": "3.2.7",
+        "installed": null
+      }
+    },
+    "originalExeSha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d"
+  },
+  "reviewerUnitTests": 5,
+  "coordinatorUnitTests": 32,
+  "generatedChainCases": 393,
+  "fullAcceptanceRun": false,
+  "fullFreshStartReplay": false,
+  "formalToolchainPassed": false,
+  "productionSourcesChanged": [],
+  "playerSha256": "bfe607e0b8aed4013747663eebbbdaf6ffdd06772af5b2d897e8c802e56cfc99",
+  "manifestEntries": 524
+}

@@ -20,6 +20,46 @@ class Contracts(unittest.TestCase):
         self.assertEqual(self.result("fixed-victory",{"cases":[]},expectedCount=1),"FAIL")
     def test_map_pause(self):
         self.assertEqual(self.result("formal-world",{"headers":1,"entries":1,"counts":{"paused":1},"cases":[{"result":"paused"}]}),"PARTIAL")
+    def test_fixed_context_coverage_keeps_pause_scope(self):
+        data={"rows":415,"counts":{"end":363,"battle":52},"defaultCounts":{"end":358,"battle":50,"stopped":7},
+              "recovered":[{"scene":1,"header":100,"slot":i,"reference":2,"result":"end" if i<5 else "battle",
+                            "committed":i<5,"encounter":7 if i>=5 else None,"context":"original-recruit-witness"} for i in range(7)]}
+        self.assertEqual(self.result("fixed-context-coverage",data),"INFO")
+        self.assertEqual(self.result("fixed-context-coverage",{**data,"recovered":data["recovered"][:-1]}),"FAIL")
+        self.assertEqual(self.result("fixed-context-coverage",{**data,"recovered":[data["recovered"][0]]*7}),"FAIL")
+    def test_current_region_coverage_preserves_residual_stops(self):
+        legacy=[{"scene":1,"header":10,"reference":100,"result":"stopped"},{"scene":2,"header":20,"reference":200,"result":"stopped"}]
+        rows=[{**legacy[0],"result":"end","committed":True},legacy[1]]
+        data={"scenes":{"entries":2,"headers":2,"errors":[],"invalidPortals":[]},"battle":{},
+              "region":{"counts":{"stopped":2},"details":legacy},
+              "currentRegionProbe":{"rows":rows,"counts":{"end":1,"stopped":1},"committed":1,"legacyStops":2}}
+        self.assertEqual(self.result("coverage",data),"PARTIAL")
+        self.assertEqual(self.result("coverage",{**data,"currentRegionProbe":{**data["currentRegionProbe"],"rows":[rows[0],rows[0]]}}),"FAIL")
+    def test_region_context_coverage_retains_diagnostic_scope(self):
+        data={"rows":302,"legacyCounts":{"end":278,"stopped":24},
+              "currentCounts":{"end":14,"battle":6,"stopped":4},
+              "counts":{"end":296,"battle":6},
+              "recovered":[{"scene":i,"header":100,"reference":200+i,"result":"end","committed":True,"recruits":[{"operands":[435,381]}]} for i in range(4)]}
+        self.assertEqual(self.result("region-context-coverage",data),"INFO")
+        self.assertEqual(self.result("region-context-coverage",{**data,"recovered":data["recovered"][:-1]}),"FAIL")
+        self.assertEqual(self.result("region-context-coverage",{**data,"recovered":[data["recovered"][0]]*4}),"FAIL")
+    def test_enemy_context_coverage_requires_every_supplement(self):
+        row=lambda encounter:{"encounter":encounter,"executed":1,"frames":62,"hits":1,"callbacks":17,"normalScripted":1}
+        data={"phase11":{"encounters":122,"covered":122,"originalPending":[7,62],"legacyBlocks":3,"recovered":[row(7),row(62)]},
+              "phase15":{"encounters":38,"covered":38,"originalPending":[62],"legacyBlocks":3,"recovered":[row(62)]}}
+        self.assertEqual(self.result("enemy-context-coverage",data),"INFO")
+        self.assertEqual(self.result("enemy-context-coverage",{**data,"phase11":{**data["phase11"],"recovered":[row(7)]}}),"FAIL")
+        self.assertEqual(self.result("enemy-context-coverage",{**data,"phase15":{**data["phase15"],"recovered":[{**row(62),"normalScripted":0}]}}),"FAIL")
+    def test_enemy_recovery_requires_physical_prefix_and_stock_commit(self):
+        data={"currentPhysical":True,"stockPhase":11,"recoveryAttack":30,"blocks":[],
+              "summary":[{"encounter":7,"executed":1}],"totals":{"executed":1},
+              "results":[{"encounter":7,"actor":471,"action":57,"item":134,"target":"FALL","hits":3,"frames":62,"callbacks":17,"decisionCheck":True,"temporary":{"released":True}}],
+              "recoveryTrace":[{"kind":"party-attack","target":471,"hpBefore":a,"hpAfter":b,"amount":a-b} for a,b in zip([55,44,33,22],[44,33,22,10])]+
+              [{"kind":"recovery","actor":471,"hpBefore":10,"maxHp":55,"hpAfter":39,"target":"FALL","stockBefore":{"itemId":134,"count":1},"stockAfter":{"itemId":134,"count":0},"decision":{"kind":"stock","group":"recovery","index":5,"itemId":134,"before":1,"after":0}}]}
+        self.assertEqual(self.result("enemy-recovery-current",data),"PASS")
+        self.assertEqual(self.result("enemy-recovery-current",{**data,"recoveryTrace":data["recoveryTrace"][1:]}),"FAIL")
+        changed=json.loads(json.dumps(data));changed["recoveryTrace"][-1]["stockAfter"]["count"]=1
+        self.assertEqual(self.result("enemy-recovery-current",changed),"FAIL")
     def test_inventory_is_not_pass(self):self.assertEqual(self.result("inventory",[{}]),"INFO")
     def test_expected_report_missing(self):
         with self.assertRaises(FileNotFoundError):m.evaluate({"rule":"assertions","report":True},self.report,self.log,[])

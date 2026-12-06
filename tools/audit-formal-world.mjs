@@ -16,6 +16,7 @@ const files=new Map(selected.files.filter(f=>!f.name.endsWith('.SAV')).map(f=>[f
 const res=new OriginalGameResources(files),headers=new Map();
 for(const id of res.catalog.ids){const e=res.catalog.entry(id);if(!headers.has(e.headerOffset))headers.set(e.headerOffset,id);}
 const cases=[],counts={};
+const eventBudget=3000,acknowledge=['dialogue','wait','movie','map-image'];
 const inc=(o,k)=>{o[k]=(o[k]??0)+1;};
 for(const [header,scene] of headers){
  let s,events=0,inputs=0,result='field',reason,trace,request,waitKind,spawn,steps=[],frameCount=0;
@@ -30,9 +31,9 @@ for(const [header,scene] of headers){
    // Fresh room at pristine diagnostic registers, no edits to task/actor/party.
    for(const direction of [undefined,6]){
      assert.equal(s.phase,'field');s.tick(direction);inputs++;
-     for(let i=0;i<64&&s.phase==='script';i++){
+     for(let i=0;i<eventBudget&&s.phase==='script';i++){
        const e=s.event;assert(e);
-       if(!['dialogue','wait'].includes(e.kind))break;
+       if(!acknowledge.includes(e.kind))break;
        s.advance();events++;
      }
      steps.push({input:direction??'idle',phase:s.phase,frame:s.frameCount});
@@ -42,7 +43,7 @@ for(const [header,scene] of headers){
    if(s.phase==='stopped'){result='stopped';reason=s.reason;}
    else if(s.phase==='script'){
      waitKind=s.event?.kind;
-     if(['dialogue','wait'].includes(waitKind)){result='event-limit';reason='64 acknowledged events per input';}
+     if(acknowledge.includes(waitKind)){result='event-limit';reason=eventBudget+' acknowledged events per input';}
      else{result='paused';reason=waitKind;}
    }else assert.equal(s.phase,'field');
    const last=s.trace.at(-1);if(last)trace={chapter:last.chapter,offset:last.offset,opcode:last.opcode};
@@ -53,6 +54,6 @@ for(const [header,scene] of headers){
  if(cases.length%50===0)console.error('formal diagnostic rooms',cases.length,'/',headers.size,JSON.stringify(counts));
 }
 assert.equal(cases.length,headers.size);
-const report={scope:'Formal OriginalGameSession diagnosticRoom; one original entry per unique MAPA header; skip non-field preconditions; idle then right, <=64 dialogue/wait acknowledgements per input; no save, task, position, battle outcome or RNG injection; choices and battles left paused. No natural reachability, all alias spawns, or DOS equivalence claim.',headers:headers.size,entries:res.catalog.ids.length,policy:{input:['idle',6],maxAcknowledgementsPerInput:64},counts,cases};
+const report={scope:'Formal OriginalGameSession diagnosticRoom; one original entry per unique MAPA header; skip non-field preconditions; idle then right, <=3000 dialogue/wait/movie/map-image acknowledgements per input; no save, task, position, battle outcome or RNG injection; choices and battles left paused. No natural reachability, all alias spawns, or DOS equivalence claim.',headers:headers.size,entries:res.catalog.ids.length,policy:{input:['idle',6],maxAcknowledgementsPerInput:eventBudget,acknowledge},counts,cases};
 fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({headers:report.headers,entries:report.entries,counts},null,2));

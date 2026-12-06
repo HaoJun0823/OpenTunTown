@@ -1,0 +1,625 @@
+{
+  "batch": 221,
+  "baselineBatch": 220,
+  "scope": "Four genuine region recruit-context commits, ORC7 low-HP recovery witness, complete legacy enemy inventories and current-owner context aggregation.",
+  "manifestEntries": 524,
+  "evaluations": [
+    {
+      "id": "context-region-143",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "rows": 2,
+        "committed": 2,
+        "shared": {
+          "end": 2
+        }
+      },
+      "issues": [],
+      "reportSha256": "53d786cd3cff2655b6b8db2fcd3976db744dff7877c752b0cc5c636912f40d89"
+    },
+    {
+      "id": "context-region-979",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "rows": 1,
+        "committed": 1,
+        "shared": {
+          "end": 1
+        }
+      },
+      "issues": [],
+      "reportSha256": "4eca65460d8a14321422270b7f5db3a8db97c9d5c3e4d2a4c720a2d2da1f7a10"
+    },
+    {
+      "id": "context-region-989",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "rows": 1,
+        "committed": 1,
+        "shared": {
+          "end": 1
+        }
+      },
+      "issues": [],
+      "reportSha256": "f1b97c18501a653d5eb8e65b4a1ebfb34299348e5884bd74db862d2c78cc78be"
+    },
+    {
+      "id": "coverage",
+      "status": "PARTIAL",
+      "message": "资源清点仍含失败或未完成的隔离脚本上下文",
+      "metrics": {
+        "entries": 1495,
+        "headers": 621,
+        "battle": {
+          "ordinaryDefinitions": 172,
+          "entityBindings": 748,
+          "actionDefinitions": 150,
+          "continuousVictoryKeys": [
+            "202/1",
+            "202/2",
+            "202/2@517",
+            "222/4"
+          ]
+        },
+        "regionCounts": {
+          "end": 278,
+          "stopped": 24
+        },
+        "currentRegionCounts": {
+          "end": 14,
+          "stopped": 4,
+          "battle": 6
+        },
+        "legacyStoppedRegions": 24
+      },
+      "issues": [
+        {
+          "scene": 143,
+          "header": 67828,
+          "reference": 248,
+          "result": "stopped",
+          "committed": false,
+          "reason": "Error: Error: Original slot190 raw search origin outside decoded map: origin=0, target=29240, dataOffset=16, width=311, height=30"
+        },
+        {
+          "scene": 143,
+          "header": 67828,
+          "reference": 250,
+          "result": "stopped",
+          "committed": false,
+          "reason": "Error: Error: Original slot190 raw search origin outside decoded map: origin=0, target=31356, dataOffset=16, width=311, height=30"
+        },
+        {
+          "scene": 979,
+          "header": 157280,
+          "reference": 654,
+          "result": "stopped",
+          "committed": false,
+          "reason": "Error: Error: Original slot190 raw search origin outside decoded map: origin=0, target=102612, dataOffset=16, width=220, height=118"
+        },
+        {
+          "scene": 989,
+          "header": 212278,
+          "reference": 1405,
+          "result": "stopped",
+          "committed": false,
+          "reason": "Error: Error: Original slot190 raw search origin outside decoded map: origin=0, target=37788, dataOffset=16, width=288, height=44"
+        }
+      ],
+      "reportSha256": "5b50747749c369913638f143675e1268216cde7e97c4b455108cf8e475e19061"
+    },
+    {
+      "id": "enemy-phase11",
+      "status": "PARTIAL",
+      "message": "部分敌方行动未触发或阻塞",
+      "metrics": {
+        "encounters": 122,
+        "executed": 358,
+        "encountersExecuted": 121,
+        "actions": [
+          23,
+          24,
+          25,
+          26,
+          29,
+          32,
+          33,
+          37,
+          38,
+          65,
+          90,
+          91,
+          92,
+          97,
+          98,
+          111,
+          112,
+          121,
+          133,
+          134,
+          137
+        ],
+        "blocked": 3,
+        "frames": 19651,
+        "hits": 358,
+        "callbacks": 6504
+      },
+      "issues": [
+        {
+          "scene": 10,
+          "encounter": 62,
+          "reason": "Error: Only ordinary physical action flags 84000000 are supported",
+          "cursor": 5052
+        },
+        {
+          "scene": 10,
+          "encounter": 62,
+          "reason": "Error: Only ordinary physical action flags 84000000 are supported",
+          "cursor": 0
+        },
+        {
+          "scene": 10,
+          "encounter": 62,
+          "reason": "Error: Only ordinary physical action flags 84000000 are supported",
+          "cursor": 400
+        },
+        {
+          "scene": 78,
+          "encounter": 7,
+          "executed": 0,
+          "ordinary": 180,
+          "tries": 51
+        },
+        {
+          "scene": 10,
+          "encounter": 62,
+          "error": "Error: Only ordinary physical action flags 84000000 are supported",
+          "executed": 2,
+          "ordinary": 16,
+          "tries": 7
+        }
+      ],
+      "reportSha256": "8498951e35124a590a6ee445751d51f07d39a74c8da4e86a7cb0d6f6c2a5a1ab"
+    },
+    {
+      "id": "enemy-phase15",
+      "status": "PARTIAL",
+      "message": "部分敌方行动未触发或阻塞",
+      "metrics": {
+        "encounters": 38,
+        "executed": 113,
+        "encountersExecuted": 38,
+        "actions": [
+          30,
+          31,
+          35,
+          49,
+          51,
+          61,
+          63,
+          67,
+          70,
+          72,
+          74,
+          75,
+          79,
+          83,
+          106,
+          118,
+          120,
+          146,
+          147,
+          149
+        ],
+        "blocked": 3,
+        "frames": 43176,
+        "hits": 113,
+        "callbacks": 23061
+      },
+      "issues": [
+        {
+          "scene": 10,
+          "encounter": 62,
+          "reason": "Error: Only ordinary physical action flags 84000000 are supported",
+          "cursor": 5052
+        },
+        {
+          "scene": 10,
+          "encounter": 62,
+          "reason": "Error: Only ordinary physical action flags 84000000 are supported",
+          "cursor": 0
+        },
+        {
+          "scene": 10,
+          "encounter": 62,
+          "reason": "Error: Only ordinary physical action flags 84000000 are supported",
+          "cursor": 400
+        },
+        {
+          "scene": 10,
+          "encounter": 62,
+          "error": "Error: Only ordinary physical action flags 84000000 are supported",
+          "executed": 2,
+          "ordinary": 16,
+          "tries": 7
+        }
+      ],
+      "reportSha256": "afce21a682d3d08186cb6c266960bc61bbf554abc43612761fa75912f68f7383"
+    },
+    {
+      "id": "enemy-current-62-phase11",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "encounters": 1,
+        "executed": 3,
+        "encountersExecuted": 1,
+        "actions": [
+          65
+        ],
+        "blocked": 0,
+        "frames": 285,
+        "hits": 3,
+        "callbacks": 183,
+        "normalScripted": 11,
+        "stockPhase": 11
+      },
+      "issues": [],
+      "reportSha256": "3fd6539cd2bbd280204dee108ee170ac98af2ea22f82fcb705463e5254a144b0"
+    },
+    {
+      "id": "enemy-current-62-phase15",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "encounters": 1,
+        "executed": 3,
+        "encountersExecuted": 1,
+        "actions": [
+          63
+        ],
+        "blocked": 0,
+        "frames": 120,
+        "hits": 3,
+        "callbacks": 66,
+        "normalScripted": 8,
+        "stockPhase": 15
+      },
+      "issues": [],
+      "reportSha256": "13426a2812181d100e335b0a368b235f241816ce00081ab73692455e6c7f1479"
+    },
+    {
+      "id": "enemy-current-7-recovery",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "encounters": 1,
+        "executed": 1,
+        "encountersExecuted": 1,
+        "actions": [
+          57
+        ],
+        "blocked": 0,
+        "frames": 62,
+        "hits": 3,
+        "callbacks": 17,
+        "recovery": 1,
+        "partyAttacks": 4,
+        "hpBefore": 10,
+        "hpAfter": 39,
+        "stock": 134,
+        "action": 57
+      },
+      "issues": [],
+      "reportSha256": "106c8c852461c5c86b79c5a38ea3a9d0d57575ca240bf09e3daa3d8a3218cd3c"
+    },
+    {
+      "id": "region-context-coverage-221",
+      "status": "INFO",
+      "message": "302条区域引用均有一个有界诊断执行见证；保留原隔离停止和战斗暂停",
+      "metrics": {
+        "rows": 302,
+        "legacyCounts": {
+          "end": 278,
+          "stopped": 24
+        },
+        "currentCounts": {
+          "end": 14,
+          "stopped": 4,
+          "battle": 6
+        },
+        "counts": {
+          "end": 296,
+          "battle": 6
+        },
+        "recovered": 4
+      },
+      "issues": [],
+      "reportSha256": "a1b5c9047f7cdc7c661d1c1cf021cab6aadc91d2691bef26dca6523772275bf0"
+    },
+    {
+      "id": "enemy-context-coverage-221",
+      "status": "INFO",
+      "message": "原库存战斗样本均有实际动作见证；保留历史阻塞，不代表所有AI分支或战斗结算",
+      "metrics": {
+        "phase11": {
+          "encounters": 122,
+          "covered": 122,
+          "legacyExecuted": 358,
+          "legacyEncountersExecuted": 121,
+          "legacyBlocks": 3,
+          "originalPending": [
+            7,
+            62
+          ],
+          "recovered": [
+            {
+              "encounter": 7,
+              "scene": 78,
+              "executed": 1,
+              "actions": [
+                57
+              ],
+              "normalScripted": 15,
+              "frames": 62,
+              "hits": 3,
+              "callbacks": 17
+            },
+            {
+              "encounter": 62,
+              "scene": 10,
+              "executed": 3,
+              "actions": [
+                65
+              ],
+              "normalScripted": 11,
+              "frames": 285,
+              "hits": 3,
+              "callbacks": 183
+            }
+          ]
+        },
+        "phase15": {
+          "encounters": 38,
+          "covered": 38,
+          "legacyExecuted": 113,
+          "legacyEncountersExecuted": 38,
+          "legacyBlocks": 3,
+          "originalPending": [
+            62
+          ],
+          "recovered": [
+            {
+              "encounter": 62,
+              "scene": 10,
+              "executed": 3,
+              "actions": [
+                63
+              ],
+              "normalScripted": 8,
+              "frames": 120,
+              "hits": 3,
+              "callbacks": 66
+            }
+          ]
+        }
+      },
+      "issues": [],
+      "reportSha256": "ba264d28fabf00e06bda191d83ed866bbc8f68a923882584104887616db8a5a0"
+    }
+  ],
+  "regionContextCoverage": {
+    "scope": "302 original header/reference region keys each has at least one bounded isolated or shared-owner diagnostic end/battle-request witness. Historical isolated stops and context requirements retained; not natural activation, all branches, or full DOS parity.",
+    "rows": 302,
+    "legacyCounts": {
+      "end": 278,
+      "stopped": 24
+    },
+    "currentCounts": {
+      "end": 14,
+      "stopped": 4,
+      "battle": 6
+    },
+    "recovered": [
+      {
+        "scene": 143,
+        "header": 67828,
+        "reference": 248,
+        "result": "end",
+        "committed": true,
+        "recruits": [
+          {
+            "scene": 200,
+            "slot": 26,
+            "chapter": 5,
+            "offset": 28802,
+            "operands": [
+              435,
+              381
+            ]
+          }
+        ]
+      },
+      {
+        "scene": 143,
+        "header": 67828,
+        "reference": 250,
+        "result": "end",
+        "committed": true,
+        "recruits": [
+          {
+            "scene": 200,
+            "slot": 26,
+            "chapter": 5,
+            "offset": 28802,
+            "operands": [
+              435,
+              381
+            ]
+          }
+        ]
+      },
+      {
+        "scene": 979,
+        "header": 157280,
+        "reference": 654,
+        "result": "end",
+        "committed": true,
+        "recruits": [
+          {
+            "scene": 552,
+            "slot": 6,
+            "chapter": 7,
+            "offset": 54899,
+            "operands": [
+              358,
+              235
+            ]
+          }
+        ]
+      },
+      {
+        "scene": 989,
+        "header": 212278,
+        "reference": 1405,
+        "result": "end",
+        "committed": true,
+        "recruits": [
+          {
+            "scene": 552,
+            "slot": 10,
+            "chapter": 7,
+            "offset": 54881,
+            "operands": [
+              26,
+              390
+            ]
+          }
+        ]
+      }
+    ],
+    "counts": {
+      "end": 296,
+      "battle": 6
+    }
+  },
+  "enemyContextCoverage": {
+    "scope": "Original encounter-phase inventory plus independently executed current-owner contextual witnesses. All 122 phase11 and 38 phase15 eligible encounter samples have an actual stock execution. Legacy blocks preserved; no exhaustive AI branch coverage or natural battle settlement claim.",
+    "phase11": {
+      "encounters": 122,
+      "covered": 122,
+      "legacyExecuted": 358,
+      "legacyEncountersExecuted": 121,
+      "legacyBlocks": 3,
+      "originalPending": [
+        7,
+        62
+      ],
+      "recovered": [
+        {
+          "encounter": 7,
+          "scene": 78,
+          "executed": 1,
+          "actions": [
+            57
+          ],
+          "normalScripted": 15,
+          "frames": 62,
+          "hits": 3,
+          "callbacks": 17
+        },
+        {
+          "encounter": 62,
+          "scene": 10,
+          "executed": 3,
+          "actions": [
+            65
+          ],
+          "normalScripted": 11,
+          "frames": 285,
+          "hits": 3,
+          "callbacks": 183
+        }
+      ]
+    },
+    "phase15": {
+      "encounters": 38,
+      "covered": 38,
+      "legacyExecuted": 113,
+      "legacyEncountersExecuted": 38,
+      "legacyBlocks": 3,
+      "originalPending": [
+        62
+      ],
+      "recovered": [
+        {
+          "encounter": 62,
+          "scene": 10,
+          "executed": 3,
+          "actions": [
+            63
+          ],
+          "normalScripted": 8,
+          "frames": 120,
+          "hits": 3,
+          "callbacks": 66
+        }
+      ]
+    }
+  },
+  "legacyReportsMatchIndependentUser": {
+    "enemy-phase11": true,
+    "enemy-phase15": true
+  },
+  "orc7IndependentRepeat": {
+    "sha256": "106c8c852461c5c86b79c5a38ea3a9d0d57575ca240bf09e3daa3d8a3218cd3c",
+    "byteIdentical": true
+  },
+  "coreTests": {
+    "passed": 1070,
+    "failed": 0,
+    "mode": "offline node core adapter",
+    "compile": true
+  },
+  "coordinatorTests": {
+    "passed": 32,
+    "failed": 0
+  },
+  "registryTests": {
+    "passed": 7,
+    "failed": 0
+  },
+  "architecture": {
+    "scope": "Static module dependency directions, not full semantic generality or DOM-global proof",
+    "counts": {
+      "compat": 64,
+      "core": 136,
+      "frontend": 12
+    },
+    "imports": 1226,
+    "edges": {
+      "compat -> core": 414,
+      "compat -> compat": 146,
+      "core -> core": 550,
+      "frontend -> core": 88,
+      "frontend -> frontend": 9,
+      "frontend -> compat": 18,
+      "frontend -> external": 1
+    },
+    "violations": []
+  },
+  "player": {
+    "rebuilt": true,
+    "sha256": "bfe607e0b8aed4013747663eebbbdaf6ffdd06772af5b2d897e8c802e56cfc99",
+    "identicalTo220": true
+  },
+  "limitations": [
+    "All 302 region keys and 415 fixed NPC keys now have scoped execution evidence across contexts; not all branches or every battle settlement.",
+    "Legacy empty-party/compatibility probes retain stops; aggregates classified INFO. 122 phase11 and38 phase15 are encounter-phase samples, not distinct encounters across phases.",
+    "ORC7 uses explicit diagnostic lead attack30/rate10/defense10000/HP10000; enemy HP reduced by actual attacks, no direct enemy state edit. Recovery verified, full victory not asserted.",
+    "No production changes, no new natural campaign checkpoint, no full524, fresh-start complete run, formal toolchain, browser or DOS differential."
+  ]
+}

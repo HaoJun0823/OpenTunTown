@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "baselineBatch": 217,
+  "baselineBatch": 222,
   "seeds": {
     "181": {
       "filename": "OpenTunTown-Batch181-natural-checkpoint.json",
@@ -524,11 +524,13 @@
         "$NODE",
         "tools/audit-engine-coverage.mjs",
         "{game}",
-        "{report}"
+        "{report}",
+        "--current-regions"
       ],
       "needs": [
         "node",
-        "game"
+        "game",
+        "game-save"
       ],
       "deps": [
         "core-build"
@@ -20622,7 +20624,9 @@
         "{report}",
         "--full-services",
         "--native-input",
-        "--native-scratch"
+        "--native-scratch",
+        "--current-owner",
+        "--event-budget=12000"
       ],
       "needs": [
         "node",
@@ -20670,7 +20674,7 @@
       "rule": "manual",
       "timeout": 900,
       "quick": false,
-      "reason": "Batch208完成通行证剧情、魔法与治疗术教学、企业救援，任务145、场景738；尚未完成后续主线和自然结局。诊断终局不能替代自然通关。"
+      "reason": "Batch217真实自然结局及用户独立报告已复现；Batch218/219重新生成前期至Batch181并精确衔接。完整冷启动证明须实际运行 --profile full --generated-seeds，并由 tools/release-check.py review 核验393个前置合同、实际输入/输出哈希及0x6E终局证据。未执行该完整运行前不宣称通过。本手工项保留原状态，发布审阅另行报告实际证据。"
     },
     {
       "id": "dos-diff",
@@ -185403,6 +185407,277 @@
       "outputs": [
         "{report}.continued.checkpoint"
       ]
+    },
+    {
+      "id": "fixed-context-coverage-220",
+      "title": "415条固定剧情的至少一个合法诊断上下文（非全分支）",
+      "group": "剧情上下文",
+      "cmd": [
+        "$NODE",
+        "tools/verify-fixed-context-coverage-220.mjs",
+        "{report}",
+        "{case:fixed-chna-415}",
+        "{case:context-chna-early122}",
+        "{case:context-chna-late9881280}",
+        "{case:context-chna-menu-last}"
+      ],
+      "needs": [
+        "node"
+      ],
+      "deps": [
+        "fixed-chna-415",
+        "context-chna-early122",
+        "context-chna-late9881280",
+        "context-chna-menu-last"
+      ],
+      "report": true,
+      "rule": "fixed-context-coverage",
+      "timeout": 120,
+      "quick": false,
+      "allow_partial_deps": true
+    },
+    {
+      "id": "phase11-catalog-220",
+      "title": "70个真实MAPZ引用phase11库存动作覆盖（2个无引用）",
+      "group": "战斗上下文",
+      "cmd": [
+        "$NODE",
+        "tools/verify-phase11-catalog-220.mjs",
+        "{game}",
+        "{report}",
+        "{case:phase11-stock}",
+        "{case:stock-preparation}",
+        "{case:special-stock}"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build",
+        "phase11-stock",
+        "stock-preparation",
+        "special-stock"
+      ],
+      "report": true,
+      "rule": "assertions",
+      "timeout": 120,
+      "quick": false,
+      "allow_partial_deps": true
+    },
+    {
+      "id": "context-region-143",
+      "title": "原招募上下文区域 143",
+      "group": "剧情上下文",
+      "cmd": [
+        "$NODE",
+        "tools/verify-chna-world-97.mjs",
+        "{game}",
+        "{report}",
+        "--native-scratch",
+        "--native-input",
+        "--full-services",
+        "--current-owner",
+        "--region-cases",
+        "--event-budget=12000",
+        "--cases=143/0/248,143/0/250",
+        "--party-witness=200/26/5/28802"
+      ],
+      "needs": [
+        "node",
+        "game",
+        "game-save"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "context-chna",
+      "timeout": 1200,
+      "quick": false,
+      "expectedRows": [
+        [
+          143,
+          0,
+          248,
+          "end",
+          null
+        ],
+        [
+          143,
+          0,
+          250,
+          "end",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "context-region-979",
+      "title": "原招募上下文区域 979",
+      "group": "剧情上下文",
+      "cmd": [
+        "$NODE",
+        "tools/verify-chna-world-97.mjs",
+        "{game}",
+        "{report}",
+        "--native-scratch",
+        "--native-input",
+        "--full-services",
+        "--current-owner",
+        "--region-cases",
+        "--event-budget=12000",
+        "--cases=979/0/654",
+        "--party-witness=552/6/7/54899"
+      ],
+      "needs": [
+        "node",
+        "game",
+        "game-save"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "context-chna",
+      "timeout": 1200,
+      "quick": false,
+      "expectedRows": [
+        [
+          979,
+          0,
+          654,
+          "end",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "context-region-989",
+      "title": "原招募上下文区域 989",
+      "group": "剧情上下文",
+      "cmd": [
+        "$NODE",
+        "tools/verify-chna-world-97.mjs",
+        "{game}",
+        "{report}",
+        "--native-scratch",
+        "--native-input",
+        "--full-services",
+        "--current-owner",
+        "--region-cases",
+        "--event-budget=12000",
+        "--cases=989/0/1405",
+        "--party-witness=552/10/7/54881"
+      ],
+      "needs": [
+        "node",
+        "game",
+        "game-save"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "context-chna",
+      "timeout": 1200,
+      "quick": false,
+      "expectedRows": [
+        [
+          989,
+          0,
+          1405,
+          "end",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "enemy-current-7-recovery",
+      "title": "ORC7真实普通攻击触发低HP群体恢复库存",
+      "group": "战斗上下文",
+      "cmd": [
+        "$NODE",
+        "tools/verify-enemy-phase11-122.mjs",
+        "{game}",
+        "{report}",
+        "--current-physical",
+        "--encounter=7",
+        "--recovery-attack=30"
+      ],
+      "needs": [
+        "node",
+        "game",
+        "game-save"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "enemy-recovery-current",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "region-context-coverage-221",
+      "title": "302区域引用至少一个合法有界执行上下文",
+      "group": "剧情上下文",
+      "cmd": [
+        "$NODE",
+        "tools/verify-region-context-coverage-221.mjs",
+        "{report}",
+        "{case:coverage}",
+        "{case:context-region-143}",
+        "{case:context-region-979}",
+        "{case:context-region-989}"
+      ],
+      "needs": [
+        "node"
+      ],
+      "deps": [
+        "coverage",
+        "context-region-143",
+        "context-region-979",
+        "context-region-989"
+      ],
+      "allow_partial_deps": true,
+      "report": true,
+      "rule": "region-context-coverage",
+      "timeout": 120,
+      "quick": false
+    },
+    {
+      "id": "enemy-context-coverage-221",
+      "title": "敌方库存动作上下文清点（122组phase11及38组phase15）",
+      "group": "战斗上下文",
+      "cmd": [
+        "$NODE",
+        "tools/verify-enemy-context-coverage-221.mjs",
+        "{game}",
+        "{report}",
+        "{case:enemy-phase11}",
+        "{case:enemy-phase15}",
+        "{case:enemy-current-62-phase11}",
+        "{case:enemy-current-62-phase15}",
+        "{case:enemy-current-7-recovery}"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build",
+        "enemy-phase11",
+        "enemy-phase15",
+        "enemy-current-62-phase11",
+        "enemy-current-62-phase15",
+        "enemy-current-7-recovery"
+      ],
+      "allow_partial_deps": true,
+      "report": true,
+      "rule": "enemy-context-coverage",
+      "timeout": 120,
+      "quick": false
     }
   ],
   "excluded": [

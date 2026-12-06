@@ -10,11 +10,53 @@ const res=new OriginalGameResources(files),initial=res.initialRegisters();
 import {alive} from '../.lsk-check/src/core/battle/BattleRuntime.js';
 import {renderOriginalGameFrame,renderOriginalBattleFrame,composeOriginalFieldFrame} from '../.lsk-check/src/core/scene/OriginalGameFrame.js';
 import {createHash} from 'node:crypto';
+import {isOriginalFieldMarker,originalFieldMarkerAnchor,originalFieldMarkerCursor} from '../.lsk-check/src/core/scene/OriginalFieldMarker.js';
+// Reconstruct the previous marker-omitting projection on a read-only
+// test fork. Never edit the actual campaign or exported checkpoint.
+function legacyField(w){
+ const world=w.world.fork(),e=world.entry(w.entryId),sec=world.editHeader(e.headerOffset);
+ const markers=[];
+ for(const [slot,r] of sec.records.entries())if(isOriginalFieldMarker(r)){
+   const g=res.loadMap(e).grid,f=originalFieldMarkerCursor(r,res.animations).frame,p=originalFieldMarkerAnchor(g,sec.prefixValues[slot]),img=res.frame(f.spriteId,f.frameIndex);
+   markers.push({slot,ref:r.field14,gf:r.field16,x:p.pixelX+f.offsetX-(w.chnaCamera?.x??0)*8,y:p.pixelY+f.offsetY-(w.chnaCamera?.y??0)*8,width:img.width,height:img.height});r.field08=3;
+ }
+ return {w:{...w,world},markers};
+}
+const markerFieldEvidence=[],guideMarkerEvidence=[];
+const expectedMarkerFields={
+ 'exit to John road':['fdf1fe7d35305df2bb296f15e911db922d3f8ef9882980612c74697c21161a36',355,[40,152,288,172]],
+ 'street sign':['03564e5a792d7c297a0f2753d449bc8d37607d5dd8ba3fb2d47c8f406248c3fb',546,[56,64,319,84]],
+ 'rice task':['350c1c0d66232d95462ca98dbb8dfad8712a57c6126ec200e1f717d5e98a895f',0,null],
+ 'laboratory return':['b09f82dd2c40a903cc3231d0e185be20020b6403662fa50bb1343e57b93053d1',117,[0,152,8,164]],
+ 'recruitment':['72de6440faa9800acffce5be26004c2bcc819a469856ab741085d769b1a5e7ff',0,null],
+ 'idle-only postbattle':['48f828d39b2e876fdb42ff5f71f4e6707aac3db742efdedb4ab3ae4af66ca798',146,[112,96,232,164]]
+};
+function markerDelta(current,legacy,markers){
+ let pixels=0,outside=0,minX=320,minY=200,maxX=-1,maxY=-1;
+ for(let i=0;i<64000;i++)if(current.slice(4*i,4*i+4).some((v,k)=>v!==legacy[4*i+k])){
+   const x=i%320,y=Math.floor(i/320);pixels++;minX=Math.min(x,minX);minY=Math.min(y,minY);maxX=Math.max(x,maxX);maxY=Math.max(y,maxY);
+   if(!markers.some(m=>x>=m.x&&x<m.x+m.width&&y>=m.y&&y<m.y+m.height))outside++;
+ }
+ assert.equal(outside,0,'Pixels outside native marker rectangles');
+ return {pixels,outside,bounds:pixels?[minX,minY,maxX,maxY]:null};
+}
+function verifyFieldMarkerDifference(label,w,expected,overlays=true){
+ const lw=legacyField(w);
+ const current=renderOriginalGameFrame(res,w,undefined,[],overlays).rgba;
+ const legacy=renderOriginalGameFrame(res,lw.w,undefined,[],overlays).rgba;
+ const historical=hash(legacy),actual=hash(current);
+ assert.equal(historical,expected,label+' historical marker-omitting reference');
+ const d=markerDelta(current,legacy,lw.markers);
+ assert.deepEqual([actual,d.pixels,d.bounds],expectedMarkerFields[label],label+' exact marker delta');
+ const witness={label,scene:w.entryId,actual,historical,...d,markers:lw.markers};
+ markerFieldEvidence.push(witness);console.log('field-marker-difference',JSON.stringify(witness));
+ return witness;
+}
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 // Batch200: compare the real natural 6C frame against a separate
 // indexed renderer. Preserve nonvisual historical assertions.
-function verifyNativePanelFrame(game,layer){
- const w=game.displayWorld,map=res.loadMap(w.world.entry(w.entryId)),p=w.chnaPresentation;
+function verifyNativePanelFrame(game,layer,legacy=false){
+ const w=legacy?legacyField(game.displayWorld).w:game.displayWorld,map=res.loadMap(w.world.entry(w.entryId)),p=w.chnaPresentation;
  const src=game.scrollFrame?.indices??game.movieFrame?.indices??
    (p?.mapImageArchive!==undefined&&p.mapImageIndex!==undefined?res.loadMapImages(p.mapImageArchive).frame(p.mapImageIndex):composeOriginalFieldFrame(res,w).indexed);
  const dst=src.slice(),palette=Uint8Array.from(w.chnaPalette?.current??map.tiles.palette6);
@@ -58,6 +100,27 @@ function verifyNativePanelFrame(game,layer){
  const actual=renderOriginalGameFrame(res,w,game.movieFrame,[layer],true,game.scrollFrame);
  assert.deepEqual(actual.screenTextPartial,[]);assert.deepEqual(actual.rgba,expected);
  return hash(expected);
+}
+// Both images pass the independent panel rasterizer. Preserve the
+// original hash as well as the corrected frame and exact pixel delta.
+function verifyGuideMarkerDifference(game,layer){
+ const w=game.displayWorld,lw=legacyField(w);
+ assert.equal(w.entryId,502);
+ const current=renderOriginalGameFrame(res,w,undefined,[layer],true).rgba;
+ const old=renderOriginalGameFrame(res,lw.w,undefined,[layer],true).rgba;
+ const currentHash=verifyNativePanelFrame(game,layer),legacyHash=verifyNativePanelFrame(game,layer,true);
+ assert.equal(hash(current),currentHash);assert.equal(hash(old),legacyHash);
+ const witness={scene:w.entryId,glyphs:layer.glyphs.length,current:currentHash,legacy:legacyHash,...markerDelta(current,old,lw.markers),markers:lw.markers};
+ assert.deepEqual(witness,{scene:502,glyphs:85,
+   current:'db2f3f8cad6975266f146bd62e850b1864f966b2baa8fe48f5f6ebcf9fdd1995',
+   legacy:'51edbb1c88ddc36054614a9e885a5c1443a624292fb4e11381979cbfc1f87b4f',
+   pixels:279,outside:0,bounds:[104,64,208,92],
+   markers:[{slot:19,ref:33629,gf:1256,x:104,y:80,width:17,height:13},
+     {slot:20,ref:33620,gf:1256,x:192,y:64,width:17,height:13},
+     {slot:21,ref:33628,gf:1256,x:112,y:40,width:17,height:13},
+     {slot:22,ref:33627,gf:1256,x:360,y:72,width:17,height:13}]});
+ guideMarkerEvidence.push(witness);console.log('guide-marker-difference',JSON.stringify(witness));
+ return witness;
 }
 // A bounded reference for the observed, unobscured, single-caption
 // witnesses. Do not replace a legacy oracle with a newly observed hash.
@@ -349,6 +412,7 @@ if(guideSelected){
      assert.equal(layer.opcode,0x6c);assert.deepEqual(layer.panel,{x:16,y:16,width:288,height:128});
      assert(layer.glyphs.every(g=>res.chainFont.glyph(g.code,false)));
      const digest=verifyNativePanelFrame(b,layer);
+     assert.equal(verifyGuideMarkerDifference(b,layer).current,digest);
      assert.equal(b.committedWorld.entryId,8);
      if(!guidePanel){assert.deepEqual(ev,{kind:'wait',ticks:600});guidePanel={rectangle:layer.panel,glyphs:layer.glyphs.length,digest};}
      else{assert.deepEqual(ev,{kind:'wait',ticks:55555,inputInterruptible:true});assert.equal(digest,guidePanel.digest);}
@@ -364,7 +428,7 @@ assert.equal(guideEventCount,1131);assert.equal(guideResult.phase,'field',b.reas
 assert.equal(guideResult.scene,502);assert.equal(guideResult.committedScene,502);
 assert.equal(guideResult.completed.length,9);assert.deepEqual(b.completedScripts.at(-1),{scene:8,reference:504,cause:'interaction'});
 assert.deepEqual(guideKinds,{wait:260,dialogue:121,movie:750});
-assert.deepEqual(guidePanel,{rectangle:{x:16,y:16,width:288,height:128},glyphs:85,digest:'51edbb1c88ddc36054614a9e885a5c1443a624292fb4e11381979cbfc1f87b4f'});
+assert.deepEqual(guidePanel,{rectangle:{x:16,y:16,width:288,height:128},glyphs:85,digest:'db2f3f8cad6975266f146bd62e850b1864f966b2baa8fe48f5f6ebcf9fdd1995'});
 assert.equal(b.screenText.length,0);assert.equal(b.event,undefined);
 const recruited=b.committedWorld,entry=recruited.world.entry(502),party=recruited.chnaParty;
 assert.equal(recruited.chnaTemporaryLead,undefined);assert.equal(recruited.pendingScript,undefined);
@@ -603,6 +667,7 @@ function action(d,talk=false){
      // Independent comparison must succeed before accepting its revised
      // native shadow raster digest.
      verifyNaturalSignFrame(w,16);
+     evidence.markerDifference=verifyFieldMarkerDifference('street sign',w,'7b73021bbd886d11b9fb80f41c284c3b82b786490dad6aefa340861198358427');
      streetCaptions.push(evidence);
      console.log('native caption evidence',JSON.stringify(evidence));
    }
@@ -751,7 +816,7 @@ assert.deepEqual(exitResult.clock,{hour:11,minute:8});
 assert.equal(exitResult.frames,137);assert.equal(exitResult.completed.length,10);
 assert.equal(b.completedScripts.length,69);assert.equal(b.committedWorld.chnaParty.count,0);
 assert.equal(b.committedWorld.pendingScript,undefined);assert.equal(b.committedWorld.chnaRestoredLead,undefined);
-assert.equal(exitResult.renderDigest,'50e49d2dfc33073ea9b6585e820db9a7cdddbee171b44a95a6dda050497bddec');
+assert.equal(exitResult.renderDigest,verifyFieldMarkerDifference('exit to John road',b.displayWorld,'50e49d2dfc33073ea9b6585e820db9a7cdddbee171b44a95a6dda050497bddec').actual);
 console.log('exit result',JSON.stringify(exitResult));
 
 const streetStart=b.frameCount,streetScriptStart=b.completedScripts.length,streetStepStart=keySteps.length;
@@ -771,7 +836,7 @@ const sign=streetResult.captionEvidence[0];
 assert.equal(sign.point.frame,741);assert.equal(sign.captions[16].dx,56);assert.equal(sign.captions[16].dy,14);
 assert.equal(sign.events[0].selector,315);assert.deepEqual(sign.events[0].targets,[16]);
 assert.equal(sign.captions[16].text.tokens.length,6);
-assert.equal(sign.digest,'7b73021bbd886d11b9fb80f41c284c3b82b786490dad6aefa340861198358427');
+assert.equal(sign.digest,sign.markerDifference.actual);
 assert.notEqual(sign.digest,sign.without);assert.equal(b.committedWorld.chnaCaptions,undefined);
 console.log('street result',JSON.stringify({...streetResult,steps:streetResult.steps.length}));
 
@@ -798,7 +863,7 @@ assert(!riceResult.flags.includes(310)&&!riceResult.flags.includes(315));assert.
 assert.equal(riceResult.rice.slot,26);assert.equal(riceResult.rice.record.field12,438);
 assert.equal(riceResult.rice.offset,20948);assert.equal(riceResult.steps.at(-1).n,76);
 assert.deepEqual(riceResult.steps.at(-1).kinds,{wait:51,dialogue:25});
-assert.equal(riceResult.renderDigest,'350c1c0d66232d95462ca98dbb8dfad8712a57c6126ec200e1f717d5e98a895f');
+assert.equal(riceResult.renderDigest,verifyFieldMarkerDifference('rice task',b.displayWorld,'350c1c0d66232d95462ca98dbb8dfad8712a57c6126ec200e1f717d5e98a895f').actual);
 console.log('rice result',JSON.stringify({...riceResult,steps:riceResult.steps.length}));
 const errandStart=b.frameCount,errandScriptStart=b.completedScripts.length,errandStepStart=keySteps.length;
 action(undefined);
@@ -857,7 +922,7 @@ assert(labRoutes.every(r=>r.point.phase==='field'));
 assert.deepEqual(labRoutes[1].completed,[{scene:495,reference:107,cause:'region'}]);
 assert(labRoutes[1].flags.includes(141));
 assert.deepEqual(labRoutes.at(-1).records,[71]);assert.deepEqual(labRoutes.at(-1).clock,{hour:11,minute:44});
-assert.equal(labRoutes.at(-1).point.offset,25276);assert.equal(labRoutes.at(-1).digest,'ea1adb598587c3e0ede77827b210dbed44bd8b0fba4c6ef2989f88e1365b9a43');
+assert.equal(labRoutes.at(-1).point.offset,25276);assert.equal(labRoutes.at(-1).digest,verifyFieldMarkerDifference('laboratory return',b.displayWorld,'ea1adb598587c3e0ede77827b210dbed44bd8b0fba4c6ef2989f88e1365b9a43').actual);
 console.log('lab route end',JSON.stringify(point()));
 
 
@@ -894,7 +959,7 @@ assert.equal(sourceLease.actor.pathSlot,2);
 assert.equal(sourceLease.actor.path.index,9);assert.equal(sourceLease.actor.path.steps.length,9);
 assert.equal(recruitWorld.actors[0].path,undefined);assert.equal(recruitWorld.actors[0].pathSlot,undefined);
 assert.equal(recruitWorld.actors[0].target,undefined);
-assert.equal(recruitResult.digest,'72de6440faa9800acffce5be26004c2bcc819a469856ab741085d769b1a5e7ff');
+assert.equal(recruitResult.digest,verifyFieldMarkerDifference('recruitment',b.displayWorld,'72de6440faa9800acffce5be26004c2bcc819a469856ab741085d769b1a5e7ff').actual);
 console.log('recruit result',JSON.stringify({...recruitResult,steps:recruitResult.steps.length,sourceLease}));
 
 // Real field input to the first natural combat region, using the just
@@ -1081,8 +1146,10 @@ const idleOnlyDigest=hash(renderOriginalGameFrame(res,fork,undefined,[],false).r
 // at Batch198. Both the native full framebuffer and the historical
 // idle-only framebuffer must match independently, using the same fork.
 const idleCaptionEvidence=verifyNaturalSignFrame(fork,87,false);
+const oldIdle=legacyField(fork).w,oldIdleCaption=verifyNaturalSignFrame(oldIdle,87,false);
+verifyFieldMarkerDifference('idle-only postbattle',fork,'3028845798037b2bed535d0305ce643113ae2dc898d3c60506785166a81798ee',false);
 assert.equal(idleCaptionEvidence.nativeHash,idleOnlyDigest);
-assert.equal(idleCaptionEvidence.legacyHash,renderChecks[0].expected);
+assert.equal(oldIdleCaption.legacyHash,renderChecks[0].expected);
 assert.equal(idleCaptionEvidence.changedPixels,56);
 assert.deepEqual(idleCaptionEvidence.bounds,[196,111,241,125]);
 console.log('idle-only native/legacy caption comparison',JSON.stringify(idleCaptionEvidence));
@@ -1135,6 +1202,8 @@ if(visual134){
   assert(visualEvidence.battle.some(x=>x.hitGlyphs>0));
   assert(visualEvidence.battle.some(x=>x.modes.tint>0));
 }
+naturalBattle.markerFieldEvidence=markerFieldEvidence;
+naturalBattle.guideMarkerEvidence=guideMarkerEvidence;
 naturalBattle.renderChecks=renderChecks.map(r=>({...r,matched:r.actual===r.expected}));
 fs.writeFileSync(process.argv[3],JSON.stringify({scope:'Natural pristine boot to first victory and subsequent field frames; native serial combat action route. Existing 112 exact outcome/field digest assertions retained with explicit terminal HP display drain and 558-scan historical counterfactual; not DOS differential.',naturalBattle},null,2)+'\n');
 console.log(JSON.stringify({actions:nativeJournals.length,frames:nativeJournals.reduce((n,r)=>n+r.frames,0),callbacks:nativeJournals.reduce((n,r)=>n+r.callbacks,0),settlement:naturalSettlement,continued:continued.at(-1)}));

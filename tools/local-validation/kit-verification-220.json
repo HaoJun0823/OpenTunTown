@@ -1,0 +1,1958 @@
+{
+  "batch": 220,
+  "baselineBatch": 219,
+  "scope": "Six old PARTIAL cases rerun, current-owner context supplements, exact original stock reference inventory and existing scoped battle witnesses.",
+  "manifestEntries": 518,
+  "evaluations": [
+    {
+      "id": "formal-world",
+      "status": "PARTIAL",
+      "message": "合法暂停或事件预算，不是完整地图剧情验证",
+      "metrics": {
+        "headers": 621,
+        "entries": 1495,
+        "counts": {
+          "field": 620,
+          "paused": 1
+        }
+      },
+      "issues": [
+        {
+          "scene": 672,
+          "header": 316674,
+          "result": "paused",
+          "reason": "battle",
+          "waitKind": "battle",
+          "trace": {
+            "chapter": 16,
+            "offset": 3588,
+            "opcode": 31
+          },
+          "request": {
+            "reference": 1604
+          }
+        }
+      ],
+      "reportSha256": "81ba0dfb85bae0c882974fdaae1d7d46ff845d0be3f68a62033d7069394c410d"
+    },
+    {
+      "id": "fixed-chna-415",
+      "status": "PARTIAL",
+      "message": "部分固定引用未结束/未到达合法战斗暂停",
+      "metrics": {
+        "rows": 415,
+        "committed": 358,
+        "shared": {
+          "end": 358,
+          "battle": 50,
+          "stopped": 7
+        },
+        "stopReasons": {
+          "Error: Error: Original slot190 raw search origin outside decoded map: origin=0, target=30168, dataOffset=20, width=320, height=35": 2,
+          "Error: Error: Original slot190 raw search origin outside decoded map: origin=0, target=29632, dataOffset=20, width=320, height=35": 2,
+          "Instruction budget exceeded": 2,
+          "Error: Error: Original slot190 raw search origin outside decoded map: origin=0, target=36200, dataOffset=16, width=288, height=44": 1
+        }
+      },
+      "issues": [
+        {
+          "scene": 122,
+          "header": 286482,
+          "slot": 62,
+          "reference": 124,
+          "result": "stopped",
+          "reason": "Error: Error: Original slot190 raw search origin outside decoded map: origin=0, target=30168, dataOffset=20, width=320, height=35",
+          "traceTail": []
+        },
+        {
+          "scene": 122,
+          "header": 286482,
+          "slot": 63,
+          "reference": 124,
+          "result": "stopped",
+          "reason": "Error: Error: Original slot190 raw search origin outside decoded map: origin=0, target=30168, dataOffset=20, width=320, height=35",
+          "traceTail": []
+        },
+        {
+          "scene": 122,
+          "header": 286482,
+          "slot": 65,
+          "reference": 127,
+          "result": "stopped",
+          "reason": "Error: Error: Original slot190 raw search origin outside decoded map: origin=0, target=29632, dataOffset=20, width=320, height=35",
+          "traceTail": []
+        },
+        {
+          "scene": 122,
+          "header": 286482,
+          "slot": 66,
+          "reference": 127,
+          "result": "stopped",
+          "reason": "Error: Error: Original slot190 raw search origin outside decoded map: origin=0, target=29632, dataOffset=20, width=320, height=35",
+          "traceTail": []
+        },
+        {
+          "scene": 353,
+          "header": 129356,
+          "slot": 7,
+          "reference": 315,
+          "result": "stopped",
+          "reason": "Instruction budget exceeded",
+          "traceTail": []
+        },
+        {
+          "scene": 988,
+          "header": 211824,
+          "slot": 6,
+          "reference": 1404,
+          "result": "stopped",
+          "reason": "Error: Error: Original slot190 raw search origin outside decoded map: origin=0, target=36200, dataOffset=16, width=288, height=44",
+          "traceTail": []
+        },
+        {
+          "scene": 1040,
+          "header": 181138,
+          "slot": 7,
+          "reference": 1540,
+          "result": "stopped",
+          "reason": "Instruction budget exceeded",
+          "traceTail": []
+        }
+      ],
+      "reportSha256": "65016bb0eb12e7c791c7b3571c538f1c2a0076bb20e7cc6840eb55d05b7156df"
+    },
+    {
+      "id": "context-chna-early122",
+      "status": "INFO",
+      "message": "原上下文脚本完成或到达指定战斗请求（未声明通关）",
+      "metrics": {
+        "rows": 4,
+        "committed": 2,
+        "shared": {
+          "end": 2,
+          "battle": 2
+        }
+      },
+      "issues": [],
+      "reportSha256": "6ff9a38c12b1fc1ffec31b3cb1d5033a255ae72ab04908fd8418870818cac70f"
+    },
+    {
+      "id": "context-chna-late9881280",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "rows": 2,
+        "committed": 2,
+        "shared": {
+          "end": 2
+        }
+      },
+      "issues": [],
+      "reportSha256": "08ef66a45b00195205f10f29d8dd05503c89272e0efdfc10a9a526e7d5b3ef72"
+    },
+    {
+      "id": "context-chna-menu-last",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "rows": 2,
+        "committed": 2,
+        "shared": {
+          "end": 2
+        }
+      },
+      "issues": [],
+      "reportSha256": "e702cfe3163774da37d1fcc8ad34fa0668a682b6cfc1a76056105d8282256430"
+    },
+    {
+      "id": "enemy-current-62-phase11",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "encounters": 1,
+        "executed": 3,
+        "encountersExecuted": 1,
+        "actions": [
+          65
+        ],
+        "blocked": 0,
+        "frames": 285,
+        "hits": 3,
+        "callbacks": 183,
+        "normalScripted": 11,
+        "stockPhase": 11
+      },
+      "issues": [],
+      "reportSha256": "3fd6539cd2bbd280204dee108ee170ac98af2ea22f82fcb705463e5254a144b0"
+    },
+    {
+      "id": "enemy-current-62-phase15",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "encounters": 1,
+        "executed": 3,
+        "encountersExecuted": 1,
+        "actions": [
+          63
+        ],
+        "blocked": 0,
+        "frames": 120,
+        "hits": 3,
+        "callbacks": 66,
+        "normalScripted": 8,
+        "stockPhase": 15
+      },
+      "issues": [],
+      "reportSha256": "13426a2812181d100e335b0a368b235f241816ce00081ab73692455e6c7f1479"
+    },
+    {
+      "id": "special-stock",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "7b1897e4e27a790587af33600f9f35248112730ee74b886197acc2bd623d5198"
+    },
+    {
+      "id": "stock-preparation",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "c4b8d48c6c56bef6d6888e2eba501370af3ec757b621eff001bd7046206a05b1"
+    },
+    {
+      "id": "actions-118",
+      "status": "PARTIAL",
+      "message": "有界动作探针中存在未结束的动作",
+      "metrics": {
+        "rows": 72,
+        "counts": {
+          "end": 69,
+          "blocked": 2,
+          "stopped": 1
+        }
+      },
+      "issues": [
+        {
+          "result": "blocked",
+          "reason": "Error: Original action numeric effect/phase23 owner not migrated",
+          "chapter": 10,
+          "offset": 4088,
+          "action": 35,
+          "traceTail": [
+            {
+              "offset": 4116,
+              "opcode": 16
+            },
+            {
+              "offset": 4094,
+              "opcode": 17
+            },
+            {
+              "offset": 4120,
+              "opcode": 26
+            },
+            {
+              "offset": 4126,
+              "opcode": 109
+            },
+            {
+              "offset": 4128,
+              "opcode": 91
+            }
+          ]
+        },
+        {
+          "result": "blocked",
+          "reason": "Error: Original physical power not prepared",
+          "chapter": 10,
+          "offset": 4912,
+          "action": 62,
+          "traceTail": [
+            {
+              "offset": 4912,
+              "opcode": 28
+            },
+            {
+              "offset": 4918,
+              "opcode": 92
+            },
+            {
+              "offset": 4920,
+              "opcode": 91
+            }
+          ]
+        },
+        {
+          "result": "stopped",
+          "reason": "Error: Error: Native battle type edit requires bound live slot",
+          "chapter": 10,
+          "offset": 5764,
+          "action": 119,
+          "traceTail": [
+            {
+              "offset": 5764,
+              "opcode": 90
+            },
+            {
+              "offset": 5768,
+              "opcode": 21
+            }
+          ]
+        }
+      ],
+      "reportSha256": "8cb3d57091a417e13bc1f672c284924e81fd5e0896bbbfa09ab636bbacaddb2e"
+    },
+    {
+      "id": "actions-120",
+      "status": "PARTIAL",
+      "message": "有界动作探针中存在未结束的动作",
+      "metrics": {
+        "rows": 72,
+        "counts": {
+          "end": 70,
+          "blocked": 1,
+          "stopped": 1
+        }
+      },
+      "issues": [
+        {
+          "result": "blocked",
+          "reason": "Error: Original physical power not prepared",
+          "chapter": 10,
+          "offset": 4912,
+          "action": 62,
+          "traceTail": [
+            {
+              "offset": 4912,
+              "opcode": 28
+            },
+            {
+              "offset": 4918,
+              "opcode": 92
+            },
+            {
+              "offset": 4920,
+              "opcode": 91
+            }
+          ]
+        },
+        {
+          "result": "stopped",
+          "reason": "Error: Error: Native battle type edit requires bound live slot",
+          "chapter": 10,
+          "offset": 5764,
+          "action": 119,
+          "traceTail": [
+            {
+              "offset": 5764,
+              "opcode": 90
+            },
+            {
+              "offset": 5768,
+              "opcode": 21
+            }
+          ]
+        }
+      ],
+      "reportSha256": "7930653818ef5e5aaf98bae33abd71e9a341294b66e2e44827c68b93031f8b80"
+    },
+    {
+      "id": "phase11-stock",
+      "status": "PARTIAL",
+      "message": "有界动作探针中存在未结束的动作",
+      "metrics": {
+        "rows": 72,
+        "counts": {
+          "end": 68,
+          "unreferenced": 4
+        }
+      },
+      "issues": [
+        {
+          "result": "unreferenced",
+          "reason": "No MAPZ skill/consumable reference",
+          "action": 4
+        },
+        {
+          "result": "unreferenced",
+          "reason": "No MAPZ skill/consumable reference",
+          "action": 6
+        },
+        {
+          "result": "unreferenced",
+          "reason": "No MAPZ skill/consumable reference",
+          "action": 48
+        },
+        {
+          "result": "unreferenced",
+          "reason": "No MAPZ skill/consumable reference",
+          "action": 95
+        }
+      ],
+      "reportSha256": "5281fd099405f9a74148f6aa71dc97d3f47e60a2164d92f2607b2f608207991b"
+    },
+    {
+      "id": "action119-live-roster",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "encounters": 2,
+        "executed": 24,
+        "encountersExecuted": 2,
+        "actions": [
+          106,
+          118,
+          119,
+          120
+        ],
+        "blocked": 0,
+        "frames": 3191,
+        "hits": 24,
+        "callbacks": 1770,
+        "action119Executions": 6
+      },
+      "issues": [],
+      "reportSha256": "5c60ad4151334dad672ece42990ab5d2372d0febd07c4a7a92d9bbecc87c049d"
+    },
+    {
+      "id": "fixed-context-coverage-220",
+      "status": "INFO",
+      "message": "每条固定引用至少有一个合法诊断上下文；保留原默认上下文停止，不代表全分支或通关",
+      "metrics": {
+        "rows": 415,
+        "counts": {
+          "end": 363,
+          "battle": 52
+        },
+        "defaultCounts": {
+          "end": 358,
+          "battle": 50,
+          "stopped": 7
+        },
+        "recovered": 7
+      },
+      "issues": [],
+      "reportSha256": "8311c58067c4f366663c16742c06611e32257e3157b48b4a0e3023495e8da1ab"
+    },
+    {
+      "id": "phase11-catalog-220",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "f6187fc0452b87c8a07b9d7bd231688fc973f7220722ed30f67fceb4febe167f"
+    },
+    {
+      "id": "coverage",
+      "status": "PARTIAL",
+      "message": "资源清点仍含失败或未完成的隔离脚本上下文",
+      "metrics": {
+        "entries": 1495,
+        "headers": 621,
+        "battle": {
+          "ordinaryDefinitions": 172,
+          "entityBindings": 748,
+          "actionDefinitions": 150,
+          "continuousVictoryKeys": [
+            "202/1",
+            "202/2",
+            "202/2@517",
+            "222/4"
+          ]
+        },
+        "regionCounts": {
+          "end": 278,
+          "stopped": 24
+        },
+        "currentRegionCounts": {
+          "end": 14,
+          "stopped": 4,
+          "battle": 6
+        },
+        "legacyStoppedRegions": 24
+      },
+      "issues": [
+        {
+          "scene": 143,
+          "header": 67828,
+          "reference": 248,
+          "result": "stopped",
+          "committed": false,
+          "reason": "Error: Error: Original slot190 raw search origin outside decoded map: origin=0, target=29240, dataOffset=16, width=311, height=30"
+        },
+        {
+          "scene": 143,
+          "header": 67828,
+          "reference": 250,
+          "result": "stopped",
+          "committed": false,
+          "reason": "Error: Error: Original slot190 raw search origin outside decoded map: origin=0, target=31356, dataOffset=16, width=311, height=30"
+        },
+        {
+          "scene": 979,
+          "header": 157280,
+          "reference": 654,
+          "result": "stopped",
+          "committed": false,
+          "reason": "Error: Error: Original slot190 raw search origin outside decoded map: origin=0, target=102612, dataOffset=16, width=220, height=118"
+        },
+        {
+          "scene": 989,
+          "header": 212278,
+          "reference": 1405,
+          "result": "stopped",
+          "committed": false,
+          "reason": "Error: Error: Original slot190 raw search origin outside decoded map: origin=0, target=37788, dataOffset=16, width=288, height=44"
+        }
+      ],
+      "reportSha256": "5b50747749c369913638f143675e1268216cde7e97c4b455108cf8e475e19061"
+    }
+  ],
+  "fixedContextCoverage": {
+    "scope": "Each of 415 fixed references reaches committed end or original battle request in at least one explicitly tested diagnostic context; preserves default empty-party/first-choice stops. Not all branches, natural route, or complete battle settlement.",
+    "rows": 415,
+    "defaultCounts": {
+      "end": 358,
+      "battle": 50,
+      "stopped": 7
+    },
+    "recovered": [
+      {
+        "scene": 122,
+        "header": 286482,
+        "slot": 62,
+        "reference": 124,
+        "result": "end",
+        "committed": true,
+        "context": "original-recruit-witness"
+      },
+      {
+        "scene": 122,
+        "header": 286482,
+        "slot": 63,
+        "reference": 124,
+        "result": "end",
+        "committed": true,
+        "context": "original-recruit-witness"
+      },
+      {
+        "scene": 122,
+        "header": 286482,
+        "slot": 65,
+        "reference": 127,
+        "result": "battle",
+        "encounter": 7,
+        "committed": false,
+        "context": "original-recruit-witness"
+      },
+      {
+        "scene": 122,
+        "header": 286482,
+        "slot": 66,
+        "reference": 127,
+        "result": "battle",
+        "encounter": 7,
+        "committed": false,
+        "context": "original-recruit-witness"
+      },
+      {
+        "scene": 988,
+        "header": 211824,
+        "slot": 6,
+        "reference": 1404,
+        "result": "end",
+        "committed": true,
+        "context": "original-recruit-witness"
+      },
+      {
+        "scene": 353,
+        "header": 129356,
+        "slot": 7,
+        "reference": 315,
+        "result": "end",
+        "committed": true,
+        "context": "last-choice"
+      },
+      {
+        "scene": 1040,
+        "header": 181138,
+        "slot": 7,
+        "reference": 1540,
+        "result": "end",
+        "committed": true,
+        "context": "last-choice"
+      }
+    ],
+    "counts": {
+      "end": 363,
+      "battle": 52
+    }
+  },
+  "phase11Catalog": {
+    "scope": "All 70 actual MAPZ field4 referenced phase11 bodies have an executed stock witness; 2 bodies have no MAPZ field4 or field11 reference, not passed actions. Legacy diagnostic and modern nonconsuming native stock witnesses are separate; no full branch or natural acquisition claim.",
+    "bodies": 72,
+    "executed": 70,
+    "unreferenced": [
+      4,
+      6
+    ],
+    "nativeSupplement": [
+      {
+        "action": 48,
+        "refs": [
+          {
+            "id": 124,
+            "flags": 16480,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "native-stock",
+        "item": 124,
+        "callbacks": 17,
+        "hits": 1,
+        "retained": true,
+        "specialEffect": true
+      },
+      {
+        "action": 95,
+        "refs": [
+          {
+            "id": 305,
+            "flags": 16544,
+            "tab": 0
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "native-stock",
+        "item": 305,
+        "callbacks": 40,
+        "hits": 1,
+        "retained": true,
+        "specialEffect": false
+      }
+    ],
+    "rows": [
+      {
+        "action": 3,
+        "refs": [
+          {
+            "id": 7,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 7,
+        "callbacks": 14,
+        "hits": 1
+      },
+      {
+        "action": 4,
+        "refs": [],
+        "equip": [],
+        "result": "no-mapz-reference"
+      },
+      {
+        "action": 6,
+        "refs": [],
+        "equip": [],
+        "result": "no-mapz-reference"
+      },
+      {
+        "action": 7,
+        "refs": [
+          {
+            "id": 9,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 9,
+        "callbacks": 21,
+        "hits": 1
+      },
+      {
+        "action": 16,
+        "refs": [
+          {
+            "id": 17,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 17,
+        "callbacks": 14,
+        "hits": 1
+      },
+      {
+        "action": 19,
+        "refs": [
+          {
+            "id": 20,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 20,
+        "callbacks": 71,
+        "hits": 1
+      },
+      {
+        "action": 21,
+        "refs": [
+          {
+            "id": 33,
+            "flags": 128,
+            "tab": 0
+          },
+          {
+            "id": 324,
+            "flags": 128,
+            "tab": 0
+          },
+          {
+            "id": 331,
+            "flags": 128,
+            "tab": 0
+          },
+          {
+            "id": 499,
+            "flags": 128,
+            "tab": 0
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 33,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 22,
+        "refs": [
+          {
+            "id": 21,
+            "flags": 128,
+            "tab": 0
+          },
+          {
+            "id": 180,
+            "flags": 128,
+            "tab": 0
+          },
+          {
+            "id": 332,
+            "flags": 128,
+            "tab": 0
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 21,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 23,
+        "refs": [
+          {
+            "id": 280,
+            "flags": 64,
+            "tab": 1
+          },
+          {
+            "id": 282,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 280,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 24,
+        "refs": [
+          {
+            "id": 269,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 269,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 25,
+        "refs": [
+          {
+            "id": 311,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 311,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 26,
+        "refs": [
+          {
+            "id": 304,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 304,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 27,
+        "refs": [
+          {
+            "id": 244,
+            "flags": 128,
+            "tab": 0
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 244,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 28,
+        "refs": [
+          {
+            "id": 326,
+            "flags": 128,
+            "tab": 0
+          },
+          {
+            "id": 347,
+            "flags": 128,
+            "tab": 0
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 326,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 29,
+        "refs": [
+          {
+            "id": 196,
+            "flags": 64,
+            "tab": 1
+          },
+          {
+            "id": 308,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 196,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 32,
+        "refs": [
+          {
+            "id": 267,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 267,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 33,
+        "refs": [
+          {
+            "id": 187,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 187,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 34,
+        "refs": [
+          {
+            "id": 329,
+            "flags": 128,
+            "tab": 0
+          },
+          {
+            "id": 334,
+            "flags": 128,
+            "tab": 0
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 329,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 36,
+        "refs": [
+          {
+            "id": 215,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 215,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 37,
+        "refs": [
+          {
+            "id": 293,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 293,
+        "callbacks": 29,
+        "hits": 2
+      },
+      {
+        "action": 38,
+        "refs": [
+          {
+            "id": 214,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 214,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 39,
+        "refs": [
+          {
+            "id": 251,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 251,
+        "callbacks": 50,
+        "hits": 1
+      },
+      {
+        "action": 41,
+        "refs": [
+          {
+            "id": 192,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 192,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 42,
+        "refs": [
+          {
+            "id": 325,
+            "flags": 128,
+            "tab": 0
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 325,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 43,
+        "refs": [
+          {
+            "id": 328,
+            "flags": 128,
+            "tab": 0
+          },
+          {
+            "id": 341,
+            "flags": 128,
+            "tab": 0
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 328,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 44,
+        "refs": [
+          {
+            "id": 327,
+            "flags": 128,
+            "tab": 0
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 327,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 45,
+        "refs": [
+          {
+            "id": 323,
+            "flags": 128,
+            "tab": 0
+          },
+          {
+            "id": 351,
+            "flags": 128,
+            "tab": 0
+          },
+          {
+            "id": 355,
+            "flags": 128,
+            "tab": 0
+          },
+          {
+            "id": 381,
+            "flags": 128,
+            "tab": 0
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 323,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 46,
+        "refs": [
+          {
+            "id": 290,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 290,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 47,
+        "refs": [
+          {
+            "id": 200,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 200,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 48,
+        "refs": [
+          {
+            "id": 124,
+            "flags": 16480,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "native-stock",
+        "item": 124,
+        "callbacks": 17,
+        "hits": 1,
+        "retained": true,
+        "specialEffect": true
+      },
+      {
+        "action": 57,
+        "refs": [
+          {
+            "id": 134,
+            "flags": 128,
+            "tab": 0
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 134,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 58,
+        "refs": [
+          {
+            "id": 330,
+            "flags": 128,
+            "tab": 0
+          },
+          {
+            "id": 352,
+            "flags": 128,
+            "tab": 0
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 330,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 59,
+        "refs": [
+          {
+            "id": 31,
+            "flags": 128,
+            "tab": 0
+          },
+          {
+            "id": 35,
+            "flags": 128,
+            "tab": 0
+          },
+          {
+            "id": 36,
+            "flags": 128,
+            "tab": 0
+          },
+          {
+            "id": 44,
+            "flags": 128,
+            "tab": 0
+          },
+          {
+            "id": 181,
+            "flags": 128,
+            "tab": 0
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 31,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 60,
+        "refs": [
+          {
+            "id": 135,
+            "flags": 128,
+            "tab": 0
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 135,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 65,
+        "refs": [
+          {
+            "id": 139,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 139,
+        "callbacks": 61,
+        "hits": 2
+      },
+      {
+        "action": 68,
+        "refs": [
+          {
+            "id": 336,
+            "flags": 128,
+            "tab": 0
+          },
+          {
+            "id": 339,
+            "flags": 128,
+            "tab": 0
+          },
+          {
+            "id": 343,
+            "flags": 128,
+            "tab": 0
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 336,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 77,
+        "refs": [
+          {
+            "id": 149,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 149,
+        "callbacks": 83,
+        "hits": 2
+      },
+      {
+        "action": 85,
+        "refs": [
+          {
+            "id": 340,
+            "flags": 128,
+            "tab": 0
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 340,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 86,
+        "refs": [
+          {
+            "id": 361,
+            "flags": 128,
+            "tab": 0
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 361,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 87,
+        "refs": [
+          {
+            "id": 198,
+            "flags": 64,
+            "tab": 1
+          },
+          {
+            "id": 204,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 198,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 88,
+        "refs": [
+          {
+            "id": 346,
+            "flags": 128,
+            "tab": 0
+          },
+          {
+            "id": 353,
+            "flags": 128,
+            "tab": 0
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 346,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 89,
+        "refs": [
+          {
+            "id": 273,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 273,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 90,
+        "refs": [
+          {
+            "id": 300,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 300,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 91,
+        "refs": [
+          {
+            "id": 289,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 289,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 92,
+        "refs": [
+          {
+            "id": 253,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 253,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 93,
+        "refs": [
+          {
+            "id": 292,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 292,
+        "callbacks": 17,
+        "hits": 2
+      },
+      {
+        "action": 95,
+        "refs": [
+          {
+            "id": 305,
+            "flags": 16544,
+            "tab": 0
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "native-stock",
+        "item": 305,
+        "callbacks": 40,
+        "hits": 1,
+        "retained": true,
+        "specialEffect": false
+      },
+      {
+        "action": 96,
+        "refs": [
+          {
+            "id": 307,
+            "flags": 128,
+            "tab": 0
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 307,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 97,
+        "refs": [
+          {
+            "id": 189,
+            "flags": 64,
+            "tab": 1
+          },
+          {
+            "id": 275,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 189,
+        "callbacks": 17,
+        "hits": 2
+      },
+      {
+        "action": 98,
+        "refs": [
+          {
+            "id": 184,
+            "flags": 64,
+            "tab": 1
+          },
+          {
+            "id": 312,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 184,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 99,
+        "refs": [
+          {
+            "id": 303,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 303,
+        "callbacks": 80,
+        "hits": 2
+      },
+      {
+        "action": 102,
+        "refs": [
+          {
+            "id": 110,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 110,
+        "callbacks": 37,
+        "hits": 1
+      },
+      {
+        "action": 110,
+        "refs": [
+          {
+            "id": 238,
+            "flags": 128,
+            "tab": 0
+          },
+          {
+            "id": 342,
+            "flags": 128,
+            "tab": 0
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 238,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 111,
+        "refs": [
+          {
+            "id": 302,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 302,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 112,
+        "refs": [
+          {
+            "id": 274,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 274,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 113,
+        "refs": [
+          {
+            "id": 206,
+            "flags": 64,
+            "tab": 1
+          },
+          {
+            "id": 254,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 206,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 114,
+        "refs": [
+          {
+            "id": 279,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 279,
+        "callbacks": 50,
+        "hits": 1
+      },
+      {
+        "action": 121,
+        "refs": [
+          {
+            "id": 186,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 186,
+        "callbacks": 11,
+        "hits": 1
+      },
+      {
+        "action": 129,
+        "refs": [
+          {
+            "id": 202,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 202,
+        "callbacks": 38,
+        "hits": 1
+      },
+      {
+        "action": 130,
+        "refs": [
+          {
+            "id": 203,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 203,
+        "callbacks": 41,
+        "hits": 2
+      },
+      {
+        "action": 131,
+        "refs": [
+          {
+            "id": 207,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 207,
+        "callbacks": 68,
+        "hits": 2
+      },
+      {
+        "action": 132,
+        "refs": [
+          {
+            "id": 285,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 285,
+        "callbacks": 17,
+        "hits": 2
+      },
+      {
+        "action": 133,
+        "refs": [
+          {
+            "id": 348,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 348,
+        "callbacks": 17,
+        "hits": 2
+      },
+      {
+        "action": 134,
+        "refs": [
+          {
+            "id": 281,
+            "flags": 64,
+            "tab": 1
+          },
+          {
+            "id": 354,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 281,
+        "callbacks": 17,
+        "hits": 2
+      },
+      {
+        "action": 135,
+        "refs": [
+          {
+            "id": 259,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 259,
+        "callbacks": 81,
+        "hits": 2
+      },
+      {
+        "action": 136,
+        "refs": [
+          {
+            "id": 288,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 288,
+        "callbacks": 17,
+        "hits": 2
+      },
+      {
+        "action": 137,
+        "refs": [
+          {
+            "id": 278,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 278,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 138,
+        "refs": [
+          {
+            "id": 191,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 191,
+        "callbacks": 33,
+        "hits": 2
+      },
+      {
+        "action": 139,
+        "refs": [
+          {
+            "id": 262,
+            "flags": 128,
+            "tab": 0
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 262,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 140,
+        "refs": [
+          {
+            "id": 277,
+            "flags": 64,
+            "tab": 1
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 277,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 141,
+        "refs": [
+          {
+            "id": 239,
+            "flags": 128,
+            "tab": 0
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 239,
+        "callbacks": 17,
+        "hits": 1
+      },
+      {
+        "action": 142,
+        "refs": [
+          {
+            "id": 263,
+            "flags": 128,
+            "tab": 0
+          }
+        ],
+        "equip": [],
+        "result": "end",
+        "owner": "legacy-stock",
+        "item": 263,
+        "callbacks": 17,
+        "hits": 1
+      }
+    ]
+  },
+  "coreTests": {
+    "passed": 1070,
+    "failed": 0,
+    "mode": "offline node core adapter",
+    "compile": true
+  },
+  "coordinatorTests": {
+    "passed": 29,
+    "failed": 0
+  },
+  "registryTests": {
+    "passed": 7,
+    "failed": 0
+  },
+  "architecture": {
+    "scope": "Static module dependency directions, not full semantic generality or DOM-global proof",
+    "counts": {
+      "compat": 64,
+      "core": 136,
+      "frontend": 12
+    },
+    "imports": 1226,
+    "edges": {
+      "compat -> core": 414,
+      "compat -> compat": 146,
+      "core -> core": 550,
+      "frontend -> core": 88,
+      "frontend -> frontend": 9,
+      "frontend -> compat": 18,
+      "frontend -> external": 1
+    },
+    "violations": []
+  },
+  "player": {
+    "rebuilt": true,
+    "sha256": "bfe607e0b8aed4013747663eebbbdaf6ffdd06772af5b2d897e8c802e56cfc99",
+    "identicalTo219": true
+  },
+  "limitations": [
+    "Original historical PARTIAL scopes remain distinct. Fixed context coverage is INFO, not all branches. Stock catalog PASS is the 70 referenced bodies only.",
+    "Four legacy-region current probes still stop on unproved raw origin; one formal map pauses at original battle. Seven empty-party/first-choice fixed probes retain stops.",
+    "The two full enemy-phase11/15 inventories were not rerun. ORC62 targeted current-owner passes; ORC7 alternate attempt did not reach a stock action.",
+    "No production changes, no new natural campaign checkpoint, no full518, formal toolchain, browser or DOS differential."
+  ]
+}

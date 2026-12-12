@@ -1,0 +1,106 @@
+{
+  "batch": 318,
+  "playerBuild": 314,
+  "exeSha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+  "seed": {
+    "batch": 317,
+    "sha256": "388172aa497cf37d6d9d9b977f7c8366d985640319aa6562e911ce3fefbdc30e",
+    "scene": 519,
+    "frame": 11923,
+    "frozenHashMatched": true,
+    "coldStartReplayed": false
+  },
+  "natural": {
+    "stages": 3,
+    "checkpoints": 4,
+    "distinctCheckpointHashes": 3,
+    "ordinaryCalls": 188,
+    "completedScripts": 17,
+    "mapFrameDelta": 172,
+    "victories": [
+      27,
+      28
+    ],
+    "actions": 88,
+    "battleTicks": 2526,
+    "restoreSweeps": 40,
+    "finalHash": "be8c53c3f1230f8fcf5d8e8ff0cd8466d3785e648654a3571259cebe36957c98",
+    "independentReplayByteIdentical": true
+  },
+  "direction": {
+    "auditExit": 0,
+    "boundaryAuditExit": 0,
+    "observedEdits": 1,
+    "actor": 652,
+    "slot": 41,
+    "before": 6,
+    "after": 4,
+    "animation": 1254,
+    "frames": 1,
+    "sounds": 0,
+    "numericPreserved": true,
+    "independentOriginalDirectGfComparison": true,
+    "actualEntryRestoredDifferences": [
+      {
+        "field": "type",
+        "before": 0,
+        "after": 3
+      }
+    ],
+    "boundaryReplayIdentical": true
+  },
+  "healing": {
+    "actions": 5,
+    "actualHpDelta": 163,
+    "reportedHitTotal": 163,
+    "firstAidUses": 2,
+    "firstAidHp": 64,
+    "firstAidBefore": 10,
+    "firstAidAfter": 8,
+    "bandageBefore": 49,
+    "bandageAfter": 46
+  },
+  "core": {
+    "compileExit": 0,
+    "testExit": 0,
+    "tests": 1321,
+    "pass": 1321
+  },
+  "architecture": {
+    "exit": 0,
+    "imports": 1361,
+    "violations": 0,
+    "typescript": "5.8.3",
+    "temporaryLocalLink": true
+  },
+  "registry": {
+    "exit": 0,
+    "testExit": 0,
+    "tests": 15,
+    "partialDispatch": 185
+  },
+  "coreReload": {
+    "exit": 0,
+    "checkpointCases": 4,
+    "ordinaryFrames": 32
+  },
+  "browser": {
+    "exit": 0,
+    "checkpointCases": 3,
+    "pageErrors": [],
+    "networkRequests": []
+  },
+  "build": {
+    "playerSha256": "3cf767f4dc7cdd36d9e39f337f045a64aee52bd5759b744309b48d82fc9cd960",
+    "twoBuildsMatch314": true,
+    "typecheckExit": 2,
+    "viteBuildExit": 2,
+    "vitestExit": 127
+  },
+  "guards": {
+    "wrongSeedRejected": true,
+    "nonemptyOutputRejected": true,
+    "tamperedCheckpointRejected": true
+  },
+  "limits": "No production runtime or existing tests changed. Actual direct GF descriptor only, not all variants, direction transitions or native DOS display timing. The live boundary instrumentation is a read-only audit, not a production feature. No full 604-contract run, historical cold start or full campaign."
+}

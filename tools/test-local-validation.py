@@ -12,6 +12,22 @@ class Contracts(unittest.TestCase):
         m.write_json(self.report,data)
         return m.evaluate({"rule":rule,"report":True,**kw},self.report,self.log,[])[0]
     def test_manifest(self):m.check_manifest()
+    def test_current_player_build_identity(self):
+        template=(m.ROOT/"engine-player.html").read_text(encoding="utf-8")
+        source=(m.ROOT/"src/player/main.ts").read_text(encoding="utf-8")
+        self.assertRegex(m.player_build_number(template,source),r"^[1-9][0-9]*$")
+    def test_legacy_player_build_identity(self):
+        self.assertEqual(m.player_build_number("<html></html>","const BUILD=223;"),"223")
+        self.assertEqual(m.player_build_number("<div data-build='253' id='build-version'>Beta</div>","const BUILD=Number(tag.dataset.build);"),"253")
+    def test_invalid_player_build_identity(self):
+        for template,source in [
+          ("<div id='build-version' data-build='0'></div>",""),
+          ("<div id='build-version' data-build='253'></div>","const BUILD=252;"),
+          ("<div id='build-version' data-build='253'></div><div id='build-version' data-build='253'></div>",""),
+          ("<html></html>",""),
+          ("<div id='build-version' data-build='9007199254740992'></div>","")]:
+            with self.assertRaises(ValueError):m.player_build_number(template,source)
+
     def test_zero_exit_fixed_not_pass(self):
         self.assertEqual(self.result("fixed-victory",{"cases":[{"committed":False,"outcome":1,"phase":"script","reason":"witness"}]},expectedCount=1),"FAIL")
     def test_fixed_pass(self):
@@ -259,5 +275,66 @@ class Contracts(unittest.TestCase):
         self.assertEqual(self.result("special-battle-192",data,**args),"PASS")
         row["hits"].pop()
         self.assertEqual(self.result("special-battle-192",data,**args),"FAIL")
+
+    def test_301_exact_report_and_output_hash(self):
+        c=m.BY_ID["restore-finale-301"].copy()
+        data=m.read_json(m.ROOT/c["referenceReport"])
+        m.write_json(self.report,data)
+        output=self.p/"final.checkpoint";output.write_bytes(b"synthetic")
+        self.assertEqual(m.evaluate(c,self.report,self.log,[output])[0],"DIFFERENCE")
+        c["expectedOutputHashes"]={c["outputs"][0]:m.sha(output)}
+        self.assertEqual(m.evaluate(c,self.report,self.log,[output])[0],"PASS")
+        m.write_json(self.report,{**data,"results":[]})
+        self.assertEqual(m.evaluate(c,self.report,self.log,[output])[0],"DIFFERENCE")
+
+    def test_301_browser_stable_fields_and_build(self):
+        c=m.BY_ID["browser-restore-skip-301"]
+        data=m.read_json(m.ROOT/c["referenceReport"])
+        data["build"]=m.M["playerBuild"]
+        data["rows"][0]["trace"]["cues"][0]["trace"][0]["at"]=9999
+        m.write_json(self.report,data)
+        self.assertEqual(m.evaluate(c,self.report,self.log,[])[0],"PASS")
+        data["rows"][0]["observed"]=[]
+        m.write_json(self.report,data)
+        self.assertEqual(m.evaluate(c,self.report,self.log,[])[0],"DIFFERENCE")
+        data=m.read_json(m.ROOT/c["referenceReport"]);data["build"]=0
+        m.write_json(self.report,data)
+        self.assertEqual(m.evaluate(c,self.report,self.log,[])[0],"FAIL")
+
+    def test_301_additive_playback_hashes_do_not_hide_state_difference(self):
+        c=m.BY_ID["restore-native-301"].copy()
+        c["outputs"]=[];c["expectedOutputHashes"]={}
+        data=m.read_json(m.ROOT/c["referenceReport"])
+        for row in data["rows"]:
+            if row.get("playback"):
+                n=row["playbackDistinct"]
+                row["playbackHashes"]=[f"{i%n:064x}" for i in range(row["playback"])]
+        m.write_json(self.report,data)
+        self.assertEqual(m.evaluate(c,self.report,self.log,[])[0],"PASS")
+        data["rows"][0]["playbackHashes"].pop()
+        m.write_json(self.report,data)
+        self.assertEqual(m.evaluate(c,self.report,self.log,[])[0],"FAIL")
+        data["rows"][0]["playbackHashes"].append("0"*64)
+        data["rows"][0]["rng"]+=1
+        m.write_json(self.report,data)
+        self.assertEqual(m.evaluate(c,self.report,self.log,[])[0],"DIFFERENCE")
+
+    def test_301_missing_generated_input_is_rejected(self):
+        c=m.BY_ID["browser-restore-normal-301"]
+        original=c["cmd"][:]
+        try:
+            c["cmd"].append("{case:restore-normal-301}.wrong.checkpoint")
+            with self.assertRaises(AssertionError):m.check_manifest()
+        finally:c["cmd"]=original
+
+    def test_301_wrapper_ignores_inherited_diagnostic_controls(self):
+        spec=importlib.util.spec_from_file_location("restore301",m.ROOT/"tools/run-restore-contract-301.py")
+        wrapper=importlib.util.module_from_spec(spec);spec.loader.exec_module(wrapper)
+        cmd,env=wrapper.invocation("node","normal","game",str(self.report),{"OTT_SCENE":"157","OTT_RETURN_FIXTURE":"foreign.json","PATH":"test"})
+        self.assertNotIn("OTT_SCENE",env)
+        self.assertEqual(env["OTT_RETURN_FIXTURE"],str(self.report)+".fixture.json")
+        self.assertEqual(env["OTT_RETURN_CHECKPOINT"],str(self.report)+".checkpoint")
+        self.assertEqual(env["PATH"],"test")
+        self.assertEqual(cmd[0],"node")
 
 if __name__=="__main__":unittest.main()

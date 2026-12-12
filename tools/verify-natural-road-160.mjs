@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import {sha256,returnAvailability,restoredEvidence} from './natural-continuation-305.mjs';
 import {OriginalGameResources} from '../.lsk-check/src/core/scene/OriginalGame.js';
 import {selectOriginalInstall} from '../.lsk-check/src/core/resource/OriginalInstall.js';
 import {ChnaWorldSession} from '../.lsk-check/src/core/scene/ChnaWorldSession.js';
@@ -20,7 +21,10 @@ import {markInitialOccupancy} from '../.lsk-check/src/core/scene/SceneGraphics.j
 import {probeOriginalField,scanOriginalFieldContact,originalContactSlot} from '../.lsk-check/src/core/scene/OriginalFieldContact.js';
 import {readSceneTriggers,firstRegionCell,containsTile} from '../.lsk-check/src/core/scene/SceneTriggers.js';
 
-let b=res.restoreCheckpoint(fs.readFileSync(process.argv[3],'utf8'));
+const seedText=fs.readFileSync(process.argv[3],'utf8');
+let b=res.restoreCheckpoint(seedText);
+const currentRestore=process.argv.includes('--current-restore-305'),checkpoints=[];
+let restoreOwner;
 const moves=[],scripts=[],battles=[],initial=b.frameCount,output=process.argv[4];
 const stage=process.argv.find(a=>a.startsWith('--stage='))?.slice(8)??'accept';
 assert(['accept','road','hunt','return','radio'].includes(stage));
@@ -28,7 +32,9 @@ assert(b.committedScript.flags.includes(506));assert(b.checkpointAvailable);
 if(stage==='accept'){assert.equal(b.committedWorld.entryId,202);assert.equal(initial,2068);assert(!b.committedScript.flags.includes(511));}
 let phase='start';
 const delta=[[4,-1,0],[6,1,0],[0,0,-1],[2,0,1]];
-function current(){const w=b.committedWorld,e=w.world.entry(w.entryId),g=markInitialOccupancy(res.loadMap(e).grid,e);return {w,e,g,p:offsetToTile(g,w.leader.offset)};}
+let snapshot;
+function invalidate(){snapshot=undefined;}
+function current(){if(currentRestore&&snapshot)return snapshot;const w=b.committedWorld,e=w.world.entry(w.entryId),g=markInitialOccupancy(res.loadMap(e).grid,e);return snapshot={w,e,g,p:offsetToTile(g,w.leader.offset)};}
 function point(){const {w,p}=current();return {scene:w.entryId,p,frame:b.frameCount,phase:b.phase};}
 function party(){const q=b.committedWorld.chnaParty;return q.slots.filter((a,i)=>i===4||i<q.count).map(a=>({id:a.id,hp:a.hp,maxHp:a.maxHp,level:a.level}));}
 function state(){return {point:point(),flags:b.committedScript.flags,records:b.committedScript.recordIds,variables:b.committedScript.variables,inventory:b.committedScript.inventory,money:b.committedScript.money,party:party(),elapsed:b.committedWorld.globals.elapsedTime};}
@@ -53,20 +59,33 @@ function settle(){
  }
  const result=combat.result();
  battles.push({encounter:req.encounterId,outcome:result.outcome,actions:result.actions,ticks:combat.snapshot.ticks,reward:result.reward});
- log('battle',battles.at(-1));b.resumeBattle();
+ log('battle',battles.at(-1));
+ if(currentRestore){
+  assert.equal(result.outcome,2,'Natural route requires victory');assert(!restoreOwner,'Previous victory not confirmed');
+  restoreOwner={encounter:req.encounterId,scene:req.sceneId,evacuatedSlots:combat.battleEntryGeometry?.evacuated.map(a=>a.slot)??[],waits:0,battle:battles.at(-1)};
+ }
+ b.resumeBattle(false,false,false,currentRestore);
 }
 function drain(choice=0){
  const kinds={};
  for(let i=0;b.phase==='script'&&i<10000;i++){
    const ev=b.event;assert(ev);kinds[ev.kind]=(kinds[ev.kind]??0)+1;
    if(ev.kind==='battle')settle();
-   else b.advance(ev.kind==='choice'?choice:undefined);
+   else {
+     if(currentRestore&&ev.kind==='wait'&&ev.resultMapRestored){
+       assert(restoreOwner,'Restore without victory owner');assert(!b.checkpointAvailable);
+       restoreOwner.waits++;restoreOwner.returnInfo=returnAvailability(b,restoreOwner.evacuatedSlots);
+     }
+     b.advance(ev.kind==='choice'?choice:undefined);
+   }
  }
- assert.equal(b.phase,'field',b.reason??'script budget');return kinds;
+ assert.equal(b.phase,'field',b.reason??'script budget');
+ if(restoreOwner){restoreOwner.battle.currentRestore=restoredEvidence(b,restoreOwner);log('formal restore',restoreOwner.battle.currentRestore);restoreOwner=undefined;}
+ return kinds;
 }
 function input(d){
  const before=point(),n=b.completedScripts.length;
- b.tick(d);const kinds=drain(),after=point(),done=b.completedScripts.slice(n);
+ b.tick(d);invalidate();const kinds=drain(),after=point(),done=b.completedScripts.slice(n);
  moves.push({d,before,after,kinds,done});scripts.push(...done);
  if(Object.keys(kinds).length||before.scene!==after.scene)log('input',{d,before,after,kinds,done,flags:b.committedScript.flags.slice(-15)});
  return after;
@@ -75,6 +94,7 @@ function stable(){for(let i=0;!b.checkpointAvailable&&i<100;i++)input(undefined)
 function save(label){
  stable();const text=b.exportCheckpoint();assert.equal(res.restoreCheckpoint(text).exportCheckpoint(),text);
  fs.writeFileSync(output+'.'+label+'.checkpoint',text);
+ if(currentRestore)checkpoints.push({label,sha256:sha256(text),...state()});
  log('checkpoint',{label,...state()});
 }
 function bfs(goal,optional=false){
@@ -118,7 +138,7 @@ function talkTo(id,choice=0){
     // target before sending the actual click. No direct script request.
     for(let yy=Math.max(0,y);yy<Math.min(200,y+size.height);yy+=3)for(let xx=Math.max(0,x);xx<Math.min(320,x+size.width);xx+=3){
       const q=b.pointerTarget(xx,yy);
-      if(q?.slot===a.slot){const before=point(),n0=b.completedScripts.length;b.interact(xx,yy);const kinds=drain(choice),done=b.completedScripts.slice(n0);scripts.push(...done);log('talk',{id,slot:a.slot,x:xx,y:yy,before,after:point(),kinds,done});return;}
+      if(q?.slot===a.slot){const before=point(),n0=b.completedScripts.length;b.interact(xx,yy);invalidate();const kinds=drain(choice),done=b.completedScripts.slice(n0);scripts.push(...done);log('talk',{id,slot:a.slot,x:xx,y:yy,before,after:point(),kinds,done});return;}
     }
   }
   const dirs=bfs(q=>Math.abs(q.x-a.p.x)<=3&&Math.abs(q.y-a.p.y)<=3);
@@ -155,7 +175,7 @@ function hunt(){
  return {count,captures};
 }
 function report(error){
- const result={batch:160,scope:'Natural continuation from actually replayed Batch156 checkpoint; legal field input, normal pointer interactions, actual battle and script events. No injected flags or actor data.',phase,error,traceTail:b.trace.slice(-12),initial,final:state(),steps:moves.length,completed:scripts.length,battles,scripts};
+ const result={batch:160,scope:currentRestore?'Natural continuation from a current-policy checkpoint identified by seedSha256; legal field input, normal pointer interactions, actual battle and script events. No injected flags or actor data.':'Natural continuation from actually replayed Batch156 checkpoint; legal field input, normal pointer interactions, actual battle and script events. No injected flags or actor data.',phase,error,traceTail:b.trace.slice(-12),initial,final:state(),steps:moves.length,completed:scripts.length,battles,scripts,...(currentRestore?{currentPolicy:305,seedSha256:sha256(seedText),checkpoints}: {})};
  fs.writeFileSync(output,JSON.stringify(result,null,2)+'\n');log('result', {...result,scripts:undefined});
 }
 try{

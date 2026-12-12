@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {probeOriginalField,scanOriginalFieldContact,originalContactSlot} from '../src/core/scene/OriginalFieldContact.js';
+import {probeOriginalField,scanOriginalFieldContact,originalContactSlot,increasingResidentOverlap} from '../src/core/scene/OriginalFieldContact.js';
 import type {TileGrid} from '../src/core/graphics/MapGraphics.js';
 import type {EntityRecord,EntitySection} from '../src/core/scene/EntityRecords.js';
 const grid=():TileGrid=>({width:10,height:10,dataOffset:20,cells:new Uint32Array(100)});
@@ -38,5 +38,12 @@ describe('Original live field contact scan',()=>{
   expect(originalContactSlot(g,e,pos(4,4),i=>e.records[i].field18)).toBe(7);
   expect(originalContactSlot(g,e,pos(4,4),()=>0)).toBe(8);
   expect(originalContactSlot(g,e,pos(5,4),()=>0)).toBe(undefined);
+ });
+ it('optional resident avoidance blocks increasing footprint overlap but permits leaving it',()=>{
+  const g=grid(),record=(id:number,type:number):EntityRecord=>({field00:id,field02:0,signed04:0,signed05:0,field06:257,field08:type,field09:0,field10:0,field11:0,field12:0,field14:0,field16:0,field18:0,field20:0});
+  const e:EntitySection={prefixValues:[...Array(5).fill(pos(3,3)),pos(5,3),pos(6,3)],records:[...Array.from({length:5},()=>record(2,0)),record(3,0),record(4,12)],nextOffset:0};
+  expect(increasingResidentOverlap(g,e,{offset:pos(3,3),width:2,height:1},4,3)).toBe(5);
+  expect(increasingResidentOverlap(g,e,{offset:pos(4,3),width:2,height:1},3,3)).toBe(undefined);
+  expect(increasingResidentOverlap(g,e,{offset:pos(5,3),width:1,height:1},6,3)).toBe(undefined);
  });
 });

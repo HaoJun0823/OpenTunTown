@@ -1,0 +1,121 @@
+{
+  "batch": 310,
+  "playerBuild": 307,
+  "seedSha256": "6d965fcc02203a2f2b2c76b8abc371794e0e1a266ffaee0424a9d1ba1119f557",
+  "forkSeedSha256": "8a7713e9e76445b4445798223002afb9dc2278e42ee69ac2023f670307f7d429",
+  "stages": [
+    {
+      "stage": "materials",
+      "phase": "quest-accepted",
+      "seedSha256": "6d965fcc02203a2f2b2c76b8abc371794e0e1a266ffaee0424a9d1ba1119f557",
+      "reportSha256": "216113322b11890051a4fd01223e5a5c6b85ec69b785fdfac1bb5f5da41dae6a",
+      "checkpointCount": 7,
+      "steps": 110,
+      "completed": 25,
+      "battles": []
+    },
+    {
+      "stage": "capture",
+      "phase": "captured",
+      "seedSha256": "7a2056f423936b19a0e99e4c8b90392db7f015a379bd32a05ca61c0af9e2657b",
+      "reportSha256": "caee3ca01917075fa7fef200b968910cc02f76bb9bcef472f3a1e3df277e93f5",
+      "checkpointCount": 2,
+      "steps": 63,
+      "completed": 25,
+      "battles": []
+    },
+    {
+      "stage": "reward",
+      "phase": "rewarded",
+      "seedSha256": "0a51635a39b91ea837d8367c147b1aca1669aedd9aa1d67da04cb093a87c464c",
+      "reportSha256": "a2be2e3061610b8a1f8422f6e94a500dc6f936cca86b92dc12feb61bb9b07ead",
+      "checkpointCount": 4,
+      "steps": 86,
+      "completed": 25,
+      "battles": []
+    },
+    {
+      "stage": "guess",
+      "phase": "guessed",
+      "seedSha256": "97885fecaf3948ce196ba8528fde27dc617a4f44e8c628eaadfa317f7e8d00fe",
+      "reportSha256": "c6adba07f0940074499d26c844ad32c4b387956c7e0572e889a7d63068ad3128",
+      "checkpointCount": 6,
+      "steps": 136,
+      "completed": 34,
+      "battles": []
+    },
+    {
+      "stage": "combine",
+      "phase": "combined",
+      "seedSha256": "697fe7741a2571c7db5a09a39489e4444459fa42a4ecacc2960605530085d09e",
+      "reportSha256": "4e3aeedc87b4e4af0d68c91dface36a5f407571efcfc7619b068f151d7e4be79",
+      "checkpointCount": 1,
+      "steps": 0,
+      "completed": 0,
+      "battles": []
+    },
+    {
+      "stage": "rematch",
+      "phase": "dogs-victory",
+      "seedSha256": "fb574c0d7100f96d24e542561749d6705e9128e64b7063f2b132549e655fc76e",
+      "reportSha256": "63bf0b1f0cea19e72c86d2a6fb679c09009a44fdea15bec05da621abd89b2587",
+      "checkpointCount": 4,
+      "steps": 35,
+      "completed": 3,
+      "battles": [
+        {
+          "encounter": 5,
+          "outcome": 2,
+          "ticks": 1301,
+          "actions": 22,
+          "currentRestore": {
+            "result": {
+              "kind": "applied",
+              "scene": 341,
+              "encounter": 5,
+              "returnCandidate": "applied"
+            },
+            "waits": 1,
+            "returnInfo": {
+              "evacuatedSlots": [
+                24
+              ],
+              "hasPreview": true,
+              "stages": 35,
+              "frames": 35,
+              "hasRestoration": true
+            },
+            "sweeps": 20,
+            "rngBefore": 6684,
+            "rngAfter": 6684,
+            "visited": 0,
+            "dispatched": 0,
+            "moves": 0,
+            "draws": 0,
+            "sounds": 0
+          }
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "stage": "combine/combined",
+      "filename": "combine.json.combined.checkpoint",
+      "scene": 353,
+      "frame": 6938,
+      "money": 581,
+      "rng": 6360,
+      "checkpointSha256": "fb574c0d7100f96d24e542561749d6705e9128e64b7063f2b132549e655fc76e"
+    },
+    {
+      "stage": "rematch/dogs-victory",
+      "filename": "rematch.json.dogs-victory.checkpoint",
+      "scene": 341,
+      "frame": 6970,
+      "money": 621,
+      "rng": 6684,
+      "checkpointSha256": "e691a36f0b9166c307ac225ba406ff736b33e1afb70bf1c2e1727386966fb20f"
+    }
+  ]
+}

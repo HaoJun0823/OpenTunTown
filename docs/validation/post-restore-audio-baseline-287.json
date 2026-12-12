@@ -1,0 +1,40 @@
+{
+  "scope": "Independent Batch286 service with the same genuine ORC16 diagnostic wait and injected original GF requests",
+  "baselineRejected": true,
+  "firstRejectedTick": 2,
+  "zeroCues": true,
+  "gfEvents": [
+    {
+      "tick": 2,
+      "at": 107224,
+      "opcode": 249,
+      "sound": {
+        "kind": "play",
+        "id": 140,
+        "parameter": 1
+      },
+      "pcmBytes": 10916
+    },
+    {
+      "tick": 7,
+      "at": 107270,
+      "opcode": 249,
+      "sound": {
+        "kind": "play",
+        "id": 138,
+        "parameter": 1
+      },
+      "pcmBytes": 5316
+    },
+    {
+      "tick": 7,
+      "at": 107270,
+      "opcode": 248,
+      "sound": {
+        "kind": "stop",
+        "id": 140
+      },
+      "pcmBytes": 10916
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "scope": "Native branch byte contracts and host nominal cadence. No DOS execution, real-time measurement or full dialogue semantics.",
+  "fingerprint": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+  "ranges": [
+    {
+      "start": "2e286",
+      "endExclusive": "2e2c0",
+      "sha256": "551531b11db37e37bc721aad7a884c340b09be67f1a1644727899d134063f430"
+    },
+    {
+      "start": "2e46a",
+      "endExclusive": "2e4ed",
+      "sha256": "e754e37a3101dee9bf5ee152a3bac58eacdae8619913f60bc117ee04639ce5f8"
+    },
+    {
+      "start": "2e748",
+      "endExclusive": "2e826",
+      "sha256": "60adf8833e5ea3996133b12fa1ca88a345f4d911c9285b7521a77cbd7c9e4f44"
+    }
+  ],
+  "explicitOverrideBypassesInputAcceleration": true,
+  "skipPauseBypassesFinalConfirmation": true,
+  "nominalHostTickMs": 60,
+  "nominalUnitsPer500ms": 512,
+  "cases": [
+    {
+      "timer": 1,
+      "cadence": 1,
+      "totalTicks": 2,
+      "finalVisible": 4
+    },
+    {
+      "timer": 60,
+      "cadence": 1,
+      "totalTicks": 2,
+      "finalVisible": 4
+    },
+    {
+      "timer": 61,
+      "cadence": 1,
+      "totalTicks": 2,
+      "finalVisible": 4
+    },
+    {
+      "timer": 62,
+      "cadence": 2,
+      "totalTicks": 4,
+      "finalVisible": 4
+    },
+    {
+      "timer": 120,
+      "cadence": 2,
+      "totalTicks": 4,
+      "finalVisible": 4
+    },
+    {
+      "timer": 123,
+      "cadence": 3,
+      "totalTicks": 6,
+      "finalVisible": 4
+    },
+    {
+      "timer": 65535,
+      "cadence": 1067,
+      "totalTicks": 2134,
+      "finalVisible": 4
+    }
+  ],
+  "ordinaryFirstConfirmReveals": true,
+  "fastRevealNoRewind": true
+}

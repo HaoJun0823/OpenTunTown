@@ -55,3 +55,24 @@ export function originalContactSlot(grid:TileGrid,entities:EntitySection,cell:nu
  }
  return undefined;
 }
+
+/** Optional modern accessibility/comfort rule. Native bit25 remains
+ * soft when control bit3 is clear. Block a new/increasing overlap
+ * with an ordinary live resident, while allowing escape from an
+ * existing overlap. Ignore party followers, markers, scenery and
+ * script-owned placement. No map bits are written. */
+export function increasingResidentOverlap(grid:TileGrid,entities:EntitySection,lead:{offset:number;width:number;height:number},x:number,y:number){
+ const from=offsetToTile(grid,lead.offset);
+ const area=(ax:number,ay:number,bx:number,by:number,bw:number,bh:number)=>
+  Math.max(0,Math.min(ax+lead.width,bx+bw)-Math.max(ax,bx))*Math.max(0,Math.min(ay+lead.height,by+bh)-Math.max(ay,by));
+ for(const [slot,r] of entities.records.entries()){
+  if(slot<5||!r.field00||![0,1,2].includes(r.field08)||!r.field06)continue;
+  const w=r.field06>>>8,h=r.field06&255;
+  if(!w||!h)continue;
+  const delta=entities.prefixValues[slot]-grid.dataOffset;
+  if(!Number.isSafeInteger(delta)||delta<0||delta>=grid.cells.length*4||delta%4)continue;
+  const p=offsetToTile(grid,entities.prefixValues[slot]);
+  if(area(x,y,p.x,p.y,w,h)>area(from.x,from.y,p.x,p.y,w,h))return slot;
+ }
+ return undefined;
+}

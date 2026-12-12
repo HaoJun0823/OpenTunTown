@@ -1,0 +1,98 @@
+{
+  "toolkitVersion": "1.0",
+  "baselineBatch": 323,
+  "playerBuild": 314,
+  "planStages": 269,
+  "baselineSeedSha256": "523d52866b829fb957ab3f9fe2196aee9c8d4e42cfcdf5a9c8205893ced3db8f",
+  "productionUnchanged": true,
+  "actualPilot": {
+    "firstExit": 4,
+    "firstAccepted": 3,
+    "resumeExit": 4,
+    "totalAccepted": 9,
+    "lastStage": "natural-186-09",
+    "scene": 202,
+    "frame": 28350,
+    "records": [
+      107
+    ],
+    "gates": {
+      "core-build": "PASS",
+      "core-tests": "PASS",
+      "player-build": "PASS",
+      "typecheck": "BLOCKED",
+      "vitest": "BLOCKED",
+      "vite-build": "BLOCKED",
+      "resume-seed": "PASS",
+      "browser-start": "SKIPPED"
+    }
+  },
+  "battleAdapterProbe": {
+    "scope": "Actual earlier pre-ORC45 seed and disposable single-stage plan selection, not advancement of the new campaign",
+    "encounter": 45,
+    "outcome": 2,
+    "actions": 1,
+    "ticks": 55,
+    "restoreReceipt": [
+      {
+        "encounter": 45,
+        "receipt": {
+          "kind": "applied",
+          "scene": 344,
+          "encounter": 45
+        },
+        "after": {
+          "frame": 26707,
+          "phase": "script",
+          "event": {
+            "kind": "wait"
+          },
+          "reason": null
+        }
+      }
+    ],
+    "checkpointValidationExit": 0
+  },
+  "browser": {
+    "scope": "Actual file UI; same-state visual stability, save/load and normal field clock; no DOS pixel oracle",
+    "checks": {
+      "original_title": true,
+      "paused_stable": true,
+      "roundtrip": true,
+      "normal_clock": true,
+      "resumed_roundtrip": true,
+      "mobile_layout": true
+    },
+    "pageErrors": [],
+    "networkRequests": [],
+    "documentMode": "inline",
+    "build": "314",
+    "titleRgba": "164b5c241d6e2358ff9ee04c072636f1994eb91e54ef525bbf93d1b85ec63362",
+    "frames": [
+      27836,
+      27845
+    ],
+    "status": "PASS"
+  },
+  "fileUrlPilot": {
+    "exit": 1,
+    "reason": "Chromium sandbox policy net::ERR_BLOCKED_BY_ADMINISTRATOR; explicit inline host used for successful pilot"
+  },
+  "intentionalTimeout": {
+    "exit": 1,
+    "classification": "TIMEOUT",
+    "stage": "natural-186-10",
+    "acceptedPrefixPreserved": true,
+    "feedbackInputHashMatches": true,
+    "feedbackSize": 197830,
+    "notEngineDefect": true
+  },
+  "tamperedAcceptedHashRejected": true,
+  "limits": [
+    "Remaining 260 stages not run by this toolkit in this session.",
+    "No new-game complete campaign run or full browser combat run.",
+    "Standard locked Vite/Vitest/Pixi dependencies unavailable here.",
+    "Windows launcher not executed in this Linux environment.",
+    "No DOS parity claim."
+  ]
+}

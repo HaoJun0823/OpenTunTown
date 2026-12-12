@@ -1,0 +1,1592 @@
+{
+  "batch": 319,
+  "scope": "Frozen real production command receipts, original CHNA/LE windows, path-plan and actual movement comparisons; not DOS differential",
+  "exeSha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+  "windows": [
+    {
+      "address": 129044,
+      "end": 129073,
+      "sha256": "b75fe0909991469863e76cd704b210261e58d5724178e396c7ef2441f5194035"
+    },
+    {
+      "address": 117705,
+      "end": 117721,
+      "sha256": "6bc7bff80e1e26d4bc4377f781031dcd4898d0655f2d7b1e05d1eb7a3a6afb14"
+    },
+    {
+      "address": 127767,
+      "end": 127787,
+      "sha256": "4ebeb22617fc7a370107ebab8dc9c7680e5ad6cc9d789867a590d68481160af7"
+    }
+  ],
+  "graph": {
+    "scene": 518,
+    "reference": 438,
+    "chapter": 4,
+    "start": 10646,
+    "nodes": 1373,
+    "commands": [
+      {
+        "chapter": 11,
+        "offset": 12597,
+        "opcode": 31,
+        "operands": [
+          25,
+          21332,
+          13123
+        ]
+      },
+      {
+        "chapter": 11,
+        "offset": 12607,
+        "opcode": 72,
+        "operands": []
+      },
+      {
+        "chapter": 11,
+        "offset": 17607,
+        "opcode": 31,
+        "operands": [
+          29,
+          21332,
+          19353
+        ]
+      },
+      {
+        "chapter": 11,
+        "offset": 18169,
+        "opcode": 21,
+        "operands": [
+          32768,
+          32776,
+          392,
+          0
+        ]
+      },
+      {
+        "chapter": 11,
+        "offset": 18179,
+        "opcode": 7,
+        "operands": [
+          20
+        ]
+      },
+      {
+        "chapter": 11,
+        "offset": 18183,
+        "opcode": 82,
+        "operands": [
+          392,
+          45436,
+          0
+        ]
+      },
+      {
+        "chapter": 11,
+        "offset": 18191,
+        "opcode": 83,
+        "operands": [
+          392
+        ]
+      },
+      {
+        "chapter": 11,
+        "offset": 18207,
+        "opcode": 28,
+        "operands": [
+          392,
+          33320
+        ]
+      },
+      {
+        "chapter": 11,
+        "offset": 18271,
+        "opcode": 28,
+        "operands": [
+          392,
+          549
+        ]
+      },
+      {
+        "chapter": 11,
+        "offset": 18283,
+        "opcode": 82,
+        "operands": [
+          392,
+          45276,
+          0
+        ]
+      },
+      {
+        "chapter": 11,
+        "offset": 18299,
+        "opcode": 83,
+        "operands": [
+          392
+        ]
+      },
+      {
+        "chapter": 11,
+        "offset": 18327,
+        "opcode": 72,
+        "operands": []
+      },
+      {
+        "chapter": 11,
+        "offset": 28344,
+        "opcode": 21,
+        "operands": [
+          188,
+          32776,
+          392,
+          3
+        ]
+      }
+    ]
+  },
+  "mapCommands": 66,
+  "mapEventCounts": {
+    "frame": 84,
+    "type": 1,
+    "path-search": 2,
+    "move": 79,
+    "place": 1
+  },
+  "paths": [
+    {
+      "start": 45592,
+      "target": 45436,
+      "position": 45436,
+      "commands": 29,
+      "slot": 0,
+      "moves": 39,
+      "plannedEqualsActual": true,
+      "offsets": [
+        45588,
+        45584,
+        45580,
+        45576,
+        45572,
+        45568,
+        45564,
+        45560,
+        45556,
+        45552,
+        45548,
+        45544,
+        45540,
+        45536,
+        45532,
+        45528,
+        45524,
+        45520,
+        45516,
+        45512,
+        45508,
+        45504,
+        45500,
+        45496,
+        45492,
+        45488,
+        45484,
+        45480,
+        45476,
+        45472,
+        45468,
+        45464,
+        45460,
+        45456,
+        45452,
+        45448,
+        45444,
+        45440,
+        45436
+      ]
+    },
+    {
+      "start": 45436,
+      "target": 45276,
+      "position": 45276,
+      "commands": 32,
+      "slot": 0,
+      "moves": 40,
+      "plannedEqualsActual": true,
+      "offsets": [
+        45432,
+        45428,
+        45424,
+        45420,
+        45416,
+        45412,
+        45408,
+        45404,
+        45400,
+        45396,
+        45392,
+        45388,
+        45384,
+        45380,
+        45376,
+        45372,
+        45368,
+        45364,
+        45360,
+        45356,
+        45352,
+        45348,
+        45344,
+        45340,
+        45336,
+        45332,
+        45328,
+        45324,
+        45320,
+        45316,
+        45312,
+        45308,
+        45304,
+        45300,
+        45296,
+        45292,
+        45288,
+        45284,
+        45280,
+        45276
+      ]
+    }
+  ],
+  "sharedPoolSlot": 0,
+  "sharedPoolInterleavings": [
+    {
+      "beforeCommand": 34,
+      "slot": 1,
+      "busyBefore": false,
+      "busyAfter": true,
+      "cursorBefore": 34,
+      "cursorAfter": 0
+    },
+    {
+      "beforeCommand": 35,
+      "slot": 1,
+      "busyBefore": true,
+      "busyAfter": true,
+      "cursorBefore": 0,
+      "cursorAfter": 1
+    },
+    {
+      "beforeCommand": 36,
+      "slot": 1,
+      "busyBefore": true,
+      "busyAfter": true,
+      "cursorBefore": 1,
+      "cursorAfter": 2
+    },
+    {
+      "beforeCommand": 37,
+      "slot": 1,
+      "busyBefore": true,
+      "busyAfter": true,
+      "cursorBefore": 2,
+      "cursorAfter": 3
+    },
+    {
+      "beforeCommand": 38,
+      "slot": 1,
+      "busyBefore": true,
+      "busyAfter": true,
+      "cursorBefore": 3,
+      "cursorAfter": 4
+    },
+    {
+      "beforeCommand": 39,
+      "slot": 1,
+      "busyBefore": true,
+      "busyAfter": true,
+      "cursorBefore": 4,
+      "cursorAfter": 5
+    },
+    {
+      "beforeCommand": 40,
+      "slot": 1,
+      "busyBefore": true,
+      "busyAfter": true,
+      "cursorBefore": 5,
+      "cursorAfter": 6
+    },
+    {
+      "beforeCommand": 41,
+      "slot": 1,
+      "busyBefore": true,
+      "busyAfter": true,
+      "cursorBefore": 6,
+      "cursorAfter": 7
+    },
+    {
+      "beforeCommand": 42,
+      "slot": 1,
+      "busyBefore": true,
+      "busyAfter": true,
+      "cursorBefore": 7,
+      "cursorAfter": 8
+    },
+    {
+      "beforeCommand": 43,
+      "slot": 1,
+      "busyBefore": true,
+      "busyAfter": true,
+      "cursorBefore": 8,
+      "cursorAfter": 9
+    },
+    {
+      "beforeCommand": 44,
+      "slot": 1,
+      "busyBefore": true,
+      "busyAfter": true,
+      "cursorBefore": 9,
+      "cursorAfter": 10
+    },
+    {
+      "beforeCommand": 45,
+      "slot": 1,
+      "busyBefore": true,
+      "busyAfter": true,
+      "cursorBefore": 10,
+      "cursorAfter": 11
+    },
+    {
+      "beforeCommand": 46,
+      "slot": 1,
+      "busyBefore": true,
+      "busyAfter": false,
+      "cursorBefore": 11,
+      "cursorAfter": 20
+    }
+  ],
+  "otherPaths": [
+    {
+      "kind": "battle-result-path",
+      "opcode": 82,
+      "slot": 26,
+      "id": 714,
+      "from": 45356,
+      "to": 45356,
+      "target": 45276,
+      "pathSlot": 1
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45356,
+      "to": 45352,
+      "target": 45276,
+      "pathSlot": 1
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45352,
+      "to": 45348,
+      "target": 45276,
+      "pathSlot": 1
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45348,
+      "to": 45344,
+      "target": 45276,
+      "pathSlot": 1
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45344,
+      "to": 45340,
+      "target": 45276,
+      "pathSlot": 1
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45340,
+      "to": 45336,
+      "target": 45276,
+      "pathSlot": 1
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45336,
+      "to": 45332,
+      "target": 45276,
+      "pathSlot": 1
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45332,
+      "to": 45328,
+      "target": 45276,
+      "pathSlot": 1
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45328,
+      "to": 45324,
+      "target": 45276,
+      "pathSlot": 1
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45324,
+      "to": 45320,
+      "target": 45276,
+      "pathSlot": 1
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45320,
+      "to": 45316,
+      "target": 45276,
+      "pathSlot": 1
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45316,
+      "to": 45312,
+      "target": 45276,
+      "pathSlot": 1
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45312,
+      "to": 45276,
+      "target": 45276
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45276,
+      "to": 45276,
+      "target": 45276
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45276,
+      "to": 45276,
+      "target": 45276
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45276,
+      "to": 45276,
+      "target": 45276
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45276,
+      "to": 45276,
+      "target": 45276
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45276,
+      "to": 45276,
+      "target": 45276
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45276,
+      "to": 45276,
+      "target": 45276
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45276,
+      "to": 45276,
+      "target": 45276
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45276,
+      "to": 45276,
+      "target": 45276
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45276,
+      "to": 45276,
+      "target": 45276
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45276,
+      "to": 45276,
+      "target": 45276
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45276,
+      "to": 45276,
+      "target": 45276
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45276,
+      "to": 45276,
+      "target": 45276
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45276,
+      "to": 45276,
+      "target": 45276
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45276,
+      "to": 45276,
+      "target": 45276
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45276,
+      "to": 45276,
+      "target": 45276
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45276,
+      "to": 45276,
+      "target": 45276
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45276,
+      "to": 45276,
+      "target": 45276
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45276,
+      "to": 45276,
+      "target": 45276
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45276,
+      "to": 45276,
+      "target": 45276
+    },
+    {
+      "kind": "battle-result-path",
+      "opcode": 83,
+      "slot": 26,
+      "id": 714,
+      "from": 45276,
+      "to": 45276,
+      "target": 45276
+    }
+  ],
+  "poolReleased": true,
+  "packedTypePreserved": true,
+  "numericPreserved": true,
+  "draws": {
+    "count": 62,
+    "uniqueRgba": 47,
+    "delay": 20,
+    "partial": 0
+  },
+  "delayReset": 25,
+  "finalBusy": [
+    {
+      "pathSlot": 0,
+      "cursor": 0,
+      "owners": [
+        {
+          "slot": 0,
+          "id": 552
+        }
+      ]
+    },
+    {
+      "pathSlot": 1,
+      "cursor": 0,
+      "owners": [
+        {
+          "slot": 1,
+          "id": 559
+        }
+      ]
+    }
+  ],
+  "direction": {
+    "id": 714,
+    "from": 6,
+    "to": 4
+  },
+  "restoreJournals": [
+    {
+      "encounter": 25,
+      "scene": 518,
+      "rows": [
+        {
+          "tick": 1,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 57,
+                "y": 10,
+                "targetX": 57,
+                "targetY": 10,
+                "frame": 1
+              }
+            }
+          ],
+          "rngBefore": 6452,
+          "rngAfter": 6452
+        },
+        {
+          "tick": 2,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 57,
+                "y": 10,
+                "targetX": 57,
+                "targetY": 10,
+                "frame": 2
+              }
+            }
+          ],
+          "rngBefore": 6452,
+          "rngAfter": 6452
+        },
+        {
+          "tick": 3,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 57,
+                "y": 10,
+                "targetX": 57,
+                "targetY": 10,
+                "frame": 3
+              }
+            }
+          ],
+          "rngBefore": 6452,
+          "rngAfter": 6452
+        },
+        {
+          "tick": 4,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 57,
+                "y": 10,
+                "targetX": 57,
+                "targetY": 10,
+                "frame": 4
+              }
+            }
+          ],
+          "rngBefore": 6452,
+          "rngAfter": 6452
+        },
+        {
+          "tick": 5,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 57,
+                "y": 10,
+                "targetX": 57,
+                "targetY": 10,
+                "frame": 5
+              }
+            }
+          ],
+          "rngBefore": 6452,
+          "rngAfter": 6452
+        },
+        {
+          "tick": 6,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 57,
+                "y": 10,
+                "targetX": 57,
+                "targetY": 10,
+                "frame": 6
+              }
+            }
+          ],
+          "rngBefore": 6452,
+          "rngAfter": 6452
+        },
+        {
+          "tick": 7,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 57,
+                "y": 10,
+                "targetX": 57,
+                "targetY": 10,
+                "frame": 7
+              }
+            }
+          ],
+          "rngBefore": 6452,
+          "rngAfter": 6452
+        },
+        {
+          "tick": 8,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 57,
+                "y": 10,
+                "targetX": 57,
+                "targetY": 10,
+                "frame": 8
+              }
+            }
+          ],
+          "rngBefore": 6452,
+          "rngAfter": 6452
+        },
+        {
+          "tick": 9,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 57,
+                "y": 10,
+                "targetX": 57,
+                "targetY": 10,
+                "frame": 9
+              }
+            }
+          ],
+          "rngBefore": 6452,
+          "rngAfter": 6452
+        },
+        {
+          "tick": 10,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 57,
+                "y": 10,
+                "targetX": 57,
+                "targetY": 10,
+                "frame": 10
+              }
+            }
+          ],
+          "rngBefore": 6452,
+          "rngAfter": 6452
+        },
+        {
+          "tick": 11,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 57,
+                "y": 10,
+                "targetX": 57,
+                "targetY": 10,
+                "frame": 11
+              }
+            }
+          ],
+          "rngBefore": 6452,
+          "rngAfter": 6452
+        },
+        {
+          "tick": 12,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 57,
+                "y": 10,
+                "targetX": 57,
+                "targetY": 10,
+                "frame": 12
+              }
+            }
+          ],
+          "rngBefore": 6452,
+          "rngAfter": 6452
+        },
+        {
+          "tick": 13,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 57,
+                "y": 10,
+                "targetX": 57,
+                "targetY": 10,
+                "frame": 13
+              }
+            }
+          ],
+          "rngBefore": 6452,
+          "rngAfter": 6452
+        },
+        {
+          "tick": 14,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 57,
+                "y": 10,
+                "targetX": 57,
+                "targetY": 10,
+                "frame": 14
+              }
+            }
+          ],
+          "rngBefore": 6452,
+          "rngAfter": 6452
+        },
+        {
+          "tick": 15,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 57,
+                "y": 10,
+                "targetX": 57,
+                "targetY": 10,
+                "frame": 15
+              }
+            }
+          ],
+          "rngBefore": 6452,
+          "rngAfter": 6452
+        },
+        {
+          "tick": 16,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 57,
+                "y": 10,
+                "targetX": 57,
+                "targetY": 10,
+                "frame": 16
+              }
+            }
+          ],
+          "rngBefore": 6452,
+          "rngAfter": 6452
+        },
+        {
+          "tick": 17,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 57,
+                "y": 10,
+                "targetX": 57,
+                "targetY": 10,
+                "frame": 17
+              }
+            }
+          ],
+          "rngBefore": 6452,
+          "rngAfter": 6452
+        },
+        {
+          "tick": 18,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 57,
+                "y": 10,
+                "targetX": 57,
+                "targetY": 10,
+                "frame": 18
+              }
+            }
+          ],
+          "rngBefore": 6452,
+          "rngAfter": 6452
+        },
+        {
+          "tick": 19,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 57,
+                "y": 10,
+                "targetX": 57,
+                "targetY": 10,
+                "frame": 19
+              }
+            }
+          ],
+          "rngBefore": 6452,
+          "rngAfter": 6452
+        },
+        {
+          "tick": 20,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 57,
+                "y": 10,
+                "targetX": 57,
+                "targetY": 10,
+                "frame": 20
+              }
+            }
+          ],
+          "rngBefore": 6452,
+          "rngAfter": 6452
+        }
+      ]
+    },
+    {
+      "encounter": 29,
+      "scene": 157,
+      "rows": [
+        {
+          "tick": 1,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 150,
+                "y": 10,
+                "targetX": 150,
+                "targetY": 10,
+                "frame": 1
+              }
+            }
+          ],
+          "rngBefore": 7944,
+          "rngAfter": 7944
+        },
+        {
+          "tick": 2,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 150,
+                "y": 10,
+                "targetX": 150,
+                "targetY": 10,
+                "frame": 2
+              }
+            }
+          ],
+          "rngBefore": 7944,
+          "rngAfter": 7944
+        },
+        {
+          "tick": 3,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 150,
+                "y": 10,
+                "targetX": 150,
+                "targetY": 10,
+                "frame": 3
+              }
+            }
+          ],
+          "rngBefore": 7944,
+          "rngAfter": 7944
+        },
+        {
+          "tick": 4,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 150,
+                "y": 10,
+                "targetX": 150,
+                "targetY": 10,
+                "frame": 4
+              }
+            }
+          ],
+          "rngBefore": 7944,
+          "rngAfter": 7944
+        },
+        {
+          "tick": 5,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 150,
+                "y": 10,
+                "targetX": 150,
+                "targetY": 10,
+                "frame": 5
+              }
+            }
+          ],
+          "rngBefore": 7944,
+          "rngAfter": 7944
+        },
+        {
+          "tick": 6,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 150,
+                "y": 10,
+                "targetX": 150,
+                "targetY": 10,
+                "frame": 6
+              }
+            }
+          ],
+          "rngBefore": 7944,
+          "rngAfter": 7944
+        },
+        {
+          "tick": 7,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 150,
+                "y": 10,
+                "targetX": 150,
+                "targetY": 10,
+                "frame": 7
+              }
+            }
+          ],
+          "rngBefore": 7944,
+          "rngAfter": 7944
+        },
+        {
+          "tick": 8,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 150,
+                "y": 10,
+                "targetX": 150,
+                "targetY": 10,
+                "frame": 8
+              }
+            }
+          ],
+          "rngBefore": 7944,
+          "rngAfter": 7944
+        },
+        {
+          "tick": 9,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 150,
+                "y": 10,
+                "targetX": 150,
+                "targetY": 10,
+                "frame": 9
+              }
+            }
+          ],
+          "rngBefore": 7944,
+          "rngAfter": 7944
+        },
+        {
+          "tick": 10,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 150,
+                "y": 10,
+                "targetX": 150,
+                "targetY": 10,
+                "frame": 10
+              }
+            }
+          ],
+          "rngBefore": 7944,
+          "rngAfter": 7944
+        },
+        {
+          "tick": 11,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 150,
+                "y": 10,
+                "targetX": 150,
+                "targetY": 10,
+                "frame": 11
+              }
+            }
+          ],
+          "rngBefore": 7944,
+          "rngAfter": 7944
+        },
+        {
+          "tick": 12,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 150,
+                "y": 10,
+                "targetX": 150,
+                "targetY": 10,
+                "frame": 12
+              }
+            }
+          ],
+          "rngBefore": 7944,
+          "rngAfter": 7944
+        },
+        {
+          "tick": 13,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 150,
+                "y": 10,
+                "targetX": 150,
+                "targetY": 10,
+                "frame": 13
+              }
+            }
+          ],
+          "rngBefore": 7944,
+          "rngAfter": 7944
+        },
+        {
+          "tick": 14,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 150,
+                "y": 10,
+                "targetX": 150,
+                "targetY": 10,
+                "frame": 14
+              }
+            }
+          ],
+          "rngBefore": 7944,
+          "rngAfter": 7944
+        },
+        {
+          "tick": 15,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 150,
+                "y": 10,
+                "targetX": 150,
+                "targetY": 10,
+                "frame": 15
+              }
+            }
+          ],
+          "rngBefore": 7944,
+          "rngAfter": 7944
+        },
+        {
+          "tick": 16,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 150,
+                "y": 10,
+                "targetX": 150,
+                "targetY": 10,
+                "frame": 16
+              }
+            }
+          ],
+          "rngBefore": 7944,
+          "rngAfter": 7944
+        },
+        {
+          "tick": 17,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 150,
+                "y": 10,
+                "targetX": 150,
+                "targetY": 10,
+                "frame": 17
+              }
+            }
+          ],
+          "rngBefore": 7944,
+          "rngAfter": 7944
+        },
+        {
+          "tick": 18,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 150,
+                "y": 10,
+                "targetX": 150,
+                "targetY": 10,
+                "frame": 18
+              }
+            }
+          ],
+          "rngBefore": 7944,
+          "rngAfter": 7944
+        },
+        {
+          "tick": 19,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 150,
+                "y": 10,
+                "targetX": 150,
+                "targetY": 10,
+                "frame": 19
+              }
+            }
+          ],
+          "rngBefore": 7944,
+          "rngAfter": 7944
+        },
+        {
+          "tick": 20,
+          "visited": 0,
+          "dispatched": 0,
+          "delayed": 0,
+          "opcodes": {},
+          "events": [
+            {
+              "kind": "camera",
+              "camera": {
+                "x": 150,
+                "y": 10,
+                "targetX": 150,
+                "targetY": 10,
+                "frame": 20
+              }
+            }
+          ],
+          "rngBefore": 7944,
+          "rngAfter": 7944
+        }
+      ]
+    }
+  ],
+  "movie": {
+    "requests": 644,
+    "spans": 200,
+    "hostObserved": 643,
+    "unobserved": [
+      {
+        "archive": 16,
+        "start": 151,
+        "count": 3,
+        "requested": 153,
+        "remaining": 1,
+        "observed": false,
+        "frameBefore": 12153,
+        "frameAfter": 12153,
+        "phaseAfter": "script"
+      }
+    ]
+  },
+  "finalCheckpointSha256": "e0be77b3cccc575dcc0dab2c7798e2ee08893e978723d44ef6cc81bd3d491f7f",
+  "checkpointRoundtrip": true,
+  "heals": 16,
+  "stock": {
+    "331": 32,
+    "351": 6
+  }
+}

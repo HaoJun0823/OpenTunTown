@@ -1,0 +1,1026 @@
+{
+  "batch": 320,
+  "scope": "Frozen ordinary field host observations and actual checkpoint roundtrips, original resource scene metadata and static record commands. Receipt counts, not DOS instruction counts.",
+  "exeSha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+  "windows": [
+    {
+      "address": 131889,
+      "end": 132042,
+      "sha256": "4fde32bd7639f8db5c0f17827e3c5a9af70151d75b906da964c5e333fb1fe775"
+    }
+  ],
+  "graphs": [
+    {
+      "scene": 481,
+      "reference": 110,
+      "chapter": 1,
+      "start": 27261,
+      "nodes": 20,
+      "commands": [
+        {
+          "chapter": 1,
+          "offset": 27267,
+          "opcode": 39,
+          "operands": [
+            958
+          ]
+        }
+      ]
+    },
+    {
+      "scene": 521,
+      "reference": 710,
+      "chapter": 7,
+      "start": 15626,
+      "nodes": 136,
+      "commands": [
+        {
+          "chapter": 7,
+          "offset": 17010,
+          "opcode": 52,
+          "operands": [
+            127,
+            0,
+            3400
+          ]
+        },
+        {
+          "chapter": 7,
+          "offset": 17018,
+          "opcode": 52,
+          "operands": [
+            128,
+            0,
+            3400
+          ]
+        },
+        {
+          "chapter": 7,
+          "offset": 17026,
+          "opcode": 52,
+          "operands": [
+            0,
+            129,
+            3400
+          ]
+        }
+      ]
+    },
+    {
+      "scene": 421,
+      "reference": 711,
+      "chapter": 7,
+      "start": 17730,
+      "nodes": 119,
+      "commands": [
+        {
+          "chapter": 7,
+          "offset": 18824,
+          "opcode": 52,
+          "operands": [
+            129,
+            0,
+            3400
+          ]
+        },
+        {
+          "chapter": 7,
+          "offset": 18832,
+          "opcode": 52,
+          "operands": [
+            0,
+            96,
+            3400
+          ]
+        }
+      ]
+    }
+  ],
+  "recordTransitions": [
+    {
+      "point": {
+        "scene": 521,
+        "p": {
+          "x": 98,
+          "y": 26
+        },
+        "frame": 13834,
+        "phase": "field"
+      },
+      "before": [
+        127,
+        128
+      ],
+      "after": [
+        129
+      ],
+      "done": [
+        {
+          "scene": 521,
+          "reference": 710,
+          "cause": "interaction"
+        }
+      ]
+    },
+    {
+      "point": {
+        "scene": 421,
+        "p": {
+          "x": 116,
+          "y": 20
+        },
+        "frame": 14127,
+        "phase": "field"
+      },
+      "before": [
+        129
+      ],
+      "after": [
+        96
+      ],
+      "done": [
+        {
+          "scene": 421,
+          "reference": 711,
+          "cause": "interaction"
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "scene-load",
+      "from": 156,
+      "to": 481,
+      "raw": 962,
+      "mode": "ordinary",
+      "sourceHeader": 266174,
+      "destinationHeader": 265310,
+      "sceneChapter": 1,
+      "spawn": 5356,
+      "direction": 4,
+      "hiddenLead": false,
+      "hiddenFollowers": false,
+      "exitPresentation": true,
+      "packedTargets": 1,
+      "releasedPaths": 3,
+      "music": "replace",
+      "musicWords": [
+        21,
+        0,
+        0,
+        0,
+        0,
+        4095,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "scene-load",
+      "from": 481,
+      "to": 479,
+      "raw": 958,
+      "mode": "ordinary",
+      "sourceHeader": 265310,
+      "destinationHeader": 264792,
+      "sceneChapter": 1,
+      "spawn": 12596,
+      "direction": 4,
+      "hiddenLead": false,
+      "hiddenFollowers": false,
+      "exitPresentation": true,
+      "packedTargets": 0,
+      "releasedPaths": 2,
+      "music": "replace",
+      "musicWords": [
+        19,
+        0,
+        0,
+        0,
+        0,
+        4095,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "scene-load",
+      "from": 479,
+      "to": 477,
+      "raw": 954,
+      "mode": "ordinary",
+      "sourceHeader": 264792,
+      "destinationHeader": 263728,
+      "sceneChapter": 1,
+      "spawn": 10960,
+      "direction": 2,
+      "hiddenLead": false,
+      "hiddenFollowers": false,
+      "exitPresentation": true,
+      "packedTargets": 0,
+      "releasedPaths": 3,
+      "music": "replace",
+      "musicWords": [
+        19,
+        0,
+        0,
+        0,
+        0,
+        4095,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "scene-load",
+      "from": 477,
+      "to": 202,
+      "raw": 404,
+      "mode": "ordinary",
+      "sourceHeader": 263728,
+      "destinationHeader": 58358,
+      "sceneChapter": 2,
+      "spawn": 25276,
+      "direction": 4,
+      "hiddenLead": false,
+      "hiddenFollowers": false,
+      "exitPresentation": true,
+      "packedTargets": 1,
+      "releasedPaths": 1,
+      "music": "replace",
+      "musicWords": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        4095,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "scene-load",
+      "from": 202,
+      "to": 222,
+      "raw": 444,
+      "mode": "ordinary",
+      "sourceHeader": 58358,
+      "destinationHeader": 67828,
+      "sceneChapter": 2,
+      "spawn": 33588,
+      "direction": 4,
+      "hiddenLead": false,
+      "hiddenFollowers": false,
+      "exitPresentation": true,
+      "packedTargets": 21,
+      "releasedPaths": 9,
+      "music": "replace",
+      "musicWords": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        4095,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "scene-load",
+      "from": 222,
+      "to": 300,
+      "raw": 600,
+      "mode": "ordinary",
+      "sourceHeader": 67828,
+      "destinationHeader": 115382,
+      "sceneChapter": 2,
+      "spawn": 16000,
+      "direction": 4,
+      "hiddenLead": false,
+      "hiddenFollowers": false,
+      "exitPresentation": true,
+      "packedTargets": 12,
+      "releasedPaths": 14,
+      "music": "replace",
+      "musicWords": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        4095,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "scene-load",
+      "from": 300,
+      "to": 344,
+      "raw": 688,
+      "mode": "ordinary",
+      "sourceHeader": 115382,
+      "destinationHeader": 78970,
+      "sceneChapter": 2,
+      "spawn": 14428,
+      "direction": 6,
+      "hiddenLead": false,
+      "hiddenFollowers": false,
+      "exitPresentation": true,
+      "packedTargets": 19,
+      "releasedPaths": 10,
+      "music": "replace",
+      "musicWords": [
+        5,
+        0,
+        0,
+        0,
+        0,
+        4095,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "scene-load",
+      "from": 344,
+      "to": 364,
+      "raw": 728,
+      "mode": "ordinary",
+      "sourceHeader": 78970,
+      "destinationHeader": 80516,
+      "sceneChapter": 2,
+      "spawn": 28180,
+      "direction": 6,
+      "hiddenLead": false,
+      "hiddenFollowers": false,
+      "exitPresentation": true,
+      "packedTargets": 2,
+      "releasedPaths": 4,
+      "music": "replace",
+      "musicWords": [
+        5,
+        0,
+        0,
+        0,
+        0,
+        4095,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "scene-load",
+      "from": 364,
+      "to": 366,
+      "raw": 732,
+      "mode": "ordinary",
+      "sourceHeader": 80516,
+      "destinationHeader": 286482,
+      "sceneChapter": 1,
+      "spawn": 42412,
+      "direction": 0,
+      "hiddenLead": false,
+      "hiddenFollowers": false,
+      "exitPresentation": true,
+      "packedTargets": 1,
+      "releasedPaths": 3,
+      "music": "replace",
+      "musicWords": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        4095,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "scene-load",
+      "from": 366,
+      "to": 521,
+      "raw": 1042,
+      "mode": "ordinary",
+      "sourceHeader": 286482,
+      "destinationHeader": 271124,
+      "sceneChapter": 1,
+      "spawn": 47672,
+      "direction": 6,
+      "hiddenLead": false,
+      "hiddenFollowers": false,
+      "exitPresentation": true,
+      "packedTargets": 1,
+      "releasedPaths": 3,
+      "music": "replace",
+      "musicWords": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        4095,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "scene-load",
+      "from": 521,
+      "to": 516,
+      "raw": 1032,
+      "mode": "ordinary",
+      "sourceHeader": 271124,
+      "destinationHeader": 253976,
+      "sceneChapter": 1,
+      "spawn": 26812,
+      "direction": 0,
+      "hiddenLead": false,
+      "hiddenFollowers": false,
+      "exitPresentation": true,
+      "packedTargets": 3,
+      "releasedPaths": 4,
+      "music": "replace",
+      "musicWords": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        4095,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "scene-load",
+      "from": 516,
+      "to": 421,
+      "raw": 842,
+      "mode": "ordinary",
+      "sourceHeader": 253976,
+      "destinationHeader": 243836,
+      "sceneChapter": 1,
+      "spawn": 22404,
+      "direction": 4,
+      "hiddenLead": false,
+      "hiddenFollowers": false,
+      "exitPresentation": true,
+      "packedTargets": 4,
+      "releasedPaths": 6,
+      "music": "replace",
+      "musicWords": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        4095,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "fieldCalls": 2209,
+  "stableObservations": 1974,
+  "stableFollowerBindings": 5922,
+  "followerReceipts": {
+    "0": {
+      "id": 552,
+      "moveReceipts": 1717,
+      "searchReceipts": 121,
+      "found": 111,
+      "notFound": 10
+    },
+    "1": {
+      "id": 559,
+      "moveReceipts": 1718,
+      "searchReceipts": 121,
+      "found": 111,
+      "notFound": 10
+    },
+    "2": {
+      "id": 435,
+      "moveReceipts": 1400,
+      "searchReceipts": 43,
+      "found": 38,
+      "notFound": 5
+    }
+  },
+  "checkpointRows": [
+    {
+      "label": "road481/scene481",
+      "scene": 481,
+      "frame": 12163,
+      "busy": [],
+      "leaderHp": 52,
+      "records": [
+        127,
+        128
+      ],
+      "sha256": "9a2b2380e24ced4eb1ee360462fb932b408bad42b8d60de9db15de0a6768f5b1"
+    },
+    {
+      "label": "road481/scene481-ready",
+      "scene": 481,
+      "frame": 12163,
+      "busy": [],
+      "leaderHp": 52,
+      "records": [
+        127,
+        128
+      ],
+      "sha256": "9a2b2380e24ced4eb1ee360462fb932b408bad42b8d60de9db15de0a6768f5b1"
+    },
+    {
+      "label": "patrol/scene479-ready",
+      "scene": 479,
+      "frame": 12223,
+      "busy": [
+        {
+          "slot": 0,
+          "cursor": 0,
+          "owners": [
+            "actor:0"
+          ],
+          "detached": false,
+          "nextByte": 6
+        },
+        {
+          "slot": 1,
+          "cursor": 0,
+          "owners": [
+            "actor:1"
+          ],
+          "detached": false,
+          "nextByte": 6
+        }
+      ],
+      "leaderHp": 52,
+      "records": [
+        127,
+        128
+      ],
+      "sha256": "c4b380ba012952821c8a4b5ec85974c656ffed2588e8a741caa10681e92cb806"
+    },
+    {
+      "label": "road477/scene477",
+      "scene": 477,
+      "frame": 12285,
+      "busy": [
+        {
+          "slot": 0,
+          "cursor": 0,
+          "owners": [
+            "actor:0"
+          ],
+          "detached": false,
+          "nextByte": 6
+        },
+        {
+          "slot": 1,
+          "cursor": 0,
+          "owners": [
+            "actor:1"
+          ],
+          "detached": false,
+          "nextByte": 6
+        }
+      ],
+      "leaderHp": 59,
+      "records": [
+        127,
+        128
+      ],
+      "sha256": "ca274c502301dd5e90cbf95b4ffb1bf975337ddbb9fcb75fe394616a217cccd3"
+    },
+    {
+      "label": "road477/scene477-ready",
+      "scene": 477,
+      "frame": 12285,
+      "busy": [
+        {
+          "slot": 0,
+          "cursor": 0,
+          "owners": [
+            "actor:0"
+          ],
+          "detached": false,
+          "nextByte": 6
+        },
+        {
+          "slot": 1,
+          "cursor": 0,
+          "owners": [
+            "actor:1"
+          ],
+          "detached": false,
+          "nextByte": 6
+        }
+      ],
+      "leaderHp": 59,
+      "records": [
+        127,
+        128
+      ],
+      "sha256": "ca274c502301dd5e90cbf95b4ffb1bf975337ddbb9fcb75fe394616a217cccd3"
+    },
+    {
+      "label": "road202/scene202",
+      "scene": 202,
+      "frame": 12382,
+      "busy": [],
+      "leaderHp": 59,
+      "records": [
+        127,
+        128
+      ],
+      "sha256": "633bb63a99a7333953e18d3c94716daf0585f8e6f8f361d08ec88779d695d454"
+    },
+    {
+      "label": "road202/scene202-ready",
+      "scene": 202,
+      "frame": 12382,
+      "busy": [],
+      "leaderHp": 59,
+      "records": [
+        127,
+        128
+      ],
+      "sha256": "633bb63a99a7333953e18d3c94716daf0585f8e6f8f361d08ec88779d695d454"
+    },
+    {
+      "label": "road521/scene222",
+      "scene": 222,
+      "frame": 12613,
+      "busy": [],
+      "leaderHp": 73,
+      "records": [
+        127,
+        128
+      ],
+      "sha256": "d04e8c4b90f41c52b3d5c85bfabd4771566ec0620205ac004fadc2b4c23a8dbf"
+    },
+    {
+      "label": "road521/scene300",
+      "scene": 300,
+      "frame": 12928,
+      "busy": [],
+      "leaderHp": 80,
+      "records": [
+        127,
+        128
+      ],
+      "sha256": "a974734bda7ff9304ac482c7383849a304ae1a193ef7c8003e9d38c4b2926ab1"
+    },
+    {
+      "label": "road521/scene344",
+      "scene": 344,
+      "frame": 12955,
+      "busy": [],
+      "leaderHp": 80,
+      "records": [
+        127,
+        128
+      ],
+      "sha256": "8253acecec4adc294a798d170b77b797a8d7ff471414b2e5d26895aefcd1b40c"
+    },
+    {
+      "label": "road521/scene364",
+      "scene": 364,
+      "frame": 13133,
+      "busy": [
+        {
+          "slot": 0,
+          "cursor": 0,
+          "owners": [
+            "actor:0"
+          ],
+          "detached": false,
+          "nextByte": 6
+        },
+        {
+          "slot": 1,
+          "cursor": 0,
+          "owners": [
+            "actor:1"
+          ],
+          "detached": false,
+          "nextByte": 6
+        }
+      ],
+      "leaderHp": 87,
+      "records": [
+        127,
+        128
+      ],
+      "sha256": "c718fa12dd7a132337ea8fc0c9a3c2dd8af4e33a9e3dc43006711e09609a6bc3"
+    },
+    {
+      "label": "road521/scene366",
+      "scene": 366,
+      "frame": 13449,
+      "busy": [
+        {
+          "slot": 0,
+          "cursor": 0,
+          "owners": [
+            "actor:0"
+          ],
+          "detached": false,
+          "nextByte": 6
+        },
+        {
+          "slot": 1,
+          "cursor": 0,
+          "owners": [
+            "actor:1"
+          ],
+          "detached": false,
+          "nextByte": 6
+        }
+      ],
+      "leaderHp": 90,
+      "records": [
+        127,
+        128
+      ],
+      "sha256": "cd71d95a371757b840ffd9a2993053dff8e29c5e38fe8da09be6629f1909f6e9"
+    },
+    {
+      "label": "road521/scene521",
+      "scene": 521,
+      "frame": 13737,
+      "busy": [
+        {
+          "slot": 0,
+          "cursor": 0,
+          "owners": [
+            "actor:0"
+          ],
+          "detached": false,
+          "nextByte": 6
+        },
+        {
+          "slot": 1,
+          "cursor": 0,
+          "owners": [
+            "actor:1"
+          ],
+          "detached": false,
+          "nextByte": 6
+        }
+      ],
+      "leaderHp": 90,
+      "records": [
+        127,
+        128
+      ],
+      "sha256": "24c6c36f602f0a3341a916d6c2dbcd68cae5fd79a4b262f95c284565a7aadd63"
+    },
+    {
+      "label": "road521/scene521-ready",
+      "scene": 521,
+      "frame": 13737,
+      "busy": [
+        {
+          "slot": 0,
+          "cursor": 0,
+          "owners": [
+            "actor:0"
+          ],
+          "detached": false,
+          "nextByte": 6
+        },
+        {
+          "slot": 1,
+          "cursor": 0,
+          "owners": [
+            "actor:1"
+          ],
+          "detached": false,
+          "nextByte": 6
+        }
+      ],
+      "leaderHp": 90,
+      "records": [
+        127,
+        128
+      ],
+      "sha256": "24c6c36f602f0a3341a916d6c2dbcd68cae5fd79a4b262f95c284565a7aadd63"
+    },
+    {
+      "label": "officer/record129",
+      "scene": 521,
+      "frame": 13835,
+      "busy": [
+        {
+          "slot": 0,
+          "cursor": 20,
+          "owners": [
+            "actor:0"
+          ],
+          "detached": false,
+          "nextByte": 6
+        },
+        {
+          "slot": 1,
+          "cursor": 20,
+          "owners": [
+            "actor:1"
+          ],
+          "detached": false,
+          "nextByte": 6
+        }
+      ],
+      "leaderHp": 90,
+      "records": [
+        129
+      ],
+      "sha256": "0c6f1c2a6c9b87b9d8080c94bdc4ecd3b5435cd63b30a3f1425fa257fd627100"
+    },
+    {
+      "label": "school/scene516",
+      "scene": 516,
+      "frame": 13942,
+      "busy": [
+        {
+          "slot": 0,
+          "cursor": 0,
+          "owners": [
+            "actor:0"
+          ],
+          "detached": false,
+          "nextByte": 6
+        },
+        {
+          "slot": 1,
+          "cursor": 0,
+          "owners": [
+            "actor:1"
+          ],
+          "detached": false,
+          "nextByte": 6
+        }
+      ],
+      "leaderHp": 90,
+      "records": [
+        129
+      ],
+      "sha256": "625a83bde3e1052e3783a66c6c4b7dc6dd5dd16d70c17a6c90f14bb042dc63a3"
+    },
+    {
+      "label": "school/scene421",
+      "scene": 421,
+      "frame": 14040,
+      "busy": [],
+      "leaderHp": 90,
+      "records": [
+        129
+      ],
+      "sha256": "287bc89027268768d984a0d25b162c9df6e1b14c60f66ff670ede28332ad056c"
+    },
+    {
+      "label": "school/scene421-ready",
+      "scene": 421,
+      "frame": 14040,
+      "busy": [],
+      "leaderHp": 90,
+      "records": [
+        129
+      ],
+      "sha256": "287bc89027268768d984a0d25b162c9df6e1b14c60f66ff670ede28332ad056c"
+    },
+    {
+      "label": "consult/record96",
+      "scene": 421,
+      "frame": 14128,
+      "busy": [
+        {
+          "slot": 0,
+          "cursor": 4,
+          "owners": [
+            "actor:0"
+          ],
+          "detached": false,
+          "nextByte": 4
+        },
+        {
+          "slot": 1,
+          "cursor": 4,
+          "owners": [
+            "actor:1"
+          ],
+          "detached": false,
+          "nextByte": 4
+        },
+        {
+          "slot": 2,
+          "cursor": 54,
+          "owners": [
+            "actor:2"
+          ],
+          "detached": false,
+          "nextByte": 4
+        },
+        {
+          "slot": 3,
+          "cursor": 19,
+          "owners": [
+            "actor:78"
+          ],
+          "detached": false,
+          "nextByte": 6
+        },
+        {
+          "slot": 4,
+          "cursor": 14,
+          "owners": [
+            "actor:47"
+          ],
+          "detached": false,
+          "nextByte": 6
+        },
+        {
+          "slot": 5,
+          "cursor": 14,
+          "owners": [
+            "actor:73"
+          ],
+          "detached": false,
+          "nextByte": 4
+        },
+        {
+          "slot": 6,
+          "cursor": 14,
+          "owners": [
+            "restored-lead"
+          ],
+          "detached": false,
+          "nextByte": 255
+        }
+      ],
+      "leaderHp": 90,
+      "records": [
+        96
+      ],
+      "sha256": "a344855326399cdb353d843b36cd49c032064a8d9cb12336fff0ac72f4b60344"
+    }
+  ],
+  "narrowProjectionDiagnostic": {
+    "observation": {
+      "point": {
+        "scene": 421,
+        "p": {
+          "x": 116,
+          "y": 20
+        },
+        "frame": 14128,
+        "phase": "field"
+      },
+      "slot": 6,
+      "cursor": 14,
+      "owners": [],
+      "sha256": "e0b3bcd474739f518b6b5bc88eb5a8aae93110f58356013e541c2acbb98e03e6"
+    },
+    "actualCarrier": {
+      "slot": 6,
+      "cursor": 14,
+      "owners": [
+        "restored-lead"
+      ],
+      "detached": false,
+      "nextByte": 255
+    },
+    "reason": "The original actors-only sampler excludes the separate restored-lead carrier; actual checkpoint includes it. No unowned descriptor at any saved checkpoint."
+  },
+  "finalHash": "a344855326399cdb353d843b36cd49c032064a8d9cb12336fff0ac72f4b60344"
+}

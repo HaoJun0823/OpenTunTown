@@ -1,0 +1,53 @@
+{
+  "scope": "Initial selected run; interrupted after detecting additive schema mismatch. Not used as final PASS evidence.",
+  "counts": {
+    "PASS": 15,
+    "BLOCKED": 4,
+    "DIFFERENCE": 2,
+    "PENDING": 6
+  },
+  "complete": false,
+  "exitCode": 130,
+  "comparison": [
+    {
+      "id": "restore-matrix-301",
+      "additionalField": "playbackHashes",
+      "additionalRows": [
+        {
+          "scene": 157,
+          "encounter": 40,
+          "frames": 20,
+          "distinct": 1
+        },
+        {
+          "scene": 274,
+          "encounter": 37,
+          "frames": 20,
+          "distinct": 1
+        }
+      ],
+      "allArchivedFieldsEqual": true,
+      "finalStatus": "PASS"
+    },
+    {
+      "id": "restore-native-301",
+      "additionalField": "playbackHashes",
+      "additionalRows": [
+        {
+          "scene": 157,
+          "encounter": 40,
+          "frames": 103,
+          "distinct": 84
+        },
+        {
+          "scene": 274,
+          "encounter": 37,
+          "frames": 103,
+          "distinct": 84
+        }
+      ],
+      "allArchivedFieldsEqual": true,
+      "finalStatus": "PASS"
+    }
+  ]
+}

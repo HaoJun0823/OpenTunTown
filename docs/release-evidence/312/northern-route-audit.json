@@ -1,0 +1,170 @@
+{
+  "batch": 312,
+  "scope": "Original CHNA static graph plus read-only review of actual failed expectation and successful natural collision; no injected request or outcome",
+  "scene": 366,
+  "npc": {
+    "reference": 124,
+    "chapter": 1,
+    "offset": 31584,
+    "nodes": 163,
+    "battles": []
+  },
+  "enemy": {
+    "reference": 917,
+    "chapter": 9,
+    "offset": 5436,
+    "nodes": 19,
+    "battles": [
+      {
+        "chapter": 9,
+        "offset": 5464,
+        "opcode": 31,
+        "operands": [
+          31,
+          3568
+        ]
+      },
+      {
+        "chapter": 9,
+        "offset": 5516,
+        "opcode": 31,
+        "operands": [
+          156,
+          3568
+        ]
+      }
+    ]
+  },
+  "initial": {
+    "reportSha256": "cfcb49f763479676b67c6bdcd9e6dfcc72d7342a09bc582ea56bf9debf37a837",
+    "expectedBattleNotTriggered": true,
+    "actualBattles": [
+      7
+    ],
+    "sameFirstVictoryCheckpoint": true
+  },
+  "successful": {
+    "event": {
+      "scene": 366,
+      "reference": 917,
+      "cause": "collision"
+    },
+    "actualBattles": [
+      7,
+      31
+    ],
+    "final": {
+      "scene": 105,
+      "p": {
+        "x": 191,
+        "y": 35
+      },
+      "frame": 9554,
+      "phase": "field"
+    },
+    "party": [
+      {
+        "id": 435,
+        "hp": 58,
+        "maxHp": 58,
+        "level": 9,
+        "mp": 19,
+        "maxMp": 19,
+        "skills": [
+          11,
+          8,
+          13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 562,
+        "hp": 45,
+        "maxHp": 45,
+        "level": 7,
+        "mp": 12,
+        "maxMp": 12,
+        "skills": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 563,
+        "hp": 50,
+        "maxHp": 50,
+        "level": 8,
+        "mp": 14,
+        "maxMp": 14,
+        "skills": [
+          129,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 1,
+        "hp": 64,
+        "maxHp": 68,
+        "level": 9,
+        "mp": 29,
+        "maxMp": 29,
+        "skills": [
+          9,
+          10,
+          15,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "reportHashes": {
+      "north-battles": "e3994c7ff8ab46db02276a9a837df1eec81ef63cb780ebc0ce4e7a1e6934780e",
+      "hunt": "e5ff6b8ec36b51488d2de9f90248a84feb764d6ba1e55cddf245bd1e87746522",
+      "scene105": "9d17c6412926d422f0c7696df5a62114ec850254ea708f62d5af4f3f4bbcd097"
+    }
+  }
+}

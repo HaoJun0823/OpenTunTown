@@ -69,8 +69,139 @@ body.immersive-mode{overflow:hidden}
  #audio-status{flex-basis:100%}#screen-dialogue.title-menu button{min-height:0;padding:0}
 }
 @media(max-width:350px){.dpad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px)}.touch-actions button{font-size:12px}.settings-grid{grid-template-columns:1fr}}
+
+#native-ui,#native-cursor{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;background:transparent;image-rendering:pixelated}
+#native-ui{z-index:2}#screen-dialogue{z-index:3}#native-cursor{z-index:6}
+#native-pda{position:absolute;z-index:4;min-height:0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;cursor:pointer}
+#native-pda:hover,#native-pda:focus-visible{outline:2px solid #ffe28a;outline-offset:-2px}
+#in-game-panel{position:absolute;z-index:5;left:4%;right:4%;bottom:4%;max-height:85%;overflow:auto;overscroll-behavior:contain;line-height:1.35;color:#fff4ce;background:#213e3ceb;border:2px solid #cba44c;box-shadow:0 1px 0 #543a21, inset 0 0 0 1px #674724;padding:1.6cqw;scrollbar-width:thin;border-radius:2px}
+#in-game-panel[data-kind="pda"]{left:5%;right:5%;top:6%;bottom:6%;max-height:none;background:#005653dc;border:0;box-shadow:none;padding:2cqw}
+#player[data-pda-skin="original"] #in-game-panel[data-kind="pda"]{background:transparent}
+#in-game-panel #dialogue{font-size:clamp(12px,3.3cqw,23px);line-height:1.35;padding:0 0 1cqw;color:#fff4ce;text-shadow:1px 1px #252115}
+#in-game-panel #actions{gap:1cqw;align-items:stretch}
+#in-game-panel #actions button,#in-game-panel #actions select{background:#175a56;color:#fff3c9;border:1px solid #d9b55c;border-radius:2px;font-size:clamp(11px,3.05cqw,20px);line-height:1.25;padding:1cqw 1.6cqw;min-height:0;text-align:left;white-space:normal;box-shadow:inset 0 1px #95b992}
+#in-game-panel #actions button.primary{background:#8c7132;color:#fff6d9}
+#in-game-panel #actions button:disabled{opacity:.5}
+#in-game-panel #actions small{font-size:clamp(11px,2.8cqw,18px);color:#f4df9f;flex:1 1 100%;line-height:1.4}
+#in-game-panel[data-kind="pda"] #actions button{flex:1 1 40%}
+#in-game-panel[data-kind="pda"] #dialogue{font-size:clamp(11px,2.6cqw,17px);max-height:3.2em;overflow:auto}
+@media(pointer:coarse),(max-width:640px){#in-game-panel #actions button,#in-game-panel #actions select{min-height:34px;padding:4px 7px}#native-pda{min-height:0}}
+
+#in-game-panel[data-kind="bitmap-dialogue"]{left:auto;right:2%;bottom:2%;max-height:none;background:transparent;border:0;box-shadow:none;padding:0}
+#in-game-panel[data-speech-typing]::before{content:attr(data-speech-typing);display:block;text-align:right;font-size:11px;color:#fff;text-shadow:0 1px 3px #000;margin-bottom:2px}
+#in-game-panel[data-speech-stage]::before{content:attr(data-speech-stage);display:block;text-align:right;font-size:11px;color:#fff;text-shadow:0 1px 3px #000;margin-bottom:2px}
+#dialogue.bitmap-speech{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0!important}
+
+#in-game-panel:is([data-kind="equipment-native"],[data-kind="pda-native"]){inset:0;max-height:none;background:transparent;border:0;box-shadow:none;padding:0;overflow:hidden}
+#in-game-panel:is([data-kind="equipment-native"],[data-kind="pda-native"]) #in-game-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#in-game-panel:is([data-kind="equipment-native"],[data-kind="pda-native"]) #in-game-actions,#in-game-panel:is([data-kind="equipment-native"],[data-kind="pda-native"]) #actions{position:absolute;inset:0;display:block;padding:0;margin:0}
+#in-game-panel:is([data-kind="equipment-native"],[data-kind="pda-native"]) #actions .equipment-hit,#in-game-panel:is([data-kind="equipment-native"],[data-kind="pda-native"]) #actions .equipment-line{position:absolute;box-sizing:border-box;min-height:0;padding:0 0.6cqw;line-height:1.1;margin:0;border:0;border-radius:0;background:transparent;color:#fff3c9;box-shadow:none;text-align:left;font-size:clamp(8px,3.6cqw,23px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:1px 1px #193b35}
+#in-game-panel:is([data-kind="equipment-native"],[data-kind="pda-native"]) #actions .equipment-tab{background:#115c58e8;border:1px solid #bfa45a;text-align:center;font-size:clamp(9px,3.2cqw,20px)}
+#in-game-panel:is([data-kind="equipment-native"],[data-kind="pda-native"]) #actions .equipment-row.selected{color:#fff7af;background:#af873b70;outline:1px solid #ffda7a}
+#in-game-panel:is([data-kind="equipment-native"],[data-kind="pda-native"]) #actions .equipment-hit:not(:disabled):hover,#in-game-panel:is([data-kind="equipment-native"],[data-kind="pda-native"]) #actions .equipment-hit:focus-visible{outline:2px solid #ffe099;outline-offset:-1px;background:#235e5280}
+#in-game-panel:is([data-kind="equipment-native"],[data-kind="pda-native"]) #actions .equipment-portrait{color:transparent}
+#in-game-panel:is([data-kind="equipment-native"],[data-kind="pda-native"]) #actions .equipment-portrait[aria-pressed="true"]{outline:1px solid #ffe099;outline-offset:-1px}
+#in-game-panel:is([data-kind="equipment-native"],[data-kind="pda-native"]) #actions .equipment-owner{font-size:clamp(8px,2.8cqw,17px);color:#fff2c5;text-align:right}
+#in-game-panel:is([data-kind="equipment-native"],[data-kind="pda-native"]) #actions .equipment-preview{background:#124e4ceb;text-align:center;padding:1cqw;font-size:clamp(8px,3.1cqw,19px)}
+
+#in-game-panel:is([data-kind="equipment-native"],[data-kind="pda-native"]) #actions .equipment-icon{color:transparent;background:transparent;border:0;box-shadow:none}
+#in-game-panel:is([data-kind="equipment-native"],[data-kind="pda-native"]) #actions .equipment-icon:disabled{opacity:1;background:#103c3a55}
+#in-game-panel:is([data-kind="equipment-native"],[data-kind="pda-native"]) #actions .equipment-icon[aria-pressed="true"]{outline:1px solid #ffe099;outline-offset:-1px;background:transparent}
+#in-game-panel:is([data-kind="equipment-native"],[data-kind="pda-native"]) #actions .bitmap-item{color:transparent;text-shadow:none;background:transparent}
+#in-game-panel:is([data-kind="equipment-native"],[data-kind="pda-native"]) #actions .bitmap-item:disabled{opacity:1;color:transparent;text-shadow:none;background:#ffffff14}
+#in-game-panel:is([data-kind="equipment-native"],[data-kind="pda-native"]) #actions .bitmap-item:not(:disabled):hover,#in-game-panel:is([data-kind="equipment-native"],[data-kind="pda-native"]) #actions .bitmap-item:focus-visible{background:#ffffff10}
+
+#in-game-panel:is([data-kind="equipment-native"],[data-kind="pda-native"]) #actions .equipment-icon,#in-game-panel:is([data-kind="equipment-native"],[data-kind="pda-native"]) #actions .equipment-portrait{text-shadow:none}
+#in-game-panel:is([data-kind="equipment-native"],[data-kind="pda-native"]).native-art-unavailable{background:#075d57}
+#in-game-panel:is([data-kind="equipment-native"],[data-kind="pda-native"]).native-art-unavailable #actions .equipment-hit{color:#fff3c9;background:#175a56;text-shadow:none}
+
+#in-game-panel:is([data-kind="equipment-native"],[data-kind="pda-native"]) #actions .equipment-row.selected.bitmap-item{color:transparent;text-shadow:none;background:#ffffff10}
+#in-game-panel:is([data-kind="equipment-native"],[data-kind="pda-native"]).native-art-unavailable #actions .equipment-row.selected.bitmap-item{color:#fff3c9;text-shadow:none;background:#175a56}
+#in-game-panel:is([data-kind="equipment-native"],[data-kind="pda-native"]).native-pointer,#in-game-panel:is([data-kind="equipment-native"],[data-kind="pda-native"]).native-pointer button{cursor:none}
+
+#in-game-panel[data-kind="pda-native"] #actions .pda-description{background:#075954ed;border:1px solid #79a59c;padding:0.7cqw;font-size:clamp(9px,3.1cqw,19px);white-space:normal;overflow:auto;line-height:1.25}
+#in-game-panel[data-kind="pda-native"] #actions .pda-materials{white-space:normal;overflow:auto;font-size:clamp(8px,2.85cqw,18px);line-height:1.25}
+#in-game-panel[data-kind="pda-native"] #actions .pda-detail{font-size:clamp(8px,3.1cqw,19px);white-space:normal}
+#in-game-panel[data-kind="pda-native"] #actions .pda-detail-title{color:#ffe5a0;font-size:clamp(9px,3.6cqw,23px)}
+#in-game-panel[data-kind="pda-native"] #actions .pda-page-number{text-align:center;font-size:clamp(8px,2.9cqw,18px)}
+
+#in-game-panel[data-kind="pda-native"] #actions .combo-input{font-size:clamp(9px,3.2cqw,20px);white-space:normal;line-height:1.2;text-align:center;display:flex;align-items:center;justify-content:center}
+#in-game-panel[data-kind="pda-native"] #actions .non-material{opacity:.48}
+#in-game-panel[data-kind="pda-native"] #actions .equipment-row[aria-pressed="true"]{outline:1px solid #ffe099;outline-offset:-1px;background:#ffffff0c}
+
+#in-game-panel[data-kind="pda-native"] #actions .party-summary{font-size:clamp(8px,2.8cqw,18px);text-align:center;background:#075954ed;white-space:nowrap}
+#in-game-panel[data-kind="pda-native"] #actions .pda-description{scrollbar-width:thin}
+
+#in-game-panel[data-kind="pda-native"] #actions .party-compact{font-size:clamp(8px,3.1cqw,19px);text-align:left;white-space:nowrap}
+#in-game-panel[data-kind="pda-native"] #actions .party-compact-name{font-size:clamp(9px,3.4cqw,22px);white-space:normal;color:#ffe5a0;line-height:1.1}
+
+#in-game-panel[data-kind="pda-native"] #actions .recovery-target{padding:0 0 0 9.4cqw;white-space:nowrap;font-size:clamp(8px,3.0cqw,18px);line-height:1.1;color:#fff3c9;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+#in-game-panel[data-kind="pda-native"] #actions .recovery-target:not(:disabled){background:#07595422;outline:1px solid #a8c3a7}
+#in-game-panel[data-kind="pda-native"] #actions .recovery-target:disabled{opacity:.8;color:#c4d1bf}
+
+#in-game-panel[data-kind="pda-native"] #actions .recovery-name{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+#in-game-panel[data-kind="pda-native"] #actions .recovery-value{display:block;max-width:100%;font-size:clamp(7px,2.65cqw,16px);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+
+/* The original indexed command and stock raster stays on the canvas.
+   Only small accessible hit regions and explicit auxiliary controls
+   sit over it. Uncovered pixels must still reach the game canvas. */
+#in-game-panel[data-kind="battle-native"]{inset:0;max-height:none;overflow:hidden;border:0;background:transparent;box-shadow:none;padding:0;pointer-events:none}
+#in-game-panel[data-kind="battle-native"] #in-game-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#in-game-panel[data-kind="battle-native"] #in-game-actions,#in-game-panel[data-kind="battle-native"] #actions{position:absolute;inset:0;display:block;pointer-events:none;padding:0;margin:0}
+#in-game-panel[data-kind="battle-native"] #actions .battle-art-hit,#in-game-panel[data-kind="battle-native"] #actions .battle-aux,#in-game-panel[data-kind="battle-native"] #actions .battle-instruction{position:absolute;min-height:0;box-sizing:border-box;margin:0;padding:.4cqw;line-height:1.05;font-size:clamp(9px,3cqw,19px);text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#in-game-panel[data-kind="battle-native"] #actions .battle-art-hit{color:transparent;background:transparent;border:0;box-shadow:none;text-shadow:none;pointer-events:auto;opacity:1}
+#in-game-panel[data-kind="battle-native"] #actions .battle-art-hit:focus-visible{outline:2px solid #ffe49a;outline-offset:-1px}
+#in-game-panel[data-kind="battle-native"] #actions .battle-art-hit:disabled{pointer-events:none}
+#in-game-panel[data-kind="battle-native"] #actions .battle-aux{pointer-events:auto;border:1px solid #c6ab65;color:#fff3cd;background:#234a45ed;box-shadow:none}
+#in-game-panel[data-kind="battle-native"] #actions .battle-aux:disabled{opacity:.65}
+#in-game-panel[data-kind="battle-native"] #actions .battle-instruction{pointer-events:none;white-space:normal;color:#fff3cd;background:#173a35e8;font-size:clamp(8px,2.7cqw,17px);display:flex;align-items:center;justify-content:center}
+#in-game-panel[data-kind="battle-native"].native-pointer #actions .battle-art-hit{cursor:none}
+
+/* Compact host status preview, using portraits from the original MENU
+   bank. Only visible at a stable, unselected party turn. */
+#battle-status-strip{position:absolute;z-index:3;inset:1.5% 2% auto;display:flex;gap:.8cqw;pointer-events:none;line-height:1.05;color:#fff1ca}
+#battle-status-strip[hidden]{display:none}
+.battle-status-member{min-width:0;flex:1;display:flex;gap:.6cqw;align-items:center;padding:.6cqw;background:#173d37ed;border:1px solid #b9a06a;box-shadow:0 1px #382b1f;overflow:hidden}
+.battle-status-member[data-ready="true"]{border-color:#ffe09a;background:#395c43f2}
+.battle-status-member[data-defeated="true"]{opacity:.7}
+.battle-status-member canvas{width:5.8cqw;height:5.8cqw;image-rendering:pixelated;flex:none}
+.battle-status-values{display:grid;min-width:0;flex:1;gap:.2cqw;font-size:clamp(7px,2.45cqw,15px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.battle-status-values b,.battle-status-values span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.battle-status-meter{display:block;height:.42cqw;background:#0006;border-radius:0}
+.battle-status-meter i{display:block;height:100%;background:#9aca82}
+.battle-status-meter.mp i{background:#8bd2dc}
+#actions .battle-reward-preview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1cqw;flex:1 1 100%;padding:.6cqw 0}
+.battle-reward-preview div{display:grid;gap:.4cqw;background:#143b36;border:1px solid #ac9965;padding:1.2cqw;text-align:center}
+.battle-reward-preview b{font-size:clamp(9px,2.8cqw,17px)}
+.battle-reward-preview span{color:#ffe099;font-size:clamp(14px,4cqw,26px);font-variant-numeric:tabular-nums}
+
+#actions .battle-growth-list,#actions .battle-defeat-preview{flex:1 1 100%;min-width:0;display:grid;gap:.8cqw}
+.battle-growth-list{max-height:17cqw;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.battle-growth-row{display:grid;gap:.4cqw;padding:.8cqw 1.2cqw;border:1px solid #b2a26b;background:#183f36;color:#f8e8bc;line-height:1.2}
+.battle-growth-row b{color:#ffe3a0;font-size:clamp(10px,3.2cqw,20px)}
+.battle-growth-row span,.battle-growth-row small,.battle-defeat-preview small,.battle-defeat-roster span{font-size:clamp(9px,2.65cqw,16px)}
+.battle-defeat-preview{padding:1.2cqw;border:1px solid #ad926c;background:#302e29;color:#fff1cf;line-height:1.25}
+.battle-defeat-roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7cqw}
+.battle-defeat-roster span{background:#173934;padding:.6cqw}
+
+#in-game-panel[data-kind="pda-native"] #actions .record-art-text{color:transparent;text-shadow:none;white-space:pre;pointer-events:none}
+#in-game-panel[data-kind="pda-native"] #actions .record-fallback{white-space:pre;font-size:clamp(8px,4.1cqw,25px);pointer-events:none}
+#in-game-panel[data-kind="pda-native"] #actions .map-surface{color:transparent;background:transparent;touch-action:none;cursor:grab;box-shadow:none;outline:none}
+#in-game-panel[data-kind="pda-native"] #actions .map-surface:active{cursor:grabbing}
+#in-game-panel[data-kind="pda-native"] #actions .equipment-hit.map-surface:not(:disabled):hover{background:transparent;outline:0}
+#in-game-panel[data-kind="pda-native"] #actions .map-location-label{background:#183d38ed;text-align:center;color:#ffe8ac;font-size:clamp(8px,3.7cqw,23px);line-height:1.35}
+
+#in-game-panel[data-kind="pda-native"] #actions .equipment-hit.system-icon{display:flex;align-items:flex-end;justify-content:center;text-align:center;padding:0 1cqw .6cqw;font-size:clamp(8px,3cqw,20px);font-weight:bold;background:transparent;color:#fff2c8;text-shadow:1px 1px #183b35}
+#in-game-panel[data-kind="pda-native"] #actions .equipment-hit.system-icon:not(:disabled):hover{background:#183b3520}
+#in-game-panel[data-kind="pda-native"] #actions .system-line,#in-game-panel[data-kind="pda-native"] #actions .system-number,#in-game-panel[data-kind="pda-native"] #actions .system-unported,#in-game-panel[data-kind="pda-native"] #actions .system-note{font-size:clamp(8px,3.5cqw,22px);line-height:1.25}
+#in-game-panel[data-kind="pda-native"] #actions .system-number,#in-game-panel[data-kind="pda-native"] #actions .system-note{text-align:center}
+#in-game-panel[data-kind="pda-native"] #actions .system-unported{color:#b9d3bf}
+
+.recovery-vital-track{display:block;width:84%;height:4px;min-height:3px;background:#173c39;border:1px solid #87a998;border-radius:1px;margin:auto;overflow:hidden}
+.recovery-vital-track i{display:block;height:100%;background:#e1ae42}
+.recovery-vital-track.mp i{background:#65c8d4}
 </style></head><body><main>
-<header><div class="brand"><div class="brandmark" aria-hidden="true">OT</div><div><strong>OpenTunTown</strong><div class="version" id="build-version" data-build="224">BETA · BUILD 224</div></div></div><div class="row"><a id="header-project" href="https://github.com/HaoJun0823/OpenTunTown" target="_blank" rel="noopener noreferrer">GitHub</a><button id="developer-toggle" class="quiet" hidden>调试工具</button></div></header>
+<header><div class="brand"><div class="brandmark" aria-hidden="true">OT</div><div><strong>OpenTunTown</strong><div class="version" id="build-version" data-build="314">BETA · BUILD 314</div></div></div><div class="row"><a id="header-project" href="https://github.com/HaoJun0823/OpenTunTown" target="_blank" rel="noopener noreferrer">GitHub</a><button id="developer-toggle" class="quiet" hidden>调试工具</button></div></header>
 <section id="loader" aria-label="载入游戏">
  <div class="kicker">本地游戏 · 原版资源</div><h1>阿猫阿狗</h1><p class="lede">载入你自己的原版游戏文件，即可进入原标题界面，开始木桶镇的冒险。</p>
  <div class="row import-buttons"><label class="file-button primary">载入游戏 ZIP<input type="file" id="zip" aria-label="载入游戏 ZIP" accept=".zip,application/zip"></label><label class="file-button">选择游戏目录<input type="file" id="folder" aria-label="选择游戏目录" webkitdirectory multiple></label></div>
@@ -79,7 +210,7 @@ body.immersive-mode{overflow:hidden}
  <div class="project-address">开源项目：<a id="project-link" href="https://github.com/HaoJun0823/OpenTunTown" target="_blank" rel="noopener noreferrer">https://github.com/HaoJun0823/OpenTunTown</a></div>
 </section>
 <section id="player" hidden aria-label="游戏">
- <div id="display"><div class="screen-wrap"><canvas id="screen" width="320" height="200" tabindex="0" aria-label="游戏画面"></canvas><canvas id="filtered-screen" width="640" height="400" aria-hidden="true" hidden></canvas><div id="screen-dialogue" hidden></div></div></div>
+ <div id="display"><div class="screen-wrap"><canvas id="screen" width="320" height="200" tabindex="0" aria-label="游戏画面"></canvas><canvas id="filtered-screen" width="640" height="400" aria-hidden="true" hidden></canvas><canvas id="native-ui" width="320" height="200" aria-hidden="true"></canvas><div id="battle-status-strip" aria-label="当前队伍战斗状态" hidden></div><div id="screen-dialogue" hidden></div><button id="native-pda" aria-label="装备 / PDA" title="装备 / PDA" hidden></button><div id="in-game-panel" hidden><div id="in-game-text"></div><div id="in-game-actions"></div></div><canvas id="native-cursor" width="320" height="200" aria-hidden="true"></canvas></div></div>
  <div id="game-strip"><span id="game-context">正在启动</span><span id="clock-label"></span><div class="quick-controls"><button id="quick-pause" aria-label="暂停或继续">Ⅱ</button><button id="quick-fullscreen" aria-label="全屏或退出全屏">⛶</button></div></div>
  <div id="play-controls">
   <div id="battle-board" hidden></div>
@@ -96,14 +227,20 @@ body.immersive-mode{overflow:hidden}
 <section id="audio-strip" hidden aria-label="声音及文字设置"><button id="sound">开启声音</button><label>音量<input id="volume" aria-label="音量" type="range" min="0" max="100" value="62"></label><button id="text-size">文字：标准</button><button id="hit-display" title="选择下一场战斗的原版命中显示方式" disabled>命中：数字</button><button id="battle-clock" title="等待：选人时暂停；持续：选人时继续原主扫描与敌方行动（实验）">战斗：等待</button><span id="audio-status" role="status">等待导入音频</span></section>
 <details id="player-settings" hidden><summary>画面与游玩辅助</summary>
  <div class="settings-grid">
+  <label>游戏界面<select id="game-ui"><option value="game">游戏内界面（原资源）</option><option value="legacy">经典辅助面板</option></select></label>
+  <label>人物与地图遮挡<select id="field-depth"><option value="enhanced">改进层次＋鬼屋扶手修正</option><option value="native">原版扫描投影</option><option value="legacy">226旧画面</option></select></label>
+  <label>居民碰撞<select id="resident-collision"><option value="native">遵循原版软占位</option><option value="avoid">避免走入居民足迹（辅助）</option></select></label>
+  <label>地图时钟<select id="clock-hud"><option value="follow">跟随原版</option><option value="show">始终显示</option><option value="hide">隐藏</option></select></label>
   <label>画面滤镜<select id="display-filter"><option value="pixel">原始像素</option><option value="scale2x">Scale2x 边缘平滑</option><option value="smooth">柔和缩放</option><option value="crt">CRT 扫描线</option></select></label>
   <label>材料提示<select id="material-markers"><option value="subtle">柔和拾取标记</option><option value="native">原始占位方块（诊断）</option></select></label>
   <label>战斗经验<select id="reward-experience"><option value="1">原版 ×1</option><option value="2">×2</option><option value="3">×3</option><option value="5">×5</option></select></label>
   <label>战斗金钱<select id="reward-money"><option value="1">原版 ×1</option><option value="2">×2</option><option value="3">×3</option><option value="5">×5</option></select></label>
   <label>战斗创意点<select id="reward-creative"><option value="1">原版 ×1</option><option value="2">×2</option><option value="3">×3</option><option value="5">×5</option></select></label>
+  <label>加速时有限音效<select id="sample-speed"><option value="follow">跟随加速</option><option value="native">保持原速</option></select></label>
+  <label>原版PDA栏目首次说明<select id="pda-introductions"><option value="show">显示</option><option value="skip">跳过新增栏目说明</option></select></label>
   <button id="reset-settings">恢复默认设置</button>
  </div>
- <p class="settings-note">滤镜仅改变显示；Scale2x 是边缘平滑算法，并非 xBR。收益倍率为可选辅助，只在之后开始的战斗获胜时结算，不修改剧情奖励、既有存档余额或战斗结果。默认 ×1；额外收益遵守数值上限。设置保存在本机浏览器，不写入原版资源或存档格式。</p>
+ <p class="settings-note">滤镜仅改变显示；Scale2x 是边缘平滑算法，并非 xBR。收益倍率为可选辅助，只在之后开始的战斗获胜时结算，不修改剧情奖励、既有存档余额或战斗结果。默认 ×1；额外收益遵守数值上限。加速音效可缩短有限音效（音高也会改变），音乐与无限循环音效保持原速，仍响应原版停止指令。背包：整理按钮或 I 键；丢弃按钮、右键物品或 Ctrl 键（均需确认）；方向键选择，画面获得焦点后空格使用、Tab / Shift+Tab 切换可用栏目。首次栏目说明默认启用，完成原剧情确认后记录已读；跳过仅影响新增五个栏目的说明，不跳过交易教学。设置保存在本机浏览器，不写入原版资源或存档格式。</p>
  </details>
 <p id="help" hidden>方向键 / WASD 移动，空格交谈，左键点击人物，右键单轴移动。Enter / 空格推进对话，Esc 暂停。触屏可长按方向键持续移动，切换点击移动或交谈。动画及等待自动推进。</p>
 <details id="developer" hidden><summary>开发者工具 · 不影响当前游戏</summary><div id="developer-panel">

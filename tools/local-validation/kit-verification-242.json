@@ -1,0 +1,792 @@
+{
+  "batch": 242,
+  "baselineBatch": 241,
+  "baselineArchiveSha256": "fa3ad11846866765fc5e3823748871502ba0ab6b44f6a88836b73ddb8970725f",
+  "playerSha256": "8e0ae70981ebed56d184d7e1259f060c774b5f704f2d0b4d7c0dbc35ee2d5eb3",
+  "manifestCases": 562,
+  "scope": "Original MAPW time-color target execution, bounded opt-in field daylight projection and exact native integer interpolation; host timer cadence is approximate.",
+  "daylight": {
+    "scope": "Actual MAPW 2 targets from natural saves, opt-in ordinary field palette projection, exact integer native callback logic with a nominal 30-callback host step; not full DOS timer or cinematic palette equivalence.",
+    "originalDefaultDisabled": true,
+    "program": 2,
+    "rows": [
+      {
+        "address": 1432,
+        "words": [
+          97,
+          92,
+          162,
+          55
+        ]
+      },
+      {
+        "address": 1448,
+        "words": [
+          128,
+          128,
+          128,
+          25
+        ]
+      },
+      {
+        "address": 1470,
+        "words": [
+          148,
+          109,
+          21,
+          50
+        ]
+      },
+      {
+        "address": 1492,
+        "words": [
+          15,
+          26,
+          71,
+          60
+        ]
+      }
+    ],
+    "runs": [
+      {
+        "label": "evening",
+        "inputSha256": "da2e6e20446e8a35bc950d4ba4db9724447a61be3aaedf8e5f7922b49c4605cc",
+        "frames": 1586,
+        "changes": [
+          {
+            "i": 0,
+            "frame": 73115,
+            "time": {
+              "hour": 18,
+              "minute": 46
+            },
+            "target": [
+              128,
+              128,
+              128
+            ],
+            "interval": 25
+          },
+          {
+            "i": 241,
+            "frame": 73356,
+            "time": {
+              "hour": 19,
+              "minute": 0
+            },
+            "target": [
+              148,
+              109,
+              21
+            ],
+            "interval": 50
+          },
+          {
+            "i": 1321,
+            "frame": 74436,
+            "time": {
+              "hour": 21,
+              "minute": 0
+            },
+            "target": [
+              15,
+              26,
+              71
+            ],
+            "interval": 60
+          }
+        ],
+        "rawPayloadExact": true,
+        "disabledByteExact": true
+      },
+      {
+        "label": "morning",
+        "inputSha256": "36dd5bed645c4f5b8431abe4834330892c07c4c3e29d3613097409d63d9856a5",
+        "frames": 960,
+        "changes": [
+          {
+            "i": 0,
+            "frame": 75515,
+            "time": {
+              "hour": 6,
+              "minute": 8
+            },
+            "target": [
+              97,
+              92,
+              162
+            ],
+            "interval": 55
+          },
+          {
+            "i": 931,
+            "frame": 76446,
+            "time": {
+              "hour": 7,
+              "minute": 0
+            },
+            "target": [
+              128,
+              128,
+              128
+            ],
+            "interval": 25
+          }
+        ],
+        "rawPayloadExact": true,
+        "disabledByteExact": true
+      },
+      {
+        "label": "indoor",
+        "inputSha256": "f1373ec03b65d2deee73e0e14ac736181d55ab13e33a90cf5d43e5a14f21ae99",
+        "frames": 5,
+        "changes": [
+          {
+            "i": 0,
+            "frame": 11990,
+            "time": {
+              "hour": 6,
+              "minute": 45
+            },
+            "target": [
+              97,
+              92,
+              162
+            ],
+            "interval": 55
+          }
+        ],
+        "rawPayloadExact": true,
+        "disabledByteExact": true
+      }
+    ],
+    "states": {
+      "enabled": {
+        "label": "enabled",
+        "scene": 364,
+        "frame": 73115,
+        "time": {
+          "hour": 18,
+          "minute": 46
+        },
+        "daylight": {
+          "enabled": true,
+          "current": [
+            128,
+            128,
+            128
+          ],
+          "counter": 0,
+          "target": [
+            128,
+            128,
+            128
+          ],
+          "interval": 25,
+          "applied": true
+        },
+        "sha256": "3acb85e9f2909e20f75d4792b0041520924f0e3e9e86a0bace3bae8db161c141",
+        "rgbaSha256": "6f0d283bbd6ed30886ff60fe3232a388945bc3dff251d72e0187d1686a60196b",
+        "rawRgbaSha256": "6f0d283bbd6ed30886ff60fe3232a388945bc3dff251d72e0187d1686a60196b",
+        "paletteSha256": "d55c65352d35bb8040a3f39c75bcc4cd3a3cd6172f9c9f9bd8a1e52ee48e7615",
+        "rawPaletteSha256": "d55c65352d35bb8040a3f39c75bcc4cd3a3cd6172f9c9f9bd8a1e52ee48e7615"
+      },
+      "dusk-start": {
+        "label": "dusk-start",
+        "scene": 364,
+        "frame": 73356,
+        "time": {
+          "hour": 19,
+          "minute": 0
+        },
+        "daylight": {
+          "enabled": true,
+          "current": [
+            128,
+            128,
+            128
+          ],
+          "counter": 30,
+          "target": [
+            148,
+            109,
+            21
+          ],
+          "interval": 50,
+          "applied": true
+        },
+        "sha256": "90f4eb1b4f195e345aa0612b5252468866afbaf6cac341bbcd6a958b31aad8bd",
+        "rgbaSha256": "59cff98563d1eebd3950df6bce411a1926c8e190e293736c3e2052df4243d99d",
+        "rawRgbaSha256": "59cff98563d1eebd3950df6bce411a1926c8e190e293736c3e2052df4243d99d",
+        "paletteSha256": "d55c65352d35bb8040a3f39c75bcc4cd3a3cd6172f9c9f9bd8a1e52ee48e7615",
+        "rawPaletteSha256": "d55c65352d35bb8040a3f39c75bcc4cd3a3cd6172f9c9f9bd8a1e52ee48e7615"
+      },
+      "dusk": {
+        "label": "dusk",
+        "scene": 364,
+        "frame": 73534,
+        "time": {
+          "hour": 19,
+          "minute": 20
+        },
+        "daylight": {
+          "enabled": true,
+          "current": [
+            148,
+            109,
+            21
+          ],
+          "counter": 20,
+          "target": [
+            148,
+            109,
+            21
+          ],
+          "interval": 50,
+          "applied": true
+        },
+        "sha256": "595e880e5659ec94935877d8e3568807deed4c499c37192745789b744a96b747",
+        "rgbaSha256": "af35e8dc27e9c9461d3ed1774ff2c93cb26523dd810372b032c41c6af660783c",
+        "rawRgbaSha256": "51a3f5649f49023f6a542860f2306630241cf123ed2baaff88843b70866b8598",
+        "paletteSha256": "0538aedab471e593503574fc07127e8181c9e813302818eaf4c626e054b8d1c9",
+        "rawPaletteSha256": "d55c65352d35bb8040a3f39c75bcc4cd3a3cd6172f9c9f9bd8a1e52ee48e7615"
+      },
+      "night": {
+        "label": "night",
+        "scene": 364,
+        "frame": 74701,
+        "time": {
+          "hour": 21,
+          "minute": 53
+        },
+        "daylight": {
+          "enabled": true,
+          "current": [
+            15,
+            26,
+            71
+          ],
+          "counter": 0,
+          "target": [
+            15,
+            26,
+            71
+          ],
+          "interval": 60,
+          "applied": true
+        },
+        "sha256": "be0bf1d7859b27f2071f96c244c53811b34e7447389e027b50fa19b628d7aefd",
+        "rgbaSha256": "f063cdb6a0cb09a7e99bfaee8246d945d8c3a02c9c69f8c5b9c27a8565092c78",
+        "rawRgbaSha256": "c826476ef0bc7f89a059f8a0f53bba217af8800ae85285f6e5f9276258aabd9a",
+        "paletteSha256": "ba3b11c92b8b35465228641753137cbf6e04517c580dcbf346f628e239b9cf01",
+        "rawPaletteSha256": "d55c65352d35bb8040a3f39c75bcc4cd3a3cd6172f9c9f9bd8a1e52ee48e7615"
+      },
+      "dawn": {
+        "label": "dawn",
+        "scene": 364,
+        "frame": 75581,
+        "time": {
+          "hour": 6,
+          "minute": 12
+        },
+        "daylight": {
+          "enabled": true,
+          "current": [
+            97,
+            92,
+            162
+          ],
+          "counter": 0,
+          "target": [
+            97,
+            92,
+            162
+          ],
+          "interval": 55,
+          "applied": true
+        },
+        "sha256": "8004b628c11c4875f102d1d0fc401cae90a55f89d4d303a5a55c61ef17ac62d4",
+        "rgbaSha256": "c8398812589c9e905d6effa2ef0eff23342762ac084a02f332010499d8247c54",
+        "rawRgbaSha256": "e838cb31168c6b9eee06703a1b092ccb7d8732d7bacfd332a56dc59d1470ef7f",
+        "paletteSha256": "73c514654b5f728e67369ceb9d0b4b3f2994361977bf07bfce5f3f13c49d6ea8",
+        "rawPaletteSha256": "d55c65352d35bb8040a3f39c75bcc4cd3a3cd6172f9c9f9bd8a1e52ee48e7615"
+      },
+      "day": {
+        "label": "day",
+        "scene": 364,
+        "frame": 76475,
+        "time": {
+          "hour": 7,
+          "minute": 1
+        },
+        "daylight": {
+          "enabled": true,
+          "current": [
+            128,
+            128,
+            128
+          ],
+          "counter": 15,
+          "target": [
+            128,
+            128,
+            128
+          ],
+          "interval": 25,
+          "applied": true
+        },
+        "sha256": "1f9e91a74be1a8f3720bdd42b26a13bb16a2b894251b5c1877a816bb33bb8799",
+        "rgbaSha256": "f58011422d3f9b54ec905d0296b404e085a7cd5a4cfcd03eaf89d0cd60d03c06",
+        "rawRgbaSha256": "f58011422d3f9b54ec905d0296b404e085a7cd5a4cfcd03eaf89d0cd60d03c06",
+        "paletteSha256": "d55c65352d35bb8040a3f39c75bcc4cd3a3cd6172f9c9f9bd8a1e52ee48e7615",
+        "rawPaletteSha256": "d55c65352d35bb8040a3f39c75bcc4cd3a3cd6172f9c9f9bd8a1e52ee48e7615"
+      },
+      "indoor": {
+        "label": "indoor",
+        "scene": 156,
+        "frame": 11995,
+        "time": {
+          "hour": 6,
+          "minute": 46
+        },
+        "daylight": {
+          "enabled": true,
+          "current": [
+            128,
+            128,
+            128
+          ],
+          "counter": 0,
+          "target": [
+            97,
+            92,
+            162
+          ],
+          "interval": 55,
+          "applied": false,
+          "block": "map-4000"
+        },
+        "sha256": "a660fbb49299f97f2bc6d3ed6b5ec6d2196693c9cb0cc7ad48b17a85e10390b0",
+        "rgbaSha256": "74adfb36dbff5bb2a1a6dadede5ed8a62330a15e6ca46e24ba9077b47c1b63c4",
+        "rawRgbaSha256": "74adfb36dbff5bb2a1a6dadede5ed8a62330a15e6ca46e24ba9077b47c1b63c4",
+        "paletteSha256": "c964efd34888bea96e24e613c08e3847bfc840d07ac537214f1bd32a6a2f74c1",
+        "rawPaletteSha256": "c964efd34888bea96e24e613c08e3847bfc840d07ac537214f1bd32a6a2f74c1"
+      }
+    },
+    "allRawPayloadsExact": true
+  },
+  "browserReports": {
+    "browser-daylight-242": {
+      "scope": "Actual browser setting toggle, five natural field witnesses, enabled/disabled framebuffer hashes, save/reload and eight real field updates. No DOS hardware timing claim.",
+      "build": 242,
+      "settingReversible": true,
+      "menuSuppressed": true,
+      "witnesses": [
+        {
+          "label": "dawn",
+          "scene": 364,
+          "time": {
+            "hour": 6,
+            "minute": 12
+          },
+          "enabledHash": "c8398812589c9e905d6effa2ef0eff23342762ac084a02f332010499d8247c54",
+          "disabledHash": "e838cb31168c6b9eee06703a1b092ccb7d8732d7bacfd332a56dc59d1470ef7f",
+          "applied": true,
+          "checkpointExact": true
+        },
+        {
+          "label": "day",
+          "scene": 364,
+          "time": {
+            "hour": 7,
+            "minute": 1
+          },
+          "enabledHash": "f58011422d3f9b54ec905d0296b404e085a7cd5a4cfcd03eaf89d0cd60d03c06",
+          "disabledHash": "f58011422d3f9b54ec905d0296b404e085a7cd5a4cfcd03eaf89d0cd60d03c06",
+          "applied": true,
+          "checkpointExact": true
+        },
+        {
+          "label": "dusk",
+          "scene": 364,
+          "time": {
+            "hour": 19,
+            "minute": 20
+          },
+          "enabledHash": "af35e8dc27e9c9461d3ed1774ff2c93cb26523dd810372b032c41c6af660783c",
+          "disabledHash": "51a3f5649f49023f6a542860f2306630241cf123ed2baaff88843b70866b8598",
+          "applied": true,
+          "checkpointExact": true
+        },
+        {
+          "label": "night",
+          "scene": 364,
+          "time": {
+            "hour": 21,
+            "minute": 53
+          },
+          "enabledHash": "f063cdb6a0cb09a7e99bfaee8246d945d8c3a02c9c69f8c5b9c27a8565092c78",
+          "disabledHash": "c826476ef0bc7f89a059f8a0f53bba217af8800ae85285f6e5f9276258aabd9a",
+          "applied": true,
+          "checkpointExact": true
+        },
+        {
+          "label": "indoor",
+          "scene": 156,
+          "time": {
+            "hour": 6,
+            "minute": 46
+          },
+          "enabledHash": "74adfb36dbff5bb2a1a6dadede5ed8a62330a15e6ca46e24ba9077b47c1b63c4",
+          "disabledHash": "74adfb36dbff5bb2a1a6dadede5ed8a62330a15e6ca46e24ba9077b47c1b63c4",
+          "applied": false,
+          "checkpointExact": true
+        }
+      ],
+      "liveTransition": [
+        {
+          "current": [
+            129,
+            127,
+            127
+          ],
+          "counter": 10,
+          "rgbaSha256": "6b9487ce36d2930a34e5bcc0f81531306be58b782f8acb268f3ea69386770599"
+        },
+        {
+          "current": [
+            129,
+            127,
+            127
+          ],
+          "counter": 40,
+          "rgbaSha256": "6b9487ce36d2930a34e5bcc0f81531306be58b782f8acb268f3ea69386770599"
+        },
+        {
+          "current": [
+            130,
+            126,
+            126
+          ],
+          "counter": 20,
+          "rgbaSha256": "8aca547a8dc2ade031eeb9c1122628a277b06f7c7d23832e0c394e02500c3066"
+        },
+        {
+          "current": [
+            131,
+            125,
+            125
+          ],
+          "counter": 0,
+          "rgbaSha256": "e9cf21d2e78a9a74be335a4a857f6a893e42ac244b3c57816f70398760a899a1"
+        },
+        {
+          "current": [
+            131,
+            125,
+            125
+          ],
+          "counter": 30,
+          "rgbaSha256": "dd5ba27b1d6382fb3dd42c73c2ad327c4edef37a2a7dc65b38f00013c12fe4c5"
+        },
+        {
+          "current": [
+            132,
+            124,
+            124
+          ],
+          "counter": 10,
+          "rgbaSha256": "e50c56aef6e0f48f748b62b3b3f92e997c63c6db335ea627e9e5ee63e1565a90"
+        },
+        {
+          "current": [
+            132,
+            124,
+            124
+          ],
+          "counter": 40,
+          "rgbaSha256": "2ecab1501cee2dee279d3736f0ec93d6a5f350f3397d90c9a6b076ca8565425d"
+        },
+        {
+          "current": [
+            133,
+            123,
+            123
+          ],
+          "counter": 20,
+          "rgbaSha256": "387d9b96315299c31ee70e6aec6e98e79bdad5577cdc6885733d641309777946"
+        }
+      ],
+      "narrowViewport": true,
+      "pageErrors": [],
+      "networkRequests": []
+    },
+    "browser-system-237": {
+      "scope": "Actual original system artwork and player adapters. Real local save download, file chooser load, title return; independent audio mixer and host settings; two native area selectors. No original DOS slot IO or tutorial parity.",
+      "build": 242,
+      "mix": {
+        "musicEnabled": true,
+        "effectsEnabled": false,
+        "musicVolume": 80,
+        "effectsVolume": 90
+      },
+      "clockHud": "hide",
+      "hitDisplayToggle": [
+        "数字",
+        "血条",
+        "数字"
+      ],
+      "nativeCommands": [
+        "load",
+        "effects",
+        "music",
+        "save",
+        "settings",
+        "exit"
+      ],
+      "saveSha256": "92efc15f1d5c305d3996b81c2d2fe05df26e4a7d95cc52ff7381e97b282d6241",
+      "savedPayloadExact": true,
+      "bothCheckpointsExact": true,
+      "realLoad": true,
+      "titleReturn": true,
+      "markerExamples": [
+        {
+          "x": 115,
+          "y": 135,
+          "marker": {
+            "selector": 0,
+            "anchor": {
+              "x": 275,
+              "y": 232
+            },
+            "x": 143,
+            "y": 82
+          }
+        },
+        {
+          "x": 338,
+          "y": 13,
+          "marker": {
+            "selector": 18,
+            "anchor": {
+              "x": 498,
+              "y": 110
+            },
+            "x": 143,
+            "y": 82
+          }
+        }
+      ],
+      "narrowViewport": true,
+      "pageErrors": [],
+      "networkRequests": []
+    },
+    "browser-field-system-241": {
+      "scope": "Actual original control-bit save/reload/reversal, read-only bars in recovery and actual naturally reached ORC55 first command. Browser input cadence is independently unit-tested, not a DOS clock differential.",
+      "build": 242,
+      "settingsExact": true,
+      "restoredExact": true,
+      "reversedExact": true,
+      "recoveryTargets": 3,
+      "recoveryBars": true,
+      "battleEncounter": 55,
+      "battleRows": [
+        {
+          "key": "P2",
+          "id": 1,
+          "sourceSlot": 4,
+          "portrait": 200,
+          "hp": 126,
+          "maxHp": 126,
+          "mp": 70,
+          "maxMp": 70,
+          "gauge": 885,
+          "gaugeCap": 999,
+          "ready": false,
+          "defeated": false,
+          "retreating": false,
+          "delayed": false,
+          "statusBits": 0
+        },
+        {
+          "key": "P0",
+          "id": 566,
+          "sourceSlot": 0,
+          "portrait": 382,
+          "hp": 110,
+          "maxHp": 110,
+          "mp": 36,
+          "maxMp": 36,
+          "gauge": 999,
+          "gaugeCap": 999,
+          "ready": true,
+          "defeated": false,
+          "retreating": false,
+          "delayed": false,
+          "statusBits": 0
+        },
+        {
+          "key": "P1",
+          "id": 394,
+          "sourceSlot": 1,
+          "portrait": 384,
+          "hp": 115,
+          "maxHp": 115,
+          "mp": 34,
+          "maxMp": 34,
+          "gauge": 965,
+          "gaugeCap": 999,
+          "ready": false,
+          "defeated": false,
+          "retreating": false,
+          "delayed": false,
+          "statusBits": 0
+        },
+        {
+          "key": "P3",
+          "id": 397,
+          "sourceSlot": 2,
+          "portrait": 356,
+          "hp": 107,
+          "maxHp": 107,
+          "mp": 20,
+          "maxMp": 20,
+          "gauge": 996,
+          "gaugeCap": 999,
+          "ready": false,
+          "defeated": false,
+          "retreating": false,
+          "delayed": false,
+          "statusBits": 0
+        }
+      ],
+      "battleBars": true,
+      "battleActions": 0,
+      "narrowViewport": true,
+      "pageErrors": [],
+      "networkRequests": []
+    }
+  },
+  "evaluations": [
+    {
+      "id": "daylight-242",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "3af5435598685a47350df126a2f1083dc30b0c90641fe1145184f7eca6be8beb"
+    },
+    {
+      "id": "browser-daylight-242",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "9705360029cf1e53b61f2ac984bc3eda65924470f8a1d0b1e65baadd99b02ecf"
+    },
+    {
+      "id": "field-system-241",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "224ea3876fb5ec6306a6918f379f929dc9129ec5ff0214372e6425488a7f7349"
+    },
+    {
+      "id": "battle-controls-route-233",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "2696b665b32639f9fa5fe25f5e2612cc9a57b5c95ddabc9c6507821a4239e0f2"
+    },
+    {
+      "id": "browser-system-237",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "9edae5e64f830c6fa623d846fbdfea82891d72eaa6f1e78fed67743fed44c119"
+    },
+    {
+      "id": "browser-field-system-241",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "079c92584e82584fe9e14486daf40d3248459d143a3cb1ae5731c79e32c6b996"
+    }
+  ],
+  "coreAssertions": {
+    "passed": 1159,
+    "failed": 0,
+    "mode": "offline node adapter"
+  },
+  "coordinatorTests": 32,
+  "releaseTests": 5,
+  "nativeRegistryTests": 7,
+  "architectureImports": 1309,
+  "architectureViolations": 0,
+  "nativeRegistry": {
+    "dispatch_entries": 185,
+    "distinct_dispatch_entries": 176,
+    "known_native_entries": 401,
+    "matrix_source_refs": 491,
+    "registry_source_refs": 777,
+    "documented_dependencies": 225,
+    "status": {
+      "CHNA": {
+        "partial": 119
+      },
+      "MAPW_LIVE": {
+        "partial": 33
+      },
+      "MAPW_PACKED": {
+        "partial": 33
+      }
+    },
+    "ida_function_count": null,
+    "ida_export_status": "unavailable"
+  },
+  "sourceAnchorRelocations": {
+    "docs/engine/opcode-matrix.json": 91,
+    "docs/engine/function-registry.json": 98
+  },
+  "formalToolchain": {
+    "formal-typecheck": {
+      "exit": 2,
+      "tail": "\n> opentuntown@0.0.0 typecheck\n> tsc --noEmit\n\nerror TS2688: Cannot find type definition file for 'vite/client'.\n  The file is in the program because:\n    Entry point of type library 'vite/client' specified in compilerOptions\n"
+    },
+    "formal-vitest": {
+      "exit": 127,
+      "tail": "\n> opentuntown@0.0.0 test\n> vitest run\n\nsh: 1: vitest: Permission denied\n"
+    },
+    "formal-vite-build": {
+      "exit": 2,
+      "tail": "\n> opentuntown@0.0.0 build\n> tsc --noEmit && vite build\n\nerror TS2688: Cannot find type definition file for 'vite/client'.\n  The file is in the program because:\n    Entry point of type library 'vite/client' specified in compilerOptions\n"
+    }
+  },
+  "coreBuild": true,
+  "standalonePlayerBuild": true,
+  "playerRebuildByteExact": true,
+  "daylightRepeat": {
+    "reportByteExact": true,
+    "checkpointFilesByteExact": 7
+  },
+  "historicalFieldSystemCheckpointByteExact": true,
+  "testFindings": {
+    "firstDriverMissingRendererImport": true,
+    "finalDriverPassed": true,
+    "productionCodeChangeForThisFailure": false
+  },
+  "fullManifestExecuted": false,
+  "formalLockedToolchainPassed": false,
+  "fullFreshReplayExecuted": false,
+  "limitations": [
+    "Original initialization is disabled; absent optional presentation register remains disabled. New state is an opt-in ordinary-field projection rather than an emulation of all native DAC buffer ownership.",
+    "Integer interpolation follows reviewed original callback rules; 30 nominal callbacks per completed field update is a host approximation, not a measured DOS timer mapping.",
+    "Conservatively suppress projection for indoor maps, menus, scripts, battles, map images, altered CHNA palette buffers, divergent script target and exceptional coefficients; not all such guards exercised in real gameplay.",
+    "Actual natural field progression and matching disabled sessions, not a fresh uninterrupted campaign or DOS differential.",
+    "Full562, formal Vite/Vitest, all cross-map effects, mobile physical devices and exact menu transitions remain unverified."
+  ]
+}

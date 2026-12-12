@@ -1,0 +1,1384 @@
+{
+  "batch": 309,
+  "currentPolicy": 309,
+  "stage": "cats",
+  "seedSha256": "b94309034e9d5f5c15c6f76d01a5eaa8821f50f3239b23983575380156d2e372",
+  "scope": "Natural continuation from verified current-policy map300 checkpoints via ordinary movement, live MAPW contacts, actual player combat intents and original script settlement. No injected attributes, flags, items, positions or battle results.",
+  "phase": "cats-complete",
+  "traceTail": [],
+  "initial": 6419,
+  "final": {
+    "point": {
+      "scene": 300,
+      "p": {
+        "x": 36,
+        "y": 21
+      },
+      "frame": 6599,
+      "phase": "field"
+    },
+    "flags": [
+      40,
+      42,
+      46,
+      50,
+      51,
+      52,
+      53,
+      54,
+      56,
+      119,
+      141,
+      142,
+      143,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      156,
+      157,
+      158,
+      159,
+      172,
+      173,
+      179,
+      185,
+      186,
+      229,
+      236,
+      248,
+      280,
+      281,
+      307,
+      309,
+      310,
+      311,
+      319,
+      390,
+      504,
+      506,
+      509,
+      510,
+      511,
+      514,
+      516,
+      517,
+      521,
+      524,
+      722,
+      747,
+      788,
+      821,
+      980,
+      981,
+      982,
+      983,
+      984,
+      985,
+      994,
+      995,
+      1002,
+      1012,
+      1013,
+      1014,
+      1026,
+      1078
+    ],
+    "records": [
+      63
+    ],
+    "variables": [
+      10,
+      39,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "inventory": [
+      {
+        "id": 331,
+        "count": 47
+      }
+    ],
+    "money": 581,
+    "party": [
+      {
+        "id": 435,
+        "hp": 55,
+        "maxHp": 55,
+        "level": 8,
+        "mp": 17,
+        "maxMp": 17,
+        "skills": [
+          11,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 1,
+        "hp": 65,
+        "maxHp": 65,
+        "level": 8,
+        "mp": 27,
+        "maxMp": 27,
+        "skills": [
+          9,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "elapsed": {
+      "hours": 3,
+      "minutes": 0
+    },
+    "equipment": [
+      155,
+      218,
+      6,
+      6,
+      0
+    ],
+    "calculated": [
+      22,
+      15,
+      26
+    ],
+    "action": 13,
+    "cp": 61
+  },
+  "steps": 208,
+  "completed": 28,
+  "battles": [
+    {
+      "encounter": 15,
+      "outcome": 2,
+      "actions": 17,
+      "ticks": 882,
+      "reward": {
+        "money": 13,
+        "totalExperience": 13,
+        "experiencePerSurvivor": 6,
+        "creativePoints": 4,
+        "survivors": 2
+      },
+      "skills": [
+        {
+          "source": "P0",
+          "target": "E1",
+          "use": {
+            "skillId": 8,
+            "name": "大米滾蛋",
+            "actionId": 5,
+            "mpBefore": 15,
+            "mpAfter": 5
+          },
+          "kind": "damage",
+          "amount": 11
+        }
+      ],
+      "mapSweep": {
+        "count": 1287,
+        "visited": 18018,
+        "dispatched": 4972,
+        "delayed": 13046,
+        "opcodes": {
+          "0": 16,
+          "7": 952,
+          "12": 3778,
+          "14": 4,
+          "15": 210,
+          "16": 12
+        },
+        "clocks": {
+          "idle": 882,
+          "action": 405
+        }
+      },
+      "registerWrites": [
+        {
+          "tick": 937,
+          "clock": "action",
+          "opcodes": {
+            "7": 2,
+            "12": 6,
+            "14": 1
+          },
+          "changes": {
+            "addedFlags": [
+              704
+            ],
+            "removedFlags": [],
+            "variables": []
+          }
+        }
+      ],
+      "currentRestore": {
+        "result": {
+          "kind": "applied",
+          "scene": 300,
+          "encounter": 15,
+          "returnCandidate": "applied"
+        },
+        "waits": 1,
+        "returnInfo": {
+          "evacuatedSlots": [
+            30,
+            31,
+            43,
+            44,
+            64,
+            66,
+            67
+          ],
+          "hasPreview": true,
+          "stages": 30,
+          "frames": 30,
+          "hasRestoration": true
+        },
+        "sweeps": 20,
+        "rngBefore": 5704,
+        "rngAfter": 5712,
+        "visited": 280,
+        "dispatched": 75,
+        "moves": 85,
+        "draws": 72,
+        "sounds": 0
+      }
+    },
+    {
+      "encounter": 16,
+      "outcome": 2,
+      "actions": 10,
+      "ticks": 577,
+      "reward": {
+        "money": 10,
+        "totalExperience": 10,
+        "experiencePerSurvivor": 5,
+        "creativePoints": 3,
+        "survivors": 2
+      },
+      "skills": [],
+      "mapSweep": {
+        "count": 812,
+        "visited": 11368,
+        "dispatched": 3138,
+        "delayed": 8230,
+        "opcodes": {
+          "0": 10,
+          "7": 328,
+          "12": 2774,
+          "14": 4,
+          "15": 16,
+          "16": 6
+        },
+        "clocks": {
+          "idle": 577,
+          "action": 235
+        }
+      },
+      "registerWrites": [
+        {
+          "tick": 517,
+          "clock": "action",
+          "opcodes": {
+            "12": 7,
+            "14": 1,
+            "15": 1
+          },
+          "changes": {
+            "addedFlags": [],
+            "removedFlags": [
+              704
+            ],
+            "variables": []
+          }
+        }
+      ],
+      "currentRestore": {
+        "result": {
+          "kind": "applied",
+          "scene": 300,
+          "encounter": 16,
+          "returnCandidate": "applied"
+        },
+        "waits": 1,
+        "returnInfo": {
+          "evacuatedSlots": [
+            39
+          ],
+          "hasPreview": true,
+          "stages": 45,
+          "frames": 45,
+          "hasRestoration": true
+        },
+        "sweeps": 20,
+        "rngBefore": 5916,
+        "rngAfter": 5916,
+        "visited": 280,
+        "dispatched": 77,
+        "moves": 99,
+        "draws": 77,
+        "sounds": 0
+      }
+    },
+    {
+      "encounter": 17,
+      "outcome": 2,
+      "actions": 18,
+      "ticks": 926,
+      "reward": {
+        "money": 15,
+        "totalExperience": 15,
+        "experiencePerSurvivor": 7,
+        "creativePoints": 4,
+        "survivors": 2
+      },
+      "skills": [],
+      "mapSweep": {
+        "count": 1377,
+        "visited": 19278,
+        "dispatched": 5321,
+        "delayed": 13957,
+        "opcodes": {
+          "0": 18,
+          "7": 847,
+          "12": 4414,
+          "14": 6,
+          "15": 24,
+          "16": 12
+        },
+        "clocks": {
+          "idle": 926,
+          "action": 451
+        }
+      },
+      "registerWrites": [
+        {
+          "tick": 69,
+          "clock": "action",
+          "opcodes": {
+            "12": 3,
+            "14": 1,
+            "15": 1
+          },
+          "changes": {
+            "addedFlags": [],
+            "removedFlags": [
+              704
+            ],
+            "variables": []
+          }
+        }
+      ],
+      "currentRestore": {
+        "result": {
+          "kind": "applied",
+          "scene": 300,
+          "encounter": 17
+        },
+        "waits": 1,
+        "returnInfo": {
+          "evacuatedSlots": [],
+          "hasPreview": false,
+          "stages": 0,
+          "frames": 0,
+          "hasRestoration": false
+        },
+        "sweeps": 20,
+        "rngBefore": 6296,
+        "rngAfter": 6304,
+        "visited": 280,
+        "dispatched": 78,
+        "moves": 111,
+        "draws": 76,
+        "sounds": 0
+      }
+    }
+  ],
+  "scripts": [
+    {
+      "scene": 300,
+      "reference": 342,
+      "cause": "region"
+    },
+    {
+      "scene": 300,
+      "reference": 342,
+      "cause": "region"
+    },
+    {
+      "scene": 300,
+      "reference": 342,
+      "cause": "region"
+    },
+    {
+      "scene": 300,
+      "reference": 342,
+      "cause": "region"
+    },
+    {
+      "scene": 300,
+      "reference": 342,
+      "cause": "region"
+    },
+    {
+      "scene": 300,
+      "reference": 342,
+      "cause": "region"
+    },
+    {
+      "scene": 300,
+      "reference": 342,
+      "cause": "region"
+    },
+    {
+      "scene": 300,
+      "reference": 342,
+      "cause": "region"
+    },
+    {
+      "scene": 300,
+      "reference": 342,
+      "cause": "region"
+    },
+    {
+      "scene": 300,
+      "reference": 342,
+      "cause": "region"
+    },
+    {
+      "scene": 300,
+      "reference": 342,
+      "cause": "region"
+    },
+    {
+      "scene": 300,
+      "reference": 342,
+      "cause": "region"
+    },
+    {
+      "scene": 300,
+      "reference": 343,
+      "cause": "region"
+    },
+    {
+      "scene": 300,
+      "reference": 343,
+      "cause": "region"
+    },
+    {
+      "scene": 300,
+      "reference": 343,
+      "cause": "region"
+    },
+    {
+      "scene": 300,
+      "reference": 905,
+      "cause": "proximity"
+    },
+    {
+      "scene": 300,
+      "reference": 419,
+      "cause": "region"
+    },
+    {
+      "scene": 300,
+      "reference": 419,
+      "cause": "region"
+    },
+    {
+      "scene": 300,
+      "reference": 419,
+      "cause": "region"
+    },
+    {
+      "scene": 300,
+      "reference": 906,
+      "cause": "collision"
+    },
+    {
+      "scene": 300,
+      "reference": 322,
+      "cause": "region"
+    },
+    {
+      "scene": 300,
+      "reference": 322,
+      "cause": "region"
+    },
+    {
+      "scene": 300,
+      "reference": 322,
+      "cause": "region"
+    },
+    {
+      "scene": 300,
+      "reference": 909,
+      "cause": "region"
+    },
+    {
+      "scene": 300,
+      "reference": 908,
+      "cause": "region"
+    },
+    {
+      "scene": 300,
+      "reference": 908,
+      "cause": "region"
+    },
+    {
+      "scene": 300,
+      "reference": 908,
+      "cause": "region"
+    },
+    {
+      "scene": 300,
+      "reference": 907,
+      "cause": "collision"
+    }
+  ],
+  "resultDraws": [],
+  "unmatched": [
+    {
+      "scene": 300,
+      "cell": 16968,
+      "p": {
+        "x": 38,
+        "y": 21
+      },
+      "frame": 6592
+    }
+  ],
+  "checkpoints": [
+    {
+      "label": "victory15",
+      "sha256": "10dbf9b6ced9917dd6b3082b40989e17ea0bdd207ff31c6aff8e278030f41fab",
+      "point": {
+        "scene": 300,
+        "p": {
+          "x": 178,
+          "y": 19
+        },
+        "frame": 6450,
+        "phase": "field"
+      },
+      "flags": [
+        40,
+        42,
+        46,
+        50,
+        51,
+        52,
+        53,
+        54,
+        56,
+        119,
+        141,
+        142,
+        143,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        156,
+        157,
+        158,
+        159,
+        172,
+        173,
+        179,
+        185,
+        186,
+        229,
+        236,
+        248,
+        280,
+        281,
+        307,
+        309,
+        310,
+        311,
+        390,
+        504,
+        506,
+        509,
+        510,
+        511,
+        514,
+        516,
+        517,
+        521,
+        524,
+        722,
+        747,
+        788,
+        821,
+        980,
+        981,
+        982,
+        983,
+        984,
+        985,
+        994,
+        995,
+        1002,
+        1012,
+        1013,
+        1014,
+        1018,
+        1019,
+        1026,
+        1030,
+        1078
+      ],
+      "records": [
+        63
+      ],
+      "variables": [
+        10,
+        39,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inventory": [
+        {
+          "id": 331,
+          "count": 47
+        }
+      ],
+      "money": 556,
+      "party": [
+        {
+          "id": 435,
+          "hp": 48,
+          "maxHp": 52,
+          "level": 7,
+          "mp": 5,
+          "maxMp": 15,
+          "skills": [
+            11,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 1,
+          "hp": 50,
+          "maxHp": 60,
+          "level": 7,
+          "mp": 24,
+          "maxMp": 24,
+          "skills": [
+            9,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "elapsed": {
+        "hours": 2,
+        "minutes": 49
+      },
+      "equipment": [
+        155,
+        218,
+        6,
+        6,
+        0
+      ],
+      "calculated": [
+        20,
+        14,
+        26
+      ],
+      "action": 13,
+      "cp": 54
+    },
+    {
+      "label": "victory16",
+      "sha256": "c7933fd086fa07bd554f1ec095780f040d03a4a6459cf443aaf5e6d49dca9c90",
+      "point": {
+        "scene": 300,
+        "p": {
+          "x": 94,
+          "y": 21
+        },
+        "frame": 6536,
+        "phase": "field"
+      },
+      "flags": [
+        40,
+        42,
+        46,
+        50,
+        51,
+        52,
+        53,
+        54,
+        56,
+        119,
+        141,
+        142,
+        143,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        156,
+        157,
+        158,
+        159,
+        172,
+        173,
+        179,
+        185,
+        186,
+        229,
+        236,
+        248,
+        280,
+        281,
+        307,
+        309,
+        310,
+        311,
+        390,
+        504,
+        506,
+        509,
+        510,
+        511,
+        514,
+        516,
+        517,
+        521,
+        524,
+        722,
+        747,
+        788,
+        821,
+        980,
+        981,
+        982,
+        983,
+        984,
+        985,
+        994,
+        995,
+        1002,
+        1012,
+        1013,
+        1014,
+        1026,
+        1078
+      ],
+      "records": [
+        63
+      ],
+      "variables": [
+        10,
+        39,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inventory": [
+        {
+          "id": 331,
+          "count": 47
+        }
+      ],
+      "money": 566,
+      "party": [
+        {
+          "id": 435,
+          "hp": 52,
+          "maxHp": 52,
+          "level": 7,
+          "mp": 9,
+          "maxMp": 15,
+          "skills": [
+            11,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 1,
+          "hp": 48,
+          "maxHp": 60,
+          "level": 7,
+          "mp": 24,
+          "maxMp": 24,
+          "skills": [
+            9,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "elapsed": {
+        "hours": 2,
+        "minutes": 57
+      },
+      "equipment": [
+        155,
+        218,
+        6,
+        6,
+        0
+      ],
+      "calculated": [
+        20,
+        14,
+        26
+      ],
+      "action": 13,
+      "cp": 57
+    },
+    {
+      "label": "victory17",
+      "sha256": "fabb5b7276daac493e4c2a93e5f89d929fdf15c77d242280ff4bb8de34b6937d",
+      "point": {
+        "scene": 300,
+        "p": {
+          "x": 36,
+          "y": 21
+        },
+        "frame": 6599,
+        "phase": "field"
+      },
+      "flags": [
+        40,
+        42,
+        46,
+        50,
+        51,
+        52,
+        53,
+        54,
+        56,
+        119,
+        141,
+        142,
+        143,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        156,
+        157,
+        158,
+        159,
+        172,
+        173,
+        179,
+        185,
+        186,
+        229,
+        236,
+        248,
+        280,
+        281,
+        307,
+        309,
+        310,
+        311,
+        319,
+        390,
+        504,
+        506,
+        509,
+        510,
+        511,
+        514,
+        516,
+        517,
+        521,
+        524,
+        722,
+        747,
+        788,
+        821,
+        980,
+        981,
+        982,
+        983,
+        984,
+        985,
+        994,
+        995,
+        1002,
+        1012,
+        1013,
+        1014,
+        1026,
+        1078
+      ],
+      "records": [
+        63
+      ],
+      "variables": [
+        10,
+        39,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inventory": [
+        {
+          "id": 331,
+          "count": 47
+        }
+      ],
+      "money": 581,
+      "party": [
+        {
+          "id": 435,
+          "hp": 55,
+          "maxHp": 55,
+          "level": 8,
+          "mp": 17,
+          "maxMp": 17,
+          "skills": [
+            11,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 1,
+          "hp": 65,
+          "maxHp": 65,
+          "level": 8,
+          "mp": 27,
+          "maxMp": 27,
+          "skills": [
+            9,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "elapsed": {
+        "hours": 3,
+        "minutes": 0
+      },
+      "equipment": [
+        155,
+        218,
+        6,
+        6,
+        0
+      ],
+      "calculated": [
+        22,
+        15,
+        26
+      ],
+      "action": 13,
+      "cp": 61
+    },
+    {
+      "label": "cats-complete",
+      "sha256": "fabb5b7276daac493e4c2a93e5f89d929fdf15c77d242280ff4bb8de34b6937d",
+      "point": {
+        "scene": 300,
+        "p": {
+          "x": 36,
+          "y": 21
+        },
+        "frame": 6599,
+        "phase": "field"
+      },
+      "flags": [
+        40,
+        42,
+        46,
+        50,
+        51,
+        52,
+        53,
+        54,
+        56,
+        119,
+        141,
+        142,
+        143,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        156,
+        157,
+        158,
+        159,
+        172,
+        173,
+        179,
+        185,
+        186,
+        229,
+        236,
+        248,
+        280,
+        281,
+        307,
+        309,
+        310,
+        311,
+        319,
+        390,
+        504,
+        506,
+        509,
+        510,
+        511,
+        514,
+        516,
+        517,
+        521,
+        524,
+        722,
+        747,
+        788,
+        821,
+        980,
+        981,
+        982,
+        983,
+        984,
+        985,
+        994,
+        995,
+        1002,
+        1012,
+        1013,
+        1014,
+        1026,
+        1078
+      ],
+      "records": [
+        63
+      ],
+      "variables": [
+        10,
+        39,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inventory": [
+        {
+          "id": 331,
+          "count": 47
+        }
+      ],
+      "money": 581,
+      "party": [
+        {
+          "id": 435,
+          "hp": 55,
+          "maxHp": 55,
+          "level": 8,
+          "mp": 17,
+          "maxMp": 17,
+          "skills": [
+            11,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 1,
+          "hp": 65,
+          "maxHp": 65,
+          "level": 8,
+          "mp": 27,
+          "maxMp": 27,
+          "skills": [
+            9,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "elapsed": {
+        "hours": 3,
+        "minutes": 0
+      },
+      "equipment": [
+        155,
+        218,
+        6,
+        6,
+        0
+      ],
+      "calculated": [
+        22,
+        15,
+        26
+      ],
+      "action": 13,
+      "cp": 61
+    }
+  ]
+}

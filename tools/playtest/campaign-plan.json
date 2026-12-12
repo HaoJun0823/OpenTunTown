@@ -1,0 +1,5524 @@
+{
+  "schema": 1,
+  "name": "playable-1.0-campaign",
+  "baselineBatch": 323,
+  "playerBuild": 314,
+  "seed": {
+    "filename": "Batch323-record104.json",
+    "sha256": "523d52866b829fb957ab3f9fe2196aee9c8d4e42cfcdf5a9c8205893ced3db8f",
+    "scene": 158,
+    "records": [
+      104
+    ]
+  },
+  "policy": {
+    "scope": "Resume actual current campaign to terminal; no DOS historical numeric/hash comparison.",
+    "requiredTerminal": {
+      "scene": 893,
+      "reference": 1464,
+      "opcode": 110,
+      "victories": [
+        62,
+        63
+      ]
+    },
+    "historicalManifestUntouched": true,
+    "requireSceneAndRecords": true,
+    "allowAdditionalBattles": true,
+    "compatibilityFallback": "warning, not automatic failure if actual game reaches a stable checkpoint"
+  },
+  "stages": [
+    {
+      "id": "natural-186-01",
+      "driver": "tools/verify-natural-middle-186.mjs",
+      "args": [
+        "--stage=t:10,inspect",
+        "--route-budget=200"
+      ],
+      "timeout": 2400,
+      "expectedScene": 158,
+      "expectedRecords": [
+        104
+      ],
+      "historicalEncounters": [],
+      "milestone": "186"
+    },
+    {
+      "id": "natural-186-02",
+      "driver": "tools/verify-natural-middle-186.mjs",
+      "args": [
+        "--stage=p:151,inspect",
+        "--route-budget=250"
+      ],
+      "timeout": 2400,
+      "expectedScene": 151,
+      "expectedRecords": [
+        104
+      ],
+      "historicalEncounters": [],
+      "milestone": "186"
+    },
+    {
+      "id": "natural-186-03",
+      "driver": "tools/verify-natural-middle-186.mjs",
+      "args": [
+        "--stage=s:746,inspect",
+        "--route-budget=200"
+      ],
+      "timeout": 2400,
+      "expectedScene": 151,
+      "expectedRecords": [
+        104
+      ],
+      "historicalEncounters": [],
+      "milestone": "186"
+    },
+    {
+      "id": "natural-186-04",
+      "driver": "tools/verify-natural-middle-186.mjs",
+      "args": [
+        "--stage=t:1593,inspect",
+        "--route-budget=250"
+      ],
+      "timeout": 2400,
+      "expectedScene": 151,
+      "expectedRecords": [
+        104
+      ],
+      "historicalEncounters": [],
+      "milestone": "186"
+    },
+    {
+      "id": "natural-186-05",
+      "driver": "tools/verify-natural-middle-186.mjs",
+      "args": [
+        "--stage=b:339,inspect",
+        "--route-budget=200"
+      ],
+      "timeout": 2400,
+      "expectedScene": 151,
+      "expectedRecords": [
+        105
+      ],
+      "historicalEncounters": [],
+      "milestone": "186"
+    },
+    {
+      "id": "natural-186-06",
+      "driver": "tools/verify-natural-middle-186.mjs",
+      "args": [
+        "--stage=t:372,inspect",
+        "--route-budget=250"
+      ],
+      "timeout": 2400,
+      "expectedScene": 528,
+      "expectedRecords": [
+        106
+      ],
+      "historicalEncounters": [],
+      "milestone": "186"
+    },
+    {
+      "id": "natural-186-07",
+      "driver": "tools/verify-natural-middle-186.mjs",
+      "args": [
+        "--stage=p:487,inspect",
+        "--route-budget=250"
+      ],
+      "timeout": 2400,
+      "expectedScene": 487,
+      "expectedRecords": [
+        106
+      ],
+      "historicalEncounters": [],
+      "milestone": "186"
+    },
+    {
+      "id": "natural-186-08",
+      "driver": "tools/verify-natural-middle-186.mjs",
+      "args": [
+        "--stage=p:485,p:481,s:110,p:477,p:202,inspect",
+        "--route-budget=350"
+      ],
+      "timeout": 2400,
+      "expectedScene": 202,
+      "expectedRecords": [
+        106
+      ],
+      "historicalEncounters": [],
+      "milestone": "186"
+    },
+    {
+      "id": "natural-186-09",
+      "driver": "tools/verify-natural-middle-186.mjs",
+      "args": [
+        "--stage=s:239,inspect",
+        "--route-budget=500"
+      ],
+      "timeout": 2400,
+      "expectedScene": 202,
+      "expectedRecords": [
+        107
+      ],
+      "historicalEncounters": [],
+      "milestone": "186"
+    },
+    {
+      "id": "natural-186-10",
+      "driver": "tools/verify-natural-middle-186.mjs",
+      "args": [
+        "--stage=p:222,p:300,p:344,p:364,p:366,p:521",
+        "--route-budget=800"
+      ],
+      "timeout": 2400,
+      "expectedScene": 521,
+      "expectedRecords": [
+        107
+      ],
+      "historicalEncounters": [],
+      "milestone": "186"
+    },
+    {
+      "id": "natural-186-11",
+      "driver": "tools/verify-natural-middle-186.mjs",
+      "args": [
+        "--stage=p:516,p:421,p:454,inspect",
+        "--route-budget=400"
+      ],
+      "timeout": 2400,
+      "expectedScene": 454,
+      "expectedRecords": [
+        107
+      ],
+      "historicalEncounters": [],
+      "milestone": "186"
+    },
+    {
+      "id": "natural-186-12",
+      "driver": "tools/verify-natural-middle-186.mjs",
+      "args": [
+        "--stage=p:456,inspect",
+        "--route-budget=200"
+      ],
+      "timeout": 2400,
+      "expectedScene": 456,
+      "expectedRecords": [
+        107
+      ],
+      "historicalEncounters": [],
+      "milestone": "186"
+    },
+    {
+      "id": "natural-186-13",
+      "driver": "tools/verify-natural-middle-186.mjs",
+      "args": [
+        "--stage=p:460,inspect",
+        "--route-budget=200"
+      ],
+      "timeout": 2400,
+      "expectedScene": 460,
+      "expectedRecords": [
+        107
+      ],
+      "historicalEncounters": [],
+      "milestone": "186"
+    },
+    {
+      "id": "natural-186-14",
+      "driver": "tools/verify-natural-middle-186.mjs",
+      "args": [
+        "--stage=s:762,inspect",
+        "--route-budget=180"
+      ],
+      "timeout": 2400,
+      "expectedScene": 460,
+      "expectedRecords": [
+        108
+      ],
+      "historicalEncounters": [],
+      "milestone": "186"
+    },
+    {
+      "id": "natural-186-15",
+      "driver": "tools/verify-natural-middle-186.mjs",
+      "args": [
+        "--stage=p:529,inspect",
+        "--route-budget=180"
+      ],
+      "timeout": 2400,
+      "expectedScene": 529,
+      "expectedRecords": [
+        108
+      ],
+      "historicalEncounters": [],
+      "milestone": "186"
+    },
+    {
+      "id": "natural-186-16",
+      "driver": "tools/verify-natural-middle-186.mjs",
+      "args": [
+        "--stage=p:534,inspect",
+        "--route-budget=250"
+      ],
+      "timeout": 2400,
+      "expectedScene": 534,
+      "expectedRecords": [
+        108
+      ],
+      "historicalEncounters": [],
+      "milestone": "186"
+    },
+    {
+      "id": "natural-186-17",
+      "driver": "tools/verify-natural-middle-186.mjs",
+      "args": [
+        "--stage=p:536,p:540,p:546,inspect",
+        "--route-budget=300"
+      ],
+      "timeout": 2400,
+      "expectedScene": 546,
+      "expectedRecords": [
+        108
+      ],
+      "historicalEncounters": [],
+      "milestone": "186"
+    },
+    {
+      "id": "natural-186-18",
+      "driver": "tools/verify-natural-middle-186.mjs",
+      "args": [
+        "--stage=b:1733,inspect",
+        "--route-budget=300"
+      ],
+      "timeout": 2400,
+      "expectedScene": 546,
+      "expectedRecords": [
+        106
+      ],
+      "historicalEncounters": [],
+      "milestone": "186"
+    },
+    {
+      "id": "natural-186-19",
+      "driver": "tools/verify-natural-middle-186.mjs",
+      "args": [
+        "--stage=p:547,p:541,p:537,p:535,p:530,inspect",
+        "--route-budget=400"
+      ],
+      "timeout": 2400,
+      "expectedScene": 530,
+      "expectedRecords": [
+        106
+      ],
+      "historicalEncounters": [],
+      "milestone": "186"
+    },
+    {
+      "id": "natural-186-20",
+      "driver": "tools/verify-natural-middle-186.mjs",
+      "args": [
+        "--stage=p:461,p:457,p:455,inspect",
+        "--route-budget=300"
+      ],
+      "timeout": 2400,
+      "expectedScene": 455,
+      "expectedRecords": [
+        106
+      ],
+      "historicalEncounters": [],
+      "milestone": "186"
+    },
+    {
+      "id": "natural-186-21",
+      "driver": "tools/verify-natural-middle-186.mjs",
+      "args": [
+        "--stage=s:761,inspect",
+        "--route-budget=250"
+      ],
+      "timeout": 2400,
+      "expectedScene": 552,
+      "expectedRecords": [
+        86
+      ],
+      "historicalEncounters": [],
+      "milestone": "186"
+    },
+    {
+      "id": "natural-187-01",
+      "driver": "tools/verify-natural-middle-187.mjs",
+      "args": [
+        "--stage=t:358,t:11,t:397,t:26,inspect",
+        "--route-budget=200"
+      ],
+      "timeout": 2400,
+      "expectedScene": 552,
+      "expectedRecords": [
+        86
+      ],
+      "historicalEncounters": [],
+      "milestone": "187"
+    },
+    {
+      "id": "natural-187-02",
+      "driver": "tools/verify-natural-middle-187.mjs",
+      "args": [
+        "--stage=b:337,inspect",
+        "--route-budget=200"
+      ],
+      "timeout": 2400,
+      "expectedScene": 552,
+      "expectedRecords": [
+        86
+      ],
+      "historicalEncounters": [],
+      "milestone": "187"
+    },
+    {
+      "id": "natural-187-03",
+      "driver": "tools/verify-natural-middle-187.mjs",
+      "args": [
+        "--stage=t:358,inspect",
+        "--route-budget=200"
+      ],
+      "timeout": 2400,
+      "expectedScene": 531,
+      "expectedRecords": [
+        109
+      ],
+      "historicalEncounters": [],
+      "milestone": "187"
+    },
+    {
+      "id": "natural-187-04",
+      "driver": "tools/verify-natural-middle-187.mjs",
+      "args": [
+        "--stage=p:553,inspect",
+        "--route-budget=200"
+      ],
+      "timeout": 2400,
+      "expectedScene": 553,
+      "expectedRecords": [
+        109
+      ],
+      "historicalEncounters": [],
+      "milestone": "187"
+    },
+    {
+      "id": "natural-187-05",
+      "driver": "tools/verify-natural-middle-187.mjs",
+      "args": [
+        "--stage=move:4:1,s:770,inspect",
+        "--route-budget=200"
+      ],
+      "timeout": 2400,
+      "expectedScene": 553,
+      "expectedRecords": [
+        109
+      ],
+      "historicalEncounters": [],
+      "milestone": "187"
+    },
+    {
+      "id": "natural-187-06",
+      "driver": "tools/verify-natural-middle-187.mjs",
+      "args": [
+        "--stage=p:555,inspect",
+        "--route-budget=250"
+      ],
+      "timeout": 2400,
+      "expectedScene": 555,
+      "expectedRecords": [
+        109
+      ],
+      "historicalEncounters": [],
+      "milestone": "187"
+    },
+    {
+      "id": "natural-187-07",
+      "driver": "tools/verify-natural-middle-187.mjs",
+      "args": [
+        "--stage=p:557,inspect",
+        "--route-budget=250"
+      ],
+      "timeout": 2400,
+      "expectedScene": 557,
+      "expectedRecords": [
+        109
+      ],
+      "historicalEncounters": [],
+      "milestone": "187"
+    },
+    {
+      "id": "natural-187-08",
+      "driver": "tools/verify-natural-middle-187.mjs",
+      "args": [
+        "--stage=p:564,p:568,p:573,inspect",
+        "--route-budget=300"
+      ],
+      "timeout": 2400,
+      "expectedScene": 573,
+      "expectedRecords": [
+        109
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 78,
+          "outcome": 2
+        }
+      ],
+      "milestone": "187"
+    },
+    {
+      "id": "natural-187-09",
+      "driver": "tools/verify-natural-middle-187.mjs",
+      "args": [
+        "--stage=s:771,inspect",
+        "--route-budget=200"
+      ],
+      "timeout": 2400,
+      "expectedScene": 573,
+      "expectedRecords": [
+        110
+      ],
+      "historicalEncounters": [],
+      "milestone": "187"
+    },
+    {
+      "id": "natural-187-10",
+      "driver": "tools/verify-natural-middle-187.mjs",
+      "args": [
+        "--stage=p:574,p:567,p:563,p:558,p:556,p:554,p:532,inspect",
+        "--route-budget=350"
+      ],
+      "timeout": 2400,
+      "expectedScene": 532,
+      "expectedRecords": [
+        110
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 76,
+          "outcome": 2
+        }
+      ],
+      "milestone": "187"
+    },
+    {
+      "id": "natural-187-11",
+      "driver": "tools/verify-natural-middle-187.mjs",
+      "args": [
+        "--stage=move:4:1,s:773,inspect",
+        "--route-budget=150"
+      ],
+      "timeout": 2400,
+      "expectedScene": 532,
+      "expectedRecords": [
+        111
+      ],
+      "historicalEncounters": [],
+      "milestone": "187"
+    },
+    {
+      "id": "natural-187-12",
+      "driver": "tools/verify-natural-middle-187.mjs",
+      "args": [
+        "--stage=p:590,inspect",
+        "--route-budget=200"
+      ],
+      "timeout": 2400,
+      "expectedScene": 590,
+      "expectedRecords": [
+        111
+      ],
+      "historicalEncounters": [],
+      "milestone": "187"
+    },
+    {
+      "id": "natural-187-13",
+      "driver": "tools/verify-natural-middle-187.mjs",
+      "args": [
+        "--stage=p:588,inspect",
+        "--route-budget=200"
+      ],
+      "timeout": 2400,
+      "expectedScene": 588,
+      "expectedRecords": [
+        111
+      ],
+      "historicalEncounters": [],
+      "milestone": "187"
+    },
+    {
+      "id": "natural-187-14",
+      "driver": "tools/verify-natural-middle-187.mjs",
+      "args": [
+        "--stage=move:4:1,s:774,inspect",
+        "--route-budget=180"
+      ],
+      "timeout": 2400,
+      "expectedScene": 588,
+      "expectedRecords": [
+        111
+      ],
+      "historicalEncounters": [],
+      "milestone": "187"
+    },
+    {
+      "id": "natural-187-15",
+      "driver": "tools/verify-natural-middle-187.mjs",
+      "args": [
+        "--stage=p:578,inspect",
+        "--route-budget=400"
+      ],
+      "timeout": 2400,
+      "expectedScene": 578,
+      "expectedRecords": [
+        111
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 106,
+          "outcome": 2
+        }
+      ],
+      "milestone": "187"
+    },
+    {
+      "id": "natural-187-16",
+      "driver": "tools/verify-natural-middle-187.mjs",
+      "args": [
+        "--stage=move:4:38,inspect",
+        "--route-budget=300"
+      ],
+      "timeout": 2400,
+      "expectedScene": 578,
+      "expectedRecords": [
+        111
+      ],
+      "historicalEncounters": [],
+      "milestone": "187"
+    },
+    {
+      "id": "natural-187-17",
+      "driver": "tools/verify-natural-middle-187.mjs",
+      "args": [
+        "--stage=s:776,inspect",
+        "--route-budget=180"
+      ],
+      "timeout": 2400,
+      "expectedScene": 578,
+      "expectedRecords": [
+        112
+      ],
+      "historicalEncounters": [],
+      "milestone": "187"
+    },
+    {
+      "id": "natural-188-01",
+      "driver": "tools/verify-natural-middle-188.mjs",
+      "args": [
+        "--stage=make:2:60,inspect",
+        "--route-budget=150"
+      ],
+      "timeout": 2400,
+      "expectedScene": 578,
+      "expectedRecords": [
+        112
+      ],
+      "historicalEncounters": [],
+      "milestone": "188"
+    },
+    {
+      "id": "natural-188-02",
+      "driver": "tools/verify-natural-middle-188.mjs",
+      "args": [
+        "--stage=move:4:30,p:524,inspect",
+        "--route-budget=300"
+      ],
+      "timeout": 2400,
+      "expectedScene": 524,
+      "expectedRecords": [
+        112
+      ],
+      "historicalEncounters": [],
+      "milestone": "188"
+    },
+    {
+      "id": "natural-188-03",
+      "driver": "tools/verify-natural-middle-188.mjs",
+      "args": [
+        "--stage=p:522,inspect",
+        "--route-budget=400"
+      ],
+      "timeout": 2400,
+      "expectedScene": 522,
+      "expectedRecords": [
+        112
+      ],
+      "historicalEncounters": [],
+      "milestone": "188"
+    },
+    {
+      "id": "natural-188-04",
+      "driver": "tools/verify-natural-middle-188.mjs",
+      "args": [
+        "--stage=p:367,inspect",
+        "--route-budget=800"
+      ],
+      "timeout": 2400,
+      "expectedScene": 367,
+      "expectedRecords": [
+        112
+      ],
+      "historicalEncounters": [],
+      "milestone": "188"
+    },
+    {
+      "id": "natural-188-05",
+      "driver": "tools/verify-natural-middle-188.mjs",
+      "args": [
+        "--stage=p:365,p:363,inspect",
+        "--route-budget=800"
+      ],
+      "timeout": 2400,
+      "expectedScene": 363,
+      "expectedRecords": [
+        112
+      ],
+      "historicalEncounters": [],
+      "milestone": "188"
+    },
+    {
+      "id": "natural-188-06",
+      "driver": "tools/verify-natural-middle-188.mjs",
+      "args": [
+        "--stage=p:301,p:223,inspect",
+        "--route-budget=800"
+      ],
+      "timeout": 2400,
+      "expectedScene": 223,
+      "expectedRecords": [
+        112
+      ],
+      "historicalEncounters": [],
+      "milestone": "188"
+    },
+    {
+      "id": "natural-188-07",
+      "driver": "tools/verify-natural-middle-188.mjs",
+      "args": [
+        "--stage=p:201,inspect",
+        "--route-budget=600"
+      ],
+      "timeout": 2400,
+      "expectedScene": 201,
+      "expectedRecords": [
+        112
+      ],
+      "historicalEncounters": [],
+      "milestone": "188"
+    },
+    {
+      "id": "natural-188-08",
+      "driver": "tools/verify-natural-middle-188.mjs",
+      "args": [
+        "--stage=t:551,inspect",
+        "--route-budget=200"
+      ],
+      "timeout": 2400,
+      "expectedScene": 201,
+      "expectedRecords": [
+        113,
+        114
+      ],
+      "historicalEncounters": [],
+      "milestone": "188"
+    },
+    {
+      "id": "natural-189-01",
+      "driver": "tools/verify-natural-middle-189.mjs",
+      "args": [
+        "--stage=p:202,inspect",
+        "--route-budget=180"
+      ],
+      "timeout": 2400,
+      "expectedScene": 202,
+      "expectedRecords": [
+        113,
+        114
+      ],
+      "historicalEncounters": [],
+      "milestone": "189"
+    },
+    {
+      "id": "natural-189-02",
+      "driver": "tools/verify-natural-middle-189.mjs",
+      "args": [
+        "--stage=p:222,p:300,inspect",
+        "--route-budget=500"
+      ],
+      "timeout": 2400,
+      "expectedScene": 300,
+      "expectedRecords": [
+        113,
+        114
+      ],
+      "historicalEncounters": [],
+      "milestone": "189"
+    },
+    {
+      "id": "natural-189-03",
+      "driver": "tools/verify-natural-middle-189.mjs",
+      "args": [
+        "--stage=p:344,inspect",
+        "--route-budget=400"
+      ],
+      "timeout": 2400,
+      "expectedScene": 344,
+      "expectedRecords": [
+        113,
+        114
+      ],
+      "historicalEncounters": [],
+      "milestone": "189"
+    },
+    {
+      "id": "natural-189-04",
+      "driver": "tools/verify-natural-middle-189.mjs",
+      "args": [
+        "--stage=p:513,inspect",
+        "--route-budget=300"
+      ],
+      "timeout": 2400,
+      "expectedScene": 513,
+      "expectedRecords": [
+        113,
+        114
+      ],
+      "historicalEncounters": [],
+      "milestone": "189"
+    },
+    {
+      "id": "natural-189-05",
+      "driver": "tools/verify-natural-middle-189.mjs",
+      "args": [
+        "--stage=p:526,inspect",
+        "--route-budget=400"
+      ],
+      "timeout": 2400,
+      "expectedScene": 526,
+      "expectedRecords": [
+        113,
+        114
+      ],
+      "historicalEncounters": [],
+      "milestone": "189"
+    },
+    {
+      "id": "natural-189-06",
+      "driver": "tools/verify-natural-middle-189.mjs",
+      "args": [
+        "--stage=p:577,inspect",
+        "--route-budget=250"
+      ],
+      "timeout": 2400,
+      "expectedScene": 577,
+      "expectedRecords": [
+        113,
+        114
+      ],
+      "historicalEncounters": [],
+      "milestone": "189"
+    },
+    {
+      "id": "natural-189-07",
+      "driver": "tools/verify-natural-middle-189.mjs",
+      "args": [
+        "--stage=p:579,inspect",
+        "--route-budget=450"
+      ],
+      "timeout": 2400,
+      "expectedScene": 579,
+      "expectedRecords": [
+        113,
+        114
+      ],
+      "historicalEncounters": [],
+      "milestone": "189"
+    },
+    {
+      "id": "natural-189-08",
+      "driver": "tools/verify-natural-middle-189.mjs",
+      "args": [
+        "--stage=t:29,inspect",
+        "--route-budget=220"
+      ],
+      "timeout": 2400,
+      "expectedScene": 579,
+      "expectedRecords": [
+        114,
+        115
+      ],
+      "historicalEncounters": [],
+      "milestone": "189"
+    },
+    {
+      "id": "natural-189-09",
+      "driver": "tools/verify-natural-middle-189.mjs",
+      "args": [
+        "--stage=p:582,inspect",
+        "--route-budget=300"
+      ],
+      "timeout": 2400,
+      "expectedScene": 582,
+      "expectedRecords": [
+        114,
+        115
+      ],
+      "historicalEncounters": [],
+      "milestone": "189"
+    },
+    {
+      "id": "natural-189-10",
+      "driver": "tools/verify-natural-middle-189.mjs",
+      "args": [
+        "--stage=p:595,inspect",
+        "--route-budget=500"
+      ],
+      "timeout": 2400,
+      "expectedScene": 595,
+      "expectedRecords": [
+        114,
+        115
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 95,
+          "outcome": 2
+        }
+      ],
+      "milestone": "189"
+    },
+    {
+      "id": "natural-189-11",
+      "driver": "tools/verify-natural-middle-189.mjs",
+      "args": [
+        "--stage=p:597,inspect",
+        "--route-budget=200"
+      ],
+      "timeout": 2400,
+      "expectedScene": 597,
+      "expectedRecords": [
+        114,
+        115
+      ],
+      "historicalEncounters": [],
+      "milestone": "189"
+    },
+    {
+      "id": "natural-189-12",
+      "driver": "tools/verify-natural-middle-189.mjs",
+      "args": [
+        "--stage=s:1224,inspect",
+        "--route-budget=200"
+      ],
+      "timeout": 2400,
+      "expectedScene": 596,
+      "expectedRecords": [
+        116
+      ],
+      "historicalEncounters": [],
+      "milestone": "189"
+    },
+    {
+      "id": "natural-189-13",
+      "driver": "tools/verify-natural-middle-189.mjs",
+      "args": [
+        "--stage=p:1012,inspect",
+        "--route-budget=250"
+      ],
+      "timeout": 2400,
+      "expectedScene": 1012,
+      "expectedRecords": [
+        116
+      ],
+      "historicalEncounters": [],
+      "milestone": "189"
+    },
+    {
+      "id": "natural-189-14",
+      "driver": "tools/verify-natural-middle-189.mjs",
+      "args": [
+        "--stage=move:2:8,p:1007,inspect",
+        "--route-budget=300"
+      ],
+      "timeout": 2400,
+      "expectedScene": 1007,
+      "expectedRecords": [
+        116
+      ],
+      "historicalEncounters": [],
+      "milestone": "189"
+    },
+    {
+      "id": "natural-189-15",
+      "driver": "tools/verify-natural-middle-189.mjs",
+      "args": [
+        "--stage=p:368,inspect",
+        "--route-budget=400"
+      ],
+      "timeout": 2400,
+      "expectedScene": 368,
+      "expectedRecords": [
+        116
+      ],
+      "historicalEncounters": [],
+      "milestone": "189"
+    },
+    {
+      "id": "natural-189-16",
+      "driver": "tools/verify-natural-middle-189.mjs",
+      "args": [
+        "--stage=move:4:3,s:780,inspect",
+        "--route-budget=200"
+      ],
+      "timeout": 2400,
+      "expectedScene": 368,
+      "expectedRecords": [
+        116
+      ],
+      "historicalEncounters": [],
+      "milestone": "189"
+    },
+    {
+      "id": "natural-189-17",
+      "driver": "tools/verify-natural-middle-189.mjs",
+      "args": [
+        "--stage=p:593,inspect",
+        "--route-budget=450"
+      ],
+      "timeout": 2400,
+      "expectedScene": 593,
+      "expectedRecords": [
+        116
+      ],
+      "historicalEncounters": [],
+      "milestone": "189"
+    },
+    {
+      "id": "natural-189-18",
+      "driver": "tools/verify-natural-middle-189.mjs",
+      "args": [
+        "--stage=p:594,inspect",
+        "--route-budget=180"
+      ],
+      "timeout": 2400,
+      "expectedScene": 594,
+      "expectedRecords": [
+        116
+      ],
+      "historicalEncounters": [],
+      "milestone": "189"
+    },
+    {
+      "id": "natural-189-19",
+      "driver": "tools/verify-natural-middle-189.mjs",
+      "args": [
+        "--stage=b:337,inspect",
+        "--route-budget=300"
+      ],
+      "timeout": 2400,
+      "expectedScene": 594,
+      "expectedRecords": [
+        117
+      ],
+      "historicalEncounters": [],
+      "milestone": "189"
+    },
+    {
+      "id": "natural-189-20",
+      "driver": "tools/verify-natural-middle-189.mjs",
+      "args": [
+        "--stage=p:593,inspect",
+        "--route-budget=250"
+      ],
+      "timeout": 2400,
+      "expectedScene": 593,
+      "expectedRecords": [
+        117
+      ],
+      "historicalEncounters": [],
+      "milestone": "189"
+    },
+    {
+      "id": "natural-189-21",
+      "driver": "tools/verify-natural-middle-189.mjs",
+      "args": [
+        "--stage=move:6:80,inspect",
+        "--route-budget=180"
+      ],
+      "timeout": 2400,
+      "expectedScene": 593,
+      "expectedRecords": [
+        117
+      ],
+      "historicalEncounters": [],
+      "milestone": "189"
+    },
+    {
+      "id": "natural-189-22",
+      "driver": "tools/verify-natural-middle-189.mjs",
+      "args": [
+        "--stage=b:337,inspect",
+        "--route-budget=250",
+        "--progress"
+      ],
+      "timeout": 2400,
+      "expectedScene": 189,
+      "expectedRecords": [
+        117
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 102,
+          "outcome": 2
+        }
+      ],
+      "milestone": "189"
+    },
+    {
+      "id": "natural-189-23",
+      "driver": "tools/verify-natural-middle-189.mjs",
+      "args": [
+        "--stage=t:1649,inspect",
+        "--route-budget=200"
+      ],
+      "timeout": 2400,
+      "expectedScene": 189,
+      "expectedRecords": [
+        118
+      ],
+      "historicalEncounters": [],
+      "milestone": "189"
+    },
+    {
+      "id": "natural-189-24",
+      "driver": "tools/verify-natural-middle-189.mjs",
+      "args": [
+        "--stage=p:197,inspect",
+        "--route-budget=220"
+      ],
+      "timeout": 2400,
+      "expectedScene": 197,
+      "expectedRecords": [
+        118
+      ],
+      "historicalEncounters": [],
+      "milestone": "189"
+    },
+    {
+      "id": "natural-204-01",
+      "driver": "tools/verify-natural-passage-204.mjs",
+      "args": [
+        "--stage=b:6000,inspect",
+        "--route-budget=300"
+      ],
+      "timeout": 3600,
+      "expectedScene": 197,
+      "expectedRecords": [
+        118
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 108,
+          "outcome": 2
+        }
+      ],
+      "milestone": "204"
+    },
+    {
+      "id": "natural-204-02",
+      "driver": "tools/verify-natural-passage-204.mjs",
+      "args": [
+        "--stage=p:191,p:188,inspect",
+        "--route-budget=300"
+      ],
+      "timeout": 3600,
+      "expectedScene": 188,
+      "expectedRecords": [
+        118
+      ],
+      "historicalEncounters": [],
+      "milestone": "204"
+    },
+    {
+      "id": "natural-204-03",
+      "driver": "tools/verify-natural-passage-204.mjs",
+      "args": [
+        "--stage=b:6000,inspect",
+        "--route-budget=300"
+      ],
+      "timeout": 3600,
+      "expectedScene": 188,
+      "expectedRecords": [
+        118
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 110,
+          "outcome": 2
+        }
+      ],
+      "milestone": "204"
+    },
+    {
+      "id": "natural-204-04",
+      "driver": "tools/verify-natural-passage-204.mjs",
+      "args": [
+        "--stage=p:182,p:180,inspect",
+        "--route-budget=150"
+      ],
+      "timeout": 3600,
+      "expectedScene": 180,
+      "expectedRecords": [
+        118
+      ],
+      "historicalEncounters": [],
+      "milestone": "204"
+    },
+    {
+      "id": "natural-204-05",
+      "driver": "tools/verify-natural-passage-204.mjs",
+      "args": [
+        "--stage=p:172,p:173,p:168,inspect",
+        "--route-budget=200"
+      ],
+      "timeout": 3600,
+      "expectedScene": 168,
+      "expectedRecords": [
+        118
+      ],
+      "historicalEncounters": [],
+      "milestone": "204"
+    },
+    {
+      "id": "natural-204-06",
+      "driver": "tools/verify-natural-passage-204.mjs",
+      "args": [
+        "--stage=b:6000,inspect",
+        "--route-budget=300",
+        "--progress"
+      ],
+      "timeout": 3600,
+      "expectedScene": 168,
+      "expectedRecords": [
+        118
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 114,
+          "outcome": 2
+        }
+      ],
+      "milestone": "204"
+    },
+    {
+      "id": "natural-204-07",
+      "driver": "tools/verify-natural-passage-204.mjs",
+      "args": [
+        "--stage=p:166,p:163,inspect",
+        "--route-budget=200"
+      ],
+      "timeout": 3600,
+      "expectedScene": 163,
+      "expectedRecords": [
+        118
+      ],
+      "historicalEncounters": [],
+      "milestone": "204"
+    },
+    {
+      "id": "natural-204-08",
+      "driver": "tools/verify-natural-passage-204.mjs",
+      "args": [
+        "--stage=s:784,inspect",
+        "--route-budget=200",
+        "--progress"
+      ],
+      "timeout": 3600,
+      "expectedScene": 477,
+      "expectedRecords": [
+        119
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 46,
+          "outcome": 2
+        }
+      ],
+      "milestone": "204"
+    },
+    {
+      "id": "natural-205-01",
+      "driver": "tools/verify-natural-passage-205.mjs",
+      "args": [
+        "--stage=p:202,inspect",
+        "--route-budget=400",
+        "--progress"
+      ],
+      "timeout": 3600,
+      "expectedScene": 202,
+      "expectedRecords": [
+        119
+      ],
+      "historicalEncounters": [],
+      "milestone": "205"
+    },
+    {
+      "id": "natural-205-02",
+      "driver": "tools/verify-natural-passage-205.mjs",
+      "args": [
+        "--stage=t:371,inspect",
+        "--route-budget=400",
+        "--progress"
+      ],
+      "timeout": 3600,
+      "expectedScene": 202,
+      "expectedRecords": [
+        120
+      ],
+      "historicalEncounters": [],
+      "milestone": "205"
+    },
+    {
+      "id": "natural-205-03",
+      "driver": "tools/verify-natural-passage-205.mjs",
+      "args": [
+        "--stage=p:262,p:584,p:585,inspect",
+        "--route-budget=450",
+        "--progress"
+      ],
+      "timeout": 3600,
+      "expectedScene": 585,
+      "expectedRecords": [
+        120
+      ],
+      "historicalEncounters": [],
+      "milestone": "205"
+    },
+    {
+      "id": "natural-205-04",
+      "driver": "tools/verify-natural-passage-205.mjs",
+      "args": [
+        "--stage=p:587,inspect",
+        "--route-budget=250",
+        "--progress"
+      ],
+      "timeout": 3600,
+      "expectedScene": 587,
+      "expectedRecords": [
+        121
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 47,
+          "outcome": 2
+        }
+      ],
+      "milestone": "205"
+    },
+    {
+      "id": "natural-205-05",
+      "driver": "tools/verify-natural-passage-205.mjs",
+      "args": [
+        "--stage=p:588,p:586,move:2:7,p:1232,inspect",
+        "--route-budget=400",
+        "--progress"
+      ],
+      "timeout": 3600,
+      "expectedScene": 1232,
+      "expectedRecords": [
+        121
+      ],
+      "historicalEncounters": [],
+      "milestone": "205"
+    },
+    {
+      "id": "natural-205-06",
+      "driver": "tools/verify-natural-passage-205.mjs",
+      "args": [
+        "--stage=p:1233,p:595,p:597,inspect",
+        "--route-budget=350",
+        "--progress"
+      ],
+      "timeout": 3600,
+      "expectedScene": 597,
+      "expectedRecords": [
+        121
+      ],
+      "historicalEncounters": [],
+      "milestone": "205"
+    },
+    {
+      "id": "natural-205-07",
+      "driver": "tools/verify-natural-passage-205.mjs",
+      "args": [
+        "--stage=s:1224,inspect",
+        "--route-budget=250",
+        "--progress"
+      ],
+      "timeout": 3600,
+      "expectedScene": 597,
+      "expectedRecords": [
+        122
+      ],
+      "historicalEncounters": [],
+      "milestone": "205"
+    },
+    {
+      "id": "natural-205-08",
+      "driver": "tools/verify-natural-passage-205.mjs",
+      "args": [
+        "--stage=p:598,p:596,p:585,inspect",
+        "--route-budget=350",
+        "--progress"
+      ],
+      "timeout": 3600,
+      "expectedScene": 585,
+      "expectedRecords": [
+        122
+      ],
+      "historicalEncounters": [],
+      "milestone": "205"
+    },
+    {
+      "id": "natural-205-09",
+      "driver": "tools/verify-natural-passage-205.mjs",
+      "args": [
+        "--stage=p:578,p:524,p:522,p:103,inspect",
+        "--route-budget=400",
+        "--progress",
+        "--bounded-route"
+      ],
+      "timeout": 3600,
+      "expectedScene": 103,
+      "expectedRecords": [
+        122
+      ],
+      "historicalEncounters": [],
+      "milestone": "205"
+    },
+    {
+      "id": "natural-205-10",
+      "driver": "tools/verify-natural-passage-205.mjs",
+      "args": [
+        "--stage=s:626,inspect",
+        "--route-budget=400",
+        "--progress",
+        "--bounded-route"
+      ],
+      "timeout": 3600,
+      "expectedScene": 121,
+      "expectedRecords": [
+        122
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 48,
+          "outcome": 2
+        }
+      ],
+      "milestone": "205"
+    },
+    {
+      "id": "natural-205-11",
+      "driver": "tools/verify-natural-passage-205.mjs",
+      "args": [
+        "--stage=p:603,inspect",
+        "--route-budget=250",
+        "--progress",
+        "--bounded-route"
+      ],
+      "timeout": 3600,
+      "expectedScene": 603,
+      "expectedRecords": [
+        122
+      ],
+      "historicalEncounters": [],
+      "milestone": "205"
+    },
+    {
+      "id": "natural-205-12",
+      "driver": "tools/verify-natural-passage-205.mjs",
+      "args": [
+        "--stage=b:6000,inspect",
+        "--route-budget=300",
+        "--progress",
+        "--bounded-route"
+      ],
+      "timeout": 3600,
+      "expectedScene": 603,
+      "expectedRecords": [
+        122
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 115,
+          "outcome": 2
+        }
+      ],
+      "milestone": "205"
+    },
+    {
+      "id": "natural-205-13",
+      "driver": "tools/verify-natural-passage-205.mjs",
+      "args": [
+        "--stage=p:624,p:631,p:632,p:634,inspect",
+        "--route-budget=250",
+        "--progress",
+        "--bounded-route"
+      ],
+      "timeout": 3600,
+      "expectedScene": 634,
+      "expectedRecords": [
+        122
+      ],
+      "historicalEncounters": [],
+      "milestone": "205"
+    },
+    {
+      "id": "natural-205-14",
+      "driver": "tools/verify-natural-passage-205.mjs",
+      "args": [
+        "--stage=b:6000,inspect",
+        "--route-budget=250",
+        "--progress",
+        "--bounded-route"
+      ],
+      "timeout": 3600,
+      "expectedScene": 634,
+      "expectedRecords": [
+        122
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 118,
+          "outcome": 2
+        }
+      ],
+      "milestone": "205"
+    },
+    {
+      "id": "natural-205-15",
+      "driver": "tools/verify-natural-passage-205.mjs",
+      "args": [
+        "--stage=p:636,p:656,p:674,inspect",
+        "--route-budget=300",
+        "--progress",
+        "--bounded-route"
+      ],
+      "timeout": 3600,
+      "expectedScene": 674,
+      "expectedRecords": [
+        122
+      ],
+      "historicalEncounters": [],
+      "milestone": "205"
+    },
+    {
+      "id": "natural-205-16",
+      "driver": "tools/verify-natural-passage-205.mjs",
+      "args": [
+        "--stage=make:2:60,wait:720,inspect",
+        "--route-budget=300",
+        "--progress",
+        "--bounded-route"
+      ],
+      "timeout": 3600,
+      "expectedScene": 674,
+      "expectedRecords": [
+        122
+      ],
+      "historicalEncounters": [],
+      "milestone": "205"
+    },
+    {
+      "id": "natural-205-17",
+      "driver": "tools/verify-natural-passage-205.mjs",
+      "args": [
+        "--stage=b:6000,inspect",
+        "--route-budget=250",
+        "--progress",
+        "--bounded-route"
+      ],
+      "timeout": 3600,
+      "expectedScene": 674,
+      "expectedRecords": [
+        122
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 119,
+          "outcome": 2
+        }
+      ],
+      "milestone": "205"
+    },
+    {
+      "id": "natural-205-18",
+      "driver": "tools/verify-natural-passage-205.mjs",
+      "args": [
+        "--stage=p:673,p:670,p:669,p:667,p:665,inspect",
+        "--route-budget=300",
+        "--progress",
+        "--bounded-route"
+      ],
+      "timeout": 3600,
+      "expectedScene": 665,
+      "expectedRecords": [
+        122
+      ],
+      "historicalEncounters": [],
+      "milestone": "205"
+    },
+    {
+      "id": "natural-205-19",
+      "driver": "tools/verify-natural-passage-205.mjs",
+      "args": [
+        "--stage=p:661,p:660,inspect",
+        "--route-budget=200",
+        "--progress",
+        "--bounded-route"
+      ],
+      "timeout": 3600,
+      "expectedScene": 660,
+      "expectedRecords": [
+        122
+      ],
+      "historicalEncounters": [],
+      "milestone": "205"
+    },
+    {
+      "id": "natural-205-20",
+      "driver": "tools/verify-natural-passage-205.mjs",
+      "args": [
+        "--stage=move:6:11,move:0:1,inspect",
+        "--route-budget=200",
+        "--progress",
+        "--bounded-route"
+      ],
+      "timeout": 3600,
+      "expectedScene": 660,
+      "expectedRecords": [
+        122
+      ],
+      "historicalEncounters": [],
+      "milestone": "205"
+    },
+    {
+      "id": "natural-205-21",
+      "driver": "tools/verify-natural-passage-205.mjs",
+      "args": [
+        "--stage=move:0:2,inspect",
+        "--route-budget=200",
+        "--progress",
+        "--bounded-route"
+      ],
+      "timeout": 3600,
+      "expectedScene": 660,
+      "expectedRecords": [
+        122
+      ],
+      "historicalEncounters": [],
+      "milestone": "205"
+    },
+    {
+      "id": "natural-205-22",
+      "driver": "tools/verify-natural-passage-205.mjs",
+      "args": [
+        "--stage=wait:900,inspect",
+        "--route-budget=200",
+        "--bounded-route"
+      ],
+      "timeout": 3600,
+      "expectedScene": 660,
+      "expectedRecords": [
+        122
+      ],
+      "historicalEncounters": [],
+      "milestone": "205"
+    },
+    {
+      "id": "natural-205-23",
+      "driver": "tools/verify-natural-passage-205.mjs",
+      "args": [
+        "--stage=b:6000,inspect",
+        "--route-budget=200",
+        "--progress",
+        "--bounded-route",
+        "--tactical-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 660,
+      "expectedRecords": [
+        122
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 120,
+          "outcome": 2
+        }
+      ],
+      "milestone": "205"
+    },
+    {
+      "id": "natural-205-24",
+      "driver": "tools/verify-natural-passage-205.mjs",
+      "args": [
+        "--stage=p:662,s:630,inspect",
+        "--route-budget=250",
+        "--progress",
+        "--bounded-route"
+      ],
+      "timeout": 3600,
+      "expectedScene": 662,
+      "expectedRecords": [
+        122
+      ],
+      "historicalEncounters": [],
+      "milestone": "205"
+    },
+    {
+      "id": "natural-205-25",
+      "driver": "tools/verify-natural-passage-205.mjs",
+      "args": [
+        "--stage=p:663,s:633,inspect",
+        "--route-budget=220",
+        "--progress",
+        "--bounded-route"
+      ],
+      "timeout": 3600,
+      "expectedScene": 663,
+      "expectedRecords": [
+        122
+      ],
+      "historicalEncounters": [],
+      "milestone": "205"
+    },
+    {
+      "id": "natural-205-26",
+      "driver": "tools/verify-natural-passage-205.mjs",
+      "args": [
+        "--stage=p:664,p:666,p:668,p:671,p:672,p:675,inspect",
+        "--route-budget=250",
+        "--progress",
+        "--bounded-route"
+      ],
+      "timeout": 3600,
+      "expectedScene": 675,
+      "expectedRecords": [
+        122
+      ],
+      "historicalEncounters": [],
+      "milestone": "205"
+    },
+    {
+      "id": "natural-205-27",
+      "driver": "tools/verify-natural-passage-205.mjs",
+      "args": [
+        "--stage=p:657,p:637,p:635,p:633,p:630,p:625,p:602,inspect",
+        "--route-budget=250",
+        "--progress",
+        "--bounded-route"
+      ],
+      "timeout": 3600,
+      "expectedScene": 602,
+      "expectedRecords": [
+        122
+      ],
+      "historicalEncounters": [],
+      "milestone": "205"
+    },
+    {
+      "id": "natural-205-28",
+      "driver": "tools/verify-natural-passage-205.mjs",
+      "args": [
+        "--stage=p:56,s:634,inspect",
+        "--route-budget=250",
+        "--progress",
+        "--bounded-route"
+      ],
+      "timeout": 3600,
+      "expectedScene": 56,
+      "expectedRecords": [
+        130
+      ],
+      "historicalEncounters": [],
+      "milestone": "205"
+    },
+    {
+      "id": "natural-206-01",
+      "driver": "tools/verify-natural-passage-206.mjs",
+      "args": [
+        "--stage=p:122,p:367,p:365,p:363,inspect",
+        "--route-budget=400",
+        "--bounded-route",
+        "--progress"
+      ],
+      "timeout": 3600,
+      "expectedScene": 363,
+      "expectedRecords": [
+        130
+      ],
+      "historicalEncounters": [],
+      "milestone": "206"
+    },
+    {
+      "id": "natural-206-02",
+      "driver": "tools/verify-natural-passage-206.mjs",
+      "args": [
+        "--stage=p:301,p:223,p:201,p:476,inspect",
+        "--route-budget=400",
+        "--bounded-route",
+        "--progress"
+      ],
+      "timeout": 3600,
+      "expectedScene": 476,
+      "expectedRecords": [
+        130
+      ],
+      "historicalEncounters": [],
+      "milestone": "206"
+    },
+    {
+      "id": "natural-206-03",
+      "driver": "tools/verify-natural-passage-206.mjs",
+      "args": [
+        "--stage=p:478,p:480,p:484,p:493,t:10,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress"
+      ],
+      "timeout": 3600,
+      "expectedScene": 202,
+      "expectedRecords": [
+        131,
+        132
+      ],
+      "historicalEncounters": [],
+      "milestone": "206"
+    },
+    {
+      "id": "natural-206-04",
+      "driver": "tools/verify-natural-passage-206.mjs",
+      "args": [
+        "--stage=p:222,p:300,p:344,inspect",
+        "--route-budget=400",
+        "--bounded-route",
+        "--progress"
+      ],
+      "timeout": 3600,
+      "expectedScene": 344,
+      "expectedRecords": [
+        131,
+        132
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 148,
+          "outcome": 2
+        },
+        {
+          "encounter": 150,
+          "outcome": 2
+        }
+      ],
+      "milestone": "206"
+    },
+    {
+      "id": "natural-206-05",
+      "driver": "tools/verify-natural-passage-206.mjs",
+      "args": [
+        "--stage=p:364,p:366,p:103,inspect",
+        "--route-budget=450",
+        "--bounded-route",
+        "--progress"
+      ],
+      "timeout": 3600,
+      "expectedScene": 103,
+      "expectedRecords": [
+        131,
+        132
+      ],
+      "historicalEncounters": [],
+      "milestone": "206"
+    },
+    {
+      "id": "natural-206-06",
+      "driver": "tools/verify-natural-passage-206.mjs",
+      "args": [
+        "--stage=s:626,inspect",
+        "--route-budget=300",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 103,
+      "expectedRecords": [
+        133
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 159,
+          "outcome": 2
+        }
+      ],
+      "milestone": "206"
+    },
+    {
+      "id": "natural-206-07",
+      "driver": "tools/verify-natural-passage-206.mjs",
+      "args": [
+        "--stage=p:122,p:521,p:523,p:577,p:579,inspect",
+        "--route-budget=450",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 579,
+      "expectedRecords": [
+        133
+      ],
+      "historicalEncounters": [],
+      "milestone": "206"
+    },
+    {
+      "id": "natural-206-08",
+      "driver": "tools/verify-natural-passage-206.mjs",
+      "args": [
+        "--stage=t:1794,inspect",
+        "--route-budget=300",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 368,
+      "expectedRecords": [
+        134,
+        135
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 49,
+          "outcome": 2
+        }
+      ],
+      "milestone": "206"
+    },
+    {
+      "id": "natural-206-09",
+      "driver": "tools/verify-natural-passage-206.mjs",
+      "args": [
+        "--stage=b:337,inspect",
+        "--route-budget=220",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 742,
+      "expectedRecords": [
+        134,
+        135
+      ],
+      "historicalEncounters": [],
+      "milestone": "206"
+    },
+    {
+      "id": "natural-206-10",
+      "driver": "tools/verify-natural-passage-206.mjs",
+      "args": [
+        "--stage=p:745,b:337,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 745,
+      "expectedRecords": [
+        134,
+        135
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 50,
+          "outcome": 2
+        }
+      ],
+      "milestone": "206"
+    },
+    {
+      "id": "natural-206-11",
+      "driver": "tools/verify-natural-passage-206.mjs",
+      "args": [
+        "--stage=p:746,p:749,p:752,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 752,
+      "expectedRecords": [
+        134,
+        135
+      ],
+      "historicalEncounters": [],
+      "milestone": "206"
+    },
+    {
+      "id": "natural-206-12",
+      "driver": "tools/verify-natural-passage-206.mjs",
+      "args": [
+        "--stage=make:2:80,wait:2200,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 752,
+      "expectedRecords": [
+        134,
+        135
+      ],
+      "historicalEncounters": [],
+      "milestone": "206"
+    },
+    {
+      "id": "natural-206-13",
+      "driver": "tools/verify-natural-passage-206.mjs",
+      "args": [
+        "--stage=p:761,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 761,
+      "expectedRecords": [
+        134,
+        135
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 121,
+          "outcome": 2
+        }
+      ],
+      "milestone": "206"
+    },
+    {
+      "id": "natural-206-14",
+      "driver": "tools/verify-natural-passage-206.mjs",
+      "args": [
+        "--stage=p:767,p:768,p:772,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 772,
+      "expectedRecords": [
+        134,
+        135
+      ],
+      "historicalEncounters": [],
+      "milestone": "206"
+    },
+    {
+      "id": "natural-206-15",
+      "driver": "tools/verify-natural-passage-206.mjs",
+      "args": [
+        "--stage=p:775,p:777,p:779,p:785,p:787,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 787,
+      "expectedRecords": [
+        134,
+        135
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 125,
+          "outcome": 2
+        },
+        {
+          "encounter": 126,
+          "outcome": 2
+        }
+      ],
+      "milestone": "206"
+    },
+    {
+      "id": "natural-206-16",
+      "driver": "tools/verify-natural-passage-206.mjs",
+      "args": [
+        "--stage=p:788,p:795,p:793,p:790,p:796,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 796,
+      "expectedRecords": [
+        134,
+        135
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 128,
+          "outcome": 2
+        }
+      ],
+      "milestone": "206"
+    },
+    {
+      "id": "natural-206-17",
+      "driver": "tools/verify-natural-passage-206.mjs",
+      "args": [
+        "--stage=p:798,p:816,p:826,p:828,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 828,
+      "expectedRecords": [
+        134,
+        135
+      ],
+      "historicalEncounters": [],
+      "milestone": "206"
+    },
+    {
+      "id": "natural-206-18",
+      "driver": "tools/verify-natural-passage-206.mjs",
+      "args": [
+        "--stage=p:832,p:840,p:843,p:846,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 846,
+      "expectedRecords": [
+        134,
+        135
+      ],
+      "historicalEncounters": [],
+      "milestone": "206"
+    },
+    {
+      "id": "natural-206-19",
+      "driver": "tools/verify-natural-passage-206.mjs",
+      "args": [
+        "--stage=p:852,p:854,p:856,p:879,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 879,
+      "expectedRecords": [
+        134,
+        135
+      ],
+      "historicalEncounters": [],
+      "milestone": "206"
+    },
+    {
+      "id": "natural-206-20",
+      "driver": "tools/verify-natural-passage-206.mjs",
+      "args": [
+        "--stage=p:877,p:874,p:871,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 871,
+      "expectedRecords": [
+        134,
+        135
+      ],
+      "historicalEncounters": [],
+      "milestone": "206"
+    },
+    {
+      "id": "natural-206-21",
+      "driver": "tools/verify-natural-passage-206.mjs",
+      "args": [
+        "--stage=b:6000,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 871,
+      "expectedRecords": [
+        134,
+        135
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 136,
+          "outcome": 2
+        }
+      ],
+      "milestone": "206"
+    },
+    {
+      "id": "natural-206-22",
+      "driver": "tools/verify-natural-passage-206.mjs",
+      "args": [
+        "--stage=p:979,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 979,
+      "expectedRecords": [
+        134,
+        135
+      ],
+      "historicalEncounters": [],
+      "milestone": "206"
+    },
+    {
+      "id": "natural-207-01",
+      "driver": "tools/verify-natural-passage-207.mjs",
+      "args": [
+        "--stage=s:654,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 979,
+      "expectedRecords": [
+        134,
+        135
+      ],
+      "historicalEncounters": [],
+      "milestone": "207"
+    },
+    {
+      "id": "natural-207-02",
+      "driver": "tools/verify-natural-passage-207.mjs",
+      "args": [
+        "--stage=t:363,inspect",
+        "--route-budget=350",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 979,
+      "expectedRecords": [
+        134,
+        135
+      ],
+      "historicalEncounters": [],
+      "milestone": "207"
+    },
+    {
+      "id": "natural-207-03",
+      "driver": "tools/verify-natural-passage-207.mjs",
+      "args": [
+        "--stage=p:984,inspect",
+        "--route-budget=300",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 984,
+      "expectedRecords": [
+        134,
+        135
+      ],
+      "historicalEncounters": [],
+      "milestone": "207"
+    },
+    {
+      "id": "natural-207-04",
+      "driver": "tools/verify-natural-passage-207.mjs",
+      "args": [
+        "--stage=s:528,inspect",
+        "--route-budget=350",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 986,
+      "expectedRecords": [
+        136
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 52,
+          "outcome": 2
+        }
+      ],
+      "milestone": "207"
+    },
+    {
+      "id": "natural-207-05",
+      "driver": "tools/verify-natural-passage-207.mjs",
+      "args": [
+        "--stage=make:2:60,wait:1200,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 986,
+      "expectedRecords": [
+        136
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 140,
+          "outcome": 2
+        }
+      ],
+      "milestone": "207"
+    },
+    {
+      "id": "natural-207-06",
+      "driver": "tools/verify-natural-passage-207.mjs",
+      "args": [
+        "--stage=p:985,p:980,p:870,inspect",
+        "--route-budget=350",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 870,
+      "expectedRecords": [
+        136
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 139,
+          "outcome": 2
+        },
+        {
+          "encounter": 51,
+          "outcome": 2
+        }
+      ],
+      "milestone": "207"
+    },
+    {
+      "id": "natural-207-07",
+      "driver": "tools/verify-natural-passage-207.mjs",
+      "args": [
+        "--stage=p:875,p:876,p:878,p:857,p:855,p:853,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 853,
+      "expectedRecords": [
+        136
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 135,
+          "outcome": 2
+        }
+      ],
+      "milestone": "207"
+    },
+    {
+      "id": "natural-207-08",
+      "driver": "tools/verify-natural-passage-207.mjs",
+      "args": [
+        "--stage=p:847,p:842,p:841,p:833,p:829,p:827,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 827,
+      "expectedRecords": [
+        136
+      ],
+      "historicalEncounters": [],
+      "milestone": "207"
+    },
+    {
+      "id": "natural-207-09",
+      "driver": "tools/verify-natural-passage-207.mjs",
+      "args": [
+        "--stage=p:817,p:799,p:797,p:791,p:792,p:794,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 794,
+      "expectedRecords": [
+        136
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 127,
+          "outcome": 2
+        }
+      ],
+      "milestone": "207"
+    },
+    {
+      "id": "natural-207-10",
+      "driver": "tools/verify-natural-passage-207.mjs",
+      "args": [
+        "--stage=p:789,p:786,p:784,p:778,p:776,p:774,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 774,
+      "expectedRecords": [
+        136
+      ],
+      "historicalEncounters": [],
+      "milestone": "207"
+    },
+    {
+      "id": "natural-207-11",
+      "driver": "tools/verify-natural-passage-207.mjs",
+      "args": [
+        "--stage=p:773,p:769,p:766,p:760,p:753,p:748,p:747,p:744,b:337,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 481,
+      "expectedRecords": [
+        137,
+        138
+      ],
+      "historicalEncounters": [],
+      "milestone": "207"
+    },
+    {
+      "id": "natural-207-12",
+      "driver": "tools/verify-natural-passage-207.mjs",
+      "args": [
+        "--stage=s:110,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 479,
+      "expectedRecords": [
+        137,
+        138
+      ],
+      "historicalEncounters": [],
+      "milestone": "207"
+    },
+    {
+      "id": "natural-207-13",
+      "driver": "tools/verify-natural-passage-207.mjs",
+      "args": [
+        "--stage=t:1794,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 479,
+      "expectedRecords": [
+        137,
+        138
+      ],
+      "historicalEncounters": [],
+      "milestone": "207"
+    },
+    {
+      "id": "natural-207-14",
+      "driver": "tools/verify-natural-passage-207.mjs",
+      "args": [
+        "--stage=p:477,p:202,inspect",
+        "--route-budget=300",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 202,
+      "expectedRecords": [
+        137,
+        138
+      ],
+      "historicalEncounters": [],
+      "milestone": "207"
+    },
+    {
+      "id": "natural-208-01",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=p:222,p:300,p:344,inspect",
+        "--route-budget=450",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 344,
+      "expectedRecords": [
+        137,
+        138
+      ],
+      "historicalEncounters": [],
+      "milestone": "208"
+    },
+    {
+      "id": "natural-208-02",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=p:364,p:366,p:103,inspect",
+        "--route-budget=450",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 103,
+      "expectedRecords": [
+        137,
+        138
+      ],
+      "historicalEncounters": [],
+      "milestone": "208"
+    },
+    {
+      "id": "natural-208-03",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=s:626,inspect",
+        "--route-budget=350",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 480,
+      "expectedRecords": [
+        139,
+        140,
+        141
+      ],
+      "historicalEncounters": [],
+      "milestone": "208"
+    },
+    {
+      "id": "natural-208-04",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=p:481,s:110,p:477,p:202,inspect",
+        "--route-budget=300",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 202,
+      "expectedRecords": [
+        139,
+        140,
+        141
+      ],
+      "historicalEncounters": [],
+      "milestone": "208"
+    },
+    {
+      "id": "natural-208-05",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=p:262,p:584,p:585,p:578,p:524,p:516,inspect",
+        "--route-budget=450",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 516,
+      "expectedRecords": [
+        139,
+        140,
+        141
+      ],
+      "historicalEncounters": [],
+      "milestone": "208"
+    },
+    {
+      "id": "natural-208-06",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=p:421,p:273,p:275,p:280,inspect",
+        "--route-budget=300",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 280,
+      "expectedRecords": [
+        139,
+        140,
+        141
+      ],
+      "historicalEncounters": [],
+      "milestone": "208"
+    },
+    {
+      "id": "natural-208-07",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=s:467,s:468,c:337,p:285,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 285,
+      "expectedRecords": [
+        139,
+        140,
+        141
+      ],
+      "historicalEncounters": [],
+      "milestone": "208"
+    },
+    {
+      "id": "natural-208-08",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=t:399,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 285,
+      "expectedRecords": [
+        139,
+        140,
+        141
+      ],
+      "historicalEncounters": [],
+      "milestone": "208"
+    },
+    {
+      "id": "natural-208-09",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=t:399,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 285,
+      "expectedRecords": [
+        141,
+        142
+      ],
+      "historicalEncounters": [],
+      "milestone": "208"
+    },
+    {
+      "id": "natural-208-10",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=p:286,p:284,p:276,p:274,p:420,p:287,p:291,inspect",
+        "--route-budget=350",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 291,
+      "expectedRecords": [
+        141,
+        142
+      ],
+      "historicalEncounters": [],
+      "milestone": "208"
+    },
+    {
+      "id": "natural-208-11",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=t:1141,inspect",
+        "--route-budget=220",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 291,
+      "expectedRecords": [
+        141,
+        142
+      ],
+      "historicalEncounters": [],
+      "milestone": "208"
+    },
+    {
+      "id": "natural-208-12",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=t:1141,inspect",
+        "--route-budget=220",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 291,
+      "expectedRecords": [
+        142
+      ],
+      "historicalEncounters": [],
+      "milestone": "208"
+    },
+    {
+      "id": "natural-208-13",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=p:292,p:288,p:515,p:523,p:577,inspect",
+        "--route-budget=350",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 577,
+      "expectedRecords": [
+        142
+      ],
+      "historicalEncounters": [],
+      "milestone": "208"
+    },
+    {
+      "id": "natural-208-14",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=p:586,move:2:7,p:583,p:498,p:201,p:476,inspect",
+        "--route-budget=450",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 476,
+      "expectedRecords": [
+        143,
+        144
+      ],
+      "historicalEncounters": [],
+      "milestone": "208"
+    },
+    {
+      "id": "natural-208-15",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=p:477,p:202,p:222,p:300,p:344,inspect",
+        "--route-budget=450",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 344,
+      "expectedRecords": [
+        143,
+        144
+      ],
+      "historicalEncounters": [],
+      "milestone": "208"
+    },
+    {
+      "id": "natural-208-16",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=p:364,p:366,p:103,inspect",
+        "--route-budget=450",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 103,
+      "expectedRecords": [
+        143,
+        144
+      ],
+      "historicalEncounters": [],
+      "milestone": "208"
+    },
+    {
+      "id": "natural-208-17",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=s:626,inspect",
+        "--route-budget=350",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 103,
+      "expectedRecords": [
+        143,
+        144
+      ],
+      "historicalEncounters": [],
+      "milestone": "208"
+    },
+    {
+      "id": "natural-208-18",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=p:121,p:603,p:622,p:628,p:626,inspect",
+        "--route-budget=300",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 626,
+      "expectedRecords": [
+        143,
+        144
+      ],
+      "historicalEncounters": [],
+      "milestone": "208"
+    },
+    {
+      "id": "natural-208-19",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=p:699,p:693,p:691,p:689,p:687,inspect",
+        "--route-budget=300",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 687,
+      "expectedRecords": [
+        143,
+        144
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 141,
+          "outcome": 2
+        },
+        {
+          "encounter": 142,
+          "outcome": 2
+        },
+        {
+          "encounter": 143,
+          "outcome": 2
+        }
+      ],
+      "milestone": "208"
+    },
+    {
+      "id": "natural-208-20",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=p:685,b:2295,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 685,
+      "expectedRecords": [
+        143,
+        144
+      ],
+      "historicalEncounters": [],
+      "milestone": "208"
+    },
+    {
+      "id": "natural-208-21",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=p:681,p:679,p:702,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 702,
+      "expectedRecords": [
+        143,
+        144
+      ],
+      "historicalEncounters": [],
+      "milestone": "208"
+    },
+    {
+      "id": "natural-208-22",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=t:1794,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 702,
+      "expectedRecords": [
+        143,
+        144
+      ],
+      "historicalEncounters": [],
+      "milestone": "208"
+    },
+    {
+      "id": "natural-208-23",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=p:706,p:712,p:714,p:716,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 716,
+      "expectedRecords": [
+        143,
+        144
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 144,
+          "outcome": 2
+        },
+        {
+          "encounter": 145,
+          "outcome": 2
+        },
+        {
+          "encounter": 146,
+          "outcome": 2
+        }
+      ],
+      "milestone": "208"
+    },
+    {
+      "id": "natural-208-24",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=make:2:60,wait:1500,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 716,
+      "expectedRecords": [
+        143,
+        144
+      ],
+      "historicalEncounters": [],
+      "milestone": "208"
+    },
+    {
+      "id": "natural-208-25",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=p:720,p:732,p:734,inspect",
+        "--route-budget=250",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 734,
+      "expectedRecords": [
+        143,
+        144
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 147,
+          "outcome": 2
+        }
+      ],
+      "milestone": "208"
+    },
+    {
+      "id": "natural-208-26",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=p:736,p:738,s:1232,inspect",
+        "--route-budget=350",
+        "--bounded-route",
+        "--progress",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 738,
+      "expectedRecords": [
+        145
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 53,
+          "outcome": 2
+        }
+      ],
+      "milestone": "208"
+    },
+    {
+      "id": "natural-209-01",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=p:739",
+        "--bounded-route",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 739,
+      "expectedRecords": [
+        145
+      ],
+      "historicalEncounters": [],
+      "milestone": "209"
+    },
+    {
+      "id": "natural-209-02",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=p:737",
+        "--bounded-route",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 737,
+      "expectedRecords": [
+        145
+      ],
+      "historicalEncounters": [],
+      "milestone": "209"
+    },
+    {
+      "id": "natural-209-03",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=p:735,p:733",
+        "--bounded-route",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 733,
+      "expectedRecords": [
+        145
+      ],
+      "historicalEncounters": [],
+      "milestone": "209"
+    },
+    {
+      "id": "natural-209-04",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=p:731",
+        "--bounded-route",
+        "--require-victory"
+      ],
+      "timeout": 3600,
+      "expectedScene": 731,
+      "expectedRecords": [
+        145
+      ],
+      "historicalEncounters": [],
+      "milestone": "209"
+    },
+    {
+      "id": "natural-209-05",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=p:718,p:717,p:715,p:713,p:707",
+        "--bounded-route",
+        "--require-victory",
+        "--route-budget=350",
+        "--tactical-stock",
+        "--mountain-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 707,
+      "expectedRecords": [
+        145
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 144,
+          "outcome": 2
+        }
+      ],
+      "milestone": "209"
+    },
+    {
+      "id": "natural-209-06",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=b:2296",
+        "--bounded-route",
+        "--require-victory",
+        "--route-budget=350",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 707,
+      "expectedRecords": [
+        145
+      ],
+      "historicalEncounters": [],
+      "milestone": "209"
+    },
+    {
+      "id": "natural-209-07",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=p:704",
+        "--bounded-route",
+        "--require-victory",
+        "--route-budget=80",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 704,
+      "expectedRecords": [
+        145
+      ],
+      "historicalEncounters": [],
+      "milestone": "209"
+    },
+    {
+      "id": "natural-209-08",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=t:1794",
+        "--bounded-route",
+        "--require-victory",
+        "--route-budget=350",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 704,
+      "expectedRecords": [
+        146
+      ],
+      "historicalEncounters": [],
+      "milestone": "209"
+    },
+    {
+      "id": "natural-209-09",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=p:705,p:703,p:678,p:680",
+        "--bounded-route",
+        "--require-victory",
+        "--route-budget=350",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 680,
+      "expectedRecords": [
+        146
+      ],
+      "historicalEncounters": [],
+      "milestone": "209"
+    },
+    {
+      "id": "natural-209-10",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=t:1593",
+        "--bounded-route",
+        "--require-victory",
+        "--route-budget=350",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 480,
+      "expectedRecords": [
+        147
+      ],
+      "historicalEncounters": [],
+      "milestone": "209"
+    },
+    {
+      "id": "natural-209-11",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=t:566",
+        "--bounded-route",
+        "--require-victory",
+        "--route-budget=350",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 480,
+      "expectedRecords": [
+        147
+      ],
+      "historicalEncounters": [],
+      "milestone": "209"
+    },
+    {
+      "id": "natural-209-12",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=t:10",
+        "--bounded-route",
+        "--require-victory",
+        "--route-budget=350",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 493,
+      "expectedRecords": [
+        148
+      ],
+      "historicalEncounters": [],
+      "milestone": "209"
+    },
+    {
+      "id": "natural-209-13",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=t:10",
+        "--bounded-route",
+        "--require-victory",
+        "--route-budget=350",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 493,
+      "expectedRecords": [
+        149
+      ],
+      "historicalEncounters": [],
+      "milestone": "209"
+    },
+    {
+      "id": "natural-209-14",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=p:495,p:485,p:481,s:110,p:477,p:202",
+        "--bounded-route",
+        "--require-victory",
+        "--route-budget=450",
+        "--tactical-stock",
+        "--mountain-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 202,
+      "expectedRecords": [
+        149
+      ],
+      "historicalEncounters": [],
+      "milestone": "209"
+    },
+    {
+      "id": "natural-209-15",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=p:262,p:899,p:896,p:895",
+        "--bounded-route",
+        "--require-victory",
+        "--route-budget=450",
+        "--tactical-stock",
+        "--mountain-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 895,
+      "expectedRecords": [
+        149
+      ],
+      "historicalEncounters": [],
+      "milestone": "209"
+    },
+    {
+      "id": "natural-209-16",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=t:155",
+        "--bounded-route",
+        "--require-victory",
+        "--route-budget=350",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 988,
+      "expectedRecords": [
+        150
+      ],
+      "historicalEncounters": [],
+      "milestone": "209"
+    },
+    {
+      "id": "natural-209-17",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=c:2311",
+        "--bounded-route",
+        "--require-victory",
+        "--route-budget=350",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 991,
+      "expectedRecords": [
+        151
+      ],
+      "historicalEncounters": [],
+      "milestone": "209"
+    },
+    {
+      "id": "natural-209-18",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=p:992,p:1244",
+        "--bounded-route",
+        "--require-victory",
+        "--route-budget=450",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 1244,
+      "expectedRecords": [
+        151
+      ],
+      "historicalEncounters": [],
+      "milestone": "209"
+    },
+    {
+      "id": "natural-209-19",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=p:1246,p:1252,p:1260",
+        "--bounded-route",
+        "--require-victory",
+        "--route-budget=450",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 1260,
+      "expectedRecords": [
+        151
+      ],
+      "historicalEncounters": [],
+      "milestone": "209"
+    },
+    {
+      "id": "natural-209-20",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=p:1270,p:1268,p:1272",
+        "--bounded-route",
+        "--require-victory",
+        "--route-budget=450",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 1272,
+      "expectedRecords": [
+        151
+      ],
+      "historicalEncounters": [],
+      "milestone": "209"
+    },
+    {
+      "id": "natural-209-21",
+      "driver": "tools/verify-natural-passage-208.mjs",
+      "args": [
+        "--stage=make:2:70,make:9:20",
+        "--bounded-route",
+        "--require-victory",
+        "--route-budget=350",
+        "--tactical-stock",
+        "--mountain-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 1272,
+      "expectedRecords": [
+        151
+      ],
+      "historicalEncounters": [],
+      "milestone": "209"
+    },
+    {
+      "id": "natural-210-01",
+      "driver": "tools/verify-natural-passage-210.mjs",
+      "args": [
+        "--stage=b:6000",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status"
+      ],
+      "timeout": 3600,
+      "expectedScene": 1272,
+      "expectedRecords": [
+        151
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 90,
+          "outcome": 2
+        }
+      ],
+      "milestone": "210"
+    },
+    {
+      "id": "natural-210-02",
+      "driver": "tools/verify-natural-passage-210.mjs",
+      "args": [
+        "--stage=make:2:99,make:9:40,wait:1600,p:1280",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status"
+      ],
+      "timeout": 3600,
+      "expectedScene": 1280,
+      "expectedRecords": [
+        151
+      ],
+      "historicalEncounters": [],
+      "milestone": "210"
+    },
+    {
+      "id": "natural-210-03",
+      "driver": "tools/verify-natural-passage-210.mjs",
+      "args": [
+        "--stage=t:6000",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 1280,
+      "expectedRecords": [
+        152
+      ],
+      "historicalEncounters": [],
+      "milestone": "210"
+    },
+    {
+      "id": "natural-210-04",
+      "driver": "tools/verify-natural-passage-210.mjs",
+      "args": [
+        "--stage=p:1281,p:1273,p:1269,p:1271,p:1261,p:1253,p:1247,p:1245,p:993",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 993,
+      "expectedRecords": [
+        152
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 89,
+          "outcome": 2
+        },
+        {
+          "encounter": 85,
+          "outcome": 2
+        }
+      ],
+      "milestone": "210"
+    },
+    {
+      "id": "natural-210-05",
+      "driver": "tools/verify-natural-passage-210.mjs",
+      "args": [
+        "--stage=s:1405",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 993,
+      "expectedRecords": [
+        152
+      ],
+      "historicalEncounters": [],
+      "milestone": "210"
+    },
+    {
+      "id": "natural-210-06",
+      "driver": "tools/verify-natural-passage-210.mjs",
+      "args": [
+        "--stage=move:4:65",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 993,
+      "expectedRecords": [
+        152
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 58,
+          "outcome": 2
+        }
+      ],
+      "milestone": "210"
+    },
+    {
+      "id": "natural-210-07",
+      "driver": "tools/verify-natural-passage-210.mjs",
+      "args": [
+        "--stage=t:155:0",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 987,
+      "expectedRecords": [
+        153,
+        154
+      ],
+      "historicalEncounters": [],
+      "milestone": "210"
+    },
+    {
+      "id": "natural-211-01",
+      "driver": "tools/verify-natural-passage-210.mjs",
+      "args": [
+        "--stage=s:110,p:477,p:202",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 202,
+      "expectedRecords": [
+        153,
+        154
+      ],
+      "historicalEncounters": [],
+      "milestone": "211"
+    },
+    {
+      "id": "natural-211-02",
+      "driver": "tools/verify-natural-passage-210.mjs",
+      "args": [
+        "--stage=p:222,p:300,p:302,p:335",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 335,
+      "expectedRecords": [
+        153,
+        154
+      ],
+      "historicalEncounters": [],
+      "milestone": "211"
+    },
+    {
+      "id": "natural-211-03",
+      "driver": "tools/verify-natural-passage-210.mjs",
+      "args": [
+        "--stage=p:336,p:338",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 338,
+      "expectedRecords": [
+        153,
+        154
+      ],
+      "historicalEncounters": [],
+      "milestone": "211"
+    },
+    {
+      "id": "natural-211-04",
+      "driver": "tools/verify-natural-passage-210.mjs",
+      "args": [
+        "--stage=p:339,p:334,t:396",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 334,
+      "expectedRecords": [
+        155
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 54,
+          "outcome": 2
+        }
+      ],
+      "milestone": "211"
+    },
+    {
+      "id": "natural-211-05",
+      "driver": "tools/verify-natural-passage-210.mjs",
+      "args": [
+        "--stage=p:301,p:223,p:262,p:584,p:595,p:597",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 597,
+      "expectedRecords": [
+        155
+      ],
+      "historicalEncounters": [],
+      "milestone": "211"
+    },
+    {
+      "id": "natural-211-06",
+      "driver": "tools/verify-natural-passage-210.mjs",
+      "args": [
+        "--stage=t:1662",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 597,
+      "expectedRecords": [
+        156
+      ],
+      "historicalEncounters": [],
+      "milestone": "211"
+    },
+    {
+      "id": "natural-211-07",
+      "driver": "tools/verify-natural-passage-210.mjs",
+      "args": [
+        "--stage=make:2:69,p:598,p:596,p:583,p:498,p:222,p:300,p:307",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 307,
+      "expectedRecords": [
+        156
+      ],
+      "historicalEncounters": [],
+      "milestone": "211"
+    },
+    {
+      "id": "natural-211-08",
+      "driver": "tools/verify-natural-passage-210.mjs",
+      "args": [
+        "--stage=s:320",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 307,
+      "expectedRecords": [
+        157
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 55,
+          "outcome": 2
+        }
+      ],
+      "milestone": "211"
+    },
+    {
+      "id": "natural-212-01",
+      "driver": "tools/verify-natural-passage-210.mjs",
+      "args": [
+        "--stage=p:333,p:344,p:364",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 364,
+      "expectedRecords": [
+        157
+      ],
+      "historicalEncounters": [],
+      "milestone": "212"
+    },
+    {
+      "id": "natural-212-02",
+      "driver": "tools/verify-natural-passage-210.mjs",
+      "args": [
+        "--stage=b:6000",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 364,
+      "expectedRecords": [
+        157
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 56,
+          "outcome": 2
+        },
+        {
+          "encounter": 57,
+          "outcome": 1
+        }
+      ],
+      "milestone": "212"
+    },
+    {
+      "id": "natural-212-03",
+      "driver": "tools/verify-natural-passage-210.mjs",
+      "args": [
+        "--stage=make:2:65,make:9:63,wait:2400",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 364,
+      "expectedRecords": [
+        157
+      ],
+      "historicalEncounters": [],
+      "milestone": "212"
+    },
+    {
+      "id": "natural-212-04",
+      "driver": "tools/verify-natural-passage-212.mjs",
+      "args": [
+        "--stage=make:4:2,make:3:15",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 364,
+      "expectedRecords": [
+        157
+      ],
+      "historicalEncounters": [],
+      "milestone": "212"
+    },
+    {
+      "id": "natural-212-05",
+      "driver": "tools/verify-natural-passage-212.mjs",
+      "args": [
+        "--stage=equip:0:2:219,equip:1:2:219",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 364,
+      "expectedRecords": [
+        157
+      ],
+      "historicalEncounters": [],
+      "milestone": "212"
+    },
+    {
+      "id": "natural-212-06",
+      "driver": "tools/verify-natural-passage-212.mjs",
+      "args": [
+        "--stage=b:600",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--advanced-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 364,
+      "expectedRecords": [
+        157
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 57,
+          "outcome": 1
+        }
+      ],
+      "milestone": "212"
+    },
+    {
+      "id": "natural-212-07",
+      "driver": "tools/verify-natural-passage-212.mjs",
+      "args": [
+        "--stage=make:2:5,make:9:5,wait:2400",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 364,
+      "expectedRecords": [
+        157
+      ],
+      "historicalEncounters": [],
+      "milestone": "212"
+    },
+    {
+      "id": "natural-213-01",
+      "driver": "tools/verify-natural-passage-212.mjs",
+      "args": [
+        "--stage=p:366,p:135",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 135,
+      "expectedRecords": [
+        157
+      ],
+      "historicalEncounters": [],
+      "milestone": "213"
+    },
+    {
+      "id": "natural-213-02",
+      "driver": "tools/verify-natural-passage-212.mjs",
+      "args": [
+        "--stage=t:7010:0:1:2:3",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 135,
+      "expectedRecords": [
+        157
+      ],
+      "historicalEncounters": [],
+      "milestone": "213"
+    },
+    {
+      "id": "natural-213-03",
+      "driver": "tools/verify-natural-passage-213.mjs",
+      "args": [
+        "--stage=p:131,p:521,p:523,p:577,p:586,p:583,p:14",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals"
+      ],
+      "timeout": 3600,
+      "expectedScene": 14,
+      "expectedRecords": [
+        157
+      ],
+      "historicalEncounters": [],
+      "milestone": "213"
+    },
+    {
+      "id": "natural-213-04",
+      "driver": "tools/verify-natural-passage-212.mjs",
+      "args": [
+        "--stage=t:130:0:1:2:2:3:3:4",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 14,
+      "expectedRecords": [
+        157
+      ],
+      "historicalEncounters": [],
+      "milestone": "213"
+    },
+    {
+      "id": "natural-213-05",
+      "driver": "tools/verify-natural-passage-213.mjs",
+      "args": [
+        "--stage=equip:0:2:309,equip:1:2:309,equip:4:0:175,equip:4:2:157",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 14,
+      "expectedRecords": [
+        157
+      ],
+      "historicalEncounters": [],
+      "milestone": "213"
+    },
+    {
+      "id": "natural-213-06",
+      "driver": "tools/verify-natural-passage-213.mjs",
+      "args": [
+        "--stage=p:15,p:584,p:1188",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals"
+      ],
+      "timeout": 3600,
+      "expectedScene": 1188,
+      "expectedRecords": [
+        157
+      ],
+      "historicalEncounters": [],
+      "milestone": "213"
+    },
+    {
+      "id": "natural-213-07",
+      "driver": "tools/verify-natural-passage-212.mjs",
+      "args": [
+        "--stage=t:7060:0",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 1188,
+      "expectedRecords": [
+        157
+      ],
+      "historicalEncounters": [],
+      "milestone": "213"
+    },
+    {
+      "id": "natural-213-08",
+      "driver": "tools/verify-natural-passage-213.mjs",
+      "args": [
+        "--stage=p:1189,p:1012,p:1022",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals"
+      ],
+      "timeout": 3600,
+      "expectedScene": 1022,
+      "expectedRecords": [
+        157
+      ],
+      "historicalEncounters": [],
+      "milestone": "213"
+    },
+    {
+      "id": "natural-213-09",
+      "driver": "tools/verify-natural-passage-212.mjs",
+      "args": [
+        "--stage=t:7076:0",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 1022,
+      "expectedRecords": [
+        157
+      ],
+      "historicalEncounters": [],
+      "milestone": "213"
+    },
+    {
+      "id": "natural-213-10",
+      "driver": "tools/verify-natural-passage-213.mjs",
+      "args": [
+        "--stage=p:1023,p:1007,p:498,p:222,p:300,p:344,p:364",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals"
+      ],
+      "timeout": 3600,
+      "expectedScene": 364,
+      "expectedRecords": [
+        157
+      ],
+      "historicalEncounters": [],
+      "milestone": "213"
+    },
+    {
+      "id": "natural-214-01",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=p:366,p:137",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals"
+      ],
+      "timeout": 3600,
+      "expectedScene": 137,
+      "expectedRecords": [
+        157
+      ],
+      "historicalEncounters": [],
+      "milestone": "214"
+    },
+    {
+      "id": "natural-214-02",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=pick:12:860,pick:14:861",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals"
+      ],
+      "timeout": 3600,
+      "expectedScene": 137,
+      "expectedRecords": [
+        157
+      ],
+      "historicalEncounters": [],
+      "milestone": "214"
+    },
+    {
+      "id": "natural-214-03",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=dev:10:3,dev:10:15,dev:10:32,dev:10:55,make:189:99",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals"
+      ],
+      "timeout": 3600,
+      "expectedScene": 137,
+      "expectedRecords": [
+        157
+      ],
+      "historicalEncounters": [],
+      "milestone": "214"
+    },
+    {
+      "id": "natural-214-04",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=p:133,p:512,pick:10:858",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals"
+      ],
+      "timeout": 3600,
+      "expectedScene": 512,
+      "expectedRecords": [
+        157
+      ],
+      "historicalEncounters": [],
+      "milestone": "214"
+    },
+    {
+      "id": "natural-214-05",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=p:132,p:103,p:112,pick:12:858,pick:11:855",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals"
+      ],
+      "timeout": 3600,
+      "expectedScene": 112,
+      "expectedRecords": [
+        157
+      ],
+      "historicalEncounters": [],
+      "milestone": "214"
+    },
+    {
+      "id": "natural-214-06",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=p:108,p:122,p:521,p:516,pick:94:851,pick:95:851",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals"
+      ],
+      "timeout": 3600,
+      "expectedScene": 516,
+      "expectedRecords": [
+        157
+      ],
+      "historicalEncounters": [],
+      "milestone": "214"
+    },
+    {
+      "id": "natural-214-07",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=dev:8:3,dev:8:15,dev:8:33,dev:8:55,dev:8:85,dev:8:105,make:159:99",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals"
+      ],
+      "timeout": 3600,
+      "expectedScene": 516,
+      "expectedRecords": [
+        157
+      ],
+      "historicalEncounters": [],
+      "milestone": "214"
+    },
+    {
+      "id": "natural-214-08",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=p:515,p:522,p:367,p:365,p:364",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals"
+      ],
+      "timeout": 3600,
+      "expectedScene": 364,
+      "expectedRecords": [
+        157
+      ],
+      "historicalEncounters": [],
+      "milestone": "214"
+    },
+    {
+      "id": "natural-214-09",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=b:600",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock",
+        "--action-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 364,
+      "expectedRecords": [
+        158
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 57,
+          "outcome": 2
+        }
+      ],
+      "milestone": "214"
+    },
+    {
+      "id": "natural-214-10",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=make:159:9,make:189:2,make:9:3,wait:2400",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals"
+      ],
+      "timeout": 3600,
+      "expectedScene": 364,
+      "expectedRecords": [
+        158
+      ],
+      "historicalEncounters": [],
+      "milestone": "214"
+    },
+    {
+      "id": "natural-215-01",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=p:365,p:363,p:301,p:223,p:262,p:368",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 368,
+      "expectedRecords": [
+        158
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 168,
+          "outcome": 2
+        }
+      ],
+      "milestone": "215"
+    },
+    {
+      "id": "natural-215-02",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=b:6206",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 368,
+      "expectedRecords": [
+        158
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 172,
+          "outcome": 2
+        }
+      ],
+      "milestone": "215"
+    },
+    {
+      "id": "natural-215-03",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=b:6002",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 368,
+      "expectedRecords": [
+        159
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 59,
+          "outcome": 2
+        }
+      ],
+      "milestone": "215"
+    },
+    {
+      "id": "natural-215-04",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=p:369,p:498,p:201,p:476",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 476,
+      "expectedRecords": [
+        159
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 166,
+          "outcome": 2
+        }
+      ],
+      "milestone": "215"
+    },
+    {
+      "id": "natural-215-05",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=b:600",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 476,
+      "expectedRecords": [
+        160
+      ],
+      "historicalEncounters": [],
+      "milestone": "215"
+    },
+    {
+      "id": "natural-215-06",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=p:477,p:202,p:262,p:584,p:585,p:578,p:524,p:519",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 519,
+      "expectedRecords": [
+        160
+      ],
+      "historicalEncounters": [],
+      "milestone": "215"
+    },
+    {
+      "id": "natural-215-07",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=s:1226",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 519,
+      "expectedRecords": [
+        161
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 60,
+          "outcome": 2
+        }
+      ],
+      "milestone": "215"
+    },
+    {
+      "id": "natural-215-08",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=p:518,p:287",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 287,
+      "expectedRecords": [
+        161
+      ],
+      "historicalEncounters": [],
+      "milestone": "215"
+    },
+    {
+      "id": "natural-215-09",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=b:337",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 368,
+      "expectedRecords": [
+        162,
+        163
+      ],
+      "historicalEncounters": [],
+      "milestone": "215"
+    },
+    {
+      "id": "natural-215-10",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=make:159:25,make:189:4,b:337",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 742,
+      "expectedRecords": [
+        162,
+        163
+      ],
+      "historicalEncounters": [],
+      "milestone": "215"
+    },
+    {
+      "id": "natural-215-11",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=p:745,p:746",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 746,
+      "expectedRecords": [
+        162,
+        163
+      ],
+      "historicalEncounters": [],
+      "milestone": "215"
+    },
+    {
+      "id": "natural-216-01",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=b:337",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 747,
+      "expectedRecords": [
+        162,
+        163
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 61,
+          "outcome": 2
+        }
+      ],
+      "milestone": "216"
+    },
+    {
+      "id": "natural-216-02",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=p:746,p:749,p:752,p:761,p:767",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 767,
+      "expectedRecords": [
+        162,
+        163
+      ],
+      "historicalEncounters": [],
+      "milestone": "216"
+    },
+    {
+      "id": "natural-216-03",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=p:768,p:772,p:775,p:777,p:779,p:785,p:787",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 787,
+      "expectedRecords": [
+        162,
+        163
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 124,
+          "outcome": 2
+        }
+      ],
+      "milestone": "216"
+    },
+    {
+      "id": "natural-216-04",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=p:788,p:795,p:793,p:790,p:796,p:798",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 798,
+      "expectedRecords": [
+        162,
+        163
+      ],
+      "historicalEncounters": [],
+      "milestone": "216"
+    },
+    {
+      "id": "natural-216-05",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=p:816,p:826,p:828,p:832,p:840,p:843,p:846",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 846,
+      "expectedRecords": [
+        162,
+        163
+      ],
+      "historicalEncounters": [],
+      "milestone": "216"
+    },
+    {
+      "id": "natural-216-06",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=p:852,p:854,p:856,p:879,p:877,p:874,p:871,p:979",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 979,
+      "expectedRecords": [
+        162,
+        163
+      ],
+      "historicalEncounters": [],
+      "milestone": "216"
+    },
+    {
+      "id": "natural-216-07",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=s:654",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 979,
+      "expectedRecords": [
+        162,
+        163
+      ],
+      "historicalEncounters": [],
+      "milestone": "216"
+    },
+    {
+      "id": "natural-216-08",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=t:7131:0",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 979,
+      "expectedRecords": [
+        162,
+        163
+      ],
+      "historicalEncounters": [],
+      "milestone": "216"
+    },
+    {
+      "id": "natural-216-09",
+      "driver": "tools/verify-natural-passage-216.mjs",
+      "args": [
+        "--stage=b:337:655",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 982,
+      "expectedRecords": [
+        162,
+        163
+      ],
+      "historicalEncounters": [],
+      "milestone": "216"
+    },
+    {
+      "id": "natural-216-10",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=p:984",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 984,
+      "expectedRecords": [
+        162,
+        163
+      ],
+      "historicalEncounters": [],
+      "milestone": "216"
+    },
+    {
+      "id": "natural-216-11",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=b:6004",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 984,
+      "expectedRecords": [
+        162,
+        163
+      ],
+      "historicalEncounters": [],
+      "milestone": "216"
+    },
+    {
+      "id": "natural-216-12",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=p:985",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 985,
+      "expectedRecords": [
+        162,
+        163
+      ],
+      "historicalEncounters": [],
+      "milestone": "216"
+    },
+    {
+      "id": "natural-216-13",
+      "driver": "tools/verify-natural-passage-214.mjs",
+      "args": [
+        "--stage=b:6004",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 481,
+      "expectedRecords": [
+        164
+      ],
+      "historicalEncounters": [],
+      "milestone": "216"
+    },
+    {
+      "id": "natural-217-01",
+      "driver": "tools/verify-natural-passage-216.mjs",
+      "args": [
+        "--stage=s:113,s:110",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 479,
+      "expectedRecords": [
+        164
+      ],
+      "historicalEncounters": [],
+      "milestone": "217"
+    },
+    {
+      "id": "natural-217-02",
+      "driver": "tools/verify-natural-passage-216.mjs",
+      "args": [
+        "--stage=p:477,p:202,p:262,p:584,p:595,p:597",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 597,
+      "expectedRecords": [
+        164
+      ],
+      "historicalEncounters": [],
+      "milestone": "217"
+    },
+    {
+      "id": "natural-217-03",
+      "driver": "tools/verify-natural-passage-216.mjs",
+      "args": [
+        "--stage=t:1662:0",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 597,
+      "expectedRecords": [
+        164
+      ],
+      "historicalEncounters": [],
+      "milestone": "217"
+    },
+    {
+      "id": "natural-217-04",
+      "driver": "tools/verify-natural-passage-216.mjs",
+      "args": [
+        "--stage=s:1224",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 493,
+      "expectedRecords": [
+        165,
+        166
+      ],
+      "historicalEncounters": [],
+      "milestone": "217"
+    },
+    {
+      "id": "natural-217-05",
+      "driver": "tools/verify-natural-passage-216.mjs",
+      "args": [
+        "--stage=make:159:14,make:189:2,p:495,p:485",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 485,
+      "expectedRecords": [
+        165,
+        166
+      ],
+      "historicalEncounters": [],
+      "milestone": "217"
+    },
+    {
+      "id": "natural-217-06",
+      "driver": "tools/verify-natural-passage-216.mjs",
+      "args": [
+        "--stage=p:481,s:110,p:477,p:202",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 202,
+      "expectedRecords": [
+        165,
+        166
+      ],
+      "historicalEncounters": [],
+      "milestone": "217"
+    },
+    {
+      "id": "natural-217-07",
+      "driver": "tools/verify-natural-passage-216.mjs",
+      "args": [
+        "--stage=p:222,p:300,p:344,p:364,p:366,p:103",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 103,
+      "expectedRecords": [
+        165,
+        166
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 148,
+          "outcome": 2
+        }
+      ],
+      "milestone": "217"
+    },
+    {
+      "id": "natural-217-08",
+      "driver": "tools/verify-natural-passage-216.mjs",
+      "args": [
+        "--stage=p:121",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 121,
+      "expectedRecords": [
+        165,
+        166
+      ],
+      "historicalEncounters": [],
+      "milestone": "217"
+    },
+    {
+      "id": "natural-217-09",
+      "driver": "tools/verify-natural-passage-216.mjs",
+      "args": [
+        "--stage=t:1794:0",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 294,
+      "expectedRecords": [
+        167
+      ],
+      "historicalEncounters": [],
+      "milestone": "217"
+    },
+    {
+      "id": "natural-217-10",
+      "driver": "tools/verify-natural-passage-216.mjs",
+      "args": [
+        "--stage=make:159:3,p:292,p:288,p:515",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock"
+      ],
+      "timeout": 3600,
+      "expectedScene": 515,
+      "expectedRecords": [
+        167
+      ],
+      "historicalEncounters": [],
+      "milestone": "217"
+    },
+    {
+      "id": "natural-217-11",
+      "driver": "tools/verify-natural-passage-217.mjs",
+      "args": [
+        "--stage=p:523",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock",
+        "--finale-stock",
+        "--action-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 523,
+      "expectedRecords": [
+        167
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 165,
+          "outcome": 2
+        }
+      ],
+      "milestone": "217"
+    },
+    {
+      "id": "natural-217-12",
+      "driver": "tools/verify-natural-passage-217.mjs",
+      "args": [
+        "--stage=p:577,p:893",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock",
+        "--finale-stock",
+        "--action-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 893,
+      "expectedRecords": [
+        167
+      ],
+      "historicalEncounters": [],
+      "milestone": "217"
+    },
+    {
+      "id": "natural-217-13",
+      "driver": "tools/verify-natural-passage-217.mjs",
+      "args": [
+        "--stage=make:159:12,wait:2400",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock",
+        "--finale-stock",
+        "--action-log"
+      ],
+      "timeout": 3600,
+      "expectedScene": 893,
+      "expectedRecords": [
+        167
+      ],
+      "historicalEncounters": [],
+      "milestone": "217"
+    },
+    {
+      "id": "natural-217-14",
+      "driver": "tools/verify-natural-passage-217.mjs",
+      "args": [
+        "--stage=b:337:1464",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock",
+        "--finale-stock",
+        "--action-log",
+        "--terminal-witness"
+      ],
+      "timeout": 3600,
+      "expectedScene": 893,
+      "expectedRecords": [
+        167
+      ],
+      "historicalEncounters": [
+        {
+          "encounter": 62,
+          "outcome": 2
+        },
+        {
+          "encounter": 63,
+          "outcome": 2
+        }
+      ],
+      "milestone": "217"
+    }
+  ]
+}

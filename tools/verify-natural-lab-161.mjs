@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import {sha256,returnAvailability,restoredEvidence} from './natural-continuation-305.mjs';
 import {OriginalGameResources} from '../.lsk-check/src/core/scene/OriginalGame.js';
 import {selectOriginalInstall} from '../.lsk-check/src/core/resource/OriginalInstall.js';
 import {ChnaWorldSession} from '../.lsk-check/src/core/scene/ChnaWorldSession.js';
@@ -20,7 +21,10 @@ import {markInitialOccupancy} from '../.lsk-check/src/core/scene/SceneGraphics.j
 import {probeOriginalField,scanOriginalFieldContact,originalContactSlot} from '../.lsk-check/src/core/scene/OriginalFieldContact.js';
 import {readSceneTriggers,firstRegionCell,containsTile} from '../.lsk-check/src/core/scene/SceneTriggers.js';
 
-let b=res.restoreCheckpoint(fs.readFileSync(process.argv[3],'utf8'));
+const seedText=fs.readFileSync(process.argv[3],'utf8');
+let b=res.restoreCheckpoint(seedText);
+const currentRestore=process.argv.includes('--current-restore-305'),checkpoints=[];
+let restoreOwner;
 const moves=[],scripts=[],battles=[],initial=b.frameCount,output=process.argv[4];
 assert(b.committedScript.flags.includes(524));assert(b.checkpointAvailable);
 const stage=process.argv.find(a=>a.startsWith('--stage='))?.slice(8)??'lab';
@@ -55,16 +59,29 @@ function settle(){
  }
  const result=combat.result();
  battles.push({encounter:req.encounterId,outcome:result.outcome,actions:result.actions,ticks:combat.snapshot.ticks,reward:result.reward});
- log('battle',battles.at(-1));b.resumeBattle();
+ log('battle',battles.at(-1));
+ if(currentRestore){
+  assert.equal(result.outcome,2,'Natural route requires victory');assert(!restoreOwner,'Previous victory not confirmed');
+  restoreOwner={encounter:req.encounterId,scene:req.sceneId,evacuatedSlots:combat.battleEntryGeometry?.evacuated.map(a=>a.slot)??[],waits:0,battle:battles.at(-1)};
+ }
+ b.resumeBattle(false,false,false,currentRestore);
 }
 function drain(choice=0){
  const kinds={};
  for(let i=0;b.phase==='script'&&i<10000;i++){
    const ev=b.event;assert(ev);kinds[ev.kind]=(kinds[ev.kind]??0)+1;
    if(ev.kind==='battle')settle();
-   else b.advance(ev.kind==='choice'?choice:undefined);
+   else {
+     if(currentRestore&&ev.kind==='wait'&&ev.resultMapRestored){
+       assert(restoreOwner,'Restore without victory owner');assert(!b.checkpointAvailable);
+       restoreOwner.waits++;restoreOwner.returnInfo=returnAvailability(b,restoreOwner.evacuatedSlots);
+     }
+     b.advance(ev.kind==='choice'?choice:undefined);
+   }
  }
- assert.equal(b.phase,'field',b.reason??'script budget');return kinds;
+ assert.equal(b.phase,'field',b.reason??'script budget');
+ if(restoreOwner){restoreOwner.battle.currentRestore=restoredEvidence(b,restoreOwner);log('formal restore',restoreOwner.battle.currentRestore);restoreOwner=undefined;}
+ return kinds;
 }
 function input(d){
  const before=point(),n=b.completedScripts.length;
@@ -77,6 +94,7 @@ function stable(){for(let i=0;!b.checkpointAvailable&&i<100;i++)input(undefined)
 function save(label){
  stable();const text=b.exportCheckpoint();assert.equal(res.restoreCheckpoint(text).exportCheckpoint(),text);
  fs.writeFileSync(output+'.'+label+'.checkpoint',text);
+ if(currentRestore)checkpoints.push({label,sha256:sha256(text),...status()});
  log('checkpoint',{label,...state()});
 }
 function bfs(goal,optional=false){
@@ -159,7 +177,7 @@ function portal(target){
 }
 function status(){const s=state(),party=current().w.chnaParty;return {...s,equipment:party.slots[4].equipment,calculated:party.slots[4].calculated,action:party.slots[4].actionId,cp:party.creativePoints};}
 function report(error){
- const result={batch:161,scope:'Actual continuation from the natural Batch160 radio checkpoint. Navigation only issues ordinary field input and actual interactions; waiting advances ordinary world frames. No injected actor, state, item or result.',phase,error,traceTail:b.trace.slice(-12),initial,final:status(),steps:moves.length,completed:scripts.length,battles,scripts};
+ const result={batch:161,scope:currentRestore?'Natural continuation from a current-policy checkpoint identified by seedSha256; ordinary field input, actual interactions, and ordinary world frames for waiting. No injected actor, state, item or result.':'Actual continuation from the natural Batch160 radio checkpoint. Navigation only issues ordinary field input and actual interactions; waiting advances ordinary world frames. No injected actor, state, item or result.',phase,error,traceTail:b.trace.slice(-12),initial,final:status(),steps:moves.length,completed:scripts.length,battles,scripts,...(currentRestore?{currentPolicy:305,seedSha256:sha256(seedText),checkpoints}: {})};
  fs.writeFileSync(output,JSON.stringify(result,null,2)+'\n');log('result',{...result,scripts:undefined});
 }
 try{

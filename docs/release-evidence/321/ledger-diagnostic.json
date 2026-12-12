@@ -1,0 +1,10 @@
+{
+  "batch": 321,
+  "scope": "Initial frozen ledger comparison failed due to a verification-tool serialization mismatch, not gameplay.",
+  "expected": "Defeat battle entry has no victory-only currentRestore field.",
+  "actual": "Fresh JS index contained currentRestore:undefined; JSON ledger omitted it.",
+  "fix": "Conditionally emit currentRestore only if present; preserve original index/report/checkpoint bytes.",
+  "correctedFirstRunVerifierExit": 0,
+  "independentReplayVerifierExit": 0,
+  "canonicalUnchanged": true
+}

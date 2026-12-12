@@ -1,0 +1,453 @@
+{
+  "batch": 241,
+  "baselineBatch": 240,
+  "baselineArchiveSha256": "1eb9f873b315a7dc991510a79ee81b7ccdc42780ffcfaa0a609ca0bf3ceed95e",
+  "playerSha256": "cdb8ad9010396ad96f978603662cd59dd14c5410d8e076775bee5e721e912905",
+  "manifestCases": 560,
+  "scope": "Native running and vital-display control bits; host held cadence and scoped 30-unit bars; daylight interpolation not migrated.",
+  "fieldSystem": {
+    "scope": "Actual native control byte settings, original movement GF selection on real scene, host held cadence and 30-unit read-only vital bar. No native clock-phase or daylight parity.",
+    "inputSha256": "4c907d5b4ddd9e616ab4be1060e74793d6d7f54155e08b7106895a08ce2278e6",
+    "outputSha256": "c6c8eaeb97e855beb0d4307c29b503a46da15c9d35a335b7ef5737bb59ed60d2",
+    "scene": 519,
+    "controlBefore": 52,
+    "controlAfter": 182,
+    "otherPayloadExact": true,
+    "restoreExact": true,
+    "reversibleExact": true,
+    "steps": [
+      {
+        "dir": 0,
+        "from": 20500,
+        "to": 19460,
+        "walkAnimation": 1,
+        "runAnimation": 22,
+        "walkSprite": 1,
+        "runSprite": 1
+      },
+      {
+        "dir": 2,
+        "from": 20500,
+        "to": 21540,
+        "walkAnimation": 1,
+        "runAnimation": 22,
+        "walkSprite": 1,
+        "runSprite": 1
+      },
+      {
+        "dir": 4,
+        "from": 20500,
+        "to": 20496,
+        "walkAnimation": 1,
+        "runAnimation": 22,
+        "walkSprite": 1,
+        "runSprite": 1
+      },
+      {
+        "dir": 6,
+        "from": 20500,
+        "to": 20504,
+        "walkAnimation": 1,
+        "runAnimation": 22,
+        "walkSprite": 1,
+        "runSprite": 1
+      }
+    ],
+    "cadence": {
+      "walking": 10,
+      "running": 20
+    },
+    "bars": [
+      {
+        "id": 600,
+        "hp": 154,
+        "maxHp": 154,
+        "pixels": 30
+      },
+      {
+        "id": 547,
+        "hp": 75,
+        "maxHp": 107,
+        "pixels": 21
+      },
+      {
+        "id": 1,
+        "hp": 130,
+        "maxHp": 130,
+        "pixels": 30
+      }
+    ],
+    "daylightUnported": true
+  },
+  "browserReports": {
+    "browser-field-system-241": {
+      "scope": "Actual original control-bit save/reload/reversal, read-only bars in recovery and actual naturally reached ORC55 first command. Browser input cadence is independently unit-tested, not a DOS clock differential.",
+      "build": 241,
+      "settingsExact": true,
+      "restoredExact": true,
+      "reversedExact": true,
+      "recoveryTargets": 3,
+      "recoveryBars": true,
+      "battleEncounter": 55,
+      "battleRows": [
+        {
+          "key": "P2",
+          "id": 1,
+          "sourceSlot": 4,
+          "portrait": 200,
+          "hp": 126,
+          "maxHp": 126,
+          "mp": 70,
+          "maxMp": 70,
+          "gauge": 885,
+          "gaugeCap": 999,
+          "ready": false,
+          "defeated": false,
+          "retreating": false,
+          "delayed": false,
+          "statusBits": 0
+        },
+        {
+          "key": "P0",
+          "id": 566,
+          "sourceSlot": 0,
+          "portrait": 382,
+          "hp": 110,
+          "maxHp": 110,
+          "mp": 36,
+          "maxMp": 36,
+          "gauge": 999,
+          "gaugeCap": 999,
+          "ready": true,
+          "defeated": false,
+          "retreating": false,
+          "delayed": false,
+          "statusBits": 0
+        },
+        {
+          "key": "P1",
+          "id": 394,
+          "sourceSlot": 1,
+          "portrait": 384,
+          "hp": 115,
+          "maxHp": 115,
+          "mp": 34,
+          "maxMp": 34,
+          "gauge": 965,
+          "gaugeCap": 999,
+          "ready": false,
+          "defeated": false,
+          "retreating": false,
+          "delayed": false,
+          "statusBits": 0
+        },
+        {
+          "key": "P3",
+          "id": 397,
+          "sourceSlot": 2,
+          "portrait": 356,
+          "hp": 107,
+          "maxHp": 107,
+          "mp": 20,
+          "maxMp": 20,
+          "gauge": 996,
+          "gaugeCap": 999,
+          "ready": false,
+          "defeated": false,
+          "retreating": false,
+          "delayed": false,
+          "statusBits": 0
+        }
+      ],
+      "battleBars": true,
+      "battleActions": 0,
+      "narrowViewport": true,
+      "pageErrors": [],
+      "networkRequests": []
+    },
+    "browser-bag-240": {
+      "scope": "Actual natural inventory, protected rejection, cancellation, three one-unit discards, keyboard scoping and original mask-pass order; no DOS runtime equivalence.",
+      "build": 241,
+      "originalCount": 15,
+      "organized": [
+        {
+          "id": 351,
+          "count": 99
+        },
+        {
+          "id": 305,
+          "count": 1
+        },
+        {
+          "id": 331,
+          "count": 99
+        },
+        {
+          "id": 21,
+          "count": 13
+        },
+        {
+          "id": 329,
+          "count": 1
+        },
+        {
+          "id": 33,
+          "count": 1
+        },
+        {
+          "id": 238,
+          "count": 95
+        },
+        {
+          "id": 124,
+          "count": 1
+        },
+        {
+          "id": 277,
+          "count": 74
+        },
+        {
+          "id": 155,
+          "count": 2
+        },
+        {
+          "id": 161,
+          "count": 1
+        },
+        {
+          "id": 168,
+          "count": 2
+        },
+        {
+          "id": 219,
+          "count": 2
+        },
+        {
+          "id": 309,
+          "count": 2
+        },
+        {
+          "id": 505,
+          "count": 1
+        }
+      ],
+      "transactions": [
+        {
+          "id": 155,
+          "before": 2,
+          "after": 1
+        },
+        {
+          "id": 155,
+          "before": 1,
+          "after": 0
+        },
+        {
+          "id": 329,
+          "before": 1,
+          "after": 0
+        }
+      ],
+      "dialogs": 6,
+      "protectedRejected": true,
+      "cancelUnchanged": true,
+      "ctrlCombinationIgnored": true,
+      "keyboardCycle": true,
+      "spaceRecoveryEscapeCancel": true,
+      "narrowViewport": true,
+      "legacyDiscard": true,
+      "checkpointExact": true,
+      "reloadExact": true,
+      "pageErrors": [],
+      "networkRequests": []
+    },
+    "browser-system-237": {
+      "scope": "Actual original system artwork and player adapters. Real local save download, file chooser load, title return; independent audio mixer and host settings; two native area selectors. No original DOS slot IO or tutorial parity.",
+      "build": 241,
+      "mix": {
+        "musicEnabled": true,
+        "effectsEnabled": false,
+        "musicVolume": 80,
+        "effectsVolume": 90
+      },
+      "clockHud": "hide",
+      "hitDisplayToggle": [
+        "数字",
+        "血条",
+        "数字"
+      ],
+      "nativeCommands": [
+        "load",
+        "effects",
+        "music",
+        "save",
+        "settings",
+        "exit"
+      ],
+      "saveSha256": "92efc15f1d5c305d3996b81c2d2fe05df26e4a7d95cc52ff7381e97b282d6241",
+      "savedPayloadExact": true,
+      "bothCheckpointsExact": true,
+      "realLoad": true,
+      "titleReturn": true,
+      "markerExamples": [
+        {
+          "x": 115,
+          "y": 135,
+          "marker": {
+            "selector": 0,
+            "anchor": {
+              "x": 275,
+              "y": 232
+            },
+            "x": 143,
+            "y": 82
+          }
+        },
+        {
+          "x": 338,
+          "y": 13,
+          "marker": {
+            "selector": 18,
+            "anchor": {
+              "x": 498,
+              "y": 110
+            },
+            "x": 143,
+            "y": 82
+          }
+        }
+      ],
+      "narrowViewport": true,
+      "pageErrors": [],
+      "networkRequests": []
+    }
+  },
+  "naturalBattleRoute": {
+    "sha256": "2696b665b32639f9fa5fe25f5e2612cc9a57b5c95ddabc9c6507821a4239e0f2",
+    "steps": 32,
+    "events": 262,
+    "encounter": 55
+  },
+  "evaluations": [
+    {
+      "id": "field-system-241",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "7fc042ce4eb314121d4fcb002d8a2f74b93c1694ba09362c1f27ab38b9e9d01e"
+    },
+    {
+      "id": "browser-field-system-241",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "51f90f69811ffb2685db0abe5395d7daf1ebfc8ec8c33e718b4bd73700b6afb0"
+    },
+    {
+      "id": "battle-controls-route-233",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "2696b665b32639f9fa5fe25f5e2612cc9a57b5c95ddabc9c6507821a4239e0f2"
+    },
+    {
+      "id": "field-bag-240",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "435079d13e46bde4b27477606910e05f446faa597121131f88219240e838dc94"
+    },
+    {
+      "id": "browser-bag-240",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "333f2c10e9008f790ac0a5d45ce00947b668c533b50c6dcd489c53fb00aaad96"
+    },
+    {
+      "id": "browser-system-237",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "bd06becc3c19e585dae0c52912c812330dbdc11ff05a61459a04228448a9ed03"
+    }
+  ],
+  "coreAssertions": {
+    "passed": 1152,
+    "failed": 0,
+    "mode": "offline node adapter"
+  },
+  "coordinatorTests": 32,
+  "releaseTests": 5,
+  "nativeRegistryTests": 7,
+  "architectureImports": 1305,
+  "architectureViolations": 0,
+  "nativeRegistry": {
+    "dispatch_entries": 185,
+    "distinct_dispatch_entries": 176,
+    "known_native_entries": 401,
+    "matrix_source_refs": 491,
+    "registry_source_refs": 777,
+    "documented_dependencies": 225,
+    "status": {
+      "CHNA": {
+        "partial": 119
+      },
+      "MAPW_LIVE": {
+        "partial": 33
+      },
+      "MAPW_PACKED": {
+        "partial": 33
+      }
+    },
+    "ida_function_count": null,
+    "ida_export_status": "unavailable"
+  },
+  "sourceAnchorRelocations": {
+    "docs/engine/opcode-matrix.json": 8,
+    "docs/engine/function-registry.json": 9
+  },
+  "formalToolchain": {
+    "formal-typecheck": {
+      "exit": 2,
+      "tail": "\n> opentuntown@0.0.0 typecheck\n> tsc --noEmit\n\nerror TS2688: Cannot find type definition file for 'vite/client'.\n  The file is in the program because:\n    Entry point of type library 'vite/client' specified in compilerOptions\n"
+    },
+    "formal-vitest": {
+      "exit": 127,
+      "tail": "\n> opentuntown@0.0.0 test\n> vitest run\n\nsh: 1: vitest: Permission denied\n"
+    },
+    "formal-vite-build": {
+      "exit": 2,
+      "tail": "\n> opentuntown@0.0.0 build\n> tsc --noEmit && vite build\n\nerror TS2688: Cannot find type definition file for 'vite/client'.\n  The file is in the program because:\n    Entry point of type library 'vite/client' specified in compilerOptions\n"
+    }
+  },
+  "coreBuild": true,
+  "standalonePlayerBuild": true,
+  "playerRebuildByteExact": true,
+  "settingsRepeat": {
+    "reportByteExact": true,
+    "checkpointByteExact": true
+  },
+  "historicalBagCheckpointByteExact": true,
+  "testFindings": {
+    "initialStandaloneCompileFailed": true,
+    "reason": "Unscoped replacement in legacy diagnostic meter referenced numbers variable outside scope. Restored legacy meter and applied change in scoped compact status renderer.",
+    "finalStrictPlayerCompilePassed": true
+  },
+  "fullManifestExecuted": false,
+  "formalLockedToolchainPassed": false,
+  "fullFreshReplayExecuted": false,
+  "limitations": [
+    "Held-input cadence is host parity approximation, changes ordinary continuous walking frequency relative to240; explicit core tick unchanged. Actual long-held browser timing and DOS cadence not compared.",
+    "Vital display covers native-art single recovery chooser and modern compact battle status strip, not full DOS HUD or all other UI surfaces.",
+    "Actual ORC55 first-command witness only, zero actions, no victory claim.",
+    "Daylight flag and interpolation owner identified but not migrated; no cosmetic imitation.",
+    "Full560, formal Vite/Vitest, fresh campaign, DOS differential and physical mobile not completed."
+  ]
+}

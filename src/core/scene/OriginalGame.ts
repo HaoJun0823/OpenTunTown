@@ -1,9 +1,19 @@
+import {readOriginalTravelTiming} from '../graphics/OriginalTravelPlayback.js';
+import {readOriginalFieldUiTables} from '../graphics/OriginalFieldUi.js';
+import {readOriginalResultTexts,type OriginalResultTexts} from '../graphics/OriginalResultUi.js';
+import {createOriginalDaylight,displayFieldDaylight,fieldDaylightBlock} from './OriginalDaylight.js';
+import {fieldSystemSettings,setFieldSystemControl,type FieldSystemSetting} from './FieldSystemSettings.js';
+import {organizeFieldBag,fieldDiscardOffer,discardFieldBag} from '../item/FieldBag.js';
+import {OriginalRecordCatalog,decodeOriginalPdaMap,originalPdaMapPath,readOriginalPdaMapRegions,readOriginalPdaMapAnchors,readOriginalPdaMapDestinations,originalMapTravelDestination,originalMapTravelUnlocked,type OriginalPdaMapImage,type OriginalMapRegion,type OriginalMapAnchor} from '../graphics/OriginalJournalUi.js';
+import {fieldAreaRecoveryDefinition,fieldRecoveryDefinition,quoteFieldRecovery,projectFieldRecovery} from '../item/FieldRecovery.js';
 import {PdaCombinationCatalog} from '../item/PdaCombination.js';
 import {PdaDevelopmentCatalog,readInitialDevelopment,type DevelopmentState} from '../item/PdaDevelopment.js';
 import {equipmentCandidates,projectEquipmentExchange} from '../item/EquipmentExchange.js';
 import {OriginalBattlePresentation} from '../battle/OriginalBattlePresentation.js';
 import type {StatTriplet} from '../item/ItemCatalog.js';
-import {composeOriginalFieldFrame} from './OriginalGameFrame.js';
+import {composeOriginalFieldFrame,renderOriginalGameFrame,renderOriginalBattleFrame} from './OriginalGameFrame.js';
+import {assemblePostRestorePlayback,assembleCommittedVictoryPlayback,type PostRestorePlaybackFrame} from './OriginalVictorySequence.js';
+import type {FieldDepthMode} from './OriginalFieldDepth.js';
 import {SceneCatalog,offsetToTile} from './SceneCatalog.js';
 import type {SceneEntry} from './SceneCatalog.js';
 import {SceneWorld} from './SceneWorld.js';
@@ -15,7 +25,7 @@ import {ChnaWorldSession} from './ChnaWorldSession.js';
 import {readOrdinaryBattleRegisters,type SharedBattleResources,type ChnaBattleSession,type NativeBattleIntent} from './ChnaBattleSession.js';
 import {readPartyRegisters,RecruitmentCatalog} from './ChnaParty.js';
 import {readEmptyHeroSkillSlots,readRecruitmentRows} from '../battle/RecruitmentSeed.js';
-import {readRandomStream} from '../battle/OriginalRandom.js';
+import {OriginalRandom,readRandomStream} from '../battle/OriginalRandom.js';
 import {BattleCatalog} from '../battle/BattleCatalog.js';
 import {GrowthCatalog} from '../battle/GrowthCatalog.js';
 import {ItemCatalog} from '../item/ItemCatalog.js';
@@ -38,7 +48,7 @@ import {LskArchive} from '../resource/LskArchive.js';
 import {DisplayResourceCache} from '../resource/DisplayResourceCache.js';
 import {WaveArchive} from '../resource/WaveArchive.js';
 import {XmiArchive} from '../resource/XmiArchive.js';
-import {animationAudioCue,originalAudioCue,type OriginalAudioCue} from './OriginalAudio.js';
+import {animationAudioCue,originalAudioCue,originalFieldRecoveryCue,originalMapTravelCue,originalCreativeRewardCue,originalVictoryRewardCue,originalGrowthMusicCue,type OriginalAudioCue} from './OriginalAudio.js';
 import {readOriginalStockMenuTables} from '../battle/OriginalStockMenu.js';
 import {readOriginalCommandMenuTables} from '../battle/OriginalCommandMenu.js';
 import {readOriginalRowDisplacement,type OriginalRowDisplacement} from '../graphics/OriginalRowDisplacement.js';
@@ -62,8 +72,17 @@ export class OriginalGameResources{
   readonly battleResources:SharedBattleResources;
   readonly chainFont?:ChainFont;
   readonly waves?:WaveArchive;
+  get fieldRecoveryCue(){return originalFieldRecoveryCue(this.require('TUNTOWN.EXE'));}
+  get mapTravelCue(){return originalMapTravelCue(this.require('TUNTOWN.EXE'));}
+  get mapTravelTiming(){return readOriginalTravelTiming(this.require('TUNTOWN.EXE'));}
+  creativeRewardCue(award:number){return originalCreativeRewardCue(this.require('TUNTOWN.EXE'),award);}
+  get victoryRewardCue(){return originalVictoryRewardCue(this.require('TUNTOWN.EXE'));}
+  get growthMusicCue(){return originalGrowthMusicCue(this.require('TUNTOWN.EXE'));}
+  get creativeRewardPosition(){return readOriginalFieldUiTables(this.require('TUNTOWN.EXE')).creative;}
   readonly music?:XmiArchive;
   readonly initialScreenTextStyle:ScreenTextStyle;
+  private resultTextsCache?:OriginalResultTexts;
+  get originalResultTexts(){return this.resultTextsCache??=readOriginalResultTexts(this.require('TUNTOWN.EXE'));}
   readonly initialBattleTint:BattleTintRegisters;
   readonly hitNumberOffsets:number[];
   readonly diagnosticDigits:OriginalDiagnosticDigits;
@@ -86,6 +105,20 @@ export class OriginalGameResources{
   private checkpointIdentity?:string;
   private developmentCache?:PdaDevelopmentCatalog;
   private combinationCache?:PdaCombinationCatalog;
+  private recordCache?:OriginalRecordCatalog;
+  private pdaMapCache?:{image:OriginalPdaMapImage;regions:OriginalMapRegion[];anchors:OriginalMapAnchor[];destinations:readonly number[]};
+  get recordCatalog(){return this.recordCache??=new OriginalRecordCatalog(this.require('MAPZ.EXE'));}
+  get pdaMap(){
+    if(!this.pdaMapCache){
+      const exe=this.require('TUNTOWN.EXE'),image=decodeOriginalPdaMap(this.require(originalPdaMapPath(exe)));
+      const regions=readOriginalPdaMapRegions(exe);
+      for(const r of regions)this.battleResources.items.definition(r.itemId);
+      const ids=new Set(this.catalog.ids),destinations=readOriginalPdaMapDestinations(exe,regions.length,id=>ids.has(id));
+      this.pdaMapCache={image,regions,anchors:readOriginalPdaMapAnchors(exe),destinations};
+    }
+    return this.pdaMapCache;
+  }
+
   get combinationCatalog(){return this.combinationCache??=new PdaCombinationCatalog(this.require('MAPZ.EXE'),this.battleResources.items);}
   get developmentCatalog(){return this.developmentCache??=new PdaDevelopmentCatalog(this.require('TUNTOWN.EXE'),this.battleResources.items);}
   initialDevelopment(){
@@ -131,6 +164,7 @@ export class OriginalGameResources{
     const vm=new MapwVM(new MapwArchive(this.require('MAPW.EXE')),new MapwArchive(this.require('MAPWA.EXE'),'MAPWA'));
     this.runtime=new MapwWorldRuntime(vm,{loadGrid:e=>this.loadMap(e).grid,
       loadPalette:e=>Array.from(this.loadMap(e).tiles.palette6),animations:this.animations,
+      mapTravelDestination:i=>originalMapTravelDestination(this.pdaMap.destinations,i),
       validateFrame:f=>this.frame(f.spriteId,f.frameIndex),
       validateFieldFrame:f=>this.fieldSprite(f.spriteId,f.frameIndex),
       // Compatibility identity of the audited EXE (not authentication).
@@ -267,6 +301,7 @@ export class OriginalGameSession{
   private script:ScriptState;
   private development?:DevelopmentState;
   private itemMode?:OriginalFieldItemMode;
+  private recoveryItemId?:number;
   private itemTutorial?:{owner:OriginalBattlePresentation;reference:number;flag:number};
   private chna?:ChnaWorldSession;
   private combat?:ChnaBattleSession;
@@ -284,6 +319,7 @@ export class OriginalGameSession{
   private chnaAudioCursor=0;
   private battleAudioCursor=0;
   private streamedBattleAudio:import('./Animation.js').AnimationSound[]=[];
+  private postRestoreResult?:{kind:'applied'|'fallback';scene:number;encounter:number;reason?:string;returnCandidate?:'applied'|'fallback';returnCandidateReason?:string};
   constructor(readonly resources:OriginalGameResources,readonly mode:'boot'|'diagnostic',entryId:number,private readonly captureAudio=false,restored?:EngineCheckpointState){
     if(restored){
       this.state=restored.world;this.script=restored.script;this.done=restored.completed;this.frames=restored.frames;
@@ -302,9 +338,17 @@ export class OriginalGameSession{
     if(!this.captureAudio)return;
     for(const e of events){
       const cue=originalAudioCue(e);if(cue)this.audioQueue.push(cue);
+      // The original 46 preparation publishes exactly one event.
+      // Only capture the direct victory request here; optional
+      // result-art playback never consumes this transaction.
+      if(e.kind==='battle-result'&&e.phase==='prepared'&&e.outcome===2){
+        try{const cue=this.resources.victoryRewardCue;
+          if(this.resources.waves){this.resources.waves.sample(cue.id);this.audioQueue.push(cue);}
+        }catch{/* missing optional audio does not block the original result */}
+      }
       if(field&&e.kind==='scene-load'&&e.music==='replace'){
-        const entry=this.resources.catalog.entry(e.to);
-        this.audioQueue.push({kind:'configure',words:[...entry.musicIds,...entry.musicParameters]});
+        if(!e.musicWords||e.musicWords.length!==10)throw Error('Missing committed scene-load music words');
+        this.audioQueue.push({kind:'configure',words:e.musicWords.slice()});
       }
     }
   }
@@ -401,12 +445,12 @@ export class OriginalGameSession{
     // native recipe catalog; no game-specific recipe whitelist.
     const combinations=this.itemMode==='combination'?this.resources.combinationCatalog.recipes().filter(r=>
       r.selectable&&(counts.get(r.first)??0)>=(r.first===r.second?2:1)&&(counts.get(r.second)??0)>=1):[];
-    return {mode:this.itemMode,modes:this.fieldItemModes,combinations,leadLevel:party.slots[4].level,state,thresholds:catalog.thresholds(),
+    return {mode:this.itemMode,modes:this.fieldItemModes,recovery:this.recoveryItemId===undefined?undefined:this.fieldRecoveryOffer(this.recoveryItemId),combinations,leadLevel:party.slots[4].level,state,thresholds:catalog.thresholds(),
       products:catalog.unlocked(state).filter(p=>catalog.products().find(r=>r.id===p.id)?.row===p.row).map(p=>catalog.quote(state,p.row)),
       creativePoints:party.creativePoints,money:this.script.money,
       inventory:this.script.inventory.map(x=>({...x,name:items.definition(x.id).name})),
       party:[...Array.from({length:party.count},(_,i)=>i),4].map(slot=>{
-        const a=party.slots[slot];return {slot,id:a.id,hp:a.hp,maxHp:a.maxHp,base:a.base.slice(),calculated:a.calculated.slice(),
+        const a=party.slots[slot];return {slot,id:a.id,hp:a.hp,maxHp:a.maxHp,mp:a.mp,maxMp:a.maxMp,level:a.level,portrait:a.field6D871,base:a.base.slice(),calculated:a.calculated.slice(),
           equipment:a.equipment.slice(0,4).map(id=>({id,name:items.definition(id).name})),
           candidates:[0,1,2,3].map(i=>equipmentCandidates(items,this.script.inventory,a.field6D8AD,i).map(id=>({id,name:items.definition(id).name})))};
       })};
@@ -416,12 +460,29 @@ export class OriginalGameSession{
     this.selectFieldItemMode(mode,true);
   }
   selectFieldItemMode(mode:OriginalFieldItemMode,opening=false){
-    if(this.phaseValue!=='field'||this.cursor||this.chna||this.combat||this.itemTutorial||
+    if(this.phaseValue!=='field'||this.cursor||this.chna||this.combat||this.itemTutorial||this.recoveryItemId!==undefined||
        !this.fieldItemUnlocked(mode)||(!this.itemMode&&(!opening||!this.fieldItemsAvailable)))
       throw new Error('No available original field item menu');
     const flag=mode==='equipment'?46:mode==='development'?53:mode==='combination'?49:54,
       reference=mode==='equipment'?0x1fe:mode==='development'?0x202:mode==='combination'?0x201:0x203;
     if(this.script.flags.includes(flag)){this.itemMode=mode;return;}
+    this.startFieldItemHelp(mode,flag,reference);
+  }
+  /** Original first-open presentation, separate from the existing
+   * backing equipment/development transaction mode. @22DB1,
+   * @25C32, @23FC5, @2948B and @29839. No arbitrary script IDs
+   * accepted from the host. */
+  openFieldPageHelp(page:'bag'|'status'|'records'|'map'|'system'){
+    if(this.phaseValue!=='field'||!this.itemMode||this.itemTutorial||this.recoveryItemId!==undefined||this.cursor||this.chna||this.combat)
+      throw Error('Original PDA help requires a completed field menu');
+    const pair={bag:[43,507],status:[48,512],records:[47,511],map:[1596,531],system:[62,522]}[page];
+    if(!pair)throw Error('Unknown original PDA help page');
+    const [flag,reference]=pair;
+    if(this.script.flags.includes(flag))return false;
+    this.startFieldItemHelp(this.itemMode,flag,reference);
+    return true;
+  }
+  private startFieldItemHelp(mode:OriginalFieldItemMode,flag:number,reference:number){
     // Native 24AA7 / 25180 / 265F3 / 271BC set the help flag and call the
     // real CHNA5 panel. Stage the flag until normal @@, not on click.
     const random=this.resources.runtime.scriptRandom(this.state);
@@ -446,10 +507,10 @@ export class OriginalGameSession{
   }
   closeFieldItems(){
     if(this.phaseValue!=='field'||!this.itemMode||this.itemTutorial)throw new Error('No completed original field item menu');
-    this.itemMode=undefined;
+    this.itemMode=undefined;this.recoveryItemId=undefined;
   }
   private requireFieldItemMode(mode:OriginalFieldItemMode,flag:number){
-    if(this.phaseValue!=='field'||this.itemMode!==mode||this.itemTutorial||this.cursor||!this.fieldItemUnlocked(mode)||!this.script.flags.includes(flag))
+    if(this.phaseValue!=='field'||this.itemMode!==mode||this.itemTutorial||this.recoveryItemId!==undefined||this.cursor||!this.fieldItemUnlocked(mode)||!this.script.flags.includes(flag))
       throw new Error('Original field item operation outside its menu owner');
   }
   allocateDevelopment(group:number,amount=1){
@@ -485,6 +546,116 @@ export class OriginalGameSession{
     const script=cloneScriptState({...this.script,inventory:q.inventory});
     this.state={...this.state,chnaParty:party};this.script=script;return structuredClone(q);
   }
+  /** Explicit recovery sub-owner of the already-open field PDA.
+   * Viewing a quote is pure; the original 44/508 tutorial is only
+   * entered on a request to use a supported item, not bag browsing. */
+  private bagOperationReady(){
+    return this.phaseValue==='field'&&!!this.itemMode&&!this.itemTutorial&&this.recoveryItemId===undefined&&!this.cursor&&!this.chna&&!this.combat;
+  }
+  get fieldMapTravelUnlocked(){return originalMapTravelUnlocked(this.script.flags);}
+  fieldMapTravelOffer(region:number){
+    if(!this.bagOperationReady()||!this.fieldMapTravelUnlocked||!this.resources.runtime.pdaMapTravelAvailable(this.state))return undefined;
+    const raw=originalMapTravelDestination(this.resources.pdaMap.destinations,region);
+    if(raw===undefined)return undefined;
+    const row=this.resources.pdaMap.regions[region],entry=this.state.world.entry(raw/2);
+    return {region,raw,entryId:entry.id,name:this.resources.battleResources.items.definition(row.itemId).description,sceneName:entry.name};
+  }
+  /** Complete the existing ordinary transition atomically before
+   * leaving the PDA. An invalid destination leaves the menu and
+   * committed checkpoint untouched. No extra world clock tick. */
+  travelFieldMap(region:number,emitSample=true){
+    const offer=this.fieldMapTravelOffer(region);
+    if(!offer)throw Error('Original map travel is unavailable');
+    const q=this.resources.runtime.pdaMapTravel(this.state,region);
+    if(q.kind!=='advanced')throw Error(q.kind==='blocked'?q.reason:'Unexpected original map travel result');
+    const audio=this.captureAudio&&emitSample?this.resources.mapTravelCue:undefined;
+    const script=cloneScriptState({...this.script,flags:q.state.globals.flags.slice(),variables:q.state.globals.variables.slice(),
+      ...(q.state.chnaAudio?{audio:q.state.chnaAudio}:{})});
+    this.state=q.state;this.script=script;this.itemMode=undefined;this.recoveryItemId=undefined;this.recent=q.events;
+    if(audio)this.audioQueue.push(audio);
+    this.collectAudio(q.events,true);
+    return offer;
+  }
+  /** The original SM initializes @6DF89 to 1 (daylight disabled).
+   * Keep absent registers as the historical disabled state. The
+   * optional setting is committed only at the ordinary PDA owner. */
+  get fieldDaylight(){
+    const state=this.state.chnaPresentation?.daylight,block=fieldDaylightBlock(this.state);
+    return {enabled:!!state,current:state?.current.slice(),counter:state?.counter,
+      target:this.state.globals.palette.target.slice(),interval:this.state.globals.palette.transition,
+      applied:!!state&&!block&&this.fieldInputReady,block:block??(this.fieldInputReady?undefined:'menu-or-script')};
+  }
+  setFieldDaylight(enabled:boolean){
+    if(typeof enabled!=='boolean'||!this.bagOperationReady()||!this.state.chnaPresentation)
+      throw Error('Daylight setting requires a completed field menu');
+    const p={...this.state.chnaPresentation};
+    if(enabled)p.daylight??=createOriginalDaylight();else delete p.daylight;
+    this.state={...this.state,chnaPresentation:p};
+    return this.fieldDaylight;
+  }
+  get fieldSystemSettings(){
+    return fieldSystemSettings(this.state.chnaControls?.control??0);
+  }
+  setFieldSystemSetting(key:FieldSystemSetting,enabled:boolean){
+    if(!this.bagOperationReady()||!this.state.chnaControls)throw Error('Original system setting requires a completed field menu');
+    const c=this.state.chnaControls,control=setFieldSystemControl(c.control,key,enabled);
+    this.state={...this.state,chnaControls:{...c,control}};
+    return this.fieldSystemSettings;
+  }
+  fieldDiscardOffer(id:number){
+    if(!this.bagOperationReady())return undefined;
+    return fieldDiscardOffer(this.resources.battleResources.items,this.script.inventory,id);
+  }
+  organizeFieldInventory(){
+    if(!this.bagOperationReady())throw Error('Original bag organization requires a completed field menu');
+    const inventory=organizeFieldBag(this.resources.battleResources.items,this.script.inventory);
+    this.script=cloneScriptState({...this.script,inventory});
+    return inventory.map(s=>({...s}));
+  }
+  discardFieldItem(id:number){
+    if(!this.bagOperationReady())throw Error('Original discard requires a completed field menu');
+    const q=discardFieldBag(this.resources.battleResources.items,this.script.inventory,id);
+    this.script=cloneScriptState({...this.script,inventory:q.inventory});
+    return structuredClone(q);
+  }
+  fieldRecoveryOffer(id:number){
+    if(this.phaseValue!=='field'||!this.itemMode||this.itemTutorial||this.cursor||this.chna||this.combat)return undefined;
+    const {items,catalog}=this.resources.battleResources;
+    const def=fieldRecoveryDefinition(items,catalog,id)??fieldAreaRecoveryDefinition(items,catalog,id);
+    if(!def||!(this.script.inventory.find(s=>s.id===id)?.count??0))return undefined;
+    const r=this.resources.runtime.scriptRandom(this.state),party=this.state.chnaParty;
+    if(!r||!party)return undefined;
+    const random=new OriginalRandom(r.stream,r.cursor);
+    return {...def,targets:[4,...Array.from({length:party.count},(_,i)=>i)].map(slot=>quoteFieldRecovery(def,this.script.inventory,party,slot,random))};
+  }
+  beginFieldRecovery(id:number){
+    const offer=this.fieldRecoveryOffer(id);
+    if(this.recoveryItemId!==undefined||!offer)throw Error('No supported owned field recovery item');
+    // Native 23A36..23A66: flag44 and reference508. The tutorial
+    // commits on normal @@, never on the initial click.
+    if(!this.script.flags.includes(44))this.startFieldItemHelp(this.itemMode!,44,508);
+    this.recoveryItemId=id;
+  }
+  cancelFieldRecovery(){
+    if(this.phaseValue!=='field'||!this.itemMode||this.itemTutorial||this.recoveryItemId===undefined)
+      throw Error('No active field recovery selection');
+    this.recoveryItemId=undefined;
+  }
+  useFieldRecovery(slot:number){
+    const id=this.recoveryItemId;
+    if(id===undefined||!this.script.flags.includes(44))throw Error('Field recovery confirmation requires its completed owner');
+    const offer=this.fieldRecoveryOffer(id),r=this.resources.runtime.scriptRandom(this.state);
+    if(!offer||!r)throw Error('No supported field recovery target owner');
+    const q=projectFieldRecovery(offer,this.script.inventory,this.state.chnaParty!,slot,new OriginalRandom(r.stream,r.cursor));
+    const script=cloneScriptState({...this.script,inventory:q.inventory});
+    // @23C8E tests the last callback EBP before both the native sound
+    // and decrement branch. An area use with a full final slot is
+    // deliberately silent even if another party member recovered.
+    const cue=this.captureAudio&&q.quote.area?.stockConsumed!==0?this.resources.fieldRecoveryCue:undefined;
+    this.state={...this.state,chnaParty:q.party,randomCursor:q.randomCursor};this.script=script;this.recoveryItemId=undefined;
+    if(cue)this.audioQueue.push(cue);
+    return structuredClone(q.quote);
+  }
   /** Host-only modern checkpoint, never an original SM/MA file.
    * No active interpreter, battle or suspended field callback may
    * be serialized as if it had already committed. */
@@ -507,10 +678,32 @@ export class OriginalGameSession{
   get events(){return structuredClone(this.recent);}
   get committedWorld(){return this.resources.runtime.seedChna(this.state,undefined,undefined);}
   get committedScript(){return cloneScriptState(this.script);}
-  get displayWorld(){return this.chna?.worldDraft??this.committedWorld;}
+  get displayWorld(){
+    const w=this.chna?.worldDraft??this.committedWorld;
+    return this.fieldInputReady&&!this.chna&&!this.combat?displayFieldDaylight(w):w;
+  }
   get displayScript(){return this.chna?.scriptDraft??this.committedScript;}
   get screenText(){return this.itemTutorial?.owner.screenText??(this.combat?this.combat.battleScreenText:this.chna?.screenText??[]);}
   get resultBattleFrame(){return this.chna?.resultBattleFrame;}
+  get preparedVictory(){return this.chna?.preparedVictory;}
+  advanceVictoryCreative(skip=false){if(!this.chna)throw Error('No original 48 transaction');return this.chna.advanceVictoryCreative(skip);}
+  beginVictoryGrowth(){if(!this.chna)throw Error('No original 48 growth transaction');this.chna.beginVictoryGrowth();}
+  advanceVictoryGrowth(){if(!this.chna)throw Error('No original 48 growth transaction');return this.chna.advanceVictoryGrowth();}
+  enterVictoryGrowthPage(slot:number,id:number,from:number,to:number){if(!this.chna)throw Error('No original 48 growth transaction');this.chna.enterVictoryGrowthPage(slot,id,from,to);}
+  finishVictoryGrowth(){if(!this.chna)throw Error('No original 48 growth transaction');this.chna.finishVictoryGrowth();}
+
+  get restoredVictory(){return this.chna?.restoredVictory;}
+  get postRestoreUpdateResult(){return this.postRestoreResult?{...this.postRestoreResult}:undefined;}
+  get victoryReturnPreview(){return this.chna?.victoryReturnPreview;}
+  get postRestoreUpdatesAvailable(){return this.chna?.postRestoreUpdatesAvailable??false;}
+  projectPostRestoreUpdates(){
+    if(!this.chna)throw Error('Original post-restore preview has no script owner');
+    return this.chna.projectPostRestoreUpdates();
+  }
+  get preparedDefeat(){return this.chna?.preparedDefeat;}
+  get resultPresentationPending(){
+    const e=this.chna?.event;return e?.kind==='wait'&&(e.resultPresentation===0x46||e.resultPresentation===0x48||!!e.resultMapRestored);
+  }
   get scrollFrame(){return this.chna?.currentScrollFrame;}
   get movieFrame(){return this.chna?.currentMovieFrame;}
   get trace(){return this.itemTutorial?.owner.status.trace??this.chna?.trace??[];}
@@ -639,20 +832,20 @@ export class OriginalGameSession{
     if(!this.fieldInputReady)throw new Error('Original keyboard interaction requires idle field input');
     this.acceptFieldContact(this.resources.runtime.playerTalk(this.state));
   }
-  mouseMove(x:number,y:number){
+  mouseMove(x:number,y:number,avoidResidents=false){
     if(!this.fieldInputReady)throw new Error('Original mouse movement requires idle field input');
     const dir=this.resources.runtime.mouseDirection(this.state,x,y);
-    if(dir!==undefined)this.tick(dir);
+    if(dir!==undefined)this.tick(dir,avoidResidents);
   }
   /** Input is not replayed on resuming the remainder of a sweep.
    * No clock increment until its final actor has completed. */
-  tick(direction?:PathDirection){
+  tick(direction?:PathDirection,avoidResidents=false){
     if(this.phaseValue!=='field'||this.itemMode)throw new Error('Field input requires idle field phase without item menu');
     this.recent=[];
     try{
       let state=this.state;const prior:MapwWorldEvent[]=[];
       if(!this.cursor){
-        const q=direction===undefined?this.resources.runtime.playerIdle(state):this.resources.runtime.playerStep(state,direction);
+        const q=direction===undefined?this.resources.runtime.playerIdle(state):this.resources.runtime.playerStep(state,direction,avoidResidents);
         if(q.kind==='blocked'){this.stop(q.reason);return;}
         this.collectAudio(q.events,true);
         state=q.state;prior.push(...q.events);
@@ -681,6 +874,97 @@ export class OriginalGameSession{
     this.state={...this.state,chnaInput:{...this.state.chnaInput,mouseButtons:buttons}};
     if(this.chna)this.chna.sampleMouseButtons(buttons);
   }
+  private applyRestoredWait(capture=false){
+    const chna=this.chna,e=chna?.event,restored=chna?.restoredVictory;
+    if(!chna||e?.kind!=='wait'||!e.resultMapRestored||!restored||chna.postRestoreUpdatesApplied)
+      throw Error('Original post-restore acknowledgment has no fresh victory owner');
+    const identity={scene:restored.scene,encounter:restored.encounter};
+    let candidateFallback:string|undefined;
+    if(chna.hasReturnRestoreCandidate)try{
+      const receipt=chna.applyReturnRestoreContinuation(capture);
+      this.postRestoreResult={kind:'applied',...identity,returnCandidate:'applied'};return receipt;
+    }catch(error){
+      if(chna.postRestoreUpdatesApplied||chna.event!==e)throw error;
+      candidateFallback=String(error);
+    }
+    const selection=candidateFallback?{returnCandidate:'fallback' as const,returnCandidateReason:candidateFallback}:{};
+    try{
+      const receipt=chna.applyPostRestoreUpdates(capture);
+      this.postRestoreResult={kind:'applied',...identity,...selection};return receipt;
+    }catch(error){
+      // Never retry a transaction which already published its state.
+      if(chna.postRestoreUpdatesApplied||chna.event!==e)throw error;
+      this.postRestoreResult={kind:'fallback',...identity,...selection,reason:String(error)};
+    }
+  }
+  /** Confirm once, keep the 48 script suspended, and transfer the exact
+   * committed sound suffix to its rendered frame clock. No speculative
+   * preview can consume the journal. If raster preparation fails, keep
+   * the valid transaction and use the existing immediate audio path. */
+  beginPostRestorePlayback(markers:'native'|'subtle'='native',depth:FieldDepthMode='legacy',includeReturn=false,skipUnshown=false):
+    {kind:'playback';frames:PostRestorePlaybackFrame[];returnReason?:string}|{kind:'continued';reason?:string}{
+    const chna=this.chna,e=chna?.event;
+    if(!chna||this.phaseValue==='stopped'||e?.kind!=='wait'||!e.resultMapRestored||chna.postRestoreUpdatesApplied)
+      throw Error('No fresh original post-restore playback owner');
+    this.collectScriptAudio(); // Earlier cues remain on the ordinary queue.
+    // An intentional presentation skip still runs the identical atomic
+    // restoration, but needs neither captured frames nor a raster. Suppress
+    // only plays from its new committed journal, not prior or subsequent
+    // script cues. Preserve stops even when no return visual bank exists.
+    if(skipUnshown){
+      this.applyRestoredWait();
+      if(this.captureAudio){
+        const q=chna.presentationEventsSince(this.chnaAudioCursor);
+        this.collectAudio(q.events.filter(e=>e.kind!=='sound'||e.sound.kind==='stop'));
+        this.chnaAudioCursor=q.next;
+      }
+      this.accept(chna.advance());return {kind:'continued'};
+    }
+    let returning:ReturnType<ChnaWorldSession['captureReturnPlayback']>|undefined,returnReason:string|undefined;
+    const returnSource=includeReturn?this.displayWorld:undefined;
+    if(includeReturn)try{returning=chna.captureReturnPlayback();}catch(error){returnReason=String(error);}
+    const receipt=this.applyRestoredWait(true);
+    let reason:string|undefined;
+    if(receipt)try{
+      let frames=assemblePostRestorePlayback(receipt,state=>{
+        const f=renderOriginalGameFrame(this.resources,state,undefined,[],true,undefined,undefined,markers,depth);
+        if(f.mode!=='map'||f.fieldRasterPartial?.length||f.rejectedFrames?.length)
+          throw Error('Post-restore playback has unsupported raster');
+        return f.rgba;
+      },this.captureAudio);
+      const q=this.captureAudio?chna.presentationEventsSince(this.chnaAudioCursor):{next:this.chnaAudioCursor,events:[]};
+      const expected=receipt.flatMap(({summary})=>[{kind:'post-restore-map-sweep',summary},...summary.events.filter(e=>e.kind==='sound')]);
+      const applied=this.postRestoreResult?.returnCandidate==='applied';
+      const prefixLength=applied?q.events.length-expected.length:0;
+      const prefix=q.events.slice(0,prefixLength);
+      // Audio-disabled sessions do not maintain the incremental cursor.
+      if(this.captureAudio&&(prefixLength<0||prefix.some(e=>e.kind!=='sound')||JSON.stringify(q.events.slice(prefixLength))!==JSON.stringify(expected)))
+        throw Error('Original post-restore playback journal mismatch');
+      let transferredReturn=false;
+      if(returning&&returnSource&&applied)try{
+        if(this.captureAudio&&JSON.stringify(prefix)!==JSON.stringify(returning.requests.map(r=>r.event)))
+          throw Error('Original committed return journal mismatch');
+        frames=assembleCommittedVictoryPlayback(returning.frames,returning.sweeps,returning.requests,frames,view=>{
+          const f=renderOriginalBattleFrame(this.resources,returnSource,view,[]);
+          if(f.partial.length)throw Error(f.partial.join('; '));return f.rgba;
+        },this.captureAudio);
+        transferredReturn=true;
+      }catch(error){returnReason=String(error);}
+      else if(includeReturn&&!returnReason)returnReason='Original committed return candidate not applied';
+      if(this.captureAudio){
+        // Only suppress the ordinary prefix when the entire return+restore
+        // raster and exact journal binding succeeded. Otherwise preserve
+        // the old immediate audio path, with no second simulation.
+        if(!transferredReturn)this.collectAudio(prefix);
+        this.chnaAudioCursor=q.next;
+      }
+      return {kind:'playback',frames,...(returnReason?{returnReason}:{})};
+    }catch(error){reason=String(error);}
+    // Failure here is either an uncommitted compatibility fallback, or
+    // a committed state with no playable raster. Advance exactly once;
+    // in particular do not retry the failed projection via advance().
+    this.accept(chna.advance());return {kind:'continued',reason};
+  }
   advance(choice?:number){
     if(this.itemTutorial&&this.phaseValue==='script'){
       if(choice!==undefined)throw new Error('Original field tutorial is not a choice');
@@ -699,22 +983,26 @@ export class OriginalGameSession{
         if(choice===undefined)throw new Error('Original choice required');
         this.accept(this.chna.choose(choice));
       }else if(e?.kind==='wait'&&e.requiresWorldUpdate)this.accept(this.chna.advanceWorldFrame());
-      else if(e?.kind==='dialogue'||e?.kind==='wait')this.accept(this.chna.advance());
+      else if(e?.kind==='dialogue'||e?.kind==='wait'){
+        if(e.kind==='wait'&&e.resultMapRestored&&!this.chna.postRestoreUpdatesApplied)this.applyRestoredWait();
+        this.accept(this.chna.advance());
+      }
       else throw new Error('Original script is not awaiting input');
     }catch(e){this.stop(e);}
   }
   beginBattle(){
     if(!this.chna||this.combat||this.phaseValue==='stopped')throw new Error('No fresh battle request');
+    this.postRestoreResult=undefined;
     const request=this.chna.event;
     const timed=request?.kind==='battle'&&request.interlude?.counter?{kind:'serial-host' as const}:undefined;
     this.combat=this.chna.beginBattle(this.resources.battleResources,timed,
       this.displayWorld.chnaPresentation?.screenTextStyle??this.resources.initialScreenTextStyle);this.battleAudioCursor=0;this.streamedBattleAudio=[];return this.combat;
   }
-  resumeBattle(){
+  resumeBattle(presentVictory=false,presentDefeat=false,presentReward=false,presentRestore=false){
     if(!this.chna||!this.combat||this.phaseValue==='stopped')throw new Error('No owned battle');
     if(this.combat.battlePresentationEvent)throw new Error('Original battle presentation still owns battle continuation');
     if(this.combat.battleCallbackPending)throw new Error('Original timed callback still owns battle continuation');
     this.collectBattleAudio();
-    const e=this.chna.resumeBattle();this.combat=undefined;this.accept(e);
+    const e=this.chna.resumeBattle(presentVictory,presentDefeat,presentReward,presentRestore);this.combat=undefined;this.accept(e);
   }
 }

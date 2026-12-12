@@ -1,0 +1,119 @@
+{
+  "scope": "Actual Batch300 quick execution snapshot; not final source fingerprint or strict release acceptance. No raw paths/seed bytes included.",
+  "baselineBatch": 300,
+  "playerBuild": 299,
+  "executionSourceSha256": "77eac7df7e9e8c8e2994c792f67786c07a1a765312f4aad6b3fcf4611f6e877b",
+  "manifestSha256": "72fce6c2cb1a531ac11900ed6d6fa4fe5aaec5a43d5875e7fc3a5c7f434f8f26",
+  "complete": true,
+  "fullManifestExecuted": false,
+  "counts": {
+    "PASS": 10,
+    "BLOCKED": 4
+  },
+  "exitCode": 2,
+  "results": [
+    {
+      "id": "coordinator-tests",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {}
+    },
+    {
+      "id": "core-build",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {}
+    },
+    {
+      "id": "typecheck",
+      "status": "BLOCKED",
+      "message": "缺少本地 vite/client 类型定义",
+      "metrics": {}
+    },
+    {
+      "id": "vitest",
+      "status": "BLOCKED",
+      "message": "缺少本地 Vitest",
+      "metrics": {}
+    },
+    {
+      "id": "core-tests",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "tests": 1299,
+        "pass": 1299,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "id": "architecture",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "imports": 1361,
+        "violations": 0
+      }
+    },
+    {
+      "id": "vite-build",
+      "status": "BLOCKED",
+      "message": "缺少本地 Vite；缺少本地 vite/client 类型定义；前置：typecheck:BLOCKED",
+      "metrics": {}
+    },
+    {
+      "id": "player-build",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {}
+    },
+    {
+      "id": "registry-tests",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {}
+    },
+    {
+      "id": "native-registry",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {}
+    },
+    {
+      "id": "install-zip",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {}
+    },
+    {
+      "id": "orc-catalog",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "directoryEntries": 173,
+        "supportedEncounters": 172,
+        "actionCount": 150,
+        "bindings": 748
+      }
+    },
+    {
+      "id": "map-load",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "headers": 621,
+        "invalid": 0,
+        "emptyRows": 1
+      }
+    },
+    {
+      "id": "checkpoint-189",
+      "status": "BLOCKED",
+      "message": "缺少或SHA256不符：OpenTunTown-Batch189-natural-checkpoint.json",
+      "metrics": {}
+    }
+  ]
+}

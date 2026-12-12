@@ -1,0 +1,663 @@
+{
+  "batch": 244,
+  "baselineBatch": 243,
+  "baselineArchiveSha256": "30513d1be0c4a138756675e881bb17454b2fe82828555c4dd2e9ef547962f517",
+  "playerSha256": "aea93cc671d03e1122b9bec9dee529923152fa504bf963fec2e399c63b53a296",
+  "manifestCases": 567,
+  "scope": "Original indexed victory and growth panels as read-only host result previews; original result transaction remains unchanged. Not native result timing parity.",
+  "resultArtResourceOracle": {
+    "scope": "Actual local LE text, original menu frames and ORC growth table rendered on a synthetic indexed background. Reward/growth values are explicit presentation fixtures, not real new battle outcomes. Browser natural battle is separate.",
+    "results": [
+      {
+        "kind": "reward",
+        "rect": {
+          "x": 88,
+          "y": 52,
+          "width": 144,
+          "height": 80
+        },
+        "border": {
+          "borderTiles": 52,
+          "expectedBorderTiles": 52,
+          "partial": []
+        },
+        "textGlyphs": 18,
+        "sprites": 5,
+        "indexedSha256": "8b981336fad3b743c981397c47ff4824f042432f5ca4da3f40cf92a31013f8a2"
+      },
+      {
+        "kind": "growth",
+        "slot": 4,
+        "id": 1,
+        "from": 25,
+        "to": 26,
+        "rect": {
+          "x": 88,
+          "y": 28,
+          "width": 144,
+          "height": 144
+        },
+        "stats": [
+          {
+            "before": 126,
+            "after": 130
+          },
+          {
+            "before": 70,
+            "after": 72
+          },
+          {
+            "before": 58,
+            "after": 60
+          },
+          {
+            "before": 39,
+            "after": 41
+          },
+          {
+            "before": 27,
+            "after": 27
+          }
+        ],
+        "border": {
+          "borderTiles": 68,
+          "expectedBorderTiles": 68,
+          "partial": []
+        },
+        "textGlyphs": 33,
+        "sprites": 32,
+        "indexedSha256": "dff0b15fa4bbe1d192a6e1f7bb5fffd7a64da84b74460523324f5f2c3b687d1f"
+      },
+      {
+        "kind": "growth",
+        "slot": 4,
+        "id": 1,
+        "from": 1,
+        "to": 2,
+        "learned": 9,
+        "rect": {
+          "x": 88,
+          "y": 28,
+          "width": 144,
+          "height": 144
+        },
+        "stats": [
+          {
+            "before": 21,
+            "after": 23
+          },
+          {
+            "before": 5,
+            "after": 5
+          },
+          {
+            "before": 8,
+            "after": 9
+          },
+          {
+            "before": 6,
+            "after": 6
+          },
+          {
+            "before": 25,
+            "after": 25
+          }
+        ],
+        "border": {
+          "borderTiles": 68,
+          "expectedBorderTiles": 68,
+          "partial": []
+        },
+        "textGlyphs": 37,
+        "sprites": 22,
+        "indexedSha256": "f8d839954fca73258cbf8e15e6fc68c626e8f758180ad8af7586f6dbb3e6ed65"
+      }
+    ]
+  },
+  "browserReports": {
+    "growth": {
+      "scope": "Actual natural browser battle, original bitmap result preview, and original result continuation; no injected outcome. Host preview timing, not DOS pixel parity.",
+      "nativeArt": [
+        {
+          "page": 1,
+          "pages": 2,
+          "panel": {
+            "x": 88,
+            "y": 52,
+            "width": 144,
+            "height": 80
+          },
+          "kind": "reward",
+          "borderTiles": 52,
+          "expectedBorderTiles": 52,
+          "textGlyphs": 18,
+          "digitSprites": 5,
+          "partial": [],
+          "rgbaSha256": "00d92f599f31d7a61ce8f387635d21b2f66ba7b5a89296dc471f738fcf9b307d"
+        },
+        {
+          "page": 2,
+          "pages": 2,
+          "slot": 4,
+          "id": 1,
+          "from": 25,
+          "to": 26,
+          "stats": [
+            {
+              "before": 126,
+              "after": 130
+            },
+            {
+              "before": 70,
+              "after": 72
+            },
+            {
+              "before": 58,
+              "after": 60
+            },
+            {
+              "before": 39,
+              "after": 41
+            },
+            {
+              "before": 27,
+              "after": 27
+            }
+          ],
+          "panel": {
+            "x": 88,
+            "y": 28,
+            "width": 144,
+            "height": 144
+          },
+          "kind": "growth",
+          "borderTiles": 68,
+          "expectedBorderTiles": 68,
+          "textGlyphs": 33,
+          "digitSprites": 32,
+          "partial": [],
+          "rgbaSha256": "30065240ee672862f10134a0f80c4d708226502a65403e98cfd6c7ec5f49a6f5"
+        }
+      ],
+      "build": 244,
+      "stage": "growth",
+      "encounter": 60,
+      "routeInputs": 381,
+      "turns": [
+        {
+          "owner": "P2",
+          "kind": "item",
+          "id": 277,
+          "point": {
+            "target": "E0",
+            "x": 74,
+            "y": 66
+          }
+        },
+        {
+          "owner": "P0",
+          "kind": "item",
+          "id": 277,
+          "point": {
+            "target": "E0",
+            "x": 74,
+            "y": 66
+          }
+        },
+        {
+          "owner": "P1",
+          "kind": "item",
+          "id": 277,
+          "point": {
+            "target": "E1",
+            "x": 68,
+            "y": 87
+          }
+        },
+        {
+          "owner": "P2",
+          "kind": "item",
+          "id": 277,
+          "point": {
+            "target": "E1",
+            "x": 68,
+            "y": 87
+          }
+        }
+      ],
+      "summary": {
+        "outcome": 2,
+        "actions": 5,
+        "reward": {
+          "money": 70,
+          "totalExperience": 44,
+          "experiencePerSurvivor": 14,
+          "creativePoints": 0,
+          "survivors": 3
+        },
+        "growth": [
+          {
+            "id": 1,
+            "slot": 4,
+            "from": 25,
+            "to": 26
+          }
+        ],
+        "growthDetails": [
+          {
+            "id": 1,
+            "slot": 4,
+            "from": 25,
+            "to": 26,
+            "experienceBefore": 1097,
+            "experienceAfter": 1111,
+            "hpBefore": 126,
+            "maxHpBefore": 126,
+            "hpAfter": 130,
+            "maxHpAfter": 130,
+            "mpBefore": 70,
+            "maxMpBefore": 70,
+            "mpAfter": 72,
+            "maxMpAfter": 72,
+            "attackIncrease": 2,
+            "defenseIncrease": 2,
+            "rateIncrease": 0,
+            "learned": []
+          }
+        ],
+        "participants": [
+          {
+            "id": 1,
+            "slot": 4,
+            "eligible": true,
+            "hp": 126,
+            "maxHp": 126
+          },
+          {
+            "id": 600,
+            "slot": 0,
+            "eligible": true,
+            "hp": 154,
+            "maxHp": 154
+          },
+          {
+            "id": 547,
+            "slot": 1,
+            "eligible": true,
+            "hp": 75,
+            "maxHp": 107
+          }
+        ]
+      },
+      "continuationConfirmations": 5,
+      "finalScene": 519,
+      "moneyBefore": 3793,
+      "moneyAfter": 3863,
+      "creativeBefore": 241,
+      "creativeAfter": 241,
+      "retainedParty": [
+        {
+          "slot": 4,
+          "id": 1,
+          "level": 26,
+          "experience": 1111,
+          "hp": 130
+        },
+        {
+          "slot": 0,
+          "id": 600,
+          "level": 30,
+          "experience": 1514,
+          "hp": 154
+        },
+        {
+          "slot": 1,
+          "id": 547,
+          "level": 21,
+          "experience": 584,
+          "hp": 75
+        }
+      ],
+      "legacyPreviewToggle": true,
+      "narrowViewport": true,
+      "checkpointExact": true,
+      "checkpointSha256": "801ea1f7b749cd08c8d119292429fa93cb993b14629f04003f4f3b302d648351",
+      "pageErrors": [],
+      "networkRequests": []
+    },
+    "defeat": {
+      "scope": "Actual natural browser battle, original bitmap result preview, and original result continuation; no injected outcome. Host preview timing, not DOS pixel parity.",
+      "nativeArt": [],
+      "build": 244,
+      "stage": "defeat",
+      "encounter": 57,
+      "routeInputs": 34,
+      "turns": [
+        {
+          "owner": "P2",
+          "kind": "rest"
+        },
+        {
+          "owner": "P0",
+          "kind": "rest"
+        },
+        {
+          "owner": "P1",
+          "kind": "rest"
+        },
+        {
+          "owner": "P2",
+          "kind": "rest"
+        },
+        {
+          "owner": "P0",
+          "kind": "rest"
+        },
+        {
+          "owner": "P1",
+          "kind": "rest"
+        },
+        {
+          "owner": "P0",
+          "kind": "rest"
+        },
+        {
+          "owner": "P1",
+          "kind": "rest"
+        }
+      ],
+      "summary": {
+        "outcome": 1,
+        "actions": 16,
+        "growth": [],
+        "growthDetails": [],
+        "participants": [
+          {
+            "id": 1,
+            "slot": 4,
+            "eligible": false,
+            "hp": 0,
+            "maxHp": 126
+          },
+          {
+            "id": 435,
+            "slot": 0,
+            "eligible": false,
+            "hp": 0,
+            "maxHp": 80
+          },
+          {
+            "id": 563,
+            "slot": 1,
+            "eligible": false,
+            "hp": 0,
+            "maxHp": 65
+          }
+        ]
+      },
+      "continuationConfirmations": 1,
+      "finalScene": 364,
+      "moneyBefore": 5676,
+      "moneyAfter": 5676,
+      "creativeBefore": 577,
+      "creativeAfter": 577,
+      "retainedParty": [
+        {
+          "slot": 4,
+          "id": 1,
+          "level": 25,
+          "experience": 1035,
+          "hp": 0
+        },
+        {
+          "slot": 0,
+          "id": 435,
+          "level": 15,
+          "experience": 316,
+          "hp": 0
+        },
+        {
+          "slot": 1,
+          "id": 563,
+          "level": 11,
+          "experience": 200,
+          "hp": 0
+        }
+      ],
+      "legacyPreviewToggle": true,
+      "narrowViewport": true,
+      "checkpointExact": true,
+      "checkpointSha256": "173b53931e61d1d7fe1f1f4245fdd6f32f8c3131988fc1e87e30b49d11bbcd15",
+      "pageErrors": [],
+      "networkRequests": []
+    }
+  },
+  "historicalNaturalRegression": {
+    "natural-215-06": {
+      "checkpointSha256": "a579eed4161888896471dea8e5f23838486e3972468195d8815bd4ec000e418f",
+      "byteExact": true
+    },
+    "natural-215-07": {
+      "checkpointSha256": "4c907d5b4ddd9e616ab4be1060e74793d6d7f54155e08b7106895a08ce2278e6",
+      "byteExact": true
+    },
+    "natural-212-06": {
+      "checkpointSha256": "2d722722fba5a1664e28a906b36af94fffa3a8603e14d2eb7886e6948a99d3d8",
+      "byteExact": true
+    }
+  },
+  "evaluations": [
+    {
+      "id": "natural-215-06",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 77174,
+        "final": {
+          "scene": 519,
+          "p": {
+            "x": 6,
+            "y": 8
+          },
+          "frame": 77816,
+          "phase": "field"
+        },
+        "records": [
+          160
+        ],
+        "battles": [],
+        "completed": 81,
+        "money": 3793,
+        "cp": 241,
+        "checkpointSha256": "a579eed4161888896471dea8e5f23838486e3972468195d8815bd4ec000e418f"
+      },
+      "issues": [],
+      "reportSha256": "17c889e8a88e248a2cee2dd19e781630f592b8a9eb2bde2198594509aa12fade"
+    },
+    {
+      "id": "original-result-art-244",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "25a0570e612e0b5a00ebdd508c8fb0ccc23e7b61076077be2b3bbea563024b80"
+    },
+    {
+      "id": "battle-growth-route-235",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "13380e067aae2ed46525bb0a06e4bfb7d632291a5a40a8d1747a6118e32bbf6f"
+    },
+    {
+      "id": "battle-defeat-route-235",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "c237be5601609f1f887af30984fb5ce0114469591de55f384ea9556841acdacd"
+    },
+    {
+      "id": "browser-battle-growth-art-244",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "8878bf9f7e5dffa249c0b368c0277d34ba18e0ef819ac62655215923a43d9a83"
+    },
+    {
+      "id": "browser-battle-defeat-art-244",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "307a25b10c24cb12e8481a404d0423a829a563026184045e303a84b07d921a54"
+    },
+    {
+      "id": "natural-215-07",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 77816,
+        "final": {
+          "scene": 519,
+          "p": {
+            "x": 181,
+            "y": 19
+          },
+          "frame": 77973,
+          "phase": "field"
+        },
+        "records": [
+          161
+        ],
+        "battles": [
+          {
+            "encounter": 60,
+            "outcome": 2,
+            "actions": 5,
+            "ticks": 179,
+            "reward": {
+              "money": 70,
+              "totalExperience": 44,
+              "experiencePerSurvivor": 14,
+              "creativePoints": 0,
+              "survivors": 3
+            }
+          }
+        ],
+        "completed": 8,
+        "money": 3863,
+        "cp": 241,
+        "checkpointSha256": "4c907d5b4ddd9e616ab4be1060e74793d6d7f54155e08b7106895a08ce2278e6"
+      },
+      "issues": [],
+      "reportSha256": "1c85eaa234310d97c92ca009c5558b0c9749dc64193953096e6fb56ef81a89f6"
+    },
+    {
+      "id": "natural-212-06",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 65746,
+        "final": {
+          "scene": 364,
+          "p": {
+            "x": 163,
+            "y": 23
+          },
+          "frame": 65778,
+          "phase": "field"
+        },
+        "records": [
+          157
+        ],
+        "battles": [
+          {
+            "encounter": 57,
+            "outcome": 1,
+            "actions": 45,
+            "ticks": 1772,
+            "reward": null
+          }
+        ],
+        "completed": 1,
+        "money": 5676,
+        "cp": 577,
+        "checkpointSha256": "2d722722fba5a1664e28a906b36af94fffa3a8603e14d2eb7886e6948a99d3d8"
+      },
+      "issues": [],
+      "reportSha256": "945fd2f56d435a4b8ab44d1f28541f3307edf9670e6d1eac079247391b8374dc"
+    }
+  ],
+  "coreAssertions": {
+    "passed": 1169,
+    "failed": 0,
+    "mode": "offline node adapter"
+  },
+  "coordinatorTests": 32,
+  "releaseTests": 5,
+  "nativeRegistryTests": 7,
+  "architectureImports": 1322,
+  "architectureViolations": 0,
+  "nativeRegistry": {
+    "dispatch_entries": 185,
+    "distinct_dispatch_entries": 176,
+    "known_native_entries": 401,
+    "matrix_source_refs": 491,
+    "registry_source_refs": 777,
+    "documented_dependencies": 225,
+    "status": {
+      "CHNA": {
+        "partial": 119
+      },
+      "MAPW_LIVE": {
+        "partial": 33
+      },
+      "MAPW_PACKED": {
+        "partial": 33
+      }
+    },
+    "ida_function_count": null,
+    "ida_export_status": "unavailable"
+  },
+  "sourceAnchorRelocations": {
+    "docs/engine/opcode-matrix.json": 16,
+    "docs/engine/function-registry.json": 18
+  },
+  "formalToolchain": {
+    "formal-typecheck": {
+      "exit": 2,
+      "tail": "\n> opentuntown@0.0.0 typecheck\n> tsc --noEmit\n\nerror TS2688: Cannot find type definition file for 'vite/client'.\n  The file is in the program because:\n    Entry point of type library 'vite/client' specified in compilerOptions\n"
+    },
+    "formal-vitest": {
+      "exit": 127,
+      "tail": "\n> opentuntown@0.0.0 test\n> vitest run\n\nsh: 1: vitest: Permission denied\n"
+    },
+    "formal-vite-build": {
+      "exit": 2,
+      "tail": "\n> opentuntown@0.0.0 build\n> tsc --noEmit && vite build\n\nerror TS2688: Cannot find type definition file for 'vite/client'.\n  The file is in the program because:\n    Entry point of type library 'vite/client' specified in compilerOptions\n"
+    }
+  },
+  "coreBuild": true,
+  "standalonePlayerBuild": true,
+  "playerRebuildByteExact": true,
+  "resultArtOracleRepeatByteExact": true,
+  "testFindings": {
+    "initialCompileDuplicateKind": true,
+    "initialBuildManifestIdentityMismatch": true,
+    "initialAnchorRelocationSignatureChanged": true,
+    "correctedBuildAndNativeLedgerPassed": true
+  },
+  "fullManifestExecuted": false,
+  "formalLockedToolchainPassed": false,
+  "fullFreshReplayExecuted": false,
+  "limitations": [
+    "Native result art is a pre-48 read-only preview; original result wait, creative-point count-up, audio, full growth/defeat choreography not migrated.",
+    "Original glyph and adjacent growth rows only; overlong numbers and unavailable art retain modern summary. Maximum64 result pages.",
+    "Actual growth browser had no new skill. Skill name verified on a real-resource synthetic projection only. Multi-level and reward multiplier full natural branches not tested.",
+    "Three historical natural outputs exact; each actual browser save/reload exact, not cross-browser or DOS equivalence.",
+    "Full567, formal locked Vite/Vitest, fresh uninterrupted campaign, DOS differential and physical mobile unverified."
+  ]
+}

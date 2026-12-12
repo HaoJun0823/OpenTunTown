@@ -1,0 +1,3694 @@
+{
+  "batch": 322,
+  "currentPolicy": 322,
+  "stage": "rescue",
+  "seedSha256": "1bd73db8391775a67a0b24310babaf2f015ebede7e518677f701a6f73e20d8dc",
+  "scope": "Continuation of the new-game natural campaign checkpoint, ordinary movement, original contacts and combat inputs; no injected flags, items, position or result.",
+  "phase": "record102",
+  "traceTail": [],
+  "initial": 23796,
+  "final": {
+    "point": {
+      "scene": 273,
+      "p": {
+        "x": 14,
+        "y": 23
+      },
+      "frame": 23810,
+      "phase": "field"
+    },
+    "flags": [
+      10,
+      11,
+      12,
+      30,
+      32,
+      37,
+      38,
+      40,
+      42,
+      46,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      56,
+      70,
+      100,
+      119,
+      141,
+      142,
+      143,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      156,
+      157,
+      158,
+      159,
+      161,
+      162,
+      172,
+      179,
+      185,
+      186,
+      212,
+      220,
+      229,
+      242,
+      247,
+      269,
+      280,
+      281,
+      299,
+      300,
+      307,
+      309,
+      310,
+      311,
+      326,
+      327,
+      391,
+      504,
+      506,
+      509,
+      510,
+      511,
+      514,
+      516,
+      517,
+      521,
+      524,
+      526,
+      531,
+      534,
+      546,
+      550,
+      553,
+      557,
+      562,
+      573,
+      580,
+      581,
+      584,
+      587,
+      590,
+      593,
+      596,
+      625,
+      627,
+      699,
+      702,
+      703,
+      704,
+      713,
+      722,
+      723,
+      726,
+      746,
+      747,
+      750,
+      751,
+      752,
+      788,
+      821,
+      822,
+      824,
+      901,
+      935,
+      936,
+      939,
+      942,
+      944,
+      946,
+      980,
+      983,
+      984,
+      985,
+      986,
+      994,
+      1002,
+      1012,
+      1013,
+      1014,
+      1017,
+      1018,
+      1019,
+      1026,
+      1033,
+      1034,
+      1036,
+      1038,
+      1041,
+      1043,
+      1044,
+      1067,
+      1068,
+      1069,
+      1075,
+      1078
+    ],
+    "records": [
+      102
+    ],
+    "variables": [
+      13,
+      8,
+      1,
+      3,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "inventory": [
+      {
+        "id": 124,
+        "count": 1
+      },
+      {
+        "id": 155,
+        "count": 1
+      },
+      {
+        "id": 331,
+        "count": 25
+      },
+      {
+        "id": 351,
+        "count": 1
+      },
+      {
+        "id": 523,
+        "count": 1
+      }
+    ],
+    "money": 3046,
+    "party": [
+      {
+        "id": 1,
+        "hp": 0,
+        "maxHp": 93,
+        "level": 15,
+        "mp": 46,
+        "maxMp": 46,
+        "skills": [
+          9,
+          10,
+          15,
+          12,
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "elapsed": {
+      "hours": 29,
+      "minutes": 27
+    },
+    "regionConversation": 324,
+    "partyCount": 0,
+    "equipment": [
+      155,
+      218,
+      6,
+      6,
+      0
+    ],
+    "calculated": [
+      38,
+      24,
+      27
+    ],
+    "action": 13,
+    "cp": 183
+  },
+  "steps": 19,
+  "completed": 5,
+  "battles": [
+    {
+      "encounter": 43,
+      "outcome": 1,
+      "actions": 17,
+      "ticks": 727,
+      "skills": [],
+      "finalParty": [
+        {
+          "key": "P0",
+          "entityId": 435,
+          "hp": 0,
+          "maxHp": 84
+        },
+        {
+          "key": "P1",
+          "entityId": 563,
+          "hp": 0,
+          "maxHp": 70
+        },
+        {
+          "key": "P2",
+          "entityId": 1,
+          "hp": 0,
+          "maxHp": 93
+        },
+        {
+          "key": "P3",
+          "entityId": 551,
+          "hp": 0,
+          "maxHp": 70
+        },
+        {
+          "key": "P4",
+          "entityId": 652,
+          "hp": 0,
+          "maxHp": 60
+        }
+      ],
+      "request": {
+        "kind": "battle",
+        "encounterId": 43,
+        "returnScript": 41370,
+        "special": true,
+        "sceneId": 273
+      }
+    }
+  ],
+  "scripts": [
+    {
+      "scene": 273,
+      "reference": 1562,
+      "cause": "region"
+    },
+    {
+      "scene": 273,
+      "reference": 1562,
+      "cause": "region"
+    },
+    {
+      "scene": 273,
+      "reference": 1562,
+      "cause": "region"
+    },
+    {
+      "scene": 273,
+      "reference": 1563,
+      "cause": "region"
+    },
+    {
+      "scene": 273,
+      "reference": 735,
+      "cause": "region"
+    }
+  ],
+  "resultDraws": [
+    {
+      "frame": 23809,
+      "checkpointAvailable": false,
+      "partial": [],
+      "rgba": "803d14c2c9ada95e76182af3c3c9979be2d387abd34a306f22060b60ce181c2f",
+      "actors": 7,
+      "positions": [
+        {
+          "slot": 0,
+          "x": 64,
+          "y": 152
+        },
+        {
+          "slot": 1,
+          "x": 112,
+          "y": 160
+        },
+        {
+          "slot": 2,
+          "x": 88,
+          "y": 168
+        },
+        {
+          "slot": 3,
+          "x": 112,
+          "y": 184
+        },
+        {
+          "slot": 4,
+          "x": 80,
+          "y": 192
+        },
+        {
+          "slot": 13,
+          "x": 216,
+          "y": 176
+        },
+        {
+          "slot": 12,
+          "x": 88,
+          "y": 152
+        }
+      ],
+      "paletteMax": 58
+    },
+    {
+      "frame": 23809,
+      "checkpointAvailable": false,
+      "partial": [],
+      "rgba": "dbdcb849d6decb4762a7cf13b30b2fe0bdf33b68ad929b32edb1f0443db74f55",
+      "actors": 7,
+      "positions": [
+        {
+          "slot": 0,
+          "x": 64,
+          "y": 152
+        },
+        {
+          "slot": 1,
+          "x": 112,
+          "y": 160
+        },
+        {
+          "slot": 2,
+          "x": 88,
+          "y": 168
+        },
+        {
+          "slot": 3,
+          "x": 112,
+          "y": 184
+        },
+        {
+          "slot": 4,
+          "x": 80,
+          "y": 192
+        },
+        {
+          "slot": 13,
+          "x": 216,
+          "y": 176
+        },
+        {
+          "slot": 12,
+          "x": 88,
+          "y": 152
+        }
+      ],
+      "paletteMax": 53
+    },
+    {
+      "frame": 23809,
+      "checkpointAvailable": false,
+      "partial": [],
+      "rgba": "343e7db1ac2b842350b1e81cce95b19e2fe0dfd1b2f6e27e7f656562be721da6",
+      "actors": 7,
+      "positions": [
+        {
+          "slot": 0,
+          "x": 64,
+          "y": 152
+        },
+        {
+          "slot": 1,
+          "x": 112,
+          "y": 160
+        },
+        {
+          "slot": 2,
+          "x": 88,
+          "y": 168
+        },
+        {
+          "slot": 3,
+          "x": 112,
+          "y": 184
+        },
+        {
+          "slot": 4,
+          "x": 80,
+          "y": 192
+        },
+        {
+          "slot": 13,
+          "x": 216,
+          "y": 176
+        },
+        {
+          "slot": 12,
+          "x": 88,
+          "y": 152
+        }
+      ],
+      "paletteMax": 48
+    },
+    {
+      "frame": 23809,
+      "checkpointAvailable": false,
+      "partial": [],
+      "rgba": "465cd24f2621cf561e66231b78c58590fdb5040532d943e759144d3cfa2ca221",
+      "actors": 7,
+      "positions": [
+        {
+          "slot": 0,
+          "x": 64,
+          "y": 152
+        },
+        {
+          "slot": 1,
+          "x": 112,
+          "y": 160
+        },
+        {
+          "slot": 2,
+          "x": 88,
+          "y": 168
+        },
+        {
+          "slot": 3,
+          "x": 112,
+          "y": 184
+        },
+        {
+          "slot": 4,
+          "x": 80,
+          "y": 192
+        },
+        {
+          "slot": 13,
+          "x": 216,
+          "y": 176
+        },
+        {
+          "slot": 12,
+          "x": 88,
+          "y": 152
+        }
+      ],
+      "paletteMax": 43
+    },
+    {
+      "frame": 23809,
+      "checkpointAvailable": false,
+      "partial": [],
+      "rgba": "782e3f6fb708ec1b3964bb9312548f8bb1cceda7d6596e5c2e1536c3df20fbf8",
+      "actors": 7,
+      "positions": [
+        {
+          "slot": 0,
+          "x": 64,
+          "y": 152
+        },
+        {
+          "slot": 1,
+          "x": 112,
+          "y": 160
+        },
+        {
+          "slot": 2,
+          "x": 88,
+          "y": 168
+        },
+        {
+          "slot": 3,
+          "x": 112,
+          "y": 184
+        },
+        {
+          "slot": 4,
+          "x": 80,
+          "y": 192
+        },
+        {
+          "slot": 13,
+          "x": 216,
+          "y": 176
+        },
+        {
+          "slot": 12,
+          "x": 88,
+          "y": 152
+        }
+      ],
+      "paletteMax": 38
+    },
+    {
+      "frame": 23809,
+      "checkpointAvailable": false,
+      "partial": [],
+      "rgba": "f00e63de2f3b6808c3f57ea2067186597f22aa738e11438cc97e20c322d3e723",
+      "actors": 7,
+      "positions": [
+        {
+          "slot": 0,
+          "x": 64,
+          "y": 152
+        },
+        {
+          "slot": 1,
+          "x": 112,
+          "y": 160
+        },
+        {
+          "slot": 2,
+          "x": 88,
+          "y": 168
+        },
+        {
+          "slot": 3,
+          "x": 112,
+          "y": 184
+        },
+        {
+          "slot": 4,
+          "x": 80,
+          "y": 192
+        },
+        {
+          "slot": 13,
+          "x": 216,
+          "y": 176
+        },
+        {
+          "slot": 12,
+          "x": 88,
+          "y": 152
+        }
+      ],
+      "paletteMax": 33
+    },
+    {
+      "frame": 23809,
+      "checkpointAvailable": false,
+      "partial": [],
+      "rgba": "8572109610cf3e4786ddb90163ab86df993e76872e8ded231d1432df1e45b1a7",
+      "actors": 7,
+      "positions": [
+        {
+          "slot": 0,
+          "x": 64,
+          "y": 152
+        },
+        {
+          "slot": 1,
+          "x": 112,
+          "y": 160
+        },
+        {
+          "slot": 2,
+          "x": 88,
+          "y": 168
+        },
+        {
+          "slot": 3,
+          "x": 112,
+          "y": 184
+        },
+        {
+          "slot": 4,
+          "x": 80,
+          "y": 192
+        },
+        {
+          "slot": 13,
+          "x": 216,
+          "y": 176
+        },
+        {
+          "slot": 12,
+          "x": 88,
+          "y": 152
+        }
+      ],
+      "paletteMax": 28
+    },
+    {
+      "frame": 23809,
+      "checkpointAvailable": false,
+      "partial": [],
+      "rgba": "46b4ed30b1975da25ecd8d07c0306d944b7169592e9a5e13b3558a41139ef4b1",
+      "actors": 7,
+      "positions": [
+        {
+          "slot": 0,
+          "x": 64,
+          "y": 152
+        },
+        {
+          "slot": 1,
+          "x": 112,
+          "y": 160
+        },
+        {
+          "slot": 2,
+          "x": 88,
+          "y": 168
+        },
+        {
+          "slot": 3,
+          "x": 112,
+          "y": 184
+        },
+        {
+          "slot": 4,
+          "x": 80,
+          "y": 192
+        },
+        {
+          "slot": 13,
+          "x": 216,
+          "y": 176
+        },
+        {
+          "slot": 12,
+          "x": 88,
+          "y": 152
+        }
+      ],
+      "paletteMax": 23
+    },
+    {
+      "frame": 23809,
+      "checkpointAvailable": false,
+      "partial": [],
+      "rgba": "dba80caaa83c83ecbbaaee173eb4ad567777d45bcd0ac06e65cb14d73124a913",
+      "actors": 7,
+      "positions": [
+        {
+          "slot": 0,
+          "x": 64,
+          "y": 152
+        },
+        {
+          "slot": 1,
+          "x": 112,
+          "y": 160
+        },
+        {
+          "slot": 2,
+          "x": 88,
+          "y": 168
+        },
+        {
+          "slot": 3,
+          "x": 112,
+          "y": 184
+        },
+        {
+          "slot": 4,
+          "x": 80,
+          "y": 192
+        },
+        {
+          "slot": 13,
+          "x": 216,
+          "y": 176
+        },
+        {
+          "slot": 12,
+          "x": 88,
+          "y": 152
+        }
+      ],
+      "paletteMax": 18
+    },
+    {
+      "frame": 23809,
+      "checkpointAvailable": false,
+      "partial": [],
+      "rgba": "2cc689c4076ab42bc5eb20b5c6c50baa4fb14b8e107c94c6527c8a2caa5a35ac",
+      "actors": 7,
+      "positions": [
+        {
+          "slot": 0,
+          "x": 64,
+          "y": 152
+        },
+        {
+          "slot": 1,
+          "x": 112,
+          "y": 160
+        },
+        {
+          "slot": 2,
+          "x": 88,
+          "y": 168
+        },
+        {
+          "slot": 3,
+          "x": 112,
+          "y": 184
+        },
+        {
+          "slot": 4,
+          "x": 80,
+          "y": 192
+        },
+        {
+          "slot": 13,
+          "x": 216,
+          "y": 176
+        },
+        {
+          "slot": 12,
+          "x": 88,
+          "y": 152
+        }
+      ],
+      "paletteMax": 13
+    },
+    {
+      "frame": 23809,
+      "checkpointAvailable": false,
+      "partial": [],
+      "rgba": "6b7bd8305ae4ab63dc37612af132da980beb0c8332085ddf456aa94012d78b66",
+      "actors": 7,
+      "positions": [
+        {
+          "slot": 0,
+          "x": 64,
+          "y": 152
+        },
+        {
+          "slot": 1,
+          "x": 112,
+          "y": 160
+        },
+        {
+          "slot": 2,
+          "x": 88,
+          "y": 168
+        },
+        {
+          "slot": 3,
+          "x": 112,
+          "y": 184
+        },
+        {
+          "slot": 4,
+          "x": 80,
+          "y": 192
+        },
+        {
+          "slot": 13,
+          "x": 216,
+          "y": 176
+        },
+        {
+          "slot": 12,
+          "x": 88,
+          "y": 152
+        }
+      ],
+      "paletteMax": 8
+    },
+    {
+      "frame": 23809,
+      "checkpointAvailable": false,
+      "partial": [],
+      "rgba": "8a3f09b929a8ccaedea87496325dbc547d4fce2006204b6b3c9c00f9158bbf37",
+      "actors": 7,
+      "positions": [
+        {
+          "slot": 0,
+          "x": 64,
+          "y": 152
+        },
+        {
+          "slot": 1,
+          "x": 112,
+          "y": 160
+        },
+        {
+          "slot": 2,
+          "x": 88,
+          "y": 168
+        },
+        {
+          "slot": 3,
+          "x": 112,
+          "y": 184
+        },
+        {
+          "slot": 4,
+          "x": 80,
+          "y": 192
+        },
+        {
+          "slot": 13,
+          "x": 216,
+          "y": 176
+        },
+        {
+          "slot": 12,
+          "x": 88,
+          "y": 152
+        }
+      ],
+      "paletteMax": 3
+    },
+    {
+      "frame": 23809,
+      "checkpointAvailable": false,
+      "partial": [],
+      "rgba": "846f860302bb0486601324e073c35fb69c413b5c9237cf1152bf151a055d3f90",
+      "actors": 7,
+      "positions": [
+        {
+          "slot": 0,
+          "x": 64,
+          "y": 152
+        },
+        {
+          "slot": 1,
+          "x": 112,
+          "y": 160
+        },
+        {
+          "slot": 2,
+          "x": 88,
+          "y": 168
+        },
+        {
+          "slot": 3,
+          "x": 112,
+          "y": 184
+        },
+        {
+          "slot": 4,
+          "x": 80,
+          "y": 192
+        },
+        {
+          "slot": 13,
+          "x": 216,
+          "y": 176
+        },
+        {
+          "slot": 12,
+          "x": 88,
+          "y": 152
+        }
+      ],
+      "paletteMax": 0
+    },
+    {
+      "frame": 23809,
+      "checkpointAvailable": false,
+      "partial": [],
+      "rgba": "846f860302bb0486601324e073c35fb69c413b5c9237cf1152bf151a055d3f90",
+      "actors": 7,
+      "positions": [
+        {
+          "slot": 0,
+          "x": 64,
+          "y": 152
+        },
+        {
+          "slot": 1,
+          "x": 112,
+          "y": 160
+        },
+        {
+          "slot": 2,
+          "x": 88,
+          "y": 168
+        },
+        {
+          "slot": 3,
+          "x": 112,
+          "y": 184
+        },
+        {
+          "slot": 4,
+          "x": 80,
+          "y": 192
+        },
+        {
+          "slot": 13,
+          "x": 216,
+          "y": 176
+        },
+        {
+          "slot": 12,
+          "x": 88,
+          "y": 152
+        }
+      ],
+      "paletteMax": 0
+    },
+    {
+      "frame": 23809,
+      "checkpointAvailable": false,
+      "partial": [],
+      "rgba": "846f860302bb0486601324e073c35fb69c413b5c9237cf1152bf151a055d3f90",
+      "actors": 7,
+      "positions": [
+        {
+          "slot": 0,
+          "x": 64,
+          "y": 152
+        },
+        {
+          "slot": 1,
+          "x": 112,
+          "y": 160
+        },
+        {
+          "slot": 2,
+          "x": 88,
+          "y": 168
+        },
+        {
+          "slot": 3,
+          "x": 112,
+          "y": 184
+        },
+        {
+          "slot": 4,
+          "x": 80,
+          "y": 192
+        },
+        {
+          "slot": 13,
+          "x": 216,
+          "y": 176
+        },
+        {
+          "slot": 12,
+          "x": 88,
+          "y": 152
+        }
+      ],
+      "paletteMax": 0
+    },
+    {
+      "frame": 23809,
+      "checkpointAvailable": false,
+      "partial": [],
+      "rgba": "846f860302bb0486601324e073c35fb69c413b5c9237cf1152bf151a055d3f90",
+      "actors": 7,
+      "positions": [
+        {
+          "slot": 0,
+          "x": 64,
+          "y": 152
+        },
+        {
+          "slot": 1,
+          "x": 112,
+          "y": 160
+        },
+        {
+          "slot": 2,
+          "x": 88,
+          "y": 168
+        },
+        {
+          "slot": 3,
+          "x": 112,
+          "y": 184
+        },
+        {
+          "slot": 4,
+          "x": 80,
+          "y": 192
+        },
+        {
+          "slot": 13,
+          "x": 216,
+          "y": 176
+        },
+        {
+          "slot": 12,
+          "x": 88,
+          "y": 152
+        }
+      ],
+      "paletteMax": 0
+    }
+  ],
+  "zeroPowerWitnesses": [],
+  "checkpoints": [
+    {
+      "label": "record102",
+      "sha256": "dc2e93d29b6d1be6ea5bc9608bc4f11e2cf9a43b7f3291778f76230fe149c76d",
+      "point": {
+        "scene": 273,
+        "p": {
+          "x": 14,
+          "y": 23
+        },
+        "frame": 23810,
+        "phase": "field"
+      },
+      "flags": [
+        10,
+        11,
+        12,
+        30,
+        32,
+        37,
+        38,
+        40,
+        42,
+        46,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        56,
+        70,
+        100,
+        119,
+        141,
+        142,
+        143,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        156,
+        157,
+        158,
+        159,
+        161,
+        162,
+        172,
+        179,
+        185,
+        186,
+        212,
+        220,
+        229,
+        242,
+        247,
+        269,
+        280,
+        281,
+        299,
+        300,
+        307,
+        309,
+        310,
+        311,
+        326,
+        327,
+        391,
+        504,
+        506,
+        509,
+        510,
+        511,
+        514,
+        516,
+        517,
+        521,
+        524,
+        526,
+        531,
+        534,
+        546,
+        550,
+        553,
+        557,
+        562,
+        573,
+        580,
+        581,
+        584,
+        587,
+        590,
+        593,
+        596,
+        625,
+        627,
+        699,
+        702,
+        703,
+        704,
+        713,
+        722,
+        723,
+        726,
+        746,
+        747,
+        750,
+        751,
+        752,
+        788,
+        821,
+        822,
+        824,
+        901,
+        935,
+        936,
+        939,
+        942,
+        944,
+        946,
+        980,
+        983,
+        984,
+        985,
+        986,
+        994,
+        1002,
+        1012,
+        1013,
+        1014,
+        1017,
+        1018,
+        1019,
+        1026,
+        1033,
+        1034,
+        1036,
+        1038,
+        1041,
+        1043,
+        1044,
+        1067,
+        1068,
+        1069,
+        1075,
+        1078
+      ],
+      "records": [
+        102
+      ],
+      "variables": [
+        13,
+        8,
+        1,
+        3,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inventory": [
+        {
+          "id": 124,
+          "count": 1
+        },
+        {
+          "id": 155,
+          "count": 1
+        },
+        {
+          "id": 331,
+          "count": 25
+        },
+        {
+          "id": 351,
+          "count": 1
+        },
+        {
+          "id": 523,
+          "count": 1
+        }
+      ],
+      "money": 3046,
+      "party": [
+        {
+          "id": 1,
+          "hp": 0,
+          "maxHp": 93,
+          "level": 15,
+          "mp": 46,
+          "maxMp": 46,
+          "skills": [
+            9,
+            10,
+            15,
+            12,
+            14,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "elapsed": {
+        "hours": 29,
+        "minutes": 27
+      },
+      "regionConversation": 324,
+      "partyCount": 0,
+      "equipment": [
+        155,
+        218,
+        6,
+        6,
+        0
+      ],
+      "calculated": [
+        38,
+        24,
+        27
+      ],
+      "action": 13,
+      "cp": 183,
+      "field": {
+        "point": {
+          "scene": 273,
+          "p": {
+            "x": 14,
+            "y": 23
+          },
+          "frame": 23810,
+          "phase": "field"
+        },
+        "rng": 7016,
+        "checkpointAvailable": true,
+        "rows": [
+          {
+            "slot": 4,
+            "id": 1,
+            "recordId": 0,
+            "hp": 0,
+            "maxHp": 93,
+            "position": 20,
+            "leaderOffset": 8076,
+            "behavior": 0,
+            "pathSlot": null,
+            "target": null,
+            "prepared": false,
+            "pathCursor": null
+          }
+        ],
+        "pool": [
+          {
+            "slot": 0,
+            "cursor": 24,
+            "owners": [
+              12
+            ],
+            "specialOwners": [],
+            "detached": false,
+            "sha256": "5fef11614eeecee76ddda40156b1ec4be025341c9abf4aeca44e991f053a046f"
+          },
+          {
+            "slot": 1,
+            "cursor": 29,
+            "owners": [
+              13
+            ],
+            "specialOwners": [],
+            "detached": false,
+            "sha256": "479b5e305bc799919fcbd7da8b057a8f912f02fc8b52ff2ebd67548281186f1f"
+          }
+        ]
+      }
+    }
+  ],
+  "contacts": [],
+  "talks": [],
+  "regionWrites": [],
+  "partyChanges": [
+    {
+      "point": {
+        "scene": 273,
+        "p": {
+          "x": 15,
+          "y": 24
+        },
+        "frame": 23809,
+        "phase": "field"
+      },
+      "before": [
+        {
+          "slot": 0,
+          "id": 435
+        },
+        {
+          "slot": 1,
+          "id": 563
+        },
+        {
+          "slot": 2,
+          "id": 551
+        },
+        {
+          "slot": 3,
+          "id": 652
+        },
+        {
+          "slot": 4,
+          "id": 1
+        }
+      ],
+      "after": [
+        {
+          "slot": 4,
+          "id": 1
+        }
+      ],
+      "done": [
+        {
+          "scene": 273,
+          "reference": 735,
+          "cause": "region"
+        }
+      ],
+      "kinds": {
+        "wait": 56,
+        "dialogue": 23,
+        "battle": 1
+      }
+    }
+  ],
+  "scriptEvents": {
+    "wait": 56,
+    "dialogue": 23,
+    "battle": 1
+  },
+  "actionEvidence": [
+    {
+      "encounter": 43,
+      "kind": "attack",
+      "source": "P3",
+      "target": "E0",
+      "amount": 0,
+      "result": "damage"
+    },
+    {
+      "encounter": 43,
+      "kind": "attack",
+      "source": "P4",
+      "target": "E0",
+      "amount": 0,
+      "result": "damage"
+    },
+    {
+      "encounter": 43,
+      "kind": "attack",
+      "source": "P0",
+      "target": "E0",
+      "amount": 0,
+      "result": "damage"
+    },
+    {
+      "encounter": 43,
+      "kind": "attack",
+      "source": "P2",
+      "target": "E0",
+      "amount": 0,
+      "result": "damage"
+    },
+    {
+      "encounter": 43,
+      "kind": "enemy",
+      "source": "E0",
+      "target": "P1",
+      "amount": 288,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 43,
+      "kind": "attack",
+      "source": "P3",
+      "target": "E0",
+      "amount": 0,
+      "result": "damage"
+    },
+    {
+      "encounter": 43,
+      "kind": "attack",
+      "source": "P2",
+      "target": "E0",
+      "amount": 0,
+      "result": "damage"
+    },
+    {
+      "encounter": 43,
+      "kind": "enemy",
+      "source": "E0",
+      "target": "P3",
+      "amount": 281,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 43,
+      "kind": "attack",
+      "source": "P4",
+      "target": "E0",
+      "amount": 0,
+      "result": "damage"
+    },
+    {
+      "encounter": 43,
+      "kind": "attack",
+      "source": "P0",
+      "target": "E0",
+      "amount": 0,
+      "result": "miss"
+    },
+    {
+      "encounter": 43,
+      "kind": "attack",
+      "source": "P2",
+      "target": "E0",
+      "amount": 0,
+      "result": "damage"
+    },
+    {
+      "encounter": 43,
+      "kind": "enemy",
+      "source": "E0",
+      "target": "P2",
+      "amount": 276,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 43,
+      "kind": "attack",
+      "source": "P4",
+      "target": "E0",
+      "amount": 0,
+      "result": "damage"
+    },
+    {
+      "encounter": 43,
+      "kind": "attack",
+      "source": "P0",
+      "target": "E0",
+      "amount": 0,
+      "result": "damage"
+    },
+    {
+      "encounter": 43,
+      "kind": "enemy",
+      "source": "E0",
+      "target": "P4",
+      "amount": 285,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 43,
+      "kind": "attack",
+      "source": "P0",
+      "target": "E0",
+      "amount": 0,
+      "result": "damage"
+    },
+    {
+      "encounter": 43,
+      "kind": "enemy",
+      "source": "E0",
+      "target": "P0",
+      "amount": 283,
+      "result": "damage",
+      "stock": null
+    }
+  ],
+  "restorationBoundaries": [],
+  "timedEvidence": [],
+  "resultBehaviorEvidence": [],
+  "restoreRosters": [],
+  "committedResultEvents": [],
+  "movieEvidence": [],
+  "movieBoundaries": [],
+  "menuOperations": [],
+  "menuRejections": [],
+  "resultDirectionEvidence": [],
+  "fieldEvidence": [
+    {
+      "direction": 6,
+      "before": {
+        "scene": 273,
+        "p": {
+          "x": 14,
+          "y": 24
+        },
+        "frame": 23809,
+        "phase": "field"
+      },
+      "after": {
+        "scene": 273,
+        "p": {
+          "x": 15,
+          "y": 24
+        },
+        "frame": 23809,
+        "phase": "field"
+      },
+      "counts": {
+        "frame": 164,
+        "path-search": 6,
+        "move": 67,
+        "place": 10
+      },
+      "followers": [
+        {
+          "kind": "path-search",
+          "slot": 0,
+          "target": 8756,
+          "found": true,
+          "attempts": 16
+        },
+        {
+          "kind": "path-search",
+          "slot": 2,
+          "target": 7680,
+          "found": true,
+          "attempts": 6
+        },
+        {
+          "kind": "path-search",
+          "slot": 1,
+          "target": 7704,
+          "found": true,
+          "attempts": 14
+        },
+        {
+          "kind": "path-search",
+          "slot": 3,
+          "target": 8728,
+          "found": true,
+          "attempts": 2
+        },
+        {
+          "kind": "move",
+          "slot": 3,
+          "from": 8380,
+          "to": 8728,
+          "direction": 2
+        },
+        {
+          "kind": "move",
+          "slot": 0,
+          "from": 8380,
+          "to": 8732,
+          "direction": 6
+        },
+        {
+          "kind": "move",
+          "slot": 2,
+          "from": 8380,
+          "to": 8032,
+          "direction": 0
+        },
+        {
+          "kind": "move",
+          "slot": 1,
+          "from": 8380,
+          "to": 8032,
+          "direction": 0
+        },
+        {
+          "kind": "move",
+          "slot": 0,
+          "from": 8732,
+          "to": 8736,
+          "direction": 6
+        },
+        {
+          "kind": "move",
+          "slot": 2,
+          "from": 8032,
+          "to": 7680,
+          "direction": 4
+        },
+        {
+          "kind": "move",
+          "slot": 1,
+          "from": 8032,
+          "to": 7688,
+          "direction": 6
+        },
+        {
+          "kind": "move",
+          "slot": 0,
+          "from": 8736,
+          "to": 8740,
+          "direction": 6
+        },
+        {
+          "kind": "place",
+          "slot": 2,
+          "from": 7680,
+          "to": 7680,
+          "reason": "path-end"
+        },
+        {
+          "kind": "move",
+          "slot": 1,
+          "from": 7688,
+          "to": 7692,
+          "direction": 6
+        },
+        {
+          "kind": "move",
+          "slot": 0,
+          "from": 8740,
+          "to": 8744,
+          "direction": 6
+        },
+        {
+          "kind": "place",
+          "slot": 2,
+          "from": 7680,
+          "to": 7680,
+          "reason": "path-end"
+        },
+        {
+          "kind": "move",
+          "slot": 1,
+          "from": 7692,
+          "to": 7696,
+          "direction": 6
+        },
+        {
+          "kind": "move",
+          "slot": 0,
+          "from": 8744,
+          "to": 8748,
+          "direction": 6
+        },
+        {
+          "kind": "place",
+          "slot": 2,
+          "from": 7680,
+          "to": 7680,
+          "reason": "path-end"
+        },
+        {
+          "kind": "move",
+          "slot": 1,
+          "from": 7696,
+          "to": 7700,
+          "direction": 6
+        },
+        {
+          "kind": "move",
+          "slot": 0,
+          "from": 8748,
+          "to": 8752,
+          "direction": 6
+        },
+        {
+          "kind": "place",
+          "slot": 2,
+          "from": 7680,
+          "to": 7680,
+          "reason": "path-end"
+        },
+        {
+          "kind": "move",
+          "slot": 1,
+          "from": 7700,
+          "to": 7704,
+          "direction": 6
+        },
+        {
+          "kind": "move",
+          "slot": 0,
+          "from": 8752,
+          "to": 8756,
+          "direction": 6
+        },
+        {
+          "kind": "place",
+          "slot": 2,
+          "from": 7680,
+          "to": 7680,
+          "reason": "path-end"
+        },
+        {
+          "kind": "place",
+          "slot": 1,
+          "from": 7704,
+          "to": 7704,
+          "reason": "path-end"
+        },
+        {
+          "kind": "place",
+          "slot": 0,
+          "from": 8756,
+          "to": 8076,
+          "reason": "explicit-target"
+        },
+        {
+          "kind": "place",
+          "slot": 1,
+          "from": 7704,
+          "to": 8076,
+          "reason": "explicit-target"
+        },
+        {
+          "kind": "place",
+          "slot": 2,
+          "from": 7680,
+          "to": 8076,
+          "reason": "explicit-target"
+        },
+        {
+          "kind": "place",
+          "slot": 3,
+          "from": 8728,
+          "to": 8076,
+          "reason": "explicit-target"
+        }
+      ],
+      "transitions": [],
+      "done": [
+        {
+          "scene": 273,
+          "reference": 735,
+          "cause": "region"
+        }
+      ],
+      "stable": {
+        "point": {
+          "scene": 273,
+          "p": {
+            "x": 15,
+            "y": 24
+          },
+          "frame": 23809,
+          "phase": "field"
+        },
+        "rng": 6812,
+        "checkpointAvailable": false,
+        "rows": [
+          {
+            "slot": 0,
+            "id": 435,
+            "recordId": 435,
+            "hp": 84,
+            "maxHp": 84,
+            "position": 8380,
+            "leaderOffset": null,
+            "behavior": 381,
+            "pathSlot": 2,
+            "target": null,
+            "prepared": true,
+            "pathCursor": 2
+          },
+          {
+            "slot": 1,
+            "id": 563,
+            "recordId": 563,
+            "hp": 70,
+            "maxHp": 70,
+            "position": 8380,
+            "leaderOffset": null,
+            "behavior": 373,
+            "pathSlot": 3,
+            "target": null,
+            "prepared": true,
+            "pathCursor": 2
+          },
+          {
+            "slot": 2,
+            "id": 551,
+            "recordId": 551,
+            "hp": 70,
+            "maxHp": 70,
+            "position": 8380,
+            "leaderOffset": null,
+            "behavior": 232,
+            "pathSlot": 1,
+            "target": null,
+            "prepared": true,
+            "pathCursor": 2
+          },
+          {
+            "slot": 3,
+            "id": 652,
+            "recordId": 652,
+            "hp": 60,
+            "maxHp": 60,
+            "position": 8380,
+            "leaderOffset": null,
+            "behavior": 233,
+            "pathSlot": 0,
+            "target": null,
+            "prepared": true,
+            "pathCursor": 2
+          },
+          {
+            "slot": 4,
+            "id": 1,
+            "recordId": 0,
+            "hp": 93,
+            "maxHp": 93,
+            "position": 20,
+            "leaderOffset": 8428,
+            "behavior": 0,
+            "pathSlot": null,
+            "target": null,
+            "prepared": false,
+            "pathCursor": null
+          }
+        ],
+        "pool": [
+          {
+            "slot": 0,
+            "cursor": 2,
+            "owners": [
+              3
+            ],
+            "specialOwners": [],
+            "detached": false,
+            "sha256": "952ead7eb34cd10d6ebef35da5299574dab73cccbdcb94731d5279b4e2c67dce"
+          },
+          {
+            "slot": 1,
+            "cursor": 2,
+            "owners": [
+              2
+            ],
+            "specialOwners": [],
+            "detached": false,
+            "sha256": "fc39c6d0bc4b3fa30a161071880e11505d39bc24a2af2c9ef352e960c0b9f768"
+          },
+          {
+            "slot": 2,
+            "cursor": 2,
+            "owners": [
+              0
+            ],
+            "specialOwners": [],
+            "detached": false,
+            "sha256": "0d5cb9115c9b7c73e3a0f303ab00e2b760f227a6b864cf0efe5eb53da51c7784"
+          },
+          {
+            "slot": 3,
+            "cursor": 2,
+            "owners": [
+              1
+            ],
+            "specialOwners": [],
+            "detached": false,
+            "sha256": "80a389372f05a07afdabdbf46ecf15cff8ced721d27db4ff8ce2667e5deca461"
+          }
+        ]
+      }
+    }
+  ],
+  "recordTransitions": [
+    {
+      "point": {
+        "scene": 273,
+        "p": {
+          "x": 15,
+          "y": 24
+        },
+        "frame": 23809,
+        "phase": "field"
+      },
+      "before": [
+        101
+      ],
+      "after": [
+        102
+      ],
+      "done": [
+        {
+          "scene": 273,
+          "reference": 735,
+          "cause": "region"
+        }
+      ]
+    }
+  ],
+  "defeatEvidence": [
+    {
+      "opcode": 71,
+      "encounter": 43,
+      "plan": {
+        "anchor": 8076,
+        "sweeps": 14,
+        "actors": [
+          {
+            "sourceSlot": 0,
+            "entityId": 435,
+            "from": 7408,
+            "target": 7380,
+            "direction": 4,
+            "moves": 7,
+            "found": true,
+            "finalWrite": false
+          },
+          {
+            "sourceSlot": 1,
+            "entityId": 563,
+            "from": 7780,
+            "target": 7728,
+            "direction": 4,
+            "moves": 13,
+            "found": true,
+            "finalWrite": false
+          },
+          {
+            "sourceSlot": 2,
+            "entityId": 551,
+            "from": 8824,
+            "target": 8772,
+            "direction": 4,
+            "moves": 13,
+            "found": true,
+            "finalWrite": false
+          },
+          {
+            "sourceSlot": 3,
+            "entityId": 652,
+            "from": 9156,
+            "target": 9120,
+            "direction": 4,
+            "moves": 9,
+            "found": true,
+            "finalWrite": false
+          },
+          {
+            "sourceSlot": 4,
+            "entityId": 1,
+            "from": 8116,
+            "target": 8076,
+            "direction": 4,
+            "moves": 10,
+            "found": true,
+            "finalWrite": false
+          }
+        ]
+      },
+      "money": 3046,
+      "creative": 183,
+      "rng": 7016,
+      "traceLength": 191,
+      "trace": [
+        {
+          "chapter": 7,
+          "offset": 41380,
+          "opcode": 17,
+          "detail": "Var 0 == 13: true"
+        },
+        {
+          "chapter": 7,
+          "offset": 41408,
+          "opcode": 20,
+          "detail": "Original timer wait 1"
+        },
+        {
+          "chapter": 7,
+          "offset": 41412,
+          "opcode": 71,
+          "detail": "Original shared defeat retreat preparation"
+        }
+      ],
+      "checkpointBlocked": true,
+      "duplicateResumeBlocked": true,
+      "frame": 23809
+    },
+    {
+      "opcode": 37,
+      "encounter": 43,
+      "plan": {
+        "anchor": 8076,
+        "sweeps": 14,
+        "actors": [
+          {
+            "sourceSlot": 0,
+            "entityId": 435,
+            "from": 7408,
+            "target": 7380,
+            "direction": 4,
+            "moves": 7,
+            "found": true,
+            "finalWrite": false
+          },
+          {
+            "sourceSlot": 1,
+            "entityId": 563,
+            "from": 7780,
+            "target": 7728,
+            "direction": 4,
+            "moves": 13,
+            "found": true,
+            "finalWrite": false
+          },
+          {
+            "sourceSlot": 2,
+            "entityId": 551,
+            "from": 8824,
+            "target": 8772,
+            "direction": 4,
+            "moves": 13,
+            "found": true,
+            "finalWrite": false
+          },
+          {
+            "sourceSlot": 3,
+            "entityId": 652,
+            "from": 9156,
+            "target": 9120,
+            "direction": 4,
+            "moves": 9,
+            "found": true,
+            "finalWrite": false
+          },
+          {
+            "sourceSlot": 4,
+            "entityId": 1,
+            "from": 8116,
+            "target": 8076,
+            "direction": 4,
+            "moves": 10,
+            "found": true,
+            "finalWrite": false
+          }
+        ]
+      },
+      "money": 3046,
+      "creative": 183,
+      "rng": 7016,
+      "traceLength": 191,
+      "trace": [
+        {
+          "chapter": 7,
+          "offset": 41380,
+          "opcode": 17,
+          "detail": "Var 0 == 13: true"
+        },
+        {
+          "chapter": 7,
+          "offset": 41408,
+          "opcode": 20,
+          "detail": "Original timer wait 1"
+        },
+        {
+          "chapter": 7,
+          "offset": 41412,
+          "opcode": 71,
+          "detail": "Original shared defeat retreat preparation"
+        }
+      ],
+      "checkpointBlocked": true,
+      "duplicateResumeBlocked": true,
+      "frame": 23809
+    }
+  ],
+  "resultBankEvidence": [
+    {
+      "encounter": 43,
+      "outcome": 1,
+      "frame": 23809,
+      "party": [
+        {
+          "name": "随行槽 0 · ID 435",
+          "hp": 0,
+          "maxHp": 84,
+          "attack": 30,
+          "defense": 15,
+          "actionId": 1,
+          "actionParameter": 16,
+          "effectMask": 0,
+          "evadeWord": 16777216,
+          "gauge": 0,
+          "shownHp": 0,
+          "previousHp": 84,
+          "flags": 2147483652,
+          "effectMarker": 350,
+          "key": "P0",
+          "side": "party",
+          "slot": 0,
+          "sourceSlot": 0,
+          "entityId": 435,
+          "entityType": 0,
+          "active": true,
+          "gaugeRate": 23,
+          "gaugeCap": 999,
+          "positionOffset": 7408,
+          "mp": 34,
+          "maxMp": 34,
+          "skills": [
+            11,
+            8,
+            13,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hpDisplayWord": 1966080,
+          "hitDisplayAmount": 283
+        },
+        {
+          "name": "随行槽 1 · ID 563",
+          "hp": 0,
+          "maxHp": 70,
+          "attack": 24,
+          "defense": 16,
+          "actionId": 1,
+          "actionParameter": 12,
+          "effectMask": 0,
+          "evadeWord": 16777216,
+          "gauge": 0,
+          "shownHp": 0,
+          "previousHp": 70,
+          "flags": 2147483652,
+          "effectMarker": 221,
+          "key": "P1",
+          "side": "party",
+          "slot": 1,
+          "sourceSlot": 1,
+          "entityId": 563,
+          "entityType": 17,
+          "active": true,
+          "gaugeRate": 23,
+          "gaugeCap": 999,
+          "positionOffset": 7780,
+          "mp": 22,
+          "maxMp": 22,
+          "skills": [
+            129,
+            131,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hpDisplayWord": 1966080,
+          "hitDisplayAmount": 288
+        },
+        {
+          "name": "主角 ID 1",
+          "hp": 0,
+          "maxHp": 93,
+          "attack": 38,
+          "defense": 24,
+          "actionId": 13,
+          "actionParameter": 15,
+          "effectMask": 0,
+          "evadeWord": 16777216,
+          "gauge": 0,
+          "shownHp": 0,
+          "previousHp": 93,
+          "flags": 2147483652,
+          "effectMarker": 378,
+          "key": "P2",
+          "side": "party",
+          "slot": 2,
+          "sourceSlot": 4,
+          "entityId": 1,
+          "entityType": 0,
+          "active": true,
+          "gaugeRate": 27,
+          "gaugeCap": 999,
+          "positionOffset": 8116,
+          "mp": 46,
+          "maxMp": 46,
+          "skills": [
+            9,
+            10,
+            15,
+            12,
+            14,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hpDisplayWord": 1966080,
+          "hitDisplayAmount": 276
+        },
+        {
+          "name": "随行槽 2 · ID 551",
+          "hp": 0,
+          "maxHp": 70,
+          "attack": 32,
+          "defense": 18,
+          "actionId": 1,
+          "actionParameter": 12,
+          "effectMask": 0,
+          "evadeWord": 16777216,
+          "gauge": 0,
+          "shownHp": 0,
+          "previousHp": 70,
+          "flags": 2147483652,
+          "effectMarker": 223,
+          "key": "P3",
+          "side": "party",
+          "slot": 3,
+          "sourceSlot": 2,
+          "entityId": 551,
+          "entityType": 0,
+          "active": true,
+          "gaugeRate": 23,
+          "gaugeCap": 999,
+          "positionOffset": 8824,
+          "mp": 22,
+          "maxMp": 22,
+          "skills": [
+            1,
+            107,
+            0,
+            0,
+            0
+          ],
+          "hpDisplayWord": 1966080,
+          "hitDisplayAmount": 281
+        },
+        {
+          "name": "随行槽 3 · ID 652",
+          "hp": 0,
+          "maxHp": 60,
+          "attack": 28,
+          "defense": 16,
+          "actionId": 1,
+          "actionParameter": 10,
+          "effectMask": 0,
+          "evadeWord": 16777216,
+          "gauge": 0,
+          "shownHp": 0,
+          "previousHp": 60,
+          "flags": 2147483652,
+          "effectMarker": 170,
+          "key": "P4",
+          "side": "party",
+          "slot": 4,
+          "sourceSlot": 3,
+          "entityId": 652,
+          "entityType": 0,
+          "active": true,
+          "gaugeRate": 22,
+          "gaugeCap": 999,
+          "positionOffset": 9156,
+          "mp": 18,
+          "maxMp": 18,
+          "skills": [
+            146,
+            144,
+            0,
+            0
+          ],
+          "hpDisplayWord": 1966080,
+          "hitDisplayAmount": 285
+        }
+      ],
+      "actors": [
+        {
+          "slot": 0,
+          "id": 435,
+          "type": 0,
+          "position": 7408,
+          "target": 7408,
+          "home": 7408,
+          "direction": 6,
+          "animation": 408,
+          "variant": 6,
+          "phaseWord": 258,
+          "movementWord": 3,
+          "flags": 3221225476,
+          "hp": 0,
+          "maxHp": 84,
+          "frame": {
+            "spriteId": 174,
+            "frameWord": 32773,
+            "frameIndex": 5,
+            "flipX": true,
+            "offsetX": -13,
+            "offsetY": -21,
+            "tileOffsetX": 0,
+            "tileOffsetY": 0,
+            "footprintWidth": 3,
+            "footprintHeight": 1
+          },
+          "screenX": 64,
+          "screenY": 152,
+          "targetLocks": 0,
+          "savedAnimation": 0,
+          "actionKind": 1,
+          "actionBits": 0,
+          "actionWord": 131072,
+          "renderFlags": 0,
+          "targetActorSlot": 13,
+          "cursor": {
+            "id": 408,
+            "direction": 6,
+            "party": false,
+            "start": 107526,
+            "nextOffset": 107538,
+            "frame": {
+              "spriteId": 174,
+              "frameWord": 32773,
+              "frameIndex": 5,
+              "flipX": true,
+              "offsetX": -13,
+              "offsetY": -21,
+              "tileOffsetX": 0,
+              "tileOffsetY": 0,
+              "footprintWidth": 3,
+              "footprintHeight": 1
+            },
+            "steps": 16,
+            "flags": 0,
+            "cycleEnd": true
+          }
+        },
+        {
+          "slot": 1,
+          "id": 563,
+          "type": 17,
+          "position": 7780,
+          "target": 7780,
+          "home": 7780,
+          "direction": 6,
+          "animation": 1484,
+          "variant": 6,
+          "phaseWord": 4,
+          "movementWord": 1,
+          "flags": 2147483652,
+          "hp": 0,
+          "maxHp": 70,
+          "frame": {
+            "spriteId": 1390,
+            "frameWord": 32771,
+            "frameIndex": 3,
+            "flipX": true,
+            "offsetX": -24,
+            "offsetY": -21,
+            "tileOffsetX": 0,
+            "tileOffsetY": 0,
+            "footprintWidth": 3,
+            "footprintHeight": 1
+          },
+          "screenX": 112,
+          "screenY": 160,
+          "targetLocks": 0,
+          "savedAnimation": 0,
+          "actionKind": 0,
+          "actionBits": 0,
+          "actionWord": 0,
+          "renderFlags": 0,
+          "cursor": {
+            "id": 1484,
+            "direction": 6,
+            "party": false,
+            "start": 77004,
+            "nextOffset": 77040,
+            "frame": {
+              "spriteId": 1390,
+              "frameWord": 32771,
+              "frameIndex": 3,
+              "flipX": true,
+              "offsetX": -24,
+              "offsetY": -21,
+              "tileOffsetX": 0,
+              "tileOffsetY": 0,
+              "footprintWidth": 3,
+              "footprintHeight": 1
+            },
+            "steps": 245,
+            "flags": 0,
+            "cycleEnd": false
+          }
+        },
+        {
+          "slot": 2,
+          "id": 1,
+          "type": 0,
+          "position": 8116,
+          "target": 8116,
+          "home": 8116,
+          "direction": 6,
+          "animation": 405,
+          "variant": 6,
+          "phaseWord": 260,
+          "movementWord": 3,
+          "flags": 2147483652,
+          "hp": 0,
+          "maxHp": 93,
+          "frame": {
+            "spriteId": 656,
+            "frameWord": 32770,
+            "frameIndex": 2,
+            "flipX": true,
+            "offsetX": -24,
+            "offsetY": -38,
+            "tileOffsetX": 0,
+            "tileOffsetY": 0,
+            "footprintWidth": 3,
+            "footprintHeight": 1
+          },
+          "screenX": 88,
+          "screenY": 168,
+          "targetLocks": 0,
+          "savedAnimation": 0,
+          "actionKind": 13,
+          "actionBits": 0,
+          "actionWord": 134155,
+          "renderFlags": 0,
+          "targetActorSlot": 13,
+          "cursor": {
+            "id": 405,
+            "direction": 6,
+            "party": false,
+            "start": 146128,
+            "nextOffset": 146168,
+            "frame": {
+              "spriteId": 656,
+              "frameWord": 32770,
+              "frameIndex": 2,
+              "flipX": true,
+              "offsetX": -24,
+              "offsetY": -38,
+              "tileOffsetX": 0,
+              "tileOffsetY": 0,
+              "footprintWidth": 3,
+              "footprintHeight": 1
+            },
+            "steps": 132,
+            "flags": 0,
+            "cycleEnd": false
+          }
+        },
+        {
+          "slot": 3,
+          "id": 551,
+          "type": 0,
+          "position": 8824,
+          "target": 8824,
+          "home": 8824,
+          "direction": 6,
+          "animation": 1573,
+          "variant": 6,
+          "phaseWord": 1,
+          "movementWord": 1,
+          "flags": 2147483652,
+          "hp": 0,
+          "maxHp": 70,
+          "frame": {
+            "spriteId": 1429,
+            "frameWord": 32768,
+            "frameIndex": 0,
+            "flipX": true,
+            "offsetX": -30,
+            "offsetY": -29,
+            "tileOffsetX": 0,
+            "tileOffsetY": 0,
+            "footprintWidth": 4,
+            "footprintHeight": 1
+          },
+          "screenX": 112,
+          "screenY": 184,
+          "targetLocks": 0,
+          "savedAnimation": 0,
+          "actionKind": 1,
+          "actionBits": 0,
+          "actionWord": 131072,
+          "renderFlags": 0,
+          "targetActorSlot": 13,
+          "cursor": {
+            "id": 1573,
+            "direction": 6,
+            "party": false,
+            "start": 182238,
+            "nextOffset": 182262,
+            "frame": {
+              "spriteId": 1429,
+              "frameWord": 32768,
+              "frameIndex": 0,
+              "flipX": true,
+              "offsetX": -30,
+              "offsetY": -29,
+              "tileOffsetX": 0,
+              "tileOffsetY": 0,
+              "footprintWidth": 4,
+              "footprintHeight": 1
+            },
+            "steps": 476,
+            "flags": 0,
+            "cycleEnd": false
+          }
+        },
+        {
+          "slot": 4,
+          "id": 652,
+          "type": 0,
+          "position": 9156,
+          "target": 9156,
+          "home": 9156,
+          "direction": 6,
+          "animation": 1485,
+          "variant": 6,
+          "phaseWord": 259,
+          "movementWord": 1,
+          "flags": 2147483652,
+          "hp": 0,
+          "maxHp": 60,
+          "frame": {
+            "spriteId": 1393,
+            "frameWord": 32771,
+            "frameIndex": 3,
+            "flipX": true,
+            "offsetX": -25,
+            "offsetY": -12,
+            "tileOffsetX": 0,
+            "tileOffsetY": 0,
+            "footprintWidth": 3,
+            "footprintHeight": 1
+          },
+          "screenX": 80,
+          "screenY": 192,
+          "targetLocks": 0,
+          "savedAnimation": 0,
+          "actionKind": 1,
+          "actionBits": 0,
+          "actionWord": 131072,
+          "renderFlags": 0,
+          "targetActorSlot": 13,
+          "cursor": {
+            "id": 1485,
+            "direction": 6,
+            "party": false,
+            "start": 77268,
+            "nextOffset": 77308,
+            "frame": {
+              "spriteId": 1393,
+              "frameWord": 32771,
+              "frameIndex": 3,
+              "flipX": true,
+              "offsetX": -25,
+              "offsetY": -12,
+              "tileOffsetX": 0,
+              "tileOffsetY": 0,
+              "footprintWidth": 3,
+              "footprintHeight": 1
+            },
+            "steps": 82,
+            "flags": 0,
+            "cycleEnd": false
+          }
+        },
+        {
+          "slot": 13,
+          "id": 389,
+          "type": 0,
+          "position": 8528,
+          "target": 8528,
+          "home": 8528,
+          "direction": 4,
+          "animation": 1775,
+          "variant": 2,
+          "phaseWord": 3,
+          "movementWord": 1,
+          "flags": 2147483648,
+          "hp": 65328,
+          "maxHp": 65328,
+          "frame": {
+            "spriteId": 1694,
+            "frameWord": 0,
+            "frameIndex": 0,
+            "flipX": false,
+            "offsetX": -14,
+            "offsetY": -54,
+            "tileOffsetX": 0,
+            "tileOffsetY": 0,
+            "footprintWidth": 3,
+            "footprintHeight": 1
+          },
+          "screenX": 216,
+          "screenY": 176,
+          "targetLocks": 0,
+          "savedAnimation": 0,
+          "actionKind": 1,
+          "actionBits": 0,
+          "actionWord": 131072,
+          "renderFlags": 0,
+          "targetActorSlot": 0,
+          "cursor": {
+            "id": 1775,
+            "direction": 4,
+            "party": false,
+            "start": 200388,
+            "nextOffset": 200404,
+            "frame": {
+              "spriteId": 1694,
+              "frameWord": 0,
+              "frameIndex": 0,
+              "flipX": false,
+              "offsetX": -14,
+              "offsetY": -54,
+              "tileOffsetX": 0,
+              "tileOffsetY": 0,
+              "footprintWidth": 3,
+              "footprintHeight": 1
+            },
+            "steps": 1,
+            "flags": 0,
+            "cycleEnd": false
+          }
+        }
+      ],
+      "checkpointAvailable": false
+    }
+  ],
+  "defeatCommitted": [
+    {
+      "retreat": [
+        {
+          "kind": "battle-retreat",
+          "encounter": 43,
+          "anchor": 8076,
+          "sweeps": 14,
+          "actors": [
+            {
+              "sourceSlot": 0,
+              "entityId": 435,
+              "from": 7408,
+              "target": 7380,
+              "direction": 4,
+              "moves": 7,
+              "found": true,
+              "finalWrite": false
+            },
+            {
+              "sourceSlot": 1,
+              "entityId": 563,
+              "from": 7780,
+              "target": 7728,
+              "direction": 4,
+              "moves": 13,
+              "found": true,
+              "finalWrite": false
+            },
+            {
+              "sourceSlot": 2,
+              "entityId": 551,
+              "from": 8824,
+              "target": 8772,
+              "direction": 4,
+              "moves": 13,
+              "found": true,
+              "finalWrite": false
+            },
+            {
+              "sourceSlot": 3,
+              "entityId": 652,
+              "from": 9156,
+              "target": 9120,
+              "direction": 4,
+              "moves": 9,
+              "found": true,
+              "finalWrite": false
+            },
+            {
+              "sourceSlot": 4,
+              "entityId": 1,
+              "from": 8116,
+              "target": 8076,
+              "direction": 4,
+              "moves": 10,
+              "found": true,
+              "finalWrite": false
+            }
+          ]
+        }
+      ],
+      "restored": [
+        {
+          "kind": "battle-result",
+          "encounter": 43,
+          "outcome": 1,
+          "phase": "restored",
+          "actions": 17,
+          "rngCursor": 7016
+        }
+      ],
+      "mapRestore": [
+        {
+          "kind": "presentation-request",
+          "opcode": 37,
+          "words": [],
+          "service": "map-restore"
+        }
+      ],
+      "resultEvents": []
+    }
+  ],
+  "paletteEvidence": [
+    {
+      "encounter": 43,
+      "args": [
+        0,
+        768,
+        5
+      ],
+      "frame": 23809,
+      "checkpointAvailable": false,
+      "beforeMax": 63,
+      "afterMax": 58,
+      "beforeSha256": "8401c631773ba6e75a2aec742dc3ddc6b9890275128c7cba5abaebe22485a476",
+      "afterSha256": "9ac592065198f92227d93b094d5739ce15eed77ee5648267ae9a354ed0436540",
+      "fieldSha256": "8401c631773ba6e75a2aec742dc3ddc6b9890275128c7cba5abaebe22485a476",
+      "numericSha256": "51cf656dd98e3f6bc8ac5ddcbac90b6dbb5e85def0bb9aaf09fdff72ae4629fd",
+      "changed": 674,
+      "zero": 143
+    },
+    {
+      "encounter": 43,
+      "args": [
+        0,
+        768,
+        5
+      ],
+      "frame": 23809,
+      "checkpointAvailable": false,
+      "beforeMax": 58,
+      "afterMax": 53,
+      "beforeSha256": "9ac592065198f92227d93b094d5739ce15eed77ee5648267ae9a354ed0436540",
+      "afterSha256": "9b5c9ba58c96ade7205338ac278a1f9499ee7da8f4333215a90c1f3c1567f626",
+      "fieldSha256": "8401c631773ba6e75a2aec742dc3ddc6b9890275128c7cba5abaebe22485a476",
+      "numericSha256": "51cf656dd98e3f6bc8ac5ddcbac90b6dbb5e85def0bb9aaf09fdff72ae4629fd",
+      "changed": 625,
+      "zero": 203
+    },
+    {
+      "encounter": 43,
+      "args": [
+        0,
+        768,
+        5
+      ],
+      "frame": 23809,
+      "checkpointAvailable": false,
+      "beforeMax": 53,
+      "afterMax": 48,
+      "beforeSha256": "9b5c9ba58c96ade7205338ac278a1f9499ee7da8f4333215a90c1f3c1567f626",
+      "afterSha256": "49308e81b112c42c691e436bcfe4d8a4cb642cc1ce69bfceded3b7384f68e7df",
+      "fieldSha256": "8401c631773ba6e75a2aec742dc3ddc6b9890275128c7cba5abaebe22485a476",
+      "numericSha256": "51cf656dd98e3f6bc8ac5ddcbac90b6dbb5e85def0bb9aaf09fdff72ae4629fd",
+      "changed": 565,
+      "zero": 273
+    },
+    {
+      "encounter": 43,
+      "args": [
+        0,
+        768,
+        5
+      ],
+      "frame": 23809,
+      "checkpointAvailable": false,
+      "beforeMax": 48,
+      "afterMax": 43,
+      "beforeSha256": "49308e81b112c42c691e436bcfe4d8a4cb642cc1ce69bfceded3b7384f68e7df",
+      "afterSha256": "cba54b9427ca51c37993901286e21436cd3d14b6bc927768e22bfe54698991ec",
+      "fieldSha256": "8401c631773ba6e75a2aec742dc3ddc6b9890275128c7cba5abaebe22485a476",
+      "numericSha256": "51cf656dd98e3f6bc8ac5ddcbac90b6dbb5e85def0bb9aaf09fdff72ae4629fd",
+      "changed": 495,
+      "zero": 356
+    },
+    {
+      "encounter": 43,
+      "args": [
+        0,
+        768,
+        5
+      ],
+      "frame": 23809,
+      "checkpointAvailable": false,
+      "beforeMax": 43,
+      "afterMax": 38,
+      "beforeSha256": "cba54b9427ca51c37993901286e21436cd3d14b6bc927768e22bfe54698991ec",
+      "afterSha256": "01295473fd93629282350ff1b2dd3858fe6e9a8e16cffea625feaffd77556a89",
+      "fieldSha256": "8401c631773ba6e75a2aec742dc3ddc6b9890275128c7cba5abaebe22485a476",
+      "numericSha256": "51cf656dd98e3f6bc8ac5ddcbac90b6dbb5e85def0bb9aaf09fdff72ae4629fd",
+      "changed": 412,
+      "zero": 416
+    },
+    {
+      "encounter": 43,
+      "args": [
+        0,
+        768,
+        5
+      ],
+      "frame": 23809,
+      "checkpointAvailable": false,
+      "beforeMax": 38,
+      "afterMax": 33,
+      "beforeSha256": "01295473fd93629282350ff1b2dd3858fe6e9a8e16cffea625feaffd77556a89",
+      "afterSha256": "7f82aff85a033a0353d8e21955a69f5eb9c36ed41271be6e6f97198dc92e6e0f",
+      "fieldSha256": "8401c631773ba6e75a2aec742dc3ddc6b9890275128c7cba5abaebe22485a476",
+      "numericSha256": "51cf656dd98e3f6bc8ac5ddcbac90b6dbb5e85def0bb9aaf09fdff72ae4629fd",
+      "changed": 352,
+      "zero": 486
+    },
+    {
+      "encounter": 43,
+      "args": [
+        0,
+        768,
+        5
+      ],
+      "frame": 23809,
+      "checkpointAvailable": false,
+      "beforeMax": 33,
+      "afterMax": 28,
+      "beforeSha256": "7f82aff85a033a0353d8e21955a69f5eb9c36ed41271be6e6f97198dc92e6e0f",
+      "afterSha256": "d09d5e6451be82fd2395f5105555e7a0750eac3866ab61ce03b41467a9fb5202",
+      "fieldSha256": "8401c631773ba6e75a2aec742dc3ddc6b9890275128c7cba5abaebe22485a476",
+      "numericSha256": "51cf656dd98e3f6bc8ac5ddcbac90b6dbb5e85def0bb9aaf09fdff72ae4629fd",
+      "changed": 282,
+      "zero": 536
+    },
+    {
+      "encounter": 43,
+      "args": [
+        0,
+        768,
+        5
+      ],
+      "frame": 23809,
+      "checkpointAvailable": false,
+      "beforeMax": 28,
+      "afterMax": 23,
+      "beforeSha256": "d09d5e6451be82fd2395f5105555e7a0750eac3866ab61ce03b41467a9fb5202",
+      "afterSha256": "7a59a14df949e17874cc97fe55bd2a63007967b818620230fa6e81a20533dbfc",
+      "fieldSha256": "8401c631773ba6e75a2aec742dc3ddc6b9890275128c7cba5abaebe22485a476",
+      "numericSha256": "51cf656dd98e3f6bc8ac5ddcbac90b6dbb5e85def0bb9aaf09fdff72ae4629fd",
+      "changed": 232,
+      "zero": 577
+    },
+    {
+      "encounter": 43,
+      "args": [
+        0,
+        768,
+        5
+      ],
+      "frame": 23809,
+      "checkpointAvailable": false,
+      "beforeMax": 23,
+      "afterMax": 18,
+      "beforeSha256": "7a59a14df949e17874cc97fe55bd2a63007967b818620230fa6e81a20533dbfc",
+      "afterSha256": "1d90864fa2ad59471be4357f2f26bceaf5a59006dc6de8f94c0d7e5e92c67b7b",
+      "fieldSha256": "8401c631773ba6e75a2aec742dc3ddc6b9890275128c7cba5abaebe22485a476",
+      "numericSha256": "51cf656dd98e3f6bc8ac5ddcbac90b6dbb5e85def0bb9aaf09fdff72ae4629fd",
+      "changed": 191,
+      "zero": 627
+    },
+    {
+      "encounter": 43,
+      "args": [
+        0,
+        768,
+        5
+      ],
+      "frame": 23809,
+      "checkpointAvailable": false,
+      "beforeMax": 18,
+      "afterMax": 13,
+      "beforeSha256": "1d90864fa2ad59471be4357f2f26bceaf5a59006dc6de8f94c0d7e5e92c67b7b",
+      "afterSha256": "ba819da77f10b34c721dad7c4766d551416f9857373cafb4bd9d308f84b15b91",
+      "fieldSha256": "8401c631773ba6e75a2aec742dc3ddc6b9890275128c7cba5abaebe22485a476",
+      "numericSha256": "51cf656dd98e3f6bc8ac5ddcbac90b6dbb5e85def0bb9aaf09fdff72ae4629fd",
+      "changed": 141,
+      "zero": 662
+    },
+    {
+      "encounter": 43,
+      "args": [
+        0,
+        768,
+        5
+      ],
+      "frame": 23809,
+      "checkpointAvailable": false,
+      "beforeMax": 13,
+      "afterMax": 8,
+      "beforeSha256": "ba819da77f10b34c721dad7c4766d551416f9857373cafb4bd9d308f84b15b91",
+      "afterSha256": "e0174d698d8e3acfa9dbc8e19774fa18dc0a797758abb0e04cde6d17c2604a77",
+      "fieldSha256": "8401c631773ba6e75a2aec742dc3ddc6b9890275128c7cba5abaebe22485a476",
+      "numericSha256": "51cf656dd98e3f6bc8ac5ddcbac90b6dbb5e85def0bb9aaf09fdff72ae4629fd",
+      "changed": 106,
+      "zero": 699
+    },
+    {
+      "encounter": 43,
+      "args": [
+        0,
+        768,
+        5
+      ],
+      "frame": 23809,
+      "checkpointAvailable": false,
+      "beforeMax": 8,
+      "afterMax": 3,
+      "beforeSha256": "e0174d698d8e3acfa9dbc8e19774fa18dc0a797758abb0e04cde6d17c2604a77",
+      "afterSha256": "a8c9b6d9b78cb3638223018b820064c6c1243be16f3c9d311658dcf7cf719c7c",
+      "fieldSha256": "8401c631773ba6e75a2aec742dc3ddc6b9890275128c7cba5abaebe22485a476",
+      "numericSha256": "51cf656dd98e3f6bc8ac5ddcbac90b6dbb5e85def0bb9aaf09fdff72ae4629fd",
+      "changed": 69,
+      "zero": 733
+    },
+    {
+      "encounter": 43,
+      "args": [
+        0,
+        768,
+        5
+      ],
+      "frame": 23809,
+      "checkpointAvailable": false,
+      "beforeMax": 3,
+      "afterMax": 0,
+      "beforeSha256": "a8c9b6d9b78cb3638223018b820064c6c1243be16f3c9d311658dcf7cf719c7c",
+      "afterSha256": "ef115a0e0c15cdc41958ca46b5b14b456115f4baec5e3ca68599d2a8f435e3b8",
+      "fieldSha256": "8401c631773ba6e75a2aec742dc3ddc6b9890275128c7cba5abaebe22485a476",
+      "numericSha256": "51cf656dd98e3f6bc8ac5ddcbac90b6dbb5e85def0bb9aaf09fdff72ae4629fd",
+      "changed": 35,
+      "zero": 768
+    }
+  ],
+  "battleEntryEvidence": [
+    {
+      "encounter": 43,
+      "scene": 273,
+      "party": [
+        {
+          "name": "随行槽 0 · ID 435",
+          "hp": 84,
+          "maxHp": 84,
+          "attack": 30,
+          "defense": 15,
+          "actionId": 1,
+          "actionParameter": 16,
+          "effectMask": 0,
+          "evadeWord": 16777216,
+          "gauge": 808,
+          "shownHp": 84,
+          "previousHp": 84,
+          "flags": 2147483648,
+          "effectMarker": 350,
+          "key": "P0",
+          "side": "party",
+          "slot": 0,
+          "sourceSlot": 0,
+          "entityId": 435,
+          "entityType": 17,
+          "active": true,
+          "gaugeRate": 23,
+          "gaugeCap": 999,
+          "positionOffset": 7408,
+          "mp": 34,
+          "maxMp": 34,
+          "skills": [
+            11,
+            8,
+            13,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hpDisplayWord": 0
+        },
+        {
+          "name": "随行槽 1 · ID 563",
+          "hp": 70,
+          "maxHp": 70,
+          "attack": 24,
+          "defense": 16,
+          "actionId": 1,
+          "actionParameter": 12,
+          "effectMask": 0,
+          "evadeWord": 16777216,
+          "gauge": 566,
+          "shownHp": 70,
+          "previousHp": 70,
+          "flags": 2147483648,
+          "effectMarker": 221,
+          "key": "P1",
+          "side": "party",
+          "slot": 1,
+          "sourceSlot": 1,
+          "entityId": 563,
+          "entityType": 17,
+          "active": true,
+          "gaugeRate": 23,
+          "gaugeCap": 999,
+          "positionOffset": 7780,
+          "mp": 22,
+          "maxMp": 22,
+          "skills": [
+            129,
+            131,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hpDisplayWord": 0
+        },
+        {
+          "name": "主角 ID 1",
+          "hp": 93,
+          "maxHp": 93,
+          "attack": 38,
+          "defense": 24,
+          "actionId": 13,
+          "actionParameter": 15,
+          "effectMask": 0,
+          "evadeWord": 16777216,
+          "gauge": 647,
+          "shownHp": 93,
+          "previousHp": 93,
+          "flags": 2147483648,
+          "effectMarker": 378,
+          "key": "P2",
+          "side": "party",
+          "slot": 2,
+          "sourceSlot": 4,
+          "entityId": 1,
+          "entityType": 0,
+          "active": true,
+          "gaugeRate": 27,
+          "gaugeCap": 999,
+          "positionOffset": 8116,
+          "mp": 46,
+          "maxMp": 46,
+          "skills": [
+            9,
+            10,
+            15,
+            12,
+            14,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hpDisplayWord": 0
+        },
+        {
+          "name": "随行槽 2 · ID 551",
+          "hp": 70,
+          "maxHp": 70,
+          "attack": 32,
+          "defense": 18,
+          "actionId": 1,
+          "actionParameter": 12,
+          "effectMask": 0,
+          "evadeWord": 16777216,
+          "gauge": 938,
+          "shownHp": 70,
+          "previousHp": 70,
+          "flags": 2147483648,
+          "effectMarker": 223,
+          "key": "P3",
+          "side": "party",
+          "slot": 3,
+          "sourceSlot": 2,
+          "entityId": 551,
+          "entityType": 17,
+          "active": true,
+          "gaugeRate": 23,
+          "gaugeCap": 999,
+          "positionOffset": 8824,
+          "mp": 22,
+          "maxMp": 22,
+          "skills": [
+            1,
+            107,
+            0,
+            0,
+            0
+          ],
+          "hpDisplayWord": 0
+        },
+        {
+          "name": "随行槽 3 · ID 652",
+          "hp": 60,
+          "maxHp": 60,
+          "attack": 28,
+          "defense": 16,
+          "actionId": 1,
+          "actionParameter": 10,
+          "effectMask": 0,
+          "evadeWord": 16777216,
+          "gauge": 808,
+          "shownHp": 60,
+          "previousHp": 60,
+          "flags": 2147483648,
+          "effectMarker": 170,
+          "key": "P4",
+          "side": "party",
+          "slot": 4,
+          "sourceSlot": 3,
+          "entityId": 652,
+          "entityType": 17,
+          "active": true,
+          "gaugeRate": 22,
+          "gaugeCap": 999,
+          "positionOffset": 9156,
+          "mp": 18,
+          "maxMp": 18,
+          "skills": [
+            146,
+            144,
+            0,
+            0
+          ],
+          "hpDisplayWord": 0
+        }
+      ],
+      "enemies": [
+        {
+          "name": "捕狗隊隊長",
+          "hp": 65328,
+          "maxHp": 65328,
+          "attack": 296,
+          "defense": 30,
+          "actionId": 1,
+          "actionParameter": 15,
+          "effectMask": 2147483648,
+          "evadeWord": 33554432,
+          "gauge": 649,
+          "shownHp": 65328,
+          "previousHp": 65328,
+          "flags": 2147483648,
+          "effectMarker": 2,
+          "key": "E0",
+          "side": "enemy",
+          "slot": 0,
+          "entityId": 389,
+          "entityType": 0,
+          "active": true,
+          "sceneEntityIndex": 13,
+          "gaugeRate": 24,
+          "gaugeCap": 999,
+          "positionOffset": 8528,
+          "statusGuard": 32768,
+          "stocks": [
+            {
+              "itemId": 0,
+              "count": 0
+            },
+            {
+              "itemId": 0,
+              "count": 0
+            },
+            {
+              "itemId": 0,
+              "count": 0
+            },
+            {
+              "itemId": 0,
+              "count": 0
+            },
+            {
+              "itemId": 0,
+              "count": 0
+            },
+            {
+              "itemId": 0,
+              "count": 0
+            },
+            {
+              "itemId": 0,
+              "count": 0
+            }
+          ],
+          "hpDisplayWord": 0
+        }
+      ],
+      "boundActors": [
+        {
+          "slot": 0,
+          "id": 435,
+          "type": 17,
+          "position": 7408,
+          "target": 7408,
+          "home": 7408,
+          "direction": 6,
+          "animation": 408,
+          "variant": 2,
+          "phaseWord": 5,
+          "movementWord": 1,
+          "flags": 2147483648,
+          "hp": 84,
+          "maxHp": 84,
+          "frame": {
+            "spriteId": 670,
+            "frameWord": 32768,
+            "frameIndex": 0,
+            "flipX": true,
+            "offsetX": -18,
+            "offsetY": -21,
+            "tileOffsetX": 0,
+            "tileOffsetY": 0,
+            "footprintWidth": 4,
+            "footprintHeight": 1
+          },
+          "cursor": {
+            "id": 408,
+            "direction": 6,
+            "party": false,
+            "start": 120114,
+            "nextOffset": 120130,
+            "frame": {
+              "spriteId": 670,
+              "frameWord": 32768,
+              "frameIndex": 0,
+              "flipX": true,
+              "offsetX": -18,
+              "offsetY": -21,
+              "tileOffsetX": 0,
+              "tileOffsetY": 0,
+              "footprintWidth": 4,
+              "footprintHeight": 1
+            },
+            "steps": 1,
+            "flags": 0,
+            "cycleEnd": false
+          },
+          "screenX": 64,
+          "screenY": 152,
+          "targetLocks": 0,
+          "savedAnimation": 0,
+          "actionKind": 0,
+          "actionBits": 0,
+          "actionWord": 0
+        },
+        {
+          "slot": 1,
+          "id": 563,
+          "type": 17,
+          "position": 7780,
+          "target": 7780,
+          "home": 7780,
+          "direction": 6,
+          "animation": 1484,
+          "variant": 2,
+          "phaseWord": 4,
+          "movementWord": 1,
+          "flags": 2147483648,
+          "hp": 70,
+          "maxHp": 70,
+          "frame": {
+            "spriteId": 765,
+            "frameWord": 32789,
+            "frameIndex": 21,
+            "flipX": true,
+            "offsetX": -6,
+            "offsetY": -20,
+            "tileOffsetX": 0,
+            "tileOffsetY": 0,
+            "footprintWidth": 4,
+            "footprintHeight": 1
+          },
+          "cursor": {
+            "id": 1484,
+            "direction": 6,
+            "party": false,
+            "start": 104496,
+            "nextOffset": 104512,
+            "frame": {
+              "spriteId": 765,
+              "frameWord": 32789,
+              "frameIndex": 21,
+              "flipX": true,
+              "offsetX": -6,
+              "offsetY": -20,
+              "tileOffsetX": 0,
+              "tileOffsetY": 0,
+              "footprintWidth": 4,
+              "footprintHeight": 1
+            },
+            "steps": 1,
+            "flags": 0,
+            "cycleEnd": false
+          },
+          "screenX": 112,
+          "screenY": 160,
+          "targetLocks": 0,
+          "savedAnimation": 0,
+          "actionKind": 0,
+          "actionBits": 0,
+          "actionWord": 0
+        },
+        {
+          "slot": 2,
+          "id": 1,
+          "type": 0,
+          "position": 8116,
+          "target": 8116,
+          "home": 8116,
+          "direction": 6,
+          "animation": 405,
+          "variant": 2,
+          "phaseWord": 4,
+          "movementWord": 1,
+          "flags": 2147483648,
+          "hp": 93,
+          "maxHp": 93,
+          "frame": {
+            "spriteId": 653,
+            "frameWord": 32768,
+            "frameIndex": 0,
+            "flipX": true,
+            "offsetX": -7,
+            "offsetY": -54,
+            "tileOffsetX": 0,
+            "tileOffsetY": 0,
+            "footprintWidth": 3,
+            "footprintHeight": 1
+          },
+          "cursor": {
+            "id": 405,
+            "direction": 6,
+            "party": false,
+            "start": 146240,
+            "nextOffset": 146256,
+            "frame": {
+              "spriteId": 653,
+              "frameWord": 32768,
+              "frameIndex": 0,
+              "flipX": true,
+              "offsetX": -7,
+              "offsetY": -54,
+              "tileOffsetX": 0,
+              "tileOffsetY": 0,
+              "footprintWidth": 3,
+              "footprintHeight": 1
+            },
+            "steps": 1,
+            "flags": 0,
+            "cycleEnd": false
+          },
+          "screenX": 88,
+          "screenY": 168,
+          "targetLocks": 0,
+          "savedAnimation": 0,
+          "actionKind": 0,
+          "actionBits": 0,
+          "actionWord": 0
+        },
+        {
+          "slot": 3,
+          "id": 551,
+          "type": 17,
+          "position": 8824,
+          "target": 8824,
+          "home": 8824,
+          "direction": 6,
+          "animation": 1573,
+          "variant": 2,
+          "phaseWord": 3,
+          "movementWord": 1,
+          "flags": 2147483648,
+          "hp": 70,
+          "maxHp": 70,
+          "frame": {
+            "spriteId": 1426,
+            "frameWord": 32768,
+            "frameIndex": 0,
+            "flipX": true,
+            "offsetX": -30,
+            "offsetY": -38,
+            "tileOffsetX": 0,
+            "tileOffsetY": 0,
+            "footprintWidth": 4,
+            "footprintHeight": 1
+          },
+          "cursor": {
+            "id": 1573,
+            "direction": 6,
+            "party": false,
+            "start": 181986,
+            "nextOffset": 182002,
+            "frame": {
+              "spriteId": 1426,
+              "frameWord": 32768,
+              "frameIndex": 0,
+              "flipX": true,
+              "offsetX": -30,
+              "offsetY": -38,
+              "tileOffsetX": 0,
+              "tileOffsetY": 0,
+              "footprintWidth": 4,
+              "footprintHeight": 1
+            },
+            "steps": 1,
+            "flags": 0,
+            "cycleEnd": false
+          },
+          "screenX": 112,
+          "screenY": 184,
+          "targetLocks": 0,
+          "savedAnimation": 0,
+          "actionKind": 0,
+          "actionBits": 0,
+          "actionWord": 0
+        },
+        {
+          "slot": 4,
+          "id": 652,
+          "type": 17,
+          "position": 9156,
+          "target": 9156,
+          "home": 9156,
+          "direction": 6,
+          "animation": 1485,
+          "variant": 2,
+          "phaseWord": 3,
+          "movementWord": 1,
+          "flags": 2147483648,
+          "hp": 60,
+          "maxHp": 60,
+          "frame": {
+            "spriteId": 1046,
+            "frameWord": 32768,
+            "frameIndex": 0,
+            "flipX": true,
+            "offsetX": -21,
+            "offsetY": -21,
+            "tileOffsetX": 0,
+            "tileOffsetY": 0,
+            "footprintWidth": 3,
+            "footprintHeight": 1
+          },
+          "cursor": {
+            "id": 1485,
+            "direction": 6,
+            "party": false,
+            "start": 40000,
+            "nextOffset": 40016,
+            "frame": {
+              "spriteId": 1046,
+              "frameWord": 32768,
+              "frameIndex": 0,
+              "flipX": true,
+              "offsetX": -21,
+              "offsetY": -21,
+              "tileOffsetX": 0,
+              "tileOffsetY": 0,
+              "footprintWidth": 3,
+              "footprintHeight": 1
+            },
+            "steps": 1,
+            "flags": 0,
+            "cycleEnd": false
+          },
+          "screenX": 80,
+          "screenY": 192,
+          "targetLocks": 0,
+          "savedAnimation": 0,
+          "actionKind": 0,
+          "actionBits": 0,
+          "actionWord": 0
+        },
+        {
+          "slot": 13,
+          "id": 389,
+          "type": 0,
+          "position": 8528,
+          "target": 8528,
+          "home": 8528,
+          "direction": 4,
+          "animation": 1775,
+          "variant": 2,
+          "phaseWord": 3,
+          "movementWord": 1,
+          "flags": 2147483648,
+          "hp": 65328,
+          "maxHp": 65328,
+          "frame": {
+            "spriteId": 1694,
+            "frameWord": 0,
+            "frameIndex": 0,
+            "flipX": false,
+            "offsetX": -14,
+            "offsetY": -54,
+            "tileOffsetX": 0,
+            "tileOffsetY": 0,
+            "footprintWidth": 3,
+            "footprintHeight": 1
+          },
+          "cursor": {
+            "id": 1775,
+            "direction": 4,
+            "party": false,
+            "start": 200388,
+            "nextOffset": 200404,
+            "frame": {
+              "spriteId": 1694,
+              "frameWord": 0,
+              "frameIndex": 0,
+              "flipX": false,
+              "offsetX": -14,
+              "offsetY": -54,
+              "tileOffsetX": 0,
+              "tileOffsetY": 0,
+              "footprintWidth": 3,
+              "footprintHeight": 1
+            },
+            "steps": 1,
+            "flags": 0,
+            "cycleEnd": false
+          },
+          "screenX": 216,
+          "screenY": 176,
+          "targetLocks": 0,
+          "savedAnimation": 0,
+          "actionKind": 0,
+          "actionBits": 0,
+          "actionWord": 0
+        }
+      ]
+    }
+  ]
+}

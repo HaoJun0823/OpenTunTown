@@ -1,0 +1,1339 @@
+{
+  "batch": 314,
+  "scope": "Static resource-aware precontact checkpoint inspection and read-only report audit, no injected game state or DOS execution",
+  "baselineFailureSha256": "cbb7e3e5796c273e980ae620ffd6967e25bbc8388520b98f1f0f390655b41d73",
+  "staticActor": {
+    "scene": 417,
+    "slot": 35,
+    "id": 273,
+    "field16": 0,
+    "field06": 257,
+    "behavior": 378,
+    "position": 5000,
+    "samePrecontactCheckpoint": true
+  },
+  "returnBefore": {
+    "evacuatedSlots": [
+      35
+    ],
+    "hasPreview": false,
+    "stages": 0,
+    "frames": 0,
+    "previewReason": "Error: Invalid native battle GF selector",
+    "hasRestoration": false
+  },
+  "returnAfter": {
+    "result": {
+      "kind": "applied",
+      "scene": 417,
+      "encounter": 8,
+      "returnCandidate": "applied"
+    },
+    "waits": 1,
+    "returnInfo": {
+      "evacuatedSlots": [
+        35
+      ],
+      "hasPreview": true,
+      "stages": 33,
+      "frames": 33,
+      "hasRestoration": true
+    },
+    "sweeps": 20,
+    "rngBefore": 7128,
+    "rngAfter": 7128,
+    "visited": 0,
+    "dispatched": 0,
+    "moves": 0,
+    "draws": 0,
+    "sounds": 0
+  },
+  "preRestoreActionReceiptsIdentical": true,
+  "battles": [
+    {
+      "encounter": 36,
+      "actions": 48,
+      "ticks": 1420,
+      "reward": {
+        "money": 102,
+        "totalExperience": 40,
+        "experiencePerSurvivor": 10,
+        "creativePoints": 7,
+        "survivors": 4
+      },
+      "restore": {
+        "result": {
+          "kind": "applied",
+          "scene": 417,
+          "encounter": 36
+        },
+        "waits": 1,
+        "returnInfo": {
+          "evacuatedSlots": [],
+          "hasPreview": false,
+          "stages": 0,
+          "frames": 0,
+          "hasRestoration": false
+        },
+        "sweeps": 20,
+        "rngBefore": 6408,
+        "rngAfter": 6408,
+        "visited": 0,
+        "dispatched": 0,
+        "moves": 0,
+        "draws": 0,
+        "sounds": 0
+      }
+    },
+    {
+      "encounter": 8,
+      "actions": 53,
+      "ticks": 1383,
+      "reward": {
+        "money": 104,
+        "totalExperience": 48,
+        "experiencePerSurvivor": 9,
+        "creativePoints": 0,
+        "survivors": 5
+      },
+      "restore": {
+        "result": {
+          "kind": "applied",
+          "scene": 417,
+          "encounter": 8,
+          "returnCandidate": "applied"
+        },
+        "waits": 1,
+        "returnInfo": {
+          "evacuatedSlots": [
+            35
+          ],
+          "hasPreview": true,
+          "stages": 33,
+          "frames": 33,
+          "hasRestoration": true
+        },
+        "sweeps": 20,
+        "rngBefore": 7128,
+        "rngAfter": 7128,
+        "visited": 0,
+        "dispatched": 0,
+        "moves": 0,
+        "draws": 0,
+        "sounds": 0
+      }
+    },
+    {
+      "encounter": 20,
+      "actions": 58,
+      "ticks": 2374,
+      "reward": {
+        "money": 105,
+        "totalExperience": 61,
+        "experiencePerSurvivor": 20,
+        "creativePoints": 6,
+        "survivors": 3
+      },
+      "restore": {
+        "result": {
+          "kind": "applied",
+          "scene": 78,
+          "encounter": 20,
+          "returnCandidate": "applied"
+        },
+        "waits": 1,
+        "returnInfo": {
+          "evacuatedSlots": [
+            30
+          ],
+          "hasPreview": true,
+          "stages": 46,
+          "frames": 46,
+          "hasRestoration": true
+        },
+        "sweeps": 20,
+        "rngBefore": 7924,
+        "rngAfter": 7924,
+        "visited": 0,
+        "dispatched": 0,
+        "moves": 0,
+        "draws": 0,
+        "sounds": 0
+      }
+    },
+    {
+      "encounter": 9,
+      "actions": 94,
+      "ticks": 3038,
+      "reward": {
+        "money": 140,
+        "totalExperience": 91,
+        "experiencePerSurvivor": 22,
+        "creativePoints": 0,
+        "survivors": 4
+      },
+      "restore": {
+        "result": {
+          "kind": "applied",
+          "scene": 412,
+          "encounter": 9,
+          "returnCandidate": "applied"
+        },
+        "waits": 1,
+        "returnInfo": {
+          "evacuatedSlots": [
+            57
+          ],
+          "hasPreview": true,
+          "stages": 20,
+          "frames": 20,
+          "hasRestoration": true
+        },
+        "sweeps": 20,
+        "rngBefore": 5092,
+        "rngAfter": 5092,
+        "visited": 0,
+        "dispatched": 0,
+        "moves": 0,
+        "draws": 0,
+        "sounds": 0
+      }
+    }
+  ],
+  "healing": {
+    "actions": 19,
+    "reportedHitTotal": 635,
+    "observedDeltaTotal": 619,
+    "deltaMismatchCount": 4,
+    "remainingBandages": 20,
+    "rows": [
+      {
+        "encounter": 36,
+        "source": "P2",
+        "target": "P3",
+        "amount": 37,
+        "selectionHp": 20,
+        "afterHp": 55,
+        "observedDelta": 35,
+        "deltaMinusHit": -2,
+        "temporary": {
+          "slot": 122,
+          "poolSlot": 0,
+          "animation": 425,
+          "draws": 17,
+          "hitMarkers": 1,
+          "released": true
+        },
+        "stock": {
+          "itemId": 331,
+          "name": "繃帶",
+          "actionId": 21,
+          "before": 39,
+          "after": 38
+        }
+      },
+      {
+        "encounter": 36,
+        "source": "P2",
+        "target": "P1",
+        "amount": 34,
+        "selectionHp": 15,
+        "afterHp": 49,
+        "observedDelta": 34,
+        "deltaMinusHit": 0,
+        "temporary": {
+          "slot": 122,
+          "poolSlot": 0,
+          "animation": 425,
+          "draws": 17,
+          "hitMarkers": 1,
+          "released": true
+        },
+        "stock": {
+          "itemId": 331,
+          "name": "繃帶",
+          "actionId": 21,
+          "before": 38,
+          "after": 37
+        }
+      },
+      {
+        "encounter": 8,
+        "source": "P2",
+        "target": "P3",
+        "amount": 36,
+        "selectionHp": 17,
+        "afterHp": 53,
+        "observedDelta": 36,
+        "deltaMinusHit": 0,
+        "temporary": {
+          "slot": 122,
+          "poolSlot": 0,
+          "animation": 425,
+          "draws": 17,
+          "hitMarkers": 1,
+          "released": true
+        },
+        "stock": {
+          "itemId": 331,
+          "name": "繃帶",
+          "actionId": 21,
+          "before": 37,
+          "after": 36
+        }
+      },
+      {
+        "encounter": 8,
+        "source": "P2",
+        "target": "P2",
+        "amount": 32,
+        "selectionHp": 30,
+        "afterHp": 62,
+        "observedDelta": 32,
+        "deltaMinusHit": 0,
+        "temporary": {
+          "slot": 122,
+          "poolSlot": 0,
+          "animation": 425,
+          "draws": 17,
+          "hitMarkers": 1,
+          "released": true
+        },
+        "stock": {
+          "itemId": 331,
+          "name": "繃帶",
+          "actionId": 21,
+          "before": 36,
+          "after": 35
+        }
+      },
+      {
+        "encounter": 20,
+        "source": "P0",
+        "target": "P3",
+        "amount": 32,
+        "selectionHp": 22,
+        "afterHp": 54,
+        "observedDelta": 32,
+        "deltaMinusHit": 0,
+        "temporary": {
+          "slot": 112,
+          "poolSlot": 0,
+          "animation": 425,
+          "draws": 17,
+          "hitMarkers": 1,
+          "released": true
+        },
+        "stock": {
+          "itemId": 331,
+          "name": "繃帶",
+          "actionId": 21,
+          "before": 35,
+          "after": 34
+        }
+      },
+      {
+        "encounter": 20,
+        "source": "P3",
+        "target": "P0",
+        "amount": 34,
+        "selectionHp": 18,
+        "afterHp": 52,
+        "observedDelta": 34,
+        "deltaMinusHit": 0,
+        "temporary": {
+          "slot": 112,
+          "poolSlot": 0,
+          "animation": 425,
+          "draws": 17,
+          "hitMarkers": 1,
+          "released": true
+        },
+        "stock": {
+          "itemId": 331,
+          "name": "繃帶",
+          "actionId": 21,
+          "before": 34,
+          "after": 33
+        }
+      },
+      {
+        "encounter": 9,
+        "source": "P2",
+        "target": "P1",
+        "amount": 34,
+        "selectionHp": 12,
+        "afterHp": 46,
+        "observedDelta": 34,
+        "deltaMinusHit": 0,
+        "temporary": {
+          "slot": 122,
+          "poolSlot": 0,
+          "animation": 425,
+          "draws": 17,
+          "hitMarkers": 1,
+          "released": true
+        },
+        "stock": {
+          "itemId": 331,
+          "name": "繃帶",
+          "actionId": 21,
+          "before": 33,
+          "after": 32
+        }
+      },
+      {
+        "encounter": 9,
+        "source": "P2",
+        "target": "P1",
+        "amount": 32,
+        "selectionHp": 20,
+        "afterHp": 50,
+        "observedDelta": 30,
+        "deltaMinusHit": -2,
+        "temporary": {
+          "slot": 122,
+          "poolSlot": 0,
+          "animation": 425,
+          "draws": 17,
+          "hitMarkers": 1,
+          "released": true
+        },
+        "stock": {
+          "itemId": 331,
+          "name": "繃帶",
+          "actionId": 21,
+          "before": 32,
+          "after": 31
+        }
+      },
+      {
+        "encounter": 9,
+        "source": "P2",
+        "target": "P3",
+        "amount": 32,
+        "selectionHp": 15,
+        "afterHp": 47,
+        "observedDelta": 32,
+        "deltaMinusHit": 0,
+        "temporary": {
+          "slot": 122,
+          "poolSlot": 0,
+          "animation": 425,
+          "draws": 17,
+          "hitMarkers": 1,
+          "released": true
+        },
+        "stock": {
+          "itemId": 331,
+          "name": "繃帶",
+          "actionId": 21,
+          "before": 31,
+          "after": 30
+        }
+      },
+      {
+        "encounter": 9,
+        "source": "P0",
+        "target": "P2",
+        "amount": 31,
+        "selectionHp": 27,
+        "afterHp": 58,
+        "observedDelta": 31,
+        "deltaMinusHit": 0,
+        "temporary": {
+          "slot": 122,
+          "poolSlot": 0,
+          "animation": 425,
+          "draws": 17,
+          "hitMarkers": 1,
+          "released": true
+        },
+        "stock": {
+          "itemId": 331,
+          "name": "繃帶",
+          "actionId": 21,
+          "before": 30,
+          "after": 29
+        }
+      },
+      {
+        "encounter": 9,
+        "source": "P2",
+        "target": "P0",
+        "amount": 31,
+        "selectionHp": 23,
+        "afterHp": 54,
+        "observedDelta": 31,
+        "deltaMinusHit": 0,
+        "temporary": {
+          "slot": 122,
+          "poolSlot": 0,
+          "animation": 425,
+          "draws": 17,
+          "hitMarkers": 1,
+          "released": true
+        },
+        "stock": {
+          "itemId": 331,
+          "name": "繃帶",
+          "actionId": 21,
+          "before": 29,
+          "after": 28
+        }
+      },
+      {
+        "encounter": 9,
+        "source": "P0",
+        "target": "P3",
+        "amount": 31,
+        "selectionHp": 25,
+        "afterHp": 56,
+        "observedDelta": 31,
+        "deltaMinusHit": 0,
+        "temporary": {
+          "slot": 122,
+          "poolSlot": 0,
+          "animation": 425,
+          "draws": 17,
+          "hitMarkers": 1,
+          "released": true
+        },
+        "stock": {
+          "itemId": 331,
+          "name": "繃帶",
+          "actionId": 21,
+          "before": 28,
+          "after": 27
+        }
+      },
+      {
+        "encounter": 9,
+        "source": "P2",
+        "target": "P2",
+        "amount": 36,
+        "selectionHp": 29,
+        "afterHp": 65,
+        "observedDelta": 36,
+        "deltaMinusHit": 0,
+        "temporary": {
+          "slot": 122,
+          "poolSlot": 0,
+          "animation": 425,
+          "draws": 17,
+          "hitMarkers": 1,
+          "released": true
+        },
+        "stock": {
+          "itemId": 331,
+          "name": "繃帶",
+          "actionId": 21,
+          "before": 27,
+          "after": 26
+        }
+      },
+      {
+        "encounter": 9,
+        "source": "P2",
+        "target": "P1",
+        "amount": 31,
+        "selectionHp": 9,
+        "afterHp": 40,
+        "observedDelta": 31,
+        "deltaMinusHit": 0,
+        "temporary": {
+          "slot": 122,
+          "poolSlot": 0,
+          "animation": 425,
+          "draws": 17,
+          "hitMarkers": 1,
+          "released": true
+        },
+        "stock": {
+          "itemId": 331,
+          "name": "繃帶",
+          "actionId": 21,
+          "before": 26,
+          "after": 25
+        }
+      },
+      {
+        "encounter": 9,
+        "source": "P0",
+        "target": "P0",
+        "amount": 31,
+        "selectionHp": 24,
+        "afterHp": 55,
+        "observedDelta": 31,
+        "deltaMinusHit": 0,
+        "temporary": {
+          "slot": 122,
+          "poolSlot": 0,
+          "animation": 425,
+          "draws": 17,
+          "hitMarkers": 1,
+          "released": true
+        },
+        "stock": {
+          "itemId": 331,
+          "name": "繃帶",
+          "actionId": 21,
+          "before": 25,
+          "after": 24
+        }
+      },
+      {
+        "encounter": 9,
+        "source": "P0",
+        "target": "P1",
+        "amount": 37,
+        "selectionHp": 21,
+        "afterHp": 50,
+        "observedDelta": 29,
+        "deltaMinusHit": -8,
+        "temporary": {
+          "slot": 122,
+          "poolSlot": 0,
+          "animation": 425,
+          "draws": 17,
+          "hitMarkers": 1,
+          "released": true
+        },
+        "stock": {
+          "itemId": 331,
+          "name": "繃帶",
+          "actionId": 21,
+          "before": 24,
+          "after": 23
+        }
+      },
+      {
+        "encounter": 9,
+        "source": "P0",
+        "target": "P0",
+        "amount": 33,
+        "selectionHp": 21,
+        "afterHp": 54,
+        "observedDelta": 33,
+        "deltaMinusHit": 0,
+        "temporary": {
+          "slot": 122,
+          "poolSlot": 0,
+          "animation": 425,
+          "draws": 17,
+          "hitMarkers": 1,
+          "released": true
+        },
+        "stock": {
+          "itemId": 331,
+          "name": "繃帶",
+          "actionId": 21,
+          "before": 23,
+          "after": 22
+        }
+      },
+      {
+        "encounter": 9,
+        "source": "P2",
+        "target": "P1",
+        "amount": 37,
+        "selectionHp": 17,
+        "afterHp": 50,
+        "observedDelta": 33,
+        "deltaMinusHit": -4,
+        "temporary": {
+          "slot": 122,
+          "poolSlot": 0,
+          "animation": 425,
+          "draws": 17,
+          "hitMarkers": 1,
+          "released": true
+        },
+        "stock": {
+          "itemId": 331,
+          "name": "繃帶",
+          "actionId": 21,
+          "before": 22,
+          "after": 21
+        }
+      },
+      {
+        "encounter": 9,
+        "source": "P0",
+        "target": "P2",
+        "amount": 34,
+        "selectionHp": 31,
+        "afterHp": 65,
+        "observedDelta": 34,
+        "deltaMinusHit": 0,
+        "temporary": {
+          "slot": 122,
+          "poolSlot": 0,
+          "animation": 425,
+          "draws": 17,
+          "hitMarkers": 1,
+          "released": true
+        },
+        "stock": {
+          "itemId": 331,
+          "name": "繃帶",
+          "actionId": 21,
+          "before": 21,
+          "after": 20
+        }
+      }
+    ]
+  },
+  "timed": {
+    "entry": {
+      "state": {
+        "counter": 600,
+        "reference": 1013
+      },
+      "tick": 0,
+      "registers": {
+        "modeByte": 1,
+        "currentOffset": null,
+        "secondary": null
+      },
+      "suspended": false,
+      "commands": 0,
+      "innerFrames": 0,
+      "clock": "serial-host",
+      "dispatchSeedValid": false
+    },
+    "callbackSteps": 72,
+    "scan": 599,
+    "first": {
+      "state": {
+        "counter": 2,
+        "reference": 1013
+      },
+      "tick": 599,
+      "registers": {
+        "modeByte": 3,
+        "currentOffset": 8,
+        "secondary": null
+      },
+      "suspended": true,
+      "commands": 3,
+      "innerFrames": 0,
+      "clock": "serial-host",
+      "dispatchSeedValid": true,
+      "dispatch": {
+        "slot": 28,
+        "phase": 1,
+        "origin": "serial-host",
+        "byteOffset": 112
+      },
+      "freezeRows": [
+        {
+          "slot": 0,
+          "flags": 2214592512
+        },
+        {
+          "slot": 1,
+          "flags": 2214592512
+        },
+        {
+          "slot": 2,
+          "flags": 2214592512
+        },
+        {
+          "slot": 3,
+          "flags": 2214592512
+        },
+        {
+          "slot": 4,
+          "flags": 0
+        },
+        {
+          "slot": 5,
+          "flags": 0
+        },
+        {
+          "slot": 6,
+          "flags": 0
+        },
+        {
+          "slot": 7,
+          "flags": 0
+        },
+        {
+          "slot": 8,
+          "flags": 0
+        },
+        {
+          "slot": 9,
+          "flags": 0
+        },
+        {
+          "slot": 10,
+          "flags": 0
+        },
+        {
+          "slot": 11,
+          "flags": 0
+        },
+        {
+          "slot": 12,
+          "flags": 0
+        },
+        {
+          "slot": 13,
+          "flags": 0
+        },
+        {
+          "slot": 14,
+          "flags": 0
+        },
+        {
+          "slot": 15,
+          "flags": 0
+        },
+        {
+          "slot": 16,
+          "flags": 0
+        },
+        {
+          "slot": 17,
+          "flags": 0
+        },
+        {
+          "slot": 18,
+          "flags": 0
+        },
+        {
+          "slot": 19,
+          "flags": 0
+        },
+        {
+          "slot": 20,
+          "flags": 0
+        },
+        {
+          "slot": 21,
+          "flags": 0
+        },
+        {
+          "slot": 22,
+          "flags": 0
+        },
+        {
+          "slot": 23,
+          "flags": 0
+        },
+        {
+          "slot": 24,
+          "flags": 0
+        },
+        {
+          "slot": 25,
+          "flags": 0
+        },
+        {
+          "slot": 26,
+          "flags": 0
+        },
+        {
+          "slot": 27,
+          "flags": 0
+        },
+        {
+          "slot": 28,
+          "flags": 2214592512
+        },
+        {
+          "slot": 29,
+          "flags": 0
+        },
+        {
+          "slot": 30,
+          "flags": 0
+        },
+        {
+          "slot": 31,
+          "flags": 0
+        },
+        {
+          "slot": 32,
+          "flags": 0
+        },
+        {
+          "slot": 33,
+          "flags": 0
+        },
+        {
+          "slot": 34,
+          "flags": 0
+        },
+        {
+          "slot": 35,
+          "flags": 0
+        },
+        {
+          "slot": 36,
+          "flags": 0
+        },
+        {
+          "slot": 37,
+          "flags": 0
+        },
+        {
+          "slot": 38,
+          "flags": 0
+        },
+        {
+          "slot": 39,
+          "flags": 0
+        },
+        {
+          "slot": 40,
+          "flags": 0
+        },
+        {
+          "slot": 41,
+          "flags": 0
+        },
+        {
+          "slot": 42,
+          "flags": 0
+        },
+        {
+          "slot": 43,
+          "flags": 0
+        },
+        {
+          "slot": 44,
+          "flags": 0
+        },
+        {
+          "slot": 45,
+          "flags": 0
+        },
+        {
+          "slot": 46,
+          "flags": 0
+        },
+        {
+          "slot": 47,
+          "flags": 0
+        },
+        {
+          "slot": 48,
+          "flags": 0
+        },
+        {
+          "slot": 49,
+          "flags": 0
+        },
+        {
+          "slot": 50,
+          "flags": 3288334336
+        },
+        {
+          "slot": 51,
+          "flags": 3288334336
+        },
+        {
+          "slot": 52,
+          "flags": 3288334336
+        },
+        {
+          "slot": 53,
+          "flags": 2214592512
+        },
+        {
+          "slot": 54,
+          "flags": 2214592512
+        },
+        {
+          "slot": 55,
+          "flags": 0
+        },
+        {
+          "slot": 56,
+          "flags": 0
+        },
+        {
+          "slot": 57,
+          "flags": 0
+        },
+        {
+          "slot": 58,
+          "flags": 0
+        },
+        {
+          "slot": 59,
+          "flags": 0
+        },
+        {
+          "slot": 60,
+          "flags": 0
+        },
+        {
+          "slot": 61,
+          "flags": 0
+        },
+        {
+          "slot": 62,
+          "flags": 0
+        },
+        {
+          "slot": 63,
+          "flags": 0
+        },
+        {
+          "slot": 64,
+          "flags": 0
+        },
+        {
+          "slot": 65,
+          "flags": 0
+        },
+        {
+          "slot": 66,
+          "flags": 0
+        },
+        {
+          "slot": 67,
+          "flags": 0
+        },
+        {
+          "slot": 68,
+          "flags": 0
+        },
+        {
+          "slot": 69,
+          "flags": 0
+        },
+        {
+          "slot": 70,
+          "flags": 0
+        },
+        {
+          "slot": 71,
+          "flags": 0
+        },
+        {
+          "slot": 72,
+          "flags": 0
+        },
+        {
+          "slot": 73,
+          "flags": 0
+        },
+        {
+          "slot": 74,
+          "flags": 0
+        },
+        {
+          "slot": 75,
+          "flags": 0
+        },
+        {
+          "slot": 76,
+          "flags": 0
+        },
+        {
+          "slot": 77,
+          "flags": 0
+        },
+        {
+          "slot": 78,
+          "flags": 0
+        },
+        {
+          "slot": 79,
+          "flags": 0
+        },
+        {
+          "slot": 80,
+          "flags": 0
+        },
+        {
+          "slot": 81,
+          "flags": 0
+        },
+        {
+          "slot": 82,
+          "flags": 0
+        },
+        {
+          "slot": 83,
+          "flags": 0
+        },
+        {
+          "slot": 84,
+          "flags": 0
+        },
+        {
+          "slot": 85,
+          "flags": 0
+        },
+        {
+          "slot": 86,
+          "flags": 0
+        },
+        {
+          "slot": 87,
+          "flags": 0
+        },
+        {
+          "slot": 88,
+          "flags": 0
+        },
+        {
+          "slot": 89,
+          "flags": 0
+        },
+        {
+          "slot": 90,
+          "flags": 0
+        },
+        {
+          "slot": 91,
+          "flags": 0
+        },
+        {
+          "slot": 92,
+          "flags": 0
+        },
+        {
+          "slot": 93,
+          "flags": 0
+        },
+        {
+          "slot": 94,
+          "flags": 0
+        },
+        {
+          "slot": 95,
+          "flags": 0
+        },
+        {
+          "slot": 96,
+          "flags": 0
+        },
+        {
+          "slot": 97,
+          "flags": 0
+        },
+        {
+          "slot": 98,
+          "flags": 0
+        },
+        {
+          "slot": 99,
+          "flags": 0
+        },
+        {
+          "slot": 100,
+          "flags": 0
+        },
+        {
+          "slot": 101,
+          "flags": 0
+        },
+        {
+          "slot": 102,
+          "flags": 0
+        },
+        {
+          "slot": 103,
+          "flags": 0
+        },
+        {
+          "slot": 104,
+          "flags": 0
+        },
+        {
+          "slot": 105,
+          "flags": 0
+        },
+        {
+          "slot": 106,
+          "flags": 0
+        },
+        {
+          "slot": 107,
+          "flags": 0
+        },
+        {
+          "slot": 108,
+          "flags": 0
+        },
+        {
+          "slot": 109,
+          "flags": 0
+        },
+        {
+          "slot": 110,
+          "flags": 0
+        },
+        {
+          "slot": 111,
+          "flags": 0
+        },
+        {
+          "slot": 112,
+          "flags": 0
+        },
+        {
+          "slot": 113,
+          "flags": 0
+        },
+        {
+          "slot": 114,
+          "flags": 0
+        },
+        {
+          "slot": 115,
+          "flags": 0
+        },
+        {
+          "slot": 116,
+          "flags": 0
+        },
+        {
+          "slot": 117,
+          "flags": 0
+        },
+        {
+          "slot": 118,
+          "flags": 0
+        },
+        {
+          "slot": 119,
+          "flags": 0
+        },
+        {
+          "slot": 120,
+          "flags": 0
+        },
+        {
+          "slot": 121,
+          "flags": 0
+        },
+        {
+          "slot": 122,
+          "flags": 2215116804
+        },
+        {
+          "slot": 123,
+          "flags": 2215116804
+        },
+        {
+          "slot": 124,
+          "flags": 2215116804
+        },
+        {
+          "slot": 125,
+          "flags": 2215116804
+        },
+        {
+          "slot": 126,
+          "flags": 2215116804
+        },
+        {
+          "slot": 127,
+          "flags": 2215116804
+        },
+        {
+          "slot": 128,
+          "flags": 2215116804
+        },
+        {
+          "slot": 129,
+          "flags": 2215116804
+        },
+        {
+          "slot": 130,
+          "flags": 2215116804
+        },
+        {
+          "slot": 131,
+          "flags": 2215116804
+        },
+        {
+          "slot": 132,
+          "flags": 2215116804
+        },
+        {
+          "slot": 133,
+          "flags": 2215116804
+        },
+        {
+          "slot": 134,
+          "flags": 2215116804
+        },
+        {
+          "slot": 135,
+          "flags": 2215116804
+        },
+        {
+          "slot": 136,
+          "flags": 2215116804
+        },
+        {
+          "slot": 137,
+          "flags": 2215116804
+        },
+        {
+          "slot": 138,
+          "flags": 2215116804
+        },
+        {
+          "slot": 139,
+          "flags": 2215116804
+        },
+        {
+          "slot": 140,
+          "flags": 2215116804
+        },
+        {
+          "slot": 141,
+          "flags": 2215116804
+        }
+      ],
+      "event": {
+        "kind": "battle-action",
+        "opcode": 92,
+        "request": "frame-required"
+      }
+    },
+    "last": {
+      "state": {
+        "counter": 0,
+        "reference": 1013
+      },
+      "tick": 599,
+      "registers": {
+        "modeByte": 1,
+        "currentOffset": null,
+        "secondary": null
+      },
+      "suspended": false,
+      "commands": 123,
+      "innerFrames": 68,
+      "clock": "serial-host",
+      "dispatchSeedValid": true,
+      "dispatch": {
+        "slot": 28,
+        "phase": 1,
+        "origin": "serial-host",
+        "byteOffset": 112
+      }
+    },
+    "mainScanUnchanged": true
+  },
+  "final": {
+    "scene": 412,
+    "p": {
+      "x": 158,
+      "y": 28
+    },
+    "frame": 10242,
+    "phase": "field"
+  }
+}

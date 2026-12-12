@@ -1,0 +1,123 @@
+{
+  "batch": 316,
+  "playerBuild": 314,
+  "exeSha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+  "seed": {
+    "batch": 315,
+    "sha256": "a5f3ac1f7d03d1facbc1005f26c8d87e87a979d1207e95008937c18a7ac5b4cb",
+    "scene": 399,
+    "frame": 10348,
+    "frozenHashMatched": true,
+    "coldStartReplayed": false
+  },
+  "natural": {
+    "stages": 6,
+    "checkpoints": 15,
+    "distinctCheckpointHashes": 11,
+    "ordinaryCalls": 1268,
+    "completedScripts": 115,
+    "mapFrameDelta": 1154,
+    "battles": 0,
+    "records": [
+      92,
+      93,
+      94
+    ],
+    "finalHash": "996bf720ed00284579812a2153656c654157b8a1826f0d9e2d2e4b188e4cc453",
+    "independentReplayByteIdentical": true
+  },
+  "movie": {
+    "auditExit": 0,
+    "requests": 998,
+    "spans": 98,
+    "hostObserved": 997,
+    "actualDecoderCalls": 998,
+    "omittedBlocks": 48,
+    "writtenPixels": 4986010,
+    "skippedPixels": 58885990,
+    "pixelComparisons": 63872000,
+    "archives": {
+      "8": {
+        "sha256": "00537be685f3845dddbe4c35c6ffe57098d332f7d7d272051e36472ebb026782",
+        "blocks": 367,
+        "calls": 342,
+        "first": 0,
+        "last": 366,
+        "omittedBetweenRequests": 25,
+        "writtenPixels": 2633721,
+        "skippedPixels": 19254279,
+        "uniqueFrameHashes": 262,
+        "palettes": 1
+      },
+      "9": {
+        "sha256": "03b55a39d664e19a3d9a86711170ba572c56e5273d1021867a35f9bb4c9a9188",
+        "blocks": 679,
+        "calls": 656,
+        "first": 0,
+        "last": 678,
+        "omittedBetweenRequests": 23,
+        "writtenPixels": 2352289,
+        "skippedPixels": 39631711,
+        "uniqueFrameHashes": 455,
+        "palettes": 1
+      }
+    },
+    "independentPacketComparison": true,
+    "sharedLskDecompressor": true,
+    "lastFrameClearedAtCommit": true,
+    "instrumentedReplayIdentical": true
+  },
+  "recruitment": {
+    "rejoined": 562,
+    "newMember": 553,
+    "finalParty": [
+      435,
+      562,
+      553,
+      1
+    ]
+  },
+  "core": {
+    "compileExit": 0,
+    "testExit": 0,
+    "tests": 1321,
+    "pass": 1321
+  },
+  "architecture": {
+    "exit": 0,
+    "imports": 1361,
+    "violations": 0,
+    "typescript": "5.8.3",
+    "temporaryLocalLink": true
+  },
+  "registry": {
+    "exit": 0,
+    "testExit": 0,
+    "tests": 15,
+    "partialDispatch": 185
+  },
+  "coreReload": {
+    "exit": 0,
+    "checkpointCases": 15,
+    "ordinaryFrames": 120
+  },
+  "browser": {
+    "exit": 0,
+    "checkpointCases": 3,
+    "pageErrors": [],
+    "networkRequests": []
+  },
+  "build": {
+    "playerSha256": "3cf767f4dc7cdd36d9e39f337f045a64aee52bd5759b744309b48d82fc9cd960",
+    "twoBuildsMatch314": true,
+    "typecheckExit": 2,
+    "viteBuildExit": 2,
+    "vitestExit": 127
+  },
+  "guards": {
+    "wrongSeedRejected": true,
+    "nonemptyOutputRejected": true,
+    "tamperedCheckpointRejected": true
+  },
+  "limits": "No production runtime or existing test change. Shared LSK/YJ2 decompressor, independent indexed packet interpretation only. No DOS real-time DAC/audio or browser live movie parity. No new cold start, full 604-contract run or complete campaign."
+}

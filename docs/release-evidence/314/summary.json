@@ -1,0 +1,103 @@
+{
+  "batch": 314,
+  "playerBuild": 314,
+  "exeSha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+  "seed": {
+    "batch": 313,
+    "sha256": "368bd61bb12bdb3d0e33d9f30fb0f9f31e5aa8b3c8ad2fa95df289547eb353fb",
+    "scene": 81,
+    "frame": 9785,
+    "frozenHashMatched": true,
+    "coldStartReplayed": false
+  },
+  "natural": {
+    "stages": 5,
+    "checkpoints": 11,
+    "distinctHashes": 9,
+    "ordinaryCalls": 530,
+    "completedScripts": 80,
+    "mapFrameDelta": 457,
+    "victories": [
+      36,
+      8,
+      20,
+      9
+    ],
+    "actions": 253,
+    "battleTicks": 8215,
+    "restoreSweeps": 80,
+    "finalHash": "ec2f24c108badd7aa7e00c1821e6c4c6d5fcec6d9a18c583ffab9330c4c595fa",
+    "independentReplayByteIdentical": true
+  },
+  "fix": {
+    "baselineRejectedStaticReturn": true,
+    "samePrecontactBytes": true,
+    "sameBattleReceipts": true,
+    "staticSlot": 35,
+    "staticActor": 273,
+    "zeroGF": true,
+    "appliedStages": 33,
+    "addedRegressionTests": 3
+  },
+  "timed": {
+    "entryCounter": 600,
+    "reference": 1013,
+    "dueScan": 599,
+    "hostCallbackSteps": 72,
+    "commands": 123,
+    "innerFrames": 68,
+    "counterAfter": 0,
+    "mainScanUnchanged": true
+  },
+  "healing": {
+    "actions": 19,
+    "reportedHitTotal": 635,
+    "observedDeltaTotal": 619,
+    "deltaMismatchCount": 4,
+    "remainingBandages": 20
+  },
+  "core": {
+    "compileExit": 0,
+    "testExit": 0,
+    "tests": 1321,
+    "pass": 1321
+  },
+  "architecture": {
+    "exit": 0,
+    "imports": 1361,
+    "violations": 0,
+    "typescript": "5.8.3",
+    "temporaryLocalLink": true
+  },
+  "registry": {
+    "exit": 0,
+    "testExit": 0,
+    "tests": 15,
+    "anchorUpdates": 52
+  },
+  "coreReload": {
+    "exit": 0,
+    "checkpoints": 11,
+    "ordinaryFrames": 88
+  },
+  "browser": {
+    "exit": 0,
+    "checkpoints": 3,
+    "pageErrors": [],
+    "networkRequests": []
+  },
+  "build": {
+    "playerSha256": "3cf767f4dc7cdd36d9e39f337f045a64aee52bd5759b744309b48d82fc9cd960",
+    "twoBuildsMatch": true,
+    "differsFrom313": true,
+    "typecheckExit": 2,
+    "viteBuildExit": 2,
+    "vitestExit": 127
+  },
+  "guards": {
+    "wrongSeedRejected": true,
+    "nonemptyOutputRejected": true,
+    "tamperedCheckpointRejected": true
+  },
+  "limits": "Bounded static GF return fix; serial host not DOS concurrency parity. No full 604-contract gate, new cold start, full campaign, or actual browser combat."
+}

@@ -1,0 +1,133 @@
+{
+  "scope": "Actual ORC108 staged continuation, sync drain vs one step at a time, full state and all view equality; not concurrent battle scheduler or DOS differential.",
+  "results": [
+    {
+      "intent": {
+        "kind": "attack",
+        "target": "E0"
+      },
+      "mode": "numbers",
+      "phase": 1,
+      "callbacks": 26,
+      "globals": 26,
+      "views": 27,
+      "sounds": 2,
+      "hitCount": 1,
+      "kinds": {
+        "global-frame": 26
+      },
+      "identical": true
+    },
+    {
+      "intent": {
+        "kind": "stock",
+        "id": 192,
+        "target": "P2",
+        "skill": true
+      },
+      "mode": "numbers",
+      "phase": 11,
+      "callbacks": 17,
+      "globals": 16,
+      "views": 17,
+      "sounds": 1,
+      "hitCount": 1,
+      "kinds": {
+        "global-frame": 16,
+        "release": 1
+      },
+      "identical": true
+    },
+    {
+      "intent": {
+        "kind": "stock",
+        "id": 293,
+        "target": "FALL",
+        "skill": true
+      },
+      "mode": "numbers",
+      "phase": 11,
+      "callbacks": 29,
+      "globals": 28,
+      "views": 29,
+      "sounds": 0,
+      "hitCount": 3,
+      "kinds": {
+        "global-frame": 28,
+        "release": 1
+      },
+      "identical": true
+    },
+    {
+      "intent": {
+        "kind": "stock",
+        "id": 304,
+        "target": "E0",
+        "skill": true
+      },
+      "mode": "numbers",
+      "phase": 11,
+      "callbacks": 17,
+      "globals": 16,
+      "views": 17,
+      "sounds": 3,
+      "hitCount": 1,
+      "kinds": {
+        "global-frame": 16,
+        "release": 1
+      },
+      "identical": true
+    },
+    {
+      "intent": {
+        "kind": "stock",
+        "id": 201,
+        "target": "FALL",
+        "skill": true
+      },
+      "mode": "numbers",
+      "phase": 15,
+      "callbacks": 34,
+      "globals": 32,
+      "views": 33,
+      "sounds": 3,
+      "hitCount": 3,
+      "kinds": {
+        "global-frame": 32,
+        "script-continuation": 1,
+        "timer": 1
+      },
+      "identical": true
+    },
+    {
+      "intent": {
+        "kind": "stock",
+        "id": 304,
+        "target": "E0",
+        "skill": true
+      },
+      "mode": "bars",
+      "phase": 11,
+      "callbacks": 17,
+      "globals": 16,
+      "views": 17,
+      "sounds": 3,
+      "hitCount": 1,
+      "kinds": {
+        "global-frame": 16,
+        "release": 1
+      },
+      "identical": true
+    }
+  ],
+  "encounterPrefix": {
+    "actions": 20,
+    "enemyActions": 8,
+    "suspensions": 693,
+    "outcome": 0
+  },
+  "cancelAfterStagedHit": true,
+  "cancelRestart": true,
+  "invalidTargetRollback": true,
+  "lateCallbackRollback": true
+}

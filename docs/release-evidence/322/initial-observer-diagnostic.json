@@ -1,0 +1,37 @@
+{
+  "batch": 322,
+  "scope": "Verification-tool lifetime error; not an engine failure or accepted gameplay result.",
+  "firstFailure": "AssertionError [ERR_ASSERTION]: Previous victory not confirmed",
+  "rejectedReportSha256": "7367f044676d48ba24e8eab62faa54ed19e4310191481cfe94c6dfe6aa00e50f",
+  "rejectedBattles": [
+    [
+      44,
+      2,
+      28,
+      1021
+    ],
+    [
+      65,
+      2,
+      29,
+      1043
+    ],
+    [
+      65,
+      2,
+      26,
+      912
+    ]
+  ],
+  "reason": "The legacy observer waited until the entire outer script was committed to retire a victory owner, but two real ORC65 battles occurred in one field transaction.",
+  "fix": "Reuse Batch319 immediate post-restore publication observer. Read each actual 20-sweep journal and retire that owner after the actual restored wait acknowledgment.",
+  "acceptedPrefix": [
+    "leave-school",
+    "haunted-road",
+    "radio",
+    "patrol202"
+  ],
+  "prefixIndependentlyIdentical": true,
+  "bothContinuationsReplayedFromExactAcceptedSeed": true,
+  "productionUnchanged": true
+}

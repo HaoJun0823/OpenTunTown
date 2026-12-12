@@ -1,0 +1,1883 @@
+{
+  "batch": 239,
+  "baselineBatch": 238,
+  "baselineArchiveSha256": "f728de657656dbd503ecb76e26218216c4146c607c719cb14ec6106c8fde6b96",
+  "playerSha256": "c09f9b325c59a9d3680f35185466f035aa9de84991e364d9526cb42c98f61487",
+  "manifestCases": 556,
+  "scope": "Original recovery sample metadata/cue and five native first-use presentation references. Actual browser default introduction confirmation, optional skip, real PCM scheduling and unchanged numeric results. Not full DOS audio or input timing parity.",
+  "presentationCore": {
+    "scope": "Original five first-open presentation owners and native WAV106/1 field recovery cue. Actual natural tutorial/save and single recovery; area witnesses retain explicit diagnostic stock provenance. No DOS hardware timing parity.",
+    "cue": {
+      "kind": "sample-play",
+      "id": 106,
+      "loops": 1
+    },
+    "wave": {
+      "id": 106,
+      "info": {
+        "channels": 1,
+        "sampleRate": 11025,
+        "bitsPerSample": 8,
+        "dataOffset": 44,
+        "dataBytes": 24374,
+        "duration": 2.2107936507936508,
+        "riffBytes": 24500
+      },
+      "sha256": "cdf26d0cc9ce3dfc300593ffe1a8e6747e29801667b2ddc50fee7a47bbf0cd63"
+    },
+    "help": [
+      {
+        "page": "bag",
+        "flag": 43,
+        "reference": 507,
+        "waits": [
+          {
+            "ticks": 600,
+            "glyphs": 134
+          },
+          {
+            "ticks": 55555,
+            "glyphs": 134
+          }
+        ]
+      },
+      {
+        "page": "status",
+        "flag": 48,
+        "reference": 512,
+        "waits": [
+          {
+            "ticks": 600,
+            "glyphs": 105
+          },
+          {
+            "ticks": 55555,
+            "glyphs": 105
+          }
+        ]
+      },
+      {
+        "page": "records",
+        "flag": 47,
+        "reference": 511,
+        "waits": [
+          {
+            "ticks": 600,
+            "glyphs": 117
+          },
+          {
+            "ticks": 55555,
+            "glyphs": 117
+          }
+        ]
+      },
+      {
+        "page": "map",
+        "flag": 1596,
+        "reference": 531,
+        "waits": [
+          {
+            "ticks": 600,
+            "glyphs": 56
+          },
+          {
+            "ticks": 55555,
+            "glyphs": 56
+          }
+        ]
+      },
+      {
+        "page": "system",
+        "flag": 62,
+        "reference": 522,
+        "waits": [
+          {
+            "ticks": 600,
+            "glyphs": 45
+          },
+          {
+            "ticks": 55555,
+            "glyphs": 45
+          }
+        ]
+      }
+    ],
+    "audio": [
+      {
+        "label": "natural-single",
+        "id": 331,
+        "slot": 1,
+        "cues": [
+          {
+            "kind": "sample-play",
+            "id": 106,
+            "loops": 1
+          }
+        ],
+        "stockConsumed": 1
+      },
+      {
+        "label": "natural-single",
+        "id": 21,
+        "slot": 4,
+        "cues": [
+          {
+            "kind": "sample-play",
+            "id": 106,
+            "loops": 1
+          }
+        ],
+        "stockConsumed": 1
+      },
+      {
+        "label": "diagnostic-leader-full",
+        "id": 244,
+        "slot": 4,
+        "cues": [],
+        "stockConsumed": 0
+      },
+      {
+        "label": "diagnostic-leader-injured",
+        "id": 244,
+        "slot": 0,
+        "cues": [
+          {
+            "kind": "sample-play",
+            "id": 106,
+            "loops": 1
+          }
+        ],
+        "stockConsumed": 1
+      },
+      {
+        "label": "diagnostic-leader-injured",
+        "id": 262,
+        "slot": 4,
+        "cues": [
+          {
+            "kind": "sample-play",
+            "id": 106,
+            "loops": 1
+          }
+        ],
+        "stockConsumed": 1
+      },
+      {
+        "label": "diagnostic-dormant-slot",
+        "id": 262,
+        "slot": 4,
+        "cues": [
+          {
+            "kind": "sample-play",
+            "id": 106,
+            "loops": 1
+          }
+        ],
+        "stockConsumed": 1
+      }
+    ],
+    "helpInputSha256": "f1373ec03b65d2deee73e0e14ac736181d55ab13e33a90cf5d43e5a14f21ae99",
+    "helpOutputSha256": "7b25193991ef8d43d37bd25fe1763f19f61ffe93f9a918ba73072e0d937f3a36",
+    "helpReloadExact": true,
+    "checkpointOutputsUnchanged": true
+  },
+  "browserReports": {
+    "browser-presentation-239": {
+      "scope": "Actual browser default first-open panels, commit/reload and optional skip; actual original PCM sample play and finite rate behavior (not sound hardware differential). Natural single recovery and explicitly diagnostic area early-return.",
+      "build": 239,
+      "help": [
+        {
+          "page": "bag",
+          "flag": 43,
+          "reference": 507,
+          "commitAfterConfirm": true
+        },
+        {
+          "page": "status",
+          "flag": 48,
+          "reference": 512,
+          "commitAfterConfirm": true
+        },
+        {
+          "page": "records",
+          "flag": 47,
+          "reference": 511,
+          "commitAfterConfirm": true
+        },
+        {
+          "page": "map",
+          "flag": 1596,
+          "reference": 531,
+          "commitAfterConfirm": true
+        },
+        {
+          "page": "system",
+          "flag": 62,
+          "reference": 522,
+          "commitAfterConfirm": true
+        }
+      ],
+      "helpCheckpointExact": true,
+      "unobstructedTutorialPanels": true,
+      "noRepeatAfterReload": true,
+      "skipPreservesCheckpoint": true,
+      "normalRate": {
+        "kind": "play",
+        "at": 16.7502947845805,
+        "channel": 5,
+        "id": 106,
+        "loops": 1,
+        "rate": 1,
+        "until": 18.97308843537415
+      },
+      "fastRate": {
+        "kind": "play",
+        "at": 17.232108843537414,
+        "channel": 5,
+        "id": 106,
+        "loops": 1,
+        "rate": 8,
+        "until": 17.52045804988662
+      },
+      "finiteVoiceEnded": true,
+      "cancelSilent": true,
+      "areaFullLeaderSilent": true,
+      "numericCheckpointExact": true,
+      "pageErrors": [],
+      "networkRequests": []
+    },
+    "browser-recovery-232": {
+      "scope": "Natural ORC165 victory save, actual 508 tutorial, target choice, cancel, single-target HP/MP recovery; exact checkpoint equality with core verifier; no area or field skill use.",
+      "build": 239,
+      "hp": {
+        "id": 331,
+        "name": "繃帶",
+        "actionId": 21,
+        "flags": 3791650816,
+        "basePower": 30,
+        "resource": "hp",
+        "targets": [
+          {
+            "slot": 4,
+            "actorId": 1,
+            "resource": "hp",
+            "before": 130,
+            "max": 130,
+            "after": 130,
+            "amount": 0,
+            "kind": "full"
+          },
+          {
+            "slot": 0,
+            "actorId": 26,
+            "resource": "hp",
+            "before": 110,
+            "max": 110,
+            "after": 110,
+            "amount": 0,
+            "kind": "full"
+          },
+          {
+            "slot": 1,
+            "actorId": 543,
+            "resource": "hp",
+            "before": 105,
+            "max": 112,
+            "after": 112,
+            "amount": 37,
+            "kind": "ready",
+            "draw": {
+              "cursor": 7900,
+              "word": 2425393182,
+              "divisor": 12,
+              "remainder": 6,
+              "nextCursor": 7904
+            }
+          },
+          {
+            "slot": 2,
+            "actorId": 600,
+            "resource": "hp",
+            "before": 154,
+            "max": 154,
+            "after": 154,
+            "amount": 0,
+            "kind": "full"
+          },
+          {
+            "slot": 3,
+            "actorId": 566,
+            "resource": "hp",
+            "before": 107,
+            "max": 110,
+            "after": 110,
+            "amount": 37,
+            "kind": "ready",
+            "draw": {
+              "cursor": 7900,
+              "word": 2425393182,
+              "divisor": 12,
+              "remainder": 6,
+              "nextCursor": 7904
+            }
+          }
+        ]
+      },
+      "mp": {
+        "id": 21,
+        "name": "提神丸",
+        "actionId": 22,
+        "flags": 3758161920,
+        "basePower": 20,
+        "resource": "mp",
+        "targets": [
+          {
+            "slot": 4,
+            "actorId": 1,
+            "resource": "mp",
+            "before": 45,
+            "max": 72,
+            "after": 72,
+            "amount": 29,
+            "kind": "ready",
+            "draw": {
+              "cursor": 7904,
+              "word": 3776260496,
+              "divisor": 12,
+              "remainder": 8,
+              "nextCursor": 7908
+            }
+          },
+          {
+            "slot": 0,
+            "actorId": 26,
+            "resource": "mp",
+            "before": 33,
+            "max": 33,
+            "after": 33,
+            "amount": 0,
+            "kind": "full"
+          },
+          {
+            "slot": 1,
+            "actorId": 543,
+            "resource": "mp",
+            "before": 50,
+            "max": 50,
+            "after": 50,
+            "amount": 0,
+            "kind": "full"
+          },
+          {
+            "slot": 2,
+            "actorId": 600,
+            "resource": "mp",
+            "before": 23,
+            "max": 50,
+            "after": 50,
+            "amount": 29,
+            "kind": "ready",
+            "draw": {
+              "cursor": 7904,
+              "word": 3776260496,
+              "divisor": 12,
+              "remainder": 8,
+              "nextCursor": 7908
+            }
+          },
+          {
+            "slot": 3,
+            "actorId": 566,
+            "resource": "mp",
+            "before": 29,
+            "max": 36,
+            "after": 36,
+            "amount": 29,
+            "kind": "ready",
+            "draw": {
+              "cursor": 7904,
+              "word": 3776260496,
+              "divisor": 12,
+              "remainder": 8,
+              "nextCursor": 7908
+            }
+          }
+        ]
+      },
+      "cancelUnchangedExceptTutorial": true,
+      "fullTargetDisabled": true,
+      "unsupportedItemDisabled": true,
+      "narrowViewport": true,
+      "legacyDuringTargetSelection": true,
+      "selectedBagColumnVisible": true,
+      "checkpointExact": true,
+      "reloadExact": true,
+      "pageErrors": [],
+      "networkRequests": []
+    },
+    "browser-area-recovery-238": {
+      "scope": "Actual browser area-recovery transactions on explicit diagnostic stock added to three genuine natural saves; exact independent core outputs; no natural acquisition or DOS runtime parity.",
+      "build": 239,
+      "witnesses": [
+        {
+          "label": "leader-full",
+          "scene": 523,
+          "inputSha256": "07aa8aaf09a344889da6971ec6f0242ef155924b225227e08fb863ceddd8d2ee",
+          "outputSha256": "f4b480a268d0dcb93bf09b580e1a64e557a92fd085f8ca62260d4482bbbfd222",
+          "transactions": [
+            {
+              "id": 244,
+              "slot": 4,
+              "amount": 47,
+              "area": {
+                "rows": [
+                  {
+                    "slot": 0,
+                    "actorId": 26,
+                    "active": true,
+                    "before": 110,
+                    "max": 110,
+                    "after": 110
+                  },
+                  {
+                    "slot": 1,
+                    "actorId": 543,
+                    "active": true,
+                    "before": 105,
+                    "max": 112,
+                    "after": 112
+                  },
+                  {
+                    "slot": 2,
+                    "actorId": 600,
+                    "active": true,
+                    "before": 154,
+                    "max": 154,
+                    "after": 154
+                  },
+                  {
+                    "slot": 3,
+                    "actorId": 566,
+                    "active": true,
+                    "before": 107,
+                    "max": 110,
+                    "after": 110
+                  },
+                  {
+                    "slot": 4,
+                    "actorId": 1,
+                    "active": true,
+                    "before": 130,
+                    "max": 130,
+                    "after": 130
+                  }
+                ],
+                "stockConsumed": 0,
+                "activeChanged": 2,
+                "dormantChanged": 0
+              }
+            }
+          ],
+          "cancelNoChangeExceptTutorial": true,
+          "fullTargetsDisabled": true,
+          "checkpointExact": true,
+          "reloadExact": true
+        },
+        {
+          "label": "leader-injured",
+          "scene": 275,
+          "inputSha256": "3f19c4ad0826f9d6e283fea2ab7083d391135167485f20ecc94f286d75289d23",
+          "outputSha256": "722da5f208ac32d383aaef285d3cd6bdc70c73239881c8f7ae3944ba6d97c38d",
+          "transactions": [
+            {
+              "id": 244,
+              "slot": 0,
+              "amount": 41,
+              "area": {
+                "rows": [
+                  {
+                    "slot": 0,
+                    "actorId": 435,
+                    "active": true,
+                    "before": 7,
+                    "max": 80,
+                    "after": 48
+                  },
+                  {
+                    "slot": 1,
+                    "actorId": 563,
+                    "active": true,
+                    "before": 7,
+                    "max": 65,
+                    "after": 48
+                  },
+                  {
+                    "slot": 2,
+                    "actorId": 1,
+                    "active": false,
+                    "before": 90,
+                    "max": 90,
+                    "after": 90
+                  },
+                  {
+                    "slot": 3,
+                    "actorId": 1,
+                    "active": false,
+                    "before": 90,
+                    "max": 90,
+                    "after": 90
+                  },
+                  {
+                    "slot": 4,
+                    "actorId": 1,
+                    "active": true,
+                    "before": 7,
+                    "max": 90,
+                    "after": 48
+                  }
+                ],
+                "stockConsumed": 1,
+                "activeChanged": 3,
+                "dormantChanged": 0
+              }
+            },
+            {
+              "id": 262,
+              "slot": 4,
+              "amount": 108,
+              "area": {
+                "rows": [
+                  {
+                    "slot": 0,
+                    "actorId": 435,
+                    "active": true,
+                    "before": 48,
+                    "max": 80,
+                    "after": 80
+                  },
+                  {
+                    "slot": 1,
+                    "actorId": 563,
+                    "active": true,
+                    "before": 48,
+                    "max": 65,
+                    "after": 65
+                  },
+                  {
+                    "slot": 2,
+                    "actorId": 1,
+                    "active": false,
+                    "before": 90,
+                    "max": 90,
+                    "after": 90
+                  },
+                  {
+                    "slot": 3,
+                    "actorId": 1,
+                    "active": false,
+                    "before": 90,
+                    "max": 90,
+                    "after": 90
+                  },
+                  {
+                    "slot": 4,
+                    "actorId": 1,
+                    "active": true,
+                    "before": 48,
+                    "max": 90,
+                    "after": 90
+                  }
+                ],
+                "stockConsumed": 1,
+                "activeChanged": 3,
+                "dormantChanged": 0
+              }
+            }
+          ],
+          "cancelNoChangeExceptTutorial": true,
+          "fullTargetsDisabled": true,
+          "checkpointExact": true,
+          "reloadExact": true
+        },
+        {
+          "label": "dormant-slot",
+          "scene": 156,
+          "inputSha256": "bd9ad594adb060108adf4b1d174634cbb30ead0a77616b0498be7d2af794567e",
+          "outputSha256": "3032bf154e3accd5f381fd13dda043b551b090bcedabcfc99a8e0a8a43190d5c",
+          "transactions": [
+            {
+              "id": 262,
+              "slot": 4,
+              "amount": 102,
+              "area": {
+                "rows": [
+                  {
+                    "slot": 0,
+                    "actorId": 552,
+                    "active": true,
+                    "before": 40,
+                    "max": 40,
+                    "after": 40
+                  },
+                  {
+                    "slot": 1,
+                    "actorId": 559,
+                    "active": true,
+                    "before": 40,
+                    "max": 40,
+                    "after": 40
+                  },
+                  {
+                    "slot": 2,
+                    "actorId": 435,
+                    "active": true,
+                    "before": 80,
+                    "max": 80,
+                    "after": 80
+                  },
+                  {
+                    "slot": 3,
+                    "actorId": 1,
+                    "active": false,
+                    "before": 45,
+                    "max": 90,
+                    "after": 90
+                  },
+                  {
+                    "slot": 4,
+                    "actorId": 1,
+                    "active": true,
+                    "before": 45,
+                    "max": 90,
+                    "after": 90
+                  }
+                ],
+                "stockConsumed": 1,
+                "activeChanged": 1,
+                "dormantChanged": 1
+              }
+            }
+          ],
+          "cancelNoChangeExceptTutorial": true,
+          "fullTargetsDisabled": true,
+          "checkpointExact": true,
+          "reloadExact": true
+        }
+      ],
+      "narrowViewport": true,
+      "legacyDuringTargetSelection": true,
+      "pageErrors": [],
+      "networkRequests": []
+    },
+    "browser-journal-236": {
+      "scope": "Actual natural record IDs and continuation, original map crop/region selection, drag, edge clamp, narrow viewport, menu switch and two exact unchanged payloads. Not DOS full map UI or travel.",
+      "build": 239,
+      "early": {
+        "ids": [
+          127,
+          128
+        ],
+        "bitmapRows": 2
+      },
+      "later": {
+        "ids": [
+          139,
+          140,
+          141
+        ],
+        "bitmapRows": 3
+      },
+      "map": {
+        "hover": "鬼屋",
+        "selectedRegion": 0,
+        "dragOffset": [
+          134,
+          126
+        ],
+        "edgeOffset": [
+          384,
+          272
+        ],
+        "differentRaster": true
+      },
+      "bothCheckpointsExact": true,
+      "narrowViewport": true,
+      "legacyFallback": true,
+      "pageErrors": [],
+      "networkRequests": []
+    },
+    "browser-system-237": {
+      "scope": "Actual original system artwork and player adapters. Real local save download, file chooser load, title return; independent audio mixer and host settings; two native area selectors. No original DOS slot IO or tutorial parity.",
+      "build": 239,
+      "mix": {
+        "musicEnabled": true,
+        "effectsEnabled": false,
+        "musicVolume": 80,
+        "effectsVolume": 90
+      },
+      "clockHud": "hide",
+      "hitDisplayToggle": [
+        "数字",
+        "血条",
+        "数字"
+      ],
+      "nativeCommands": [
+        "load",
+        "effects",
+        "music",
+        "save",
+        "settings",
+        "exit"
+      ],
+      "saveSha256": "92efc15f1d5c305d3996b81c2d2fe05df26e4a7d95cc52ff7381e97b282d6241",
+      "savedPayloadExact": true,
+      "bothCheckpointsExact": true,
+      "realLoad": true,
+      "titleReturn": true,
+      "markerExamples": [
+        {
+          "x": 115,
+          "y": 135,
+          "marker": {
+            "selector": 0,
+            "anchor": {
+              "x": 275,
+              "y": 232
+            },
+            "x": 143,
+            "y": 82
+          }
+        },
+        {
+          "x": 338,
+          "y": 13,
+          "marker": {
+            "selector": 18,
+            "anchor": {
+              "x": 498,
+              "y": 110
+            },
+            "x": 143,
+            "y": 82
+          }
+        }
+      ],
+      "narrowViewport": true,
+      "pageErrors": [],
+      "networkRequests": []
+    },
+    "browser-party-231": {
+      "scope": "Actual natural status and skill browsing, original names and glyphs, three/five active rosters, actual two-page skills and empty list, no field skill use or native tutorial parity.",
+      "build": 239,
+      "lead": {
+        "view": "status",
+        "page": 0,
+        "pages": 1,
+        "rows": 0,
+        "glyphs": 52,
+        "bitmapRows": 5,
+        "party": {
+          "slot": 4,
+          "id": 1,
+          "level": 26,
+          "hp": 130,
+          "maxHp": 130,
+          "mp": 72,
+          "maxMp": 72,
+          "experience": 1111,
+          "remainingExperience": 89,
+          "skillIds": [
+            9,
+            10,
+            15,
+            12,
+            14,
+            17,
+            159,
+            20,
+            16,
+            135,
+            18
+          ]
+        }
+      },
+      "skillPages": [
+        {
+          "view": "skills",
+          "page": 0,
+          "pages": 2,
+          "rows": 7,
+          "glyphs": 26,
+          "bitmapRows": 7,
+          "party": {
+            "slot": 4,
+            "id": 1,
+            "level": 26,
+            "hp": 130,
+            "maxHp": 130,
+            "mp": 72,
+            "maxMp": 72,
+            "experience": 1111,
+            "remainingExperience": 89,
+            "skillIds": [
+              9,
+              10,
+              15,
+              12,
+              14,
+              17,
+              159,
+              20,
+              16,
+              135,
+              18
+            ]
+          }
+        },
+        {
+          "view": "skills",
+          "page": 1,
+          "pages": 2,
+          "rows": 4,
+          "glyphs": 26,
+          "bitmapRows": 4,
+          "party": {
+            "slot": 4,
+            "id": 1,
+            "level": 26,
+            "hp": 130,
+            "maxHp": 130,
+            "mp": 72,
+            "maxMp": 72,
+            "experience": 1111,
+            "remainingExperience": 89,
+            "skillIds": [
+              9,
+              10,
+              15,
+              12,
+              14,
+              17,
+              159,
+              20,
+              16,
+              135,
+              18
+            ]
+          }
+        }
+      ],
+      "sirius": {
+        "view": "status",
+        "page": 0,
+        "pages": 1,
+        "rows": 0,
+        "glyphs": 53,
+        "bitmapRows": 5,
+        "party": {
+          "slot": 0,
+          "id": 600,
+          "level": 30,
+          "hp": 154,
+          "maxHp": 154,
+          "mp": 50,
+          "maxMp": 50,
+          "experience": 1514,
+          "remainingExperience": 136,
+          "skillIds": [
+            295
+          ]
+        }
+      },
+      "emptySkillList": true,
+      "finalRoster": [
+        {
+          "slot": 4,
+          "id": 1,
+          "level": 26,
+          "hp": 130,
+          "maxHp": 130,
+          "mp": 72,
+          "maxMp": 72,
+          "experience": 1195,
+          "remainingExperience": 5,
+          "skillIds": [
+            9,
+            10,
+            15,
+            12,
+            14,
+            17,
+            159,
+            20,
+            135,
+            18
+          ]
+        },
+        {
+          "slot": 0,
+          "id": 26,
+          "level": 21,
+          "hp": 110,
+          "maxHp": 110,
+          "mp": 33,
+          "maxMp": 33,
+          "experience": 562,
+          "remainingExperience": 68,
+          "skillIds": [
+            108,
+            109,
+            110
+          ]
+        },
+        {
+          "slot": 1,
+          "id": 543,
+          "level": 26,
+          "hp": 112,
+          "maxHp": 112,
+          "mp": 50,
+          "maxMp": 50,
+          "experience": 812,
+          "remainingExperience": 28,
+          "skillIds": [
+            197,
+            199,
+            202
+          ]
+        },
+        {
+          "slot": 2,
+          "id": 600,
+          "level": 30,
+          "hp": 154,
+          "maxHp": 154,
+          "mp": 50,
+          "maxMp": 50,
+          "experience": 1532,
+          "remainingExperience": 118,
+          "skillIds": [
+            295
+          ]
+        },
+        {
+          "slot": 3,
+          "id": 566,
+          "level": 24,
+          "hp": 110,
+          "maxHp": 110,
+          "mp": 36,
+          "maxMp": 36,
+          "experience": 819,
+          "remainingExperience": 31,
+          "skillIds": [
+            185
+          ]
+        }
+      ],
+      "bothCheckpointsExact": true,
+      "narrowViewport": true,
+      "legacyFallback": true,
+      "pageErrors": [],
+      "networkRequests": []
+    },
+    "browser-pda-229": {
+      "scope": "Actual late natural save, original PDA resource browsing, research groups and manufacture quotes; bag is read-only, not original field item-use parity.",
+      "build": 239,
+      "researchPages": [
+        {
+          "view": "development",
+          "page": 0,
+          "pages": 2,
+          "rows": 6,
+          "glyphs": 35,
+          "bitmapRows": 13
+        },
+        {
+          "view": "development",
+          "page": 1,
+          "pages": 2,
+          "rows": 6,
+          "glyphs": 36,
+          "bitmapRows": 13
+        }
+      ],
+      "bagPages": [
+        {
+          "view": "bag",
+          "page": 0,
+          "pages": 2,
+          "rows": 14,
+          "glyphs": 37,
+          "bitmapRows": 14
+        },
+        {
+          "view": "bag",
+          "page": 1,
+          "pages": 2,
+          "rows": 1,
+          "glyphs": 19,
+          "bitmapRows": 1
+        }
+      ],
+      "manufacturePages": [
+        {
+          "view": "manufacture",
+          "page": 0,
+          "pages": 3,
+          "rows": 7,
+          "glyphs": 24,
+          "bitmapRows": 7
+        },
+        {
+          "view": "manufacture",
+          "page": 1,
+          "pages": 3,
+          "rows": 7,
+          "glyphs": 24,
+          "bitmapRows": 7
+        },
+        {
+          "view": "manufacture",
+          "page": 2,
+          "pages": 3,
+          "rows": 6,
+          "glyphs": 24,
+          "bitmapRows": 6
+        }
+      ],
+      "stockCapRejected": true,
+      "missingMaterialsRejected": true,
+      "readOnlyCheckpointExact": true,
+      "actualPurchase": {
+        "id": 151,
+        "price": 100,
+        "stockBefore": 0,
+        "stockAfter": 1
+      },
+      "naturalCombinationEmptyEligible": true,
+      "narrowViewport": true,
+      "legacyFallback": true,
+      "pageErrors": [],
+      "networkRequests": []
+    }
+  },
+  "singleRecoveryRegression": {
+    "scope": "Actual natural ORC165-victory checkpoint, original 508 presentation tutorial, bounded single-target field consumable recovery. Modern no-benefit guards; no native animation/DOS differential claim.",
+    "inputSha256": "5288433a99bd7f2f87854fddc4f0cedb9cfbb7ae3915f7c7d9f123b01291f697",
+    "catalog": [
+      {
+        "id": 21,
+        "name": "提神丸",
+        "actionId": 22,
+        "flags": 3758161920,
+        "basePower": 20,
+        "resource": "mp"
+      },
+      {
+        "id": 31,
+        "name": "漢堡",
+        "actionId": 59,
+        "flags": 3791650816,
+        "basePower": 10,
+        "resource": "hp"
+      },
+      {
+        "id": 33,
+        "name": "青蘋果",
+        "actionId": 21,
+        "flags": 3791650816,
+        "basePower": 30,
+        "resource": "hp"
+      },
+      {
+        "id": 35,
+        "name": "熱狗",
+        "actionId": 59,
+        "flags": 3791650816,
+        "basePower": 10,
+        "resource": "hp"
+      },
+      {
+        "id": 36,
+        "name": "雞腿便當",
+        "actionId": 59,
+        "flags": 3791650816,
+        "basePower": 10,
+        "resource": "hp"
+      },
+      {
+        "id": 44,
+        "name": "披薩",
+        "actionId": 59,
+        "flags": 3791650816,
+        "basePower": 10,
+        "resource": "hp"
+      },
+      {
+        "id": 180,
+        "name": "雞蛋",
+        "actionId": 22,
+        "flags": 3758161920,
+        "basePower": 20,
+        "resource": "mp"
+      },
+      {
+        "id": 181,
+        "name": "可樂",
+        "actionId": 59,
+        "flags": 3791650816,
+        "basePower": 10,
+        "resource": "hp"
+      },
+      {
+        "id": 238,
+        "name": "萬能繃帶",
+        "actionId": 110,
+        "flags": 3791650816,
+        "basePower": 120,
+        "resource": "hp"
+      },
+      {
+        "id": 239,
+        "name": "綜合維他命",
+        "actionId": 141,
+        "flags": 3758161920,
+        "basePower": 300,
+        "resource": "mp"
+      },
+      {
+        "id": 263,
+        "name": "萬用急救箱",
+        "actionId": 142,
+        "flags": 3792699392,
+        "basePower": 300,
+        "resource": "hp"
+      },
+      {
+        "id": 307,
+        "name": "機能飲料",
+        "actionId": 96,
+        "flags": 3758161920,
+        "basePower": 100,
+        "resource": "mp"
+      },
+      {
+        "id": 323,
+        "name": "蘋果",
+        "actionId": 45,
+        "flags": 3792699392,
+        "basePower": 30,
+        "resource": "hp"
+      },
+      {
+        "id": 324,
+        "name": "香蕉",
+        "actionId": 21,
+        "flags": 3791650816,
+        "basePower": 30,
+        "resource": "hp"
+      },
+      {
+        "id": 325,
+        "name": "蛋糕",
+        "actionId": 42,
+        "flags": 3792699392,
+        "basePower": 100,
+        "resource": "hp"
+      },
+      {
+        "id": 326,
+        "name": "芭樂",
+        "actionId": 28,
+        "flags": 3791650816,
+        "basePower": 60,
+        "resource": "hp"
+      },
+      {
+        "id": 327,
+        "name": "葡萄",
+        "actionId": 44,
+        "flags": 3791650816,
+        "basePower": 150,
+        "resource": "hp"
+      },
+      {
+        "id": 328,
+        "name": "麵包",
+        "actionId": 43,
+        "flags": 3758161920,
+        "basePower": 100,
+        "resource": "mp"
+      },
+      {
+        "id": 329,
+        "name": "餅乾",
+        "actionId": 34,
+        "flags": 3758161920,
+        "basePower": 50,
+        "resource": "mp"
+      },
+      {
+        "id": 331,
+        "name": "繃帶",
+        "actionId": 21,
+        "flags": 3791650816,
+        "basePower": 30,
+        "resource": "hp"
+      },
+      {
+        "id": 332,
+        "name": "雞蛋",
+        "actionId": 22,
+        "flags": 3758161920,
+        "basePower": 20,
+        "resource": "mp"
+      },
+      {
+        "id": 334,
+        "name": "維他命",
+        "actionId": 34,
+        "flags": 3758161920,
+        "basePower": 50,
+        "resource": "mp"
+      },
+      {
+        "id": 341,
+        "name": "營養劑",
+        "actionId": 43,
+        "flags": 3758161920,
+        "basePower": 100,
+        "resource": "mp"
+      },
+      {
+        "id": 342,
+        "name": "止血繃帶",
+        "actionId": 110,
+        "flags": 3791650816,
+        "basePower": 120,
+        "resource": "hp"
+      },
+      {
+        "id": 346,
+        "name": "高效營養素",
+        "actionId": 88,
+        "flags": 3758161920,
+        "basePower": 40,
+        "resource": "mp"
+      },
+      {
+        "id": 347,
+        "name": "消炎繃帶",
+        "actionId": 28,
+        "flags": 3791650816,
+        "basePower": 60,
+        "resource": "hp"
+      },
+      {
+        "id": 351,
+        "name": "急救箱",
+        "actionId": 45,
+        "flags": 3792699392,
+        "basePower": 30,
+        "resource": "hp"
+      },
+      {
+        "id": 353,
+        "name": "體力激素",
+        "actionId": 88,
+        "flags": 3758161920,
+        "basePower": 40,
+        "resource": "mp"
+      },
+      {
+        "id": 355,
+        "name": "回天聖水",
+        "actionId": 45,
+        "flags": 3792699392,
+        "basePower": 30,
+        "resource": "hp"
+      },
+      {
+        "id": 381,
+        "name": "牛奶",
+        "actionId": 45,
+        "flags": 3792699392,
+        "basePower": 30,
+        "resource": "hp"
+      },
+      {
+        "id": 499,
+        "name": "繃帶",
+        "actionId": 21,
+        "flags": 3791650816,
+        "basePower": 30,
+        "resource": "hp"
+      }
+    ],
+    "tutorial": [
+      {
+        "ticks": 600,
+        "input": false,
+        "glyphs": 86
+      },
+      {
+        "ticks": 55555,
+        "input": false,
+        "glyphs": 86
+      }
+    ],
+    "committedReference": 508,
+    "cancelNoRecoveryChange": true,
+    "rejectedNoChange": true,
+    "transactions": [
+      {
+        "id": 331,
+        "slot": 1,
+        "actor": 543,
+        "resource": "hp",
+        "before": 105,
+        "after": 112,
+        "max": 112,
+        "amount": 37,
+        "stockBefore": 99,
+        "stockAfter": 98,
+        "draw": {
+          "cursor": 7900,
+          "word": 2425393182,
+          "divisor": 12,
+          "remainder": 6,
+          "nextCursor": 7904
+        }
+      },
+      {
+        "id": 21,
+        "slot": 4,
+        "actor": 1,
+        "resource": "mp",
+        "before": 45,
+        "after": 72,
+        "max": 72,
+        "amount": 29,
+        "stockBefore": 13,
+        "stockAfter": 12,
+        "draw": {
+          "cursor": 7904,
+          "word": 3776260496,
+          "divisor": 12,
+          "remainder": 8,
+          "nextCursor": 7908
+        }
+      }
+    ],
+    "checkpointSha256": "5e62006660d38472044745955b88fac40419e5bc2cafc618854fc4171c628ba0",
+    "roundtrip": true
+  },
+  "areaRecoveryRegression": {
+    "scope": "Explicit diagnostic stock added to three real natural checkpoints; original HP, MP, levels, flags, scene and random cursor unchanged. Actual group recovery owner and native physical-slot/last-EBP oracle, not natural acquisition or DOS execution.",
+    "singles": 31,
+    "areas": [
+      {
+        "id": 244,
+        "actionId": 27,
+        "flags": 4060086272,
+        "basePower": 40,
+        "resource": "hp",
+        "area": true
+      },
+      {
+        "id": 262,
+        "actionId": 139,
+        "flags": 4060086272,
+        "basePower": 100,
+        "resource": "hp",
+        "area": true
+      }
+    ],
+    "cases": [
+      {
+        "label": "leader-full",
+        "baseSha256": "5288433a99bd7f2f87854fddc4f0cedb9cfbb7ae3915f7c7d9f123b01291f697",
+        "scene": 523,
+        "diagnosticStockAdded": [
+          {
+            "id": 244,
+            "count": 2
+          },
+          {
+            "id": 262,
+            "count": 1
+          }
+        ],
+        "inputSha256": "07aa8aaf09a344889da6971ec6f0242ef155924b225227e08fb863ceddd8d2ee",
+        "transactions": [
+          {
+            "id": 244,
+            "slot": 4,
+            "amount": 47,
+            "stockBefore": 2,
+            "stockAfter": 2,
+            "draw": {
+              "cursor": 7900,
+              "word": 2425393182,
+              "divisor": 12,
+              "remainder": 6,
+              "nextCursor": 7904
+            },
+            "area": {
+              "rows": [
+                {
+                  "slot": 0,
+                  "actorId": 26,
+                  "active": true,
+                  "before": 110,
+                  "max": 110,
+                  "after": 110
+                },
+                {
+                  "slot": 1,
+                  "actorId": 543,
+                  "active": true,
+                  "before": 105,
+                  "max": 112,
+                  "after": 112
+                },
+                {
+                  "slot": 2,
+                  "actorId": 600,
+                  "active": true,
+                  "before": 154,
+                  "max": 154,
+                  "after": 154
+                },
+                {
+                  "slot": 3,
+                  "actorId": 566,
+                  "active": true,
+                  "before": 107,
+                  "max": 110,
+                  "after": 110
+                },
+                {
+                  "slot": 4,
+                  "actorId": 1,
+                  "active": true,
+                  "before": 130,
+                  "max": 130,
+                  "after": 130
+                }
+              ],
+              "stockConsumed": 0,
+              "activeChanged": 2,
+              "dormantChanged": 0
+            }
+          }
+        ],
+        "tutorial": [
+          600,
+          55555
+        ],
+        "cancelNoChange": true,
+        "fullRejected": true,
+        "outputSha256": "f4b480a268d0dcb93bf09b580e1a64e557a92fd085f8ca62260d4482bbbfd222",
+        "roundtrip": true
+      },
+      {
+        "label": "leader-injured",
+        "baseSha256": "4e4b060db5335fdfdc6f80bdb0bff8a356357ac5200672510145b4d154809705",
+        "scene": 275,
+        "diagnosticStockAdded": [
+          {
+            "id": 244,
+            "count": 2
+          },
+          {
+            "id": 262,
+            "count": 1
+          }
+        ],
+        "inputSha256": "3f19c4ad0826f9d6e283fea2ab7083d391135167485f20ecc94f286d75289d23",
+        "transactions": [
+          {
+            "id": 244,
+            "slot": 0,
+            "amount": 41,
+            "stockBefore": 2,
+            "stockAfter": 1,
+            "draw": {
+              "cursor": 7916,
+              "word": 2425393296,
+              "divisor": 9,
+              "remainder": 0,
+              "nextCursor": 7920
+            },
+            "area": {
+              "rows": [
+                {
+                  "slot": 0,
+                  "actorId": 435,
+                  "active": true,
+                  "before": 7,
+                  "max": 80,
+                  "after": 48
+                },
+                {
+                  "slot": 1,
+                  "actorId": 563,
+                  "active": true,
+                  "before": 7,
+                  "max": 65,
+                  "after": 48
+                },
+                {
+                  "slot": 2,
+                  "actorId": 1,
+                  "active": false,
+                  "before": 90,
+                  "max": 90,
+                  "after": 90
+                },
+                {
+                  "slot": 3,
+                  "actorId": 1,
+                  "active": false,
+                  "before": 90,
+                  "max": 90,
+                  "after": 90
+                },
+                {
+                  "slot": 4,
+                  "actorId": 1,
+                  "active": true,
+                  "before": 7,
+                  "max": 90,
+                  "after": 48
+                }
+              ],
+              "stockConsumed": 1,
+              "activeChanged": 3,
+              "dormantChanged": 0
+            }
+          },
+          {
+            "id": 262,
+            "slot": 4,
+            "amount": 108,
+            "stockBefore": 1,
+            "stockAfter": 0,
+            "draw": {
+              "cursor": 7920,
+              "word": 1946614912,
+              "divisor": 9,
+              "remainder": 7,
+              "nextCursor": 7924
+            },
+            "area": {
+              "rows": [
+                {
+                  "slot": 0,
+                  "actorId": 435,
+                  "active": true,
+                  "before": 48,
+                  "max": 80,
+                  "after": 80
+                },
+                {
+                  "slot": 1,
+                  "actorId": 563,
+                  "active": true,
+                  "before": 48,
+                  "max": 65,
+                  "after": 65
+                },
+                {
+                  "slot": 2,
+                  "actorId": 1,
+                  "active": false,
+                  "before": 90,
+                  "max": 90,
+                  "after": 90
+                },
+                {
+                  "slot": 3,
+                  "actorId": 1,
+                  "active": false,
+                  "before": 90,
+                  "max": 90,
+                  "after": 90
+                },
+                {
+                  "slot": 4,
+                  "actorId": 1,
+                  "active": true,
+                  "before": 48,
+                  "max": 90,
+                  "after": 90
+                }
+              ],
+              "stockConsumed": 1,
+              "activeChanged": 3,
+              "dormantChanged": 0
+            }
+          }
+        ],
+        "tutorial": [
+          600,
+          55555
+        ],
+        "cancelNoChange": true,
+        "fullRejected": true,
+        "outputSha256": "722da5f208ac32d383aaef285d3cd6bdc70c73239881c8f7ae3944ba6d97c38d",
+        "roundtrip": true
+      },
+      {
+        "label": "dormant-slot",
+        "baseSha256": "f1373ec03b65d2deee73e0e14ac736181d55ab13e33a90cf5d43e5a14f21ae99",
+        "scene": 156,
+        "diagnosticStockAdded": [
+          {
+            "id": 244,
+            "count": 2
+          },
+          {
+            "id": 262,
+            "count": 1
+          }
+        ],
+        "inputSha256": "bd9ad594adb060108adf4b1d174634cbb30ead0a77616b0498be7d2af794567e",
+        "transactions": [
+          {
+            "id": 262,
+            "slot": 4,
+            "amount": 102,
+            "stockBefore": 1,
+            "stockAfter": 0,
+            "draw": {
+              "cursor": 7764,
+              "word": 3389916671,
+              "divisor": 2,
+              "remainder": 1,
+              "nextCursor": 7768
+            },
+            "area": {
+              "rows": [
+                {
+                  "slot": 0,
+                  "actorId": 552,
+                  "active": true,
+                  "before": 40,
+                  "max": 40,
+                  "after": 40
+                },
+                {
+                  "slot": 1,
+                  "actorId": 559,
+                  "active": true,
+                  "before": 40,
+                  "max": 40,
+                  "after": 40
+                },
+                {
+                  "slot": 2,
+                  "actorId": 435,
+                  "active": true,
+                  "before": 80,
+                  "max": 80,
+                  "after": 80
+                },
+                {
+                  "slot": 3,
+                  "actorId": 1,
+                  "active": false,
+                  "before": 45,
+                  "max": 90,
+                  "after": 90
+                },
+                {
+                  "slot": 4,
+                  "actorId": 1,
+                  "active": true,
+                  "before": 45,
+                  "max": 90,
+                  "after": 90
+                }
+              ],
+              "stockConsumed": 1,
+              "activeChanged": 1,
+              "dormantChanged": 1
+            }
+          }
+        ],
+        "tutorial": [
+          600,
+          55555
+        ],
+        "cancelNoChange": true,
+        "fullRejected": true,
+        "outputSha256": "3032bf154e3accd5f381fd13dda043b551b090bcedabcfc99a8e0a8a43190d5c",
+        "roundtrip": true
+      }
+    ],
+    "learnedSkill135": {
+      "action": 60,
+      "flags": 2986868756,
+      "fieldBit": false
+    }
+  },
+  "evaluations": [
+    {
+      "id": "field-presentation-239",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "bbf27bd5fd37f6ff9a5f4a8af5665935d4bf28117456f8c25dd85e101bbf36c1"
+    },
+    {
+      "id": "field-recovery-232",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "6091e4374d8e329cabf6401afb47a66050f7a61463c89696424527543c4fa81b"
+    },
+    {
+      "id": "field-area-recovery-238",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "0e7870afa03b183ce1c7627588beb8cf9cad5cd418d028b8bf00d808509a835b"
+    },
+    {
+      "id": "browser-presentation-239",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "f3dd20e29b175dd0416dd8ef206417a2b7a44ccd0255268e6d780a5c90d2c08e"
+    },
+    {
+      "id": "browser-recovery-232",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "9301db04becb1668b365537ed13564556b3cdb575283eb94553f3ce65c0648a3"
+    },
+    {
+      "id": "browser-area-recovery-238",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "9fc63f63ed43f2823dd0f58508bc000c1274cd8d273232d06018fe11b6107507"
+    },
+    {
+      "id": "browser-journal-236",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "ea0d43aa121e635cbcf0485fb05078de6db2da550e2f4fb4a65e5b6978840725"
+    },
+    {
+      "id": "browser-system-237",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "6031a40665046e439c099a95429ebb2c29fb2d9542668d78197ab85c894e04c6"
+    },
+    {
+      "id": "browser-party-231",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "3c24bd5203e7c87160eaa32fe61d87aab5a5f9cca93affa4465eedcac3159e5d"
+    },
+    {
+      "id": "browser-pda-229",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "c0cebd113bebc29c696630a38e8e250aacce60d732d1c2b4e22df667138a202a"
+    }
+  ],
+  "coreAssertions": {
+    "passed": 1143,
+    "failed": 0,
+    "mode": "offline node adapter"
+  },
+  "coordinatorTests": 32,
+  "releaseTests": 5,
+  "nativeRegistryTests": 7,
+  "architectureImports": 1300,
+  "architectureViolations": 0,
+  "nativeRegistry": {
+    "dispatch_entries": 185,
+    "distinct_dispatch_entries": 176,
+    "known_native_entries": 401,
+    "matrix_source_refs": 491,
+    "registry_source_refs": 777,
+    "documented_dependencies": 225,
+    "status": {
+      "CHNA": {
+        "partial": 119
+      },
+      "MAPW_LIVE": {
+        "partial": 33
+      },
+      "MAPW_PACKED": {
+        "partial": 33
+      }
+    },
+    "ida_function_count": null,
+    "ida_export_status": "unavailable"
+  },
+  "sourceAnchorRelocations": {
+    "docs/engine/opcode-matrix.json": 8,
+    "docs/engine/function-registry.json": 9
+  },
+  "formalToolchain": {
+    "formal-typecheck": {
+      "exit": 2,
+      "tail": "\n> opentuntown@0.0.0 typecheck\n> tsc --noEmit\n\nerror TS2688: Cannot find type definition file for 'vite/client'.\n  The file is in the program because:\n    Entry point of type library 'vite/client' specified in compilerOptions\n"
+    },
+    "formal-vitest": {
+      "exit": 127,
+      "tail": "\n> opentuntown@0.0.0 test\n> vitest run\n\nsh: 1: vitest: Permission denied\n"
+    },
+    "formal-vite-build": {
+      "exit": 2,
+      "tail": "\n> opentuntown@0.0.0 build\n> tsc --noEmit && vite build\n\nerror TS2688: Cannot find type definition file for 'vite/client'.\n  The file is in the program because:\n    Entry point of type library 'vite/client' specified in compilerOptions\n"
+    }
+  },
+  "coreBuild": true,
+  "standalonePlayerBuild": true,
+  "playerRebuildByteExact": true,
+  "presentationRepeat": {
+    "reportByteExact": true,
+    "checkpointByteExact": true
+  },
+  "historicalNumericCheckpointOutputsByteExact": 4,
+  "testFindings": {
+    "initialTutorialTextOccluded": true,
+    "correctedFinalConfirmationPlacement": true,
+    "finalPdaConcurrentStartupTimeout": true,
+    "isolatedRetrySamePlayerPassed": true,
+    "timeoutRootCauseConfirmed": false
+  },
+  "fullManifestExecuted": false,
+  "formalLockedToolchainPassed": false,
+  "fullFreshReplayExecuted": false,
+  "limitations": [
+    "First-use panels are rendered by existing world-frame presentation owner; not exact DOS PDA background or every legacy shortcut in original help text. Default show is host policy, not a complete native help switch.",
+    "Native recovery post-refresh wait300 is not emulated. Browser PCM scheduling verified, not actual hardware listening or DOS audio differential.",
+    "Area stock witnesses remain explicitly diagnostic, not natural acquisition.",
+    "Map travel, remaining native settings, full battle growth presentation and field casting remain unported.",
+    "Full556, formal locked Vite/Vitest, complete fresh campaign, DOS differential and physical devices not completed."
+  ]
+}

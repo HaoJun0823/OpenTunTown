@@ -1,0 +1,44 @@
+{
+  "batch": 311,
+  "scope": "Static executable bytes and isolated re-encoded checkpoint boundary diagnostics; not a natural route, DOS execution or new engine implementation",
+  "exeSha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+  "fileOffset": 40448,
+  "windows": [
+    {
+      "address": 86816,
+      "end": 86844,
+      "bytes": "c705172300001c03000056a1db5b000050a1df5b000050e82b9c0000"
+    },
+    {
+      "address": 127872,
+      "end": 127912,
+      "bytes": "66ad8b1d1723000066a900807410909090906625ff7f0fb7d8c1e30266ad0fb7c08983f9e70000c3"
+    }
+  ],
+  "selector": {
+    "address": 8983,
+    "value": 796,
+    "slot": 199,
+    "conversationBase": 59385
+  },
+  "genuine": {
+    "sha256": "d1de1f45f82fafacf87ea4d82ddc2242a93d527d6473a25a28ad53c35132d2b1",
+    "regionConversation": 324,
+    "roundtrip": true
+  },
+  "diagnostic": {
+    "rejected": [
+      -1,
+      32768,
+      "324",
+      null
+    ],
+    "accepted": [
+      "absent",
+      0,
+      32767
+    ],
+    "partyAndScratchPreserved": true,
+    "originalUnchanged": true
+  }
+}

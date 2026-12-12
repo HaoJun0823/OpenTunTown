@@ -1,0 +1,32 @@
+{
+  "scope": "Actual local regression and diagnostic tests. Explicit core-only transaction, unchanged default player; no DOS timing verification.",
+  "baselineBatch": 284,
+  "candidateBatch": 285,
+  "tests": {
+    "corePassed": 1259,
+    "coreFailed": 0,
+    "architectureImports": 1356,
+    "architectureViolations": 0,
+    "nativeDispatchEntries": 185,
+    "nativeRegistryEntries": 401,
+    "matrixSourceRefs": 492,
+    "registrySourceRefs": 778,
+    "documentedDependencies": 225,
+    "formalTypecheck": "TS2688 vite/client missing",
+    "formalBuild": "TS2688 vite/client missing",
+    "formalVitest": "not installed"
+  },
+  "postRestoreORC16ReportSha256": "6f9067c01b02b165ec850f3d8f15a2cbce1c9bcf3a27d7fa48385cf148b8c652",
+  "postRestoreORC16BaselineReportSha256": "6f9067c01b02b165ec850f3d8f15a2cbce1c9bcf3a27d7fa48385cf148b8c652",
+  "battleReportSha256": "4752e87f4d1ab1a08d38df7e5d9c123dbcda2868194c7634fb4cf46d16aeeefa",
+  "baselineBattleReportSha256": "4752e87f4d1ab1a08d38df7e5d9c123dbcda2868194c7634fb4cf46d16aeeefa",
+  "checkpointSha256": "44ac6fd407ad1b98d4992a4d013e26c73bd6dfe5fa71c7f45a21011f2edd26ef",
+  "baselineCheckpointSha256": "44ac6fd407ad1b98d4992a4d013e26c73bd6dfe5fa71c7f45a21011f2edd26ef",
+  "playerSha256": "2eba771dd8541db044a95d3c667c1f370c63025bd3ad21a1564f6a08778ab78a",
+  "playerRebuildSha256": "2eba771dd8541db044a95d3c667c1f370c63025bd3ad21a1564f6a08778ab78a",
+  "browserSequenceReportSha256": "d7a92c146eb70055b7e731db5b56e7694c29f81cf83c2c40f688b4f8a6ab66d4",
+  "browserPostRestoreReportSha256": "569e4d27938d694303776f45c1ca1586dc6cf7ff23d9f56d023ee6ef5ee9597e",
+  "transactionReportSha256": "925f75194098e269f9f77d5650810a6c9bbba04e0019222bf083d2239eee4bba",
+  "openingExitCode": 0,
+  "initialTransactionVerifier": "Failed equality check because expected snapshot retained references to the subsequently mutated preview. Deep-copy complete state (excluding SceneWorld class, represented by exported edits/music) fixed the verifier; rerun passed without changing production code."
+}

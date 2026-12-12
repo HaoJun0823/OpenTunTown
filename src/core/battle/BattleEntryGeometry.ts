@@ -153,16 +153,28 @@ export function replayOriginalBattleEntry(grid:TileGrid,actors:readonly EntryGeo
  * consumes FF separately and finally writes the target. Only the
  * unpreserved, explicitly registered numeric actors are included.
  * Defeat uses SM/MA restoration instead of this victory walk. */
-export function replayOriginalEvacuationReturn(grid:TileGrid,entry:BattleEntryGeometry):BattleEvacuationReturn{
+export interface EvacuationReturnSample{
+ phase:'prepared'|'sweep'|'final';sweep:number;
+ actors:{slot:number;id:number;position:number;target:number;direction:number;moves:number;active:boolean;found:boolean}[];
+}
+export function replayOriginalEvacuationReturn(grid:TileGrid,entry:BattleEntryGeometry,observe?:(sample:EvacuationReturnSample)=>void):BattleEvacuationReturn{
   const pool=new EntryPaths(grid,entry.evacuated.map(a=>({slot:a.slot,id:a.id,type:0,flags:0,behavior:1,
     position:a.position,direction:a.direction,pixelX:0,pixelY:0})));
   const found=new Map<number,boolean>();
   for(const r of entry.evacuated)found.set(r.slot,pool.search(pool.find(r.slot),r.from)==='allocated');
   let sweeps=0;
+  const sample=(phase:EvacuationReturnSample['phase'])=>observe?.({phase,sweep:sweeps,actors:entry.evacuated.map(r=>{
+    const a=pool.find(r.slot);
+    return {slot:r.slot,id:r.id,position:phase==='final'?r.from:a.position,target:r.from,direction:a.direction,
+      moves:a.moves,active:!!a.path,found:found.get(r.slot)!};
+  })});
+  sample('prepared');
   if(entry.evacuated.length)do{
     if(++sweeps>501)throw new Error('Original evacuation return sweep budget exceeded');
     for(const r of entry.evacuated)pool.step(pool.find(r.slot));
+    sample('sweep');
   }while(pool.active);
+  sample('final');
   return {sweeps,maxActivePaths:pool.maxActivePaths,actors:entry.evacuated.map(r=>{
     const a=pool.find(r.slot);
     return {slot:a.slot,id:a.id,from:r.position,target:r.from,position:r.from,moves:a.moves,direction:a.direction,

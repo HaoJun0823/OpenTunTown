@@ -1,0 +1,154 @@
+{
+  "scope": "True ORC16 resource numeric diagnostic battles attached to actual host; automatic selection, actual GF requests injected at isolated return callback boundary; no natural audio or browser battle claim.",
+  "gfEvents": [
+    {
+      "sweep": 2,
+      "owner": "return-gf",
+      "slot": 27,
+      "sound": {
+        "kind": "play",
+        "id": 140,
+        "parameter": 1
+      }
+    },
+    {
+      "sweep": 7,
+      "owner": "return-gf",
+      "slot": 27,
+      "sound": {
+        "kind": "play",
+        "id": 138,
+        "parameter": 1
+      }
+    },
+    {
+      "sweep": 7,
+      "owner": "return-gf",
+      "slot": 27,
+      "sound": {
+        "kind": "stop",
+        "id": 140
+      }
+    }
+  ],
+  "rows": [
+    {
+      "route": "direct",
+      "actions": 27,
+      "ticks": 2229,
+      "rng": 5640,
+      "money": 1010,
+      "selection": {
+        "kind": "applied",
+        "scene": 300,
+        "encounter": 16,
+        "returnCandidate": "applied"
+      },
+      "checkpoint": "1d6bd96a252593f1985b82e12e3ee8e68954e6c38e99603e01afb4a89935790f",
+      "audio": [
+        {
+          "kind": "sample-play",
+          "id": 140,
+          "loops": 1
+        },
+        {
+          "kind": "sample-play",
+          "id": 138,
+          "loops": 1
+        },
+        {
+          "kind": "sample-release",
+          "id": 140
+        }
+      ],
+      "playbackFrames": 0,
+      "roundtrip": true,
+      "mouseSamplesPreserved": true
+    },
+    {
+      "route": "reward",
+      "actions": 27,
+      "ticks": 2229,
+      "rng": 5640,
+      "money": 1010,
+      "selection": {
+        "kind": "applied",
+        "scene": 300,
+        "encounter": 16,
+        "returnCandidate": "applied"
+      },
+      "checkpoint": "1d6bd96a252593f1985b82e12e3ee8e68954e6c38e99603e01afb4a89935790f",
+      "audio": [
+        {
+          "kind": "sample-play",
+          "id": 140,
+          "loops": 1
+        },
+        {
+          "kind": "sample-play",
+          "id": 138,
+          "loops": 1
+        },
+        {
+          "kind": "sample-release",
+          "id": 140
+        }
+      ],
+      "playbackFrames": 0,
+      "roundtrip": true,
+      "mouseSamplesPreserved": true
+    },
+    {
+      "route": "playback",
+      "actions": 27,
+      "ticks": 2229,
+      "rng": 5640,
+      "money": 1010,
+      "selection": {
+        "kind": "applied",
+        "scene": 300,
+        "encounter": 16,
+        "returnCandidate": "applied"
+      },
+      "checkpoint": "1d6bd96a252593f1985b82e12e3ee8e68954e6c38e99603e01afb4a89935790f",
+      "audio": [
+        {
+          "kind": "sample-play",
+          "id": 140,
+          "loops": 1
+        },
+        {
+          "kind": "sample-play",
+          "id": 138,
+          "loops": 1
+        },
+        {
+          "kind": "sample-release",
+          "id": 140
+        }
+      ],
+      "playbackFrames": 20,
+      "roundtrip": true,
+      "mouseSamplesPreserved": true
+    },
+    {
+      "route": "late-fault",
+      "actions": 27,
+      "ticks": 2229,
+      "rng": 5624,
+      "money": 1010,
+      "selection": {
+        "kind": "applied",
+        "scene": 300,
+        "encounter": 16,
+        "returnCandidate": "fallback",
+        "returnCandidateReason": "Error: Unsupported original post-restore transaction at tick 20"
+      },
+      "checkpoint": "d46bf05f21f6aa907976e831b86e6d2d7887949963cea174bc6ef8c8ed2bc8df",
+      "audio": [],
+      "playbackFrames": 0,
+      "roundtrip": true,
+      "mouseSamplesPreserved": true
+    }
+  ]
+}

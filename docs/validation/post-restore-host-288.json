@@ -1,0 +1,188 @@
+{
+  "scope": "Real original ORC16 diagnostic battle attached to real OriginalGameSession before resume; both player paths tested through public resumeBattle/advance, diagnostic GF requests/fault injected at callback boundary, no native DOS or natural browser battle claim.",
+  "contracts": [
+    [
+      213445,
+      "b91400000051e8f1b9ffff59e2f7c3"
+    ],
+    [
+      214449,
+      "c6058a89000000"
+    ],
+    [
+      214637,
+      "c705eb5b000002000000"
+    ],
+    [
+      121817,
+      "f6058a89000001909090740990909090ba00000000"
+    ],
+    [
+      195521,
+      "e861000000e87b000000c3"
+    ],
+    [
+      195623,
+      "e8e11efeffe89bffffffe84e22feff"
+    ],
+    [
+      195587,
+      "fecc898339d50000"
+    ],
+    [
+      195600,
+      "8ae0898339d500005153e896d3feff"
+    ]
+  ],
+  "gfEvents": [
+    {
+      "tick": 2,
+      "at": 107224,
+      "opcode": 249,
+      "sound": {
+        "kind": "play",
+        "id": 140,
+        "parameter": 1
+      },
+      "pcmBytes": 10916
+    },
+    {
+      "tick": 7,
+      "at": 107270,
+      "opcode": 249,
+      "sound": {
+        "kind": "play",
+        "id": 138,
+        "parameter": 1
+      },
+      "pcmBytes": 5316
+    },
+    {
+      "tick": 7,
+      "at": 107270,
+      "opcode": 248,
+      "sound": {
+        "kind": "stop",
+        "id": 140
+      },
+      "pcmBytes": 10916
+    }
+  ],
+  "rows": [
+    {
+      "route": "direct",
+      "scene": 300,
+      "encounter": 16,
+      "actions": 27,
+      "money": 1010,
+      "rng": 5624,
+      "camera": 20,
+      "checkpoint": "d46bf05f21f6aa907976e831b86e6d2d7887949963cea174bc6ef8c8ed2bc8df",
+      "rgba": "bba81bad0d5c44d00d57a14a642ea902f322a6ce635f9722ae896720415034a9",
+      "status": "applied",
+      "sweeps": 20,
+      "counts": {
+        "visits": 280,
+        "dispatches": 78,
+        "moves": 114,
+        "draws": 78
+      },
+      "actorCount": 14,
+      "cues": [
+        {
+          "kind": "sample-play",
+          "id": 140,
+          "loops": 1
+        },
+        {
+          "kind": "sample-play",
+          "id": 138,
+          "loops": 1
+        },
+        {
+          "kind": "sample-release",
+          "id": 140
+        }
+      ],
+      "previewReadOnly": true,
+      "exactProjection": true,
+      "replayComparisons": 8
+    },
+    {
+      "route": "reward-art",
+      "scene": 300,
+      "encounter": 16,
+      "actions": 27,
+      "money": 1010,
+      "rng": 5624,
+      "camera": 20,
+      "checkpoint": "d46bf05f21f6aa907976e831b86e6d2d7887949963cea174bc6ef8c8ed2bc8df",
+      "rgba": "bba81bad0d5c44d00d57a14a642ea902f322a6ce635f9722ae896720415034a9",
+      "status": "applied",
+      "sweeps": 20,
+      "counts": {
+        "visits": 280,
+        "dispatches": 78,
+        "moves": 114,
+        "draws": 78
+      },
+      "actorCount": 14,
+      "cues": [
+        {
+          "kind": "sample-play",
+          "id": 140,
+          "loops": 1
+        },
+        {
+          "kind": "sample-play",
+          "id": 138,
+          "loops": 1
+        },
+        {
+          "kind": "sample-release",
+          "id": 140
+        }
+      ],
+      "previewReadOnly": true,
+      "exactProjection": true,
+      "replayComparisons": 8
+    },
+    {
+      "route": "late-fault",
+      "scene": 300,
+      "encounter": 16,
+      "actions": 27,
+      "money": 1010,
+      "rng": 5624,
+      "camera": 0,
+      "checkpoint": "23ac30e709525a47c8eab0f55879d3eafe0f83006abab0e0d5344a9f200e25b5",
+      "rgba": "efe0ef64f902b4eaab8390901d9b70ae4186ed34f8905ba90e7c7c278ba7b854",
+      "status": "fallback",
+      "reason": "Error: Unsupported original post-restore transaction at tick 20",
+      "sweeps": 0,
+      "counts": {
+        "visits": 280,
+        "dispatches": 78,
+        "moves": 114,
+        "draws": 78
+      },
+      "actorCount": 14,
+      "cues": [],
+      "previewReadOnly": true,
+      "exactProjection": true,
+      "replayComparisons": 8
+    },
+    {
+      "route": "legacy",
+      "actions": 27,
+      "money": 1010,
+      "rng": 5624,
+      "camera": 0,
+      "checkpoint": "23ac30e709525a47c8eab0f55879d3eafe0f83006abab0e0d5344a9f200e25b5",
+      "status": "legacy",
+      "sweeps": 0
+    }
+  ],
+  "directAndArtEqual": true,
+  "fallbackAndLegacyEqual": true
+}

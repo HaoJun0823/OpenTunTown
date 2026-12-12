@@ -556,6 +556,54 @@ function stepCourtyard(d){
  return q;
 }
 
+if(process.argv.includes('--courtyard-interaction-225')){
+ // Different legal input sequence from the ordinary acceptance route.
+ // The GF14 hold after region113 is real; do not inject animation.
+ for(const d of [undefined,4,undefined,undefined,undefined,undefined])stepCourtyard(d);
+ const w=b.committedWorld;
+ assert.equal(b.phase,'field');assert(b.fieldInputReady);
+ assert.equal(w.entryId,481);assert.equal(w.leader.offset,5352);
+ assert.equal(w.chnaLead.animation,14);assert.equal(w.chnaLead.cursor.cycleEnd,true);
+ assert.deepEqual(b.completedScripts.at(-1),{scene:481,reference:113,cause:'region'});
+ const before={scene:w.entryId,leader:w.leader.offset,animation:w.chnaLead.animation,frame:b.frameCount,request:b.completedScripts.at(-1),camera:w.chnaCamera};
+ const snapshot=b.exportCheckpoint();
+ if(process.argv.includes('--export-local-checkpoint'))fs.writeFileSync(process.argv[3]+'.checkpoint',snapshot);
+ assert.equal(b.pointerTarget(121,126),undefined);
+ b.interact(121,126);
+ assert.equal(b.phase,'field',b.reason);
+ assert.equal(b.exportCheckpoint(),snapshot,'Click miss must not change the game state');
+ const miss=b.exportCheckpoint();
+ // Exercise keyboard input from the same legal GF14 state.
+ const keyboard=res.restoreCheckpoint(snapshot,true);
+ keyboard.talk();assert.notEqual(keyboard.phase,'stopped',keyboard.reason);
+ const keyboardResult={phase:keyboard.phase,request:keyboard.committedWorld.pendingScript??null};
+ // Select a real visible switch via the existing pointer oracle.
+ let target;
+ const e=w.world.entry(w.entryId),g=res.loadMap(e).grid,f=w.actors[11].pose,
+   anchor=originalFieldMarkerAnchor(g,e.entities.prefixValues[11]),size=res.frame(f.spriteId,f.frameIndex);
+ const left=anchor.pixelX-w.chnaCamera.x*8+f.offsetX,top=anchor.pixelY-w.chnaCamera.y*8+f.offsetY;
+ for(const y of [top+1,top+Math.floor(size.height/2),top+size.height-1])
+   for(const x of [left+1,left+Math.floor(size.width/2),left+size.width-1]){
+     if(x<0||x>=320||y<0||y>=200)continue;
+     const hit=b.pointerTarget(x,y);
+     if(hit?.slot===11){target={x,y,...hit};break;}
+   }
+ assert(target,'Original switch11 must have a real visible rectangle');
+ assert.equal(target.reference,114);
+ b.interact(target.x,target.y);assert.equal(b.phase,'script',b.reason);
+ assert.deepEqual(b.committedWorld.pendingScript,{scene:481,slot:11,reference:114,cause:'interaction'});
+ let events=0;
+ while(b.phase==='script'&&events<300){
+   assert(!['battle','choice'].includes(b.event.kind));b.advance();events++;
+ }
+ assert.equal(b.phase,'field',b.reason);
+ assert.equal(b.completedScripts.at(-1).reference,114);
+ const result={scope:'Natural boot alternate input, reported GF14 empty click and actual original switch contact. Keyboard input tested from exact saved state; no state injection.',
+   before,emptyClick:{x:121,y:126,phase:'field',unchanged:miss===snapshot},keyboard:keyboardResult,
+   switch:{target,events,committed:b.completedScripts.at(-1)},final:{scene:b.committedWorld.entryId,phase:b.phase,frame:b.frameCount}};
+ fs.writeFileSync(process.argv[3],JSON.stringify(result,null,2)+'\n');
+ console.log('COURTYARD-225',JSON.stringify(result));process.exit(0);
+}
 for(const d of [undefined,2,2,2,2,2]){stepCourtyard(d);if(b.phase!=='field')break;}
 function interactSwitch(slot,keyboard=false){
  const w=b.committedWorld,e=w.world.entry(w.entryId),g=res.loadMap(e).grid,r=e.entities.records[slot],f=w.actors[slot].pose;
@@ -1099,13 +1147,49 @@ assert.deepEqual(res.runtime.battleMapOverlays(oracle),naturalCombat.mapActorOve
 const counterfactual=res.runtime.battleMapOverlays(legacyIdle);
 const preRestoreEvidence={sweeps:journal.length,
  overlays:naturalCombat.mapActorOverlays(),frames:naturalCombat.mapPresentationRestores()};
-b.resumeBattle();
+const postRestore289=process.argv.includes('--post-restore-289');
+const postRestore288=postRestore289||process.argv.includes('--post-restore-288');
+b.resumeBattle(false,false,false,postRestore288);
+let postRestoreEvidence,playback289;
 const naturalAfterKinds={};let naturalAfterCount=0;
 while(b.phase==='script'&&naturalAfterCount<400){
  const e=b.event;naturalAfterKinds[e.kind]=(naturalAfterKinds[e.kind]??0)+1;
- assert(!['choice','battle'].includes(e.kind));b.advance();naturalAfterCount++;
+ if(postRestore288&&e.kind==='wait'&&e.resultMapRestored){
+   assert.equal(postRestoreEvidence,undefined);
+   const before=b.displayWorld,projected=res.runtime.projectPostRestoreUpdates(before),final=projected.at(-1).state;
+   postRestoreEvidence={scene:before.entryId,cameraBefore:before.chnaCamera.frame,cameraProjected:final.chnaCamera.frame,
+     rngBefore:before.randomCursor,rngProjected:final.randomCursor,visited:projected.reduce((a,f)=>a+f.summary.visited,0),
+     dispatched:projected.reduce((a,f)=>a+f.summary.dispatched,0),moves:projected.flatMap(f=>f.summary.events).filter(e=>e.kind==='move').length};
+ }
+ assert(!['choice','battle'].includes(e.kind));
+ if(postRestore289&&e.kind==='wait'&&e.resultMapRestored){
+   const priorCues=b.drainAudio();
+   const q=b.beginPostRestorePlayback();assert.equal(q.kind,'playback',q.reason);assert.equal(q.frames.length,20);assert.equal(b.event,e);assert(!b.checkpointAvailable);
+   assert.deepEqual(b.drainAudio().filter(x=>x.kind==='sample-play'||x.kind==='sample-release'),[]);
+   playback289={frames:q.frames.length,distinctRgba:new Set(q.frames.map(f=>hash(f.rgba))).size,cues:q.frames.flatMap(f=>f.cues),priorCues,sameWait:true};
+ }
+ b.advance();naturalAfterCount++;
 }
 assert.equal(b.phase,'field',b.reason);assert.equal(b.frameCount,1529);
+if(postRestore288){
+ assert(postRestoreEvidence);assert.equal(b.postRestoreUpdateResult?.kind,'applied');
+ assert.equal(b.committedScript.money,520);assert.equal(b.committedWorld.randomCursor,164);
+ assert.equal(b.events.filter(e=>e.kind==='post-restore-map-sweep').length,20);
+ assert.deepEqual(b.completedScripts.at(-1),{scene:202,reference:242,cause:'region'});
+ // The new camera/GF state is allowed to change historical display hashes.
+ // Preserve the actual commit evidence before advancing ordinary field input.
+ const world=b.committedWorld;
+ const committed={money:b.committedScript.money,rng:world.randomCursor,camera:world.chnaCamera.frame,point:point(),
+   party:world.chnaParty.count,completed:b.completedScripts.at(-1),sweeps:20};
+ for(const d of [undefined,6,6,4,undefined])action(d);
+ assert(b.checkpointAvailable);const text=b.exportCheckpoint(),loaded=res.restoreCheckpoint(text,resumable);
+ assert.equal(loaded.exportCheckpoint(),text);assert.equal(loaded.committedScript.money,520);
+ const report={scope:'Natural title to ORC1 victory, using the new direct restored-map acknowledgment; not browser/DOS full campaign',actions:naturalCombat.snapshot.actions,
+  frames:nativeJournals.reduce((n,r)=>n+r.frames,0),callbacks:nativeJournals.reduce((n,r)=>n+r.callbacks,0),postRestoreEvidence,committed,
+  result:b.postRestoreUpdateResult,kinds:naturalAfterKinds,checkpointSha256:hash(text),roundtrip:true,...(postRestore289?{playback289}: {})};
+ if(process.argv.includes('--export-local-checkpoint'))fs.writeFileSync(process.argv[3]+'.checkpoint',text);
+ fs.writeFileSync(process.argv[3],JSON.stringify(report,null,2)+'\n');console.log('NATURAL RESTORE 288',JSON.stringify(report));process.exit(0);
+}
 assert.equal(b.committedWorld.leader.offset,24156);
 assert.deepEqual(b.completedScripts.at(-1),{scene:202,reference:242,cause:'region'});
 assert.deepEqual(naturalAfterKinds,{dialogue:3});assert.equal(naturalAfterCount,3);

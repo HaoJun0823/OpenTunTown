@@ -1,0 +1,140 @@
+{
+  "batch": 320,
+  "playerBuild": 314,
+  "exeSha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+  "seed": {
+    "batch": 319,
+    "sha256": "e0be77b3cccc575dcc0dab2c7798e2ee08893e978723d44ef6cc81bd3d491f7f",
+    "scene": 156,
+    "frame": 12154,
+    "frozenHashMatched": true,
+    "coldStartReplayed": false
+  },
+  "natural": {
+    "stages": 8,
+    "checkpoints": 19,
+    "distinctCheckpointHashes": 14,
+    "ordinaryCalls": 2209,
+    "completedScripts": 240,
+    "mapFrameDelta": 1974,
+    "battles": 0,
+    "sceneTransitions": 12,
+    "records": [
+      [
+        127,
+        128
+      ],
+      [
+        129
+      ],
+      [
+        96
+      ]
+    ],
+    "dialogueEvents": 38,
+    "waitEvents": 73,
+    "finalHash": "a344855326399cdb353d843b36cd49c032064a8d9cb12336fff0ac72f4b60344",
+    "independentReplayByteIdentical": true
+  },
+  "fieldAudit": {
+    "exit": 0,
+    "stableObservations": 1974,
+    "stableFollowerBindings": 5922,
+    "followerReceipts": {
+      "0": {
+        "id": 552,
+        "moveReceipts": 1717,
+        "searchReceipts": 121,
+        "found": 111,
+        "notFound": 10
+      },
+      "1": {
+        "id": 559,
+        "moveReceipts": 1718,
+        "searchReceipts": 121,
+        "found": 111,
+        "notFound": 10
+      },
+      "2": {
+        "id": 435,
+        "moveReceipts": 1400,
+        "searchReceipts": 43,
+        "found": 38,
+        "notFound": 5
+      }
+    },
+    "sceneLoadReleasedPaths": 62,
+    "sceneLoadPackedTargets": 65,
+    "checkpointCases": 19,
+    "projectionDiagnostic": {
+      "observation": {
+        "point": {
+          "scene": 421,
+          "p": {
+            "x": 116,
+            "y": 20
+          },
+          "frame": 14128,
+          "phase": "field"
+        },
+        "slot": 6,
+        "cursor": 14,
+        "owners": [],
+        "sha256": "e0b3bcd474739f518b6b5bc88eb5a8aae93110f58356013e541c2acbb98e03e6"
+      },
+      "actualCarrier": {
+        "slot": 6,
+        "cursor": 14,
+        "owners": [
+          "restored-lead"
+        ],
+        "detached": false,
+        "nextByte": 255
+      },
+      "reason": "The original actors-only sampler excludes the separate restored-lead carrier; actual checkpoint includes it. No unowned descriptor at any saved checkpoint."
+    }
+  },
+  "core": {
+    "compileExit": 0,
+    "testExit": 0,
+    "tests": 1321,
+    "pass": 1321
+  },
+  "architecture": {
+    "exit": 0,
+    "imports": 1361,
+    "violations": 0,
+    "typescript": "5.8.3",
+    "temporaryLocalLink": true
+  },
+  "registry": {
+    "exit": 0,
+    "testExit": 0,
+    "tests": 15,
+    "partialDispatch": 185
+  },
+  "coreReload": {
+    "exit": 0,
+    "checkpointCases": 19,
+    "ordinaryFrames": 152
+  },
+  "browser": {
+    "exit": 0,
+    "checkpointCases": 3,
+    "pageErrors": [],
+    "networkRequests": []
+  },
+  "build": {
+    "playerSha256": "3cf767f4dc7cdd36d9e39f337f045a64aee52bd5759b744309b48d82fc9cd960",
+    "twoBuildsMatch314": true,
+    "typecheckExit": 2,
+    "viteBuildExit": 2,
+    "vitestExit": 127
+  },
+  "guards": {
+    "wrongSeedRejected": true,
+    "nonemptyOutputRejected": true,
+    "tamperedCheckpointRejected": true
+  },
+  "limits": "No production runtime change. Field movement receipt counts are observed host journal entries, not an independent native/DOS movement count. Actors-only sampler omits restored-lead carrier; separately verified all saved checkpoints. No school interior, no full cold-start or 604-contract run, no DOS differential."
+}

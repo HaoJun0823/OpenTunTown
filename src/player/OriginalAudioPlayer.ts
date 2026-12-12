@@ -2,7 +2,10 @@ import type {OriginalGameResources} from '../core/scene/OriginalGame.js';
 import {originalMusicPlaylist,type OriginalAudioCue} from '../core/scene/OriginalAudio.js';
 import {projectXmiNotes,type XmiNote} from '../core/resource/XmiArchive.js';
 
-interface SampleVoice{id:number;source:AudioBufferSourceNode;until:number}
+export interface PlayerAudioMix{musicEnabled:boolean;effectsEnabled:boolean;musicVolume:number;effectsVolume:number}
+export const defaultAudioMix=():PlayerAudioMix=>({musicEnabled:true,effectsEnabled:true,musicVolume:100,effectsVolume:100});
+interface SampleVoice{id:number;source:AudioBufferSourceNode;until:number;rate:number;remaining:number;updatedAt:number;loops:number}
+type SampleTrace={kind:string;at:number;channel?:number;id?:number;loops?:number;rate?:number;reason?:string;until?:number|null};
 interface MusicVoice{source:AudioScheduledSourceNode;gain:GainNode;filter?:BiquadFilterNode;pan?:StereoPannerNode}
 interface MusicTrack{notes:XmiNote[];duration:number}
 interface PlayingTrack{track:MusicTrack;id:number;start:number;next:number;repeats:number}
@@ -24,12 +27,48 @@ export class OriginalAudioPlayer{
  private index=0;
  private track?:PlayingTrack;
  private configKey='';
+ private configuredWords=Array<number>(10).fill(0);
+ private musicTrace:{kind:string;at:number;id?:number;words?:number[]}[]=[];
+ private traceMusic(kind:string,id?:number,words?:readonly number[]){
+  this.musicTrace.push({kind,at:this.context?.currentTime??0,...(id===undefined?{}:{id}),...(words?{words:words.slice()}: {})});
+  if(this.musicTrace.length>100)this.musicTrace.shift();
+ }
+ get musicConfiguration(){return this.configuredWords.slice();}
  private paused=false;
  private muted=false;
  private volume=.62;
+ private mix=defaultAudioMix();
  private lastWarning='';
  private readonly warnings:string[]=[];
  private count={musicTracks:0,notes:0,samples:0,stops:0,dropped:0};
+ private sampleRate:1|8=1;
+ private readonly sampleTrace:SampleTrace[]=[];
+ private traceSample(kind:string,extra:Omit<SampleTrace,'kind'|'at'>={}){
+  this.sampleTrace.push({kind,at:this.context?.currentTime??0,...extra});
+  if(this.sampleTrace.length>100)this.sampleTrace.shift();
+ }
+ /** Modern fast-presentation option, not DOS hardware timing.
+  * Only finite samples are accelerated; music and infinite loops
+  * keep their normal speed and explicit release semantics. */
+ setSampleAcceleration(enabled:boolean){
+  const rate=enabled?8:1;
+  if(rate===this.sampleRate)return;
+  this.sampleRate=rate;this.traceSample('rate',{rate});
+  const c=this.context;if(!c)return;
+  this.pruneSamples();
+  for(const [channel,v] of this.channels){
+   if(v.loops===0)continue;
+   const now=c.currentTime;
+   v.remaining=Math.max(0,v.remaining-Math.max(0,now-v.updatedAt)*v.rate);
+   v.updatedAt=Math.max(now,v.updatedAt);v.rate=rate;
+   v.until=v.updatedAt+v.remaining/rate;
+   try{
+    v.source.playbackRate.setValueAtTime(rate,now);
+    if(v.loops>1)v.source.stop(v.until);
+    this.traceSample('retime',{channel,id:v.id,loops:v.loops,rate,until:v.until});
+   }catch(e){this.stopChannel(channel,'retime-failed');this.warn(e);}
+  }
+ }
  private started=false;
  private pendingMusic=false;
  constructor(private readonly change:(text:string,state:string)=>void){}
@@ -53,8 +92,8 @@ export class OriginalAudioPlayer{
   const ctor=window.AudioContext??(window as unknown as {webkitAudioContext?:typeof AudioContext}).webkitAudioContext;
   if(!ctor)throw new Error('浏览器不支持 WebAudio');
   const c=this.context=new ctor(),master=this.master=c.createGain(),limiter=c.createDynamicsCompressor();
-  this.musicGain=c.createGain();this.musicGain.gain.value=.38;
-  this.sampleGain=c.createGain();this.sampleGain.gain.value=.85;
+  this.musicGain=c.createGain();this.musicGain.gain.value=this.mix.musicEnabled?.38*this.mix.musicVolume/100:0;
+  this.sampleGain=c.createGain();this.sampleGain.gain.value=this.mix.effectsEnabled?.85*this.mix.effectsVolume/100:0;
   this.musicGain.connect(master);this.sampleGain.connect(master);
   limiter.threshold.value=-12;limiter.knee.value=20;limiter.ratio.value=6;
   master.gain.value=this.muted?0:this.volume;master.connect(limiter);limiter.connect(c.destination);
@@ -78,6 +117,18 @@ export class OriginalAudioPlayer{
   this.volume=Math.max(0,Math.min(1,volume));
   if(this.master&&this.context)this.master.gain.setTargetAtTime(this.muted?0:this.volume,this.context.currentTime,.025);
  }
+ /** Independent device-side mixer. Master mute remains independent;
+  * scheduled voices and the original release/loop clock are unchanged. */
+ setMix(mix:PlayerAudioMix){
+  if(typeof mix.musicEnabled!=='boolean'||typeof mix.effectsEnabled!=='boolean'||
+    ![mix.musicVolume,mix.effectsVolume].every(n=>Number.isInteger(n)&&n>=0&&n<=100))throw Error('Invalid player audio mix');
+  this.mix={...mix};
+  if(this.context){
+   this.musicGain!.gain.setTargetAtTime(mix.musicEnabled?.38*mix.musicVolume/100:0,this.context.currentTime,.025);
+   this.sampleGain!.gain.setTargetAtTime(mix.effectsEnabled?.85*mix.effectsVolume/100:0,this.context.currentTime,.025);
+  }
+  this.publish();
+ }
  toggleMute(){
   this.muted=!this.muted;this.setVolume(this.volume);
   if(!this.muted)this.unlock();
@@ -96,6 +147,8 @@ export class OriginalAudioPlayer{
   this.stopMusic();
   for(const n of Array.from(this.channels.keys()))this.stopChannel(n);
   this.playlist=[];this.configKey='';this.index=0;
+  this.sampleTrace.length=0;
+  this.configuredWords=Array<number>(10).fill(0);this.musicTrace.length=0;
   this.lastWarning='';this.warnings.length=0;this.count={musicTracks:0,notes:0,samples:0,stops:0,dropped:0};
   this.setPaused(false);
  }
@@ -113,6 +166,7 @@ export class OriginalAudioPlayer{
    // 2CB32 compares the loaded IDs first; identical lists need no
    // restart even when the original repeat words have changed.
    if(key===this.configKey)return;
+   this.configuredWords=words.slice();this.traceMusic('configure',playlist[0]?.id,words);
    this.stopMusic();this.playlist=playlist;this.index=0;this.configKey=key;
    this.pendingMusic=playlist.length>0;this.pump();this.publish();
   }catch(e){this.warn(e);}
@@ -121,13 +175,15 @@ export class OriginalAudioPlayer{
   for(const cue of cues)try{
    switch(cue.kind){
     case 'configure':this.configure(cue.words);break;
-    case 'music-release':this.stopMusic();this.configKey='';this.playlist=[];this.publish();break;
+    case 'music-release':this.stopMusic();this.configKey='';this.playlist=[];this.configuredWords=Array<number>(10).fill(0);this.traceMusic('release');this.publish();break;
     case 'sample-play':this.playSample(cue.id,cue.loops,cue.channel);break;
     case 'sample-release':
-     if(cue.channel!==undefined)this.stopChannel(cue.channel);
+     this.pruneSamples();
+     this.traceSample('release-request',{channel:cue.channel,id:cue.id});
+     if(cue.channel!==undefined)this.stopChannel(cue.channel,'explicit-channel');
      else{
       // 2103C scans from channel0 and releases first matching ID.
-      for(let i=0;i<6;i++)if(this.channels.get(i)?.id===cue.id){this.stopChannel(i);break;}
+      for(let i=0;i<6;i++)if(this.channels.get(i)?.id===cue.id){this.stopChannel(i,'explicit-id');break;}
      }
      break;
    }
@@ -149,32 +205,41 @@ export class OriginalAudioPlayer{
   if(this.samples.size>=32)this.samples.delete(this.samples.keys().next().value!);
   this.samples.set(id,buffer);return buffer;
  }
- private stopChannel(channel:number){
+ private stopChannel(channel:number,reason='reset-or-replace'){
   const v=this.channels.get(channel);if(!v)return;
   this.channels.delete(channel);try{v.source.stop();}catch{/* already ended */}
   v.source.disconnect();this.count.stops++;
+  this.traceSample('stop',{channel,id:v.id,reason});
+ }
+ private pruneSamples(){
+  const now=this.context?.currentTime;if(now===undefined)return;
+  for(const [channel,v] of this.channels)if(v.until<=now)this.stopChannel(channel,'elapsed');
  }
  private playSample(id:number,loops:number,direct?:number){
   if(!Number.isInteger(loops)||loops<0||loops>65535)throw new Error('无效 WAV 循环参数');
-  if(!this.started){this.count.dropped++;return;}
+  if(!this.started){this.count.dropped++;this.traceSample('drop',{id,loops,reason:'not-unlocked'});return;}
   const c=this.ensure();
   if(direct!==undefined&&(!Number.isInteger(direct)||direct<0||direct>=6))throw new Error('原音效通道超出 0–5');
-  for(const [n,v] of this.channels)if(v.until<=c.currentTime)this.stopChannel(n);
+  this.pruneSamples();
   let channel=direct;
   if(channel===undefined){
    for(let i=5;i>=0;i--)if(!this.channels.has(i)){channel=i;break;}
-   if(channel===undefined){this.count.dropped++;return;}
+   if(channel===undefined){this.count.dropped++;this.traceSample('drop',{id,loops,reason:'all-channels-busy'});return;}
   }
   const b=this.pcm(id),source=c.createBufferSource();source.buffer=b;
   this.stopChannel(channel);
-  source.loop=loops!==1;source.connect(this.sampleGain!);
-  const now=c.currentTime+.012,until=loops===0?Infinity:now+b.duration*loops;
-  const voice={id,source,until};
+  const rate=loops===0?1:this.sampleRate;
+  source.loop=loops!==1;source.playbackRate.value=rate;source.connect(this.sampleGain!);
+  const now=c.currentTime+.012,remaining=loops===0?Infinity:b.duration*loops,until=now+remaining/rate;
+  const voice={id,source,until,rate,remaining,updatedAt:now,loops};
   this.channels.set(channel,voice);
-  source.onended=()=>{if(this.channels.get(channel!)===voice){this.channels.delete(channel!);source.disconnect();}};
+  source.onended=()=>{if(this.channels.get(channel!)===voice){
+   this.channels.delete(channel!);source.disconnect();
+   this.traceSample('ended',{channel,id,loops,rate:voice.rate});
+  }};
   source.start(now);
   if(loops>1)source.stop(until);
-  this.count.samples++;
+  this.count.samples++;this.traceSample('play',{channel,id,loops,rate,until:Number.isFinite(until)?until:null});
  }
  private trackData(id:number):MusicTrack{
   const existing=this.tracks.get(id);if(existing)return existing;
@@ -191,7 +256,7 @@ export class OriginalAudioPlayer{
    const p=this.playlist[this.index];
    try{
     this.track={track:this.trackData(p.id),id:p.id,start,next:0,repeats:Math.max(1,p.repeats)};
-    this.pendingMusic=false;this.count.musicTracks++;this.publish();return;
+    this.pendingMusic=false;this.count.musicTracks++;this.traceMusic('start',p.id);this.publish();return;
    }catch(e){this.warn(e);this.index++;}
   }
   this.track=undefined;this.pendingMusic=false;this.publish();
@@ -252,6 +317,7 @@ export class OriginalAudioPlayer{
   * host render callbacks, and freezes with the pause button. */
  pump(){
   try{
+   this.pruneSamples();
    const c=this.context;if(!c||c.state!=='running'||this.paused||!this.resources)return;
    if(this.pendingMusic&&!this.track)this.startTrack(c.currentTime+.045);
    const p=this.track;if(!p)return;
@@ -267,9 +333,10 @@ export class OriginalAudioPlayer{
   }catch(e){this.stopMusic();this.warn(e);}
  }
  snapshot(){
-  return {state:this.context?.state??'not-started',muted:this.muted,paused:this.paused,volume:this.volume,
+  return {state:this.context?.state??'not-started',muted:this.muted,paused:this.paused,volume:this.volume,mix:{...this.mix},
    archive:{wav:this.resources?.waves?.count??0,xmi:this.resources?.music?.count??0},
-   track:this.track?.id,playlist:this.playlist.map(x=>({...x})),channels:[...this.channels].map(([channel,v])=>({channel,id:v.id})),
+   track:this.track?.id,playlist:this.playlist.map(x=>({...x})),channels:[...this.channels].map(([channel,v])=>({channel,id:v.id,loops:v.loops,rate:v.rate,until:Number.isFinite(v.until)?v.until:null})),
+   sampleRate:this.sampleRate,sampleTrace:this.sampleTrace.map(x=>({...x})),musicTrace:this.musicTrace.map(x=>({...x,words:x.words?.slice()})),
    activeVoices:this.voices.size,counters:{...this.count},warnings:this.warnings.slice()};
  }
 }

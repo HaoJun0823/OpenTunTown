@@ -1,0 +1,130 @@
+{
+  "scope": "Actual standalone UI, original ORC16 numeric diagnostic, optional camera/palette-only combat base, real GF1057 requests injected at return boundary. Diagnostic preexisting real sample140 loop. Intentional fast/reduced skip, not natural combat audio or DOS timing.",
+  "build": 298,
+  "titleHash": "164b5c241d6e2358ff9ee04c072636f1994eb91e54ef525bbf93d1b85ec63362",
+  "rows": [
+    {
+      "status": {
+        "kind": "applied",
+        "scene": 300,
+        "encounter": 16,
+        "returnCandidate": "applied"
+      },
+      "camera": 20,
+      "money": 1010,
+      "rng": 5640,
+      "sweeps": 20,
+      "completed": 1,
+      "mode": "fast",
+      "visual": false,
+      "checkpoint": "6e248731fcef73a0793bc6c8c151afc170d5e99c1688aad556b95e01f67451c5",
+      "allOtherCheckpointFieldsEqual": true,
+      "downloadEqual": true,
+      "reloadEqual": true,
+      "trace": {
+        "frames": [],
+        "cues": [
+          {
+            "frame": null,
+            "phase": null,
+            "cues": [
+              {
+                "kind": "sample-play",
+                "id": 140,
+                "loops": 1
+              },
+              {
+                "kind": "sample-play",
+                "id": 138,
+                "loops": 1
+              },
+              {
+                "kind": "sample-release",
+                "id": 140
+              }
+            ],
+            "trace": [
+              {
+                "kind": "play",
+                "at": 8.492698412698413,
+                "channel": 5,
+                "id": 140,
+                "loops": 0,
+                "rate": 1,
+                "until": null
+              },
+              {
+                "kind": "play",
+                "at": 8.661043083900227,
+                "channel": 4,
+                "id": 140,
+                "loops": 1,
+                "rate": 8,
+                "until": 8.796807256235828
+              },
+              {
+                "kind": "play",
+                "at": 8.661043083900227,
+                "channel": 2,
+                "id": 138,
+                "loops": 1,
+                "rate": 8,
+                "until": 8.733315192743765
+              },
+              {
+                "kind": "release-request",
+                "at": 8.661043083900227,
+                "channel": null,
+                "id": 140
+              },
+              {
+                "kind": "stop",
+                "at": 8.661043083900227,
+                "channel": 4,
+                "id": 140,
+                "reason": "explicit-id"
+              }
+            ],
+            "audioState": "running"
+          }
+        ],
+        "captures": 0
+      },
+      "preexistingSample": {
+        "state": "running",
+        "trace": {
+          "kind": "play",
+          "at": 8.492698412698413,
+          "channel": 5,
+          "id": 140,
+          "loops": 0,
+          "rate": 1,
+          "until": null
+        }
+      },
+      "observed": [
+        [
+          null,
+          null,
+          "sample-play",
+          140
+        ],
+        [
+          null,
+          null,
+          "sample-play",
+          138
+        ],
+        [
+          null,
+          null,
+          "sample-release",
+          140
+        ]
+      ]
+    }
+  ],
+  "pageErrors": [],
+  "networkRequests": [],
+  "playerSha256": "4842de1524a4b47a83a88c3ee8fc97296d398e973763f6a53206602d4b6421d7"
+}

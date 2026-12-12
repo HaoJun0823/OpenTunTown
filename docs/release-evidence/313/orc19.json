@@ -1,0 +1,1493 @@
+{
+  "batch": 313,
+  "currentPolicy": 313,
+  "stage": "orc19",
+  "seedSha256": "6b9455bd23890e967e16a0117e207792612723d52b98662923af381029d2605f",
+  "scope": "Continuation of the new-game natural campaign checkpoint, ordinary movement, original contacts and combat inputs; no injected flags, items, position or result.",
+  "phase": "victory19",
+  "traceTail": [],
+  "initial": 9554,
+  "final": {
+    "point": {
+      "scene": 105,
+      "p": {
+        "x": 137,
+        "y": 28
+      },
+      "frame": 9591,
+      "phase": "field"
+    },
+    "flags": [
+      10,
+      40,
+      42,
+      46,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      56,
+      141,
+      142,
+      143,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      156,
+      157,
+      158,
+      159,
+      161,
+      185,
+      189,
+      212,
+      220,
+      229,
+      237,
+      238,
+      242,
+      247,
+      269,
+      299,
+      307,
+      309,
+      310,
+      311,
+      391,
+      504,
+      506,
+      509,
+      510,
+      511,
+      514,
+      516,
+      517,
+      521,
+      524,
+      526,
+      531,
+      534,
+      546,
+      550,
+      699,
+      702,
+      703,
+      713,
+      722,
+      723,
+      747,
+      750,
+      788,
+      821,
+      822,
+      901,
+      979,
+      983,
+      984,
+      985,
+      986,
+      994,
+      1012,
+      1013,
+      1016,
+      1026,
+      1031,
+      1032,
+      1075,
+      1078
+    ],
+    "records": [
+      90
+    ],
+    "variables": [
+      4,
+      8,
+      1,
+      3,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "inventory": [
+      {
+        "id": 331,
+        "count": 40
+      },
+      {
+        "id": 124,
+        "count": 1
+      },
+      {
+        "id": 125,
+        "count": 1
+      }
+    ],
+    "money": 849,
+    "party": [
+      {
+        "id": 435,
+        "hp": 57,
+        "maxHp": 58,
+        "level": 9,
+        "mp": 19,
+        "maxMp": 19,
+        "skills": [
+          11,
+          8,
+          13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 562,
+        "hp": 20,
+        "maxHp": 45,
+        "level": 7,
+        "mp": 12,
+        "maxMp": 12,
+        "skills": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 563,
+        "hp": 24,
+        "maxHp": 50,
+        "level": 8,
+        "mp": 14,
+        "maxMp": 14,
+        "skills": [
+          129,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 1,
+        "hp": 63,
+        "maxHp": 68,
+        "level": 9,
+        "mp": 29,
+        "maxMp": 29,
+        "skills": [
+          9,
+          10,
+          15,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "elapsed": {
+      "hours": 7,
+      "minutes": 18
+    },
+    "regionConversation": 324,
+    "partyCount": 3,
+    "equipment": [
+      155,
+      218,
+      6,
+      6,
+      0
+    ],
+    "calculated": [
+      24,
+      17,
+      26
+    ],
+    "action": 13,
+    "cp": 102
+  },
+  "steps": 41,
+  "completed": 5,
+  "battles": [
+    {
+      "encounter": 19,
+      "outcome": 2,
+      "actions": 89,
+      "ticks": 2570,
+      "reward": {
+        "money": 83,
+        "totalExperience": 66,
+        "experiencePerSurvivor": 13,
+        "creativePoints": 7,
+        "survivors": 5
+      },
+      "skills": [],
+      "finalParty": [
+        {
+          "key": "P0",
+          "entityId": 435,
+          "hp": 57,
+          "maxHp": 58
+        },
+        {
+          "key": "P1",
+          "entityId": 562,
+          "hp": 20,
+          "maxHp": 45
+        },
+        {
+          "key": "P2",
+          "entityId": 1,
+          "hp": 63,
+          "maxHp": 68
+        },
+        {
+          "key": "P3",
+          "entityId": 563,
+          "hp": 24,
+          "maxHp": 50
+        },
+        {
+          "key": "P4",
+          "entityId": 542,
+          "hp": 41,
+          "maxHp": 45
+        }
+      ],
+      "request": {
+        "kind": "battle",
+        "encounterId": 19,
+        "returnScript": 35888,
+        "special": false,
+        "sceneId": 105
+      },
+      "currentRestore": {
+        "result": {
+          "kind": "applied",
+          "scene": 105,
+          "encounter": 19
+        },
+        "waits": 1,
+        "returnInfo": {
+          "evacuatedSlots": [],
+          "hasPreview": false,
+          "stages": 0,
+          "frames": 0,
+          "hasRestoration": false
+        },
+        "sweeps": 20,
+        "rngBefore": 5008,
+        "rngAfter": 5008,
+        "visited": 0,
+        "dispatched": 0,
+        "moves": 0,
+        "draws": 0,
+        "sounds": 0
+      }
+    }
+  ],
+  "scripts": [
+    {
+      "scene": 105,
+      "reference": 1556,
+      "cause": "region"
+    },
+    {
+      "scene": 105,
+      "reference": 1557,
+      "cause": "region"
+    },
+    {
+      "scene": 105,
+      "reference": 1557,
+      "cause": "region"
+    },
+    {
+      "scene": 105,
+      "reference": 1557,
+      "cause": "region"
+    },
+    {
+      "scene": 105,
+      "reference": 129,
+      "cause": "interaction"
+    }
+  ],
+  "resultDraws": [],
+  "zeroPowerWitnesses": [],
+  "checkpoints": [
+    {
+      "label": "victory19",
+      "sha256": "29c7e86985d2e0085d2efc232b3aa71e07f027c4e17cbe06c8acf862832eba3d",
+      "point": {
+        "scene": 105,
+        "p": {
+          "x": 137,
+          "y": 28
+        },
+        "frame": 9591,
+        "phase": "field"
+      },
+      "flags": [
+        10,
+        40,
+        42,
+        46,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        56,
+        141,
+        142,
+        143,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        156,
+        157,
+        158,
+        159,
+        161,
+        185,
+        189,
+        212,
+        220,
+        229,
+        237,
+        238,
+        242,
+        247,
+        269,
+        299,
+        307,
+        309,
+        310,
+        311,
+        391,
+        504,
+        506,
+        509,
+        510,
+        511,
+        514,
+        516,
+        517,
+        521,
+        524,
+        526,
+        531,
+        534,
+        546,
+        550,
+        699,
+        702,
+        703,
+        713,
+        722,
+        723,
+        747,
+        750,
+        788,
+        821,
+        822,
+        901,
+        979,
+        983,
+        984,
+        985,
+        986,
+        994,
+        1012,
+        1013,
+        1016,
+        1026,
+        1031,
+        1032,
+        1075,
+        1078
+      ],
+      "records": [
+        90
+      ],
+      "variables": [
+        4,
+        8,
+        1,
+        3,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inventory": [
+        {
+          "id": 331,
+          "count": 40
+        },
+        {
+          "id": 124,
+          "count": 1
+        },
+        {
+          "id": 125,
+          "count": 1
+        }
+      ],
+      "money": 849,
+      "party": [
+        {
+          "id": 435,
+          "hp": 57,
+          "maxHp": 58,
+          "level": 9,
+          "mp": 19,
+          "maxMp": 19,
+          "skills": [
+            11,
+            8,
+            13,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 562,
+          "hp": 20,
+          "maxHp": 45,
+          "level": 7,
+          "mp": 12,
+          "maxMp": 12,
+          "skills": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 563,
+          "hp": 24,
+          "maxHp": 50,
+          "level": 8,
+          "mp": 14,
+          "maxMp": 14,
+          "skills": [
+            129,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 1,
+          "hp": 63,
+          "maxHp": 68,
+          "level": 9,
+          "mp": 29,
+          "maxMp": 29,
+          "skills": [
+            9,
+            10,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "elapsed": {
+        "hours": 7,
+        "minutes": 18
+      },
+      "regionConversation": 324,
+      "partyCount": 3,
+      "equipment": [
+        155,
+        218,
+        6,
+        6,
+        0
+      ],
+      "calculated": [
+        24,
+        17,
+        26
+      ],
+      "action": 13,
+      "cp": 102
+    }
+  ],
+  "contacts": [],
+  "talks": [
+    {
+      "id": 542,
+      "slot": 36,
+      "x": 42,
+      "y": 75,
+      "before": {
+        "scene": 105,
+        "p": {
+          "x": 155,
+          "y": 35
+        },
+        "frame": 9590,
+        "phase": "field"
+      },
+      "after": {
+        "scene": 105,
+        "p": {
+          "x": 155,
+          "y": 35
+        },
+        "frame": 9590,
+        "phase": "field"
+      },
+      "kinds": {
+        "wait": 107,
+        "dialogue": 7,
+        "battle": 1
+      },
+      "done": [
+        {
+          "scene": 105,
+          "reference": 129,
+          "cause": "interaction"
+        }
+      ]
+    }
+  ],
+  "regionWrites": [],
+  "partyChanges": [],
+  "scriptEvents": {
+    "wait": 107,
+    "dialogue": 7,
+    "battle": 1
+  },
+  "actionEvidence": [
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P0",
+      "target": "E0",
+      "amount": 6,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P2",
+      "target": "E0",
+      "amount": 10,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P3",
+      "target": "E0",
+      "amount": 0,
+      "result": "miss"
+    },
+    {
+      "encounter": 19,
+      "kind": "enemy",
+      "source": "E5",
+      "target": "P4",
+      "amount": 16,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 19,
+      "kind": "enemy",
+      "source": "E1",
+      "target": "P1",
+      "amount": 1,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 19,
+      "kind": "enemy",
+      "source": "E3",
+      "target": "P1",
+      "amount": 1,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P1",
+      "target": "E0",
+      "amount": 7,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "enemy",
+      "source": "E4",
+      "target": "P0",
+      "amount": 15,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 19,
+      "kind": "enemy",
+      "source": "E0",
+      "target": "P1",
+      "amount": 1,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P4",
+      "target": "E0",
+      "amount": 7,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "enemy",
+      "source": "E2",
+      "target": "P3",
+      "amount": 3,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P2",
+      "target": "E0",
+      "amount": 14,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "enemy",
+      "source": "E6",
+      "target": "P0",
+      "amount": 9,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P0",
+      "target": "E1",
+      "amount": 6,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P3",
+      "target": "E1",
+      "amount": 9,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P1",
+      "target": "E1",
+      "amount": 5,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "enemy",
+      "source": "E1",
+      "target": "P3",
+      "amount": 0,
+      "result": "miss",
+      "stock": null
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P4",
+      "target": "E1",
+      "amount": 6,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P2",
+      "target": "E1",
+      "amount": 0,
+      "result": "miss"
+    },
+    {
+      "encounter": 19,
+      "kind": "enemy",
+      "source": "E5",
+      "target": "P1",
+      "amount": 18,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 19,
+      "kind": "enemy",
+      "source": "E3",
+      "target": "P0",
+      "amount": 1,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P0",
+      "target": "E1",
+      "amount": 10,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "enemy",
+      "source": "E4",
+      "target": "P2",
+      "amount": 13,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P3",
+      "target": "E2",
+      "amount": 8,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "enemy",
+      "source": "E2",
+      "target": "P2",
+      "amount": 11,
+      "result": "damage",
+      "stock": {
+        "itemId": 311,
+        "name": "冰水球",
+        "actionId": 25,
+        "before": 1,
+        "after": 0
+      }
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P1",
+      "target": "E2",
+      "amount": 4,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P2",
+      "target": "E2",
+      "amount": 14,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P4",
+      "target": "E2",
+      "amount": 6,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P0",
+      "target": "E2",
+      "amount": 0,
+      "result": "miss"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P3",
+      "target": "E2",
+      "amount": 7,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P1",
+      "target": "E3",
+      "amount": 3,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P2",
+      "target": "E3",
+      "amount": 9,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "enemy",
+      "source": "E6",
+      "target": "P0",
+      "amount": 10,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 19,
+      "kind": "enemy",
+      "source": "E5",
+      "target": "P3",
+      "amount": 16,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 19,
+      "kind": "enemy",
+      "source": "E3",
+      "target": "P4",
+      "amount": 4,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 19,
+      "kind": "enemy",
+      "source": "E4",
+      "target": "P0",
+      "amount": 17,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 19,
+      "kind": "healing-item",
+      "source": "P0",
+      "target": "P0",
+      "beforeHP": 6,
+      "afterHP": 37,
+      "itemUse": {
+        "itemId": 331,
+        "name": "繃帶",
+        "actionId": 21,
+        "before": 46,
+        "after": 45
+      },
+      "amount": 31,
+      "result": "heal",
+      "phase": 11
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P3",
+      "target": "E3",
+      "amount": 0,
+      "result": "miss"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P4",
+      "target": "E3",
+      "amount": 4,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P2",
+      "target": "E3",
+      "amount": 8,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P1",
+      "target": "E3",
+      "amount": 3,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P0",
+      "target": "E3",
+      "amount": 15,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P2",
+      "target": "E5",
+      "amount": 11,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P3",
+      "target": "E5",
+      "amount": 4,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "enemy",
+      "source": "E5",
+      "target": "P0",
+      "amount": 13,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 19,
+      "kind": "healing-item",
+      "source": "P1",
+      "target": "P0",
+      "beforeHP": 24,
+      "afterHP": 57,
+      "itemUse": {
+        "itemId": 331,
+        "name": "繃帶",
+        "actionId": 21,
+        "before": 45,
+        "after": 44
+      },
+      "amount": 33,
+      "result": "heal",
+      "phase": 11
+    },
+    {
+      "encounter": 19,
+      "kind": "enemy",
+      "source": "E4",
+      "target": "P1",
+      "amount": 20,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 19,
+      "kind": "healing-item",
+      "source": "P4",
+      "target": "P1",
+      "beforeHP": 4,
+      "afterHP": 35,
+      "itemUse": {
+        "itemId": 331,
+        "name": "繃帶",
+        "actionId": 21,
+        "before": 44,
+        "after": 43
+      },
+      "amount": 31,
+      "result": "heal",
+      "phase": 11
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P2",
+      "target": "E5",
+      "amount": 9,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "enemy",
+      "source": "E6",
+      "target": "P3",
+      "amount": 7,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P0",
+      "target": "E5",
+      "amount": 6,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P3",
+      "target": "E5",
+      "amount": 3,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P1",
+      "target": "E5",
+      "amount": 1,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P4",
+      "target": "E5",
+      "amount": 1,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P2",
+      "target": "E6",
+      "amount": 9,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P0",
+      "target": "E6",
+      "amount": 0,
+      "result": "miss"
+    },
+    {
+      "encounter": 19,
+      "kind": "enemy",
+      "source": "E4",
+      "target": "P2",
+      "amount": 13,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 19,
+      "kind": "healing-item",
+      "source": "P3",
+      "target": "P2",
+      "beforeHP": 27,
+      "afterHP": 63,
+      "itemUse": {
+        "itemId": 331,
+        "name": "繃帶",
+        "actionId": 21,
+        "before": 43,
+        "after": 42
+      },
+      "amount": 36,
+      "result": "heal",
+      "phase": 11
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P1",
+      "target": "E6",
+      "amount": 5,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P2",
+      "target": "E6",
+      "amount": 10,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P4",
+      "target": "E6",
+      "amount": 1,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P0",
+      "target": "E6",
+      "amount": 5,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P3",
+      "target": "E6",
+      "amount": 2,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P1",
+      "target": "E6",
+      "amount": 2,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "enemy",
+      "source": "E6",
+      "target": "P1",
+      "amount": 12,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P2",
+      "target": "E6",
+      "amount": 11,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "enemy",
+      "source": "E4",
+      "target": "P1",
+      "amount": 17,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 19,
+      "kind": "healing-item",
+      "source": "P0",
+      "target": "P1",
+      "beforeHP": 6,
+      "afterHP": 39,
+      "itemUse": {
+        "itemId": 331,
+        "name": "繃帶",
+        "actionId": 21,
+        "before": 42,
+        "after": 41
+      },
+      "amount": 33,
+      "result": "heal",
+      "phase": 11
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P3",
+      "target": "E4",
+      "amount": 2,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P4",
+      "target": "E4",
+      "amount": 1,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P1",
+      "target": "E4",
+      "amount": 0,
+      "result": "miss"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P2",
+      "target": "E4",
+      "amount": 6,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P0",
+      "target": "E4",
+      "amount": 6,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P3",
+      "target": "E4",
+      "amount": 3,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P2",
+      "target": "E4",
+      "amount": 5,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P1",
+      "target": "E4",
+      "amount": 3,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "enemy",
+      "source": "E4",
+      "target": "P4",
+      "amount": 16,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 19,
+      "kind": "healing-item",
+      "source": "P4",
+      "target": "P4",
+      "beforeHP": 9,
+      "afterHP": 41,
+      "itemUse": {
+        "itemId": 331,
+        "name": "繃帶",
+        "actionId": 21,
+        "before": 41,
+        "after": 40
+      },
+      "amount": 32,
+      "result": "heal",
+      "phase": 11
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P2",
+      "target": "E4",
+      "amount": 8,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P0",
+      "target": "E4",
+      "amount": 1,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P3",
+      "target": "E4",
+      "amount": 1,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P1",
+      "target": "E4",
+      "amount": 2,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P4",
+      "target": "E4",
+      "amount": 0,
+      "result": "miss"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P2",
+      "target": "E4",
+      "amount": 6,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P0",
+      "target": "E4",
+      "amount": 6,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "enemy",
+      "source": "E4",
+      "target": "P1",
+      "amount": 19,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P3",
+      "target": "E4",
+      "amount": 1,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P1",
+      "target": "E4",
+      "amount": 1,
+      "result": "damage"
+    },
+    {
+      "encounter": 19,
+      "kind": "attack",
+      "source": "P2",
+      "target": "E4",
+      "amount": 6,
+      "result": "damage"
+    }
+  ],
+  "restorationBoundaries": [
+    {
+      "encounter": 19,
+      "scene": 105,
+      "checkpointAvailable": false,
+      "returnInfo": {
+        "evacuatedSlots": [],
+        "hasPreview": false,
+        "stages": 0,
+        "frames": 0,
+        "hasRestoration": false
+      }
+    }
+  ]
+}

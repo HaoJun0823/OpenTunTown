@@ -1,0 +1,53 @@
+{
+  "scope": "Local real ordinary-field checkpoint (not the isolated ORC16 post-restore checkpoint); live native path replay and corruption rejection",
+  "checkpointSha256": "44ac6fd407ad1b98d4992a4d013e26c73bd6dfe5fa71c7f45a21011f2edd26ef",
+  "scene": 202,
+  "initialFrame": 1532,
+  "busy": 3,
+  "released": 3,
+  "observations": [
+    {
+      "slot": 1,
+      "cursor": 2,
+      "terminator": 41,
+      "next": {
+        "kind": "move",
+        "directions": [
+          6
+        ],
+        "cursor": 3
+      }
+    },
+    {
+      "slot": 2,
+      "cursor": 10,
+      "terminator": 10,
+      "next": {
+        "kind": "end"
+      }
+    },
+    {
+      "slot": 3,
+      "cursor": 4,
+      "terminator": 40,
+      "next": {
+        "kind": "move",
+        "directions": [
+          6
+        ],
+        "cursor": 5
+      }
+    }
+  ],
+  "corruption": {
+    "slot": 1,
+    "validTerminator": 41,
+    "invalidCursor": 42,
+    "baselineAccepted": true,
+    "candidateRejected": true
+  },
+  "replay": 8,
+  "identicalExports": 8,
+  "unchangedSource": true,
+  "finalPhase": "field"
+}

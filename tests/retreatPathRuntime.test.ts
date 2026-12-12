@@ -1,3 +1,4 @@
+import {replayOriginalBattleRetreat,type OriginalRetreatSample} from '../src/core/battle/RetreatPathRuntime.js';
 import {describe,it,expect} from 'vitest';
 import {stepBattleRetreatPath,sweepBattleRetreat,finishBattleRetreat,replayStraightBattleRetreat,type RetreatActor} from '../src/compat/campaign/save/RetreatPathRuntime.js';
 import {projectNpcOccupancy,projectRestoredEntity} from '../src/core/save/RestoreEntityGeometry.js';
@@ -46,6 +47,20 @@ describe('Original 1D10F / 33D2E battle path loop numeric subset',()=>{
    const g=grid();expect(()=>stepBattleRetreatPath(g,actor({path:{bytes:[6,9,255],cursor:0,poolSlot:0}}))).toThrow();
    expect(()=>sweepBattleRetreat(g,[actor(),actor({slot:1})],0)).toThrow();
    expect(()=>sweepBattleRetreat(g,[actor({slot:1}),actor()],0)).toThrow();
+ });
+ it('observes the same marked-path sweeps without changing the historical result',()=>{
+   const g=grid(),geometry=[{sourceSlot:0,entityId:435,entityType:2,flags:4,positionOffset:off(5,5),direction:6}];
+   const samples:OriginalRetreatSample[]=[];
+   const plain=replayOriginalBattleRetreat(g,geometry,off(8,6));
+   const r=replayOriginalBattleRetreat(g,geometry,off(8,6),s=>samples.push(s));
+   expect(r).toEqual(plain);expect(samples.length).toBe(r.sweeps+2);
+   expect(samples[0].phase).toBe('prepared');expect(samples[0].actors[0].position).toBe(off(5,5));
+   expect(samples.at(-2)?.actors[0].pathActive).toBe(false);
+   expect(samples.at(-1)?.phase).toBe('final');expect(samples.at(-1)?.actors[0].position).toBe(r.actors[0].target);
+   expect(samples.at(-1)?.actors[0].moves).toBe(r.actors[0].moves);
+   expect(geometry[0].positionOffset).toBe(off(5,5));
+   const modified=replayOriginalBattleRetreat(g,geometry,off(8,6),s=>{s.actors[0].position=0;});
+   expect(modified).toEqual(plain);
  });
  it('replays a clean horizontal path with one final release sweep',()=>{
    const g=grid(),r=replayStraightBattleRetreat(g,[{sourceSlot:0,entityId:435,entityType:2,flags:4,positionOffset:off(5,5)}],off(8,6));

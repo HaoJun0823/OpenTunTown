@@ -1,0 +1,95 @@
+{
+  "batch": 313,
+  "playerBuild": 307,
+  "exeSha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+  "seed": {
+    "batch": 312,
+    "sha256": "6b9455bd23890e967e16a0117e207792612723d52b98662923af381029d2605f",
+    "scene": 105,
+    "frame": 9554,
+    "frozenHashMatched": true,
+    "coldStartReplayed": false
+  },
+  "natural": {
+    "stages": 3,
+    "checkpoints": 6,
+    "distinctCheckpointHashes": 5,
+    "ordinaryCalls": 268,
+    "completedScripts": 39,
+    "mapFrameDelta": 231,
+    "actions": 143,
+    "battleTicks": 4308,
+    "victories": [
+      19,
+      34
+    ],
+    "restoreSweeps": 40,
+    "finalHash": "368bd61bb12bdb3d0e33d9f30fb0f9f31e5aa8b3c8ad2fa95df289547eb353fb",
+    "independentReplayByteIdentical": true
+  },
+  "actionAudit": {
+    "playerAttacks": 96,
+    "enemyActions": 40,
+    "healingActions": 7,
+    "healingTotal": 229,
+    "bandagesUsed": 7
+  },
+  "routeCorrection": {
+    "initialExpectedBattleMissing": 34,
+    "scene473ApproachHashMatched": true,
+    "successfulReference": 919,
+    "cause": "proximity",
+    "auditExit": 0
+  },
+  "pathPoolAudit": {
+    "exit": 0,
+    "checkpointCases": 7,
+    "buffersExamined": 126,
+    "busyBuffersExamined": 2,
+    "bytesCompared": 63000,
+    "separateDetachedDiagnostics": true
+  },
+  "coreReload": {
+    "exit": 0,
+    "checkpoints": 6,
+    "ordinaryFrames": 48
+  },
+  "browser": {
+    "exit": 0,
+    "checkpoints": 3,
+    "pageErrors": [],
+    "networkRequests": []
+  },
+  "core": {
+    "compileExit": 0,
+    "testExit": 0,
+    "tests": 1318,
+    "pass": 1318
+  },
+  "architecture": {
+    "exit": 0,
+    "imports": 1361,
+    "violations": 0,
+    "typescript": "5.8.3",
+    "temporaryLocalLink": true
+  },
+  "registry": {
+    "exit": 0,
+    "testExit": 0,
+    "tests": 15,
+    "partialDispatch": 185
+  },
+  "build": {
+    "playerSha256": "20878782c1b8a69244bb0183a379833abd304f8c859ae73d98583e50642ae79f",
+    "twoBuildsMatch312": true,
+    "typecheckExit": 2,
+    "viteBuildExit": 2,
+    "vitestExit": 127
+  },
+  "guards": {
+    "wrongSeedRejected": true,
+    "nonemptyOutputRejected": true,
+    "tamperedCheckpointRejected": true
+  },
+  "limits": "No production runtime change, no new cold start, no full release manifest/DOS differential/full campaign. Three browser checkpoint cases. No performance benchmark or full native path-register lifetime claim."
+}

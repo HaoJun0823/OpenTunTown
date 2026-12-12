@@ -138,11 +138,46 @@ def review(run):
         if not passed(k):continue
         r=results[k]
         artifacts={x.replace("\\","/"):h for x,h in r.get("artifactHashes",{}).items()}
+        c=v.BY_ID[k]
         rel=f"reports/{k}.json"
-        if set(artifacts)!={rel} or not verified_file(run,rel,artifacts.get(rel)):
-            browser_errors.append(k+": report bytes missing or changed");continue
-        status,_,_,_=v.evaluate(v.BY_ID[k],run/rel,run/"logs"/(k+".log"),[])
+        extras=[x.replace("{report}",rel).replace("\\\\","/") for x in c.get("outputs",[])]
+        expected=({rel} if c["report"] else set())|set(extras)
+        if len(artifacts)!=len(r.get("artifactHashes",{})) or set(artifacts)!=expected or any(
+                not verified_file(run,f,artifacts.get(f)) for f in expected):
+            browser_errors.append(k+": declared report/checkpoint bytes missing or changed");continue
+        status,_,_,_=v.evaluate(c,run/rel,run/"logs"/(k+".log"),[run/f for f in extras])
         if status!="PASS":browser_errors.append(k+": report contract no longer passes")
+    # New standalone restore contracts are not part of the historical
+    # cold-start proof. Verify their own generated evidence and dependency
+    # paths independently, including INFO inventory reports.
+    specialty=[c for c in plan if c.get("contractRevision")==301]
+    specialty_errors=[]
+    for c in specialty:
+        k=c["id"];r=results.get(k,{})
+        if r.get("status") not in ("PASS","INFO"):continue
+        rel=f"reports/{k}.json"
+        extras=[x.replace("{report}",rel) for x in c.get("outputs",[])]
+        artifacts={x.replace("\\","/"):h for x,h in r.get("artifactHashes",{}).items()}
+        expected={rel,*extras}
+        if set(artifacts)!=expected or len(artifacts)!=len(r.get("artifactHashes",{})) or any(not verified_file(run,x,artifacts.get(x)) for x in expected):
+            specialty_errors.append(k+": generated artifact inventory/hash differs");continue
+        status,_,_,_=v.evaluate(c,run/rel,run/"logs"/(k+".log"),[run/f for f in extras])
+        if status!=r["status"]:specialty_errors.append(k+": report contract no longer matches")
+        for dep in c["deps"]:
+            if not passed(dep):specialty_errors.append(k+": required dependency not PASS: "+dep)
+        for token in c["cmd"]:
+            match=re.fullmatch(r"\{case:([^}]+)\}(.*)",token)
+            if not match:continue
+            dep,suffix=match.groups()
+            target=run/"reports"/(dep+".json"+suffix)
+            if str(target) not in r.get("command",[]):specialty_errors.append(k+": predecessor argument differs: "+token)
+        if c["rule"]=="browser":
+            player="local/OpenTunTown-engine-player.html"
+            h=results.get("player-build",{}).get("artifactHashes",{}).get(player)
+            # Windows writes backslashes in relative paths.
+            if h is None:h=results.get("player-build",{}).get("artifactHashes",{}).get(player.replace("/","\\"))
+            if not verified_file(run,player,h) or v.read_json(run/rel).get("playerSha256")!=h or str(run/player) not in r.get("command",[]):
+                specialty_errors.append(k+": actual player build input/hash differs")
     unresolved=[{"id":k,"status":results[k]["status"],"message":results[k].get("message","")} for k in ids if results[k]["status"] not in ("PASS","INFO")]
     return {"scope":"Evidence review only. Does not rewrite coordinator results or certify DOS parity.",
             "baselineBatch":v.M["baselineBatch"],"identityErrors":errors,"completeRun":complete,
@@ -150,11 +185,14 @@ def review(run):
             "formalToolchainPassed":complete and not errors and all(passed(k) for k in FORMAL),
             "browserSuitePassed":complete and not errors and not browser_errors and all(passed(k) for k in BROWSERS),
             "browserEvidenceErrors":browser_errors,
+            "restoreSpecialty":{"requiredCases":len(specialty),"recordedCases":sum(c["id"] in results for c in specialty),
+                "passedOrInventory":sum(results.get(c["id"],{}).get("status") in ("PASS","INFO") for c in specialty),
+                "errors":specialty_errors,"verified":bool(specialty and complete and not errors and not specialty_errors and all(results.get(c["id"],{}).get("status")==("INFO" if c["rule"]=="inventory" else "PASS") for c in specialty))},
             "generatedNaturalChain":{"verified":natural_verified,"requiredCases":len(chain),
                 "naturalStages":sum(k.startswith("natural-") and k!=GAP for k in chain),
                 "missingOrNotPass":natural_missing,"errors":natural_errors,"finalCheckpointSha256":final_sha},
             "unresolved":unresolved,
-            "strictFullAcceptance":bool(full and not errors and not browser_errors and natural_verified and
+            "strictFullAcceptance":bool(full and not errors and not browser_errors and not specialty_errors and natural_verified and
                 all(passed(k) for k in FORMAL+BROWSERS) and not unresolved)}
 
 def main():

@@ -1,0 +1,798 @@
+{
+  "batch": 237,
+  "baselineBatch": 236,
+  "baselineArchiveSha256": "c557e686579f545ea4f1b575f81b3600fcf4f65f987176dab2547880b8ddb5b0",
+  "playerSha256": "63c03c7d9bd59757c7e58984c4bffd355123371168d9c32a754bdc7fa4302678",
+  "manifestCases": 552,
+  "scope": "Native system menu art, existing checkpoint save/load/title host adapters, independent audio bus gain controls, native scene area marker. Not complete DOS system or map-travel parity.",
+  "resourceReport": {
+    "scope": "Native scene parameter and 35 original marker anchor pairs; all 1495 scene entries; native MENU2 system icon variants and host projection. No original disk I/O, teleport, or tutorial execution.",
+    "entries": 1495,
+    "anchorCount": 35,
+    "counts": [
+      233,
+      3,
+      40,
+      41,
+      44,
+      2,
+      9,
+      27,
+      19,
+      19,
+      32,
+      175,
+      34,
+      37,
+      47,
+      13,
+      40,
+      14,
+      26,
+      30,
+      3,
+      23,
+      69,
+      68,
+      37,
+      35,
+      32,
+      16,
+      9,
+      40,
+      22,
+      27,
+      198,
+      25,
+      6
+    ],
+    "marker": {
+      "frame": 201,
+      "width": 31,
+      "height": 25
+    },
+    "frames": [
+      {
+        "frame": 25,
+        "width": 71,
+        "height": 58
+      },
+      {
+        "frame": 26,
+        "width": 71,
+        "height": 58
+      },
+      {
+        "frame": 27,
+        "width": 75,
+        "height": 65
+      },
+      {
+        "frame": 28,
+        "width": 75,
+        "height": 65
+      },
+      {
+        "frame": 29,
+        "width": 67,
+        "height": 52
+      },
+      {
+        "frame": 30,
+        "width": 67,
+        "height": 52
+      },
+      {
+        "frame": 31,
+        "width": 67,
+        "height": 52
+      },
+      {
+        "frame": 32,
+        "width": 68,
+        "height": 49
+      },
+      {
+        "frame": 33,
+        "width": 68,
+        "height": 49
+      },
+      {
+        "frame": 34,
+        "width": 68,
+        "height": 49
+      },
+      {
+        "frame": 35,
+        "width": 63,
+        "height": 63
+      },
+      {
+        "frame": 36,
+        "width": 56,
+        "height": 56
+      },
+      {
+        "frame": 37,
+        "width": 68,
+        "height": 49
+      },
+      {
+        "frame": 38,
+        "width": 59,
+        "height": 46
+      },
+      {
+        "frame": 45,
+        "width": 77,
+        "height": 63
+      }
+    ],
+    "plans": [
+      {
+        "effectsEnabled": false,
+        "musicEnabled": false,
+        "frames": [
+          25,
+          31,
+          34,
+          27,
+          35,
+          37
+        ]
+      },
+      {
+        "effectsEnabled": false,
+        "musicEnabled": true,
+        "frames": [
+          25,
+          31,
+          32,
+          27,
+          35,
+          37
+        ]
+      },
+      {
+        "effectsEnabled": true,
+        "musicEnabled": false,
+        "frames": [
+          25,
+          29,
+          34,
+          27,
+          35,
+          37
+        ]
+      },
+      {
+        "effectsEnabled": true,
+        "musicEnabled": true,
+        "frames": [
+          25,
+          29,
+          32,
+          27,
+          35,
+          37
+        ]
+      }
+    ]
+  },
+  "browserReports": {
+    "browser-system-237": {
+      "scope": "Actual original system artwork and player adapters. Real local save download, file chooser load, title return; independent audio mixer and host settings; two native area selectors. No original DOS slot IO or tutorial parity.",
+      "build": 237,
+      "mix": {
+        "musicEnabled": true,
+        "effectsEnabled": false,
+        "musicVolume": 80,
+        "effectsVolume": 90
+      },
+      "clockHud": "hide",
+      "hitDisplayToggle": [
+        "数字",
+        "血条",
+        "数字"
+      ],
+      "nativeCommands": [
+        "load",
+        "effects",
+        "music",
+        "save",
+        "settings",
+        "exit"
+      ],
+      "saveSha256": "92efc15f1d5c305d3996b81c2d2fe05df26e4a7d95cc52ff7381e97b282d6241",
+      "savedPayloadExact": true,
+      "bothCheckpointsExact": true,
+      "realLoad": true,
+      "titleReturn": true,
+      "markerExamples": [
+        {
+          "x": 115,
+          "y": 135,
+          "marker": {
+            "selector": 0,
+            "anchor": {
+              "x": 275,
+              "y": 232
+            },
+            "x": 143,
+            "y": 82
+          }
+        },
+        {
+          "x": 338,
+          "y": 13,
+          "marker": {
+            "selector": 18,
+            "anchor": {
+              "x": 498,
+              "y": 110
+            },
+            "x": 143,
+            "y": 82
+          }
+        }
+      ],
+      "narrowViewport": true,
+      "pageErrors": [],
+      "networkRequests": []
+    },
+    "browser-journal-236": {
+      "scope": "Actual natural record IDs and continuation, original map crop/region selection, drag, edge clamp, narrow viewport, menu switch and two exact unchanged payloads. Not DOS full map UI or travel.",
+      "build": 237,
+      "early": {
+        "ids": [
+          127,
+          128
+        ],
+        "bitmapRows": 2
+      },
+      "later": {
+        "ids": [
+          139,
+          140,
+          141
+        ],
+        "bitmapRows": 3
+      },
+      "map": {
+        "hover": "鬼屋",
+        "selectedRegion": 0,
+        "dragOffset": [
+          134,
+          126
+        ],
+        "edgeOffset": [
+          384,
+          272
+        ],
+        "differentRaster": true
+      },
+      "bothCheckpointsExact": true,
+      "narrowViewport": true,
+      "legacyFallback": true,
+      "pageErrors": [],
+      "networkRequests": []
+    },
+    "browser-equipment-228": {
+      "scope": "Actual original three-party equipment view and exchange from genuine hardware-purchase save, real CHAIN glyphs and cursor, read-only exact checkpoint, keyboard and narrow viewport. Not full DOS menu parity.",
+      "build": 237,
+      "leaderView": {
+        "slot": 4,
+        "equipmentSlot": 0,
+        "page": 0,
+        "pages": 1,
+        "glyphs": 40,
+        "bitmapRows": 8
+      },
+      "companionView": {
+        "slot": 0,
+        "equipmentSlot": 2,
+        "page": 0,
+        "pages": 1,
+        "glyphs": 38,
+        "bitmapRows": 6
+      },
+      "sourceParty": 3,
+      "nativeToolbar": 8,
+      "bitmapLabels": true,
+      "nativeCursor": true,
+      "keyboardFocus": true,
+      "browseSaveUnchanged": true,
+      "exchange": {
+        "slot": 0,
+        "equipmentSlot": 2,
+        "from": 219,
+        "to": 309,
+        "stockBefore": 2,
+        "stockAfter": 1
+      },
+      "narrowViewport": true,
+      "legacyFallback": true,
+      "pageErrors": [],
+      "networkRequests": []
+    },
+    "browser-party-231": {
+      "scope": "Actual natural status and skill browsing, original names and glyphs, three/five active rosters, actual two-page skills and empty list, no field skill use or native tutorial parity.",
+      "build": 237,
+      "lead": {
+        "view": "status",
+        "page": 0,
+        "pages": 1,
+        "rows": 0,
+        "glyphs": 52,
+        "bitmapRows": 5,
+        "party": {
+          "slot": 4,
+          "id": 1,
+          "level": 26,
+          "hp": 130,
+          "maxHp": 130,
+          "mp": 72,
+          "maxMp": 72,
+          "experience": 1111,
+          "remainingExperience": 89,
+          "skillIds": [
+            9,
+            10,
+            15,
+            12,
+            14,
+            17,
+            159,
+            20,
+            16,
+            135,
+            18
+          ]
+        }
+      },
+      "skillPages": [
+        {
+          "view": "skills",
+          "page": 0,
+          "pages": 2,
+          "rows": 7,
+          "glyphs": 26,
+          "bitmapRows": 7,
+          "party": {
+            "slot": 4,
+            "id": 1,
+            "level": 26,
+            "hp": 130,
+            "maxHp": 130,
+            "mp": 72,
+            "maxMp": 72,
+            "experience": 1111,
+            "remainingExperience": 89,
+            "skillIds": [
+              9,
+              10,
+              15,
+              12,
+              14,
+              17,
+              159,
+              20,
+              16,
+              135,
+              18
+            ]
+          }
+        },
+        {
+          "view": "skills",
+          "page": 1,
+          "pages": 2,
+          "rows": 4,
+          "glyphs": 26,
+          "bitmapRows": 4,
+          "party": {
+            "slot": 4,
+            "id": 1,
+            "level": 26,
+            "hp": 130,
+            "maxHp": 130,
+            "mp": 72,
+            "maxMp": 72,
+            "experience": 1111,
+            "remainingExperience": 89,
+            "skillIds": [
+              9,
+              10,
+              15,
+              12,
+              14,
+              17,
+              159,
+              20,
+              16,
+              135,
+              18
+            ]
+          }
+        }
+      ],
+      "sirius": {
+        "view": "status",
+        "page": 0,
+        "pages": 1,
+        "rows": 0,
+        "glyphs": 53,
+        "bitmapRows": 5,
+        "party": {
+          "slot": 0,
+          "id": 600,
+          "level": 30,
+          "hp": 154,
+          "maxHp": 154,
+          "mp": 50,
+          "maxMp": 50,
+          "experience": 1514,
+          "remainingExperience": 136,
+          "skillIds": [
+            295
+          ]
+        }
+      },
+      "emptySkillList": true,
+      "finalRoster": [
+        {
+          "slot": 4,
+          "id": 1,
+          "level": 26,
+          "hp": 130,
+          "maxHp": 130,
+          "mp": 72,
+          "maxMp": 72,
+          "experience": 1195,
+          "remainingExperience": 5,
+          "skillIds": [
+            9,
+            10,
+            15,
+            12,
+            14,
+            17,
+            159,
+            20,
+            135,
+            18
+          ]
+        },
+        {
+          "slot": 0,
+          "id": 26,
+          "level": 21,
+          "hp": 110,
+          "maxHp": 110,
+          "mp": 33,
+          "maxMp": 33,
+          "experience": 562,
+          "remainingExperience": 68,
+          "skillIds": [
+            108,
+            109,
+            110
+          ]
+        },
+        {
+          "slot": 1,
+          "id": 543,
+          "level": 26,
+          "hp": 112,
+          "maxHp": 112,
+          "mp": 50,
+          "maxMp": 50,
+          "experience": 812,
+          "remainingExperience": 28,
+          "skillIds": [
+            197,
+            199,
+            202
+          ]
+        },
+        {
+          "slot": 2,
+          "id": 600,
+          "level": 30,
+          "hp": 154,
+          "maxHp": 154,
+          "mp": 50,
+          "maxMp": 50,
+          "experience": 1532,
+          "remainingExperience": 118,
+          "skillIds": [
+            295
+          ]
+        },
+        {
+          "slot": 3,
+          "id": 566,
+          "level": 24,
+          "hp": 110,
+          "maxHp": 110,
+          "mp": 36,
+          "maxMp": 36,
+          "experience": 819,
+          "remainingExperience": 31,
+          "skillIds": [
+            185
+          ]
+        }
+      ],
+      "bothCheckpointsExact": true,
+      "narrowViewport": true,
+      "legacyFallback": true,
+      "pageErrors": [],
+      "networkRequests": []
+    }
+  },
+  "checkpoint181": {
+    "scope": "Genuine archived stable engine checkpoint, canonical roundtrip and two independent idle ticks; no natural completion claim.",
+    "inputSha256": "f1373ec03b65d2deee73e0e14ac736181d55ab13e33a90cf5d43e5a14f21ae99",
+    "canonicalSha256": "f1373ec03b65d2deee73e0e14ac736181d55ab13e33a90cf5d43e5a14f21ae99",
+    "byteIdentical": true,
+    "roundtrip": true,
+    "tamperRejected": true,
+    "idleDeterministic": true,
+    "initial": {
+      "point": {
+        "scene": 156,
+        "p": {
+          "x": 9,
+          "y": 20
+        },
+        "frame": 11990,
+        "phase": "field"
+      },
+      "records": [
+        127,
+        128
+      ],
+      "money": 2684,
+      "inventory": [
+        {
+          "id": 124,
+          "count": 1
+        },
+        {
+          "id": 155,
+          "count": 1
+        },
+        {
+          "id": 331,
+          "count": 23
+        },
+        {
+          "id": 351,
+          "count": 10
+        }
+      ],
+      "party": [
+        {
+          "id": 552,
+          "hp": 40,
+          "mp": 20,
+          "level": 1
+        },
+        {
+          "id": 559,
+          "hp": 40,
+          "mp": 20,
+          "level": 1
+        },
+        {
+          "id": 435,
+          "hp": 80,
+          "mp": 32,
+          "level": 15
+        },
+        {
+          "id": 1,
+          "hp": 45,
+          "mp": 44,
+          "level": 14
+        }
+      ],
+      "cp": 126,
+      "trace": [],
+      "checkpoint": true
+    },
+    "after": {
+      "point": {
+        "scene": 156,
+        "p": {
+          "x": 9,
+          "y": 20
+        },
+        "frame": 11991,
+        "phase": "field"
+      },
+      "records": [
+        127,
+        128
+      ],
+      "money": 2684,
+      "inventory": [
+        {
+          "id": 124,
+          "count": 1
+        },
+        {
+          "id": 155,
+          "count": 1
+        },
+        {
+          "id": 331,
+          "count": 23
+        },
+        {
+          "id": 351,
+          "count": 10
+        }
+      ],
+      "party": [
+        {
+          "id": 552,
+          "hp": 40,
+          "mp": 20,
+          "level": 1
+        },
+        {
+          "id": 559,
+          "hp": 40,
+          "mp": 20,
+          "level": 1
+        },
+        {
+          "id": 435,
+          "hp": 80,
+          "mp": 32,
+          "level": 15
+        },
+        {
+          "id": 1,
+          "hp": 45,
+          "mp": 44,
+          "level": 14
+        }
+      ],
+      "cp": 126,
+      "trace": [],
+      "checkpoint": true
+    }
+  },
+  "evaluations": [
+    {
+      "id": "system-resources-237",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "b44866847328e30252465c4a2c18becb6b523e3a8e01264683d41abc44472924"
+    },
+    {
+      "id": "browser-system-237",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "0e3127dc59c393ab748ec1fc398f57deea8afcf69f01048988195f9d916a8e7d"
+    },
+    {
+      "id": "browser-journal-236",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "199e0c4583985e2afe2e96076baf5c5fa8ed48bdc3c32914f7ed01963777be50"
+    },
+    {
+      "id": "browser-equipment-228",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "e175b4d121afc72f889f69f418a281dd0048b99702b39348e5093bc5e7bd040a"
+    },
+    {
+      "id": "checkpoint-181",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "roundtrip": true,
+        "byteIdentical": true,
+        "after": {
+          "scene": 156,
+          "p": {
+            "x": 9,
+            "y": 20
+          },
+          "frame": 11991,
+          "phase": "field"
+        }
+      },
+      "issues": [],
+      "reportSha256": "6fbf675103f0c70c6c3104a33e7782ec1442aa3f190d0291b637242ea928bb9b"
+    },
+    {
+      "id": "browser-party-231",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "d52cf23eb6d43befc9a1fd97e27c3e228479a67820434c2113cfc580929fdac7"
+    }
+  ],
+  "coreAssertions": {
+    "passed": 1135,
+    "failed": 0,
+    "mode": "offline node adapter"
+  },
+  "coordinatorTests": 32,
+  "releaseTests": 5,
+  "nativeRegistryTests": 7,
+  "architectureImports": 1299,
+  "architectureViolations": 0,
+  "nativeRegistry": {
+    "dispatch_entries": 185,
+    "distinct_dispatch_entries": 176,
+    "known_native_entries": 401,
+    "matrix_source_refs": 491,
+    "registry_source_refs": 777,
+    "documented_dependencies": 225,
+    "status": {
+      "CHNA": {
+        "partial": 119
+      },
+      "MAPW_LIVE": {
+        "partial": 33
+      },
+      "MAPW_PACKED": {
+        "partial": 33
+      }
+    },
+    "ida_function_count": null,
+    "ida_export_status": "unavailable"
+  },
+  "sourceAnchorRelocations": {
+    "docs/engine/opcode-matrix.json": 0,
+    "docs/engine/function-registry.json": 0
+  },
+  "formalToolchain": {
+    "formal-typecheck": {
+      "exit": 2,
+      "tail": "\n> opentuntown@0.0.0 typecheck\n> tsc --noEmit\n\nerror TS2688: Cannot find type definition file for 'vite/client'.\n  The file is in the program because:\n    Entry point of type library 'vite/client' specified in compilerOptions\n"
+    },
+    "formal-vitest": {
+      "exit": 127,
+      "tail": "\n> opentuntown@0.0.0 test\n> vitest run\n\nsh: 1: vitest: Permission denied\n"
+    },
+    "formal-vite-build": {
+      "exit": 2,
+      "tail": "\n> opentuntown@0.0.0 build\n> tsc --noEmit && vite build\n\nerror TS2688: Cannot find type definition file for 'vite/client'.\n  The file is in the program because:\n    Entry point of type library 'vite/client' specified in compilerOptions\n"
+    }
+  },
+  "coreBuild": true,
+  "standalonePlayerBuild": true,
+  "testCorrection": {
+    "firstSystemBrowserFullPass": false,
+    "failure": "Strict Playwright locator found both system and outer save buttons",
+    "correctedTestOnly": true,
+    "unchangedPlayerSha256": "63c03c7d9bd59757c7e58984c4bffd355123371168d9c32a754bdc7fa4302678",
+    "finalSystemBrowserPass": true
+  },
+  "fullManifestExecuted": false,
+  "formalLockedToolchainPassed": false,
+  "fullFreshReplayExecuted": false,
+  "limitations": [
+    "Native system art and hit cells with host adapters, not original DOS disk IO, complete system animation or first-open tutorials.",
+    "Four original system settings remain unported. Separate device-side audio gains do not reproduce DOS sound hardware; actual audio hardware output not tested.",
+    "Actual marker is original area selector/anchor rather than precise field actor position. Travel/permissions and persistent native map pan not migrated.",
+    "Full552, locked Vite/Vitest, whole campaign replay, DOS differential, physical mobile and all pending PDA semantics not completed."
+  ]
+}

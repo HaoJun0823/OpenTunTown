@@ -1,0 +1,202 @@
+{
+  "batch": 309,
+  "playerBuild": 307,
+  "seedSha256": "b94309034e9d5f5c15c6f76d01a5eaa8821f50f3239b23983575380156d2e372",
+  "stages": [
+    {
+      "stage": "cats",
+      "phase": "cats-complete",
+      "seedSha256": "b94309034e9d5f5c15c6f76d01a5eaa8821f50f3239b23983575380156d2e372",
+      "reportSha256": "b9e1f53a2534aecf8fc6e65c410608c5f6e15c6e62679120756f47a57b291792",
+      "checkpointCount": 4,
+      "steps": 208,
+      "completed": 28,
+      "battles": [
+        {
+          "encounter": 15,
+          "outcome": 2,
+          "ticks": 882,
+          "actions": 17,
+          "currentRestore": {
+            "result": {
+              "kind": "applied",
+              "scene": 300,
+              "encounter": 15,
+              "returnCandidate": "applied"
+            },
+            "waits": 1,
+            "returnInfo": {
+              "evacuatedSlots": [
+                30,
+                31,
+                43,
+                44,
+                64,
+                66,
+                67
+              ],
+              "hasPreview": true,
+              "stages": 30,
+              "frames": 30,
+              "hasRestoration": true
+            },
+            "sweeps": 20,
+            "rngBefore": 5704,
+            "rngAfter": 5712,
+            "visited": 280,
+            "dispatched": 75,
+            "moves": 85,
+            "draws": 72,
+            "sounds": 0
+          }
+        },
+        {
+          "encounter": 16,
+          "outcome": 2,
+          "ticks": 577,
+          "actions": 10,
+          "currentRestore": {
+            "result": {
+              "kind": "applied",
+              "scene": 300,
+              "encounter": 16,
+              "returnCandidate": "applied"
+            },
+            "waits": 1,
+            "returnInfo": {
+              "evacuatedSlots": [
+                39
+              ],
+              "hasPreview": true,
+              "stages": 45,
+              "frames": 45,
+              "hasRestoration": true
+            },
+            "sweeps": 20,
+            "rngBefore": 5916,
+            "rngAfter": 5916,
+            "visited": 280,
+            "dispatched": 77,
+            "moves": 99,
+            "draws": 77,
+            "sounds": 0
+          }
+        },
+        {
+          "encounter": 17,
+          "outcome": 2,
+          "ticks": 926,
+          "actions": 18,
+          "currentRestore": {
+            "result": {
+              "kind": "applied",
+              "scene": 300,
+              "encounter": 17
+            },
+            "waits": 1,
+            "returnInfo": {
+              "evacuatedSlots": [],
+              "hasPreview": false,
+              "stages": 0,
+              "frames": 0,
+              "hasRestoration": false
+            },
+            "sweeps": 20,
+            "rngBefore": 6296,
+            "rngAfter": 6304,
+            "visited": 280,
+            "dispatched": 78,
+            "moves": 111,
+            "draws": 76,
+            "sounds": 0
+          }
+        }
+      ]
+    },
+    {
+      "stage": "west",
+      "phase": "highway-entry",
+      "seedSha256": "fabb5b7276daac493e4c2a93e5f89d929fdf15c77d242280ff4bb8de34b6937d",
+      "reportSha256": "68e90fccb3b6bfa11e4dc1482cbd081ee7a2e9630ac1521aa9939020b38899da",
+      "checkpointCount": 1,
+      "steps": 62,
+      "completed": 28,
+      "battles": []
+    },
+    {
+      "stage": "grass",
+      "phase": "grass-road-complete",
+      "seedSha256": "6d965fcc02203a2f2b2c76b8abc371794e0e1a266ffaee0424a9d1ba1119f557",
+      "reportSha256": "bdd0a368959a579b89ee0adfa4893586b1d82b19745bf3baebd291de9a0a88ed",
+      "checkpointCount": 2,
+      "steps": 36,
+      "completed": 21,
+      "battles": []
+    }
+  ],
+  "checkpoints": [
+    {
+      "stage": "cats/victory15",
+      "filename": "cats.json.victory15.checkpoint",
+      "scene": 300,
+      "frame": 6450,
+      "money": 556,
+      "rng": 5712,
+      "checkpointSha256": "10dbf9b6ced9917dd6b3082b40989e17ea0bdd207ff31c6aff8e278030f41fab"
+    },
+    {
+      "stage": "cats/victory16",
+      "filename": "cats.json.victory16.checkpoint",
+      "scene": 300,
+      "frame": 6536,
+      "money": 566,
+      "rng": 5916,
+      "checkpointSha256": "c7933fd086fa07bd554f1ec095780f040d03a4a6459cf443aaf5e6d49dca9c90"
+    },
+    {
+      "stage": "cats/victory17",
+      "filename": "cats.json.victory17.checkpoint",
+      "scene": 300,
+      "frame": 6599,
+      "money": 581,
+      "rng": 6304,
+      "checkpointSha256": "fabb5b7276daac493e4c2a93e5f89d929fdf15c77d242280ff4bb8de34b6937d"
+    },
+    {
+      "stage": "cats/cats-complete",
+      "filename": "cats.json.cats-complete.checkpoint",
+      "scene": 300,
+      "frame": 6599,
+      "money": 581,
+      "rng": 6304,
+      "checkpointSha256": "fabb5b7276daac493e4c2a93e5f89d929fdf15c77d242280ff4bb8de34b6937d"
+    },
+    {
+      "stage": "west/scene306",
+      "filename": "west.json.scene306.checkpoint",
+      "scene": 306,
+      "frame": 6638,
+      "money": 581,
+      "rng": 6304,
+      "checkpointSha256": "6d965fcc02203a2f2b2c76b8abc371794e0e1a266ffaee0424a9d1ba1119f557"
+    },
+    {
+      "stage": "grass/scene308",
+      "filename": "grass.json.scene308.checkpoint",
+      "scene": 308,
+      "frame": 6639,
+      "money": 581,
+      "rng": 6304,
+      "checkpointSha256": "cccc268c78c7c2ff8e6c6d87ec2167622d629fd305bad1b4ab94f9afe7215569"
+    },
+    {
+      "stage": "grass/scene307",
+      "filename": "grass.json.scene307.checkpoint",
+      "scene": 307,
+      "frame": 6656,
+      "money": 581,
+      "rng": 6312,
+      "checkpointSha256": "8a7713e9e76445b4445798223002afb9dc2278e42ee69ac2023f670307f7d429"
+    }
+  ]
+}

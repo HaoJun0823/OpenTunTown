@@ -1,0 +1,2040 @@
+{
+  "batch": 317,
+  "currentPolicy": 317,
+  "stage": "road521",
+  "seedSha256": "44095e715fc3b107e82930e1c1d449179ead11d47f62e8e27cbceb15ac0ebf95",
+  "scope": "Continuation of the new-game natural campaign checkpoint, ordinary movement, original contacts and combat inputs; no injected flags, items, position or result.",
+  "phase": "scene521-ready",
+  "traceTail": [],
+  "initial": 11511,
+  "final": {
+    "point": {
+      "scene": 521,
+      "p": {
+        "x": 1,
+        "y": 26
+      },
+      "frame": 11684,
+      "phase": "field"
+    },
+    "flags": [
+      10,
+      37,
+      40,
+      42,
+      46,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      56,
+      70,
+      141,
+      142,
+      143,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      156,
+      157,
+      158,
+      159,
+      161,
+      162,
+      185,
+      189,
+      212,
+      220,
+      229,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      247,
+      269,
+      299,
+      307,
+      309,
+      310,
+      311,
+      391,
+      504,
+      506,
+      509,
+      510,
+      511,
+      514,
+      516,
+      517,
+      521,
+      524,
+      526,
+      531,
+      534,
+      546,
+      550,
+      553,
+      557,
+      562,
+      573,
+      574,
+      580,
+      699,
+      702,
+      703,
+      713,
+      722,
+      723,
+      747,
+      750,
+      788,
+      822,
+      901,
+      942,
+      946,
+      978,
+      979,
+      1012,
+      1013,
+      1017,
+      1031,
+      1033,
+      1035,
+      1036,
+      1041,
+      1075,
+      1078
+    ],
+    "records": [
+      94
+    ],
+    "variables": [
+      20,
+      8,
+      1,
+      3,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "inventory": [
+      {
+        "id": 331,
+        "count": 12
+      },
+      {
+        "id": 124,
+        "count": 1
+      },
+      {
+        "id": 155,
+        "count": 1
+      }
+    ],
+    "money": 1953,
+    "party": [
+      {
+        "id": 435,
+        "hp": 54,
+        "maxHp": 72,
+        "level": 13,
+        "mp": 28,
+        "maxMp": 28,
+        "skills": [
+          11,
+          8,
+          13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 562,
+        "hp": 35,
+        "maxHp": 60,
+        "level": 10,
+        "mp": 16,
+        "maxMp": 16,
+        "skills": [
+          148,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 553,
+        "hp": 57,
+        "maxHp": 60,
+        "level": 10,
+        "mp": 16,
+        "maxMp": 16,
+        "skills": [
+          4,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 1,
+        "hp": 85,
+        "maxHp": 85,
+        "level": 13,
+        "mp": 40,
+        "maxMp": 40,
+        "skills": [
+          9,
+          10,
+          15,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "elapsed": {
+      "hours": 12,
+      "minutes": 6
+    },
+    "regionConversation": 324,
+    "partyCount": 3,
+    "equipment": [
+      155,
+      218,
+      6,
+      6,
+      0
+    ],
+    "calculated": [
+      33,
+      22,
+      27
+    ],
+    "action": 13,
+    "cp": 145
+  },
+  "steps": 347,
+  "completed": 176,
+  "battles": [
+    {
+      "encounter": 39,
+      "outcome": 2,
+      "actions": 24,
+      "ticks": 719,
+      "reward": {
+        "money": 82,
+        "totalExperience": 58,
+        "experiencePerSurvivor": 14,
+        "creativePoints": 6,
+        "survivors": 4
+      },
+      "skills": [],
+      "finalParty": [
+        {
+          "key": "P0",
+          "entityId": 435,
+          "hp": 54,
+          "maxHp": 72
+        },
+        {
+          "key": "P1",
+          "entityId": 562,
+          "hp": 35,
+          "maxHp": 60
+        },
+        {
+          "key": "P2",
+          "entityId": 1,
+          "hp": 59,
+          "maxHp": 80
+        },
+        {
+          "key": "P3",
+          "entityId": 553,
+          "hp": 57,
+          "maxHp": 60
+        }
+      ],
+      "request": {
+        "kind": "battle",
+        "encounterId": 39,
+        "returnScript": 3568,
+        "special": false,
+        "sceneId": 154
+      },
+      "currentRestore": {
+        "result": {
+          "kind": "applied",
+          "scene": 154,
+          "encounter": 39
+        },
+        "waits": 1,
+        "returnInfo": {
+          "evacuatedSlots": [],
+          "hasPreview": false,
+          "stages": 0,
+          "frames": 0,
+          "hasRestoration": false
+        },
+        "sweeps": 20,
+        "rngBefore": 7356,
+        "rngAfter": 7356,
+        "visited": 0,
+        "dispatched": 0,
+        "moves": 0,
+        "draws": 0,
+        "sounds": 0
+      }
+    }
+  ],
+  "scripts": [
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 201,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 923,
+      "cause": "proximity"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 1446,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 1445,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 202,
+      "cause": "region"
+    },
+    {
+      "scene": 154,
+      "reference": 1446,
+      "cause": "region"
+    }
+  ],
+  "resultDraws": [],
+  "zeroPowerWitnesses": [],
+  "checkpoints": [
+    {
+      "label": "scene521",
+      "sha256": "ee9f6ca9b151eaf4ac7bb2c9f27dbf717bf5ddf93040e3fbb0d263886d5e010f",
+      "point": {
+        "scene": 521,
+        "p": {
+          "x": 1,
+          "y": 26
+        },
+        "frame": 11684,
+        "phase": "field"
+      },
+      "flags": [
+        10,
+        37,
+        40,
+        42,
+        46,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        56,
+        70,
+        141,
+        142,
+        143,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        156,
+        157,
+        158,
+        159,
+        161,
+        162,
+        185,
+        189,
+        212,
+        220,
+        229,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        247,
+        269,
+        299,
+        307,
+        309,
+        310,
+        311,
+        391,
+        504,
+        506,
+        509,
+        510,
+        511,
+        514,
+        516,
+        517,
+        521,
+        524,
+        526,
+        531,
+        534,
+        546,
+        550,
+        553,
+        557,
+        562,
+        573,
+        574,
+        580,
+        699,
+        702,
+        703,
+        713,
+        722,
+        723,
+        747,
+        750,
+        788,
+        822,
+        901,
+        942,
+        946,
+        978,
+        979,
+        1012,
+        1013,
+        1017,
+        1031,
+        1033,
+        1035,
+        1036,
+        1041,
+        1075,
+        1078
+      ],
+      "records": [
+        94
+      ],
+      "variables": [
+        20,
+        8,
+        1,
+        3,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inventory": [
+        {
+          "id": 331,
+          "count": 12
+        },
+        {
+          "id": 124,
+          "count": 1
+        },
+        {
+          "id": 155,
+          "count": 1
+        }
+      ],
+      "money": 1953,
+      "party": [
+        {
+          "id": 435,
+          "hp": 54,
+          "maxHp": 72,
+          "level": 13,
+          "mp": 28,
+          "maxMp": 28,
+          "skills": [
+            11,
+            8,
+            13,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 562,
+          "hp": 35,
+          "maxHp": 60,
+          "level": 10,
+          "mp": 16,
+          "maxMp": 16,
+          "skills": [
+            148,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 553,
+          "hp": 57,
+          "maxHp": 60,
+          "level": 10,
+          "mp": 16,
+          "maxMp": 16,
+          "skills": [
+            4,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 1,
+          "hp": 85,
+          "maxHp": 85,
+          "level": 13,
+          "mp": 40,
+          "maxMp": 40,
+          "skills": [
+            9,
+            10,
+            15,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "elapsed": {
+        "hours": 12,
+        "minutes": 6
+      },
+      "regionConversation": 324,
+      "partyCount": 3,
+      "equipment": [
+        155,
+        218,
+        6,
+        6,
+        0
+      ],
+      "calculated": [
+        33,
+        22,
+        27
+      ],
+      "action": 13,
+      "cp": 145
+    },
+    {
+      "label": "scene521-ready",
+      "sha256": "ee9f6ca9b151eaf4ac7bb2c9f27dbf717bf5ddf93040e3fbb0d263886d5e010f",
+      "point": {
+        "scene": 521,
+        "p": {
+          "x": 1,
+          "y": 26
+        },
+        "frame": 11684,
+        "phase": "field"
+      },
+      "flags": [
+        10,
+        37,
+        40,
+        42,
+        46,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        56,
+        70,
+        141,
+        142,
+        143,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        156,
+        157,
+        158,
+        159,
+        161,
+        162,
+        185,
+        189,
+        212,
+        220,
+        229,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        247,
+        269,
+        299,
+        307,
+        309,
+        310,
+        311,
+        391,
+        504,
+        506,
+        509,
+        510,
+        511,
+        514,
+        516,
+        517,
+        521,
+        524,
+        526,
+        531,
+        534,
+        546,
+        550,
+        553,
+        557,
+        562,
+        573,
+        574,
+        580,
+        699,
+        702,
+        703,
+        713,
+        722,
+        723,
+        747,
+        750,
+        788,
+        822,
+        901,
+        942,
+        946,
+        978,
+        979,
+        1012,
+        1013,
+        1017,
+        1031,
+        1033,
+        1035,
+        1036,
+        1041,
+        1075,
+        1078
+      ],
+      "records": [
+        94
+      ],
+      "variables": [
+        20,
+        8,
+        1,
+        3,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inventory": [
+        {
+          "id": 331,
+          "count": 12
+        },
+        {
+          "id": 124,
+          "count": 1
+        },
+        {
+          "id": 155,
+          "count": 1
+        }
+      ],
+      "money": 1953,
+      "party": [
+        {
+          "id": 435,
+          "hp": 54,
+          "maxHp": 72,
+          "level": 13,
+          "mp": 28,
+          "maxMp": 28,
+          "skills": [
+            11,
+            8,
+            13,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 562,
+          "hp": 35,
+          "maxHp": 60,
+          "level": 10,
+          "mp": 16,
+          "maxMp": 16,
+          "skills": [
+            148,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 553,
+          "hp": 57,
+          "maxHp": 60,
+          "level": 10,
+          "mp": 16,
+          "maxMp": 16,
+          "skills": [
+            4,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 1,
+          "hp": 85,
+          "maxHp": 85,
+          "level": 13,
+          "mp": 40,
+          "maxMp": 40,
+          "skills": [
+            9,
+            10,
+            15,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "elapsed": {
+        "hours": 12,
+        "minutes": 6
+      },
+      "regionConversation": 324,
+      "partyCount": 3,
+      "equipment": [
+        155,
+        218,
+        6,
+        6,
+        0
+      ],
+      "calculated": [
+        33,
+        22,
+        27
+      ],
+      "action": 13,
+      "cp": 145
+    }
+  ],
+  "contacts": [],
+  "talks": [],
+  "regionWrites": [],
+  "partyChanges": [],
+  "scriptEvents": {
+    "battle": 1,
+    "wait": 1
+  },
+  "actionEvidence": [
+    {
+      "encounter": 39,
+      "kind": "enemy",
+      "source": "E4",
+      "target": "P1",
+      "amount": 5,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 39,
+      "kind": "attack",
+      "source": "P0",
+      "target": "E0",
+      "amount": 19,
+      "result": "damage"
+    },
+    {
+      "encounter": 39,
+      "kind": "attack",
+      "source": "P2",
+      "target": "E0",
+      "amount": 24,
+      "result": "damage"
+    },
+    {
+      "encounter": 39,
+      "kind": "attack",
+      "source": "P1",
+      "target": "E3",
+      "amount": 13,
+      "result": "damage"
+    },
+    {
+      "encounter": 39,
+      "kind": "attack",
+      "source": "P3",
+      "target": "E3",
+      "amount": 22,
+      "result": "damage"
+    },
+    {
+      "encounter": 39,
+      "kind": "enemy",
+      "source": "E2",
+      "target": "P1",
+      "amount": 9,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 39,
+      "kind": "enemy",
+      "source": "E5",
+      "target": "P2",
+      "amount": 5,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 39,
+      "kind": "enemy",
+      "source": "E1",
+      "target": "P1",
+      "amount": 11,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 39,
+      "kind": "attack",
+      "source": "P2",
+      "target": "E1",
+      "amount": 19,
+      "result": "damage"
+    },
+    {
+      "encounter": 39,
+      "kind": "attack",
+      "source": "P3",
+      "target": "E1",
+      "amount": 23,
+      "result": "damage"
+    },
+    {
+      "encounter": 39,
+      "kind": "attack",
+      "source": "P0",
+      "target": "E2",
+      "amount": 0,
+      "result": "miss"
+    },
+    {
+      "encounter": 39,
+      "kind": "attack",
+      "source": "P1",
+      "target": "E2",
+      "amount": 8,
+      "result": "damage"
+    },
+    {
+      "encounter": 39,
+      "kind": "enemy",
+      "source": "E4",
+      "target": "P0",
+      "amount": 8,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 39,
+      "kind": "attack",
+      "source": "P2",
+      "target": "E2",
+      "amount": 25,
+      "result": "damage"
+    },
+    {
+      "encounter": 39,
+      "kind": "attack",
+      "source": "P3",
+      "target": "E2",
+      "amount": 18,
+      "result": "damage"
+    },
+    {
+      "encounter": 39,
+      "kind": "enemy",
+      "source": "E5",
+      "target": "P3",
+      "amount": 3,
+      "result": "damage",
+      "stock": null
+    },
+    {
+      "encounter": 39,
+      "kind": "attack",
+      "source": "P0",
+      "target": "E4",
+      "amount": 0,
+      "result": "miss"
+    },
+    {
+      "encounter": 39,
+      "kind": "attack",
+      "source": "P1",
+      "target": "E4",
+      "amount": 5,
+      "result": "damage"
+    },
+    {
+      "encounter": 39,
+      "kind": "attack",
+      "source": "P2",
+      "target": "E4",
+      "amount": 22,
+      "result": "damage"
+    },
+    {
+      "encounter": 39,
+      "kind": "attack",
+      "source": "P3",
+      "target": "E4",
+      "amount": 22,
+      "result": "damage"
+    },
+    {
+      "encounter": 39,
+      "kind": "attack",
+      "source": "P0",
+      "target": "E4",
+      "amount": 17,
+      "result": "damage"
+    },
+    {
+      "encounter": 39,
+      "kind": "attack",
+      "source": "P1",
+      "target": "E5",
+      "amount": 8,
+      "result": "damage"
+    },
+    {
+      "encounter": 39,
+      "kind": "attack",
+      "source": "P2",
+      "target": "E5",
+      "amount": 0,
+      "result": "miss"
+    },
+    {
+      "encounter": 39,
+      "kind": "attack",
+      "source": "P3",
+      "target": "E5",
+      "amount": 52,
+      "result": "damage"
+    }
+  ],
+  "restorationBoundaries": [
+    {
+      "encounter": 39,
+      "scene": 154,
+      "checkpointAvailable": false,
+      "returnInfo": {
+        "evacuatedSlots": [],
+        "hasPreview": false,
+        "stages": 0,
+        "frames": 0,
+        "hasRestoration": false
+      }
+    }
+  ],
+  "timedEvidence": [],
+  "resultBehaviorEvidence": [],
+  "restoreRosters": [
+    {
+      "encounter": 39,
+      "scene": 154,
+      "checkpointAvailable": false,
+      "count": 3,
+      "rows": [
+        {
+          "slot": 0,
+          "id": 435,
+          "recordId": 435,
+          "behavior": 381,
+          "pc": 0,
+          "pathSlot": null,
+          "target": null,
+          "hp": 54,
+          "level": 13
+        },
+        {
+          "slot": 1,
+          "id": 562,
+          "recordId": 562,
+          "behavior": 372,
+          "pc": 0,
+          "pathSlot": null,
+          "target": null,
+          "hp": 35,
+          "level": 10
+        },
+        {
+          "slot": 2,
+          "id": 553,
+          "recordId": 553,
+          "behavior": 234,
+          "pc": 0,
+          "pathSlot": null,
+          "target": null,
+          "hp": 57,
+          "level": 10
+        },
+        {
+          "slot": 4,
+          "id": 1,
+          "recordId": 0,
+          "behavior": 0,
+          "pc": 0,
+          "pathSlot": null,
+          "target": null,
+          "hp": 85,
+          "level": 13
+        }
+      ]
+    }
+  ],
+  "committedResultEvents": [],
+  "movieEvidence": [],
+  "movieBoundaries": [],
+  "menuOperations": [],
+  "menuRejections": []
+}

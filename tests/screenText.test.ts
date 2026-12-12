@@ -241,3 +241,12 @@ describe('Original indexed 6C panel',()=>{
    expect(()=>paintScreenText(new Uint8ClampedArray(256000),pal,font,[q.layer])).toThrow('indexed framebuffer');
  });
 });
+
+it('clips moving glyph masks to a speech interior without modifying adjacent pixels',()=>{
+ const data=new Uint8Array(34).fill(255);data.set([1,0,0xa4,0x40]);
+ const font=new ChainFont(data),pal=new Uint8Array(768);pal[170*3]=63;
+ const pixels=new Uint8ClampedArray(320*200*4).fill(11),q=projectScreenText({opcode:0x5e,x:7,y:5,dialogue:text(0xa4,0x40)},style);
+ paintScreenText(pixels,pal,font,[q.layer],{x:7,y:9,width:16,height:16});
+ const at=(x:number,y:number)=>Array.from(pixels.slice((y*320+x)*4,(y*320+x)*4+4));
+ expect(at(7,8)).toEqual([11,11,11,11]);expect(at(7,9)).toEqual([255,0,0,255]);expect(at(22,19)).toEqual([255,0,0,255]);expect(at(22,20)).toEqual([11,11,11,11]);expect(at(23,9)).toEqual([11,11,11,11]);
+});

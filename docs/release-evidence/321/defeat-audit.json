@@ -1,0 +1,374 @@
+{
+  "batch": 321,
+  "scope": "Frozen real defeat report, original CHNA commands and disposable ordinary recovery tick audit. No forced outcome or edited HP.",
+  "reportSha256": "9cb622010efb163499d850c18564a2466b82b671779f2b0e303d4785f26fa055",
+  "checkpointSha256": "6f03aab9b2b1d410a095fe1fcf711c08297542ab83e17293417fcd6bdf27e863",
+  "battle": {
+    "encounter": 42,
+    "outcome": 1,
+    "actions": 7,
+    "ticks": 405
+  },
+  "graph": {
+    "scene": 273,
+    "reference": 716,
+    "chapter": 7,
+    "start": 27214,
+    "nodes": 711,
+    "aliasHeader": 90140,
+    "alias": {
+      "chapter": 5,
+      "offset": 56193,
+      "opcode": 21,
+      "operands": [
+        700,
+        32776,
+        8000,
+        0
+      ]
+    },
+    "place": {
+      "chapter": 5,
+      "offset": 56203,
+      "opcode": 21,
+      "operands": [
+        700,
+        65535,
+        8000,
+        8392,
+        0
+      ]
+    },
+    "face": {
+      "chapter": 5,
+      "offset": 56665,
+      "opcode": 85,
+      "operands": [
+        8000,
+        1
+      ]
+    },
+    "retreat": {
+      "chapter": 5,
+      "offset": 57047,
+      "opcode": 71,
+      "operands": []
+    },
+    "restoreCommands": [
+      {
+        "chapter": 5,
+        "offset": 57049,
+        "opcode": 37,
+        "operands": []
+      }
+    ]
+  },
+  "leadBinding": {
+    "sourceSlot": 4,
+    "physicalSlot": 2,
+    "id": 1
+  },
+  "defeatBoundaries": [
+    {
+      "opcode": 71,
+      "encounter": 42,
+      "plan": {
+        "anchor": 8372,
+        "sweeps": 26,
+        "actors": [
+          {
+            "sourceSlot": 0,
+            "entityId": 435,
+            "from": 7404,
+            "target": 7328,
+            "direction": 4,
+            "moves": 19,
+            "found": true,
+            "finalWrite": false
+          },
+          {
+            "sourceSlot": 1,
+            "entityId": 563,
+            "from": 8108,
+            "target": 8024,
+            "direction": 4,
+            "moves": 21,
+            "found": true,
+            "finalWrite": false
+          },
+          {
+            "sourceSlot": 4,
+            "entityId": 1,
+            "from": 8820,
+            "target": 8720,
+            "direction": 4,
+            "moves": 25,
+            "found": true,
+            "finalWrite": false
+          }
+        ]
+      },
+      "money": 2786,
+      "creative": 133,
+      "rng": 8120,
+      "traceLength": 451,
+      "trace": [
+        {
+          "chapter": 5,
+          "offset": 57027,
+          "opcode": 21,
+          "detail": "Original result follower behavior write"
+        },
+        {
+          "chapter": 5,
+          "offset": 57037,
+          "opcode": 21,
+          "detail": "Original result follower behavior write"
+        },
+        {
+          "chapter": 5,
+          "offset": 57047,
+          "opcode": 71,
+          "detail": "Original shared defeat retreat preparation"
+        }
+      ],
+      "checkpointBlocked": true,
+      "duplicateResumeBlocked": true,
+      "frame": 18110
+    },
+    {
+      "opcode": 37,
+      "encounter": 42,
+      "plan": {
+        "anchor": 8372,
+        "sweeps": 26,
+        "actors": [
+          {
+            "sourceSlot": 0,
+            "entityId": 435,
+            "from": 7404,
+            "target": 7328,
+            "direction": 4,
+            "moves": 19,
+            "found": true,
+            "finalWrite": false
+          },
+          {
+            "sourceSlot": 1,
+            "entityId": 563,
+            "from": 8108,
+            "target": 8024,
+            "direction": 4,
+            "moves": 21,
+            "found": true,
+            "finalWrite": false
+          },
+          {
+            "sourceSlot": 4,
+            "entityId": 1,
+            "from": 8820,
+            "target": 8720,
+            "direction": 4,
+            "moves": 25,
+            "found": true,
+            "finalWrite": false
+          }
+        ]
+      },
+      "money": 2786,
+      "creative": 133,
+      "rng": 8120,
+      "traceLength": 451,
+      "trace": [
+        {
+          "chapter": 5,
+          "offset": 57027,
+          "opcode": 21,
+          "detail": "Original result follower behavior write"
+        },
+        {
+          "chapter": 5,
+          "offset": 57037,
+          "opcode": 21,
+          "detail": "Original result follower behavior write"
+        },
+        {
+          "chapter": 5,
+          "offset": 57047,
+          "opcode": 71,
+          "detail": "Original shared defeat retreat preparation"
+        }
+      ],
+      "checkpointBlocked": true,
+      "duplicateResumeBlocked": true,
+      "frame": 18110
+    }
+  ],
+  "committed": {
+    "kind": "battle-result",
+    "encounter": 42,
+    "outcome": 1,
+    "phase": "restored",
+    "actions": 7,
+    "rngCursor": 8120
+  },
+  "resultTypes": [
+    {
+      "kind": "battle-result-type",
+      "slot": 11,
+      "id": 8000,
+      "from": 3,
+      "to": 0
+    },
+    {
+      "kind": "battle-result-type",
+      "slot": 9,
+      "id": 364,
+      "from": 0,
+      "to": 3
+    },
+    {
+      "kind": "battle-result-type",
+      "slot": 11,
+      "id": 8000,
+      "from": 0,
+      "to": 3
+    }
+  ],
+  "draws": 54,
+  "uniqueRgba": 40,
+  "ordinaryRecoveryBranch": {
+    "initial": {
+      "frame": 18178,
+      "worldTime": {
+        "hour": 12,
+        "minute": 29
+      },
+      "party": [
+        {
+          "id": 435,
+          "hp": 0,
+          "maxHp": 80,
+          "mp": 32,
+          "maxMp": 32
+        },
+        {
+          "id": 563,
+          "hp": 0,
+          "maxHp": 65,
+          "mp": 20,
+          "maxMp": 20
+        },
+        {
+          "id": 1,
+          "hp": 0,
+          "maxHp": 90,
+          "mp": 44,
+          "maxMp": 44
+        }
+      ],
+      "money": 2786,
+      "inventory": [
+        {
+          "id": 124,
+          "count": 1
+        },
+        {
+          "id": 155,
+          "count": 1
+        },
+        {
+          "id": 331,
+          "count": 32
+        },
+        {
+          "id": 351,
+          "count": 6
+        }
+      ],
+      "creative": 133
+    },
+    "after": {
+      "frame": 18186,
+      "worldTime": {
+        "hour": 12,
+        "minute": 30
+      },
+      "party": [
+        {
+          "id": 435,
+          "hp": 7,
+          "maxHp": 80,
+          "mp": 32,
+          "maxMp": 32
+        },
+        {
+          "id": 563,
+          "hp": 7,
+          "maxHp": 65,
+          "mp": 20,
+          "maxMp": 20
+        },
+        {
+          "id": 1,
+          "hp": 7,
+          "maxHp": 90,
+          "mp": 44,
+          "maxMp": 44
+        }
+      ],
+      "money": 2786,
+      "inventory": [
+        {
+          "id": 124,
+          "count": 1
+        },
+        {
+          "id": 155,
+          "count": 1
+        },
+        {
+          "id": 331,
+          "count": 32
+        },
+        {
+          "id": 351,
+          "count": 6
+        }
+      ],
+      "creative": 133
+    },
+    "ticks": 8,
+    "events": [
+      {
+        "kind": "clock",
+        "source": "main-frame",
+        "before": {
+          "hour": 12,
+          "minute": 29,
+          "subtick": 17,
+          "elapsedHours": 21,
+          "elapsedMinutes": 9,
+          "elapsedSubtick": 17,
+          "control": 52
+        },
+        "after": {
+          "hour": 12,
+          "minute": 30,
+          "subtick": 0,
+          "elapsedHours": 21,
+          "elapsedMinutes": 16,
+          "elapsedSubtick": 0,
+          "control": 52
+        },
+        "pulse": {
+          "kind": "day-recovery",
+          "hour": 12,
+          "minute": 30,
+          "amount": 7
+        }
+      }
+    ],
+    "canonicalUnchanged": true
+  }
+}

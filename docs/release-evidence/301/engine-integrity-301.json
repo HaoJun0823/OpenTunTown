@@ -1,0 +1,321 @@
+{
+  "scope": "Fresh native table, metadata consistency and original-resource inventory; bounded isolated CHNA probes; historical release dependency inventory. Not a semantic completion percentage or full release pass.",
+  "baselineBatch": 301,
+  "playerBuild": 299,
+  "originalExeSha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+  "nativeRegistry": {
+    "metadata_integrity": {
+      "archived_ida_owner_entries": 394,
+      "archived_ida_distinct_owners": 323,
+      "archived_ida_unresolved_entries": 7,
+      "archived_ida_unresolved_addresses": [
+        "0x2B97E",
+        "0x2BAC8",
+        "0x31370",
+        "0x31878",
+        "0x31887",
+        "0x319B1",
+        "0x31AFE"
+      ],
+      "distinct_documented_relations": 203,
+      "evidence_path_references": 1192,
+      "distinct_evidence_paths": 87,
+      "pending_native_closure_entries": 185,
+      "native_differential_available_entries": 0,
+      "registry_entries_without_implementation_refs": 28,
+      "scope": "Metadata integrity only; archived owners, evidence existence and row counts do not certify native closure."
+    },
+    "dispatch_entries": 185,
+    "distinct_dispatch_entries": 176,
+    "known_native_entries": 401,
+    "matrix_source_refs": 492,
+    "registry_source_refs": 778,
+    "documented_dependencies": 225,
+    "status": {
+      "CHNA": {
+        "partial": 119
+      },
+      "MAPW_LIVE": {
+        "partial": 33
+      },
+      "MAPW_PACKED": {
+        "partial": 33
+      }
+    },
+    "ida_function_count": null,
+    "ida_export_status": "unavailable"
+  },
+  "historicalIdaFunctionCount": 1313,
+  "functionClosures": {
+    "unreviewed-function-closure": 401
+  },
+  "pendingByOwner": {
+    "audio": 8,
+    "battle": 13,
+    "display-media": 34,
+    "economy-party": 10,
+    "entity-lifecycle": 36,
+    "script-vm": 22,
+    "world-scheduler": 62
+  },
+  "documentedGapRows": 78,
+  "matrixRowsWithVerificationLinks": 60,
+  "unregisteredDocumentedAddresses": [
+    {
+      "address": "0x2FCB3",
+      "evidence": "docs/MIGRATION-291.md",
+      "status": "not-in-compact-registry; resolve owner with fresh IDA export"
+    },
+    {
+      "address": "0x341C5",
+      "evidence": "docs/MIGRATION-283.md",
+      "status": "not-in-compact-registry; resolve owner with fresh IDA export"
+    },
+    {
+      "address": "0x34734",
+      "evidence": "docs/MIGRATION-293.md",
+      "status": "not-in-compact-registry; resolve owner with fresh IDA export"
+    }
+  ],
+  "chna": {
+    "scope": "Static branch graph, directory roots use their own scene chapter; explicit MAPA context for references. Dynamic first-choice isolated 10:00/RNG5052 probes without live scene. No full game coverage.",
+    "chapters": 15,
+    "chapterNumbers": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "directorySlots": 25500,
+    "distinctRoots": 1469,
+    "completeRoots": 1469,
+    "decodedAddresses": 58006,
+    "observedDispatcherOpcodes": 115,
+    "nonDispatcherValues": [
+      16448
+    ],
+    "unobservedDispatcherOpcodes": [
+      9,
+      63,
+      64,
+      100
+    ],
+    "referenceContexts": {
+      "distinctContexts": 967,
+      "scannable": 967,
+      "complete": 967
+    },
+    "isolatedProbeResults": {
+      "end": 355,
+      "stopped": 1029,
+      "battle": 85
+    },
+    "isolatedTraceDispatcherOpcodes": 46,
+    "isolatedTraceNonDispatcherValues": [
+      16448
+    ],
+    "isolatedStopReasons": {
+      "Elapsed task clock seed required": 1,
+      "Opcode 0x14 decoded but execution is not implemented": 7,
+      "Opcode 0x2 decoded but execution is not implemented": 2,
+      "Opcode 0x22 decoded but execution is not implemented": 1,
+      "Opcode 0x3 decoded but execution is not implemented": 1,
+      "Opcode 0x38 decoded but execution is not implemented": 8,
+      "Opcode 0x3d decoded but execution is not implemented": 4,
+      "Opcode 0x44 decoded but execution is not implemented": 1,
+      "Opcode 0x45 decoded but execution is not implemented": 1,
+      "Opcode 0x4e decoded but execution is not implemented": 3,
+      "Opcode 0x5a decoded but execution is not implemented": 32,
+      "Opcode 0x62 decoded but execution is not implemented": 9,
+      "Opcode 0x67 decoded but execution is not implemented": 2,
+      "Opcode 0x7 decoded but execution is not implemented": 6,
+      "Opcode 0x8 decoded but execution is not implemented": 4,
+      "Original dialogue mode/timer not migrated outside recruitment preview": 4,
+      "Original dismissal needs shared party service": 2,
+      "Original media state seed required for 0x76": 1,
+      "Original menu panel is decoded but not migrated outside the equipment tutorial": 18,
+      "Original recruitment is not migrated outside the verified preview call": 2,
+      "Scene context required for caption": 4,
+      "Scene context required for opcode 0x1": 114,
+      "Scene context required for opcode 0x15": 256,
+      "Scene context required for opcode 0x1c": 437,
+      "Scene context required for opcode 0x27": 10,
+      "Scene context required for opcode 0x29": 9,
+      "Scene context required for opcode 0x55": 27,
+      "Scene context required for opcode 0xa": 2,
+      "Unsupported opcode 0x12 at chapter 13:0xd934": 1,
+      "Unsupported opcode 0x12 at chapter 13:0xd93c": 1,
+      "Unsupported opcode 0x12 at chapter 16:0x2da5": 2,
+      "Unsupported opcode 0x12 at chapter 1:0x54eb": 1,
+      "Unsupported opcode 0x12 at chapter 1:0xb406": 1,
+      "Unsupported opcode 0x12 at chapter 1:0xb40c": 1,
+      "Unsupported opcode 0x12 at chapter 1:0xb412": 1,
+      "Unsupported opcode 0x12 at chapter 1:0xb418": 1,
+      "Unsupported opcode 0x12 at chapter 1:0xb41e": 1,
+      "Unsupported opcode 0x12 at chapter 1:0xc822": 1,
+      "Unsupported opcode 0x12 at chapter 1:0xc828": 1,
+      "Unsupported opcode 0x12 at chapter 1:0xc82e": 1,
+      "Unsupported opcode 0x12 at chapter 1:0xc834": 1,
+      "Unsupported opcode 0x12 at chapter 1:0xc83a": 1,
+      "Unsupported opcode 0x12 at chapter 1:0xd460": 1,
+      "Unsupported opcode 0x12 at chapter 1:0xd466": 1,
+      "Unsupported opcode 0x12 at chapter 1:0xd46c": 1,
+      "Unsupported opcode 0x12 at chapter 1:0xd472": 1,
+      "Unsupported opcode 0x12 at chapter 1:0xd478": 1,
+      "Unsupported opcode 0x12 at chapter 2:0xd4c": 1,
+      "Unsupported opcode 0x12 at chapter 2:0xd52": 1,
+      "Unsupported opcode 0x12 at chapter 2:0xd58": 1,
+      "Unsupported opcode 0x12 at chapter 2:0xd5e": 1,
+      "Unsupported opcode 0x12 at chapter 2:0xeb0": 1,
+      "Unsupported opcode 0x12 at chapter 2:0xeb6": 1,
+      "Unsupported opcode 0x13 at chapter 12:0xd0ce": 2,
+      "Unsupported opcode 0x13 at chapter 13:0x2d08": 2,
+      "Unsupported opcode 0x13 at chapter 13:0x40ea": 1,
+      "Unsupported opcode 0x13 at chapter 14:0x16ea": 1,
+      "Unsupported opcode 0x13 at chapter 14:0x283e": 1,
+      "Unsupported opcode 0x13 at chapter 15:0xa914": 2,
+      "Unsupported opcode 0x13 at chapter 16:0x2798": 2,
+      "Unsupported opcode 0x13 at chapter 1:0x83fe": 1,
+      "Unsupported opcode 0x13 at chapter 1:0x888e": 1,
+      "Unsupported opcode 0x13 at chapter 1:0x931c": 1,
+      "Unsupported opcode 0x13 at chapter 1:0x97ce": 1,
+      "Unsupported opcode 0x13 at chapter 2:0x9c91": 1,
+      "Unsupported opcode 0x13 at chapter 6:0x6416": 1,
+      "Unsupported opcode 0x1e at chapter 4:0x5ace": 1,
+      "Unsupported opcode 0x1e at chapter 9:0xdf6": 1,
+      "Unsupported opcode 0x2c at chapter 13:0xd397": 1,
+      "Unsupported opcode 0x2c at chapter 1:0x7301": 1,
+      "Unsupported opcode 0x2d at chapter 1:0x711d": 1,
+      "Unsupported opcode 0x2e at chapter 16:0x2ad5": 2,
+      "Unsupported opcode 0x52 at chapter 4:0x1648": 1,
+      "Unsupported opcode 0x52 at chapter 4:0x1734": 1,
+      "Unsupported opcode 0xe at chapter 11:0x395b": 2,
+      "Unsupported opcode 0xe at chapter 12:0xd776": 2,
+      "Unsupported opcode 0xf at chapter 12:0x5d0b": 2,
+      "Unsupported opcode 0xf at chapter 1:0x8052": 1,
+      "Unsupported opcode 0xf at chapter 1:0xd4b0": 1,
+      "Unsupported opcode 0xf at chapter 2:0x10fc": 1
+    }
+  },
+  "mapw": {
+    "scope": "Static decode of both original banks, both branches. No dynamic execution or timing proof; self-modifying opcode18 requires a runtime service.",
+    "headers": 621,
+    "referenced": {
+      "ids": 383,
+      "complete": 383,
+      "outsideBanks": []
+    },
+    "banks": [
+      {
+        "bank": "MAPW",
+        "entries": 699,
+        "complete": 697,
+        "incomplete": [
+          {
+            "id": 200,
+            "referencedRecords": 0,
+            "issues": [
+              {
+                "address": 8,
+                "reason": "invalid-target"
+              }
+            ]
+          },
+          {
+            "id": 401,
+            "referencedRecords": 0,
+            "issues": [
+              {
+                "address": 30962,
+                "opcode": 440,
+                "reason": "unknown-layout"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bank": "MAPWA",
+        "entries": 27,
+        "complete": 27,
+        "incomplete": []
+      }
+    ],
+    "observedDispatcherOpcodes": 28,
+    "unobservedDispatcherOpcodes": [
+      18,
+      21,
+      25,
+      26,
+      27
+    ]
+  },
+  "releaseInventory": {
+    "manifestCases": 604,
+    "quickCases": 14,
+    "browserRuleCases": 41,
+    "excludedHistoricalTools": 201,
+    "generatedPlanCases": 604,
+    "coldStartDependencyCases": 393,
+    "coldStartNaturalStages": 382,
+    "coldStartOtherCases": [
+      "checkpoint-181",
+      "checkpoint-182",
+      "checkpoint-183",
+      "checkpoint-184",
+      "checkpoint-185",
+      "checkpoint-186",
+      "checkpoint-187",
+      "checkpoint-188",
+      "checkpoint-189",
+      "core-build",
+      "natural-gap-164-181"
+    ],
+    "coldStartRemainingExternalSeedReferences": 0,
+    "historicalSeedCount": 9,
+    "fullManifestExecuted": false,
+    "coldStartExecuted": false
+  },
+  "archivedEvidence": {
+    "naturalOpening": {
+      "batch": 297,
+      "path": "docs/validation/cross-scene-restore-natural-297.json",
+      "sha256": "18f5635a4497cb7ba6ecd6fffafbb3b17e1303d8f30ca5dc61ee8a2a5c424a17",
+      "status": "archived-evidence"
+    },
+    "crossScene": {
+      "batch": 297,
+      "path": "docs/validation/cross-scene-restore-regression-297.json",
+      "sha256": "8f938d57666ddd30c4bcf8f97a767373f61e1575717cb2978f9ab1bd21521bd0",
+      "status": "archived-evidence"
+    },
+    "nativeMixedFinale": {
+      "batch": 298,
+      "path": "docs/validation/native-mixed-finale-regression-298.json",
+      "sha256": "35d5d76bb0d072c79589f6451d3927ea40134c589fd4c19e04e732a4657fbeb7",
+      "status": "archived-evidence"
+    },
+    "returnSkip": {
+      "batch": 299,
+      "path": "docs/validation/return-skip-regression-299.json",
+      "sha256": "bdbe43868065dbb750856e23edc30f65b446a28bb710b5a8fdc09a71d2c4e634",
+      "status": "archived-evidence"
+    }
+  },
+  "limitations": [
+    "No fresh IDA owner export, full function closure or native differential.",
+    "A missing static observation, isolated stop, or archived evidence link is not a runtime defect or proof of correctness.",
+    "The Batch301 manifest includes selected recent restore/browser verifiers, not every Batch274–299 historical specialty; this audit does not rewrite historical expected hashes."
+  ]
+}

@@ -1,9 +1,12 @@
+import {copyReturnGfSound} from '../battle/OriginalEvacuationGf.js';
+import type {EvacuationReturnSample} from '../battle/BattleEntryGeometry.js';
 import {originalMapLoadRenderControl} from './ChnaPalette.js';
 import {OriginalIndexedScroll,type OriginalScrollFrame} from '../graphics/OriginalIndexedScroll.js';
 import {projectMoviePortrait,projectScreenText,validMovieDialogueAnchor,type ScreenTextLayer,type ScreenTextStyle} from '../graphics/ScreenText.js';
 import type {MapImageArchive} from '../graphics/MapImageArchive.js';
 import {MovieArchive,type IndexedMovieFrame} from '../graphics/MovieArchive.js';
 import {ChnaBattleSession,type SharedBattleResources,type OrdinaryVictoryPlan,type OrdinaryDefeatPlan} from './ChnaBattleSession.js';
+import type {VictoryGrowthPlan} from './VictoryGrowthProgress.js';
 import type {OriginalCdProbe,OriginalMediaState} from '../script/OriginalCdMedia.js';
 import {ScriptVM,cloneScriptState,type ScriptState,type VMEvent,type ChnaWorldService} from '../script/ScriptVM.js';
 import {resolveScriptId,type ChapterScripts} from '../script/ChapterScripts.js';
@@ -15,10 +18,20 @@ export const CHNA_SHARED_OPS=Object.freeze([1,10,0x15,0x17,0x1c,0x56,0x24,0x29,0
 export class ChnaWorldSession{
   private staged:MapwWorldState;
   private readonly machine:ScriptVM;
-  private readonly history:MapwWorldEvent[]=[];
+  private history:MapwWorldEvent[]=[];
   private committed=false;
   private combat?:ChnaBattleSession;
-  private combatPhase?:'running'|'resolved'|'prepared';
+  private combatPhase?:'running'|'resolved'|'prepared'|'rewarding';
+  private rewardProgress?:{money:number;base:number;award:number;counted:number};
+  private growthPlan?:VictoryGrowthPlan;
+  private growthCursor=-1;
+  private victoryReturnSamples:EvacuationReturnSample[]=[];
+  private victoryReturnGf?:ReturnType<ChnaBattleSession['victoryReturnGfPreview']>;
+  private victoryReturnGfReason?:string;
+  private returnRestoreCandidate?:{baseline:MapwWorldState;state:MapwWorldState;audioRequests:ReturnType<MapwWorldRuntime['projectBattleReturnCallbacks']>['effects']['audioRequests'];sweeps:number;returnSlots:number[];mapwSlots:number[]};
+  private captureReturnRestore=false;
+  private useReturnRestoreCandidate=false;
+  private capturePostRestore?: (frames:ReturnType<MapwWorldRuntime['projectPostRestoreUpdates']>)=>void;
   private victory?:OrdinaryVictoryPlan;
   private defeat?:OrdinaryDefeatPlan;
   private movie?:{id:number;decoder:MovieArchive;next:number;end:number;black:boolean};
@@ -67,6 +80,30 @@ export class ChnaWorldSession{
         chnaPresentation:{...present,mapImageArchive:undefined,mapImageNext:undefined,mapImageIndex:undefined,mapImageReleased:undefined,
           ...(demo?{frameDelay:5,fadeStep:1}:{})}};
       this.invalidateScroll();this.movie=undefined;this.movieImage=structuredClone(frame);this.screenLayers=[];
+    };
+    const restoreVictory=(s:ScriptState,rng?:number)=>{
+      const b=this.combat;
+      if(!b||!this.victory||(this.combatPhase!=='prepared'&&this.combatPhase!=='rewarding'))
+        throw Error('Original victory restoration requires prepared 46/48');
+        const returnSamples:EvacuationReturnSample[]=[];
+        const returning=b.mapEvacuationReturn(this.staged,(this.combatPhase==='rewarding'||this.captureReturnRestore)?s=>returnSamples.push(s):undefined);
+        let preview:ReturnType<ChnaBattleSession['victoryReturnGfPreview']>|undefined,previewReason:string|undefined;
+        let candidateState:MapwWorldState|undefined;
+        const restoreSource=sync(s,rng),restorePlan={...this.victory,followerBehaviorEdits:b.resultFollowerBehaviors};
+        const restored=runtime.restoreOrdinaryBattle(restoreSource,restorePlan,b.mapPresentationRestores(),b.mapActorOverlays(),b.battleEntryGeometry,b.request.special);
+        if(returnSamples.length&&restored.kind!=='blocked')try{
+          preview=b.victoryReturnGfPreview(this.staged,returnSamples,{state:restoreSource,plan:restorePlan,baseline:restored.state,captureCandidate:state=>{candidateState=state;}});
+        }catch(error){previewReason=String(error);}
+        // 34183 returns the registered actors BEFORE 34587 restores.
+        // Publish neither event if the isolated restore was blocked.
+        accept(returning?{...restored,events:[{kind:'battle-map-return',encounter:this.victory.encounterId,geometry:returning},...restored.events]}:restored);
+        this.victoryReturnSamples=returnSamples;
+        this.victoryReturnGf=preview;this.victoryReturnGfReason=previewReason;
+        this.returnRestoreCandidate=candidateState&&preview?.compound?.restoration?
+          {baseline:this.staged,state:candidateState,audioRequests:structuredClone(preview.compound.effects.audioRequests),sweeps:preview.compound.sweeps,returnSlots:preview.compound.restoration.discardedReturnSlots.slice(),mapwSlots:preview.compound.restoration.preservedSlots.slice()}:undefined;
+        this.combat=undefined;this.combatPhase=undefined;this.victory=undefined;
+      this.rewardProgress=undefined;this.growthPlan=undefined;this.growthCursor=-1;
+      return {audio:this.staged.chnaAudio};
     };
     const service:ChnaWorldService={
       beforeInstruction:i=>{
@@ -392,7 +429,7 @@ export class ChnaWorldSession{
         this.history.push({kind:'battle-result',encounter:r.encounterId,outcome:r.outcome,phase:'resolved',actions:r.actions,rngCursor:r.rngCursor});
         return {outcome:r.outcome,inventory:r.inventoryAfter,rngCursor:r.rngCursor,...globals};
       },
-      battleReward:(op,s,rng)=>{
+      battleReward:(op,s,rng,deferRestore)=>{
         const b=this.combat;
         if(!b)throw new Error('Original shared victory required');
         if(op===0x46){
@@ -405,13 +442,70 @@ export class ChnaWorldSession{
         if(this.combatPhase!=='prepared'||!this.victory)throw new Error('Original 48 requires 46');
         const money=s.money+this.victory.settlement.reward!.money;
         if(money>99999)throw new Error('Original monetary reward exceeds supported Web range');
-        const returning=b.mapEvacuationReturn(this.staged);
-        const restored=runtime.restoreOrdinaryBattle(sync(s,rng),{...this.victory,followerBehaviorEdits:b.resultFollowerBehaviors},b.mapPresentationRestores(),b.mapActorOverlays(),b.battleEntryGeometry,b.request.special);
-        // 34183 returns the registered actors BEFORE 34587 restores.
-        // Publish neither event if the isolated restore was blocked.
-        accept(returning?{...restored,events:[{kind:'battle-map-return',encounter:this.victory.encounterId,geometry:returning},...restored.events]}:restored);
-        this.combat=undefined;this.combatPhase=undefined;this.victory=undefined;
-        return {money,audio:this.staged.chnaAudio};
+        if(deferRestore){
+          const p=this.staged.chnaParty,r=this.victory.settlement.reward!;
+          if(!p||this.rewardProgress||p.creativePoints+r.creativePoints!==this.victory.party.creativePoints)
+            throw Error('Original 48 creative reward plan mismatch');
+          this.growthPlan=b.victoryGrowthPlan(this.victory);this.growthCursor=-1;
+          this.rewardProgress={money,base:p.creativePoints,award:r.creativePoints,counted:0};
+          this.combatPhase='rewarding';return {money};
+        }
+        return {money,...restoreVictory(s,rng)};
+      },
+      finishBattleReward:(s,rng)=>{
+        const q=this.rewardProgress;
+        if(this.combatPhase!=='rewarding'||!q||q.money!==s.money)
+          throw Error('Original 48 reward continuation mismatch');
+        this.advanceVictoryCreative(true);this.finishVictoryGrowth();
+        return restoreVictory(s,rng);
+      },
+      preparePostRestoreUpdates:(s,rng)=>{
+        // Native 34587 reloads unpreserved map actors before 341C5.
+        // Never install the return GF preview's reconstructed poses.
+        const owner=this.machine.event,source=this.staged;
+        if(this.committed||owner?.kind!=='wait'||!owner.resultMapRestored||this.machine.postRestoreUpdatesApplied||
+           this.combatPhase||this.combat||!this.restoredVictory||followerAliasPending||
+           source.randomCursor!==rng||source.globals.flags.length!==s.flags.length||
+           source.globals.flags.some((v,i)=>v!==s.flags[i])||source.globals.variables.length!==s.variables.length||
+           source.globals.variables.some((v,i)=>v!==s.variables[i]))
+          throw Error('Original post-restore transaction owner/register mismatch');
+        const candidate=this.useReturnRestoreCandidate?this.requireReturnRestoreCandidate():undefined;
+        const base=candidate?.state??source;
+        const frames=runtime.projectPostRestoreUpdates(base);
+        const final=frames.at(-1)?.state;
+        if(frames.length!==20||!final||final.randomCursor===undefined||runtime.hasFollowerIdentityAlias(final))
+          throw Error('Original post-restore transaction incomplete');
+        // GF F9/F8 already emit ordinary field sound requests. Keep the
+        // complete sweep evidence and publish those requests separately to
+        // the existing incremental presentation journal, once and in order.
+        // Never dispatch audio while preparing a draft or preview. Other
+        // host effects still require their own original transaction owners.
+        const supported=new Set(['camera','frame','type','path-search','random','move','place','collision']);
+        const word=(v:number)=>Number.isInteger(v)&&v>=0&&v<=65535;
+        const events:MapwWorldEvent[]=candidate?this.returnCandidateSounds(candidate):[];
+        let cursor=base.randomCursor!;
+        for(const [i,{state,summary}] of frames.entries()){
+          if(summary.tick!==i+1||state.entryId!==source.entryId||summary.rngBefore!==cursor||
+             summary.rngAfter!==state.randomCursor||summary.events.some(e=>e.kind==='sound'?
+               !Number.isInteger(e.slot)||e.slot<0||e.slot>=state.actors.length||!e.sound||!word(e.sound.id)||
+               (e.sound.kind==='play'?!word(e.sound.parameter):e.sound.kind!=='stop'):
+               !supported.has(e.kind))||
+             JSON.stringify(state.pendingScript)!==JSON.stringify(source.pendingScript))
+            throw Error('Unsupported original post-restore transaction at tick '+(i+1));
+          cursor=summary.rngAfter;
+          events.push({kind:'post-restore-map-sweep',summary},...summary.events.filter(e=>e.kind==='sound'));
+        }
+        const history=this.history.concat(structuredClone(events));
+        // Capture independent views before publish: callers cannot edit the live draft.
+        const receipt=this.capturePostRestore?frames.map(({state,summary})=>({state:runtime.seedChna(state,undefined,undefined),summary:structuredClone(summary)})):undefined;
+        const previousHistory=this.history;
+        return {flags:final.globals.flags.slice(),variables:final.globals.variables.slice(),randomCursor:final.randomCursor,
+          publish:()=>{
+            if(this.staged!==source||this.history!==previousHistory||this.machine.event!==owner||this.machine.postRestoreUpdatesApplied)
+              throw Error('Stale original post-restore transaction');
+            this.staged=final;this.history=history;this.returnRestoreCandidate=undefined;this.invalidateScroll();
+            if(receipt)this.capturePostRestore?.(receipt);
+          }};
       },
       battleDefeat:(op,s,rng)=>{
         const b=this.combat;
@@ -477,15 +571,16 @@ export class ChnaWorldSession{
     const random=this.runtime.scriptRandom(state);
     if(!random)throw new Error('Original battle RNG required');
     const b=new ChnaBattleSession(e,state,s,random.stream,resources,this.runtime,this.chapters,timedDiagnostic,presentationStyle);
-    this.invalidateScroll();this.staged=state;this.combat=b;this.combatPhase='running';
+    this.invalidateScroll();this.returnRestoreCandidate=undefined;this.staged=state;this.combat=b;this.combatPhase='running';
     const geometry=b.battleEntryGeometry;
     if(geometry?.evacuated.length)this.history.push({kind:'battle-entry-geometry',encounter:e.encounterId,geometry});
     return b;
   }
-  resumeBattle(){
+  resumeBattle(presentVictory=false,presentDefeat=false,presentReward=false,presentRestore=false){
     if(this.combat?.battlePresentationEvent)throw new Error('Original battle presentation still owns battle continuation');
     if(this.combat?.battleCallbackPending)throw new Error('Original timed callback still owns battle continuation');
-    return this.machine.resumeSharedBattle();
+    this.captureReturnRestore=presentRestore;
+    return this.machine.resumeSharedBattle(presentVictory,presentDefeat,presentReward,presentRestore);
   }
   /** Explicit host sample: BIOS mouse-button word, not a dialogue
    * acknowledgment or a synthetic result. Menu latch remains the
@@ -493,7 +588,12 @@ export class ChnaWorldSession{
   sampleMouseButtons(buttons:number){
     if(this.committed||!Number.isInteger(buttons)||buttons<0||buttons>65535||!this.staged.chnaInput)
       throw new Error('Invalid original script mouse-button sample');
-    this.staged={...this.staged,chnaInput:{...this.staged.chnaInput,mouseButtons:buttons}};
+    const previous=this.staged;
+    this.staged={...previous,chnaInput:{...previous.chnaInput!,mouseButtons:buttons}};
+    const c=this.returnRestoreCandidate;
+    if(c?.baseline===previous&&c.state.chnaInput){
+      this.returnRestoreCandidate={...c,baseline:this.staged,state:{...c.state,chnaInput:{...c.state.chnaInput,mouseButtons:buttons}}};
+    }
   }
   run(){return this.machine.run();}
   advance(){return this.machine.advance();}
@@ -503,6 +603,163 @@ export class ChnaWorldSession{
   advanceMapImageFrame(){return this.machine.advanceMapImageFrame();}
   get screenText(){return structuredClone(this.screenLayers);}
   get resultBattleFrame(){return this.combat?.resultVisualFrame;}
+  /** Actual prepared 46 owner retained across the host wait.
+   * Only this boundary exposes the already computed plan. */
+  get preparedVictory(){
+    const e=this.machine.event;
+    if(e?.kind!=='wait'||!this.victory||!this.combat)return undefined;
+    const opcode=e.resultPresentation;
+    if(!(opcode===0x46&&this.combatPhase==='prepared'||opcode===0x48&&this.combatPhase==='rewarding'&&this.rewardProgress))return undefined;
+    return {battle:this.combat,plan:structuredClone(this.victory),opcode,progress:this.rewardProgress?{...this.rewardProgress}:undefined,
+      growth:this.growthPlan?{experienceApplied:this.growthCursor>=0,applied:Math.max(0,this.growthCursor),total:this.growthPlan.steps.length,
+        steps:this.growthPlan.steps.map(({row,...step})=>({...step})),complete:this.growthCursor===this.growthPlan.steps.length}:undefined};
+  }
+  /** A single original CP increment, or the native interrupted
+   * count's remaining award. Only the genuine 48 continuation
+   * may edit this isolated draft. No arbitrary target value. */
+  advanceVictoryCreative(skip=false){
+    const e=this.machine.event,q=this.rewardProgress,p=this.staged.chnaParty;
+    if(e?.kind!=='wait'||e.resultPresentation!==0x48||this.combatPhase!=='rewarding'||!q||!p||
+       p.creativePoints!==q.base+q.counted||q.counted>q.award)
+      throw Error('Original 48 creative count owner missing');
+    if(!skip&&q.counted===q.award)throw Error('Original 48 creative count exhausted');
+    const counted=skip?q.award:q.counted+1;
+    this.staged={...this.staged,chnaParty:{...p,creativePoints:q.base+counted}};
+    this.rewardProgress={...q,counted};
+    return counted;
+  }
+  /** @341D4 first pass: all eligible XP awards precede the
+   * physical-slot level loop. Only the genuine 48 draft can advance. */
+  beginVictoryGrowth(){
+    const p=this.staged.chnaParty,q=this.rewardProgress,g=this.growthPlan,e=this.machine.event;
+    if(e?.kind!=='wait'||e.resultPresentation!==0x48||this.combatPhase!=='rewarding'||!p||!q||!g||
+       q.counted!==q.award||p.creativePoints!==q.base+q.counted)
+      throw Error('Original 341D4 growth owner requires completed creative count');
+    if(this.growthCursor>=0)return;
+    if(p.count!==g.experience.count||p.slots.some((s,i)=>s.id!==g.experience.slots[i].id))
+      throw Error('Original 341D4 staged roster mismatch');
+    this.staged={...this.staged,chnaParty:{...p,slots:structuredClone(g.experience.slots)}};
+    this.growthCursor=0;
+  }
+  /** Exactly one adjacent ORC row in original physical-slot order.
+   * No caller-provided attributes or amount. */
+  advanceVictoryGrowth(){
+    this.beginVictoryGrowth();
+    const p=this.staged.chnaParty!,g=this.growthPlan!,step=g.steps[this.growthCursor];
+    if(!step)throw Error('Original 341D4 growth exhausted');
+    const s=p.slots[step.slot];
+    if(s.id!==step.id||s.level!==step.from||s.experience!==step.row.experience)
+      throw Error('Original 341D4 live slot mismatch');
+    const slots=p.slots.slice();slots[step.slot]=structuredClone(step.row);
+    this.staged={...this.staged,chnaParty:{...p,slots}};this.growthCursor++;
+    const {row,...event}=step;return {...event};
+  }
+  /** A filtered art page may omit earlier rows. Apply all preceding
+   * validated rows in order, never grant a page twice. */
+  enterVictoryGrowthPage(slot:number,id:number,from:number,to:number){
+    this.beginVictoryGrowth();
+    const g=this.growthPlan!,at=g.steps.findIndex(s=>s.slot===slot&&s.id===id&&s.from===from&&s.to===to);
+    if(at<0||at<this.growthCursor)throw Error('Original 341D4 growth page mismatch');
+    while(this.growthCursor<=at)this.advanceVictoryGrowth();
+  }
+  finishVictoryGrowth(){
+    this.beginVictoryGrowth();
+    while(this.growthCursor<this.growthPlan!.steps.length)this.advanceVictoryGrowth();
+  }
+  /** Optional read-only visual replay retained at the 48 restore wait. */
+  get victoryReturnPreview(){
+    const e=this.machine.event;
+    if(e?.kind!=='wait'||!e.resultMapRestored||this.combatPhase||this.combat||this.machine.postRestoreUpdatesApplied)return undefined;
+    return {preview:structuredClone(this.victoryReturnGf),reason:this.victoryReturnGfReason};
+  }
+  get postRestoreUpdatesAvailable(){
+    const e=this.machine.event;
+    return !!(e?.kind==='wait'&&e.resultMapRestored&&!this.combatPhase&&!this.combat&&!this.machine.postRestoreUpdatesApplied&&
+      (this.victoryReturnGf?.frames.length||
+       this.staged.world.entry(this.staged.entryId).entities.records.some((r,i)=>i>=5&&(r.field09&2)&&r.field12)));
+  }
+  projectPostRestoreUpdates(){
+    if(!this.postRestoreUpdatesAvailable)throw Error('Original post-restore preview is not available');
+    return this.runtime.projectPostRestoreUpdates(this.staged);
+  }
+  /** Explicit restored-map transaction; previews never invoke it. */
+  get postRestoreUpdatesApplied(){return this.machine.postRestoreUpdatesApplied;}
+  applyPostRestoreUpdates(capture=false){
+    let receipt:ReturnType<MapwWorldRuntime['projectPostRestoreUpdates']>|undefined;
+    // The receipt belongs to this call, never a second simulation. No
+    // snapshot is returned on a rejected or stale transaction.
+    if(this.capturePostRestore)throw Error('Nested original post-restore receipt');
+    if(capture)this.capturePostRestore=frames=>{receipt=frames;};
+    try{this.machine.applyPostRestoreUpdates();return receipt;}
+    finally{this.capturePostRestore=undefined;}
+  }
+  // Candidate ownership is private to the original restored wait. Audio
+  // is published only alongside a successful twenty-sweep transaction.
+  get hasReturnRestoreCandidate(){return !!this.returnRestoreCandidate;}
+  private returnCandidateSounds(c:NonNullable<ChnaWorldSession['returnRestoreCandidate']>):MapwWorldEvent[]{
+    if(!Array.isArray(c.audioRequests)||!Number.isInteger(c.sweeps)||c.sweeps<1||c.sweeps>501)
+      throw Error('Original return restore candidate audio owner');
+    let sweep=0,mapw=false;
+    return c.audioRequests.map(r=>{
+      if(!Number.isInteger(r.sweep)||r.sweep<sweep||r.sweep<1||r.sweep>c.sweeps||
+         (r.owner!=='return-gf'&&r.owner!=='mapw')||!Number.isInteger(r.slot)||r.slot<0||r.slot>=c.state.actors.length||
+         !(r.owner==='return-gf'?c.returnSlots:c.mapwSlots).includes(r.slot)||
+         (r.sweep===sweep&&mapw&&r.owner==='return-gf'))throw Error('Original return restore candidate audio owner');
+      if(r.sweep!==sweep)mapw=false;
+      sweep=r.sweep;if(r.owner==='mapw')mapw=true;
+      return {kind:'sound',slot:r.slot,sound:copyReturnGfSound(r.sound)};
+    });
+  }
+  private requireReturnRestoreCandidate(){
+    const c=this.returnRestoreCandidate,e=this.machine.event;
+    if(!c||this.committed||this.combat||this.combatPhase||e?.kind!=='wait'||!e.resultMapRestored||
+       this.machine.postRestoreUpdatesApplied||this.staged!==c.baseline)
+      throw Error('No fresh original return restore candidate');
+    this.returnCandidateSounds(c);
+    return c;
+  }
+  /** Copy the exact private candidate's frame/audio binding before the
+   * atomic transaction consumes it. Never obtain audio from a caller's
+   * mutable preview. The host still checks the committed journal. */
+  captureReturnPlayback(){
+    const c=this.requireReturnRestoreCandidate(),preview=this.victoryReturnGf;
+    if(!preview?.compound?.restoration||preview.compound.sweeps!==c.sweeps||
+       preview.frames.length!==c.sweeps+2||preview.stages.length!==preview.frames.length)
+      throw Error('Original committed return visual receipt unavailable');
+    const events=this.returnCandidateSounds(c);
+    return {sweeps:c.sweeps,frames:structuredClone(preview.frames),requests:c.audioRequests.map((r,i)=>({sweep:r.sweep,event:events[i] as Extract<MapwWorldEvent,{kind:'sound'}>}))};
+  }
+  projectReturnRestoreContinuation(){
+    return this.runtime.projectPostRestoreUpdates(this.requireReturnRestoreCandidate().state);
+  }
+  applyReturnRestoreContinuation(capture=true){
+    this.requireReturnRestoreCandidate();
+    if(this.useReturnRestoreCandidate)throw Error('Nested original return restore continuation');
+    this.useReturnRestoreCandidate=true;
+    try{return this.applyPostRestoreUpdates(capture);}
+    finally{this.useReturnRestoreCandidate=false;}
+  }
+  get restoredVictory(){
+    const e=this.machine.event;
+    if(e?.kind!=='wait'||!e.resultMapRestored||this.combatPhase||this.combat)return undefined;
+    const restored=[...this.history].reverse().find(x=>x.kind==='battle-result'&&x.phase==='restored'&&x.outcome===2);
+    if(!restored||restored.kind!=='battle-result')throw Error('Original 48 restored event missing');
+    const at=this.history.lastIndexOf(restored);
+    let prepared=at-1;
+    while(prepared>=0){const x=this.history[prepared];if(x.kind==='battle-result'&&x.encounter===restored.encounter&&x.phase==='prepared')break;prepared--;}
+    if(prepared<0)throw Error('Original 48 prepared event missing');
+    const events=this.history.slice(prepared+1,at+1).filter(x=>x.kind==='battle-map-return'||
+      x.kind==='battle-result'&&x.phase==='restored'||x.kind==='presentation-request'&&x.opcode===0x48&&x.service==='map-restore');
+    return {encounter:restored.encounter,scene:this.staged.entryId,events:structuredClone(events),returnSamples:structuredClone(this.victoryReturnSamples)};
+  }
+  /** Retain the original 47 plan through the retreat and the
+   * pre-25 fade acknowledgment. The actual 25 remains unexecuted. */
+  get preparedDefeat(){
+    const e=this.machine.event;
+    if(e?.kind!=='wait'||(e.resultPresentation!==0x47&&e.resultPresentation!==0x25)||
+       this.combatPhase!=='prepared'||!this.defeat||!this.combat)return undefined;
+    return {battle:this.combat,plan:structuredClone(this.defeat),opcode:e.resultPresentation};
+  }
   get currentScrollFrame(){return this.shiftedFrame?structuredClone(this.shiftedFrame):undefined;}
   get currentMovieFrame(){return this.movieImage?structuredClone(this.movieImage):undefined;}
   get event(){return this.machine.event;}

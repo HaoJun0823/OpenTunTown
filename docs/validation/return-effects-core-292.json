@@ -1,0 +1,1733 @@
+{
+  "scope": "Batch292 deferred F9/F8 return effects. Raw GF1057 controlled draw; original scene300 mixed projection plus injected requests. Not natural return audio or DOS timing.",
+  "contracts": [
+    {
+      "address": "0x34137",
+      "hex": "c705f17500000f000000"
+    },
+    {
+      "address": "0x2fcc2",
+      "hex": "c705ed75000000000000"
+    },
+    {
+      "address": "0x2c602",
+      "hex": "ff05e9750000ff05ed750000"
+    },
+    {
+      "address": "0x2db52",
+      "hex": "a1f17500003905e975000072f8"
+    },
+    {
+      "address": "0x2fcb3",
+      "hex": "c705eb5b000001000000"
+    },
+    {
+      "address": "0x2fd01",
+      "hex": "b928000000bf09c90100b000f3aa"
+    },
+    {
+      "address": "0x2fd2f",
+      "hex": "bf00000000b928000000bb00000000"
+    },
+    {
+      "address": "0x2fe7d",
+      "hex": "e88dd2feff83bb79f4000000"
+    },
+    {
+      "address": "0x2fe8f",
+      "hex": "c78339ee000000000000e8b8c8feff"
+    },
+    {
+      "address": "0x2fea4",
+      "hex": "e818fdffff813ded750000b0040000770e"
+    },
+    {
+      "address": "0x2feb9",
+      "hex": "e871feffff83ff007581"
+    },
+    {
+      "address": "0x2fee0",
+      "hex": "e81ecefeff5e8b83b9fa0000898339bc0000"
+    }
+  ],
+  "baselineComparison": {
+    "allRenderedFramesEqual": true,
+    "allSweepSummariesEqual": true,
+    "comparedFrames": 83,
+    "comparedSweeps": 81
+  },
+  "effectsProof": {
+    "raw": [
+      {
+        "sweep": 2,
+        "opcode": 249,
+        "sound": {
+          "kind": "play",
+          "id": 140,
+          "parameter": 1
+        },
+        "pcmBytes": 10916
+      },
+      {
+        "sweep": 7,
+        "opcode": 249,
+        "sound": {
+          "kind": "play",
+          "id": 138,
+          "parameter": 1
+        },
+        "pcmBytes": 5316
+      },
+      {
+        "sweep": 7,
+        "opcode": 248,
+        "sound": {
+          "kind": "stop",
+          "id": 140
+        },
+        "pcmBytes": 10916
+      }
+    ],
+    "captured": [
+      {
+        "sweep": 2,
+        "slot": 5,
+        "sound": {
+          "kind": "play",
+          "id": 140,
+          "parameter": 1
+        }
+      },
+      {
+        "sweep": 7,
+        "slot": 5,
+        "sound": {
+          "kind": "play",
+          "id": 138,
+          "parameter": 1
+        }
+      },
+      {
+        "sweep": 7,
+        "slot": 5,
+        "sound": {
+          "kind": "stop",
+          "id": 140
+        }
+      }
+    ],
+    "mapwProof": {
+      "slot": 19,
+      "program": 202,
+      "pc": 302,
+      "instruction": {
+        "address": 5450,
+        "opcode": 2,
+        "operands": [
+          0
+        ],
+        "next": 5454,
+        "targets": [
+          5454
+        ]
+      },
+      "gf": 1057,
+      "requests": [
+        {
+          "kind": "sound",
+          "slot": 19,
+          "sound": {
+            "kind": "play",
+            "id": 140,
+            "parameter": 1
+          }
+        }
+      ],
+      "ordinarySweepRejected": true,
+      "sourceUnchanged": true
+    },
+    "actualMixedRequests": [],
+    "diagnosticRequests": [
+      {
+        "sweep": 2,
+        "owner": "return-gf",
+        "slot": 27,
+        "sound": {
+          "kind": "play",
+          "id": 140,
+          "parameter": 1
+        }
+      },
+      {
+        "sweep": 2,
+        "owner": "mapw",
+        "slot": 19,
+        "sound": {
+          "kind": "play",
+          "id": 140,
+          "parameter": 1
+        }
+      },
+      {
+        "sweep": 7,
+        "owner": "return-gf",
+        "slot": 27,
+        "sound": {
+          "kind": "play",
+          "id": 138,
+          "parameter": 1
+        }
+      },
+      {
+        "sweep": 7,
+        "owner": "return-gf",
+        "slot": 27,
+        "sound": {
+          "kind": "stop",
+          "id": 140
+        }
+      },
+      {
+        "sweep": 7,
+        "owner": "mapw",
+        "slot": 19,
+        "sound": {
+          "kind": "stop",
+          "id": 140
+        }
+      }
+    ],
+    "unexecutedSweep82Omitted": true,
+    "lateFaultsRejected": 3,
+    "sourceUnchanged": true,
+    "registers": {
+      "before": {
+        "flags": [],
+        "variables": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rng": 5148
+      },
+      "after": {
+        "flags": [],
+        "variables": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rng": 5148
+      }
+    }
+  },
+  "scene": 300,
+  "encounter": 16,
+  "camera": {
+    "x": 0,
+    "y": 0
+  },
+  "returnActors": [
+    {
+      "slot": 27,
+      "id": 438,
+      "from": 16220,
+      "target": 14460,
+      "position": 14460,
+      "moves": 42,
+      "direction": 4,
+      "found": true,
+      "finalWrite": false
+    },
+    {
+      "slot": 28,
+      "id": 438,
+      "from": 17264,
+      "target": 16136,
+      "position": 16136,
+      "moves": 83,
+      "direction": 4,
+      "found": true,
+      "finalWrite": false
+    },
+    {
+      "slot": 29,
+      "id": 438,
+      "from": 17264,
+      "target": 16344,
+      "position": 16344,
+      "moves": 31,
+      "direction": 4,
+      "found": true,
+      "finalWrite": false
+    }
+  ],
+  "actorSlots": [
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37
+  ],
+  "seedSweeps": 5,
+  "returnSweeps": 83,
+  "compoundSweeps": 81,
+  "extraSweeps": 0,
+  "unplayedSweeps": 2,
+  "timing": {
+    "model": "nominal-frame-wait",
+    "nominalTicksPerSweep": 15,
+    "timeoutTicks": 1200,
+    "elapsedTicks": 1215,
+    "exitReason": "timer",
+    "busyAtExit": [
+      1
+    ],
+    "activeReturnSlots": [
+      28
+    ]
+  },
+  "lastReturnPose": [
+    {
+      "slot": 27,
+      "position": 14460,
+      "direction": 4,
+      "frame": {
+        "spriteId": 438,
+        "frameWord": 0,
+        "frameIndex": 0,
+        "flipX": false,
+        "offsetX": -4,
+        "offsetY": -5,
+        "tileOffsetX": 0,
+        "tileOffsetY": 0,
+        "footprintWidth": 1,
+        "footprintHeight": 1
+      }
+    },
+    {
+      "slot": 28,
+      "position": 16140,
+      "direction": 4,
+      "frame": {
+        "spriteId": 438,
+        "frameWord": 0,
+        "frameIndex": 0,
+        "flipX": false,
+        "offsetX": -4,
+        "offsetY": -5,
+        "tileOffsetX": 0,
+        "tileOffsetY": 0,
+        "footprintWidth": 1,
+        "footprintHeight": 1
+      }
+    },
+    {
+      "slot": 29,
+      "position": 16344,
+      "direction": 4,
+      "frame": {
+        "spriteId": 438,
+        "frameWord": 0,
+        "frameIndex": 0,
+        "flipX": false,
+        "offsetX": -4,
+        "offsetY": -5,
+        "tileOffsetX": 0,
+        "tileOffsetY": 0,
+        "footprintWidth": 1,
+        "footprintHeight": 1
+      }
+    }
+  ],
+  "finalReturnPose": [
+    {
+      "slot": 27,
+      "position": 14460,
+      "direction": 4,
+      "frame": {
+        "spriteId": 438,
+        "frameWord": 0,
+        "frameIndex": 0,
+        "flipX": false,
+        "offsetX": -4,
+        "offsetY": -5,
+        "tileOffsetX": 0,
+        "tileOffsetY": 0,
+        "footprintWidth": 1,
+        "footprintHeight": 1
+      }
+    },
+    {
+      "slot": 28,
+      "position": 16136,
+      "direction": 4,
+      "frame": {
+        "spriteId": 438,
+        "frameWord": 0,
+        "frameIndex": 0,
+        "flipX": false,
+        "offsetX": -4,
+        "offsetY": -5,
+        "tileOffsetX": 0,
+        "tileOffsetY": 0,
+        "footprintWidth": 1,
+        "footprintHeight": 1
+      }
+    },
+    {
+      "slot": 29,
+      "position": 16344,
+      "direction": 4,
+      "frame": {
+        "spriteId": 438,
+        "frameWord": 0,
+        "frameIndex": 0,
+        "flipX": false,
+        "offsetX": -4,
+        "offsetY": -5,
+        "tileOffsetX": 0,
+        "tileOffsetY": 0,
+        "footprintWidth": 1,
+        "footprintHeight": 1
+      }
+    }
+  ],
+  "frames": 83,
+  "visits": 1134,
+  "dispatches": 315,
+  "moves": 426,
+  "draws": 304,
+  "searches": 0,
+  "rngBefore": 5148,
+  "rngAfter": 5148,
+  "distinctRgba": 72,
+  "changedComparedWithFrozen": 79,
+  "readOnly": true,
+  "deterministic": true,
+  "rows": [
+    {
+      "tick": 1,
+      "visited": 14,
+      "dispatched": 4,
+      "delayed": 10,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "moves": 0,
+      "draws": 0,
+      "searches": 0
+    },
+    {
+      "tick": 2,
+      "visited": 14,
+      "dispatched": 6,
+      "delayed": 8,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "moves": 3,
+      "draws": 2,
+      "searches": 0
+    },
+    {
+      "tick": 3,
+      "visited": 14,
+      "dispatched": 1,
+      "delayed": 13,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "moves": 0,
+      "draws": 0,
+      "searches": 0
+    },
+    {
+      "tick": 4,
+      "visited": 14,
+      "dispatched": 5,
+      "delayed": 9,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "moves": 5,
+      "draws": 3,
+      "searches": 0
+    },
+    {
+      "tick": 5,
+      "visited": 14,
+      "dispatched": 3,
+      "delayed": 11,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "moves": 6,
+      "draws": 3,
+      "searches": 0
+    },
+    {
+      "tick": 6,
+      "visited": 14,
+      "dispatched": 6,
+      "delayed": 8,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "moves": 9,
+      "draws": 6,
+      "searches": 0
+    },
+    {
+      "tick": 7,
+      "visited": 14,
+      "dispatched": 0,
+      "delayed": 14,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "moves": 0,
+      "draws": 0,
+      "searches": 0
+    },
+    {
+      "tick": 8,
+      "visited": 14,
+      "dispatched": 9,
+      "delayed": 5,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "moves": 15,
+      "draws": 9,
+      "searches": 0
+    },
+    {
+      "tick": 9,
+      "visited": 14,
+      "dispatched": 0,
+      "delayed": 14,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "moves": 0,
+      "draws": 0,
+      "searches": 0
+    },
+    {
+      "tick": 10,
+      "visited": 14,
+      "dispatched": 3,
+      "delayed": 11,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "moves": 5,
+      "draws": 3,
+      "searches": 0
+    },
+    {
+      "tick": 11,
+      "visited": 14,
+      "dispatched": 7,
+      "delayed": 7,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "moves": 11,
+      "draws": 7,
+      "searches": 0
+    },
+    {
+      "tick": 12,
+      "visited": 14,
+      "dispatched": 5,
+      "delayed": 9,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "moves": 8,
+      "draws": 5,
+      "searches": 0
+    },
+    {
+      "tick": 13,
+      "visited": 14,
+      "dispatched": 0,
+      "delayed": 14,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "moves": 0,
+      "draws": 0,
+      "searches": 0
+    },
+    {
+      "tick": 14,
+      "visited": 14,
+      "dispatched": 6,
+      "delayed": 8,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "moves": 9,
+      "draws": 6,
+      "searches": 0
+    },
+    {
+      "tick": 15,
+      "visited": 14,
+      "dispatched": 0,
+      "delayed": 14,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "moves": 0,
+      "draws": 0,
+      "searches": 0
+    },
+    {
+      "tick": 16,
+      "visited": 14,
+      "dispatched": 9,
+      "delayed": 5,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "moves": 13,
+      "draws": 9,
+      "searches": 0
+    },
+    {
+      "tick": 17,
+      "visited": 14,
+      "dispatched": 4,
+      "delayed": 10,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "moves": 7,
+      "draws": 4,
+      "searches": 0
+    },
+    {
+      "tick": 18,
+      "visited": 14,
+      "dispatched": 2,
+      "delayed": 12,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "moves": 2,
+      "draws": 2,
+      "searches": 0
+    },
+    {
+      "tick": 19,
+      "visited": 14,
+      "dispatched": 0,
+      "delayed": 14,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "moves": 0,
+      "draws": 0,
+      "searches": 0
+    },
+    {
+      "tick": 20,
+      "visited": 14,
+      "dispatched": 9,
+      "delayed": 5,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "moves": 13,
+      "draws": 9,
+      "searches": 0
+    },
+    {
+      "tick": 21,
+      "visited": 14,
+      "dispatched": 4,
+      "delayed": 10,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "moves": 5,
+      "draws": 4,
+      "searches": 0
+    },
+    {
+      "tick": 22,
+      "visited": 14,
+      "dispatched": 2,
+      "delayed": 12,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "moves": 2,
+      "draws": 2,
+      "searches": 0
+    },
+    {
+      "tick": 23,
+      "visited": 14,
+      "dispatched": 3,
+      "delayed": 11,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "moves": 5,
+      "draws": 3,
+      "searches": 0
+    },
+    {
+      "tick": 24,
+      "visited": 14,
+      "dispatched": 6,
+      "delayed": 8,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "moves": 9,
+      "draws": 6,
+      "searches": 0
+    },
+    {
+      "tick": 25,
+      "visited": 14,
+      "dispatched": 0,
+      "delayed": 14,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "moves": 0,
+      "draws": 0,
+      "searches": 0
+    },
+    {
+      "tick": 26,
+      "visited": 14,
+      "dispatched": 10,
+      "delayed": 4,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "moves": 13,
+      "draws": 10,
+      "searches": 0
+    },
+    {
+      "tick": 27,
+      "visited": 14,
+      "dispatched": 0,
+      "delayed": 14,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "moves": 0,
+      "draws": 0,
+      "searches": 0
+    },
+    {
+      "tick": 28,
+      "visited": 14,
+      "dispatched": 5,
+      "delayed": 9,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "moves": 8,
+      "draws": 5,
+      "searches": 0
+    },
+    {
+      "tick": 29,
+      "visited": 14,
+      "dispatched": 3,
+      "delayed": 11,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "moves": 5,
+      "draws": 3,
+      "searches": 0
+    },
+    {
+      "tick": 30,
+      "visited": 14,
+      "dispatched": 2,
+      "delayed": 12,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "moves": 4,
+      "draws": 2,
+      "searches": 0
+    },
+    {
+      "tick": 31,
+      "visited": 14,
+      "dispatched": 5,
+      "delayed": 9,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1
+      ],
+      "moves": 7,
+      "draws": 5,
+      "searches": 0
+    },
+    {
+      "tick": 32,
+      "visited": 14,
+      "dispatched": 9,
+      "delayed": 5,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1
+      ],
+      "moves": 15,
+      "draws": 9,
+      "searches": 0
+    },
+    {
+      "tick": 33,
+      "visited": 14,
+      "dispatched": 0,
+      "delayed": 14,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1
+      ],
+      "moves": 0,
+      "draws": 0,
+      "searches": 0
+    },
+    {
+      "tick": 34,
+      "visited": 14,
+      "dispatched": 2,
+      "delayed": 12,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1
+      ],
+      "moves": 4,
+      "draws": 2,
+      "searches": 0
+    },
+    {
+      "tick": 35,
+      "visited": 14,
+      "dispatched": 3,
+      "delayed": 11,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1
+      ],
+      "moves": 5,
+      "draws": 3,
+      "searches": 0
+    },
+    {
+      "tick": 36,
+      "visited": 14,
+      "dispatched": 9,
+      "delayed": 5,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1
+      ],
+      "moves": 14,
+      "draws": 9,
+      "searches": 0
+    },
+    {
+      "tick": 37,
+      "visited": 14,
+      "dispatched": 0,
+      "delayed": 14,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1
+      ],
+      "moves": 0,
+      "draws": 0,
+      "searches": 0
+    },
+    {
+      "tick": 38,
+      "visited": 14,
+      "dispatched": 7,
+      "delayed": 7,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1
+      ],
+      "moves": 12,
+      "draws": 7,
+      "searches": 0
+    },
+    {
+      "tick": 39,
+      "visited": 14,
+      "dispatched": 0,
+      "delayed": 14,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1
+      ],
+      "moves": 0,
+      "draws": 0,
+      "searches": 0
+    },
+    {
+      "tick": 40,
+      "visited": 14,
+      "dispatched": 5,
+      "delayed": 9,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1
+      ],
+      "moves": 9,
+      "draws": 5,
+      "searches": 0
+    },
+    {
+      "tick": 41,
+      "visited": 14,
+      "dispatched": 7,
+      "delayed": 7,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        0,
+        1
+      ],
+      "moves": 10,
+      "draws": 7,
+      "searches": 0
+    },
+    {
+      "tick": 42,
+      "visited": 14,
+      "dispatched": 2,
+      "delayed": 12,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 4,
+      "draws": 2,
+      "searches": 0
+    },
+    {
+      "tick": 43,
+      "visited": 14,
+      "dispatched": 0,
+      "delayed": 14,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 0,
+      "draws": 0,
+      "searches": 0
+    },
+    {
+      "tick": 44,
+      "visited": 14,
+      "dispatched": 9,
+      "delayed": 5,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 14,
+      "draws": 9,
+      "searches": 0
+    },
+    {
+      "tick": 45,
+      "visited": 14,
+      "dispatched": 1,
+      "delayed": 13,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 2,
+      "draws": 1,
+      "searches": 0
+    },
+    {
+      "tick": 46,
+      "visited": 14,
+      "dispatched": 6,
+      "delayed": 8,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 8,
+      "draws": 6,
+      "searches": 0
+    },
+    {
+      "tick": 47,
+      "visited": 14,
+      "dispatched": 3,
+      "delayed": 11,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 4,
+      "draws": 3,
+      "searches": 0
+    },
+    {
+      "tick": 48,
+      "visited": 14,
+      "dispatched": 5,
+      "delayed": 9,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 9,
+      "draws": 5,
+      "searches": 0
+    },
+    {
+      "tick": 49,
+      "visited": 14,
+      "dispatched": 0,
+      "delayed": 14,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 0,
+      "draws": 0,
+      "searches": 0
+    },
+    {
+      "tick": 50,
+      "visited": 14,
+      "dispatched": 6,
+      "delayed": 8,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 8,
+      "draws": 6,
+      "searches": 0
+    },
+    {
+      "tick": 51,
+      "visited": 14,
+      "dispatched": 4,
+      "delayed": 10,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 4,
+      "draws": 4,
+      "searches": 0
+    },
+    {
+      "tick": 52,
+      "visited": 14,
+      "dispatched": 6,
+      "delayed": 8,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 10,
+      "draws": 6,
+      "searches": 0
+    },
+    {
+      "tick": 53,
+      "visited": 14,
+      "dispatched": 3,
+      "delayed": 11,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 4,
+      "draws": 3,
+      "searches": 0
+    },
+    {
+      "tick": 54,
+      "visited": 14,
+      "dispatched": 2,
+      "delayed": 12,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 2,
+      "draws": 2,
+      "searches": 0
+    },
+    {
+      "tick": 55,
+      "visited": 14,
+      "dispatched": 0,
+      "delayed": 14,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 0,
+      "draws": 0,
+      "searches": 0
+    },
+    {
+      "tick": 56,
+      "visited": 14,
+      "dispatched": 13,
+      "delayed": 1,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 16,
+      "draws": 13,
+      "searches": 0
+    },
+    {
+      "tick": 57,
+      "visited": 14,
+      "dispatched": 0,
+      "delayed": 14,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 0,
+      "draws": 0,
+      "searches": 0
+    },
+    {
+      "tick": 58,
+      "visited": 14,
+      "dispatched": 2,
+      "delayed": 12,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 2,
+      "draws": 2,
+      "searches": 0
+    },
+    {
+      "tick": 59,
+      "visited": 14,
+      "dispatched": 4,
+      "delayed": 10,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 6,
+      "draws": 4,
+      "searches": 0
+    },
+    {
+      "tick": 60,
+      "visited": 14,
+      "dispatched": 5,
+      "delayed": 9,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 7,
+      "draws": 5,
+      "searches": 0
+    },
+    {
+      "tick": 61,
+      "visited": 14,
+      "dispatched": 4,
+      "delayed": 10,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 4,
+      "draws": 4,
+      "searches": 0
+    },
+    {
+      "tick": 62,
+      "visited": 14,
+      "dispatched": 6,
+      "delayed": 8,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 6,
+      "draws": 6,
+      "searches": 0
+    },
+    {
+      "tick": 63,
+      "visited": 14,
+      "dispatched": 0,
+      "delayed": 14,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 0,
+      "draws": 0,
+      "searches": 0
+    },
+    {
+      "tick": 64,
+      "visited": 14,
+      "dispatched": 5,
+      "delayed": 9,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 7,
+      "draws": 5,
+      "searches": 0
+    },
+    {
+      "tick": 65,
+      "visited": 14,
+      "dispatched": 3,
+      "delayed": 11,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 3,
+      "draws": 3,
+      "searches": 0
+    },
+    {
+      "tick": 66,
+      "visited": 14,
+      "dispatched": 7,
+      "delayed": 7,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 8,
+      "draws": 7,
+      "searches": 0
+    },
+    {
+      "tick": 67,
+      "visited": 14,
+      "dispatched": 0,
+      "delayed": 14,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 0,
+      "draws": 0,
+      "searches": 0
+    },
+    {
+      "tick": 68,
+      "visited": 14,
+      "dispatched": 9,
+      "delayed": 5,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 10,
+      "draws": 9,
+      "searches": 0
+    },
+    {
+      "tick": 69,
+      "visited": 14,
+      "dispatched": 0,
+      "delayed": 14,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 0,
+      "draws": 0,
+      "searches": 0
+    },
+    {
+      "tick": 70,
+      "visited": 14,
+      "dispatched": 2,
+      "delayed": 12,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 2,
+      "draws": 2,
+      "searches": 0
+    },
+    {
+      "tick": 71,
+      "visited": 14,
+      "dispatched": 7,
+      "delayed": 7,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 7,
+      "draws": 7,
+      "searches": 0
+    },
+    {
+      "tick": 72,
+      "visited": 14,
+      "dispatched": 5,
+      "delayed": 9,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 5,
+      "draws": 5,
+      "searches": 0
+    },
+    {
+      "tick": 73,
+      "visited": 14,
+      "dispatched": 1,
+      "delayed": 13,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 2,
+      "draws": 1,
+      "searches": 0
+    },
+    {
+      "tick": 74,
+      "visited": 14,
+      "dispatched": 6,
+      "delayed": 8,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 6,
+      "draws": 6,
+      "searches": 0
+    },
+    {
+      "tick": 75,
+      "visited": 14,
+      "dispatched": 0,
+      "delayed": 14,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 0,
+      "draws": 0,
+      "searches": 0
+    },
+    {
+      "tick": 76,
+      "visited": 14,
+      "dispatched": 9,
+      "delayed": 5,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 10,
+      "draws": 9,
+      "searches": 0
+    },
+    {
+      "tick": 77,
+      "visited": 14,
+      "dispatched": 3,
+      "delayed": 11,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 3,
+      "draws": 3,
+      "searches": 0
+    },
+    {
+      "tick": 78,
+      "visited": 14,
+      "dispatched": 2,
+      "delayed": 12,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 3,
+      "draws": 2,
+      "searches": 0
+    },
+    {
+      "tick": 79,
+      "visited": 14,
+      "dispatched": 0,
+      "delayed": 14,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 0,
+      "draws": 0,
+      "searches": 0
+    },
+    {
+      "tick": 80,
+      "visited": 14,
+      "dispatched": 10,
+      "delayed": 4,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 12,
+      "draws": 10,
+      "searches": 0
+    },
+    {
+      "tick": 81,
+      "visited": 14,
+      "dispatched": 4,
+      "delayed": 10,
+      "rngBefore": 5148,
+      "rngAfter": 5148,
+      "busy": [
+        1
+      ],
+      "moves": 5,
+      "draws": 4,
+      "searches": 0
+    }
+  ],
+  "hashes": [
+    "5a54ef21ad6e557930a2a388016ea1f29d29e8f32237e1b33cdc20d1f5520192",
+    "6e431f6d990f49d102cb0e00dd32aacd84950d9568a3a20e867a0966a6d06140",
+    "6811d7e1521e596e3ad4753233037806b03dee197a23bc82f5d36e7b8acf60df",
+    "cdcccb840fe3df820c2f43ee5858a298f5f18da0f1f1c0230778f90c680c45c4",
+    "5c6140244be2c58fdebd8443e4ab8f6dc33b71ad7003759cc824d29d411543b2",
+    "c75a572b47f0fc48508c2c511aa51923bdecd58598082685d111ac6051743304",
+    "2a151abca8d09f05445f8d9d6130810f5dfd96764c926ecb5ed0423ff5a52d05",
+    "0298d4c9b9b55434d7aeaaf5062e0dbb8dd2f7870f32e032fad75574b70cf534",
+    "06ab433f29ffa28084cb1ca046f8e084d006ff8c33f5e49df0a7f5ff7a3dab34",
+    "4c8cc56d3ee04e3f7c5c44e5d84a6336b2fa84179a39cbf91f7ff0e34ab4dbb8",
+    "32634f25f45aed55b36d09c25f5dce7e471270ffce1eab9b2fed94bcb641b391",
+    "c58d08dbd7717779e2aff46bac6a472f1e3de395c426e8718e973bff4fcd5e21",
+    "305463627c521b0d9fa83809caa872855aecf09c112db3f53cf41ca0f5317f3e",
+    "40af37fb970b87af27dcb6e09a37aea8a053cbf29aa8f419ca9a7a6a7292465d",
+    "8d9a6aea1b857f5d07a48502eeb5017ac68eb566a42707ddd180252ecf7c85b2",
+    "e66a2d578ba8cd3dfdc89609a7280067abe42a8aef38cfbd0f517f5db2ff852b",
+    "fb0329189a677137b4280a943012d7e27ac7b27d4a9dca1c424576aba81dc81f",
+    "5ed7ec0b301af477f0ad0781dd52d78196a6a0cea9e6afb12caf9869c2bebdf6",
+    "ef02fdaa5179fce451b2ffbd4b21c4d2bedf3f0e2cb1b56d60d5355a1386f43e",
+    "8edbdf58368fa3ddc07d45bce57c993219ca33d9dbd12f36ac5cf30679741350",
+    "332a588f835a0f8b8bb4fd525cfccf3e17232c473c2f26a1df5ed9e2abea4bc4",
+    "fbefd51983c64a50ca618c7a0d4e449515501ca7892933ccec9cf1da0ae18ea3",
+    "269a4b5384725da41d7b6e560d1c790a1771a6b423e87a796099d9d2fbd859b6",
+    "aca30e546b8cc355a7bafc42b4462a78e6bf79394bbf45782b0bd45c0c6dc3e2",
+    "01ede1cb35696a55fa7b1848cd858fd3d468d49f5593e79d752561e012219e77",
+    "8ee6c5e6cca0118ff61d8d4954895e1641885b1000f364114b26f21b50f2a02f",
+    "d5ab377d0d531994a172ada456ad789accba1ce5af1af0e01a3ef27ff0bde9f5",
+    "9f2001f6f8abfbe76a65ac8e88cb5ccc48491853642f7fe9ef41043a40caaef9",
+    "732d21ca79a1f83e9d73a8566137253795674bd33b5b58ec90de105eab2cc098",
+    "a6c83ee69b53dd2ba440e9d883c6a33a81cf3d649ffff425cf7af73c7477c778",
+    "a229c59aa31611f8636cc93d8a87b99aee57115e4c6fc311324446c52f991b76",
+    "46e87533b6353d07d98f3c75a02f134731496dfdd107d5ee325d082141ac623c",
+    "239db337d6c289f7cddcf6dc11a7e32d23e655274bccd92c1d7a06e0e8347e70",
+    "f2444da5477a65b09d190c0d8e39f4dc5abe2def0e4cf6b743d806b43932747a",
+    "d47e48b609e9b28b5ae66034e1fb7608ef23f2dc0677f778db81e3440175c856",
+    "574ad6e0c8109651705cbb80b6a581d94f97d848e4b97fc669ecf0a770555962",
+    "d514fd51146b50349fa6760edd3bf9db9822f3c1923c51fdd914787f060ad9f8",
+    "beaa9f43c73dec75dbe44a5581dcc4d92f0ffdce23b7c830d0a43afe205d1b6d",
+    "dee43b316a8accc5fa1edd48aa429ac2508240006920c73937e75ea091a2634a",
+    "733beb0b0a3faea34bae41cc6228981f031530d0985d205b7ddba5eb8af1db34",
+    "7882b8307d0e77950a9fb0f12bbb0ecf2e080a1fd6b1647fb25f5cf55820fa52",
+    "95e61a1ccff7f8ff37e963243cb2194d1383bdba0d7b71572b5a1b0d0691acf7",
+    "9c7968523ee95d219a5410fdbbde3f17dda3ff4d88d8b80ee6f73104b21a5325",
+    "9c7968523ee95d219a5410fdbbde3f17dda3ff4d88d8b80ee6f73104b21a5325",
+    "77ed12b603fe61e9e81fedaddccc4b22970e900506f695d1a370e2c05c55f89a",
+    "77ed12b603fe61e9e81fedaddccc4b22970e900506f695d1a370e2c05c55f89a",
+    "b13916507fd28453b04e36fee224c96f473fdff24eeb1d53bce89f5001eff1ad",
+    "2d9a27db276fba93b2ed152288866953577583412d69c59a0678f521c124b39f",
+    "e42aea953dc9a3af09c53b17fefb5e7ea1313c899744d7a6b6bde2c21b721e82",
+    "e42aea953dc9a3af09c53b17fefb5e7ea1313c899744d7a6b6bde2c21b721e82",
+    "8b1672ecc6cce8308c33346fefaf97e7ffff72326fca7d6f055bc2c1921cab57",
+    "77566ae03f69de2c614cb147f59f58692f6e8aebdae71f8ee4bc01e7c626da96",
+    "2b0edf7b97a3b84ed2afb6d274d86c210e4337e7e612da796cc839de0afd03e8",
+    "07b42d94d1a9bae4711d1a1a2b721f702d9e3d9a881c582d3b06f8b2edae30fd",
+    "07b42d94d1a9bae4711d1a1a2b721f702d9e3d9a881c582d3b06f8b2edae30fd",
+    "07b42d94d1a9bae4711d1a1a2b721f702d9e3d9a881c582d3b06f8b2edae30fd",
+    "23dbdc9a288262eacdb19cfbd5679e48530ee1cf347385ed2e8e7ba2b5aa52e5",
+    "23dbdc9a288262eacdb19cfbd5679e48530ee1cf347385ed2e8e7ba2b5aa52e5",
+    "23dbdc9a288262eacdb19cfbd5679e48530ee1cf347385ed2e8e7ba2b5aa52e5",
+    "daf1e355f94b8a851be2c8fd326fd008d53b2ccd2029f713fd79ff6a1e245a24",
+    "e6d2570e5dd4e87a0fd4b6ccc4c657324f6f28efe1d12ef78ccc3d2b9af5d8ba",
+    "ba84a02a2fb905699090c3a7401dae6e51ee5c5f39ffd23bdef323eb914f6ec5",
+    "8757970c37063b8a7b81ea7d594f9805084e096e8c5ab97fef5242487faa94cc",
+    "8757970c37063b8a7b81ea7d594f9805084e096e8c5ab97fef5242487faa94cc",
+    "6157432d32f378ae114f2f93acde5f7523088d86edf5e73724a9cc65056af746",
+    "b6eed8d77f6e528a59614cc0d745c1d8b38b6326bd6e5924ca83124cc22b5483",
+    "3d838d6e1cb74662ca8a7989980a07ad29215fa195977de04a7cd670550d1627",
+    "3d838d6e1cb74662ca8a7989980a07ad29215fa195977de04a7cd670550d1627",
+    "6fd705a9c9c4e3b6335d023c3da2cf13de9c43adc13d9ad411471f84e58df786",
+    "6fd705a9c9c4e3b6335d023c3da2cf13de9c43adc13d9ad411471f84e58df786",
+    "6fd705a9c9c4e3b6335d023c3da2cf13de9c43adc13d9ad411471f84e58df786",
+    "5ff84f3a2c3eab096dbce36a537a25dd66924cd19da483095a1adf5c16572c9a",
+    "383020450f35eb4dfd0c5cb962d31f888247d736a7ea6febe9a1295ae21e878c",
+    "88a19333c9d4fe640352f2a92afbe8700dcb4fcd820df3dfc131ab2ebe626014",
+    "dc3070e99f1f6b654b4f0d5fe70922484faf194de88eb09fdd5d4f5438fc2444",
+    "0b9a05b26541991a65fdf91d8c5e3a2b209d5d504021ec5cc65c44f9f415eac1",
+    "e4aadcdae061457dfa28ffe8a8f57fe987c5247cd1d044603a7d83a8b0bcb977",
+    "cccae16648935af5b677e0cb4712ec270ec00e31dc9899125fa95f28a90482cf",
+    "b4c52abf8f3fdd68a6d75e67754bec5e4980a5f213a7ff1aca2383db2caa3039",
+    "f2df0083283f3905fa2e30ba7ba3f8934e1a06b2ae008bd73db55625a7fd3d9a",
+    "29bc552530823a8972f04b6d17e3be3fa4eb987100cf291e7c944a7beb3b48b8",
+    "39202c400959ff34e943540ad8f382547e0c8ce961b6c3621e7926d6e0c9d478",
+    "6af85f55d50c3bc1faadc31b8867f00f0f9aaf2314ef2a806efdf45ed0b91036"
+  ]
+}

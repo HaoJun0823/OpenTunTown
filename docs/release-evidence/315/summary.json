@@ -1,0 +1,107 @@
+{
+  "batch": 315,
+  "playerBuild": 314,
+  "exeSha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+  "seed": {
+    "batch": 314,
+    "sha256": "ec2f24c108badd7aa7e00c1821e6c4c6d5fcec6d9a18c583ffab9330c4c595fa",
+    "scene": 412,
+    "frame": 10242,
+    "frozenHashMatched": true,
+    "coldStartReplayed": false
+  },
+  "natural": {
+    "stages": 2,
+    "checkpoints": 3,
+    "distinctCheckpointHashes": 2,
+    "ordinaryCalls": 115,
+    "completedScripts": 9,
+    "mapFrameDelta": 106,
+    "victories": [
+      21
+    ],
+    "actions": 95,
+    "battleTicks": 3031,
+    "restoreSweeps": 20,
+    "finalHash": "a5f3ac1f7d03d1facbc1005f26c8d87e87a979d1207e95008937c18a7ac5b4cb",
+    "independentReplayByteIdentical": true
+  },
+  "resultAudit": {
+    "exit": 0,
+    "originalGraphNodes": 521,
+    "observedEdits": 3,
+    "nativeSourceSlots": [
+      0,
+      1,
+      4,
+      2,
+      3
+    ],
+    "restoredRoster": [
+      435,
+      562,
+      563,
+      551,
+      1
+    ],
+    "finalParty": [
+      435,
+      1
+    ],
+    "busyEditedDescriptorsObserved": 0
+  },
+  "healing": {
+    "count": 4,
+    "total": 132,
+    "bandages": 16
+  },
+  "initialBoundaryDiagnostic": {
+    "sameBattleReceipts": true,
+    "initialSceneBeforeStableSave": 420,
+    "finalSceneAfterStableSave": 399,
+    "enginePatchRequired": false
+  },
+  "core": {
+    "compileExit": 0,
+    "testExit": 0,
+    "tests": 1321,
+    "pass": 1321
+  },
+  "architecture": {
+    "exit": 0,
+    "imports": 1361,
+    "violations": 0,
+    "typescript": "5.8.3",
+    "temporaryLocalLink": true
+  },
+  "registry": {
+    "exit": 0,
+    "testExit": 0,
+    "tests": 15,
+    "partialDispatch": 185
+  },
+  "coreReload": {
+    "exit": 0,
+    "checkpointCases": 3,
+    "ordinaryFrames": 24
+  },
+  "browser": {
+    "exit": 0,
+    "checkpointCases": 2,
+    "pageErrors": [],
+    "networkRequests": []
+  },
+  "build": {
+    "playerSha256": "3cf767f4dc7cdd36d9e39f337f045a64aee52bd5759b744309b48d82fc9cd960",
+    "twoBuildsMatch314": true,
+    "typecheckExit": 2,
+    "viteBuildExit": 2,
+    "vitestExit": 127
+  },
+  "guards": {
+    "wrongSeedRejected": true,
+    "nonemptyOutputRejected": true,
+    "tamperedCheckpointRejected": true
+  },
+  "limits": "No production runtime or existing test change. No new cold start, full 604-contract run, full DOS differential or full campaign. Two browser checkpoint cases; no full browser battle. No active busy path descriptor observed at result edits."
+}

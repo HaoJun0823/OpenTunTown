@@ -1,0 +1,38 @@
+{
+  "scope": "Fresh audit, quick subset and natural opening; production runtime byte-identical to Batch299; archived browser/full battle matrix not rerun.",
+  "productionSourceChanges": 0,
+  "coreTests": 1299,
+  "architectureImports": 1361,
+  "architectureViolations": 0,
+  "coordinatorTests": 35,
+  "releaseTests": 6,
+  "registryTests": 13,
+  "newRegistryTests": 6,
+  "baselineLedgerRejections": [
+    {
+      "stage": "original",
+      "rejected": "Stale audit status summary"
+    },
+    {
+      "stage": "summary-only-corrected",
+      "rejected": "Invalid evidence path: CHNA:0x15 Batch177: bounded result-phase current-map single follower behavior write retained through ordinary restore; other result actor/field selectors remain guarded."
+    }
+  ],
+  "nativeRegistryAuditExitCode": 0,
+  "integrityExitCode": 0,
+  "initialIntegrityExitCode": 1,
+  "initialIntegrityIssue": "MAPW child exit1 while another core compilation ran; stderr not displayed; exact cause unconfirmed; improve error diagnostic and rerun after core build.",
+  "naturalExitCode": 0,
+  "naturalReportSha256": "18f5635a4497cb7ba6ecd6fffafbb3b17e1303d8f30ca5dc61ee8a2a5c424a17",
+  "naturalCheckpointSha256": "355f7ceefb0352704ec0a9230a1faa4b77e56e05925896d00c21f768b2dc1805",
+  "playerSha256": "ceda912c3238615b9dcd321b4216747d48fa7aea9d3b8777d970a796392a107e",
+  "repeatPlayerSha256": "ceda912c3238615b9dcd321b4216747d48fa7aea9d3b8777d970a796392a107e",
+  "quickPlayerSha256": "ceda912c3238615b9dcd321b4216747d48fa7aea9d3b8777d970a796392a107e",
+  "standardTypecheckExitCode": 2,
+  "standardBuildExitCode": 2,
+  "standardTestExitCode": 127,
+  "formalLockedToolchainReady": false,
+  "browserRerun": false,
+  "fullManifestExecuted": false,
+  "fullColdStartExecuted": false
+}

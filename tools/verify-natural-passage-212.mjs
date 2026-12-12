@@ -131,15 +131,33 @@ function settle(){
  const result=combat.result();
  if(req.encounterId===4||process.argv.includes('--result-bank'))log('native-result-bank',{actors:combat.nativeFrameSnapshot?.actors.map(a=>({slot:a.slot,id:a.id,type:a.type,hp:a.hp,phase:a.phaseWord>>>16,flags:a.flags,locks:a.targetLocks,pathSlot:a.pathSlot,position:a.position,target:a.target,animation:a.animation,variant:a.variant,frame:a.frame,screenX:a.screenX,screenY:a.screenY})),busyPaths:Object.entries(combat.nativePathPoolSnapshot??{}).filter(([k,v])=>v.busy).map(([k])=>k)});
  battles.push({encounter:req.encounterId,outcome:result.outcome,actions:result.actions,ticks:combat.snapshot.ticks,reward:result.reward,skills,...(combat.timedBattleStatus?{timed:combat.timedBattleStatus}:{})});
- log('battle',battles.at(-1));b.resumeBattle();
+ log('battle',battles.at(-1));b.resumeBattle(false,process.argv.includes('--prepared-defeat'));
  if(process.argv.includes('--require-victory')&&result.outcome!==2)
    throw Error('Natural victory-only route lost encounter '+req.encounterId+' (actual outcome '+result.outcome+')');
 }
+const preparedDefeatWitnesses=[];
 function drain(choice=0){
  const kinds={};
  for(let i=0;b.phase==='script'&&i<10000;i++){
    const ev=b.event;assert(ev);if(process.argv.includes('--progress'))log('script-progress',{i,kind:ev.kind,trace:b.trace.slice(-1)});kinds[ev.kind]=(kinds[ev.kind]??0)+1;eventCounts[ev.kind]=(eventCounts[ev.kind]??0)+1;
    if(ev.kind==='dialogue'&&process.argv.includes('--dialogue-log'))log('dialogue',ev.text);
+   if(ev.kind==='wait'&&(ev.resultPresentation===0x47||ev.resultPresentation===0x25)){
+     const p=b.preparedDefeat;
+     assert(p&&p.opcode===ev.resultPresentation&&p.plan.settlement.outcome===1);
+     assert(!b.checkpointAvailable);
+     const before={money:b.displayScript.money,creative:b.displayWorld.chnaParty.creativePoints,rng:b.displayWorld.randomCursor,trace:b.trace};
+     assert.throws(()=>b.resumeBattle(false,true));assert.throws(()=>b.exportCheckpoint());
+     assert.deepEqual({money:b.displayScript.money,creative:b.displayWorld.chnaParty.creativePoints,rng:b.displayWorld.randomCursor,trace:b.trace},before);
+     if(ev.resultPresentation===0x47)assert.equal(before.trace.at(-1).opcode,0x47);
+     else{
+       const prev=preparedDefeatWitnesses.at(-1);
+       assert(prev&&prev.opcode===0x47);assert.deepEqual(prev.plan,p.plan.retreat);
+       assert(!before.trace.slice(prev.traceLength).some(t=>t.opcode===0x25));
+     }
+     preparedDefeatWitnesses.push({opcode:ev.resultPresentation,encounter:p.plan.encounterId,plan:p.plan.retreat,
+       money:before.money,creative:before.creative,traceLength:before.trace.length,trace:before.trace.slice(-3),
+       checkpointBlocked:true,duplicateResumeBlocked:true});
+   }
    if(ev.kind==='battle')settle();
    else{
      if(ev.kind==='wait'&&b.resultBattleFrame){
@@ -158,6 +176,13 @@ function drain(choice=0){
       log('choice',{index:selected,count:ev.options.length,target:ev.options[selected].target});
     }
     b.advance(selected);
+    if(ev.kind==='wait'&&ev.resultPresentation===0x25&&b.phase==='field'){
+      const events=b.events,retreat=events.filter(e=>e.kind==='battle-retreat'),
+        restored=events.filter(e=>e.kind==='battle-result'&&e.phase==='restored'&&e.outcome===1),
+        mapRestore=events.filter(e=>e.kind==='presentation-request'&&e.opcode===0x25&&e.service==='map-restore');
+      assert.equal(retreat.length,1);assert.equal(restored.length,1);assert.equal(mapRestore.length,1);
+      preparedDefeatWitnesses.at(-1).committedEvents={retreat,restored,mapRestore};
+    }
    }
  }
  assert.equal(b.phase,'field',b.reason??'script budget');return kinds;
@@ -273,7 +298,7 @@ function portal(target){
 function status(){const s=state(),party=current().w.chnaParty;return {...s,equipment:party.slots[4].equipment,calculated:party.slots[4].calculated,action:party.slots[4].actionId,cp:party.creativePoints};}
 
 function report(error){
- const result={batch:212,inputSha256,stage,scope:'Continuation of the new-game natural campaign checkpoint, ordinary movement, original contacts and combat inputs; no injected flags, items, position or result.',phase,error,traceTail:b.trace.slice(-12),initial,final:status(),steps:moves.length,completed:scripts.length,battles,scripts,resultDraws,zeroPowerWitnesses,menuOperations,eventCounts};
+ const result={batch:212,inputSha256,stage,scope:'Continuation of the new-game natural campaign checkpoint, ordinary movement, original contacts and combat inputs; no injected flags, items, position or result.',phase,error,traceTail:b.trace.slice(-12),initial,final:status(),steps:moves.length,completed:scripts.length,battles,scripts,resultDraws,zeroPowerWitnesses,menuOperations,eventCounts,...(process.argv.includes('--prepared-defeat')?{preparedDefeatWitnesses}: {})};
  fs.writeFileSync(output,JSON.stringify(result,null,2)+'\n');log('result',{...result,scripts:undefined});
 }
 

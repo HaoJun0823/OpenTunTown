@@ -1,0 +1,242 @@
+{
+  "scope": "Actual Batch289 committed playback browser UI from isolated original ORC16 seed, three original GF requests injected into diagnostic callbacks; actual audio dispatch trace, not acoustic output or natural campaign.",
+  "build": 289,
+  "titleHash": "164b5c241d6e2358ff9ee04c072636f1994eb91e54ef525bbf93d1b85ec63362",
+  "success": {
+    "status": {
+      "kind": "applied",
+      "scene": 300,
+      "encounter": 16
+    },
+    "camera": 20,
+    "money": 1010,
+    "rng": 5624,
+    "sweeps": 20,
+    "completed": 1,
+    "originalScreenTextStyle": {
+      "ink": 170,
+      "shadow": 161,
+      "plain": false
+    },
+    "allOtherCheckpointFieldsEqual": true,
+    "checkpoint": "9d81f17edccdd8391635936187835ecf668073b82066bf2be8b189d6bf6d0457",
+    "previewReadOnly": true,
+    "downloadEqual": true,
+    "reloadEqual": true,
+    "trace": {
+      "frames": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "cues": [
+        {
+          "tick": 2,
+          "cues": [
+            {
+              "kind": "sample-play",
+              "id": 140,
+              "loops": 1
+            }
+          ],
+          "trace": [
+            {
+              "kind": "play",
+              "at": 16.24235827664399,
+              "channel": 5,
+              "id": 140,
+              "loops": 1,
+              "rate": 1,
+              "until": 17.244471655328798
+            }
+          ],
+          "audioState": "running"
+        },
+        {
+          "tick": 7,
+          "cues": [
+            {
+              "kind": "sample-play",
+              "id": 138,
+              "loops": 1
+            },
+            {
+              "kind": "sample-release",
+              "id": 140
+            }
+          ],
+          "trace": [
+            {
+              "kind": "play",
+              "at": 16.24235827664399,
+              "channel": 5,
+              "id": 140,
+              "loops": 1,
+              "rate": 1,
+              "until": 17.244471655328798
+            },
+            {
+              "kind": "play",
+              "at": 16.541315192743763,
+              "channel": 4,
+              "id": 138,
+              "loops": 1,
+              "rate": 1,
+              "until": 17.035492063492065
+            },
+            {
+              "kind": "release-request",
+              "at": 16.541315192743763,
+              "channel": null,
+              "id": 140
+            },
+            {
+              "kind": "stop",
+              "at": 16.541315192743763,
+              "channel": 5,
+              "id": 140,
+              "reason": "explicit-id"
+            }
+          ],
+          "audioState": "running"
+        }
+      ],
+      "didPause": true
+    }
+  },
+  "skipped": {
+    "status": {
+      "kind": "applied",
+      "scene": 300,
+      "encounter": 16
+    },
+    "camera": 20,
+    "money": 1010,
+    "rng": 5624,
+    "sweeps": 20,
+    "completed": 1,
+    "originalScreenTextStyle": {
+      "ink": 170,
+      "shadow": 161,
+      "plain": false
+    },
+    "allOtherCheckpointFieldsEqual": true,
+    "checkpoint": "9d81f17edccdd8391635936187835ecf668073b82066bf2be8b189d6bf6d0457",
+    "previewReadOnly": true,
+    "downloadEqual": true,
+    "reloadEqual": true,
+    "trace": {
+      "frames": [
+        1,
+        2
+      ],
+      "cues": [
+        {
+          "tick": 2,
+          "cues": [
+            {
+              "kind": "sample-play",
+              "id": 140,
+              "loops": 1
+            }
+          ],
+          "trace": [
+            {
+              "kind": "play",
+              "at": 25.01079365079365,
+              "channel": 5,
+              "id": 140,
+              "loops": 1,
+              "rate": 1,
+              "until": 26.01290702947846
+            }
+          ],
+          "audioState": "running"
+        },
+        {
+          "tick": null,
+          "cues": [
+            {
+              "kind": "sample-release",
+              "id": 140
+            }
+          ],
+          "trace": [
+            {
+              "kind": "play",
+              "at": 25.01079365079365,
+              "channel": 5,
+              "id": 140,
+              "loops": 1,
+              "rate": 1,
+              "until": 26.01290702947846
+            },
+            {
+              "kind": "release-request",
+              "at": 25.01079365079365,
+              "channel": null,
+              "id": 140
+            },
+            {
+              "kind": "stop",
+              "at": 25.01079365079365,
+              "channel": 5,
+              "id": 140,
+              "reason": "explicit-id"
+            }
+          ],
+          "audioState": "suspended"
+        }
+      ],
+      "didPause": true
+    }
+  },
+  "fallback": {
+    "status": {
+      "kind": "fallback",
+      "scene": 300,
+      "encounter": 16,
+      "reason": "Error: Unsupported original post-restore transaction at tick 20"
+    },
+    "camera": 0,
+    "money": 1010,
+    "rng": 5624,
+    "sweeps": 0,
+    "completed": 1,
+    "originalScreenTextStyle": {
+      "ink": 170,
+      "shadow": 161,
+      "plain": false
+    },
+    "allOtherCheckpointFieldsEqual": true,
+    "checkpoint": "e7f3b4c2e097996d1984267eae6ff23b55f6cbf1719823434bf10282de9f8b87",
+    "previewReadOnly": true,
+    "downloadEqual": true,
+    "reloadEqual": true,
+    "trace": {
+      "frames": [],
+      "cues": [],
+      "didPause": false
+    }
+  },
+  "pageErrors": [],
+  "networkRequests": [],
+  "playerSha256": "adedb6e5a520a8dee24f3c025b37e8a51db0e29265ce9bc88737e0176cef532a"
+}

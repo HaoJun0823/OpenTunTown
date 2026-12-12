@@ -1,0 +1,77 @@
+{
+  "batch": 315,
+  "playerBuild": 314,
+  "seedSha256": "ec2f24c108badd7aa7e00c1821e6c4c6d5fcec6d9a18c583ffab9330c4c595fa",
+  "stages": [
+    {
+      "stage": "approach",
+      "phase": "orc21-ready",
+      "seedSha256": "ec2f24c108badd7aa7e00c1821e6c4c6d5fcec6d9a18c583ffab9330c4c595fa",
+      "reportSha256": "464b5788f62962e94af77ee6c30822e3f4915e7b2f6d655768674f52e4f8279a",
+      "checkpointCount": 2,
+      "steps": 47,
+      "completed": 8,
+      "battles": []
+    },
+    {
+      "stage": "orc21",
+      "phase": "victory21",
+      "seedSha256": "dbf58adf79fd3042338bd1f84bd79d79fc75f72060378c5e2f730d632dfea1bc",
+      "reportSha256": "f6270e9441d05047b1c372f61beca4d0c33f0c969963b0b087e284a1b885a3b7",
+      "checkpointCount": 1,
+      "steps": 68,
+      "completed": 1,
+      "battles": [
+        {
+          "encounter": 21,
+          "outcome": 2,
+          "ticks": 3031,
+          "actions": 95,
+          "currentRestore": {
+            "result": {
+              "kind": "applied",
+              "scene": 420,
+              "encounter": 21
+            },
+            "waits": 1,
+            "returnInfo": {
+              "evacuatedSlots": [],
+              "hasPreview": false,
+              "stages": 0,
+              "frames": 0,
+              "hasRestoration": false
+            },
+            "sweeps": 20,
+            "rngBefore": 6368,
+            "rngAfter": 6368,
+            "visited": 0,
+            "dispatched": 0,
+            "moves": 0,
+            "draws": 0,
+            "sounds": 0
+          }
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "stage": "approach/scene420",
+      "filename": "approach.json.scene420.checkpoint",
+      "scene": 420,
+      "frame": 10281,
+      "money": 1401,
+      "rng": 5092,
+      "checkpointSha256": "dbf58adf79fd3042338bd1f84bd79d79fc75f72060378c5e2f730d632dfea1bc"
+    },
+    {
+      "stage": "orc21/victory21",
+      "filename": "orc21.json.victory21.checkpoint",
+      "scene": 399,
+      "frame": 10348,
+      "money": 1763,
+      "rng": 6368,
+      "checkpointSha256": "a5f3ac1f7d03d1facbc1005f26c8d87e87a979d1207e95008937c18a7ac5b4cb"
+    }
+  ]
+}

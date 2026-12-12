@@ -1,0 +1,136 @@
+{
+  "batch": 319,
+  "playerBuild": 314,
+  "exeSha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+  "seed": {
+    "batch": 318,
+    "sha256": "be8c53c3f1230f8fcf5d8e8ff0cd8466d3785e648654a3571259cebe36957c98",
+    "scene": 518,
+    "frame": 12095,
+    "frozenHashMatched": true,
+    "coldStartReplayed": false
+  },
+  "natural": {
+    "stages": 1,
+    "checkpoints": 1,
+    "ordinaryCalls": 66,
+    "completedScripts": 8,
+    "mapFrameDelta": 59,
+    "victories": [
+      25,
+      29
+    ],
+    "actions": 141,
+    "battleTicks": 4124,
+    "restoreSweeps": 40,
+    "finalHash": "e0be77b3cccc575dcc0dab2c7798e2ee08893e978723d44ef6cc81bd3d491f7f",
+    "independentReplayByteIdentical": true
+  },
+  "resultMap": {
+    "auditExit": 0,
+    "commands": 66,
+    "actor": 392,
+    "actorSlot": 27,
+    "moveEvents": 79,
+    "gfFrameEvents": 84,
+    "resultDraws": 62,
+    "uniqueRgba": 47,
+    "partialDraws": 0,
+    "sharedPoolInterleavings": 13,
+    "finalFieldOwners": [
+      {
+        "pathSlot": 0,
+        "cursor": 0,
+        "owners": [
+          {
+            "slot": 0,
+            "id": 552
+          }
+        ]
+      },
+      {
+        "pathSlot": 1,
+        "cursor": 0,
+        "owners": [
+          {
+            "slot": 1,
+            "id": 559
+          }
+        ]
+      }
+    ],
+    "numericPreserved": true,
+    "delay": 20,
+    "delayReset": 25
+  },
+  "movie": {
+    "requests": 644,
+    "spans": 200,
+    "hostObserved": 643,
+    "unobserved": [
+      {
+        "archive": 16,
+        "start": 151,
+        "count": 3,
+        "requested": 153,
+        "remaining": 1,
+        "observed": false,
+        "frameBefore": 12153,
+        "frameAfter": 12153,
+        "phaseAfter": "script"
+      }
+    ]
+  },
+  "healing": {
+    "actions": 16,
+    "actualHpDelta": 554,
+    "firstAidUses": 2,
+    "firstAidBefore": 8,
+    "firstAidAfter": 6,
+    "bandageBefore": 46,
+    "bandageAfter": 32
+  },
+  "core": {
+    "compileExit": 0,
+    "testExit": 0,
+    "tests": 1321,
+    "pass": 1321
+  },
+  "architecture": {
+    "exit": 0,
+    "imports": 1361,
+    "violations": 0,
+    "typescript": "5.8.3",
+    "temporaryLocalLink": true
+  },
+  "registry": {
+    "exit": 0,
+    "testExit": 0,
+    "tests": 15,
+    "partialDispatch": 185
+  },
+  "coreReload": {
+    "exit": 0,
+    "checkpointCases": 1,
+    "ordinaryFrames": 8
+  },
+  "browser": {
+    "exit": 0,
+    "checkpointCases": 1,
+    "pageErrors": [],
+    "networkRequests": []
+  },
+  "build": {
+    "playerSha256": "3cf767f4dc7cdd36d9e39f337f045a64aee52bd5759b744309b48d82fc9cd960",
+    "twoBuildsMatch314": true,
+    "typecheckExit": 2,
+    "viteBuildExit": 2,
+    "vitestExit": 127
+  },
+  "guards": {
+    "wrongSeedRejected": true,
+    "nonemptyOutputRejected": true,
+    "tamperedCheckpointRejected": true
+  },
+  "limits": "No production runtime or existing test change. Actual host journal and frozen report audit, not DOS differential. 643 movie getter frames observed; one boundary frame unavailable. No full movie independent decoding for this batch. No full 604-contract run or full campaign."
+}

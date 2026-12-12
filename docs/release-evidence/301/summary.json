@@ -1,0 +1,455 @@
+{
+  "scope": "Current selected run, not a full release pass; metadata only. Recreate the local run to review artifact bytes.",
+  "baselineBatch": 301,
+  "playerBuild": 299,
+  "counts": {
+    "PASS": 22,
+    "BLOCKED": 4,
+    "INFO": 1
+  },
+  "completeSelectedRun": true,
+  "exitCode": 2,
+  "sourceSha256": "626e2224ed639576b01e79ee1533d5e57f8705ae7d550657156092609fe4c5b7",
+  "manifestSha256": "a4f7752b062c9acc329917f7eece02c4d9c1644df8e1e4980183d51fa952b3df",
+  "selected": [
+    "coordinator-tests",
+    "core-build",
+    "typecheck",
+    "vitest",
+    "core-tests",
+    "architecture",
+    "vite-build",
+    "player-build",
+    "registry-tests",
+    "native-registry",
+    "install-zip",
+    "orc-catalog",
+    "map-load",
+    "checkpoint-189",
+    "restore-normal-301",
+    "restore-skip-301",
+    "restore-matrix-301",
+    "restore-native-301",
+    "restore-mixed-301",
+    "restore-finale-301",
+    "restore-natural-opening-301",
+    "engine-integrity-301",
+    "browser-restore-normal-301",
+    "browser-restore-skip-301",
+    "browser-restore-native-checkpoints-301",
+    "browser-restore-mixed-301",
+    "browser-restore-mixed-finale-301"
+  ],
+  "results": [
+    {
+      "id": "coordinator-tests",
+      "title": "验收工具自身的报告、超时与依赖单测",
+      "group": "基础",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "exitCode": 0,
+      "artifactHashes": {},
+      "durationSeconds": 1.126
+    },
+    {
+      "id": "core-build",
+      "title": "核心 TypeScript 编译（清除旧编译输出后重建）",
+      "group": "基础",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "exitCode": 0,
+      "artifactHashes": {},
+      "compiledTreeSha256": "07ef6bb8b014b08d7762a0c26fd09d3642390683198460adf2df34d4828dcfd0",
+      "durationSeconds": 5.271
+    },
+    {
+      "id": "typecheck",
+      "title": "正式 TypeScript 类型检查",
+      "group": "基础",
+      "status": "BLOCKED",
+      "message": "缺少本地 vite/client 类型定义",
+      "metrics": {},
+      "durationSeconds": 0.0
+    },
+    {
+      "id": "vitest",
+      "title": "正式 Vitest 全套单测",
+      "group": "基础",
+      "status": "BLOCKED",
+      "message": "缺少本地 Vitest",
+      "metrics": {},
+      "durationSeconds": 0.0
+    },
+    {
+      "id": "core-tests",
+      "title": "离线核心断言适配器（独立于 Vitest，不重复累计用例数）",
+      "group": "基础",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "tests": 1299,
+        "pass": 1299,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "exitCode": 0,
+      "artifactHashes": {},
+      "durationSeconds": 7.137
+    },
+    {
+      "id": "architecture",
+      "title": "模块依赖方向与缺失导入",
+      "group": "基础",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "imports": 1361,
+        "violations": 0
+      },
+      "exitCode": 0,
+      "artifactHashes": {},
+      "durationSeconds": 1.071
+    },
+    {
+      "id": "vite-build",
+      "title": "正式 Vite 构建（输出到本地验收目录）",
+      "group": "基础",
+      "status": "BLOCKED",
+      "message": "缺少本地 Vite；缺少本地 vite/client 类型定义；前置：typecheck:BLOCKED",
+      "metrics": {},
+      "durationSeconds": 0.0
+    },
+    {
+      "id": "player-build",
+      "title": "从当前源码重新构建独立播放器",
+      "group": "基础",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "exitCode": 0,
+      "artifactHashes": {
+        "local/OpenTunTown-engine-player.html": "ceda912c3238615b9dcd321b4216747d48fa7aea9d3b8777d970a796392a107e"
+      },
+      "durationSeconds": 4.75
+    },
+    {
+      "id": "registry-tests",
+      "title": "原函数台账导入器单测",
+      "group": "基础",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "exitCode": 0,
+      "artifactHashes": {},
+      "durationSeconds": 0.822
+    },
+    {
+      "id": "native-registry",
+      "title": "原 EXE 指纹、分派及语义台账校验",
+      "group": "原版资料",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "exitCode": 0,
+      "artifactHashes": {
+        "reports/native-registry.json": "dbff600067714cdc754a1f87842635b82e87683de462b4963eacc29e24a049e5"
+      },
+      "durationSeconds": 0.87
+    },
+    {
+      "id": "install-zip",
+      "title": "ZIP 读取与目录逐文件字节一致",
+      "group": "原版资料",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "exitCode": 0,
+      "artifactHashes": {
+        "reports/install-zip.json": "cca0ca02133773fccc6cca16fa25e4c046ded50bf0cb589b4b1a946f0fd814cb"
+      },
+      "durationSeconds": 2.422
+    },
+    {
+      "id": "orc-catalog",
+      "title": "全部 ORC 目录、动作定义及数字规则",
+      "group": "原版资料",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "directoryEntries": 173,
+        "supportedEncounters": 172,
+        "actionCount": 150,
+        "bindings": 748
+      },
+      "exitCode": 0,
+      "artifactHashes": {},
+      "durationSeconds": 0.114
+    },
+    {
+      "id": "map-load",
+      "title": "全部唯一 MAPA 头、区域及原声音配置",
+      "group": "地图",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "headers": 621,
+        "invalid": 0,
+        "emptyRows": 1
+      },
+      "exitCode": 0,
+      "artifactHashes": {
+        "reports/map-load.json": "8182f086088d2ffdc6a94373773fb3e42b78149cbbda411d6185a2965d49838f"
+      },
+      "durationSeconds": 5.86
+    },
+    {
+      "id": "checkpoint-189",
+      "title": "真实 Batch189 存档读取、重导出与确定性普通帧",
+      "group": "自然存档",
+      "status": "BLOCKED",
+      "message": "缺少或SHA256不符：OpenTunTown-Batch189-natural-checkpoint.json",
+      "metrics": {},
+      "durationSeconds": 0.0
+    },
+    {
+      "id": "restore-normal-301",
+      "title": "正式返位/地图演出与两种回退",
+      "group": "Batch301 恢复专项",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "referenceReport": "docs/validation/return-skip-host-299.json",
+        "stableWitnessFields": "all",
+        "rows": 3
+      },
+      "exitCode": 0,
+      "artifactHashes": {
+        "reports/restore-normal-301.json": "e4c9928d9557b8499e4b0cf8c1e6ad2d515929f2d7391f5326167dd0d0271c9a",
+        "reports/restore-normal-301.json.fixture.json": "576a3f8036e7829ca770b630c70f7bd39fdc50ed7a56cc96cd239e015339b9e8",
+        "reports/restore-normal-301.json.checkpoint": "1d6bd96a252593f1985b82e12e3ee8e68954e6c38e99603e01afb4a89935790f"
+      },
+      "durationSeconds": 10.565
+    },
+    {
+      "id": "restore-skip-301",
+      "title": "主动跳过音频事务及故障回退",
+      "group": "Batch301 恢复专项",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "referenceReport": "docs/validation/return-skip-core-299.json",
+        "stableWitnessFields": "all",
+        "rows": 3
+      },
+      "exitCode": 0,
+      "artifactHashes": {
+        "reports/restore-skip-301.json": "5c0997f3582560559ee70f22a2c0f239c5b75709b678bc7d9a7ea8f615b00b4a"
+      },
+      "durationSeconds": 9.606
+    },
+    {
+      "id": "restore-matrix-301",
+      "title": "49条数值胜败恢复及回载差分",
+      "group": "Batch301 恢复专项",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "referenceReport": "docs/validation/cross-scene-restore-matrix-297.json",
+        "stableWitnessFields": "all",
+        "rows": 49
+      },
+      "exitCode": 0,
+      "artifactHashes": {
+        "reports/restore-matrix-301.json": "c8f7b02cadb3388a45c0f13e81f59f5488b0b7fcf9c477e021b13484584ffb0b"
+      },
+      "durationSeconds": 9.811
+    },
+    {
+      "id": "restore-native-301",
+      "title": "6条连续GF原生胜败恢复及回载",
+      "group": "Batch301 恢复专项",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "referenceReport": "docs/validation/cross-scene-restore-native-297.json",
+        "stableWitnessFields": "all",
+        "rows": 6
+      },
+      "exitCode": 0,
+      "artifactHashes": {
+        "reports/restore-native-301.json": "41c14b44a11c3b17ab565f5d609d74a69da97b9e353131b54b0f77d71da2ecc3",
+        "reports/restore-native-301.json.checkpoints/157-40-28-strong-native.checkpoint": "5f0425ad9e8e373b8303298e6f691cac1e69a55d4815bc1a17ed35dc1641d427",
+        "reports/restore-native-301.json.checkpoints/274-37-57-strong-native.checkpoint": "e074e9b254b07e0cbbc379bafa146a507a287e4a4f37d42fc540421b25c62d4d",
+        "reports/restore-native-301.json.checkpoints/56-19-36-weak-native.checkpoint": "37fb2ed55d8fa35713bce3ef7cb3fc4bb6efe4cf1f61fdf5a07ef875e8450f00",
+        "reports/restore-native-301.json.checkpoints/513-22-23-weak-native.checkpoint": "c104e73243901bf1a4a37eb31624d9d1fdc8f29b6e7b2549a55e3019b76fef9f",
+        "reports/restore-native-301.json.checkpoints/603-115-13-weak-native.checkpoint": "1ad0228462038d9abe81fd30cd37fa14785636ec6ac68bd53fc0c3a679ddf36f",
+        "reports/restore-native-301.json.checkpoints/1246-85-8-weak-native.checkpoint": "8feba85db3cd9a76f37bc03ff43c58edea67720233a2153bc5ac4f1d09cd45a4"
+      },
+      "durationSeconds": 15.18
+    },
+    {
+      "id": "restore-mixed-301",
+      "title": "ORC16混合演员原生战后103帧",
+      "group": "Batch301 恢复专项",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "referenceReport": "docs/validation/return-skip-mixed-299.json",
+        "stableWitnessFields": "all",
+        "rows": 1
+      },
+      "exitCode": 0,
+      "artifactHashes": {
+        "reports/restore-mixed-301.json": "9f8039e297a4aff3ea8a3aeac2e06931e0e032b4437b888664329307ceef55a7",
+        "reports/restore-mixed-301.json.fixture.json": "10cbb11d96de50008093ea61b6779714cb89ca49fb12d9e34074115adb0c71ef",
+        "reports/restore-mixed-301.json.checkpoints/300-16-59-strong-native.checkpoint": "ba9d150bab9c6eb10edb3242852f836843cda7f24400f3c35f19224e6e938f43"
+      },
+      "durationSeconds": 9.458
+    },
+    {
+      "id": "restore-finale-301",
+      "title": "强化诊断终章ORC62/63恢复",
+      "group": "Batch301 恢复专项",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "referenceReport": "docs/validation/return-skip-finale-299.json",
+        "stableWitnessFields": "all"
+      },
+      "exitCode": 0,
+      "artifactHashes": {
+        "reports/restore-finale-301.json": "37cf81a975bfb1fc7ccdd1a208e7ecbd7253635890f534d29703fc741d485231",
+        "reports/restore-finale-301.json.checkpoint": "cfeca19150c6ea483459ee588182aaa025a1e996e3036faaed478c7e0adbe109"
+      },
+      "durationSeconds": 7.258
+    },
+    {
+      "id": "restore-natural-opening-301",
+      "title": "当前正式恢复策略下的自然首战",
+      "group": "Batch301 恢复专项",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "referenceReport": "docs/validation/engine-integrity-natural-300.json",
+        "stableWitnessFields": "all"
+      },
+      "exitCode": 0,
+      "artifactHashes": {
+        "reports/restore-natural-opening-301.json": "18f5635a4497cb7ba6ecd6fffafbb3b17e1303d8f30ca5dc61ee8a2a5c424a17",
+        "reports/restore-natural-opening-301.json.checkpoint": "355f7ceefb0352704ec0a9230a1faa4b77e56e05925896d00c21f768b2dc1805"
+      },
+      "durationSeconds": 32.962
+    },
+    {
+      "id": "engine-integrity-301",
+      "title": "原函数与全部CHNA/MAPW静态及隔离探针清点",
+      "group": "Batch301 恢复专项",
+      "status": "INFO",
+      "message": "清点/有界探针完成，不等于所有分支通过",
+      "metrics": {
+        "records": 16
+      },
+      "exitCode": 0,
+      "artifactHashes": {
+        "reports/engine-integrity-301.json": "5589a7ddde1830991724d944dfe047a399635019f07821fc84781d8e4333fe6d"
+      },
+      "durationSeconds": 6.296
+    },
+    {
+      "id": "browser-restore-normal-301",
+      "title": "真实浏览器完整103帧与暂停跳过",
+      "group": "Batch301 恢复专项",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "referenceReport": "docs/validation/return-skip-normal-browser-299.json",
+        "stableWitnessFields": 11
+      },
+      "exitCode": 0,
+      "artifactHashes": {
+        "reports/browser-restore-normal-301.json": "a7f3b3cfb8b88d4aaea19f0f0435488971a097025c2b21beb37a6ec202aef95d"
+      },
+      "durationSeconds": 25.195
+    },
+    {
+      "id": "browser-restore-skip-301",
+      "title": "加速/减少动态效果×有无视觉四路音频验证",
+      "group": "Batch301 恢复专项",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "referenceReport": "docs/validation/return-skip-browser-299.json",
+        "stableWitnessFields": 25,
+        "rows": 4
+      },
+      "exitCode": 0,
+      "artifactHashes": {
+        "reports/browser-restore-skip-301.json": "1a4ada983219d8b1f0891c61d7da2c58169184ae3ff6c7e2a28c7788cd83a7bc"
+      },
+      "durationSeconds": 18.97
+    },
+    {
+      "id": "browser-restore-native-checkpoints-301",
+      "title": "6份原生胜败存档浏览器回载",
+      "group": "Batch301 恢复专项",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "referenceReport": "docs/validation/cross-scene-restore-browser-297.json",
+        "stableWitnessFields": 2,
+        "rows": 6
+      },
+      "exitCode": 0,
+      "artifactHashes": {
+        "reports/browser-restore-native-checkpoints-301.json": "5e935c0764dc04108ab568df1cda5890744cc2cc263409fff4f2602d96e00a1a"
+      },
+      "durationSeconds": 22.984
+    },
+    {
+      "id": "browser-restore-mixed-301",
+      "title": "ORC16原生混合画面完整与跳过",
+      "group": "Batch301 恢复专项",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "referenceReport": "docs/validation/native-mixed-finale-browser-mixed-298.json",
+        "stableWitnessFields": 13
+      },
+      "exitCode": 0,
+      "artifactHashes": {
+        "reports/browser-restore-mixed-301.json": "420901ad91615a849546782d6bc825777849663304158487646d486a43e1d00c"
+      },
+      "durationSeconds": 37.477
+    },
+    {
+      "id": "browser-restore-mixed-finale-301",
+      "title": "原生混合及终章存档实际导入导出",
+      "group": "Batch301 恢复专项",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "referenceReport": "docs/validation/native-mixed-finale-browser-checkpoints-298.json",
+        "stableWitnessFields": 2,
+        "rows": 2
+      },
+      "exitCode": 0,
+      "artifactHashes": {
+        "reports/browser-restore-mixed-finale-301.json": "81c79c34aa55d1b8821388e4d394a29114c05beb54422a9721764a6501c8a0aa"
+      },
+      "durationSeconds": 12.428
+    }
+  ],
+  "review": {
+    "requiredCases": 13,
+    "recordedCases": 13,
+    "passedOrInventory": 13,
+    "errors": [],
+    "verified": true
+  },
+  "fullManifestExecuted": false,
+  "coldStartExecuted": false
+}

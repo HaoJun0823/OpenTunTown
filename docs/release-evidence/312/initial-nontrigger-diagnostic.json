@@ -1,0 +1,1379 @@
+{
+  "batch": 312,
+  "currentPolicy": 312,
+  "stage": "north-battles",
+  "seedSha256": "de8b2d65f3c2f50fce865ba4ef7486113ff40c0322b7d41e8c0040595d134316",
+  "scope": "Continuation of the new-game natural campaign checkpoint, ordinary movement, original contacts and combat inputs; no injected flags, items, position or result.",
+  "phase": "north-battles",
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n\u001b[32m+ actual\u001b[39m \u001b[31m- expected\u001b[39m\n\n\u001b[39m  [\n\u001b[39m    7,\n\u001b[31m-\u001b[39m   31\n\u001b[39m  ]\n",
+  "traceTail": [],
+  "initial": 9381,
+  "final": {
+    "point": {
+      "scene": 366,
+      "p": {
+        "x": 184,
+        "y": 20
+      },
+      "frame": 9518,
+      "phase": "field"
+    },
+    "flags": [
+      10,
+      40,
+      42,
+      46,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      56,
+      141,
+      142,
+      143,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      156,
+      157,
+      158,
+      159,
+      161,
+      185,
+      189,
+      212,
+      220,
+      229,
+      237,
+      238,
+      242,
+      247,
+      269,
+      281,
+      299,
+      307,
+      309,
+      310,
+      311,
+      391,
+      504,
+      506,
+      509,
+      510,
+      511,
+      514,
+      516,
+      517,
+      521,
+      524,
+      526,
+      531,
+      534,
+      546,
+      699,
+      702,
+      703,
+      713,
+      722,
+      723,
+      747,
+      750,
+      788,
+      821,
+      822,
+      901,
+      979,
+      983,
+      984,
+      985,
+      986,
+      994,
+      1012,
+      1013,
+      1016,
+      1018,
+      1019,
+      1026,
+      1031,
+      1075,
+      1078
+    ],
+    "records": [
+      90
+    ],
+    "variables": [
+      4,
+      8,
+      1,
+      3,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "inventory": [
+      {
+        "id": 331,
+        "count": 47
+      },
+      {
+        "id": 124,
+        "count": 1
+      },
+      {
+        "id": 125,
+        "count": 1
+      }
+    ],
+    "money": 701,
+    "party": [
+      {
+        "id": 435,
+        "hp": 58,
+        "maxHp": 58,
+        "level": 9,
+        "mp": 19,
+        "maxMp": 19,
+        "skills": [
+          11,
+          8,
+          13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 562,
+        "hp": 40,
+        "maxHp": 40,
+        "level": 6,
+        "mp": 10,
+        "maxMp": 10,
+        "skills": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 563,
+        "hp": 45,
+        "maxHp": 45,
+        "level": 7,
+        "mp": 12,
+        "maxMp": 12,
+        "skills": [
+          129,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 1,
+        "hp": 68,
+        "maxHp": 68,
+        "level": 9,
+        "mp": 29,
+        "maxMp": 29,
+        "skills": [
+          9,
+          10,
+          15,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "elapsed": {
+      "hours": 7,
+      "minutes": 10
+    },
+    "regionConversation": 324,
+    "partyCount": 3,
+    "equipment": [
+      155,
+      218,
+      6,
+      6,
+      0
+    ],
+    "calculated": [
+      24,
+      17,
+      26
+    ],
+    "action": 13,
+    "cp": 90
+  },
+  "steps": 273,
+  "completed": 138,
+  "battles": [
+    {
+      "encounter": 7,
+      "outcome": 2,
+      "actions": 18,
+      "ticks": 566,
+      "reward": {
+        "money": 40,
+        "totalExperience": 19,
+        "experiencePerSurvivor": 3,
+        "creativePoints": 3,
+        "survivors": 5
+      },
+      "skills": [],
+      "finalParty": [
+        {
+          "key": "P0",
+          "entityId": 435,
+          "hp": 58,
+          "maxHp": 58
+        },
+        {
+          "key": "P1",
+          "entityId": 562,
+          "hp": 40,
+          "maxHp": 40
+        },
+        {
+          "key": "P2",
+          "entityId": 1,
+          "hp": 58,
+          "maxHp": 68
+        },
+        {
+          "key": "P3",
+          "entityId": 563,
+          "hp": 45,
+          "maxHp": 45
+        },
+        {
+          "key": "P4",
+          "entityId": 544,
+          "hp": 24,
+          "maxHp": 45
+        }
+      ],
+      "request": {
+        "kind": "battle",
+        "encounterId": 7,
+        "returnScript": 34806,
+        "special": false,
+        "sceneId": 366
+      },
+      "currentRestore": {
+        "result": {
+          "kind": "applied",
+          "scene": 366,
+          "encounter": 7
+        },
+        "waits": 1,
+        "returnInfo": {
+          "evacuatedSlots": [],
+          "hasPreview": false,
+          "stages": 0,
+          "frames": 0,
+          "hasRestoration": false
+        },
+        "sweeps": 20,
+        "rngBefore": 7324,
+        "rngAfter": 7324,
+        "visited": 0,
+        "dispatched": 0,
+        "moves": 0,
+        "draws": 0,
+        "sounds": 0
+      }
+    }
+  ],
+  "scripts": [
+    {
+      "scene": 366,
+      "reference": 127,
+      "cause": "interaction"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 200,
+      "cause": "region"
+    },
+    {
+      "scene": 366,
+      "reference": 124,
+      "cause": "interaction"
+    }
+  ],
+  "resultDraws": [],
+  "zeroPowerWitnesses": [],
+  "checkpoints": [
+    {
+      "label": "victory7",
+      "sha256": "dd03e6c403adf3a56b0e228fcb4c7ede84086d5b871addbe385c7aac424985e5",
+      "point": {
+        "scene": 366,
+        "p": {
+          "x": 48,
+          "y": 20
+        },
+        "frame": 9382,
+        "phase": "field"
+      },
+      "flags": [
+        10,
+        40,
+        42,
+        46,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        56,
+        141,
+        142,
+        143,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        156,
+        157,
+        158,
+        159,
+        185,
+        212,
+        220,
+        229,
+        237,
+        238,
+        242,
+        247,
+        269,
+        280,
+        281,
+        299,
+        307,
+        309,
+        310,
+        311,
+        391,
+        504,
+        506,
+        509,
+        510,
+        511,
+        514,
+        516,
+        517,
+        521,
+        524,
+        526,
+        531,
+        534,
+        546,
+        699,
+        702,
+        703,
+        704,
+        713,
+        722,
+        723,
+        747,
+        750,
+        788,
+        821,
+        822,
+        901,
+        983,
+        984,
+        985,
+        986,
+        994,
+        1012,
+        1013,
+        1014,
+        1016,
+        1018,
+        1019,
+        1026,
+        1031,
+        1075,
+        1078
+      ],
+      "records": [
+        90
+      ],
+      "variables": [
+        4,
+        8,
+        1,
+        3,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inventory": [
+        {
+          "id": 331,
+          "count": 47
+        },
+        {
+          "id": 124,
+          "count": 1
+        },
+        {
+          "id": 125,
+          "count": 1
+        }
+      ],
+      "money": 701,
+      "party": [
+        {
+          "id": 435,
+          "hp": 58,
+          "maxHp": 58,
+          "level": 9,
+          "mp": 19,
+          "maxMp": 19,
+          "skills": [
+            11,
+            8,
+            13,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 562,
+          "hp": 40,
+          "maxHp": 40,
+          "level": 6,
+          "mp": 10,
+          "maxMp": 10,
+          "skills": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 563,
+          "hp": 45,
+          "maxHp": 45,
+          "level": 7,
+          "mp": 12,
+          "maxMp": 12,
+          "skills": [
+            129,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 1,
+          "hp": 58,
+          "maxHp": 68,
+          "level": 9,
+          "mp": 29,
+          "maxMp": 29,
+          "skills": [
+            9,
+            10,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "elapsed": {
+        "hours": 6,
+        "minutes": 47
+      },
+      "regionConversation": 324,
+      "partyCount": 3,
+      "equipment": [
+        155,
+        218,
+        6,
+        6,
+        0
+      ],
+      "calculated": [
+        24,
+        17,
+        26
+      ],
+      "action": 13,
+      "cp": 90
+    }
+  ],
+  "contacts": [],
+  "talks": [
+    {
+      "id": 544,
+      "slot": 65,
+      "x": 250,
+      "y": 83,
+      "before": {
+        "scene": 366,
+        "p": {
+          "x": 38,
+          "y": 33
+        },
+        "frame": 9381,
+        "phase": "field"
+      },
+      "after": {
+        "scene": 366,
+        "p": {
+          "x": 38,
+          "y": 33
+        },
+        "frame": 9381,
+        "phase": "field"
+      },
+      "kinds": {
+        "wait": 60,
+        "dialogue": 10,
+        "battle": 1
+      },
+      "done": [
+        {
+          "scene": 366,
+          "reference": 127,
+          "cause": "interaction"
+        }
+      ]
+    },
+    {
+      "id": 548,
+      "slot": 62,
+      "x": 289,
+      "y": 106,
+      "before": {
+        "scene": 366,
+        "p": {
+          "x": 184,
+          "y": 20
+        },
+        "frame": 9518,
+        "phase": "field"
+      },
+      "after": {
+        "scene": 366,
+        "p": {
+          "x": 184,
+          "y": 20
+        },
+        "frame": 9518,
+        "phase": "field"
+      },
+      "kinds": {
+        "wait": 42,
+        "dialogue": 16
+      },
+      "done": [
+        {
+          "scene": 366,
+          "reference": 124,
+          "cause": "interaction"
+        }
+      ]
+    }
+  ],
+  "regionWrites": [],
+  "partyChanges": [],
+  "scriptEvents": {
+    "wait": 102,
+    "dialogue": 26,
+    "battle": 1
+  },
+  "faWitnesses": []
+}

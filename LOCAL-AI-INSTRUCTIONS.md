@@ -1,3 +1,131 @@
+# 当前优先任务：实用稳定版自动游玩（工具套件1.0）
+
+若用户要求本地Agent自动游玩、收集错误或验收稳定可玩，请首先执行 [PLAYTEST-AGENT.md](PLAYTEST-AGENT.md) 与 [PLAYTEST-START-HERE.md](PLAYTEST-START-HERE.md)。此任务不要求604项旧全量DOS对照，不修改代码、旧合同、资源或存档；旧说明仅供另行指定历史验证任务使用。从已附真实记录104存档开始，按新协调器真实结果运行、停止、续接和回传反馈包。
+
+---
+
+# Batch 255 冷启动自然链分段验收
+
+`--max-new-cases N` 在新记录N项后退出4，保留PENDING及完整身份；使用相同计划和目录加`--resume`继续。实际从开场、不用历史种子完成24+6=30/393，29生成存档/58产物/28前序参数完整核实。natural-172-orc6历史SHA一致，场景306帧7802。下一项natural-173-whitebrow；优先保持255源指纹及私有运行记录，不为继续改批号。播放器253字节不变，正式工具链与591全量未完成。见 RELEASE-255.md。
+
+# Batch 254 发行验收修订
+
+生产播放器保持253；显式 `playerBuild=253`，修正协调器构建号与发行审阅附加存档。实际一帧复现历史ORC55保存差异，完整/跳过首次可保存帧相同；自然终局217-14重新通过。59个分范围合同48 PASS/3 INFO/4 BLOCKED/1 PARTIAL/3 UNVERIFIED，591项未全量。原诊断SM0/MA0来自用户原CHS包，本地保留；正式锁定工具链仍ENOTCACHED。见 RELEASE-254.md。
+
+# Batch 253 原48恢复后地图确认
+
+新增 `natural-victory-map-restore-growth-253`、`natural-victory-map-restore-count-253`、`victory-map-restore-253`。实际原48恢复完成后一次宿主确认，真实ORC60/55返位25/6扫描、35数值样本独立复算一致，两新自然历史SHA一致；最终2浏览器地图画布冻结及存档往返精确。1201离线核心、7实际专项、590项未全量执行。原20次复合回调及逐帧返位GF未迁移。见 RELEASE-253.md。
+
+# Batch 252 原341D4经验与逐级成长
+
+新增 `growth-stages-252`、`natural-growth-stages-growth-252`、`natural-growth-stages-count-252`。实际48先全槽XP、后邻接原成长行，匹配旧最终计划，正式@@与存档格式不变。2新自然+2旧边界存档SHA一致，3真实浏览器同251存档；1199离线核心、10实际专项、587项未全量执行。合成多级/技能不冒充真实学习；完整画面恢复与DOS差分待完成。见 RELEASE-252.md。
+
+# Batch 251 原48实际奖励草稿
+
+新增 `reward-application-251`、`natural-reward-application-growth-251`、`natural-reward-application-count-251`。实际48金钱一次写草稿、CP一单位增量/补齐余量，原地图恢复及@@不变。真实ORC55/60两自然历史SHA一致，旧46与47/25各复跑，实际3浏览器完整/跳过/升级通过；ORC55完整与跳过浏览器存档字节一致。1196离线核心、10实际专项、584项未全量执行。逐槽XP/成长实际分段尚未迁移。见 RELEASE-251.md。
+
+# Batch 250 原47/25真实边界
+
+新增 `natural-prepared-defeat-250`，真实ORC57原47后和25前各一个宿主等待，保留中间GF及对话，原25实际恢复事件各一次；默认/双等待自然存档同历史SHA。原249胜利自然回归，248浏览器完整/跳过及原资源合同复跑通过。1192离线核心、7实际专项，581项未全量执行。见 RELEASE-250.md。
+
+# Batch 249 原46准备边界
+
+新增 `natural-prepared-victory-249`，实际原46暂停与48继续，历史215-07输出SHA完全一致；真实ORC60和两次ORC55浏览器先221后升级音乐/247。旧驱动按249+检查真实46，199→200仅新显式暂停用例。8实际专项、1188离线核心，580项未全量执行。原47/25展示仍为248宿主预览。见 RELEASE-249.md。
+
+# Batch 248 原败北撤退GF及淡出
+
+新增 `browser-defeat-complete-248`、`browser-defeat-skip-248`、`defeat-playback-248`。真实ORC57两次16行动败北，22撤退扫描、59格步、65原GF绘制，完整24撤退+13淡出采样；暂停/跳过、原47/25一次恢复，历史natural-212-06哈希不变。579项清单，本轮实际5专项通过。宿主预览不冒充原47/25完整时序。见 RELEASE-248.md。
+
+# Batch 247 原胜利音效及升级音乐
+
+新增 `result-audio-247`、`browser-result-audio-growth-247`、`browser-result-audio-growth-skip-247`、`browser-result-audio-defeat-247`。真实ORC60两次Lv25→26，XMI48实际配置与启动、恢复96，46原PCM221通道3一次；ORC57实际败北无两种胜利请求。两旧数值存档、245资源报告字节一致。9实际专项通过、576项未全量执行；完整47/25退场及48时序待迁移。见 RELEASE-247.md。
+
+# Batch 245 原战果计数与音效预览
+
+新增 `result-playback-245`、`browser-result-count-complete-245`、`browser-result-count-skip-245`、`browser-growth-playback-245`。实际两次ORC55完整/跳过CP557→567，PCM247 loops2各播放/释放一次；ORC60零CP升级；预览前后原数值完全相同，原续演统一结算。571项，实际6专项通过；非完整DOS时序。见 RELEASE-245.md。
+
+# Batch 244 原版战果及升级面板
+
+新增 `original-result-art-244`、`browser-battle-growth-art-244`、`browser-battle-defeat-art-244`。真实原字形及索引边框；自然ORC60/57实际结果和一次结算验证。567项清单，本轮8项实际通过，非完整DOS时序。见 RELEASE-244.md。
+
+# Batch 243 原地图旅行与音乐同步
+
+新增 `map-travel-243`、`browser-map-travel-243`，实际41区域33原入口，45次核心提交、4次浏览器旅行、6个复跑字节一致存档。共享scene-load使用实际已修改音乐词，旧自然215-08存档字节一致。当前564项，未全量执行；原淡出700等待及DOS差分待完成。见 RELEASE-243.md。
+
+# Batch 242 原昼夜目标与插值
+
+新增 `daylight-242`、`browser-daylight-242`，历史真实214-09/214-10及seed181，原MAPW目标实际随时间变化；双跑2551帧、5种浏览器RGBA逐字节哈希一致。默认关闭、可选寄存器、原CHNA缓冲保护、宿主名义30回调，非完整DOS时钟对照。现562项，未全量重跑。见 RELEASE-242.md。
+
+# Batch 241 原控制位设置
+
+新增 `field-system-241`、`browser-field-system-241`，真实natural-215-07设置、真实natural-211-07至ORC55首回合。控制位、四方向GF、存档反向还原及血条通过；昼夜插值尚未迁移。当前560项，未全量重跑，见 RELEASE-241.md。
+
+# Batch 240 背包整理与丢弃
+
+新增 `field-bag-240`、`browser-bag-240`，使用真实natural-215-07库存，无注入。原掩码顺序、保护、逐件确认及快捷键实际通过。现558项，未全量重跑，正式工具链仍阻塞。见 RELEASE-240.md。
+
+# Batch 239 原版恢复音效与栏目说明
+
+新增 `field-presentation-239`、`browser-presentation-239`，真实seed181与232/238恢复契约。旧六个浏览器专项明确选择跳过新增首次说明；新增专项默认开启并验证旗标提交、重载和正常/倍速音效。现556项，未全量重跑；见 RELEASE-239.md。
+
+# Batch 238 群体恢复
+
+新增 `field-area-recovery-238`、`browser-area-recovery-238`，实际原资源、natural-217-11及seed183/181。三份副本仅增加诊断药水库存，非自然获得。新增两项验收，现554项；地图施法仍未开放。见 RELEASE-238.md。
+
+# Batch 237 系统与地图定位
+
+新增 `system-resources-237`、`browser-system-237`，使用实际原版资源、seed181及natural-215-07。现552项清单，未全部重跑。236地图验收兼容新增定位字段。正式工具链仍阻塞，见 RELEASE-237.md。
+
+# Batch 236 地图与任务记录
+
+新增 `journal-resources-236`、`browser-journal-236`，使用真实原资源、seed181及natural-208-06。当前550项清单，未全部重跑。见 RELEASE-236.md。
+
+# Batch 235 战果升级及败北
+
+新增 `battle-growth-route-235`、`battle-defeat-route-235`、`browser-battle-growth-235`、`browser-battle-defeat-235`。真实 natural-215-06 / natural-212-05 输入。清单548项，未全量重跑。正式Vite/Vitest环境仍阻塞，见 RELEASE-235.md。
+
+# Batch 234 战斗状态及战果
+
+新增 `browser-battle-result-234`，复用真实 natural-211-07 和233的原输入路线。实际战斗胜利及存档重载；清单544项，未全部重跑。见 RELEASE-234.md。
+
+# Batch 233 战斗UI
+
+新增 `battle-controls-route-233`、`browser-battle-controls-233`、`browser-battle-stock-233`，实际 natural-211-07 及输入路线。清单543项，未全部重跑。见 RELEASE-233.md。
+
+# Batch 232 地图恢复
+
+新增 `field-recovery-232` 与 `browser-recovery-232`。真实 natural-217-11 输入及实际恢复输出；清单540项，未重跑全部。群体恢复仅完成原版静态审计，未开放。见 RELEASE-232.md。
+
+# Batch 231 角色状态与技能
+
+新增 `browser-party-231`，使用 natural-215-07 和 natural-217-13 输出。当前538项，未重跑全部。见 RELEASE-231.md。
+
+# Batch 230 组合界面专项
+
+清单仍537项。加强 `browser-combination` 和 `browser-pda-229`，诊断实际组合与自然背包浏览分开记录；未重新执行完整清单。见 RELEASE-230.md。
+
+# Batch 229 PDA专项
+
+新增 browser-pda-229，使用真实 natural-215-07 输出。全537项未重跑。见 RELEASE-229.md。
+
+# Batch 228 原版装备界面
+
+当前清单536项。新增 `browser-equipment-228`、`follower-overlap-228`，分别使用已有真实自然存档依赖；未重新执行完整清单。见 RELEASE-228.md。
+
+# Batch 227 画面与碰撞专项
+
+新增 `field-depth-227`、`resident-avoidance-227`、`browser-depth-227`。原版默认碰撞和历史核心像素合同保留。通过正式依赖重建实际存档；完整534项尚待重跑。见 RELEASE-227.md。
+
+# Batch 226 界面专项
+
+当前正式清单531项；新增 `browser-native-ui-226`。使用最终HTML、真实原安装ZIP、正式 `natural-base` 与 `courtyard-interaction-225` 生成的存档。见 RELEASE-226.md。完整清单未重跑；旧正文保留历史说明。
+
+# Batch225 Beta 玩家反馈热修复
+
+当前清单530项。先见 [RELEASE-225.md](RELEASE-225.md)。新增 `courtyard-interaction-225`、`browser-interaction-audio-225`，均从真实原版资源重建故障前状态。可用原协调器 `--only browser-interaction-audio-225` 执行依赖闭包；完整回归使用新的 release-225 输出目录，不沿用旧断点。不修改旧存档或期望值；正常Beta限制保留。
+
+---
+
 # Batch224 Beta 当前验收说明
 
 当前清单528项。公开测试版的实际验收范围见 [RELEASE-224.md](RELEASE-224.md)。完整本机回归仍采用 `RUN-VALIDATION.cmd --profile full --generated-seeds --game-dir <原版目录> --out validation-runs/release-224`，请换成实际路径，不能沿用旧批次断点。先执行 `tools/release-check.py preflight`。新增缓存淘汰合同；旧版回归与PARTIAL/UNVERIFIED语义保持。反馈请保留实际报告，不修改期望值。
@@ -103,3 +231,10 @@ Batch220：621地图头现620正常场景、1合法战斗暂停；当前owner的
 
 
 Batch221：剩余4条区域引用均由实际原43招募上下文完成提交，302区域键全部有至少一个执行见证（296结束/6战斗暂停，INFO）。ORC7原低HP恢复实际55→44→33→22→10→39，库存134从1到0，动作57/FALL三目标，独立重跑字节一致。两组敌方历史全集报告与用户本机哈希完全一致；结合ORC7及ORC62当前owner专项，122/122 phase11、38/38 phase15样本均具备动作见证，保留原PARTIAL。新增6项合同至524；生产源码与通关存档不变。详见 `docs/MIGRATION-221.md`。
+
+
+## Batch 246 地图旅行过渡
+新核心合同 `travel-playback-246`，原 `map-travel-243`、
+`browser-map-travel-243` 真实复跑；246浏览器驱动逐色采样，
+旧构建仍走原即时旅行检查。总清单572项，本轮只实际运行
+上述3项及1180离线核心测试。见 RELEASE-246.md。

@@ -204,11 +204,11 @@ export function paintIndexedScreenText(pixels:Uint8Array,palette6:Uint8Array,fon
 }
 /** Direct glyph-only RGBA compatibility path. A panel requires the
  * original indexed background, not an invented RGB reverse lookup. */
-export function paintScreenText(rgba:Uint8ClampedArray,palette6:Uint8Array,font:ChainFont,layers:readonly ScreenTextLayer[]){
+export function paintScreenText(rgba:Uint8ClampedArray,palette6:Uint8Array,font:ChainFont,layers:readonly ScreenTextLayer[],clip?:{x:number;y:number;width:number;height:number}){
   if(rgba.length!==320*200*4)throw new Error('Invalid screen text framebuffer');
   const palette=expandVgaPalette(palette6);
   const put=(x:number,y:number,r:number,g:number,b:number)=>{
-    if(x<0||x>=320||y<0||y>=200)return;
+    if(x<0||x>=320||y<0||y>=200||clip&&(x<clip.x||x>=clip.x+clip.width||y<clip.y||y>=clip.y+clip.height))return;
     const p=(y*320+x)*4;rgba[p]=r;rgba[p+1]=g;rgba[p+2]=b;rgba[p+3]=255;
   };
   const pixel=(x:number,y:number,index:number)=>put(x,y,palette[index*3],palette[index*3+1],palette[index*3+2]);

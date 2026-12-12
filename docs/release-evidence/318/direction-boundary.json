@@ -1,0 +1,54 @@
+{
+  "batch": 318,
+  "scope": "Read-only exact battle-entry and ordinary restore acknowledgment observation; actual production functions called once",
+  "entry": [
+    {
+      "frame": 12094,
+      "request": {
+        "kind": "battle",
+        "encounterId": 28,
+        "returnScript": 10528,
+        "special": true,
+        "sceneId": 518
+      },
+      "actor": {
+        "scene": 518,
+        "slot": 41,
+        "id": 652,
+        "type": 0,
+        "flags": 0,
+        "direction": 6,
+        "behavior": 389,
+        "animation": 34059,
+        "frameWord": 32768
+      }
+    }
+  ],
+  "restored": [
+    {
+      "frame": 12094,
+      "checkpointAvailable": false,
+      "actor": {
+        "scene": 518,
+        "slot": 41,
+        "id": 652,
+        "type": 3,
+        "flags": 0,
+        "direction": 6,
+        "behavior": 389,
+        "animation": 34059,
+        "frameWord": 32768
+      }
+    }
+  ],
+  "differences": [
+    {
+      "field": "type",
+      "before": 0,
+      "after": 3
+    }
+  ],
+  "reportIdentical": true,
+  "checkpointIdentical": true,
+  "checkpointSha256": "be8c53c3f1230f8fcf5d8e8ff0cd8466d3785e648654a3571259cebe36957c98"
+}

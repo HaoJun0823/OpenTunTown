@@ -1,0 +1,524 @@
+{
+  "batch": 321,
+  "scope": "Separate genuine corridor replay; read-only actual result method wrappers, original functions invoked once",
+  "calls": [
+    {
+      "name": "resultActorType",
+      "args": [
+        32768,
+        32776,
+        8000,
+        0
+      ],
+      "mapBefore": {
+        "slot": 11,
+        "id": 8000,
+        "position": 8452,
+        "type": 3,
+        "direction": 6
+      },
+      "mapAfter": {
+        "slot": 11,
+        "id": 8000,
+        "position": 8452,
+        "type": 3,
+        "direction": 6,
+        "pose": {
+          "spriteId": 572,
+          "frameWord": 32768,
+          "frameIndex": 0,
+          "flipX": true,
+          "offsetX": -7,
+          "offsetY": -61,
+          "tileOffsetX": 0,
+          "tileOffsetY": 0,
+          "footprintWidth": 3,
+          "footprintHeight": 1
+        }
+      },
+      "result": {
+        "slot": 11,
+        "id": 8000,
+        "from": 3,
+        "to": 0,
+        "frames": [],
+        "sounds": [],
+        "mapEvents": [
+          {
+            "kind": "frame",
+            "slot": 11,
+            "frame": {
+              "spriteId": 572,
+              "frameWord": 32768,
+              "frameIndex": 0,
+              "flipX": true,
+              "offsetX": -7,
+              "offsetY": -61,
+              "tileOffsetX": 0,
+              "tileOffsetY": 0,
+              "footprintWidth": 3,
+              "footprintHeight": 1
+            }
+          },
+          {
+            "kind": "type",
+            "slot": 11,
+            "type": 0
+          }
+        ]
+      },
+      "numericSha256": "1f64ffb90b70b3d4d5bbba6a6b1f46ca78a76fdfc4ad7897ea786bc76a6da551"
+    },
+    {
+      "name": "resultMapPlacement",
+      "args": [
+        32768,
+        65535,
+        8000,
+        8392,
+        0
+      ],
+      "mapBefore": {
+        "slot": 11,
+        "id": 8000,
+        "position": 8452,
+        "type": 3,
+        "direction": 6,
+        "pose": {
+          "spriteId": 572,
+          "frameWord": 32768,
+          "frameIndex": 0,
+          "flipX": true,
+          "offsetX": -7,
+          "offsetY": -61,
+          "tileOffsetX": 0,
+          "tileOffsetY": 0,
+          "footprintWidth": 3,
+          "footprintHeight": 1
+        }
+      },
+      "mapAfter": {
+        "slot": 11,
+        "id": 8000,
+        "position": 8392,
+        "type": 3,
+        "direction": 6,
+        "pose": {
+          "spriteId": 572,
+          "frameWord": 32769,
+          "frameIndex": 1,
+          "flipX": true,
+          "offsetX": -7,
+          "offsetY": -61,
+          "tileOffsetX": 0,
+          "tileOffsetY": 0,
+          "footprintWidth": 3,
+          "footprintHeight": 1
+        }
+      },
+      "result": {
+        "events": [
+          {
+            "kind": "frame",
+            "slot": 11,
+            "frame": {
+              "spriteId": 572,
+              "frameWord": 32769,
+              "frameIndex": 1,
+              "flipX": true,
+              "offsetX": -7,
+              "offsetY": -61,
+              "tileOffsetX": 0,
+              "tileOffsetY": 0,
+              "footprintWidth": 3,
+              "footprintHeight": 1
+            }
+          },
+          {
+            "kind": "place",
+            "slot": 11,
+            "from": 8452,
+            "to": 8392,
+            "reason": "live-edit"
+          },
+          {
+            "kind": "edit",
+            "header": 90140,
+            "slots": [
+              11
+            ],
+            "field": 65535,
+            "value": 8392
+          }
+        ]
+      },
+      "numericSha256": "1f64ffb90b70b3d4d5bbba6a6b1f46ca78a76fdfc4ad7897ea786bc76a6da551"
+    },
+    {
+      "name": "resultMapFacing",
+      "args": [
+        8000,
+        1
+      ],
+      "mapBefore": {
+        "slot": 11,
+        "id": 8000,
+        "position": 8156,
+        "type": 3,
+        "direction": 6,
+        "pose": {
+          "spriteId": 1677,
+          "frameWord": 32768,
+          "frameIndex": 0,
+          "flipX": true,
+          "offsetX": -6,
+          "offsetY": -61,
+          "tileOffsetX": 0,
+          "tileOffsetY": 0,
+          "footprintWidth": 3,
+          "footprintHeight": 1
+        }
+      },
+      "mapAfter": {
+        "slot": 11,
+        "id": 8000,
+        "position": 8156,
+        "type": 3,
+        "direction": 4,
+        "pose": {
+          "spriteId": 1677,
+          "frameWord": 0,
+          "frameIndex": 0,
+          "flipX": false,
+          "offsetX": -16,
+          "offsetY": -61,
+          "tileOffsetX": 0,
+          "tileOffsetY": 0,
+          "footprintWidth": 3,
+          "footprintHeight": 1
+        }
+      },
+      "result": {
+        "slot": 11,
+        "id": 8000,
+        "direction": 4,
+        "events": [
+          {
+            "kind": "frame",
+            "slot": 11,
+            "frame": {
+              "spriteId": 1677,
+              "frameWord": 0,
+              "frameIndex": 0,
+              "flipX": false,
+              "offsetX": -16,
+              "offsetY": -61,
+              "tileOffsetX": 0,
+              "tileOffsetY": 0,
+              "footprintWidth": 3,
+              "footprintHeight": 1
+            }
+          },
+          {
+            "kind": "edit",
+            "header": 90140,
+            "slots": [
+              11
+            ],
+            "field": 32778,
+            "value": 4
+          }
+        ]
+      },
+      "numericSha256": "1f64ffb90b70b3d4d5bbba6a6b1f46ca78a76fdfc4ad7897ea786bc76a6da551",
+      "facingTarget": {
+        "id": 1,
+        "sourceSlot": 4,
+        "physicalSlot": 2,
+        "screenX": 104,
+        "offsetX": -24
+      }
+    },
+    {
+      "name": "resultMapFacing",
+      "args": [
+        8000,
+        364
+      ],
+      "mapBefore": {
+        "slot": 11,
+        "id": 8000,
+        "position": 8156,
+        "type": 3,
+        "direction": 4,
+        "pose": {
+          "spriteId": 1677,
+          "frameWord": 0,
+          "frameIndex": 0,
+          "flipX": false,
+          "offsetX": -16,
+          "offsetY": -61,
+          "tileOffsetX": 0,
+          "tileOffsetY": 0,
+          "footprintWidth": 3,
+          "footprintHeight": 1
+        }
+      },
+      "mapAfter": {
+        "slot": 11,
+        "id": 8000,
+        "position": 8156,
+        "type": 3,
+        "direction": 6,
+        "pose": {
+          "spriteId": 1677,
+          "frameWord": 32768,
+          "frameIndex": 0,
+          "flipX": true,
+          "offsetX": -6,
+          "offsetY": -61,
+          "tileOffsetX": 0,
+          "tileOffsetY": 0,
+          "footprintWidth": 3,
+          "footprintHeight": 1
+        }
+      },
+      "result": {
+        "slot": 11,
+        "id": 8000,
+        "direction": 6,
+        "events": [
+          {
+            "kind": "frame",
+            "slot": 11,
+            "frame": {
+              "spriteId": 1677,
+              "frameWord": 32768,
+              "frameIndex": 0,
+              "flipX": true,
+              "offsetX": -6,
+              "offsetY": -61,
+              "tileOffsetX": 0,
+              "tileOffsetY": 0,
+              "footprintWidth": 3,
+              "footprintHeight": 1
+            }
+          },
+          {
+            "kind": "edit",
+            "header": 90140,
+            "slots": [
+              11
+            ],
+            "field": 32778,
+            "value": 6
+          }
+        ]
+      },
+      "numericSha256": "1f64ffb90b70b3d4d5bbba6a6b1f46ca78a76fdfc4ad7897ea786bc76a6da551"
+    },
+    {
+      "name": "resultMapFacing",
+      "args": [
+        8000,
+        364
+      ],
+      "mapBefore": {
+        "slot": 11,
+        "id": 8000,
+        "position": 8156,
+        "type": 3,
+        "direction": 6,
+        "pose": {
+          "spriteId": 1677,
+          "frameWord": 32768,
+          "frameIndex": 0,
+          "flipX": true,
+          "offsetX": -6,
+          "offsetY": -61,
+          "tileOffsetX": 0,
+          "tileOffsetY": 0,
+          "footprintWidth": 3,
+          "footprintHeight": 1
+        }
+      },
+      "mapAfter": {
+        "slot": 11,
+        "id": 8000,
+        "position": 8156,
+        "type": 3,
+        "direction": 6,
+        "pose": {
+          "spriteId": 1677,
+          "frameWord": 32768,
+          "frameIndex": 0,
+          "flipX": true,
+          "offsetX": -6,
+          "offsetY": -61,
+          "tileOffsetX": 0,
+          "tileOffsetY": 0,
+          "footprintWidth": 3,
+          "footprintHeight": 1
+        }
+      },
+      "result": {
+        "slot": 11,
+        "id": 8000,
+        "direction": 6,
+        "events": []
+      },
+      "numericSha256": "1f64ffb90b70b3d4d5bbba6a6b1f46ca78a76fdfc4ad7897ea786bc76a6da551"
+    },
+    {
+      "name": "resultActorType",
+      "args": [
+        32768,
+        32776,
+        364,
+        3
+      ],
+      "mapBefore": {
+        "slot": 9,
+        "id": 364,
+        "position": 8232,
+        "type": 2,
+        "direction": 4,
+        "pose": {
+          "spriteId": 1716,
+          "frameWord": 1,
+          "frameIndex": 1,
+          "flipX": false,
+          "offsetX": -39,
+          "offsetY": -54,
+          "tileOffsetX": 0,
+          "tileOffsetY": 0,
+          "footprintWidth": 3,
+          "footprintHeight": 1
+        }
+      },
+      "mapAfter": {
+        "slot": 9,
+        "id": 364,
+        "position": 8232,
+        "type": 2,
+        "direction": 4,
+        "pose": {
+          "spriteId": 1716,
+          "frameWord": 1,
+          "frameIndex": 1,
+          "flipX": false,
+          "offsetX": -39,
+          "offsetY": -54,
+          "tileOffsetX": 0,
+          "tileOffsetY": 0,
+          "footprintWidth": 3,
+          "footprintHeight": 1
+        }
+      },
+      "result": {
+        "slot": 9,
+        "id": 364,
+        "from": 0,
+        "to": 3,
+        "frames": [
+          {
+            "spriteId": 1444,
+            "frameWord": 32769,
+            "frameIndex": 1,
+            "flipX": true,
+            "offsetX": -9,
+            "offsetY": -53,
+            "tileOffsetX": 0,
+            "tileOffsetY": 0,
+            "footprintWidth": 3,
+            "footprintHeight": 1
+          }
+        ],
+        "sounds": []
+      },
+      "numericSha256": "1f64ffb90b70b3d4d5bbba6a6b1f46ca78a76fdfc4ad7897ea786bc76a6da551"
+    },
+    {
+      "name": "resultActorType",
+      "args": [
+        32768,
+        32776,
+        8000,
+        3
+      ],
+      "mapBefore": {
+        "slot": 11,
+        "id": 8000,
+        "position": 7936,
+        "type": 3,
+        "direction": 6,
+        "pose": {
+          "spriteId": 572,
+          "frameWord": 32770,
+          "frameIndex": 2,
+          "flipX": true,
+          "offsetX": -7,
+          "offsetY": -61,
+          "tileOffsetX": 0,
+          "tileOffsetY": 0,
+          "footprintWidth": 3,
+          "footprintHeight": 1
+        }
+      },
+      "mapAfter": {
+        "slot": 11,
+        "id": 8000,
+        "position": 7936,
+        "type": 3,
+        "direction": 6,
+        "pose": {
+          "spriteId": 572,
+          "frameWord": 32771,
+          "frameIndex": 3,
+          "flipX": true,
+          "offsetX": -7,
+          "offsetY": -61,
+          "tileOffsetX": 0,
+          "tileOffsetY": 0,
+          "footprintWidth": 3,
+          "footprintHeight": 1
+        }
+      },
+      "result": {
+        "slot": 11,
+        "id": 8000,
+        "from": 0,
+        "to": 3,
+        "frames": [],
+        "sounds": [],
+        "mapEvents": [
+          {
+            "kind": "frame",
+            "slot": 11,
+            "frame": {
+              "spriteId": 572,
+              "frameWord": 32771,
+              "frameIndex": 3,
+              "flipX": true,
+              "offsetX": -7,
+              "offsetY": -61,
+              "tileOffsetX": 0,
+              "tileOffsetY": 0,
+              "footprintWidth": 3,
+              "footprintHeight": 1
+            }
+          },
+          {
+            "kind": "type",
+            "slot": 11,
+            "type": 3
+          }
+        ]
+      },
+      "numericSha256": "1f64ffb90b70b3d4d5bbba6a6b1f46ca78a76fdfc4ad7897ea786bc76a6da551"
+    }
+  ],
+  "reportIdentical": true,
+  "checkpointIdentical": true,
+  "checkpointSha256": "6f03aab9b2b1d410a095fe1fcf711c08297542ab83e17293417fcd6bdf27e863"
+}

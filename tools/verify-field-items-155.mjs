@@ -95,11 +95,16 @@ assert.equal(b.committedWorld.chnaParty.slots[4].actionId,hero.actionId);
 const checkpoint=b.exportCheckpoint();
 assert.equal(res.restoreCheckpoint(checkpoint).exportCheckpoint(),checkpoint);
 const parsed=JSON.parse(checkpoint),identity=res.engineCheckpointIdentity;
+// Batch179 separated cumulative repeat history from the 99-item stack limit.
+// Prove a count of 100 is valid and reject an actual uint32 overflow instead.
+const accumulated=structuredClone(parsed.payload);accumulated.development.repeats=[{row:2,count:100}];
+const accumulatedText=encodeEngineCheckpoint(accumulated,identity);
+assert.equal(res.restoreCheckpoint(accumulatedText).exportCheckpoint(),accumulatedText);
 for(const mutate of [
  p=>p.development.groups[0].stage=7,
  p=>p.development.groups[0].progress=99999,
  p=>p.development.produced=[215],
- p=>p.development.repeats=[{row:2,count:100}],
+ p=>p.development.repeats=[{row:2,count:0x100000000}],
  p=>{p.script.flags=p.script.flags.filter(f=>f!==54);p.state.globals.flags=p.state.globals.flags.filter(f=>f!==54);}
 ]){
  const payload=structuredClone(parsed.payload);mutate(payload);

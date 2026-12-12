@@ -1,0 +1,240 @@
+{
+  "scope": "Explicit original level30 growth row, original CHNA references, actual ORC and RNG; real 48 restored wait, optional read-only GF projection, not natural progression or DOS differential.",
+  "native": true,
+  "contracts": [
+    {
+      "address": "0x2fe7d",
+      "hex": "e88dd2feff83bb79f4000000"
+    },
+    {
+      "address": "0x2fe8f",
+      "hex": "c78339ee000000000000e8b8c8feff"
+    },
+    {
+      "address": "0x2fea4",
+      "hex": "e818fdffff813ded750000b0040000770e"
+    },
+    {
+      "address": "0x2fee0",
+      "hex": "e81ecefeff5e8b83b9fa0000898339bc0000"
+    }
+  ],
+  "previews": [
+    {
+      "scene": 157,
+      "encounter": 40,
+      "stages": 85,
+      "draws": {
+        "none": 2,
+        "move": 82,
+        "release": 1
+      },
+      "frames": 85,
+      "distinctRgba": 84,
+      "partial": [],
+      "first": {
+        "phase": "prepared",
+        "sweep": 0,
+        "actors": [
+          {
+            "slot": 29,
+            "id": 6001,
+            "position": 46080,
+            "direction": 4,
+            "frame": {
+              "spriteId": 1576,
+              "frameWord": 0,
+              "frameIndex": 0,
+              "flipX": false,
+              "offsetX": -21,
+              "offsetY": -21,
+              "tileOffsetX": 0,
+              "tileOffsetY": 0,
+              "footprintWidth": 3,
+              "footprintHeight": 1
+            },
+            "draw": "none"
+          }
+        ]
+      },
+      "last": {
+        "phase": "final",
+        "sweep": 83,
+        "actors": [
+          {
+            "slot": 29,
+            "id": 6001,
+            "position": 46408,
+            "direction": 6,
+            "frame": {
+              "spriteId": 1576,
+              "frameWord": 32768,
+              "frameIndex": 0,
+              "flipX": true,
+              "offsetX": -28,
+              "offsetY": -21,
+              "tileOffsetX": 0,
+              "tileOffsetY": 0,
+              "footprintWidth": 3,
+              "footprintHeight": 1
+            },
+            "draw": "none"
+          }
+        ]
+      },
+      "readOnly": true,
+      "restoredWait": true
+    },
+    {
+      "scene": 274,
+      "encounter": 37,
+      "stages": 92,
+      "draws": {
+        "none": 2,
+        "move": 89,
+        "release": 1
+      },
+      "frames": 92,
+      "distinctRgba": 90,
+      "partial": [],
+      "first": {
+        "phase": "prepared",
+        "sweep": 0,
+        "actors": [
+          {
+            "slot": 56,
+            "id": 6008,
+            "position": 20768,
+            "direction": 4,
+            "frame": {
+              "spriteId": 1541,
+              "frameWord": 0,
+              "frameIndex": 0,
+              "flipX": false,
+              "offsetX": -21,
+              "offsetY": -21,
+              "tileOffsetX": 0,
+              "tileOffsetY": 0,
+              "footprintWidth": 3,
+              "footprintHeight": 1
+            },
+            "draw": "none"
+          }
+        ]
+      },
+      "last": {
+        "phase": "final",
+        "sweep": 90,
+        "actors": [
+          {
+            "slot": 56,
+            "id": 6008,
+            "position": 14836,
+            "direction": 4,
+            "frame": {
+              "spriteId": 1541,
+              "frameWord": 0,
+              "frameIndex": 0,
+              "flipX": false,
+              "offsetX": -21,
+              "offsetY": -21,
+              "tileOffsetX": 0,
+              "tileOffsetY": 0,
+              "footprintWidth": 3,
+              "footprintHeight": 1
+            },
+            "draw": "none"
+          }
+        ]
+      },
+      "readOnly": true,
+      "restoredWait": true
+    }
+  ],
+  "seed": {
+    "leadId": 1,
+    "level": 30,
+    "hp": 144,
+    "mp": 80,
+    "base": [
+      68,
+      49,
+      27
+    ]
+  },
+  "baselineComparison": {
+    "batch": 280,
+    "allRowsEqual": true,
+    "rows": 2,
+    "baselineSha256": "594a13e5f01a13fac15b6c5ca1971858826792ae49415b0060427e39ee74c8db",
+    "integratedSha256": "633d4711815fd32805ace2e78e5439759b02d79da7af27eced5e547f7d038502"
+  },
+  "battleSummaries": [
+    {
+      "scene": 157,
+      "encounter": 40,
+      "actions": 29,
+      "ticks": 1411,
+      "rng": 5552,
+      "outcome": 2,
+      "commit": true,
+      "mapReturn": [
+        {
+          "kind": "battle-map-return",
+          "encounter": 40,
+          "geometry": {
+            "sweeps": 83,
+            "maxActivePaths": 1,
+            "actors": [
+              {
+                "slot": 29,
+                "id": 6001,
+                "from": 46080,
+                "target": 46408,
+                "position": 46408,
+                "moves": 82,
+                "direction": 6,
+                "found": true,
+                "finalWrite": false
+              }
+            ]
+          }
+        }
+      ],
+      "finalMoney": 1086
+    },
+    {
+      "scene": 274,
+      "encounter": 37,
+      "actions": 25,
+      "ticks": 1243,
+      "rng": 5480,
+      "outcome": 2,
+      "commit": true,
+      "mapReturn": [
+        {
+          "kind": "battle-map-return",
+          "encounter": 37,
+          "geometry": {
+            "sweeps": 90,
+            "maxActivePaths": 1,
+            "actors": [
+              {
+                "slot": 56,
+                "id": 6008,
+                "from": 20768,
+                "target": 14836,
+                "position": 14836,
+                "moves": 90,
+                "direction": 4,
+                "found": true,
+                "finalWrite": false
+              }
+            ]
+          }
+        }
+      ],
+      "finalMoney": 1122
+    }
+  ]
+}

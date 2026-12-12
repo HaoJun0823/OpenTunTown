@@ -1,0 +1,222 @@
+{
+  "batch": 321,
+  "playerBuild": 314,
+  "exeSha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+  "seed": {
+    "batch": 320,
+    "sha256": "a344855326399cdb353d843b36cd49c032064a8d9cb12336fff0ac72f4b60344",
+    "scene": 421,
+    "frame": 14128,
+    "record": 96,
+    "frozenHashMatched": true,
+    "coldStartReplayed": false
+  },
+  "natural": {
+    "stages": 10,
+    "checkpoints": 36,
+    "distinctCheckpointHashes": 27,
+    "ordinaryCalls": 4869,
+    "completedScripts": 830,
+    "mapFrameDelta": 4050,
+    "battle": {
+      "encounter": 42,
+      "outcome": 1,
+      "actions": 7,
+      "ticks": 405
+    },
+    "dialogueEvents": 114,
+    "waitEvents": 274,
+    "finalHash": "6f03aab9b2b1d410a095fe1fcf711c08297542ab83e17293417fcd6bdf27e863",
+    "independentReplayByteIdentical": true
+  },
+  "defeat": {
+    "auditExit": 0,
+    "ownerAuditExit": 0,
+    "planSweeps": 26,
+    "retreatMoves": 65,
+    "resultDraws": 54,
+    "uniqueRgba": 40,
+    "partialDraws": 0,
+    "liveOwnerCalls": 7,
+    "leadSourceSlot": 4,
+    "leadPhysicalSlot": 2,
+    "resultPathReceipts": 80,
+    "recoveryBranch": {
+      "initial": {
+        "frame": 18178,
+        "worldTime": {
+          "hour": 12,
+          "minute": 29
+        },
+        "party": [
+          {
+            "id": 435,
+            "hp": 0,
+            "maxHp": 80,
+            "mp": 32,
+            "maxMp": 32
+          },
+          {
+            "id": 563,
+            "hp": 0,
+            "maxHp": 65,
+            "mp": 20,
+            "maxMp": 20
+          },
+          {
+            "id": 1,
+            "hp": 0,
+            "maxHp": 90,
+            "mp": 44,
+            "maxMp": 44
+          }
+        ],
+        "money": 2786,
+        "inventory": [
+          {
+            "id": 124,
+            "count": 1
+          },
+          {
+            "id": 155,
+            "count": 1
+          },
+          {
+            "id": 331,
+            "count": 32
+          },
+          {
+            "id": 351,
+            "count": 6
+          }
+        ],
+        "creative": 133
+      },
+      "after": {
+        "frame": 18186,
+        "worldTime": {
+          "hour": 12,
+          "minute": 30
+        },
+        "party": [
+          {
+            "id": 435,
+            "hp": 7,
+            "maxHp": 80,
+            "mp": 32,
+            "maxMp": 32
+          },
+          {
+            "id": 563,
+            "hp": 7,
+            "maxHp": 65,
+            "mp": 20,
+            "maxMp": 20
+          },
+          {
+            "id": 1,
+            "hp": 7,
+            "maxHp": 90,
+            "mp": 44,
+            "maxMp": 44
+          }
+        ],
+        "money": 2786,
+        "inventory": [
+          {
+            "id": 124,
+            "count": 1
+          },
+          {
+            "id": 155,
+            "count": 1
+          },
+          {
+            "id": 331,
+            "count": 32
+          },
+          {
+            "id": 351,
+            "count": 6
+          }
+        ],
+        "creative": 133
+      },
+      "ticks": 8,
+      "events": [
+        {
+          "kind": "clock",
+          "source": "main-frame",
+          "before": {
+            "hour": 12,
+            "minute": 29,
+            "subtick": 17,
+            "elapsedHours": 21,
+            "elapsedMinutes": 9,
+            "elapsedSubtick": 17,
+            "control": 52
+          },
+          "after": {
+            "hour": 12,
+            "minute": 30,
+            "subtick": 0,
+            "elapsedHours": 21,
+            "elapsedMinutes": 16,
+            "elapsedSubtick": 0,
+            "control": 52
+          },
+          "pulse": {
+            "kind": "day-recovery",
+            "hour": 12,
+            "minute": 30,
+            "amount": 7
+          }
+        }
+      ],
+      "canonicalUnchanged": true
+    }
+  },
+  "core": {
+    "compileExit": 0,
+    "testExit": 0,
+    "tests": 1321,
+    "pass": 1321
+  },
+  "architecture": {
+    "exit": 0,
+    "imports": 1361,
+    "violations": 0,
+    "typescript": "5.8.3",
+    "temporaryLocalLink": true
+  },
+  "registry": {
+    "exit": 0,
+    "testExit": 0,
+    "tests": 15,
+    "partialDispatch": 185
+  },
+  "coreReload": {
+    "exit": 0,
+    "checkpointCases": 36,
+    "ordinaryFrames": 288
+  },
+  "browser": {
+    "exit": 0,
+    "checkpointCases": 3,
+    "pageErrors": [],
+    "networkRequests": []
+  },
+  "build": {
+    "playerSha256": "3cf767f4dc7cdd36d9e39f337f045a64aee52bd5759b744309b48d82fc9cd960",
+    "twoBuildsMatch314": true,
+    "typecheckExit": 2,
+    "viteBuildExit": 2,
+    "vitestExit": 127
+  },
+  "guards": {
+    "wrongSeedRejected": true,
+    "nonemptyOutputRejected": true,
+    "tamperedCheckpointRejected": true
+  },
+  "limits": "No production runtime change. 47 plan and actual result receipts, not full DOS differential or native retreat per-frame reconstruction. Recovery audit on detached real checkpoint; canonical remains HP0. No whole campaign, full cold start, 604-contract run or browser actual battle."
+}

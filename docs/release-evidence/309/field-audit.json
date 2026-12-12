@@ -1,0 +1,390 @@
+{
+  "batch": 309,
+  "scope": "Read-only audit of real local reports, not a DOS differential or a new game execution",
+  "seedSha256": "b94309034e9d5f5c15c6f76d01a5eaa8821f50f3239b23983575380156d2e372",
+  "rows": [
+    {
+      "encounter": 15,
+      "actions": 17,
+      "battleTicks": 882,
+      "mode1": {
+        "count": 1287,
+        "visited": 18018,
+        "dispatched": 4972,
+        "delayed": 13046,
+        "opcodes": {
+          "0": 16,
+          "7": 952,
+          "12": 3778,
+          "14": 4,
+          "15": 210,
+          "16": 12
+        },
+        "clocks": {
+          "idle": 882,
+          "action": 405
+        }
+      },
+      "flagWrites": [
+        {
+          "tick": 937,
+          "clock": "action",
+          "flag": 704,
+          "value": true
+        }
+      ],
+      "restoration": {
+        "result": {
+          "kind": "applied",
+          "scene": 300,
+          "encounter": 15,
+          "returnCandidate": "applied"
+        },
+        "waits": 1,
+        "returnInfo": {
+          "evacuatedSlots": [
+            30,
+            31,
+            43,
+            44,
+            64,
+            66,
+            67
+          ],
+          "hasPreview": true,
+          "stages": 30,
+          "frames": 30,
+          "hasRestoration": true
+        },
+        "sweeps": 20,
+        "rngBefore": 5704,
+        "rngAfter": 5712,
+        "visited": 280,
+        "dispatched": 75,
+        "moves": 85,
+        "draws": 72,
+        "sounds": 0
+      }
+    },
+    {
+      "encounter": 16,
+      "actions": 10,
+      "battleTicks": 577,
+      "mode1": {
+        "count": 812,
+        "visited": 11368,
+        "dispatched": 3138,
+        "delayed": 8230,
+        "opcodes": {
+          "0": 10,
+          "7": 328,
+          "12": 2774,
+          "14": 4,
+          "15": 16,
+          "16": 6
+        },
+        "clocks": {
+          "idle": 577,
+          "action": 235
+        }
+      },
+      "flagWrites": [
+        {
+          "tick": 517,
+          "clock": "action",
+          "flag": 704,
+          "value": false
+        }
+      ],
+      "restoration": {
+        "result": {
+          "kind": "applied",
+          "scene": 300,
+          "encounter": 16,
+          "returnCandidate": "applied"
+        },
+        "waits": 1,
+        "returnInfo": {
+          "evacuatedSlots": [
+            39
+          ],
+          "hasPreview": true,
+          "stages": 45,
+          "frames": 45,
+          "hasRestoration": true
+        },
+        "sweeps": 20,
+        "rngBefore": 5916,
+        "rngAfter": 5916,
+        "visited": 280,
+        "dispatched": 77,
+        "moves": 99,
+        "draws": 77,
+        "sounds": 0
+      }
+    },
+    {
+      "encounter": 17,
+      "actions": 18,
+      "battleTicks": 926,
+      "mode1": {
+        "count": 1377,
+        "visited": 19278,
+        "dispatched": 5321,
+        "delayed": 13957,
+        "opcodes": {
+          "0": 18,
+          "7": 847,
+          "12": 4414,
+          "14": 6,
+          "15": 24,
+          "16": 12
+        },
+        "clocks": {
+          "idle": 926,
+          "action": 451
+        }
+      },
+      "flagWrites": [
+        {
+          "tick": 69,
+          "clock": "action",
+          "flag": 704,
+          "value": false
+        }
+      ],
+      "restoration": {
+        "result": {
+          "kind": "applied",
+          "scene": 300,
+          "encounter": 17
+        },
+        "waits": 1,
+        "returnInfo": {
+          "evacuatedSlots": [],
+          "hasPreview": false,
+          "stages": 0,
+          "frames": 0,
+          "hasRestoration": false
+        },
+        "sweeps": 20,
+        "rngBefore": 6296,
+        "rngAfter": 6304,
+        "visited": 280,
+        "dispatched": 78,
+        "moves": 111,
+        "draws": 76,
+        "sounds": 0
+      }
+    }
+  ],
+  "unmatched": [
+    {
+      "scene": 300,
+      "cell": 16968,
+      "p": {
+        "x": 38,
+        "y": 21
+      },
+      "frame": 6592
+    }
+  ],
+  "final": {
+    "point": {
+      "scene": 307,
+      "p": {
+        "x": 146,
+        "y": 22
+      },
+      "frame": 6656,
+      "phase": "field"
+    },
+    "flags": [
+      40,
+      42,
+      46,
+      50,
+      51,
+      52,
+      53,
+      54,
+      56,
+      119,
+      141,
+      142,
+      143,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      156,
+      157,
+      158,
+      159,
+      172,
+      173,
+      179,
+      185,
+      186,
+      229,
+      236,
+      248,
+      280,
+      281,
+      307,
+      309,
+      310,
+      311,
+      319,
+      390,
+      504,
+      506,
+      509,
+      510,
+      511,
+      514,
+      516,
+      517,
+      521,
+      524,
+      701,
+      722,
+      747,
+      788,
+      821,
+      980,
+      981,
+      982,
+      983,
+      984,
+      985,
+      994,
+      995,
+      1002,
+      1014,
+      1018,
+      1019,
+      1026,
+      1078
+    ],
+    "records": [
+      63
+    ],
+    "variables": [
+      10,
+      39,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "inventory": [
+      {
+        "id": 331,
+        "count": 47
+      }
+    ],
+    "money": 581,
+    "party": [
+      {
+        "id": 435,
+        "hp": 55,
+        "maxHp": 55,
+        "level": 8,
+        "mp": 17,
+        "maxMp": 17,
+        "skills": [
+          11,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 1,
+        "hp": 65,
+        "maxHp": 65,
+        "level": 8,
+        "mp": 27,
+        "maxMp": 27,
+        "skills": [
+          9,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "elapsed": {
+      "hours": 3,
+      "minutes": 7
+    },
+    "equipment": [
+      155,
+      218,
+      6,
+      6,
+      0
+    ],
+    "calculated": [
+      22,
+      15,
+      26
+    ],
+    "action": 13,
+    "cp": 61
+  },
+  "reportHashes": {
+    "cats": "b9e1f53a2534aecf8fc6e65c410608c5f6e15c6e62679120756f47a57b291792",
+    "west": "68e90fccb3b6bfa11e4dc1482cbd081ee7a2e9630ac1521aa9939020b38899da",
+    "grass": "bdd0a368959a579b89ee0adfa4893586b1d82b19745bf3baebd291de9a0a88ed"
+  }
+}

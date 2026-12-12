@@ -1,0 +1,63 @@
+{
+  "batch": 308,
+  "playerBuild": 307,
+  "gameExeSha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+  "core": {
+    "exit": 0,
+    "tests": 1318,
+    "pass": 1318
+  },
+  "architecture": {
+    "exit": 0,
+    "imports": 1361,
+    "violations": 0,
+    "typescript": "5.8.3",
+    "localTemporaryLink": true
+  },
+  "registry": {
+    "exit": 0,
+    "testExit": 0,
+    "tests": 15,
+    "partialDispatch": 185
+  },
+  "prefix": {
+    "exit": 0,
+    "prefixCheckpoints": 6,
+    "continuationCheckpoints": 25
+  },
+  "route": {
+    "exit": 0,
+    "stages": 5,
+    "checkpoints": 10,
+    "independentRepeatedStages": [
+      "duel",
+      "field-entry"
+    ],
+    "reportsAndEndCheckpointsByteIdentical": true
+  },
+  "guards": {
+    "wrongSeedRejected": true,
+    "nonemptyOutputRejected": true,
+    "tamperedCheckpointRejected": true
+  },
+  "reload": {
+    "prefix": 6,
+    "continuation305": 25,
+    "continuation308": 10,
+    "ordinaryFrames": 328
+  },
+  "browser": {
+    "exit": 0,
+    "checkpoints": 2,
+    "pageErrors": [],
+    "networkRequests": []
+  },
+  "build": {
+    "playerSha256": "20878782c1b8a69244bb0183a379833abd304f8c859ae73d98583e50642ae79f",
+    "twoBuildsMatchUploaded307": true,
+    "typecheckExit": 2,
+    "viteBuildExit": 2,
+    "vitestExit": 127
+  },
+  "limitations": "No full release manifest run, no new runtime change, no complete campaign or DOS differential."
+}

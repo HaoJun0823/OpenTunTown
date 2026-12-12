@@ -120,15 +120,95 @@ function settle(){
  const result=combat.result();
  if(req.encounterId===4||process.argv.includes('--result-bank'))log('native-result-bank',{actors:combat.nativeFrameSnapshot?.actors.map(a=>({slot:a.slot,id:a.id,type:a.type,hp:a.hp,phase:a.phaseWord>>>16,flags:a.flags,locks:a.targetLocks,pathSlot:a.pathSlot,position:a.position,target:a.target,animation:a.animation,variant:a.variant,frame:a.frame,screenX:a.screenX,screenY:a.screenY})),busyPaths:Object.entries(combat.nativePathPoolSnapshot??{}).filter(([k,v])=>v.busy).map(([k])=>k)});
  battles.push({encounter:req.encounterId,outcome:result.outcome,actions:result.actions,ticks:combat.snapshot.ticks,reward:result.reward,skills,...(combat.timedBattleStatus?{timed:combat.timedBattleStatus}:{})});
- log('battle',battles.at(-1));b.resumeBattle();
+ log('battle',battles.at(-1));b.resumeBattle(false,false,process.argv.includes('--reward-application'),process.argv.includes('--restore-boundary'));
  if(process.argv.includes('--require-victory')&&result.outcome!==2)
    throw Error('Natural victory-only route lost encounter '+req.encounterId+' (actual outcome '+result.outcome+')');
 }
+const rewardApplicationWitnesses=[],restoreWitnesses=[];
 function drain(choice=0){
  const kinds={};
  for(let i=0;b.phase==='script'&&i<10000;i++){
    const ev=b.event;assert(ev);if(process.argv.includes('--progress'))log('script-progress',{i,kind:ev.kind,trace:b.trace.slice(-1)});kinds[ev.kind]=(kinds[ev.kind]??0)+1;eventCounts[ev.kind]=(eventCounts[ev.kind]??0)+1;
    if(ev.kind==='dialogue'&&process.argv.includes('--dialogue-log'))log('dialogue',ev.text);
+   if(ev.kind==='wait'&&ev.resultPresentation===0x48){
+     const p=b.preparedVictory,q=p?.progress,r=p?.plan.settlement.reward;
+     assert(p&&p.opcode===0x48&&q&&r);
+     assert.equal(q.money,b.displayScript.money);assert.equal(q.money,b.committedScript.money+r.money);
+     assert.equal(q.base,b.displayWorld.chnaParty.creativePoints);assert.equal(q.counted,0);
+     assert.equal(q.award,r.creativePoints);assert.equal(b.trace.at(-1).opcode,0x48);
+     assert(!b.checkpointAvailable);assert.throws(()=>b.exportCheckpoint());assert.throws(()=>b.resumeBattle(false,false,true));
+     const before={money:b.committedScript.money,party:b.committedWorld.chnaParty,trace:b.trace,rng:b.displayWorld.randomCursor};
+     if(process.argv.includes('--growth-stages')&&q.award)assert.throws(()=>b.beginVictoryGrowth());
+     const originalSlots=structuredClone(b.displayWorld.chnaParty.slots);
+     const points=[q.base];
+     for(let n=1;n<=q.award;n++){
+       assert.equal(b.advanceVictoryCreative(),n);points.push(b.displayWorld.chnaParty.creativePoints);
+       assert.equal(points.at(-1),q.base+n);assert.equal(b.preparedVictory.progress.counted,n);
+     }
+     assert.throws(()=>b.advanceVictoryCreative());
+     assert.equal(b.advanceVictoryCreative(true),q.award);
+     let growthStages;
+     if(process.argv.includes('--growth-stages')){
+       assert.equal(b.preparedVictory.growth.experienceApplied,false);
+       b.beginVictoryGrowth();
+       const experience=structuredClone(b.displayWorld.chnaParty.slots),steps=[];
+       for(const slot of p.plan.settlement.party){
+         const i=slot.sourceSlot,g=slot.growth;
+         assert.equal(experience[i].level,originalSlots[i].level);
+         assert.equal(experience[i].experience,g?.experienceAfter??originalSlots[i].experience);
+       }
+       b.beginVictoryGrowth();assert.deepEqual(b.displayWorld.chnaParty.slots,experience);
+       while(!b.preparedVictory.growth.complete){
+         const ev=b.advanceVictoryGrowth(),after=b.displayWorld.chnaParty.slots[ev.slot];
+         assert.equal(after.level,ev.to);assert.equal(ev.to,ev.from+1);assert.equal(after.id,ev.id);
+         assert.equal(after.hp,after.maxHp);assert.equal(after.mp,after.maxMp);
+         steps.push({...ev,hp:after.hp,mp:after.mp,base:after.base,skills:after.skills});
+       }
+       assert.throws(()=>b.advanceVictoryGrowth());
+       b.finishVictoryGrowth();
+       const final=structuredClone(b.displayWorld.chnaParty.slots);
+       for(let i=0;i<5;i++){
+         const e=p.plan.party.slots[i],a=final[i];
+         assert.deepEqual({...a,experience:a.experience&65535,calculated:e.calculated,actionId:e.actionId,effectMask:e.effectMask},e);
+       }
+       growthStages={experience:experience.map((a,i)=>({slot:i,id:a.id,level:a.level,before:originalSlots[i].experience,after:a.experience})),
+         steps,completed:b.preparedVictory.growth,final:final.map((a,i)=>({slot:i,id:a.id,level:a.level,experience:a.experience,hp:a.hp,mp:a.mp})),duplicateRejected:true};
+     }
+     assert.deepEqual({money:b.committedScript.money,party:b.committedWorld.chnaParty,trace:b.trace,rng:b.displayWorld.randomCursor},before);
+     rewardApplicationWitnesses.push({encounter:p.plan.encounterId,opcode:0x48,moneyBefore:before.money,draftMoney:q.money,
+       base:q.base,award:q.award,points,checkpointBlocked:true,duplicateResumeBlocked:true,overflowRejected:true,committedUnchanged:true,
+       trace:before.trace.slice(-4),...(growthStages?{growthStages}:{})});
+   }
+   if(ev.kind==='wait'&&ev.resultMapRestored){
+     const r=b.restoredVictory;
+     assert(r&&r.events.filter(x=>x.kind==='battle-result'&&x.phase==='restored').length===1);
+     assert.equal(r.events.filter(x=>x.kind==='presentation-request'&&x.service==='map-restore').length,1);
+     const ret=r.events.find(x=>x.kind==='battle-map-return');
+     if(ret){
+       const samples=r.returnSamples,g=ret.geometry;
+       assert.equal(samples.length,g.sweeps+2);assert.equal(samples[0].phase,'prepared');
+       assert.equal(samples.at(-1).phase,'final');
+       assert.deepEqual(samples.slice(1,-1).map(x=>x.sweep),Array.from({length:g.sweeps},(_,i)=>i+1));
+       for(const a of g.actors){
+         const first=samples[0].actors.find(x=>x.slot===a.slot),last=samples.at(-1).actors.find(x=>x.slot===a.slot);
+         assert.equal(first.position,a.from);assert.equal(last.position,a.target);assert.equal(last.moves,a.moves);
+         assert.equal(last.active,false);assert.equal(last.found,a.found);
+         const entry=b.displayWorld.world.entry(r.scene);
+         assert.equal(entry.entities.records[a.slot].field00,a.id);
+         assert.equal(entry.entities.prefixValues[a.slot],a.target);
+       }
+     }else assert.deepEqual(r.returnSamples,[]);
+     assert(!b.preparedVictory);assert(!b.battle);assert(!b.resultBattleFrame);
+     assert.equal(b.trace.at(-1).opcode,0x48);
+     assert(!b.checkpointAvailable);assert.throws(()=>b.exportCheckpoint());
+     assert.throws(()=>b.resumeBattle(false,false,true,true));
+     const before={money:b.committedScript.money,party:b.committedWorld.chnaParty,rng:b.displayWorld.randomCursor,trace:b.trace};
+     assert.throws(()=>b.beginVictoryGrowth());
+     assert.deepEqual({money:b.committedScript.money,party:b.committedWorld.chnaParty,rng:b.displayWorld.randomCursor,trace:b.trace},before);
+     restoreWitnesses.push({restore:r,committedMoney:before.money,draftMoney:b.displayScript.money,
+       slots:b.displayWorld.chnaParty.slots.map(x=>({id:x.id,level:x.level,experience:x.experience,hp:x.hp,mp:x.mp})),
+       trace:before.trace.slice(-4),checkpointBlocked:true,duplicateRewardBlocked:true});
+   }
    if(ev.kind==='battle')settle();
    else{
      if(ev.kind==='wait'&&b.resultBattleFrame){
@@ -262,7 +342,7 @@ function portal(target){
 function status(){const s=state(),party=current().w.chnaParty;return {...s,equipment:party.slots[4].equipment,calculated:party.slots[4].calculated,action:party.slots[4].actionId,cp:party.creativePoints};}
 
 function report(error){
- const result={batch:210,inputSha256,stage,scope:'Continuation of the new-game natural campaign checkpoint, ordinary movement, original contacts and combat inputs; no injected flags, items, position or result.',phase,error,traceTail:b.trace.slice(-12),initial,final:status(),steps:moves.length,completed:scripts.length,battles,scripts,resultDraws,zeroPowerWitnesses,menuOperations,eventCounts};
+ const result={batch:210,inputSha256,stage,scope:'Continuation of the new-game natural campaign checkpoint, ordinary movement, original contacts and combat inputs; no injected flags, items, position or result.',phase,error,traceTail:b.trace.slice(-12),initial,final:status(),steps:moves.length,completed:scripts.length,battles,scripts,resultDraws,zeroPowerWitnesses,menuOperations,eventCounts,...(process.argv.includes('--reward-application')?{rewardApplicationWitnesses}:{}),...(process.argv.includes('--restore-boundary')?{restoreWitnesses}:{})};
  fs.writeFileSync(output,JSON.stringify(result,null,2)+'\n');log('result',{...result,scripts:undefined});
 }
 

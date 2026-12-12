@@ -1,0 +1,79 @@
+{
+  "batch": 309,
+  "playerBuild": 307,
+  "originalExeSha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+  "prefix": {
+    "exit": 0,
+    "302": 6,
+    "305": 25,
+    "308": 10,
+    "frozen308Comparison": true
+  },
+  "natural": {
+    "exit": 0,
+    "stages": 3,
+    "checkpoints": 7,
+    "actions": 45,
+    "battleTicks": 2385,
+    "mode1Sweeps": 3476,
+    "mode1Visited": 48664,
+    "mode1Dispatched": 13431,
+    "sharedFlagTransitions": 3,
+    "restoreSweeps": 60,
+    "restoreVisited": 840,
+    "restoreDispatched": 230,
+    "restoreMoves": 295,
+    "restoreDraws": 225,
+    "independentAllThreeReportsAndSevenCheckpointsByteIdentical": true
+  },
+  "orphan": {
+    "exit": 0,
+    "cell": 16168,
+    "frame": 6601,
+    "checkpointSha256": "207d028baeee046db0a20c42f25469ba6339fa8cc984eb5181e567458fe9bbcb",
+    "excludedFromMainRoute": true
+  },
+  "coreReload": {
+    "exit": 0,
+    "checkpoints": 7,
+    "ordinaryFrames": 56
+  },
+  "browser": {
+    "exit": 0,
+    "checkpoints": 2,
+    "pageErrors": [],
+    "networkRequests": []
+  },
+  "core": {
+    "compileExit": 0,
+    "testExit": 0,
+    "tests": 1318,
+    "pass": 1318
+  },
+  "architecture": {
+    "exit": 0,
+    "imports": 1361,
+    "violations": 0,
+    "typescript": "5.8.3",
+    "temporaryLocalLink": true
+  },
+  "registry": {
+    "exit": 0,
+    "testExit": 0,
+    "tests": 15,
+    "partialDispatch": 185
+  },
+  "build": {
+    "playerSha256": "20878782c1b8a69244bb0183a379833abd304f8c859ae73d98583e50642ae79f",
+    "twoBuildsMatch308": true,
+    "typecheckExit": 2,
+    "viteBuildExit": 2,
+    "vitestExit": 127
+  },
+  "guards": {
+    "wrongSeedRejected": true,
+    "nonemptyOutputRejected": true,
+    "tamperedCheckpointRejected": true
+  },
+  "limitations": "No production runtime changes, no full manifest/DOS differential/full campaign, only two browser checkpoint cases."
+}

@@ -1227,3 +1227,34 @@ describe('Original party consumable approach and phase21 return',()=>{
    expect(r.kind).toBe('blocked');expect(q).toEqual(before);
  });
 });
+
+
+describe('Bounded defeat retreat pose projection',()=>{
+ it('copies the live party pose, draws original variants and preserves the source',()=>{
+  const rt=new OriginalBattleActionRuntime(catalog([1,0x444f,2,0x444f,0xffff]),grid,()=>{}),s=seed();
+  s.screenOrigin={x:0,y:0};s.actors[0].screenX=40;s.actors[0].screenY=32;s.actors[0].phaseWord=0;
+  const original=structuredClone(s),row={slot:2,id:1,position:at(5,4),direction:4,moving:false,released:false};
+  const a=rt.projectPartyRetreatPose(s,[row],'prepared');
+  expect(a.kind).toBe('advanced');if(a.kind!=='advanced')throw Error(a.kind);
+  expect(a.frames.length).toBe(1);expect(a.state.actors[0].variant).toBe(4);
+  expect(a.state.actors[0].direction).toBe(6);
+  const b=rt.projectPartyRetreatPose(a.state,[{...row,position:at(4,4),moving:true}],'sweep');
+  expect(b.kind).toBe('advanced');if(b.kind!=='advanced')throw Error(b.kind);
+  expect(b.state.actors[0].position).toBe(at(4,4));expect(b.state.actors[0].screenX).toBe(32);
+  expect(b.state.actors[0].direction).toBe(4);
+  const c=rt.projectPartyRetreatPose(b.state,[{...row,position:at(4,4),released:true}],'sweep');
+  expect(c.kind).toBe('advanced');if(c.kind!=='advanced')throw Error(c.kind);
+  expect(c.state.actors[0].variant).toBe(2);
+  const end=rt.projectPartyRetreatPose(c.state,[{...row,position:at(4,4)}],'final');
+  expect(end.kind).toBe('advanced');if(end.kind!=='advanced')throw Error(end.kind);
+  expect(end.state.actors[0].type).toBe(3);expect(end.frames.length).toBe(0);
+  expect(s).toEqual(original);
+ });
+ it('rejects a mismatched live binding and preserves the source on failure',()=>{
+  const rt=new OriginalBattleActionRuntime(catalog([1,0x444f,0xffff]),grid,()=>{}),s=seed();
+  s.screenOrigin={x:0,y:0};s.actors[0].screenX=40;s.actors[0].screenY=32;s.actors[0].phaseWord=0;
+  const row={slot:2,id:999,position:at(5,4),direction:4,moving:false,released:false};
+  const bad=rt.projectPartyRetreatPose(s,[row],'prepared');
+  expect(bad.kind).toBe('blocked');expect(bad.state).toBe(s);
+ });
+});

@@ -36,6 +36,25 @@ def write_json(p,x):
     tmp.write_text(json.dumps(x,ensure_ascii=False,indent=2,default=str)+"\n",encoding="utf-8")
     os.replace(tmp,p)
 
+def player_build_number(template,source):
+    from html.parser import HTMLParser
+    class BuildTag(HTMLParser):
+        def __init__(self):
+            super().__init__();self.values=[]
+        def handle_starttag(self,tag,attrs):
+            a=dict(attrs)
+            if a.get("id")=="build-version":self.values.append(a.get("data-build"))
+    parser=BuildTag();parser.feed(template);parser.close()
+    literal=re.search(r"\bconst BUILD\s*=\s*(\d+)\s*;",source)
+    if len(parser.values)>1:raise ValueError("Duplicate player build-version tag")
+    value=parser.values[0] if parser.values else None
+    if value is None and literal:value=literal.group(1)
+    if value is None or not re.fullmatch(r"[1-9][0-9]*",value):
+        raise ValueError("Missing or invalid player build identity")
+    if literal and literal.group(1)!=value:raise ValueError("Player build identity mismatch")
+    if int(value)>9007199254740991:raise ValueError("Unsafe player build identity")
+    return value
+
 def check_manifest():
     assert len(BY_ID)==len(CASES),"Duplicate case IDs"
     seen=set()
@@ -47,6 +66,25 @@ def check_manifest():
             if a.startswith("tools/"):assert (ROOT/a).is_file(),a
             for dep in re.findall(r"\{case:([^}]+)\}",a):
                 assert dep in c["deps"],(c["id"],dep)
+        if c.get("contractRevision")==301:
+            assert c["rule"] in ("reference-report","browser","inventory") and c["report"]
+            ref=c.get("referenceReport")
+            if c["rule"]!="inventory":
+                assert ref and ref.startswith("docs/validation/") and (ROOT/ref).resolve().parent==(ROOT/"docs/validation").resolve() and (ROOT/ref).is_file(),ref
+            outputs=c.get("outputs",[])
+            assert len(set(outputs))==len(outputs)
+            for value in outputs:
+                assert value.startswith("{report}.") and ".." not in value and "\\" not in value,value
+            for value,digest in c.get("expectedOutputHashes",{}).items():
+                assert value in outputs and re.fullmatch(r"[0-9a-f]{64}",digest),value
+            for token in c["cmd"]:
+                match=re.fullmatch(r"\{case:([^}]+)\}(.*)",token)
+                if not match:continue
+                dep,suffix=match.groups();producer=BY_ID[dep]
+                assert producer["report"],(c["id"],dep)
+                if suffix:
+                    target="{report}"+suffix
+                    assert target in producer.get("outputs",[]) or any(o.startswith(target+"/") for o in producer.get("outputs",[])),(c["id"],token)
         seen.add(c["id"])
 
 def cli():
@@ -63,6 +101,8 @@ def cli():
     a.add_argument("--only",action="append",default=[],help="Exact case ID; dependencies automatically included. Repeat for multiple.")
     a.add_argument("--list",action="store_true")
     a.add_argument("--resume",action="store_true")
+    a.add_argument("--max-new-cases",type=int,help="Pause after recording this many new case results; resume with the same plan and --out")
+
     a.add_argument("--timeout-scale",type=float,default=None)
     a.add_argument("--include-failure-logs",action="store_true",help="Add capped raw failed-case logs to feedback ZIP; review before sharing")
     return a.parse_args()
@@ -281,6 +321,12 @@ def failure_evidence(report):
         result["traceTail"]=[compact_row(x) for x in (data.get("traceTail") or [])[-8:] if isinstance(x,dict)]
     return result
 
+def reference_value(data,path):
+    """Explicit stable witness fields, not wall-clock audio timestamps."""
+    for key in path.split("."):
+        data=data[int(key)] if isinstance(data,list) else data[key]
+    return data
+
 def evaluate(c,report,log,expected_outputs):
     """Process exit0 is necessary, not sufficient. Each aggregate has its
     own completeness contract; inventory/paused cases are not gameplay PASS."""
@@ -289,7 +335,51 @@ def evaluate(c,report,log,expected_outputs):
     issues=[];metrics={}
     def bad(status,msg,rows=()):
         return status,msg,metrics,[compact_row(r) for r in rows][:MAX_ISSUES]
+    if c.get("contractRevision")==301 and c.get("referenceReport"):
+        reference=read_json(ROOT/c["referenceReport"])
+        metrics["referenceReport"]=c["referenceReport"]
+        paths=c.get("referencePaths")
+        comparable=data
+        if c.get("validateAdditionalPlaybackHashes"):
+            # The current 297 verifier emits frame hashes added after the
+            # older archived matrix/native reports. Validate this exact
+            # additive field, then compare ALL archived fields unchanged.
+            comparable=json.loads(json.dumps(data))
+            try:
+                for row in comparable["rows"]:
+                    frames=row.get("playback",0)
+                    if frames:
+                        hashes=row.pop("playbackHashes")
+                        if len(hashes)!=frames or any(not re.fullmatch(r"[0-9a-f]{64}",h) for h in hashes) or len(set(hashes))!=row["playbackDistinct"]:
+                            return bad("FAIL","专项逐帧哈希数量、格式或独特帧计数不符")
+                    elif "playbackHashes" in row:
+                        return bad("FAIL","没有演出却生成了逐帧哈希")
+            except (KeyError,TypeError,ValueError):
+                return bad("FAIL","缺少新版逐帧哈希证据")
+        try:
+            mismatches=[p for p in paths if reference_value(data,p)!=reference_value(reference,p)] if paths else ([] if comparable==reference else ["entire report"])
+        except (KeyError,IndexError,TypeError,ValueError):
+            return bad("FAIL","缺少新版专项报告的必需证据字段")
+        if mismatches:
+            metrics["differences"]=mismatches
+            return bad("DIFFERENCE","专项报告与已归档的同语义基线不一致，须人工复核")
+        expected=c.get("expectedOutputHashes",{})
+        for spec,p in zip(c.get("outputs",[]),expected_outputs):
+            if spec in expected and sha(p)!=expected[spec]:
+                return bad("DIFFERENCE","专项生成存档SHA256与基线不一致")
+        if len(expected_outputs)!=len(c.get("outputs",[])):
+            return bad("FAIL","专项输出清单不完整")
+        metrics["stableWitnessFields"]=len(paths) if paths else "all"
+        if isinstance(data.get("rows"),list):metrics["rows"]=len(data["rows"])
+        if rule=="browser" and (data.get("build")!=M["playerBuild"] or not re.fullmatch(r"[0-9a-f]{64}",data.get("playerSha256",""))):
+            return bad("FAIL","专项浏览器构建身份不符")
     if rule=="inventory":
+        if c.get("contractRevision")==301:
+            inv=data.get("releaseInventory",{}) if isinstance(data,dict) else {}
+            if (not isinstance(data,dict) or data.get("baselineBatch")!=M["baselineBatch"] or data.get("playerBuild")!=M["playerBuild"] or
+                inv.get("manifestCases")!=len(CASES) or inv.get("generatedPlanCases")!=len(CASES) or
+                inv.get("fullManifestExecuted") is not False or inv.get("coldStartExecuted") is not False):
+                return bad("FAIL","清点报告身份或清单范围不完整")
         if not isinstance(data,(dict,list)):return bad("FAIL","无有效清点结果")
         return "INFO","清点/有界探针完成，不等于所有分支通过",{"records":len(data)},[]
     if rule=="tap":
@@ -578,6 +668,8 @@ def main():
         for c in CASES:print(c["id"],"|",c["group"],"|",c["title"])
         print(f"{len(CASES)} entries; {len(M['excluded'])} historical tools not scheduled.")
         return 0
+    if a.max_new_cases is not None and a.max_new_cases<1:
+        raise ValueError("--max-new-cases must be positive")
     cfgpath=local_path(a.config)
     cfg=read_json(cfgpath) if cfgpath.is_file() else {}
     if not isinstance(cfg,dict):raise ValueError("Config must be a JSON object")
@@ -643,9 +735,14 @@ def main():
         if results.get("core-build",{}).get("status")=="PASS" and results["core-build"].get("compiledTreeSha256")!=tree_digest(ROOT/".lsk-check"):
             print("Generated compile cache missing/changed; rebuilding core before continuing.",flush=True)
             del results["core-build"]
-    # Player build number is part of the actual JS issue-report contract.
-    build=re.search(r"\bconst BUILD\s*=\s*(\d+)",(ROOT/"src/player/main.ts").read_text(encoding="utf-8"))
-    build_number=build.group(1) if build else "unknown"
+    # Browser arguments must use the same build identity as the
+    # actual standalone template, not the source-era literal.
+    build_number=player_build_number((ROOT/"engine-player.html").read_text(encoding="utf-8"),
+                                     (ROOT/"src/player/main.ts").read_text(encoding="utf-8"))
+    expected_build=M.get("playerBuild",M["baselineBatch"])
+    if type(expected_build) is not int or build_number!=str(expected_build):
+        raise ValueError("Player/manifest build identity mismatch")
+
     values={"game":str(game or ""), "zip":str(archive or ""), "ida":str(ida or ""), "root":str(ROOT),"local":str(local),
         "out":str(out),"player":str(player),"build-number":build_number}
     values.update({"seed:"+k:str(f) for k,f in seeds.items()})
@@ -696,12 +793,18 @@ def main():
     print("OpenTunTown offline validation",len(selected),"entries",flush=True)
     print("Report directory:",out,flush=True)
     interrupted=False
+    budget_paused=False
+    recorded_new=0
     try:
         flush()
         for index,c in enumerate(selected,1):
             id=c["id"]
             if id in results:
                 print(f"[{index}/{len(selected)}] {id} {results[id]['status']} (resume)",flush=True);continue
+            if a.max_new_cases is not None and recorded_new>=a.max_new_cases:
+                budget_paused=True
+                print("Case budget reached. Completed entries saved; use --resume with the same plan and --out.",flush=True)
+                break
             t=time.monotonic();print(f"[{index}/{len(selected)}] {id} START",flush=True)
             r={"id":id,"title":c["title"],"group":c["group"],"status":"PENDING","message":"","metrics":{},"issues":[]}
             report=reports/(id+".json");log=logs/(id+".log")
@@ -761,7 +864,7 @@ def main():
                 except Exception as e:
                     r.update(status="FAIL",message="验收合同/编排异常："+str(e),errorTail=traceback.format_exc()[-9000:])
             r["durationSeconds"]=round(time.monotonic()-t,3)
-            results[id]=r;flush()
+            results[id]=r;recorded_new+=1;flush()
             print(f"[{index}/{len(selected)}] {id} {r['status']} ({r['durationSeconds']}s) {r['message']}",flush=True)
     except KeyboardInterrupt:
         interrupted=True
@@ -772,6 +875,7 @@ def main():
     print("SUMMARY",dict(counts),flush=True)
     print("Feedback ZIP:",out/"feedback.zip",flush=True)
     if interrupted:return 130
+    if budget_paused:return 4
     if any(counts[k] for k in ("FAIL","TIMEOUT","DIFFERENCE")):return 1
     if any(counts[k] for k in ("PARTIAL","BLOCKED","UNVERIFIED")):return 2
     return 0

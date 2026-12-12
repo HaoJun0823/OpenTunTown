@@ -1,0 +1,36 @@
+{
+  "batch": 310,
+  "scope": "Exact original executable windows and rel32 zero-power branch; static evidence only",
+  "exeSha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+  "codeFileOffset": 40448,
+  "windows": [
+    {
+      "address": 201099,
+      "end": 201119,
+      "bytes": "66adc1e0108b93194f0100668bc28983194f0100",
+      "scope": "impact selector loaded from original action word"
+    },
+    {
+      "address": 204829,
+      "end": 204913,
+      "bytes": "81a3d9fd0000ffffffdff78379710100000000107431909090908b83194f0100b941040000c1e110668bc8898b194f010081a379710100ffffffef60bef98f0000e8b6e9feff6183bbd9160100000f84bd010000",
+      "scope": "zero effective power jumps before numeric hit callback"
+    },
+    {
+      "address": 209196,
+      "end": 209329,
+      "bytes": "c1e8103daf0500007546909090908b8b3907010081b999ac000030020000753090909090b80000008083f0ff218159550100c781f964010000000000c781191d010005000000c78199290100050000003d4f050000752e909090908b8b3907010081b999ac00006c010000751890909090c781191d010005000000c7819929010005000000",
+      "scope": "GF1455/560 and GF1359/364 conditional current/max HP reset"
+    },
+    {
+      "address": 205369,
+      "end": 205421,
+      "bytes": "f783d9fd000008000000741d909090908b83392001008983191d010089835923010083a3d9fd0000f7c783793f010000000000c3",
+      "scope": "pending HP commit and display timer cleanup"
+    }
+  ],
+  "zeroPowerBranch": {
+    "from": 204907,
+    "to": 205358
+  }
+}

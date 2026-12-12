@@ -1,0 +1,98 @@
+{
+  "batch": 310,
+  "playerBuild": 307,
+  "exeSha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+  "prefix": {
+    "exit": 0,
+    "checkpoints": 48,
+    "frozen302": 6,
+    "frozen305": 25,
+    "frozen308": 10,
+    "frozen309": 7,
+    "final309Hash": "8a7713e9e76445b4445798223002afb9dc2278e42ee69ac2023f670307f7d429"
+  },
+  "main": {
+    "exit": 0,
+    "stages": 6,
+    "checkpoints": 24,
+    "steps": 430,
+    "scripts": 112,
+    "actions": 22,
+    "battleTicks": 1301,
+    "restorationStages": 35,
+    "restoreSweeps": 20,
+    "finalHash": "e691a36f0b9166c307ac225ba406ff736b33e1afb70bf1c2e1727386966fb20f",
+    "repeatAllReportsAndCheckpointsByteIdentical": true
+  },
+  "zeroPower": {
+    "exit": 0,
+    "repeatExit": 0,
+    "reportByteIdentical": true,
+    "notSettled": true,
+    "witness": {
+      "source": "E1",
+      "entityId": 549,
+      "target": "P0",
+      "itemId": 127,
+      "actionId": 50,
+      "stockBefore": 2,
+      "stockAfter": 1,
+      "callbacks": 43,
+      "globalUpdates": 43,
+      "numericHits": 0,
+      "amount": 0,
+      "partyHpPreserved": true,
+      "round": 2,
+      "ticks": 36,
+      "rngBefore": 6376,
+      "rngAfter": 6392
+    }
+  },
+  "nativeStock": {
+    "exit": 0,
+    "windows": 4
+  },
+  "coreReload": {
+    "exit": 0,
+    "checkpoints": 24,
+    "ordinaryFrames": 192
+  },
+  "browser": {
+    "exit": 0,
+    "checkpoints": 2,
+    "pageErrors": [],
+    "networkRequests": []
+  },
+  "core": {
+    "compileExit": 0,
+    "testExit": 0,
+    "tests": 1318,
+    "pass": 1318
+  },
+  "architecture": {
+    "exit": 0,
+    "imports": 1361,
+    "violations": 0,
+    "typescript": "5.8.3",
+    "temporaryLocalLink": true
+  },
+  "registry": {
+    "exit": 0,
+    "testExit": 0,
+    "tests": 15,
+    "partialDispatch": 185
+  },
+  "build": {
+    "playerSha256": "20878782c1b8a69244bb0183a379833abd304f8c859ae73d98583e50642ae79f",
+    "twoBuildsMatch309": true,
+    "typecheckExit": 2,
+    "viteBuildExit": 2,
+    "vitestExit": 127
+  },
+  "guards": {
+    "wrongPrefixRejected": true,
+    "nonemptyOutputRejected": true,
+    "tamperedCheckpointRejected": true
+  },
+  "limitations": "No production engine or dependency changes, no complete release manifest or DOS differential, only two browser checkpoint tests. Final generated save provided separately."
+}

@@ -53,6 +53,87 @@ def validate_source_ref(ref, root, key):
                 "Stale source anchor " + key + " " + str(ref["anchor"]))
 
 
+
+def validate_ledger_metadata(matrix, registry, root=ROOT):
+    """Check derived counts and evidence ownership without promoting maturity.
+
+    IDA owners here are archived metadata, not a fresh database export.
+    A documented relation may appear under several evidence records.
+    """
+    entries = matrix["entries"]
+    native_entries = registry["entries"]
+    modes = tuple(TABLES)
+    statuses = {mode: dict(collections.Counter(x["audit_status"] for x in entries
+                if x["dispatcher"] == mode)) for mode in modes}
+    counts = matrix["counts"]
+    for mode in modes:
+        require(counts[mode] == sum(statuses[mode].values()), "Stale dispatcher count: " + mode)
+    require(counts["dispatch_entries"] == len(entries), "Stale dispatch entry count")
+    require(counts["distinct_handler_entry_addresses"] == len({x["handler_entry"] for x in entries}),
+            "Stale distinct handler count")
+    require(counts["audit_status"] == statuses, "Stale audit status summary")
+    # Bounded battle eligibility is separate from full native closure.
+    if "battle_mapw_bounded_entries" in counts or "battle_mapw_rejected_entries" in counts:
+        live = [x.get("battle_context") for x in entries if x["dispatcher"] == "MAPW_LIVE"]
+        require(all(x in ("bounded-entry", "not-migrated") for x in live), "Invalid live battle context")
+        require(counts.get("battle_mapw_bounded_entries") == live.count("bounded-entry") and
+                counts.get("battle_mapw_rejected_entries") == live.count("not-migrated"),
+                "Stale battle MAPW eligibility summary")
+    owner_by_entry = {x["entry_address"]: x["ida_function_start"] for x in native_entries}
+    owners = [x for x in owner_by_entry.values() if x is not None]
+    for x in entries:
+        require(x["handler_entry"] in owner_by_entry and x["function_start"] == owner_by_entry[x["handler_entry"]],
+                "Matrix/registry owner mismatch: " + x["key"])
+    archived = registry["native"].get("ida_owner_resolutions")
+    if archived is not None:
+        require(archived == {"unique":len(owners),"unresolved":len(owner_by_entry)-len(owners)},
+                "Stale archived IDA owner resolution summary")
+    evidence = []
+    root = root.resolve()
+    def check_evidence(value, key):
+        require(isinstance(value, str) and bool(value), "Missing evidence path: " + key)
+        ref = pathlib.Path(value)
+        resolved = (root / ref).resolve()
+        require(not ref.is_absolute() and root in resolved.parents and resolved.is_file(),
+                "Invalid evidence path: " + key + " " + value)
+        evidence.append(value)
+    for x in entries:
+        check_evidence(x["source"]["document"], x["key"])
+        for v in x["verification"]:
+            check_evidence(v if isinstance(v,str) else v.get("evidence"), x["key"])
+    for x in native_entries:
+        for v in x["evidence"]:
+            check_evidence(v, x["entry_address"])
+    for e in registry["documented_dependencies"]:
+        check_evidence(e["evidence"], e["from_entry"] + "->" + e["to_entry"])
+    edges = {(e["from_entry"],e["to_entry"]) for e in registry["documented_dependencies"]}
+    return {"archived_ida_owner_entries":len(owners),
+            "archived_ida_distinct_owners":len(set(owners)),
+            "archived_ida_unresolved_entries":len(owner_by_entry)-len(owners),
+            "archived_ida_unresolved_addresses":sorted(k for k,v in owner_by_entry.items() if v is None),
+            "distinct_documented_relations":len(edges),
+            "evidence_path_references":len(evidence),
+            "distinct_evidence_paths":len(set(evidence)),
+            "pending_native_closure_entries":sum(x["full_native_contract_review"] == "pending" for x in entries),
+            "native_differential_available_entries":sum(x["native_diff"] != "not_available" for x in entries),
+            "registry_entries_without_implementation_refs":sum(not x["implementation_refs"] for x in native_entries),
+            "scope":"Metadata integrity only; archived owners, evidence existence and row counts do not certify native closure."}
+
+
+def validate_direct_call(exe, edge):
+    """An explicitly documented E8 rel32 call in this audited LE code object.
+    Verify bytes/target, not ownership of all caller instructions or graph closure.
+    Caller invokes this only after verifying the executable fingerprint.
+    """
+    site = int(edge["native_call_site"], 16)
+    target = int(edge["to_entry"], 16)
+    offset = 0x19E00 + site - 0x10000
+    require(site >= 0x10000 and offset + 5 <= len(exe), "Direct call site outside executable")
+    require(exe[offset] == 0xE8, "Direct call opcode mismatch")
+    require(site + 5 + struct.unpack_from("<i", exe, offset + 1)[0] == target,
+            "Direct call target mismatch")
+
+
 def validate(exe, matrix, registry, root=ROOT):
     require(sha256(exe) == registry["native"]["sha256"], "Native EXE fingerprint differs from audited build")
     require(sha256(exe) == matrix["baseline"]["native_sha256"], "Matrix fingerprint mismatch")
@@ -88,16 +169,23 @@ def validate(exe, matrix, registry, root=ROOT):
             require(key in ids and ids[key]["handler_entry"] == addr, "Wrong registry mapping " + key)
             registered.append(key)
     require(sorted(registered) == sorted(ids), "Incomplete registry dispatch mapping")
+    verified_direct_calls = 0
     for edge in registry["documented_dependencies"]:
         require(edge["from_entry"] in addresses and edge["to_entry"] in addresses, "Unknown documented edge target")
         require((root / edge["evidence"]).is_file(), "Missing documented evidence")
+        if "native_call_site" in edge:
+            validate_direct_call(exe, edge)
+            verified_direct_calls += 1
+    metadata = validate_ledger_metadata(matrix, registry, root)
     return {
+        "metadata_integrity": metadata,
         "dispatch_entries": len(entries),
         "distinct_dispatch_entries": len({x["handler_entry"] for x in entries}),
         "known_native_entries": len(addresses),
         "matrix_source_refs": sum(len(row["current_ts_implementation"]) for row in entries),
         "registry_source_refs": sum(len(row["implementation_refs"]) for row in addresses.values()),
         "documented_dependencies": len(registry["documented_dependencies"]),
+        "verified_direct_call_sites": verified_direct_calls,
         "status": {mode: dict(collections.Counter(x["audit_status"] for x in entries if x["dispatcher"] == mode)) for mode in TABLES},
         "ida_function_count": None,
         "ida_export_status": "unavailable",

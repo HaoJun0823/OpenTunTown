@@ -40,6 +40,18 @@ describe('Original battle entry geometry 2FD50/2FF41',()=>{
   expect(ret.actors.every(x=>x.found&&!x.finalWrite)).toBe(true);
   expect(ret.maxActivePaths).toBe(2);
  });
+ it('observes the actual return sweeps without changing the existing result',()=>{
+  const q=replayOriginalBattleEntry(grid,[actor(0,1,10,{behavior:0}),actor(5,20,10)], [{slot:0,target:pos(40,10)}],{x:0,y:0},{x:0,y:0},pos(0,10),pos(70,10));
+  const samples:import('../src/core/battle/BattleEntryGeometry.js').EvacuationReturnSample[]=[];
+  const plain=replayOriginalEvacuationReturn(grid,q);
+  const traced=replayOriginalEvacuationReturn(grid,q,s=>samples.push(s));
+  expect(traced).toEqual(plain);expect(samples.length).toBe(plain.sweeps+2);
+  expect(samples[0].phase).toBe('prepared');expect(samples[0].actors[0].position).toBe(q.evacuated[0].position);
+  expect(samples.at(-2)?.actors[0].active).toBe(false);
+  expect(samples.at(-1)?.actors[0].position).toBe(plain.actors[0].target);
+  expect(samples.at(-1)?.actors[0].moves).toBe(plain.actors[0].moves);
+  expect(replayOriginalEvacuationReturn(grid,q,s=>{s.actors[0].position=0;})).toEqual(plain);
+ });
  it('does not continue scanning just to reach the camera target after the path pool empties',()=>{
   const q=replayOriginalBattleEntry(grid,[actor(0,1,1,{behavior:0}),actor(5,80,10)],
    [{slot:0,target:pos(1,1)}],{x:0,y:0},{x:60,y:0},pos(0,10),pos(70,10));

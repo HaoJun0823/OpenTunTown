@@ -491,6 +491,45 @@ export class OriginalBattleActionRuntime{
      return {kind:'advanced',state:s,frames,sounds};
    }catch(error){return {kind:'blocked',state:source,reason:String(error),frames:[],sounds:[]};}
  }
+ /** Read-only projection of 33C51/33D6F/33D81 on the
+  * already validated numeric retreat samples. Restrict to ordinary
+  * party GF rows at undisplaced anchors. No main scan, path pool,
+  * damage, RNG, or CHNA writes. Unsupported GF displacement or
+  * audio/linked screen effects remain explicit preview limitations. */
+ projectPartyRetreatPose(source:BattleActionState,rows:readonly {
+   slot:number;id:number;position:number;direction:number;moving:boolean;released:boolean
+ }[],phase:'prepared'|'sweep'|'final'):BattleActionStep{
+  try{
+   const s=structuredClone(source),frames:AnimationFrame[]=[],sounds:AnimationSound[]=[];
+   if(!s.screenOrigin||new Set(rows.map(r=>r.slot)).size!==rows.length)
+     throw Error('Invalid original retreat projection');
+   for(const row of rows){
+     const a=this.actor(s,row.slot);
+     if(a.slot>=5||a.id!==row.id||a.frame.tileOffsetX||a.frame.tileOffsetY)
+       throw Error('Original party retreat pose binding/displacement unsupported');
+     if(phase==='final'){a.type=3;continue;}
+     if(phase==='prepared'){
+       if(a.position!==row.position)throw Error('Original retreat numeric/GF anchor mismatch');
+       setOriginalBattleVariant(a,4);
+     }else if(row.released)setOriginalBattleVariant(a,2);
+     if(phase==='prepared'||row.moving||row.released){
+       // During movement retain the same eight-pixel path delta
+       // from the actual screen anchor, not a host interpolation.
+       if(a.screenX===undefined||a.screenY===undefined)throw Error('Original retreat screen anchor missing');
+       const from=offsetToTile(this.grid,a.position),to=offsetToTile(this.grid,row.position);
+       a.screenX+=(to.x-from.x)*8;a.screenY+=(to.y-from.y)*8;
+       a.position=row.position;
+       if(row.moving)a.direction=dir(row.direction);
+       const x=a.screenX,y=a.screenY;
+       this.draw(s,a,frames,sounds);
+       if(a.position!==row.position||a.frame.tileOffsetX||a.frame.tileOffsetY||a.screenX!==x||a.screenY!==y)
+         throw Error('Original retreat GF displacement unsupported');
+     }
+   }
+   if(sounds.length||s.videoFills?.length)throw Error('Original retreat GF side effect not migrated');
+   return {kind:'advanced',state:s,frames,sounds};
+  }catch(error){return {kind:'blocked',state:source,reason:String(error),frames:[],sounds:[]};}
+ }
  /** Check the original stance GF descriptor before choice commit.
   * Evaluate a copy; first real draw still belongs to main scan. */
  validateIdleVariant(source:BattleActionActor){

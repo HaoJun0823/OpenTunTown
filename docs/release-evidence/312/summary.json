@@ -1,0 +1,87 @@
+{
+  "batch": 312,
+  "playerBuild": 307,
+  "exeSha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+  "seed": {
+    "batch": 311,
+    "sha256": "d1de1f45f82fafacf87ea4d82ddc2242a93d527d6473a25a28ad53c35132d2b1",
+    "scene": 306,
+    "frame": 7802,
+    "frozenHashMatched": true,
+    "coldStartReplayed": false
+  },
+  "natural": {
+    "stages": 7,
+    "checkpoints": 21,
+    "ordinaryCalls": 2146,
+    "completedScripts": 405,
+    "mapFrameDelta": 1752,
+    "actions": 63,
+    "battleTicks": 2149,
+    "victories": [
+      7,
+      31
+    ],
+    "restoreSweeps": 40,
+    "finalHash": "6b9455bd23890e967e16a0117e207792612723d52b98662923af381029d2605f",
+    "fullIndependentReplayByteIdentical": true,
+    "repeatExit": 0
+  },
+  "fa": {
+    "auditExit": 0,
+    "observedCalls": 4,
+    "firstMarkerTransitions": 2,
+    "naturalRegion": 258,
+    "recruitedActor": 562
+  },
+  "routeCorrection": {
+    "initialExpectedBattleMissing": 31,
+    "initialVictory7HashMatched": true,
+    "successfulReference": 917,
+    "cause": "collision",
+    "auditExit": 0
+  },
+  "coreReload": {
+    "exit": 0,
+    "checkpoints": 21,
+    "ordinaryFrames": 168
+  },
+  "browser": {
+    "exit": 0,
+    "checkpoints": 4,
+    "pageErrors": [],
+    "networkRequests": []
+  },
+  "core": {
+    "compileExit": 0,
+    "testExit": 0,
+    "tests": 1318,
+    "pass": 1318
+  },
+  "architecture": {
+    "exit": 0,
+    "imports": 1361,
+    "violations": 0,
+    "typescript": "5.8.3",
+    "temporaryLocalLink": true
+  },
+  "registry": {
+    "exit": 0,
+    "testExit": 0,
+    "tests": 15,
+    "partialDispatch": 185
+  },
+  "build": {
+    "playerSha256": "20878782c1b8a69244bb0183a379833abd304f8c859ae73d98583e50642ae79f",
+    "twoBuildsMatch311": true,
+    "typecheckExit": 2,
+    "viteBuildExit": 2,
+    "vitestExit": 127
+  },
+  "guards": {
+    "wrongSeedRejected": true,
+    "nonemptyOutputRejected": true,
+    "tamperedCheckpointRejected": true
+  },
+  "limits": "No production runtime change, no new cold start, no full release manifest/DOS differential/full campaign. Four browser checkpoint cases. Original FA observation wrapper does not certify all high-word register lifetime semantics."
+}

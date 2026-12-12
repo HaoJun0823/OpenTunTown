@@ -1,0 +1,738 @@
+{
+  "batch": 311,
+  "currentPolicy": 311,
+  "stage": "orc6",
+  "seedSha256": "beb0583fd96f696b5895c12d1e08bba6050248d1b1aad493dbf450c8f6134e37",
+  "scope": "Continuation of the new-game natural campaign checkpoint, ordinary movement, original contacts and combat inputs; no injected flags, items, position or result.",
+  "phase": "orc6-victory",
+  "traceTail": [],
+  "initial": 7688,
+  "final": {
+    "point": {
+      "scene": 306,
+      "p": {
+        "x": 36,
+        "y": 21
+      },
+      "frame": 7802,
+      "phase": "field"
+    },
+    "flags": [
+      40,
+      42,
+      46,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      56,
+      119,
+      141,
+      142,
+      143,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      156,
+      157,
+      158,
+      159,
+      172,
+      179,
+      185,
+      186,
+      212,
+      220,
+      229,
+      242,
+      247,
+      269,
+      280,
+      281,
+      299,
+      307,
+      309,
+      310,
+      311,
+      319,
+      391,
+      504,
+      506,
+      509,
+      510,
+      511,
+      514,
+      516,
+      517,
+      521,
+      524,
+      526,
+      531,
+      534,
+      539,
+      540,
+      699,
+      703,
+      713,
+      722,
+      723,
+      747,
+      788,
+      821,
+      822,
+      901,
+      980,
+      983,
+      984,
+      985,
+      986,
+      994,
+      1002,
+      1012,
+      1013,
+      1014,
+      1015,
+      1018,
+      1019,
+      1026,
+      1078
+    ],
+    "records": [
+      79
+    ],
+    "variables": [
+      4,
+      8,
+      1,
+      3,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "inventory": [
+      {
+        "id": 331,
+        "count": 47
+      },
+      {
+        "id": 124,
+        "count": 1
+      }
+    ],
+    "money": 661,
+    "party": [
+      {
+        "id": 435,
+        "hp": 58,
+        "maxHp": 58,
+        "level": 9,
+        "mp": 19,
+        "maxMp": 19,
+        "skills": [
+          11,
+          8,
+          13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 1,
+        "hp": 68,
+        "maxHp": 68,
+        "level": 9,
+        "mp": 29,
+        "maxMp": 29,
+        "skills": [
+          9,
+          10,
+          15,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "elapsed": {
+      "hours": 4,
+      "minutes": 28
+    },
+    "regionConversation": 324,
+    "partyCount": 1,
+    "equipment": [
+      155,
+      218,
+      6,
+      6,
+      0
+    ],
+    "calculated": [
+      24,
+      17,
+      26
+    ],
+    "action": 13,
+    "cp": 87
+  },
+  "steps": 143,
+  "completed": 31,
+  "battles": [
+    {
+      "encounter": 6,
+      "outcome": 2,
+      "actions": 24,
+      "ticks": 1039,
+      "reward": {
+        "money": 40,
+        "totalExperience": 36,
+        "experiencePerSurvivor": 12,
+        "creativePoints": 13,
+        "survivors": 3
+      },
+      "skills": [
+        {
+          "kind": "item124",
+          "target": "E2",
+          "entityId": 560,
+          "before": 36896,
+          "beforeMaxHp": 36896,
+          "after": 1,
+          "maxHp": 5,
+          "stock3Before": {
+            "itemId": 126,
+            "count": 99
+          },
+          "stock3After": {
+            "itemId": 0,
+            "count": 0
+          },
+          "otherStocksPreserved": true,
+          "phase": 11,
+          "numericHits": 1,
+          "temporaryReleased": true,
+          "callbacks": 17,
+          "frameUpdates": 16,
+          "amount": 4,
+          "itemUse": {
+            "itemId": 124,
+            "name": "消毒水炸彈",
+            "actionId": 48,
+            "before": 1,
+            "after": 1
+          }
+        }
+      ],
+      "currentRestore": {
+        "result": {
+          "kind": "applied",
+          "scene": 306,
+          "encounter": 6,
+          "returnCandidate": "applied"
+        },
+        "waits": 1,
+        "returnInfo": {
+          "evacuatedSlots": [
+            19,
+            22,
+            25,
+            26,
+            27
+          ],
+          "hasPreview": true,
+          "stages": 22,
+          "frames": 22,
+          "hasRestoration": true
+        },
+        "sweeps": 20,
+        "rngBefore": 7064,
+        "rngAfter": 7064,
+        "visited": 0,
+        "dispatched": 0,
+        "moves": 0,
+        "draws": 0,
+        "sounds": 0
+      }
+    }
+  ],
+  "scripts": [
+    {
+      "scene": 306,
+      "reference": 311,
+      "cause": "region"
+    },
+    {
+      "scene": 306,
+      "reference": 311,
+      "cause": "region"
+    },
+    {
+      "scene": 306,
+      "reference": 311,
+      "cause": "region"
+    },
+    {
+      "scene": 306,
+      "reference": 311,
+      "cause": "region"
+    },
+    {
+      "scene": 306,
+      "reference": 311,
+      "cause": "region"
+    },
+    {
+      "scene": 306,
+      "reference": 311,
+      "cause": "region"
+    },
+    {
+      "scene": 306,
+      "reference": 311,
+      "cause": "region"
+    },
+    {
+      "scene": 306,
+      "reference": 311,
+      "cause": "region"
+    },
+    {
+      "scene": 306,
+      "reference": 311,
+      "cause": "region"
+    },
+    {
+      "scene": 306,
+      "reference": 305,
+      "cause": "region"
+    },
+    {
+      "scene": 306,
+      "reference": 311,
+      "cause": "region"
+    },
+    {
+      "scene": 306,
+      "reference": 306,
+      "cause": "region"
+    },
+    {
+      "scene": 306,
+      "reference": 311,
+      "cause": "region"
+    },
+    {
+      "scene": 306,
+      "reference": 311,
+      "cause": "region"
+    },
+    {
+      "scene": 306,
+      "reference": 311,
+      "cause": "region"
+    },
+    {
+      "scene": 306,
+      "reference": 311,
+      "cause": "region"
+    },
+    {
+      "scene": 306,
+      "reference": 311,
+      "cause": "region"
+    },
+    {
+      "scene": 306,
+      "reference": 311,
+      "cause": "region"
+    },
+    {
+      "scene": 306,
+      "reference": 311,
+      "cause": "region"
+    },
+    {
+      "scene": 306,
+      "reference": 311,
+      "cause": "region"
+    },
+    {
+      "scene": 306,
+      "reference": 311,
+      "cause": "region"
+    },
+    {
+      "scene": 306,
+      "reference": 311,
+      "cause": "region"
+    },
+    {
+      "scene": 306,
+      "reference": 311,
+      "cause": "region"
+    },
+    {
+      "scene": 306,
+      "reference": 311,
+      "cause": "region"
+    },
+    {
+      "scene": 306,
+      "reference": 311,
+      "cause": "region"
+    },
+    {
+      "scene": 306,
+      "reference": 311,
+      "cause": "region"
+    },
+    {
+      "scene": 306,
+      "reference": 311,
+      "cause": "region"
+    },
+    {
+      "scene": 306,
+      "reference": 311,
+      "cause": "region"
+    },
+    {
+      "scene": 306,
+      "reference": 311,
+      "cause": "region"
+    },
+    {
+      "scene": 306,
+      "reference": 312,
+      "cause": "region"
+    },
+    {
+      "scene": 306,
+      "reference": 325,
+      "cause": "region"
+    }
+  ],
+  "resultDraws": [],
+  "zeroPowerWitnesses": [],
+  "checkpoints": [
+    {
+      "label": "orc6-victory",
+      "sha256": "d1de1f45f82fafacf87ea4d82ddc2242a93d527d6473a25a28ad53c35132d2b1",
+      "point": {
+        "scene": 306,
+        "p": {
+          "x": 36,
+          "y": 21
+        },
+        "frame": 7802,
+        "phase": "field"
+      },
+      "flags": [
+        40,
+        42,
+        46,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        56,
+        119,
+        141,
+        142,
+        143,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        156,
+        157,
+        158,
+        159,
+        172,
+        179,
+        185,
+        186,
+        212,
+        220,
+        229,
+        242,
+        247,
+        269,
+        280,
+        281,
+        299,
+        307,
+        309,
+        310,
+        311,
+        319,
+        391,
+        504,
+        506,
+        509,
+        510,
+        511,
+        514,
+        516,
+        517,
+        521,
+        524,
+        526,
+        531,
+        534,
+        539,
+        540,
+        699,
+        703,
+        713,
+        722,
+        723,
+        747,
+        788,
+        821,
+        822,
+        901,
+        980,
+        983,
+        984,
+        985,
+        986,
+        994,
+        1002,
+        1012,
+        1013,
+        1014,
+        1015,
+        1018,
+        1019,
+        1026,
+        1078
+      ],
+      "records": [
+        79
+      ],
+      "variables": [
+        4,
+        8,
+        1,
+        3,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inventory": [
+        {
+          "id": 331,
+          "count": 47
+        },
+        {
+          "id": 124,
+          "count": 1
+        }
+      ],
+      "money": 661,
+      "party": [
+        {
+          "id": 435,
+          "hp": 58,
+          "maxHp": 58,
+          "level": 9,
+          "mp": 19,
+          "maxMp": 19,
+          "skills": [
+            11,
+            8,
+            13,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 1,
+          "hp": 68,
+          "maxHp": 68,
+          "level": 9,
+          "mp": 29,
+          "maxMp": 29,
+          "skills": [
+            9,
+            10,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "elapsed": {
+        "hours": 4,
+        "minutes": 28
+      },
+      "regionConversation": 324,
+      "partyCount": 1,
+      "equipment": [
+        155,
+        218,
+        6,
+        6,
+        0
+      ],
+      "calculated": [
+        24,
+        17,
+        26
+      ],
+      "action": 13,
+      "cp": 87
+    }
+  ],
+  "contacts": [],
+  "talks": [],
+  "regionWrites": [],
+  "partyChanges": [
+    {
+      "point": {
+        "scene": 306,
+        "p": {
+          "x": 36,
+          "y": 21
+        },
+        "frame": 7801,
+        "phase": "field"
+      },
+      "before": [
+        {
+          "slot": 0,
+          "id": 435
+        },
+        {
+          "slot": 1,
+          "id": 563
+        },
+        {
+          "slot": 4,
+          "id": 1
+        }
+      ],
+      "after": [
+        {
+          "slot": 0,
+          "id": 435
+        },
+        {
+          "slot": 4,
+          "id": 1
+        }
+      ],
+      "done": [
+        {
+          "scene": 306,
+          "reference": 325,
+          "cause": "region"
+        }
+      ],
+      "kinds": {
+        "wait": 152,
+        "dialogue": 24,
+        "battle": 1
+      }
+    }
+  ],
+  "scriptEvents": {
+    "wait": 152,
+    "dialogue": 24,
+    "battle": 1
+  }
+}

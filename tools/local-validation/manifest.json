@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "baselineBatch": 224,
+  "baselineBatch": 323,
   "seeds": {
     "181": {
       "filename": "OpenTunTown-Batch181-natural-checkpoint.json",
@@ -185782,6 +185782,6380 @@
       "rule": "assertions",
       "timeout": 1200,
       "quick": false
+    },
+    {
+      "id": "courtyard-interaction-225",
+      "title": "实际开局另一走法：场景481剧情113后GF14鼠标/键盘交互",
+      "group": "玩家问题回归",
+      "cmd": [
+        "$NODE",
+        "tools/verify-original-native-battle-123.mjs",
+        "{game}",
+        "{report}",
+        "--continuous",
+        "--visual-134",
+        "--resumable",
+        "--checkpoint-145",
+        "--courtyard-interaction-225",
+        "--export-local-checkpoint"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "assertions",
+      "outputs": [
+        "{report}.checkpoint"
+      ],
+      "timeout": 1800,
+      "quick": false
+    },
+    {
+      "id": "browser-interaction-audio-225",
+      "title": "真实故障存档鼠标点击、长音效变速与原通道停止",
+      "group": "玩家问题回归",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-interaction-audio-225.py",
+        "{player}",
+        "{zip}",
+        "{case:courtyard-interaction-225}.checkpoint",
+        "{game}",
+        "{report}",
+        "{build-number}"
+      ],
+      "needs": [
+        "browser",
+        "zip",
+        "game"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "courtyard-interaction-225"
+      ],
+      "report": true,
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "browser-native-ui-226",
+      "title": "真实资源游戏内界面、指针与PDA专项",
+      "group": "浏览器",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-native-ui-226.py",
+        "{player}",
+        "{zip}",
+        "{case:natural-base}.checkpoint",
+        "{case:courtyard-interaction-225}.checkpoint",
+        "{report}",
+        "{build-number}"
+      ],
+      "needs": [
+        "browser",
+        "zip"
+      ],
+      "deps": [
+        "player-build",
+        "natural-base",
+        "courtyard-interaction-225",
+        "install-zip"
+      ],
+      "report": true,
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "field-depth-227",
+      "title": "真实鬼屋楼梯56步、行扫描及局部前景修补",
+      "group": "画面与碰撞",
+      "cmd": [
+        "$NODE",
+        "tools/verify-field-depth-227.mjs",
+        "{game}",
+        "{case:natural-base}.checkpoint",
+        "{report}",
+        "--export-local-checkpoint"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build",
+        "natural-base"
+      ],
+      "report": true,
+      "rule": "assertions",
+      "outputs": [
+        "{report}.stair.checkpoint"
+      ],
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "resident-avoidance-227",
+      "title": "真实场景202软占位与可选居民足迹避让",
+      "group": "画面与碰撞",
+      "cmd": [
+        "$NODE",
+        "tools/verify-resident-avoidance-227.mjs",
+        "{game}",
+        "{case:natural-207-14}.continued.checkpoint",
+        "{report}",
+        "--export-local-checkpoint"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build",
+        "natural-207-14"
+      ],
+      "report": true,
+      "rule": "assertions",
+      "outputs": [
+        "{report}.checkpoint"
+      ],
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "browser-depth-227",
+      "title": "真实浏览器楼梯遮挡切换与居民避让",
+      "group": "浏览器",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-depth-227.py",
+        "{player}",
+        "{zip}",
+        "{case:field-depth-227}.stair.checkpoint",
+        "{case:resident-avoidance-227}.checkpoint",
+        "{report}",
+        "{build-number}"
+      ],
+      "needs": [
+        "browser",
+        "zip"
+      ],
+      "deps": [
+        "player-build",
+        "field-depth-227",
+        "resident-avoidance-227",
+        "install-zip"
+      ],
+      "report": true,
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "follower-overlap-228",
+      "title": "真实鬼屋换图后伙伴原版共用位置核查",
+      "group": "画面与碰撞",
+      "cmd": [
+        "$NODE",
+        "tools/verify-follower-overlap-228.mjs",
+        "{game}",
+        "{case:natural-base}.checkpoint",
+        "{report}"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build",
+        "natural-base"
+      ],
+      "report": true,
+      "rule": "assertions",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "browser-equipment-228",
+      "title": "原版装备页面、三人队伍、点阵字、只读浏览与真实装备交换",
+      "group": "浏览器",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-equipment-228.py",
+        "{player}",
+        "{zip}",
+        "{case:natural-213-04}.continued.checkpoint",
+        "{report}",
+        "{build-number}"
+      ],
+      "needs": [
+        "browser",
+        "zip"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "natural-213-04"
+      ],
+      "report": true,
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "browser-pda-229",
+      "title": "真实后期背包翻页、研发分类及制造报价与支付",
+      "group": "浏览器",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-pda-229.py",
+        "{player}",
+        "{zip}",
+        "{case:natural-215-07}.continued.checkpoint",
+        "{report}",
+        "{build-number}"
+      ],
+      "needs": [
+        "browser",
+        "zip"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "natural-215-07"
+      ],
+      "report": true,
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "browser-party-231",
+      "title": "真实三人及五人队伍角色状态、技能翻页与只读存档",
+      "group": "浏览器",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-party-231.py",
+        "{player}",
+        "{zip}",
+        "{case:natural-215-07}.continued.checkpoint",
+        "{case:natural-217-13}.continued.checkpoint",
+        "{report}",
+        "{build-number}"
+      ],
+      "needs": [
+        "browser",
+        "zip"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "natural-215-07",
+        "natural-217-13"
+      ],
+      "report": true,
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "field-recovery-232",
+      "title": "真实战后单体HP/MP恢复、508教学及原随机数",
+      "group": "地图与物品",
+      "cmd": [
+        "$NODE",
+        "tools/verify-field-recovery-232.mjs",
+        "{game}",
+        "{case:natural-217-11}.continued.checkpoint",
+        "{report}",
+        "--export-local-checkpoint"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build",
+        "natural-217-11"
+      ],
+      "report": true,
+      "outputs": [
+        "{report}.checkpoint"
+      ],
+      "rule": "assertions",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "browser-recovery-232",
+      "title": "实际地图治疗目标、取消、HP/MP交易及重载",
+      "group": "浏览器",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-recovery-232.py",
+        "{player}",
+        "{zip}",
+        "{case:natural-217-11}.continued.checkpoint",
+        "{case:field-recovery-232}.checkpoint",
+        "{report}",
+        "{build-number}"
+      ],
+      "needs": [
+        "browser",
+        "zip"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "natural-217-11",
+        "field-recovery-232"
+      ],
+      "report": true,
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "battle-controls-route-233",
+      "title": "真实场景307至ORC55行动边界",
+      "group": "战斗",
+      "cmd": [
+        "$NODE",
+        "tools/verify-battle-controls-route-233.mjs",
+        "{game}",
+        "{case:natural-211-07}.continued.checkpoint",
+        "{report}"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build",
+        "natural-211-07"
+      ],
+      "report": true,
+      "rule": "assertions",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "browser-battle-controls-233",
+      "title": "真实ORC55原版战斗菜单、键盘及普通攻击",
+      "group": "浏览器",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-battle-controls-233.py",
+        "{player}",
+        "{zip}",
+        "{case:natural-211-07}.continued.checkpoint",
+        "{case:battle-controls-route-233}",
+        "{report}",
+        "{build-number}"
+      ],
+      "needs": [
+        "browser",
+        "zip"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "natural-211-07",
+        "battle-controls-route-233"
+      ],
+      "report": true,
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "browser-battle-stock-233",
+      "title": "真实ORC55原版道具列表及实际库存消耗",
+      "group": "浏览器",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-battle-controls-233.py",
+        "{player}",
+        "{zip}",
+        "{case:natural-211-07}.continued.checkpoint",
+        "{case:battle-controls-route-233}",
+        "{report}",
+        "{build-number}",
+        "--stock-only"
+      ],
+      "needs": [
+        "browser",
+        "zip"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "natural-211-07",
+        "battle-controls-route-233"
+      ],
+      "report": true,
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "browser-battle-result-234",
+      "title": "真实ORC55原头像状态、鼠标技能、胜利结算及存档重载",
+      "group": "浏览器",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-battle-result-234.py",
+        "{player}",
+        "{zip}",
+        "{case:natural-211-07}.continued.checkpoint",
+        "{case:battle-controls-route-233}",
+        "{report}",
+        "{build-number}",
+        "--export-local-checkpoint"
+      ],
+      "needs": [
+        "browser",
+        "zip"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "natural-211-07",
+        "battle-controls-route-233"
+      ],
+      "report": true,
+      "outputs": [
+        "{report}.checkpoint"
+      ],
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "battle-growth-route-235",
+      "title": "真实升级战斗入口",
+      "group": "战斗",
+      "cmd": [
+        "$NODE",
+        "tools/verify-battle-result-route-235.mjs",
+        "{game}",
+        "{case:natural-215-06}.continued.checkpoint",
+        "{report}",
+        "growth",
+        "--bounded-route",
+        "--avoid-other-portals",
+        "--route-budget=450"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build",
+        "natural-215-06"
+      ],
+      "report": true,
+      "rule": "assertions",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "browser-battle-growth-235",
+      "title": "真实战斗胜利、升级预览和实际结算",
+      "group": "浏览器",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-battle-outcomes-235.py",
+        "{player}",
+        "{zip}",
+        "{case:natural-215-06}.continued.checkpoint",
+        "{case:battle-growth-route-235}",
+        "{report}",
+        "{build-number}",
+        "--export-local-checkpoint"
+      ],
+      "needs": [
+        "browser",
+        "zip"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "natural-215-06",
+        "battle-growth-route-235"
+      ],
+      "report": true,
+      "outputs": [
+        "{report}.checkpoint"
+      ],
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "battle-defeat-route-235",
+      "title": "真实败北战斗入口",
+      "group": "战斗",
+      "cmd": [
+        "$NODE",
+        "tools/verify-battle-result-route-235.mjs",
+        "{game}",
+        "{case:natural-212-05}.continued.checkpoint",
+        "{report}",
+        "defeat",
+        "--bounded-route",
+        "--avoid-other-portals",
+        "--route-budget=450"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build",
+        "natural-212-05"
+      ],
+      "report": true,
+      "rule": "assertions",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "browser-battle-defeat-235",
+      "title": "真实败北、原剧情续演及存档",
+      "group": "浏览器",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-battle-outcomes-235.py",
+        "{player}",
+        "{zip}",
+        "{case:natural-212-05}.continued.checkpoint",
+        "{case:battle-defeat-route-235}",
+        "{report}",
+        "{build-number}",
+        "--export-local-checkpoint"
+      ],
+      "needs": [
+        "browser",
+        "zip"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "natural-212-05",
+        "battle-defeat-route-235"
+      ],
+      "report": true,
+      "outputs": [
+        "{report}.checkpoint"
+      ],
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "journal-resources-236",
+      "title": "原MAPZ记录目录与地图PCX及地点区域",
+      "group": "资源",
+      "cmd": [
+        "$NODE",
+        "tools/verify-journal-resources-236.mjs",
+        "{game}",
+        "{report}"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "assertions",
+      "timeout": 900,
+      "quick": false
+    },
+    {
+      "id": "browser-journal-236",
+      "title": "真实任务127/128与139/140/141、原版地图浏览与存档",
+      "group": "浏览器",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-journal-236.py",
+        "{player}",
+        "{zip}",
+        "{seed:181}",
+        "{case:natural-208-06}.continued.checkpoint",
+        "{report}",
+        "{build-number}"
+      ],
+      "needs": [
+        "browser",
+        "zip",
+        "seed:181"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "checkpoint-181",
+        "natural-208-06",
+        "journal-resources-236"
+      ],
+      "report": true,
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "system-resources-237",
+      "title": "原PDA系统图元与全部场景定位坐标",
+      "group": "资源",
+      "cmd": [
+        "$NODE",
+        "tools/verify-system-resources-237.mjs",
+        "{game}",
+        "{report}"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "assertions",
+      "timeout": 900,
+      "quick": false
+    },
+    {
+      "id": "browser-system-237",
+      "title": "实际系统保存读取、独立音频与原地图定位",
+      "group": "浏览器",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-system-237.py",
+        "{player}",
+        "{zip}",
+        "{seed:181}",
+        "{case:natural-215-07}.continued.checkpoint",
+        "{report}",
+        "{build-number}"
+      ],
+      "needs": [
+        "browser",
+        "zip",
+        "seed:181"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "checkpoint-181",
+        "natural-215-07",
+        "system-resources-237"
+      ],
+      "report": true,
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "field-area-recovery-238",
+      "title": "显式诊断库存、原五槽共享群体恢复及扣除",
+      "group": "地图与物品",
+      "cmd": [
+        "$NODE",
+        "tools/verify-field-area-recovery-238.mjs",
+        "{game}",
+        "{case:natural-217-11}.continued.checkpoint",
+        "{seed:183}",
+        "{seed:181}",
+        "{report}",
+        "--export-local-checkpoint"
+      ],
+      "needs": [
+        "node",
+        "game",
+        "seed:183",
+        "seed:181"
+      ],
+      "deps": [
+        "core-build",
+        "natural-217-11",
+        "checkpoint-183",
+        "checkpoint-181"
+      ],
+      "report": true,
+      "outputs": [
+        "{report}.leader-full.input.checkpoint",
+        "{report}.leader-full.output.checkpoint",
+        "{report}.leader-injured.input.checkpoint",
+        "{report}.leader-injured.output.checkpoint",
+        "{report}.dormant-slot.input.checkpoint",
+        "{report}.dormant-slot.output.checkpoint"
+      ],
+      "rule": "assertions",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "browser-area-recovery-238",
+      "title": "实际三份诊断库存存档、红紫药水恢复及重载",
+      "group": "浏览器",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-area-recovery-238.py",
+        "{player}",
+        "{zip}",
+        "{case:field-area-recovery-238}",
+        "{report}",
+        "{build-number}"
+      ],
+      "needs": [
+        "browser",
+        "zip"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "field-area-recovery-238"
+      ],
+      "report": true,
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "field-presentation-239",
+      "title": "原PDA五项首次教学及恢复原音效事件",
+      "group": "地图与物品",
+      "cmd": [
+        "$NODE",
+        "tools/verify-field-presentation-239.mjs",
+        "{game}",
+        "{seed:181}",
+        "{case:natural-217-11}.continued.checkpoint",
+        "{case:field-area-recovery-238}",
+        "{case:field-recovery-232}",
+        "{report}",
+        "--export-local-checkpoint"
+      ],
+      "needs": [
+        "node",
+        "game",
+        "seed:181"
+      ],
+      "deps": [
+        "core-build",
+        "checkpoint-181",
+        "natural-217-11",
+        "field-area-recovery-238",
+        "field-recovery-232"
+      ],
+      "report": true,
+      "outputs": [
+        "{report}.checkpoint"
+      ],
+      "rule": "assertions",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "browser-presentation-239",
+      "title": "实际首次教学确认、重载与恢复有限WAV音效",
+      "group": "浏览器",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-presentation-239.py",
+        "{player}",
+        "{zip}",
+        "{seed:181}",
+        "{case:natural-217-11}.continued.checkpoint",
+        "{case:field-area-recovery-238}",
+        "{case:field-recovery-232}",
+        "{case:field-presentation-239}",
+        "{report}",
+        "{build-number}"
+      ],
+      "needs": [
+        "browser",
+        "zip",
+        "seed:181"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "checkpoint-181",
+        "natural-217-11",
+        "field-area-recovery-238",
+        "field-recovery-232",
+        "field-presentation-239"
+      ],
+      "report": true,
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "field-bag-240",
+      "title": "原物品属性八轮稳定分类、保护标志与逐件丢弃",
+      "group": "地图与物品",
+      "cmd": [
+        "$NODE",
+        "tools/verify-field-bag-240.mjs",
+        "{game}",
+        "{case:natural-215-07}.continued.checkpoint",
+        "{report}",
+        "--export-local-checkpoint"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build",
+        "natural-215-07"
+      ],
+      "report": true,
+      "outputs": [
+        "{report}.checkpoint"
+      ],
+      "rule": "assertions",
+      "timeout": 900,
+      "quick": false
+    },
+    {
+      "id": "browser-bag-240",
+      "title": "实际背包整理、丢弃、保护及游戏内快捷键",
+      "group": "浏览器",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-bag-240.py",
+        "{player}",
+        "{zip}",
+        "{case:natural-215-07}.continued.checkpoint",
+        "{case:field-bag-240}",
+        "{report}",
+        "{build-number}"
+      ],
+      "needs": [
+        "browser",
+        "zip"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "natural-215-07",
+        "field-bag-240"
+      ],
+      "report": true,
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "field-system-241",
+      "title": "原控制字节跑步、生命值模式及真实移动投影",
+      "group": "地图与物品",
+      "cmd": [
+        "$NODE",
+        "tools/verify-field-system-241.mjs",
+        "{game}",
+        "{case:natural-215-07}.continued.checkpoint",
+        "{report}",
+        "--export-local-checkpoint"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build",
+        "natural-215-07"
+      ],
+      "report": true,
+      "outputs": [
+        "{report}.checkpoint"
+      ],
+      "rule": "assertions",
+      "timeout": 900,
+      "quick": false
+    },
+    {
+      "id": "browser-field-system-241",
+      "title": "实际系统设置保存、治疗血条及自然ORC55生命值显示",
+      "group": "浏览器",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-field-system-241.py",
+        "{player}",
+        "{zip}",
+        "{case:natural-215-07}.continued.checkpoint",
+        "{case:field-system-241}",
+        "{case:natural-211-07}.continued.checkpoint",
+        "{case:battle-controls-route-233}",
+        "{report}",
+        "{build-number}"
+      ],
+      "needs": [
+        "browser",
+        "zip"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "natural-215-07",
+        "field-system-241",
+        "natural-211-07",
+        "battle-controls-route-233"
+      ],
+      "report": true,
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "daylight-242",
+      "title": "原MAPW昼夜目标、自然时间推进及调色板插值",
+      "group": "地图与物品",
+      "cmd": [
+        "$NODE",
+        "tools/verify-daylight-242.mjs",
+        "{game}",
+        "{case:natural-214-09}.continued.checkpoint",
+        "{case:natural-214-10}.continued.checkpoint",
+        "{seed:181}",
+        "{report}",
+        "--export-local-checkpoint"
+      ],
+      "needs": [
+        "node",
+        "game",
+        "seed:181"
+      ],
+      "deps": [
+        "core-build",
+        "natural-214-09",
+        "natural-214-10",
+        "checkpoint-181"
+      ],
+      "report": true,
+      "outputs": [
+        "{report}.enabled.checkpoint",
+        "{report}.dusk-start.checkpoint",
+        "{report}.dusk.checkpoint",
+        "{report}.night.checkpoint",
+        "{report}.dawn.checkpoint",
+        "{report}.day.checkpoint",
+        "{report}.indoor.checkpoint"
+      ],
+      "rule": "assertions",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "browser-daylight-242",
+      "title": "实际昼夜设置、自然五场景画面哈希及渐变",
+      "group": "浏览器",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-daylight-242.py",
+        "{player}",
+        "{zip}",
+        "{case:natural-214-09}.continued.checkpoint",
+        "{case:daylight-242}",
+        "{report}",
+        "{build-number}"
+      ],
+      "needs": [
+        "browser",
+        "zip"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "natural-214-09",
+        "daylight-242"
+      ],
+      "report": true,
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "map-travel-243",
+      "title": "原版地图旅行全41区域、剧情门禁与真实音乐覆盖",
+      "group": "地图与物品",
+      "cmd": [
+        "$NODE",
+        "tools/verify-map-travel-243.mjs",
+        "{game}",
+        "{seed:181}",
+        "{case:natural-210-06}.continued.checkpoint",
+        "{case:natural-210-07}.continued.checkpoint",
+        "{case:natural-215-07}.continued.checkpoint",
+        "{report}",
+        "--export-local-checkpoint"
+      ],
+      "needs": [
+        "node",
+        "game",
+        "seed:181"
+      ],
+      "deps": [
+        "core-build",
+        "checkpoint-181",
+        "natural-210-06",
+        "natural-210-07",
+        "natural-215-07"
+      ],
+      "report": true,
+      "outputs": [
+        "{report}.ghost.checkpoint",
+        "{report}.church.checkpoint",
+        "{report}.square.checkpoint",
+        "{report}.first-unlock.checkpoint",
+        "{report}.chain-church.checkpoint",
+        "{report}.chain-square.checkpoint"
+      ],
+      "rule": "assertions",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "browser-map-travel-243",
+      "title": "实际地图J键与触屏旅行、保存及音乐同步",
+      "group": "浏览器",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-map-travel-243.py",
+        "{player}",
+        "{zip}",
+        "{seed:181}",
+        "{case:natural-215-07}.continued.checkpoint",
+        "{case:map-travel-243}",
+        "{report}",
+        "{build-number}"
+      ],
+      "needs": [
+        "browser",
+        "zip",
+        "seed:181"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "checkpoint-181",
+        "natural-215-07",
+        "map-travel-243"
+      ],
+      "report": true,
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "original-result-art-244",
+      "title": "原版战果文字、数字、成长表和索引色边框",
+      "group": "战斗",
+      "cmd": [
+        "$NODE",
+        "tools/verify-original-result-art-244.mjs",
+        "{game}",
+        "{case:natural-215-06}.continued.checkpoint",
+        "{report}"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build",
+        "natural-215-06"
+      ],
+      "report": true,
+      "rule": "assertions",
+      "timeout": 900,
+      "quick": false
+    },
+    {
+      "id": "browser-battle-growth-art-244",
+      "title": "真实胜利、原版奖励升级框及一次性结算",
+      "group": "浏览器",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-result-art-244.py",
+        "{player}",
+        "{zip}",
+        "{case:natural-215-06}.continued.checkpoint",
+        "{case:battle-growth-route-235}",
+        "{report}",
+        "{build-number}",
+        "--export-local-checkpoint"
+      ],
+      "needs": [
+        "browser",
+        "zip"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "natural-215-06",
+        "battle-growth-route-235"
+      ],
+      "report": true,
+      "outputs": [
+        "{report}.checkpoint"
+      ],
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "browser-battle-defeat-art-244",
+      "title": "真实败北不显示胜利框及正常原剧情返回",
+      "group": "浏览器",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-result-art-244.py",
+        "{player}",
+        "{zip}",
+        "{case:natural-212-05}.continued.checkpoint",
+        "{case:battle-defeat-route-235}",
+        "{report}",
+        "{build-number}",
+        "--export-local-checkpoint"
+      ],
+      "needs": [
+        "browser",
+        "zip"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "natural-212-05",
+        "battle-defeat-route-235"
+      ],
+      "report": true,
+      "outputs": [
+        "{report}.checkpoint"
+      ],
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "result-playback-245",
+      "title": "原版战果等待、创意点PCM及逐点图元",
+      "group": "战斗",
+      "cmd": [
+        "$NODE",
+        "tools/verify-result-playback-245.mjs",
+        "{game}",
+        "{report}"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "assertions",
+      "timeout": 900,
+      "quick": false
+    },
+    {
+      "id": "browser-result-count-complete-245",
+      "title": "实际ORC55创意点完整计数及一次结算",
+      "group": "浏览器",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-result-count-245.py",
+        "{player}",
+        "{zip}",
+        "{case:natural-211-07}.continued.checkpoint",
+        "{case:battle-controls-route-233}",
+        "{report}",
+        "{build-number}",
+        "--export-local-checkpoint",
+        "--first-field-save"
+      ],
+      "needs": [
+        "browser",
+        "zip"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "natural-211-07",
+        "battle-controls-route-233"
+      ],
+      "report": true,
+      "outputs": [
+        "{report}.checkpoint"
+      ],
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "browser-result-count-skip-245",
+      "title": "实际ORC55创意点中途跳过及一次结算",
+      "group": "浏览器",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-result-count-245.py",
+        "{player}",
+        "{zip}",
+        "{case:natural-211-07}.continued.checkpoint",
+        "{case:battle-controls-route-233}",
+        "{report}",
+        "{build-number}",
+        "--export-local-checkpoint",
+        "--skip-count",
+        "--first-field-save"
+      ],
+      "needs": [
+        "browser",
+        "zip"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "natural-211-07",
+        "battle-controls-route-233"
+      ],
+      "report": true,
+      "outputs": [
+        "{report}.checkpoint"
+      ],
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "browser-growth-playback-245",
+      "title": "实际ORC60零创意点奖励及升级等待演出",
+      "group": "浏览器",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-growth-playback-245.py",
+        "{player}",
+        "{zip}",
+        "{case:natural-215-06}.continued.checkpoint",
+        "{case:battle-growth-route-235}",
+        "{report}",
+        "{build-number}",
+        "--export-local-checkpoint"
+      ],
+      "needs": [
+        "browser",
+        "zip"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "natural-215-06",
+        "battle-growth-route-235"
+      ],
+      "report": true,
+      "outputs": [
+        "{report}.checkpoint"
+      ],
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "travel-playback-246",
+      "title": "原地图淡出计时与提前音效后的原事务不变性",
+      "group": "地图与物品",
+      "cmd": [
+        "$NODE",
+        "tools/verify-travel-playback-246.mjs",
+        "{game}",
+        "{case:natural-215-07}.continued.checkpoint",
+        "{report}"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build",
+        "natural-215-07"
+      ],
+      "report": true,
+      "rule": "assertions",
+      "timeout": 900,
+      "quick": false
+    },
+    {
+      "id": "result-audio-247",
+      "title": "原版胜利直采样与升级音乐配置",
+      "group": "战斗",
+      "cmd": [
+        "$NODE",
+        "tools/verify-result-audio-247.mjs",
+        "{game}",
+        "{report}"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "assertions",
+      "timeout": 900,
+      "quick": false
+    },
+    {
+      "id": "browser-result-audio-growth-247",
+      "title": "真实胜利及升级音乐完整演出",
+      "group": "浏览器",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-result-audio-247.py",
+        "{player}",
+        "{zip}",
+        "{case:natural-215-06}.continued.checkpoint",
+        "{case:battle-growth-route-235}",
+        "{report}",
+        "{build-number}",
+        "--export-local-checkpoint"
+      ],
+      "needs": [
+        "browser",
+        "zip"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "natural-215-06",
+        "battle-growth-route-235"
+      ],
+      "report": true,
+      "outputs": [
+        "{report}.checkpoint"
+      ],
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "browser-result-audio-growth-skip-247",
+      "title": "真实升级音乐暂停、跳过及恢复",
+      "group": "浏览器",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-result-audio-247.py",
+        "{player}",
+        "{zip}",
+        "{case:natural-215-06}.continued.checkpoint",
+        "{case:battle-growth-route-235}",
+        "{report}",
+        "{build-number}",
+        "--export-local-checkpoint",
+        "--skip-growth"
+      ],
+      "needs": [
+        "browser",
+        "zip"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "natural-215-06",
+        "battle-growth-route-235"
+      ],
+      "report": true,
+      "outputs": [
+        "{report}.checkpoint"
+      ],
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "browser-result-audio-defeat-247",
+      "title": "真实败北不触发胜利音效或升级音乐",
+      "group": "浏览器",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-result-audio-247.py",
+        "{player}",
+        "{zip}",
+        "{case:natural-212-05}.continued.checkpoint",
+        "{case:battle-defeat-route-235}",
+        "{report}",
+        "{build-number}",
+        "--export-local-checkpoint"
+      ],
+      "needs": [
+        "browser",
+        "zip"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "natural-212-05",
+        "battle-defeat-route-235"
+      ],
+      "report": true,
+      "outputs": [
+        "{report}.checkpoint"
+      ],
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "browser-defeat-complete-248",
+      "title": "真实败北原撤退GF及淡出后原47/25一次恢复",
+      "group": "浏览器",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-defeat-playback-248.py",
+        "{player}",
+        "{zip}",
+        "{case:natural-212-05}.continued.checkpoint",
+        "{case:battle-defeat-route-235}",
+        "{report}",
+        "{build-number}",
+        "--export-local-checkpoint"
+      ],
+      "needs": [
+        "browser",
+        "zip"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "natural-212-05",
+        "battle-defeat-route-235"
+      ],
+      "report": true,
+      "outputs": [
+        "{report}.checkpoint"
+      ],
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "browser-defeat-skip-248",
+      "title": "真实败北演出暂停及跳过后原47/25一次恢复",
+      "group": "浏览器",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-defeat-playback-248.py",
+        "{player}",
+        "{zip}",
+        "{case:natural-212-05}.continued.checkpoint",
+        "{case:battle-defeat-route-235}",
+        "{report}",
+        "{build-number}",
+        "--export-local-checkpoint",
+        "--skip-defeat"
+      ],
+      "needs": [
+        "browser",
+        "zip"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "natural-212-05",
+        "battle-defeat-route-235"
+      ],
+      "report": true,
+      "outputs": [
+        "{report}.checkpoint"
+      ],
+      "rule": "browser",
+      "timeout": 1200,
+      "quick": false
+    },
+    {
+      "id": "defeat-playback-248",
+      "title": "原版47/25撤退及淡出指令与实际场景路径重投影",
+      "group": "战斗",
+      "cmd": [
+        "$NODE",
+        "tools/verify-defeat-playback-248.mjs",
+        "{game}",
+        "{case:natural-212-05}.continued.checkpoint",
+        "{case:browser-defeat-complete-248}",
+        "{report}"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build",
+        "natural-212-05",
+        "browser-defeat-complete-248"
+      ],
+      "report": true,
+      "rule": "assertions",
+      "timeout": 900,
+      "quick": false
+    },
+    {
+      "id": "natural-prepared-victory-249",
+      "title": "真实ORC60原46暂停及48结算自然存档等价",
+      "group": "自然终局前",
+      "cmd": [
+        "$NODE",
+        "tools/verify-natural-passage-214.mjs",
+        "{game}",
+        "{case:natural-215-06}.continued.checkpoint",
+        "{report}",
+        "--stage=s:1226",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock",
+        "--prepared-victory"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build",
+        "natural-215-06"
+      ],
+      "report": true,
+      "rule": "natural",
+      "timeout": 3600,
+      "quick": false,
+      "expected": {
+        "point": {
+          "scene": 519,
+          "p": {
+            "x": 181,
+            "y": 19
+          },
+          "frame": 77973,
+          "phase": "field"
+        },
+        "records": [
+          161
+        ],
+        "money": 3863,
+        "cp": 241,
+        "party": [
+          {
+            "id": 600,
+            "hp": 154,
+            "maxHp": 154,
+            "level": 30,
+            "mp": 50,
+            "maxMp": 50,
+            "skills": [
+              295,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": 547,
+            "hp": 75,
+            "maxHp": 107,
+            "level": 21,
+            "mp": 40,
+            "maxMp": 40,
+            "skills": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": 1,
+            "hp": 130,
+            "maxHp": 130,
+            "level": 26,
+            "mp": 72,
+            "maxMp": 72,
+            "skills": [
+              9,
+              10,
+              15,
+              12,
+              14,
+              17,
+              159,
+              20,
+              16,
+              135,
+              18,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "inventory": [
+          {
+            "id": 124,
+            "count": 1
+          },
+          {
+            "id": 155,
+            "count": 2
+          },
+          {
+            "id": 351,
+            "count": 99
+          },
+          {
+            "id": 305,
+            "count": 1
+          },
+          {
+            "id": 331,
+            "count": 99
+          },
+          {
+            "id": 21,
+            "count": 13
+          },
+          {
+            "id": 329,
+            "count": 1
+          },
+          {
+            "id": 161,
+            "count": 1
+          },
+          {
+            "id": 33,
+            "count": 1
+          },
+          {
+            "id": 168,
+            "count": 2
+          },
+          {
+            "id": 219,
+            "count": 2
+          },
+          {
+            "id": 238,
+            "count": 95
+          },
+          {
+            "id": 505,
+            "count": 1
+          },
+          {
+            "id": 277,
+            "count": 74
+          },
+          {
+            "id": 309,
+            "count": 2
+          }
+        ],
+        "flags": [
+          1,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          25,
+          26,
+          27,
+          28,
+          30,
+          32,
+          33,
+          34,
+          37,
+          38,
+          40,
+          42,
+          46,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          56,
+          70,
+          71,
+          73,
+          74,
+          78,
+          100,
+          101,
+          119,
+          139,
+          141,
+          142,
+          143,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          156,
+          157,
+          158,
+          159,
+          161,
+          162,
+          166,
+          167,
+          169,
+          185,
+          186,
+          189,
+          217,
+          219,
+          221,
+          229,
+          237,
+          239,
+          240,
+          241,
+          247,
+          270,
+          299,
+          300,
+          307,
+          309,
+          310,
+          311,
+          327,
+          388,
+          390,
+          394,
+          395,
+          397,
+          399,
+          504,
+          506,
+          509,
+          510,
+          511,
+          514,
+          516,
+          517,
+          521,
+          524,
+          526,
+          531,
+          534,
+          546,
+          550,
+          553,
+          557,
+          562,
+          573,
+          580,
+          581,
+          584,
+          587,
+          590,
+          593,
+          596,
+          629,
+          656,
+          661,
+          673,
+          677,
+          680,
+          684,
+          687,
+          690,
+          699,
+          702,
+          703,
+          704,
+          713,
+          722,
+          723,
+          747,
+          750,
+          751,
+          752,
+          754,
+          788,
+          821,
+          822,
+          824,
+          901,
+          932,
+          935,
+          936,
+          939,
+          942,
+          944,
+          946,
+          947,
+          952,
+          953,
+          954,
+          955,
+          956,
+          973,
+          979,
+          980,
+          981,
+          983,
+          988,
+          1003,
+          1004,
+          1007,
+          1017,
+          1018,
+          1019,
+          1026,
+          1031,
+          1033,
+          1034,
+          1036,
+          1039,
+          1041,
+          1042,
+          1045,
+          1046,
+          1048,
+          1051,
+          1053,
+          1054,
+          1057,
+          1059,
+          1060,
+          1065,
+          1066,
+          1068,
+          1069,
+          1070,
+          1072,
+          1073,
+          1075,
+          1077,
+          1079,
+          1082,
+          1547,
+          1550,
+          1551,
+          1558,
+          1562,
+          1563,
+          1564,
+          1565,
+          1566,
+          1567,
+          1569,
+          1570,
+          1575,
+          1584,
+          1590,
+          1591,
+          1592
+        ],
+        "variables": [
+          5,
+          8,
+          1,
+          3,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "elapsed": {
+          "hours": 176,
+          "minutes": 4
+        },
+        "equipment": [
+          175,
+          218,
+          157,
+          6,
+          0
+        ],
+        "calculated": [
+          68,
+          42,
+          30
+        ],
+        "action": 20,
+        "initial": 77816,
+        "sha256": "4c907d5b4ddd9e616ab4be1060e74793d6d7f54155e08b7106895a08ce2278e6",
+        "battles": [
+          {
+            "encounter": 60,
+            "outcome": 2,
+            "actions": 5,
+            "ticks": 179,
+            "reward": {
+              "money": 70,
+              "totalExperience": 44,
+              "experiencePerSurvivor": 14,
+              "creativePoints": 0,
+              "survivors": 3
+            }
+          }
+        ],
+        "inputSha256": "a579eed4161888896471dea8e5f23838486e3972468195d8815bd4ec000e418f",
+        "stage": "s:1226",
+        "scripts": [
+          {
+            "scene": 519,
+            "reference": 1577,
+            "cause": "region"
+          },
+          {
+            "scene": 519,
+            "reference": 1577,
+            "cause": "region"
+          },
+          {
+            "scene": 519,
+            "reference": 1577,
+            "cause": "region"
+          },
+          {
+            "scene": 519,
+            "reference": 1578,
+            "cause": "region"
+          },
+          {
+            "scene": 519,
+            "reference": 751,
+            "cause": "region"
+          },
+          {
+            "scene": 519,
+            "reference": 751,
+            "cause": "region"
+          },
+          {
+            "scene": 519,
+            "reference": 751,
+            "cause": "region"
+          },
+          {
+            "scene": 519,
+            "reference": 1226,
+            "cause": "region"
+          }
+        ],
+        "eventCounts": {
+          "wait": 200,
+          "dialogue": 33,
+          "battle": 1
+        },
+        "battleSkills": [
+          [
+            {
+              "kind": "developed-item",
+              "id": 277,
+              "source": "P2",
+              "target": "E0",
+              "use": {
+                "itemId": 277,
+                "name": "宙斯之雷",
+                "actionId": 140,
+                "before": 78,
+                "after": 77
+              },
+              "amount": 110,
+              "result": "damage"
+            },
+            {
+              "kind": "developed-item",
+              "id": 277,
+              "source": "P0",
+              "target": "E0",
+              "use": {
+                "itemId": 277,
+                "name": "宙斯之雷",
+                "actionId": 140,
+                "before": 77,
+                "after": 76
+              },
+              "amount": 103,
+              "result": "damage"
+            },
+            {
+              "kind": "developed-item",
+              "id": 277,
+              "source": "P1",
+              "target": "E1",
+              "use": {
+                "itemId": 277,
+                "name": "宙斯之雷",
+                "actionId": 140,
+                "before": 76,
+                "after": 75
+              },
+              "amount": 107,
+              "result": "damage"
+            },
+            {
+              "kind": "developed-item",
+              "id": 277,
+              "source": "P2",
+              "target": "E1",
+              "use": {
+                "itemId": 277,
+                "name": "宙斯之雷",
+                "actionId": 140,
+                "before": 75,
+                "after": 74
+              },
+              "amount": 114,
+              "result": "damage"
+            }
+          ]
+        ],
+        "menuOperations": []
+      },
+      "outputs": [
+        "{report}.continued.checkpoint"
+      ]
+    },
+    {
+      "id": "natural-prepared-defeat-250",
+      "title": "真实ORC57原47撤退及25恢复双边界自然存档等价",
+      "group": "自然终局前",
+      "cmd": [
+        "$NODE",
+        "tools/verify-natural-passage-212.mjs",
+        "{game}",
+        "{case:natural-212-05}.continued.checkpoint",
+        "{report}",
+        "--stage=b:600",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--advanced-stock",
+        "--prepared-defeat"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build",
+        "natural-212-05"
+      ],
+      "report": true,
+      "rule": "natural",
+      "timeout": 3600,
+      "quick": false,
+      "expected": {
+        "point": {
+          "scene": 364,
+          "p": {
+            "x": 163,
+            "y": 23
+          },
+          "frame": 65778,
+          "phase": "field"
+        },
+        "records": [
+          157
+        ],
+        "money": 5676,
+        "cp": 577,
+        "party": [
+          {
+            "id": 435,
+            "hp": 0,
+            "maxHp": 80,
+            "level": 15,
+            "mp": 21,
+            "maxMp": 32,
+            "skills": [
+              11,
+              8,
+              13,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": 563,
+            "hp": 0,
+            "maxHp": 65,
+            "level": 11,
+            "mp": 2,
+            "maxMp": 20,
+            "skills": [
+              129,
+              131,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": 1,
+            "hp": 0,
+            "maxHp": 126,
+            "level": 25,
+            "mp": 24,
+            "maxMp": 70,
+            "skills": [
+              9,
+              10,
+              15,
+              12,
+              14,
+              17,
+              159,
+              20,
+              16,
+              135,
+              18,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "inventory": [
+          {
+            "id": 124,
+            "count": 1
+          },
+          {
+            "id": 155,
+            "count": 1
+          },
+          {
+            "id": 351,
+            "count": 94
+          },
+          {
+            "id": 305,
+            "count": 1
+          },
+          {
+            "id": 331,
+            "count": 94
+          },
+          {
+            "id": 21,
+            "count": 13
+          }
+        ],
+        "flags": [
+          1,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          25,
+          26,
+          27,
+          28,
+          30,
+          32,
+          33,
+          37,
+          38,
+          40,
+          42,
+          46,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          56,
+          70,
+          71,
+          73,
+          74,
+          100,
+          119,
+          139,
+          141,
+          142,
+          143,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          156,
+          157,
+          158,
+          159,
+          161,
+          162,
+          166,
+          172,
+          186,
+          219,
+          221,
+          229,
+          236,
+          237,
+          239,
+          240,
+          241,
+          270,
+          280,
+          281,
+          299,
+          300,
+          307,
+          309,
+          310,
+          311,
+          327,
+          388,
+          390,
+          394,
+          395,
+          397,
+          399,
+          504,
+          506,
+          509,
+          510,
+          511,
+          514,
+          516,
+          517,
+          521,
+          524,
+          526,
+          531,
+          534,
+          546,
+          550,
+          553,
+          557,
+          562,
+          573,
+          580,
+          581,
+          584,
+          587,
+          590,
+          593,
+          596,
+          629,
+          656,
+          661,
+          673,
+          677,
+          680,
+          684,
+          687,
+          690,
+          699,
+          702,
+          703,
+          704,
+          713,
+          722,
+          723,
+          726,
+          747,
+          750,
+          751,
+          752,
+          754,
+          788,
+          821,
+          822,
+          824,
+          901,
+          932,
+          935,
+          936,
+          939,
+          942,
+          944,
+          946,
+          947,
+          952,
+          953,
+          954,
+          955,
+          956,
+          980,
+          981,
+          983,
+          988,
+          994,
+          995,
+          1002,
+          1003,
+          1004,
+          1007,
+          1012,
+          1013,
+          1014,
+          1017,
+          1026,
+          1032,
+          1034,
+          1036,
+          1039,
+          1041,
+          1042,
+          1044,
+          1046,
+          1049,
+          1050,
+          1053,
+          1054,
+          1057,
+          1059,
+          1060,
+          1065,
+          1066,
+          1068,
+          1070,
+          1071,
+          1073,
+          1075,
+          1078,
+          1079,
+          1082,
+          1547,
+          1550,
+          1551,
+          1558,
+          1562,
+          1563,
+          1564,
+          1565,
+          1566,
+          1567,
+          1569,
+          1570,
+          1575,
+          1584,
+          1590,
+          1591
+        ],
+        "variables": [
+          5,
+          8,
+          1,
+          3,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "elapsed": {
+          "hours": 139,
+          "minutes": 31
+        },
+        "equipment": [
+          155,
+          218,
+          6,
+          6,
+          0
+        ],
+        "calculated": [
+          61,
+          42,
+          27
+        ],
+        "action": 13,
+        "initial": 65746,
+        "sha256": "2d722722fba5a1664e28a906b36af94fffa3a8603e14d2eb7886e6948a99d3d8",
+        "battles": [
+          {
+            "encounter": 57,
+            "outcome": 1,
+            "actions": 45,
+            "ticks": 1772,
+            "reward": null
+          }
+        ],
+        "inputSha256": "5563069df0bbf99ec0770d29453c93293bb43917a2975afe5efa4073a415517c",
+        "stage": "b:600",
+        "scripts": [
+          {
+            "scene": 364,
+            "reference": 1436,
+            "cause": "collision"
+          }
+        ],
+        "eventCounts": {
+          "dialogue": 3,
+          "battle": 1,
+          "wait": 3
+        },
+        "battleSkills": [
+          [
+            {
+              "kind": "learned-skill",
+              "id": 20,
+              "source": "P2",
+              "target": "E1",
+              "use": {
+                "skillId": 20,
+                "name": "呼叫麻雀群",
+                "actionId": 19,
+                "mpBefore": 70,
+                "mpAfter": 45
+              }
+            },
+            {
+              "kind": "learned-skill",
+              "id": 13,
+              "source": "P0",
+              "target": "E1",
+              "use": {
+                "skillId": 13,
+                "name": "大米偷襲",
+                "actionId": 11,
+                "mpBefore": 32,
+                "mpAfter": 21
+              }
+            },
+            {
+              "kind": "learned-skill",
+              "id": 131,
+              "source": "P1",
+              "target": "E1",
+              "use": {
+                "skillId": 131,
+                "name": "跳躍疊羅漢",
+                "actionId": 55,
+                "mpBefore": 20,
+                "mpAfter": 11
+              }
+            },
+            {
+              "kind": "revival",
+              "target": "P1",
+              "use": {
+                "itemId": 351,
+                "name": "急救箱",
+                "actionId": 45,
+                "before": 99,
+                "after": 98
+              }
+            },
+            {
+              "kind": "revival",
+              "target": "P1",
+              "use": {
+                "itemId": 351,
+                "name": "急救箱",
+                "actionId": 45,
+                "before": 98,
+                "after": 97
+              }
+            },
+            {
+              "kind": "revival",
+              "target": "P1",
+              "use": {
+                "itemId": 351,
+                "name": "急救箱",
+                "actionId": 45,
+                "before": 97,
+                "after": 96
+              }
+            },
+            {
+              "kind": "learned-skill",
+              "id": 15,
+              "source": "P2",
+              "target": "ABCD",
+              "use": {
+                "skillId": 15,
+                "name": "大家加油",
+                "actionId": 14,
+                "mpBefore": 45,
+                "mpAfter": 32
+              }
+            },
+            {
+              "kind": "learned-skill",
+              "id": 15,
+              "source": "P2",
+              "target": "ABCD",
+              "use": {
+                "skillId": 15,
+                "name": "大家加油",
+                "actionId": 14,
+                "mpBefore": 32,
+                "mpAfter": 19
+              }
+            },
+            {
+              "kind": "learned-skill",
+              "id": 15,
+              "source": "P2",
+              "target": "ABCD",
+              "use": {
+                "skillId": 15,
+                "name": "大家加油",
+                "actionId": 14,
+                "mpBefore": 19,
+                "mpAfter": 6
+              }
+            },
+            {
+              "kind": "mp-recovery",
+              "target": "P2",
+              "use": {
+                "itemId": 21,
+                "name": "提神丸",
+                "actionId": 22,
+                "before": 15,
+                "after": 14
+              }
+            },
+            {
+              "kind": "learned-skill",
+              "id": 15,
+              "source": "P2",
+              "target": "ABCD",
+              "use": {
+                "skillId": 15,
+                "name": "大家加油",
+                "actionId": 14,
+                "mpBefore": 28,
+                "mpAfter": 15
+              }
+            },
+            {
+              "kind": "mp-recovery",
+              "target": "P2",
+              "use": {
+                "itemId": 21,
+                "name": "提神丸",
+                "actionId": 22,
+                "before": 14,
+                "after": 13
+              }
+            },
+            {
+              "kind": "learned-skill",
+              "id": 15,
+              "source": "P2",
+              "target": "ABCD",
+              "use": {
+                "skillId": 15,
+                "name": "大家加油",
+                "actionId": 14,
+                "mpBefore": 37,
+                "mpAfter": 24
+              }
+            },
+            {
+              "kind": "learned-skill",
+              "id": 131,
+              "source": "P1",
+              "target": "E1",
+              "use": {
+                "skillId": 131,
+                "name": "跳躍疊羅漢",
+                "actionId": 55,
+                "mpBefore": 11,
+                "mpAfter": 2
+              }
+            },
+            {
+              "kind": "revival",
+              "target": "P1",
+              "use": {
+                "itemId": 351,
+                "name": "急救箱",
+                "actionId": 45,
+                "before": 96,
+                "after": 95
+              }
+            },
+            {
+              "kind": "revival",
+              "target": "P1",
+              "use": {
+                "itemId": 351,
+                "name": "急救箱",
+                "actionId": 45,
+                "before": 95,
+                "after": 94
+              }
+            }
+          ]
+        ],
+        "menuOperations": []
+      },
+      "outputs": [
+        "{report}.continued.checkpoint"
+      ]
+    },
+    {
+      "id": "natural-reward-application-growth-251",
+      "title": "真实ORC60原48金钱草稿与零创意点结算",
+      "group": "自然终局前",
+      "cmd": [
+        "$NODE",
+        "tools/verify-natural-passage-214.mjs",
+        "{game}",
+        "{case:natural-215-06}.continued.checkpoint",
+        "{report}",
+        "--stage=s:1226",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock",
+        "--reward-application"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build",
+        "natural-215-06"
+      ],
+      "report": true,
+      "rule": "natural",
+      "timeout": 3600,
+      "quick": false,
+      "expected": {
+        "point": {
+          "scene": 519,
+          "p": {
+            "x": 181,
+            "y": 19
+          },
+          "frame": 77973,
+          "phase": "field"
+        },
+        "records": [
+          161
+        ],
+        "money": 3863,
+        "cp": 241,
+        "party": [
+          {
+            "id": 600,
+            "hp": 154,
+            "maxHp": 154,
+            "level": 30,
+            "mp": 50,
+            "maxMp": 50,
+            "skills": [
+              295,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": 547,
+            "hp": 75,
+            "maxHp": 107,
+            "level": 21,
+            "mp": 40,
+            "maxMp": 40,
+            "skills": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": 1,
+            "hp": 130,
+            "maxHp": 130,
+            "level": 26,
+            "mp": 72,
+            "maxMp": 72,
+            "skills": [
+              9,
+              10,
+              15,
+              12,
+              14,
+              17,
+              159,
+              20,
+              16,
+              135,
+              18,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "inventory": [
+          {
+            "id": 124,
+            "count": 1
+          },
+          {
+            "id": 155,
+            "count": 2
+          },
+          {
+            "id": 351,
+            "count": 99
+          },
+          {
+            "id": 305,
+            "count": 1
+          },
+          {
+            "id": 331,
+            "count": 99
+          },
+          {
+            "id": 21,
+            "count": 13
+          },
+          {
+            "id": 329,
+            "count": 1
+          },
+          {
+            "id": 161,
+            "count": 1
+          },
+          {
+            "id": 33,
+            "count": 1
+          },
+          {
+            "id": 168,
+            "count": 2
+          },
+          {
+            "id": 219,
+            "count": 2
+          },
+          {
+            "id": 238,
+            "count": 95
+          },
+          {
+            "id": 505,
+            "count": 1
+          },
+          {
+            "id": 277,
+            "count": 74
+          },
+          {
+            "id": 309,
+            "count": 2
+          }
+        ],
+        "flags": [
+          1,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          25,
+          26,
+          27,
+          28,
+          30,
+          32,
+          33,
+          34,
+          37,
+          38,
+          40,
+          42,
+          46,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          56,
+          70,
+          71,
+          73,
+          74,
+          78,
+          100,
+          101,
+          119,
+          139,
+          141,
+          142,
+          143,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          156,
+          157,
+          158,
+          159,
+          161,
+          162,
+          166,
+          167,
+          169,
+          185,
+          186,
+          189,
+          217,
+          219,
+          221,
+          229,
+          237,
+          239,
+          240,
+          241,
+          247,
+          270,
+          299,
+          300,
+          307,
+          309,
+          310,
+          311,
+          327,
+          388,
+          390,
+          394,
+          395,
+          397,
+          399,
+          504,
+          506,
+          509,
+          510,
+          511,
+          514,
+          516,
+          517,
+          521,
+          524,
+          526,
+          531,
+          534,
+          546,
+          550,
+          553,
+          557,
+          562,
+          573,
+          580,
+          581,
+          584,
+          587,
+          590,
+          593,
+          596,
+          629,
+          656,
+          661,
+          673,
+          677,
+          680,
+          684,
+          687,
+          690,
+          699,
+          702,
+          703,
+          704,
+          713,
+          722,
+          723,
+          747,
+          750,
+          751,
+          752,
+          754,
+          788,
+          821,
+          822,
+          824,
+          901,
+          932,
+          935,
+          936,
+          939,
+          942,
+          944,
+          946,
+          947,
+          952,
+          953,
+          954,
+          955,
+          956,
+          973,
+          979,
+          980,
+          981,
+          983,
+          988,
+          1003,
+          1004,
+          1007,
+          1017,
+          1018,
+          1019,
+          1026,
+          1031,
+          1033,
+          1034,
+          1036,
+          1039,
+          1041,
+          1042,
+          1045,
+          1046,
+          1048,
+          1051,
+          1053,
+          1054,
+          1057,
+          1059,
+          1060,
+          1065,
+          1066,
+          1068,
+          1069,
+          1070,
+          1072,
+          1073,
+          1075,
+          1077,
+          1079,
+          1082,
+          1547,
+          1550,
+          1551,
+          1558,
+          1562,
+          1563,
+          1564,
+          1565,
+          1566,
+          1567,
+          1569,
+          1570,
+          1575,
+          1584,
+          1590,
+          1591,
+          1592
+        ],
+        "variables": [
+          5,
+          8,
+          1,
+          3,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "elapsed": {
+          "hours": 176,
+          "minutes": 4
+        },
+        "equipment": [
+          175,
+          218,
+          157,
+          6,
+          0
+        ],
+        "calculated": [
+          68,
+          42,
+          30
+        ],
+        "action": 20,
+        "initial": 77816,
+        "sha256": "4c907d5b4ddd9e616ab4be1060e74793d6d7f54155e08b7106895a08ce2278e6",
+        "battles": [
+          {
+            "encounter": 60,
+            "outcome": 2,
+            "actions": 5,
+            "ticks": 179,
+            "reward": {
+              "money": 70,
+              "totalExperience": 44,
+              "experiencePerSurvivor": 14,
+              "creativePoints": 0,
+              "survivors": 3
+            }
+          }
+        ],
+        "inputSha256": "a579eed4161888896471dea8e5f23838486e3972468195d8815bd4ec000e418f",
+        "stage": "s:1226",
+        "scripts": [
+          {
+            "scene": 519,
+            "reference": 1577,
+            "cause": "region"
+          },
+          {
+            "scene": 519,
+            "reference": 1577,
+            "cause": "region"
+          },
+          {
+            "scene": 519,
+            "reference": 1577,
+            "cause": "region"
+          },
+          {
+            "scene": 519,
+            "reference": 1578,
+            "cause": "region"
+          },
+          {
+            "scene": 519,
+            "reference": 751,
+            "cause": "region"
+          },
+          {
+            "scene": 519,
+            "reference": 751,
+            "cause": "region"
+          },
+          {
+            "scene": 519,
+            "reference": 751,
+            "cause": "region"
+          },
+          {
+            "scene": 519,
+            "reference": 1226,
+            "cause": "region"
+          }
+        ],
+        "eventCounts": {
+          "wait": 200,
+          "dialogue": 33,
+          "battle": 1
+        },
+        "battleSkills": [
+          [
+            {
+              "kind": "developed-item",
+              "id": 277,
+              "source": "P2",
+              "target": "E0",
+              "use": {
+                "itemId": 277,
+                "name": "宙斯之雷",
+                "actionId": 140,
+                "before": 78,
+                "after": 77
+              },
+              "amount": 110,
+              "result": "damage"
+            },
+            {
+              "kind": "developed-item",
+              "id": 277,
+              "source": "P0",
+              "target": "E0",
+              "use": {
+                "itemId": 277,
+                "name": "宙斯之雷",
+                "actionId": 140,
+                "before": 77,
+                "after": 76
+              },
+              "amount": 103,
+              "result": "damage"
+            },
+            {
+              "kind": "developed-item",
+              "id": 277,
+              "source": "P1",
+              "target": "E1",
+              "use": {
+                "itemId": 277,
+                "name": "宙斯之雷",
+                "actionId": 140,
+                "before": 76,
+                "after": 75
+              },
+              "amount": 107,
+              "result": "damage"
+            },
+            {
+              "kind": "developed-item",
+              "id": 277,
+              "source": "P2",
+              "target": "E1",
+              "use": {
+                "itemId": 277,
+                "name": "宙斯之雷",
+                "actionId": 140,
+                "before": 75,
+                "after": 74
+              },
+              "amount": 114,
+              "result": "damage"
+            }
+          ]
+        ],
+        "menuOperations": []
+      },
+      "outputs": [
+        "{report}.continued.checkpoint"
+      ]
+    },
+    {
+      "id": "natural-reward-application-count-251",
+      "title": "真实ORC55原48逐点创意点草稿及存档等价",
+      "group": "自然终局前",
+      "cmd": [
+        "$NODE",
+        "tools/verify-natural-passage-210.mjs",
+        "{game}",
+        "{case:natural-211-07}.continued.checkpoint",
+        "{report}",
+        "--stage=s:320",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--reward-application"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build",
+        "natural-211-07"
+      ],
+      "report": true,
+      "rule": "natural",
+      "timeout": 3600,
+      "quick": false,
+      "expected": {
+        "point": {
+          "scene": 307,
+          "p": {
+            "x": 104,
+            "y": 22
+          },
+          "frame": 62725,
+          "phase": "field"
+        },
+        "records": [
+          157
+        ],
+        "money": 5996,
+        "cp": 567,
+        "party": [
+          {
+            "id": 1,
+            "hp": 126,
+            "maxHp": 126,
+            "level": 25,
+            "mp": 10,
+            "maxMp": 70,
+            "skills": [
+              9,
+              10,
+              15,
+              12,
+              14,
+              17,
+              159,
+              20,
+              16,
+              135,
+              18,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "inventory": [
+          {
+            "id": 124,
+            "count": 1
+          },
+          {
+            "id": 155,
+            "count": 1
+          },
+          {
+            "id": 351,
+            "count": 48
+          },
+          {
+            "id": 305,
+            "count": 1
+          },
+          {
+            "id": 331,
+            "count": 99
+          }
+        ],
+        "flags": [
+          1,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          25,
+          26,
+          27,
+          28,
+          30,
+          32,
+          33,
+          37,
+          38,
+          40,
+          42,
+          46,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          56,
+          70,
+          71,
+          73,
+          74,
+          100,
+          119,
+          139,
+          141,
+          142,
+          143,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          156,
+          157,
+          158,
+          159,
+          161,
+          162,
+          166,
+          172,
+          185,
+          186,
+          189,
+          219,
+          221,
+          229,
+          236,
+          237,
+          239,
+          240,
+          241,
+          247,
+          270,
+          280,
+          281,
+          299,
+          300,
+          307,
+          309,
+          310,
+          311,
+          319,
+          327,
+          388,
+          390,
+          394,
+          395,
+          397,
+          399,
+          504,
+          506,
+          509,
+          510,
+          511,
+          514,
+          516,
+          517,
+          521,
+          524,
+          526,
+          531,
+          534,
+          546,
+          550,
+          553,
+          557,
+          562,
+          573,
+          580,
+          581,
+          584,
+          587,
+          590,
+          593,
+          596,
+          629,
+          656,
+          661,
+          673,
+          677,
+          680,
+          684,
+          687,
+          690,
+          699,
+          702,
+          703,
+          704,
+          713,
+          722,
+          723,
+          726,
+          747,
+          750,
+          751,
+          752,
+          754,
+          788,
+          821,
+          822,
+          824,
+          901,
+          932,
+          935,
+          936,
+          939,
+          942,
+          944,
+          946,
+          947,
+          952,
+          953,
+          954,
+          955,
+          956,
+          980,
+          981,
+          983,
+          988,
+          995,
+          1002,
+          1003,
+          1004,
+          1007,
+          1017,
+          1026,
+          1032,
+          1034,
+          1036,
+          1039,
+          1041,
+          1042,
+          1044,
+          1046,
+          1049,
+          1050,
+          1053,
+          1054,
+          1057,
+          1059,
+          1060,
+          1065,
+          1066,
+          1068,
+          1070,
+          1071,
+          1073,
+          1075,
+          1078,
+          1079,
+          1082,
+          1547,
+          1550,
+          1551,
+          1558,
+          1562,
+          1563,
+          1564,
+          1565,
+          1566,
+          1567,
+          1569,
+          1575,
+          1584,
+          1590
+        ],
+        "variables": [
+          13,
+          8,
+          1,
+          3,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "elapsed": {
+          "hours": 133,
+          "minutes": 53
+        },
+        "equipment": [
+          155,
+          218,
+          6,
+          6,
+          0
+        ],
+        "calculated": [
+          61,
+          42,
+          27
+        ],
+        "action": 13,
+        "initial": 62697,
+        "sha256": "7cf0cb9ec450c2e7c000f6aeab846b6a30f34fd8e879740de2dae162d58f91f0",
+        "battles": [
+          {
+            "encounter": 55,
+            "outcome": 2,
+            "actions": 13,
+            "ticks": 462,
+            "reward": {
+              "money": 55,
+              "totalExperience": 32,
+              "experiencePerSurvivor": 8,
+              "creativePoints": 10,
+              "survivors": 4
+            }
+          }
+        ],
+        "inputSha256": "9dd552c76bef5b7e3513108adf21cb1be968233f22b3a88909fca65c1063a9f3",
+        "stage": "s:320",
+        "scripts": [
+          {
+            "scene": 307,
+            "reference": 308,
+            "cause": "region"
+          },
+          {
+            "scene": 307,
+            "reference": 309,
+            "cause": "region"
+          },
+          {
+            "scene": 307,
+            "reference": 309,
+            "cause": "region"
+          },
+          {
+            "scene": 307,
+            "reference": 309,
+            "cause": "region"
+          },
+          {
+            "scene": 307,
+            "reference": 320,
+            "cause": "region"
+          }
+        ],
+        "eventCounts": {
+          "wait": 282,
+          "dialogue": 63,
+          "battle": 1
+        },
+        "battleSkills": [
+          [
+            {
+              "kind": "learned-skill",
+              "id": 17,
+              "source": "P2",
+              "target": "E0",
+              "use": {
+                "skillId": 17,
+                "name": "黑伯攻擊",
+                "actionId": 16,
+                "mpBefore": 70,
+                "mpAfter": 50
+              }
+            },
+            {
+              "kind": "learned-skill",
+              "id": 17,
+              "source": "P2",
+              "target": "E0",
+              "use": {
+                "skillId": 17,
+                "name": "黑伯攻擊",
+                "actionId": 16,
+                "mpBefore": 50,
+                "mpAfter": 30
+              }
+            },
+            {
+              "kind": "learned-skill",
+              "id": 17,
+              "source": "P2",
+              "target": "E2",
+              "use": {
+                "skillId": 17,
+                "name": "黑伯攻擊",
+                "actionId": 16,
+                "mpBefore": 30,
+                "mpAfter": 10
+              }
+            }
+          ]
+        ],
+        "menuOperations": []
+      },
+      "outputs": [
+        "{report}.continued.checkpoint"
+      ]
+    },
+    {
+      "id": "reward-application-251",
+      "title": "原48金钱、创意点及经验成长次序原资源合同",
+      "group": "战斗",
+      "cmd": [
+        "$NODE",
+        "tools/verify-reward-application-251.mjs",
+        "{game}",
+        "{report}"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "assertions",
+      "timeout": 900,
+      "quick": false
+    },
+    {
+      "id": "natural-growth-stages-growth-252",
+      "title": "真实原341D4经验与成长分段 growth",
+      "group": "自然终局前",
+      "cmd": [
+        "$NODE",
+        "tools/verify-natural-passage-214.mjs",
+        "{game}",
+        "{case:natural-215-06}.continued.checkpoint",
+        "{report}",
+        "--stage=s:1226",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock",
+        "--reward-application",
+        "--growth-stages"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build",
+        "natural-215-06"
+      ],
+      "report": true,
+      "rule": "natural",
+      "timeout": 3600,
+      "quick": false,
+      "expected": {
+        "point": {
+          "scene": 519,
+          "p": {
+            "x": 181,
+            "y": 19
+          },
+          "frame": 77973,
+          "phase": "field"
+        },
+        "records": [
+          161
+        ],
+        "money": 3863,
+        "cp": 241,
+        "party": [
+          {
+            "id": 600,
+            "hp": 154,
+            "maxHp": 154,
+            "level": 30,
+            "mp": 50,
+            "maxMp": 50,
+            "skills": [
+              295,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": 547,
+            "hp": 75,
+            "maxHp": 107,
+            "level": 21,
+            "mp": 40,
+            "maxMp": 40,
+            "skills": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": 1,
+            "hp": 130,
+            "maxHp": 130,
+            "level": 26,
+            "mp": 72,
+            "maxMp": 72,
+            "skills": [
+              9,
+              10,
+              15,
+              12,
+              14,
+              17,
+              159,
+              20,
+              16,
+              135,
+              18,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "inventory": [
+          {
+            "id": 124,
+            "count": 1
+          },
+          {
+            "id": 155,
+            "count": 2
+          },
+          {
+            "id": 351,
+            "count": 99
+          },
+          {
+            "id": 305,
+            "count": 1
+          },
+          {
+            "id": 331,
+            "count": 99
+          },
+          {
+            "id": 21,
+            "count": 13
+          },
+          {
+            "id": 329,
+            "count": 1
+          },
+          {
+            "id": 161,
+            "count": 1
+          },
+          {
+            "id": 33,
+            "count": 1
+          },
+          {
+            "id": 168,
+            "count": 2
+          },
+          {
+            "id": 219,
+            "count": 2
+          },
+          {
+            "id": 238,
+            "count": 95
+          },
+          {
+            "id": 505,
+            "count": 1
+          },
+          {
+            "id": 277,
+            "count": 74
+          },
+          {
+            "id": 309,
+            "count": 2
+          }
+        ],
+        "flags": [
+          1,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          25,
+          26,
+          27,
+          28,
+          30,
+          32,
+          33,
+          34,
+          37,
+          38,
+          40,
+          42,
+          46,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          56,
+          70,
+          71,
+          73,
+          74,
+          78,
+          100,
+          101,
+          119,
+          139,
+          141,
+          142,
+          143,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          156,
+          157,
+          158,
+          159,
+          161,
+          162,
+          166,
+          167,
+          169,
+          185,
+          186,
+          189,
+          217,
+          219,
+          221,
+          229,
+          237,
+          239,
+          240,
+          241,
+          247,
+          270,
+          299,
+          300,
+          307,
+          309,
+          310,
+          311,
+          327,
+          388,
+          390,
+          394,
+          395,
+          397,
+          399,
+          504,
+          506,
+          509,
+          510,
+          511,
+          514,
+          516,
+          517,
+          521,
+          524,
+          526,
+          531,
+          534,
+          546,
+          550,
+          553,
+          557,
+          562,
+          573,
+          580,
+          581,
+          584,
+          587,
+          590,
+          593,
+          596,
+          629,
+          656,
+          661,
+          673,
+          677,
+          680,
+          684,
+          687,
+          690,
+          699,
+          702,
+          703,
+          704,
+          713,
+          722,
+          723,
+          747,
+          750,
+          751,
+          752,
+          754,
+          788,
+          821,
+          822,
+          824,
+          901,
+          932,
+          935,
+          936,
+          939,
+          942,
+          944,
+          946,
+          947,
+          952,
+          953,
+          954,
+          955,
+          956,
+          973,
+          979,
+          980,
+          981,
+          983,
+          988,
+          1003,
+          1004,
+          1007,
+          1017,
+          1018,
+          1019,
+          1026,
+          1031,
+          1033,
+          1034,
+          1036,
+          1039,
+          1041,
+          1042,
+          1045,
+          1046,
+          1048,
+          1051,
+          1053,
+          1054,
+          1057,
+          1059,
+          1060,
+          1065,
+          1066,
+          1068,
+          1069,
+          1070,
+          1072,
+          1073,
+          1075,
+          1077,
+          1079,
+          1082,
+          1547,
+          1550,
+          1551,
+          1558,
+          1562,
+          1563,
+          1564,
+          1565,
+          1566,
+          1567,
+          1569,
+          1570,
+          1575,
+          1584,
+          1590,
+          1591,
+          1592
+        ],
+        "variables": [
+          5,
+          8,
+          1,
+          3,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "elapsed": {
+          "hours": 176,
+          "minutes": 4
+        },
+        "equipment": [
+          175,
+          218,
+          157,
+          6,
+          0
+        ],
+        "calculated": [
+          68,
+          42,
+          30
+        ],
+        "action": 20,
+        "initial": 77816,
+        "sha256": "4c907d5b4ddd9e616ab4be1060e74793d6d7f54155e08b7106895a08ce2278e6",
+        "battles": [
+          {
+            "encounter": 60,
+            "outcome": 2,
+            "actions": 5,
+            "ticks": 179,
+            "reward": {
+              "money": 70,
+              "totalExperience": 44,
+              "experiencePerSurvivor": 14,
+              "creativePoints": 0,
+              "survivors": 3
+            }
+          }
+        ],
+        "inputSha256": "a579eed4161888896471dea8e5f23838486e3972468195d8815bd4ec000e418f",
+        "stage": "s:1226",
+        "scripts": [
+          {
+            "scene": 519,
+            "reference": 1577,
+            "cause": "region"
+          },
+          {
+            "scene": 519,
+            "reference": 1577,
+            "cause": "region"
+          },
+          {
+            "scene": 519,
+            "reference": 1577,
+            "cause": "region"
+          },
+          {
+            "scene": 519,
+            "reference": 1578,
+            "cause": "region"
+          },
+          {
+            "scene": 519,
+            "reference": 751,
+            "cause": "region"
+          },
+          {
+            "scene": 519,
+            "reference": 751,
+            "cause": "region"
+          },
+          {
+            "scene": 519,
+            "reference": 751,
+            "cause": "region"
+          },
+          {
+            "scene": 519,
+            "reference": 1226,
+            "cause": "region"
+          }
+        ],
+        "eventCounts": {
+          "wait": 200,
+          "dialogue": 33,
+          "battle": 1
+        },
+        "battleSkills": [
+          [
+            {
+              "kind": "developed-item",
+              "id": 277,
+              "source": "P2",
+              "target": "E0",
+              "use": {
+                "itemId": 277,
+                "name": "宙斯之雷",
+                "actionId": 140,
+                "before": 78,
+                "after": 77
+              },
+              "amount": 110,
+              "result": "damage"
+            },
+            {
+              "kind": "developed-item",
+              "id": 277,
+              "source": "P0",
+              "target": "E0",
+              "use": {
+                "itemId": 277,
+                "name": "宙斯之雷",
+                "actionId": 140,
+                "before": 77,
+                "after": 76
+              },
+              "amount": 103,
+              "result": "damage"
+            },
+            {
+              "kind": "developed-item",
+              "id": 277,
+              "source": "P1",
+              "target": "E1",
+              "use": {
+                "itemId": 277,
+                "name": "宙斯之雷",
+                "actionId": 140,
+                "before": 76,
+                "after": 75
+              },
+              "amount": 107,
+              "result": "damage"
+            },
+            {
+              "kind": "developed-item",
+              "id": 277,
+              "source": "P2",
+              "target": "E1",
+              "use": {
+                "itemId": 277,
+                "name": "宙斯之雷",
+                "actionId": 140,
+                "before": 75,
+                "after": 74
+              },
+              "amount": 114,
+              "result": "damage"
+            }
+          ]
+        ],
+        "menuOperations": []
+      },
+      "outputs": [
+        "{report}.continued.checkpoint"
+      ]
+    },
+    {
+      "id": "natural-growth-stages-count-252",
+      "title": "真实原341D4经验与成长分段 count",
+      "group": "自然终局前",
+      "cmd": [
+        "$NODE",
+        "tools/verify-natural-passage-210.mjs",
+        "{game}",
+        "{case:natural-211-07}.continued.checkpoint",
+        "{report}",
+        "--stage=s:320",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--reward-application",
+        "--growth-stages"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build",
+        "natural-211-07"
+      ],
+      "report": true,
+      "rule": "natural",
+      "timeout": 3600,
+      "quick": false,
+      "expected": {
+        "point": {
+          "scene": 307,
+          "p": {
+            "x": 104,
+            "y": 22
+          },
+          "frame": 62725,
+          "phase": "field"
+        },
+        "records": [
+          157
+        ],
+        "money": 5996,
+        "cp": 567,
+        "party": [
+          {
+            "id": 1,
+            "hp": 126,
+            "maxHp": 126,
+            "level": 25,
+            "mp": 10,
+            "maxMp": 70,
+            "skills": [
+              9,
+              10,
+              15,
+              12,
+              14,
+              17,
+              159,
+              20,
+              16,
+              135,
+              18,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "inventory": [
+          {
+            "id": 124,
+            "count": 1
+          },
+          {
+            "id": 155,
+            "count": 1
+          },
+          {
+            "id": 351,
+            "count": 48
+          },
+          {
+            "id": 305,
+            "count": 1
+          },
+          {
+            "id": 331,
+            "count": 99
+          }
+        ],
+        "flags": [
+          1,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          25,
+          26,
+          27,
+          28,
+          30,
+          32,
+          33,
+          37,
+          38,
+          40,
+          42,
+          46,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          56,
+          70,
+          71,
+          73,
+          74,
+          100,
+          119,
+          139,
+          141,
+          142,
+          143,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          156,
+          157,
+          158,
+          159,
+          161,
+          162,
+          166,
+          172,
+          185,
+          186,
+          189,
+          219,
+          221,
+          229,
+          236,
+          237,
+          239,
+          240,
+          241,
+          247,
+          270,
+          280,
+          281,
+          299,
+          300,
+          307,
+          309,
+          310,
+          311,
+          319,
+          327,
+          388,
+          390,
+          394,
+          395,
+          397,
+          399,
+          504,
+          506,
+          509,
+          510,
+          511,
+          514,
+          516,
+          517,
+          521,
+          524,
+          526,
+          531,
+          534,
+          546,
+          550,
+          553,
+          557,
+          562,
+          573,
+          580,
+          581,
+          584,
+          587,
+          590,
+          593,
+          596,
+          629,
+          656,
+          661,
+          673,
+          677,
+          680,
+          684,
+          687,
+          690,
+          699,
+          702,
+          703,
+          704,
+          713,
+          722,
+          723,
+          726,
+          747,
+          750,
+          751,
+          752,
+          754,
+          788,
+          821,
+          822,
+          824,
+          901,
+          932,
+          935,
+          936,
+          939,
+          942,
+          944,
+          946,
+          947,
+          952,
+          953,
+          954,
+          955,
+          956,
+          980,
+          981,
+          983,
+          988,
+          995,
+          1002,
+          1003,
+          1004,
+          1007,
+          1017,
+          1026,
+          1032,
+          1034,
+          1036,
+          1039,
+          1041,
+          1042,
+          1044,
+          1046,
+          1049,
+          1050,
+          1053,
+          1054,
+          1057,
+          1059,
+          1060,
+          1065,
+          1066,
+          1068,
+          1070,
+          1071,
+          1073,
+          1075,
+          1078,
+          1079,
+          1082,
+          1547,
+          1550,
+          1551,
+          1558,
+          1562,
+          1563,
+          1564,
+          1565,
+          1566,
+          1567,
+          1569,
+          1575,
+          1584,
+          1590
+        ],
+        "variables": [
+          13,
+          8,
+          1,
+          3,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "elapsed": {
+          "hours": 133,
+          "minutes": 53
+        },
+        "equipment": [
+          155,
+          218,
+          6,
+          6,
+          0
+        ],
+        "calculated": [
+          61,
+          42,
+          27
+        ],
+        "action": 13,
+        "initial": 62697,
+        "sha256": "7cf0cb9ec450c2e7c000f6aeab846b6a30f34fd8e879740de2dae162d58f91f0",
+        "battles": [
+          {
+            "encounter": 55,
+            "outcome": 2,
+            "actions": 13,
+            "ticks": 462,
+            "reward": {
+              "money": 55,
+              "totalExperience": 32,
+              "experiencePerSurvivor": 8,
+              "creativePoints": 10,
+              "survivors": 4
+            }
+          }
+        ],
+        "inputSha256": "9dd552c76bef5b7e3513108adf21cb1be968233f22b3a88909fca65c1063a9f3",
+        "stage": "s:320",
+        "scripts": [
+          {
+            "scene": 307,
+            "reference": 308,
+            "cause": "region"
+          },
+          {
+            "scene": 307,
+            "reference": 309,
+            "cause": "region"
+          },
+          {
+            "scene": 307,
+            "reference": 309,
+            "cause": "region"
+          },
+          {
+            "scene": 307,
+            "reference": 309,
+            "cause": "region"
+          },
+          {
+            "scene": 307,
+            "reference": 320,
+            "cause": "region"
+          }
+        ],
+        "eventCounts": {
+          "wait": 282,
+          "dialogue": 63,
+          "battle": 1
+        },
+        "battleSkills": [
+          [
+            {
+              "kind": "learned-skill",
+              "id": 17,
+              "source": "P2",
+              "target": "E0",
+              "use": {
+                "skillId": 17,
+                "name": "黑伯攻擊",
+                "actionId": 16,
+                "mpBefore": 70,
+                "mpAfter": 50
+              }
+            },
+            {
+              "kind": "learned-skill",
+              "id": 17,
+              "source": "P2",
+              "target": "E0",
+              "use": {
+                "skillId": 17,
+                "name": "黑伯攻擊",
+                "actionId": 16,
+                "mpBefore": 50,
+                "mpAfter": 30
+              }
+            },
+            {
+              "kind": "learned-skill",
+              "id": 17,
+              "source": "P2",
+              "target": "E2",
+              "use": {
+                "skillId": 17,
+                "name": "黑伯攻擊",
+                "actionId": 16,
+                "mpBefore": 30,
+                "mpAfter": 10
+              }
+            }
+          ]
+        ],
+        "menuOperations": []
+      },
+      "outputs": [
+        "{report}.continued.checkpoint"
+      ]
+    },
+    {
+      "id": "growth-stages-252",
+      "title": "原341D4双槽循环与真实成长表合同",
+      "group": "战斗",
+      "cmd": [
+        "$NODE",
+        "tools/verify-growth-stages-252.mjs",
+        "{game}",
+        "{case:natural-growth-stages-growth-252}",
+        "{report}"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build",
+        "natural-growth-stages-growth-252"
+      ],
+      "report": true,
+      "rule": "assertions",
+      "timeout": 900,
+      "quick": false
+    },
+    {
+      "id": "natural-victory-map-restore-growth-253",
+      "title": "真实48角色返位及恢复地图确认 growth",
+      "group": "自然终局前",
+      "cmd": [
+        "$NODE",
+        "tools/verify-natural-passage-214.mjs",
+        "{game}",
+        "{case:natural-215-06}.continued.checkpoint",
+        "{report}",
+        "--stage=s:1226",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--avoid-other-portals",
+        "--developed-stock",
+        "--reward-application",
+        "--growth-stages",
+        "--restore-boundary"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build",
+        "natural-215-06"
+      ],
+      "report": true,
+      "rule": "natural",
+      "timeout": 3600,
+      "quick": false,
+      "expected": {
+        "point": {
+          "scene": 519,
+          "p": {
+            "x": 181,
+            "y": 19
+          },
+          "frame": 77973,
+          "phase": "field"
+        },
+        "records": [
+          161
+        ],
+        "money": 3863,
+        "cp": 241,
+        "party": [
+          {
+            "id": 600,
+            "hp": 154,
+            "maxHp": 154,
+            "level": 30,
+            "mp": 50,
+            "maxMp": 50,
+            "skills": [
+              295,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": 547,
+            "hp": 75,
+            "maxHp": 107,
+            "level": 21,
+            "mp": 40,
+            "maxMp": 40,
+            "skills": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": 1,
+            "hp": 130,
+            "maxHp": 130,
+            "level": 26,
+            "mp": 72,
+            "maxMp": 72,
+            "skills": [
+              9,
+              10,
+              15,
+              12,
+              14,
+              17,
+              159,
+              20,
+              16,
+              135,
+              18,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "inventory": [
+          {
+            "id": 124,
+            "count": 1
+          },
+          {
+            "id": 155,
+            "count": 2
+          },
+          {
+            "id": 351,
+            "count": 99
+          },
+          {
+            "id": 305,
+            "count": 1
+          },
+          {
+            "id": 331,
+            "count": 99
+          },
+          {
+            "id": 21,
+            "count": 13
+          },
+          {
+            "id": 329,
+            "count": 1
+          },
+          {
+            "id": 161,
+            "count": 1
+          },
+          {
+            "id": 33,
+            "count": 1
+          },
+          {
+            "id": 168,
+            "count": 2
+          },
+          {
+            "id": 219,
+            "count": 2
+          },
+          {
+            "id": 238,
+            "count": 95
+          },
+          {
+            "id": 505,
+            "count": 1
+          },
+          {
+            "id": 277,
+            "count": 74
+          },
+          {
+            "id": 309,
+            "count": 2
+          }
+        ],
+        "flags": [
+          1,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          25,
+          26,
+          27,
+          28,
+          30,
+          32,
+          33,
+          34,
+          37,
+          38,
+          40,
+          42,
+          46,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          56,
+          70,
+          71,
+          73,
+          74,
+          78,
+          100,
+          101,
+          119,
+          139,
+          141,
+          142,
+          143,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          156,
+          157,
+          158,
+          159,
+          161,
+          162,
+          166,
+          167,
+          169,
+          185,
+          186,
+          189,
+          217,
+          219,
+          221,
+          229,
+          237,
+          239,
+          240,
+          241,
+          247,
+          270,
+          299,
+          300,
+          307,
+          309,
+          310,
+          311,
+          327,
+          388,
+          390,
+          394,
+          395,
+          397,
+          399,
+          504,
+          506,
+          509,
+          510,
+          511,
+          514,
+          516,
+          517,
+          521,
+          524,
+          526,
+          531,
+          534,
+          546,
+          550,
+          553,
+          557,
+          562,
+          573,
+          580,
+          581,
+          584,
+          587,
+          590,
+          593,
+          596,
+          629,
+          656,
+          661,
+          673,
+          677,
+          680,
+          684,
+          687,
+          690,
+          699,
+          702,
+          703,
+          704,
+          713,
+          722,
+          723,
+          747,
+          750,
+          751,
+          752,
+          754,
+          788,
+          821,
+          822,
+          824,
+          901,
+          932,
+          935,
+          936,
+          939,
+          942,
+          944,
+          946,
+          947,
+          952,
+          953,
+          954,
+          955,
+          956,
+          973,
+          979,
+          980,
+          981,
+          983,
+          988,
+          1003,
+          1004,
+          1007,
+          1017,
+          1018,
+          1019,
+          1026,
+          1031,
+          1033,
+          1034,
+          1036,
+          1039,
+          1041,
+          1042,
+          1045,
+          1046,
+          1048,
+          1051,
+          1053,
+          1054,
+          1057,
+          1059,
+          1060,
+          1065,
+          1066,
+          1068,
+          1069,
+          1070,
+          1072,
+          1073,
+          1075,
+          1077,
+          1079,
+          1082,
+          1547,
+          1550,
+          1551,
+          1558,
+          1562,
+          1563,
+          1564,
+          1565,
+          1566,
+          1567,
+          1569,
+          1570,
+          1575,
+          1584,
+          1590,
+          1591,
+          1592
+        ],
+        "variables": [
+          5,
+          8,
+          1,
+          3,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "elapsed": {
+          "hours": 176,
+          "minutes": 4
+        },
+        "equipment": [
+          175,
+          218,
+          157,
+          6,
+          0
+        ],
+        "calculated": [
+          68,
+          42,
+          30
+        ],
+        "action": 20,
+        "initial": 77816,
+        "sha256": "4c907d5b4ddd9e616ab4be1060e74793d6d7f54155e08b7106895a08ce2278e6",
+        "battles": [
+          {
+            "encounter": 60,
+            "outcome": 2,
+            "actions": 5,
+            "ticks": 179,
+            "reward": {
+              "money": 70,
+              "totalExperience": 44,
+              "experiencePerSurvivor": 14,
+              "creativePoints": 0,
+              "survivors": 3
+            }
+          }
+        ],
+        "inputSha256": "a579eed4161888896471dea8e5f23838486e3972468195d8815bd4ec000e418f",
+        "stage": "s:1226",
+        "scripts": [
+          {
+            "scene": 519,
+            "reference": 1577,
+            "cause": "region"
+          },
+          {
+            "scene": 519,
+            "reference": 1577,
+            "cause": "region"
+          },
+          {
+            "scene": 519,
+            "reference": 1577,
+            "cause": "region"
+          },
+          {
+            "scene": 519,
+            "reference": 1578,
+            "cause": "region"
+          },
+          {
+            "scene": 519,
+            "reference": 751,
+            "cause": "region"
+          },
+          {
+            "scene": 519,
+            "reference": 751,
+            "cause": "region"
+          },
+          {
+            "scene": 519,
+            "reference": 751,
+            "cause": "region"
+          },
+          {
+            "scene": 519,
+            "reference": 1226,
+            "cause": "region"
+          }
+        ],
+        "eventCounts": {
+          "wait": 201,
+          "dialogue": 33,
+          "battle": 1
+        },
+        "battleSkills": [
+          [
+            {
+              "kind": "developed-item",
+              "id": 277,
+              "source": "P2",
+              "target": "E0",
+              "use": {
+                "itemId": 277,
+                "name": "宙斯之雷",
+                "actionId": 140,
+                "before": 78,
+                "after": 77
+              },
+              "amount": 110,
+              "result": "damage"
+            },
+            {
+              "kind": "developed-item",
+              "id": 277,
+              "source": "P0",
+              "target": "E0",
+              "use": {
+                "itemId": 277,
+                "name": "宙斯之雷",
+                "actionId": 140,
+                "before": 77,
+                "after": 76
+              },
+              "amount": 103,
+              "result": "damage"
+            },
+            {
+              "kind": "developed-item",
+              "id": 277,
+              "source": "P1",
+              "target": "E1",
+              "use": {
+                "itemId": 277,
+                "name": "宙斯之雷",
+                "actionId": 140,
+                "before": 76,
+                "after": 75
+              },
+              "amount": 107,
+              "result": "damage"
+            },
+            {
+              "kind": "developed-item",
+              "id": 277,
+              "source": "P2",
+              "target": "E1",
+              "use": {
+                "itemId": 277,
+                "name": "宙斯之雷",
+                "actionId": 140,
+                "before": 75,
+                "after": 74
+              },
+              "amount": 114,
+              "result": "damage"
+            }
+          ]
+        ],
+        "menuOperations": []
+      },
+      "outputs": [
+        "{report}.continued.checkpoint"
+      ]
+    },
+    {
+      "id": "natural-victory-map-restore-count-253",
+      "title": "真实48角色返位及恢复地图确认 count",
+      "group": "自然终局前",
+      "cmd": [
+        "$NODE",
+        "tools/verify-natural-passage-210.mjs",
+        "{game}",
+        "{case:natural-211-07}.continued.checkpoint",
+        "{report}",
+        "--stage=s:320",
+        "--bounded-route",
+        "--tactical-stock",
+        "--mountain-stock",
+        "--require-victory",
+        "--battle-budget=1200",
+        "--battle-status",
+        "--route-budget=450",
+        "--dialogue-log",
+        "--reward-application",
+        "--growth-stages",
+        "--restore-boundary"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build",
+        "natural-211-07"
+      ],
+      "report": true,
+      "rule": "natural",
+      "timeout": 3600,
+      "quick": false,
+      "expected": {
+        "point": {
+          "scene": 307,
+          "p": {
+            "x": 104,
+            "y": 22
+          },
+          "frame": 62725,
+          "phase": "field"
+        },
+        "records": [
+          157
+        ],
+        "money": 5996,
+        "cp": 567,
+        "party": [
+          {
+            "id": 1,
+            "hp": 126,
+            "maxHp": 126,
+            "level": 25,
+            "mp": 10,
+            "maxMp": 70,
+            "skills": [
+              9,
+              10,
+              15,
+              12,
+              14,
+              17,
+              159,
+              20,
+              16,
+              135,
+              18,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "inventory": [
+          {
+            "id": 124,
+            "count": 1
+          },
+          {
+            "id": 155,
+            "count": 1
+          },
+          {
+            "id": 351,
+            "count": 48
+          },
+          {
+            "id": 305,
+            "count": 1
+          },
+          {
+            "id": 331,
+            "count": 99
+          }
+        ],
+        "flags": [
+          1,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          25,
+          26,
+          27,
+          28,
+          30,
+          32,
+          33,
+          37,
+          38,
+          40,
+          42,
+          46,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          56,
+          70,
+          71,
+          73,
+          74,
+          100,
+          119,
+          139,
+          141,
+          142,
+          143,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          156,
+          157,
+          158,
+          159,
+          161,
+          162,
+          166,
+          172,
+          185,
+          186,
+          189,
+          219,
+          221,
+          229,
+          236,
+          237,
+          239,
+          240,
+          241,
+          247,
+          270,
+          280,
+          281,
+          299,
+          300,
+          307,
+          309,
+          310,
+          311,
+          319,
+          327,
+          388,
+          390,
+          394,
+          395,
+          397,
+          399,
+          504,
+          506,
+          509,
+          510,
+          511,
+          514,
+          516,
+          517,
+          521,
+          524,
+          526,
+          531,
+          534,
+          546,
+          550,
+          553,
+          557,
+          562,
+          573,
+          580,
+          581,
+          584,
+          587,
+          590,
+          593,
+          596,
+          629,
+          656,
+          661,
+          673,
+          677,
+          680,
+          684,
+          687,
+          690,
+          699,
+          702,
+          703,
+          704,
+          713,
+          722,
+          723,
+          726,
+          747,
+          750,
+          751,
+          752,
+          754,
+          788,
+          821,
+          822,
+          824,
+          901,
+          932,
+          935,
+          936,
+          939,
+          942,
+          944,
+          946,
+          947,
+          952,
+          953,
+          954,
+          955,
+          956,
+          980,
+          981,
+          983,
+          988,
+          995,
+          1002,
+          1003,
+          1004,
+          1007,
+          1017,
+          1026,
+          1032,
+          1034,
+          1036,
+          1039,
+          1041,
+          1042,
+          1044,
+          1046,
+          1049,
+          1050,
+          1053,
+          1054,
+          1057,
+          1059,
+          1060,
+          1065,
+          1066,
+          1068,
+          1070,
+          1071,
+          1073,
+          1075,
+          1078,
+          1079,
+          1082,
+          1547,
+          1550,
+          1551,
+          1558,
+          1562,
+          1563,
+          1564,
+          1565,
+          1566,
+          1567,
+          1569,
+          1575,
+          1584,
+          1590
+        ],
+        "variables": [
+          13,
+          8,
+          1,
+          3,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "elapsed": {
+          "hours": 133,
+          "minutes": 53
+        },
+        "equipment": [
+          155,
+          218,
+          6,
+          6,
+          0
+        ],
+        "calculated": [
+          61,
+          42,
+          27
+        ],
+        "action": 13,
+        "initial": 62697,
+        "sha256": "7cf0cb9ec450c2e7c000f6aeab846b6a30f34fd8e879740de2dae162d58f91f0",
+        "battles": [
+          {
+            "encounter": 55,
+            "outcome": 2,
+            "actions": 13,
+            "ticks": 462,
+            "reward": {
+              "money": 55,
+              "totalExperience": 32,
+              "experiencePerSurvivor": 8,
+              "creativePoints": 10,
+              "survivors": 4
+            }
+          }
+        ],
+        "inputSha256": "9dd552c76bef5b7e3513108adf21cb1be968233f22b3a88909fca65c1063a9f3",
+        "stage": "s:320",
+        "scripts": [
+          {
+            "scene": 307,
+            "reference": 308,
+            "cause": "region"
+          },
+          {
+            "scene": 307,
+            "reference": 309,
+            "cause": "region"
+          },
+          {
+            "scene": 307,
+            "reference": 309,
+            "cause": "region"
+          },
+          {
+            "scene": 307,
+            "reference": 309,
+            "cause": "region"
+          },
+          {
+            "scene": 307,
+            "reference": 320,
+            "cause": "region"
+          }
+        ],
+        "eventCounts": {
+          "wait": 283,
+          "dialogue": 63,
+          "battle": 1
+        },
+        "battleSkills": [
+          [
+            {
+              "kind": "learned-skill",
+              "id": 17,
+              "source": "P2",
+              "target": "E0",
+              "use": {
+                "skillId": 17,
+                "name": "黑伯攻擊",
+                "actionId": 16,
+                "mpBefore": 70,
+                "mpAfter": 50
+              }
+            },
+            {
+              "kind": "learned-skill",
+              "id": 17,
+              "source": "P2",
+              "target": "E0",
+              "use": {
+                "skillId": 17,
+                "name": "黑伯攻擊",
+                "actionId": 16,
+                "mpBefore": 50,
+                "mpAfter": 30
+              }
+            },
+            {
+              "kind": "learned-skill",
+              "id": 17,
+              "source": "P2",
+              "target": "E2",
+              "use": {
+                "skillId": 17,
+                "name": "黑伯攻擊",
+                "actionId": 16,
+                "mpBefore": 30,
+                "mpAfter": 10
+              }
+            }
+          ]
+        ],
+        "menuOperations": []
+      },
+      "outputs": [
+        "{report}.continued.checkpoint"
+      ]
+    },
+    {
+      "id": "victory-map-restore-253",
+      "title": "原48返位及恢复顺序与真实路径样本复算",
+      "group": "战斗",
+      "cmd": [
+        "$NODE",
+        "tools/verify-restored-victory-253.mjs",
+        "{game}",
+        "{case:natural-victory-map-restore-growth-253}",
+        "{case:natural-victory-map-restore-count-253}",
+        "{report}"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build",
+        "natural-victory-map-restore-growth-253",
+        "natural-victory-map-restore-count-253"
+      ],
+      "report": true,
+      "rule": "assertions",
+      "timeout": 900,
+      "quick": false
+    },
+    {
+      "id": "first-field-save-pair-254",
+      "title": "真实完整/跳过战果首次可保存地图帧逐字节一致",
+      "group": "浏览器",
+      "cmd": [
+        "$NODE",
+        "tools/verify-first-field-save-254.mjs",
+        "{case:browser-result-count-complete-245}",
+        "{case:browser-result-count-skip-245}",
+        "{report}"
+      ],
+      "needs": [
+        "node"
+      ],
+      "deps": [
+        "browser-result-count-complete-245",
+        "browser-result-count-skip-245"
+      ],
+      "report": true,
+      "rule": "assertions",
+      "timeout": 120,
+      "quick": false
+    },
+    {
+      "id": "restore-normal-301",
+      "title": "正式返位/地图演出与两种回退",
+      "group": "Batch301 恢复专项",
+      "cmd": [
+        "$PYTHON",
+        "tools/run-restore-contract-301.py",
+        "$NODE",
+        "normal",
+        "{game}",
+        "{report}"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "reference-report",
+      "timeout": 1800,
+      "quick": false,
+      "contractRevision": 301,
+      "referenceReport": "docs/validation/return-skip-host-299.json",
+      "expectedOutputHashes": {
+        "{report}.checkpoint": "1d6bd96a252593f1985b82e12e3ee8e68954e6c38e99603e01afb4a89935790f"
+      },
+      "outputs": [
+        "{report}.fixture.json",
+        "{report}.checkpoint"
+      ]
+    },
+    {
+      "id": "restore-skip-301",
+      "title": "主动跳过音频事务及故障回退",
+      "group": "Batch301 恢复专项",
+      "cmd": [
+        "$PYTHON",
+        "tools/run-restore-contract-301.py",
+        "$NODE",
+        "skip",
+        "{game}",
+        "{report}"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "reference-report",
+      "timeout": 1800,
+      "quick": false,
+      "contractRevision": 301,
+      "referenceReport": "docs/validation/return-skip-core-299.json",
+      "expectedOutputHashes": {}
+    },
+    {
+      "id": "restore-matrix-301",
+      "title": "49条数值胜败恢复及回载差分",
+      "group": "Batch301 恢复专项",
+      "cmd": [
+        "$PYTHON",
+        "tools/run-restore-contract-301.py",
+        "$NODE",
+        "matrix",
+        "{game}",
+        "{report}"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "reference-report",
+      "timeout": 3600,
+      "quick": false,
+      "contractRevision": 301,
+      "referenceReport": "docs/validation/cross-scene-restore-matrix-297.json",
+      "expectedOutputHashes": {},
+      "validateAdditionalPlaybackHashes": true
+    },
+    {
+      "id": "restore-native-301",
+      "title": "6条连续GF原生胜败恢复及回载",
+      "group": "Batch301 恢复专项",
+      "cmd": [
+        "$PYTHON",
+        "tools/run-restore-contract-301.py",
+        "$NODE",
+        "native",
+        "{game}",
+        "{report}"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "reference-report",
+      "timeout": 3600,
+      "quick": false,
+      "contractRevision": 301,
+      "referenceReport": "docs/validation/cross-scene-restore-native-297.json",
+      "expectedOutputHashes": {
+        "{report}.checkpoints/157-40-28-strong-native.checkpoint": "5f0425ad9e8e373b8303298e6f691cac1e69a55d4815bc1a17ed35dc1641d427",
+        "{report}.checkpoints/274-37-57-strong-native.checkpoint": "e074e9b254b07e0cbbc379bafa146a507a287e4a4f37d42fc540421b25c62d4d",
+        "{report}.checkpoints/56-19-36-weak-native.checkpoint": "37fb2ed55d8fa35713bce3ef7cb3fc4bb6efe4cf1f61fdf5a07ef875e8450f00",
+        "{report}.checkpoints/513-22-23-weak-native.checkpoint": "c104e73243901bf1a4a37eb31624d9d1fdc8f29b6e7b2549a55e3019b76fef9f",
+        "{report}.checkpoints/603-115-13-weak-native.checkpoint": "1ad0228462038d9abe81fd30cd37fa14785636ec6ac68bd53fc0c3a679ddf36f",
+        "{report}.checkpoints/1246-85-8-weak-native.checkpoint": "8feba85db3cd9a76f37bc03ff43c58edea67720233a2153bc5ac4f1d09cd45a4"
+      },
+      "outputs": [
+        "{report}.checkpoints/157-40-28-strong-native.checkpoint",
+        "{report}.checkpoints/274-37-57-strong-native.checkpoint",
+        "{report}.checkpoints/56-19-36-weak-native.checkpoint",
+        "{report}.checkpoints/513-22-23-weak-native.checkpoint",
+        "{report}.checkpoints/603-115-13-weak-native.checkpoint",
+        "{report}.checkpoints/1246-85-8-weak-native.checkpoint"
+      ],
+      "validateAdditionalPlaybackHashes": true
+    },
+    {
+      "id": "restore-mixed-301",
+      "title": "ORC16混合演员原生战后103帧",
+      "group": "Batch301 恢复专项",
+      "cmd": [
+        "$PYTHON",
+        "tools/run-restore-contract-301.py",
+        "$NODE",
+        "mixed",
+        "{game}",
+        "{report}"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "reference-report",
+      "timeout": 1800,
+      "quick": false,
+      "contractRevision": 301,
+      "referenceReport": "docs/validation/return-skip-mixed-299.json",
+      "expectedOutputHashes": {
+        "{report}.checkpoints/300-16-59-strong-native.checkpoint": "ba9d150bab9c6eb10edb3242852f836843cda7f24400f3c35f19224e6e938f43"
+      },
+      "outputs": [
+        "{report}.fixture.json",
+        "{report}.checkpoints/300-16-59-strong-native.checkpoint"
+      ]
+    },
+    {
+      "id": "restore-finale-301",
+      "title": "强化诊断终章ORC62/63恢复",
+      "group": "Batch301 恢复专项",
+      "cmd": [
+        "$PYTHON",
+        "tools/run-restore-contract-301.py",
+        "$NODE",
+        "finale",
+        "{game}",
+        "{report}"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "reference-report",
+      "timeout": 1800,
+      "quick": false,
+      "contractRevision": 301,
+      "referenceReport": "docs/validation/return-skip-finale-299.json",
+      "expectedOutputHashes": {
+        "{report}.checkpoint": "cfeca19150c6ea483459ee588182aaa025a1e996e3036faaed478c7e0adbe109"
+      },
+      "outputs": [
+        "{report}.checkpoint"
+      ]
+    },
+    {
+      "id": "restore-natural-opening-301",
+      "title": "当前正式恢复策略下的自然首战",
+      "group": "Batch301 恢复专项",
+      "cmd": [
+        "$PYTHON",
+        "tools/run-restore-contract-301.py",
+        "$NODE",
+        "opening",
+        "{game}",
+        "{report}"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build"
+      ],
+      "report": true,
+      "rule": "reference-report",
+      "timeout": 3600,
+      "quick": false,
+      "contractRevision": 301,
+      "referenceReport": "docs/validation/engine-integrity-natural-300.json",
+      "expectedOutputHashes": {
+        "{report}.checkpoint": "355f7ceefb0352704ec0a9230a1faa4b77e56e05925896d00c21f768b2dc1805"
+      },
+      "outputs": [
+        "{report}.checkpoint"
+      ]
+    },
+    {
+      "id": "engine-integrity-301",
+      "title": "原函数与全部CHNA/MAPW静态及隔离探针清点",
+      "group": "Batch301 恢复专项",
+      "cmd": [
+        "$PYTHON",
+        "tools/audit-engine-integrity-300.py",
+        "{game}",
+        "{report}"
+      ],
+      "needs": [
+        "node",
+        "game"
+      ],
+      "deps": [
+        "core-build",
+        "native-registry"
+      ],
+      "report": true,
+      "rule": "inventory",
+      "timeout": 1800,
+      "quick": false,
+      "contractRevision": 301
+    },
+    {
+      "id": "browser-restore-normal-301",
+      "title": "真实浏览器完整103帧与暂停跳过",
+      "group": "Batch301 恢复专项",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-committed-return-296.py",
+        "{player}",
+        "{zip}",
+        "{case:restore-normal-301}.fixture.json",
+        "{case:restore-normal-301}",
+        "{case:restore-normal-301}.checkpoint",
+        "{report}",
+        "--build={build-number}"
+      ],
+      "needs": [
+        "browser",
+        "zip"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "restore-normal-301"
+      ],
+      "report": true,
+      "rule": "browser",
+      "timeout": 1800,
+      "quick": false,
+      "contractRevision": 301,
+      "referenceReport": "docs/validation/return-skip-normal-browser-299.json",
+      "referencePaths": [
+        "titleHash",
+        "success.checkpoint",
+        "skipped.checkpoint",
+        "success.pausedHash",
+        "skipped.pausedHash",
+        "success.downloadEqual",
+        "success.reloadEqual",
+        "skipped.downloadEqual",
+        "skipped.reloadEqual",
+        "success.trace.frames",
+        "skipped.trace.frames"
+      ]
+    },
+    {
+      "id": "browser-restore-skip-301",
+      "title": "加速/减少动态效果×有无视觉四路音频验证",
+      "group": "Batch301 恢复专项",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-return-skip-299.py",
+        "{player}",
+        "{zip}",
+        "{case:restore-normal-301}.fixture.json",
+        "{case:restore-normal-301}",
+        "{case:restore-normal-301}.checkpoint",
+        "{report}",
+        "--build={build-number}"
+      ],
+      "needs": [
+        "browser",
+        "zip"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "restore-normal-301",
+        "restore-skip-301"
+      ],
+      "report": true,
+      "rule": "browser",
+      "timeout": 1800,
+      "quick": false,
+      "contractRevision": 301,
+      "referenceReport": "docs/validation/return-skip-browser-299.json",
+      "referencePaths": [
+        "titleHash",
+        "rows.0.mode",
+        "rows.0.visual",
+        "rows.0.checkpoint",
+        "rows.0.downloadEqual",
+        "rows.0.reloadEqual",
+        "rows.0.observed",
+        "rows.1.mode",
+        "rows.1.visual",
+        "rows.1.checkpoint",
+        "rows.1.downloadEqual",
+        "rows.1.reloadEqual",
+        "rows.1.observed",
+        "rows.2.mode",
+        "rows.2.visual",
+        "rows.2.checkpoint",
+        "rows.2.downloadEqual",
+        "rows.2.reloadEqual",
+        "rows.2.observed",
+        "rows.3.mode",
+        "rows.3.visual",
+        "rows.3.checkpoint",
+        "rows.3.downloadEqual",
+        "rows.3.reloadEqual",
+        "rows.3.observed"
+      ]
+    },
+    {
+      "id": "browser-restore-native-checkpoints-301",
+      "title": "6份原生胜败存档浏览器回载",
+      "group": "Batch301 恢复专项",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-cross-scene-297.py",
+        "{player}",
+        "{zip}",
+        "{case:restore-native-301}",
+        "{case:restore-native-301}.checkpoints",
+        "{report}",
+        "--build={build-number}"
+      ],
+      "needs": [
+        "browser",
+        "zip"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "restore-native-301"
+      ],
+      "report": true,
+      "rule": "browser",
+      "timeout": 1800,
+      "quick": false,
+      "contractRevision": 301,
+      "referenceReport": "docs/validation/cross-scene-restore-browser-297.json",
+      "referencePaths": [
+        "titleHash",
+        "rows"
+      ]
+    },
+    {
+      "id": "browser-restore-mixed-301",
+      "title": "ORC16原生混合画面完整与跳过",
+      "group": "Batch301 恢复专项",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-mixed-return-298.py",
+        "{player}",
+        "{zip}",
+        "{case:restore-mixed-301}.fixture.json",
+        "{case:restore-mixed-301}",
+        "{case:restore-mixed-301}.checkpoints/300-16-59-strong-native.checkpoint",
+        "{report}",
+        "--build={build-number}"
+      ],
+      "needs": [
+        "browser",
+        "zip"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "restore-mixed-301"
+      ],
+      "report": true,
+      "rule": "browser",
+      "timeout": 1800,
+      "quick": false,
+      "contractRevision": 301,
+      "referenceReport": "docs/validation/native-mixed-finale-browser-mixed-298.json",
+      "referencePaths": [
+        "titleHash",
+        "success.checkpoint",
+        "skipped.checkpoint",
+        "success.pausedHash",
+        "skipped.pausedHash",
+        "success.downloadEqual",
+        "success.reloadEqual",
+        "skipped.downloadEqual",
+        "skipped.reloadEqual",
+        "success.trace",
+        "skipped.trace",
+        "success.minVisualActors",
+        "skipped.minVisualActors"
+      ]
+    },
+    {
+      "id": "browser-restore-mixed-finale-301",
+      "title": "原生混合及终章存档实际导入导出",
+      "group": "Batch301 恢复专项",
+      "cmd": [
+        "$PYTHON",
+        "tools/verify-player-mixed-finale-checkpoints-298.py",
+        "{player}",
+        "{zip}",
+        "{case:restore-mixed-301}",
+        "{case:restore-mixed-301}.checkpoints/300-16-59-strong-native.checkpoint",
+        "{case:restore-finale-301}",
+        "{case:restore-finale-301}.checkpoint",
+        "{report}",
+        "--build={build-number}"
+      ],
+      "needs": [
+        "browser",
+        "zip"
+      ],
+      "deps": [
+        "player-build",
+        "install-zip",
+        "restore-mixed-301",
+        "restore-finale-301"
+      ],
+      "report": true,
+      "rule": "browser",
+      "timeout": 1800,
+      "quick": false,
+      "contractRevision": 301,
+      "referenceReport": "docs/validation/native-mixed-finale-browser-checkpoints-298.json",
+      "referencePaths": [
+        "titleHash",
+        "rows"
+      ]
     }
   ],
   "excluded": [
@@ -186590,5 +192964,6 @@
       "reason": "Batch148的预期阻塞已由Batch149迁移；当前正向前缀验证完整live type、packed byte和5C，另保留完整149回调。旧脚本及报告保留。"
     }
   ],
-  "historicalSeedBatch": 189
+  "historicalSeedBatch": 189,
+  "playerBuild": 314
 }

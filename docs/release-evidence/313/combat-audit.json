@@ -1,0 +1,158 @@
+{
+  "batch": 313,
+  "scope": "Static original CHNA and observed action receipts, separate non-trigger diagnostic; no new execution or forced result",
+  "exeSha256": "1bd5b812a40c9575cfdee468228e18b4aa068b12423e83fcab31226ee138462d",
+  "graphs": [
+    {
+      "scene": 105,
+      "reference": 129,
+      "chapter": 1,
+      "offset": 34958,
+      "nodes": 130,
+      "battles": [
+        {
+          "chapter": 1,
+          "offset": 35332,
+          "opcode": 31,
+          "operands": [
+            19,
+            35888
+          ]
+        }
+      ]
+    },
+    {
+      "scene": 473,
+      "reference": 919,
+      "chapter": 9,
+      "offset": 5734,
+      "nodes": 18,
+      "battles": [
+        {
+          "chapter": 9,
+          "offset": 5762,
+          "opcode": 31,
+          "operands": [
+            34,
+            3568
+          ]
+        },
+        {
+          "chapter": 9,
+          "offset": 5836,
+          "opcode": 31,
+          "operands": [
+            160,
+            3568
+          ]
+        }
+      ]
+    }
+  ],
+  "initialNontrigger": {
+    "sha256": "63f5e68df2cd945b41434baa1f16654c8c683c68b6c5ea7d9cffea2b680f71a9",
+    "matchedApproachCheckpoint": true
+  },
+  "actualEncounter": {
+    "scene": 473,
+    "reference": 919,
+    "cause": "proximity"
+  },
+  "rows": [
+    {
+      "encounter": 19,
+      "actions": 89,
+      "ticks": 2570,
+      "survivors": 5,
+      "counts": {
+        "attack": 59,
+        "enemy": 24,
+        "healing-item": 6
+      },
+      "results": {
+        "damage": 75,
+        "miss": 8,
+        "heal": 6
+      },
+      "healing": 196,
+      "remainingBandages": 40,
+      "restore": {
+        "result": {
+          "kind": "applied",
+          "scene": 105,
+          "encounter": 19
+        },
+        "waits": 1,
+        "returnInfo": {
+          "evacuatedSlots": [],
+          "hasPreview": false,
+          "stages": 0,
+          "frames": 0,
+          "hasRestoration": false
+        },
+        "sweeps": 20,
+        "rngBefore": 5008,
+        "rngAfter": 5008,
+        "visited": 0,
+        "dispatched": 0,
+        "moves": 0,
+        "draws": 0,
+        "sounds": 0
+      }
+    },
+    {
+      "encounter": 34,
+      "actions": 54,
+      "ticks": 1738,
+      "survivors": 4,
+      "counts": {
+        "attack": 37,
+        "enemy": 16,
+        "healing-item": 1
+      },
+      "results": {
+        "damage": 46,
+        "miss": 5,
+        "heal": 1,
+        "noop": 2
+      },
+      "healing": 33,
+      "remainingBandages": 39,
+      "restore": {
+        "result": {
+          "kind": "applied",
+          "scene": 473,
+          "encounter": 34
+        },
+        "waits": 1,
+        "returnInfo": {
+          "evacuatedSlots": [],
+          "hasPreview": false,
+          "stages": 0,
+          "frames": 0,
+          "hasRestoration": false
+        },
+        "sweeps": 20,
+        "rngBefore": 5724,
+        "rngAfter": 5724,
+        "visited": 0,
+        "dispatched": 0,
+        "moves": 0,
+        "draws": 0,
+        "sounds": 0
+      }
+    }
+  ],
+  "totalActions": 143,
+  "healingTotal": 229,
+  "bandagesUsed": 7,
+  "final": {
+    "scene": 81,
+    "p": {
+      "x": 86,
+      "y": 35
+    },
+    "frame": 9785,
+    "phase": "field"
+  }
+}

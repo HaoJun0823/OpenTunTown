@@ -1,0 +1,113 @@
+{
+  "batch": 311,
+  "playerBuild": 307,
+  "seedSha256": "e691a36f0b9166c307ac225ba406ff736b33e1afb70bf1c2e1727386966fb20f",
+  "stages": [
+    {
+      "stage": "approach",
+      "phase": "recruit-approach",
+      "seedSha256": "e691a36f0b9166c307ac225ba406ff736b33e1afb70bf1c2e1727386966fb20f",
+      "reportSha256": "6237215a0a0242e9e6777e61da9970fd3287aa6ab5edd08e33098f3e99683755",
+      "checkpointCount": 3,
+      "steps": 479,
+      "completed": 78,
+      "battles": []
+    },
+    {
+      "stage": "recruit",
+      "phase": "recruited",
+      "seedSha256": "fbd5fe0e262da30c2ea2444d02772df17c71de0d54627fd98eec94fd0a9ef775",
+      "reportSha256": "b439bec6a4189e6110bad10ad9613b546a4f8b2e466c75e97832d235db10ec7e",
+      "checkpointCount": 1,
+      "steps": 2,
+      "completed": 1,
+      "battles": []
+    },
+    {
+      "stage": "region-road",
+      "phase": "region-written",
+      "seedSha256": "cb8c3e43fb731bf3a3ad7b7b4e12041ca2588328c7641b0b062e36c9118751e1",
+      "reportSha256": "e83be312da6dceb9d294200471d845e8c090170cfef68b9d019d5f6737043d03",
+      "checkpointCount": 3,
+      "steps": 374,
+      "completed": 64,
+      "battles": []
+    },
+    {
+      "stage": "orc6",
+      "phase": "orc6-victory",
+      "seedSha256": "beb0583fd96f696b5895c12d1e08bba6050248d1b1aad493dbf450c8f6134e37",
+      "reportSha256": "57342e867a2f9b5fe5948693e8a86f084f6a43399708e8c8deca78e986fd32a0",
+      "checkpointCount": 1,
+      "steps": 143,
+      "completed": 31,
+      "battles": [
+        {
+          "encounter": 6,
+          "outcome": 2,
+          "ticks": 1039,
+          "actions": 24,
+          "currentRestore": {
+            "result": {
+              "kind": "applied",
+              "scene": 306,
+              "encounter": 6,
+              "returnCandidate": "applied"
+            },
+            "waits": 1,
+            "returnInfo": {
+              "evacuatedSlots": [
+                19,
+                22,
+                25,
+                26,
+                27
+              ],
+              "hasPreview": true,
+              "stages": 22,
+              "frames": 22,
+              "hasRestoration": true
+            },
+            "sweeps": 20,
+            "rngBefore": 7064,
+            "rngAfter": 7064,
+            "visited": 0,
+            "dispatched": 0,
+            "moves": 0,
+            "draws": 0,
+            "sounds": 0
+          }
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "stage": "recruit/recruited",
+      "filename": "recruit.json.recruited.checkpoint",
+      "scene": 344,
+      "frame": 7375,
+      "money": 621,
+      "rng": 6708,
+      "checkpointSha256": "cb8c3e43fb731bf3a3ad7b7b4e12041ca2588328c7641b0b062e36c9118751e1"
+    },
+    {
+      "stage": "region-road/region-written",
+      "filename": "region-road.json.region-written.checkpoint",
+      "scene": 306,
+      "frame": 7688,
+      "money": 621,
+      "rng": 6732,
+      "checkpointSha256": "beb0583fd96f696b5895c12d1e08bba6050248d1b1aad493dbf450c8f6134e37"
+    },
+    {
+      "stage": "orc6/orc6-victory",
+      "filename": "orc6.json.orc6-victory.checkpoint",
+      "scene": 306,
+      "frame": 7802,
+      "money": 661,
+      "rng": 7064,
+      "checkpointSha256": "d1de1f45f82fafacf87ea4d82ddc2242a93d527d6473a25a28ad53c35132d2b1"
+    }
+  ]
+}

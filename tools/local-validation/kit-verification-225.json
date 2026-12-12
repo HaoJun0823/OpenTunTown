@@ -1,0 +1,372 @@
+{
+  "batch": 225,
+  "baselineBatch": 224,
+  "scope": "Player-reported interaction failure, exact negative and positive real-resource repro, optional finite sample acceleration and regression coverage.",
+  "newNaturalReproduction": {
+    "scope": "Natural boot alternate input, reported GF14 empty click and actual original switch contact. Keyboard input tested from exact saved state; no state injection.",
+    "before": {
+      "scene": 481,
+      "leader": 5352,
+      "animation": 14,
+      "frame": 434,
+      "request": {
+        "scene": 481,
+        "reference": 113,
+        "cause": "region"
+      },
+      "camera": {
+        "x": 36,
+        "y": 0,
+        "targetX": 36,
+        "targetY": 0,
+        "frame": 6
+      }
+    },
+    "emptyClick": {
+      "x": 121,
+      "y": 126,
+      "phase": "field",
+      "unchanged": true
+    },
+    "keyboard": {
+      "phase": "field",
+      "request": null
+    },
+    "switch": {
+      "target": {
+        "x": 133,
+        "y": 163,
+        "slot": 11,
+        "id": 633,
+        "type": 5,
+        "reference": 114
+      },
+      "events": 26,
+      "committed": {
+        "scene": 481,
+        "reference": 114,
+        "cause": "interaction"
+      }
+    },
+    "final": {
+      "scene": 481,
+      "phase": "field",
+      "frame": 434
+    }
+  },
+  "newBrowser": {
+    "scope": "Actual original alternate-route checkpoint, real player pointer and UI preference, original PCM and actual WebAudio lifecycle; not DOS audio timing parity.",
+    "build": 225,
+    "scene": 481,
+    "leadAnimation": 14,
+    "emptyClick": [
+      121,
+      126
+    ],
+    "switchReference": 114,
+    "actualPointerPass": true,
+    "speedPreference": true,
+    "audio": {
+      "sample": {
+        "id": 9,
+        "duration": 2.5283446712018143
+      },
+      "normalDeadline": 5.089006802721089,
+      "acceleratedDeadline": 0.7173956916099774,
+      "restoredDeadline": 4.682657596371883,
+      "finiteEnded": true,
+      "idReleaseOrder": true,
+      "infiniteNormalRate": true,
+      "replacementSurvives": true,
+      "resetReleased": true,
+      "traces": [
+        {
+          "kind": "play",
+          "at": 0.020317460317460317,
+          "channel": 5,
+          "id": 9,
+          "loops": 2,
+          "rate": 1,
+          "until": 5.089006802721089
+        },
+        {
+          "kind": "rate",
+          "at": 0.09287981859410431,
+          "rate": 8
+        },
+        {
+          "kind": "retime",
+          "at": 0.09287981859410431,
+          "channel": 5,
+          "id": 9,
+          "loops": 2,
+          "rate": 8,
+          "until": 0.7173956916099774
+        },
+        {
+          "kind": "rate",
+          "at": 0.1509297052154195,
+          "rate": 1
+        },
+        {
+          "kind": "retime",
+          "at": 0.1509297052154195,
+          "channel": 5,
+          "id": 9,
+          "loops": 2,
+          "rate": 1,
+          "until": 4.682657596371883
+        },
+        {
+          "kind": "release-request",
+          "at": 0.1509297052154195,
+          "channel": 5,
+          "id": null
+        },
+        {
+          "kind": "stop",
+          "at": 0.1509297052154195,
+          "channel": 5,
+          "id": 9,
+          "reason": "explicit-channel"
+        },
+        {
+          "kind": "rate",
+          "at": 0.1509297052154195,
+          "rate": 8
+        },
+        {
+          "kind": "play",
+          "at": 0.1509297052154195,
+          "channel": 5,
+          "id": 9,
+          "loops": 1,
+          "rate": 8,
+          "until": 0.47897278911564634
+        },
+        {
+          "kind": "ended",
+          "at": 0.4818140589569161,
+          "channel": 5,
+          "id": 9,
+          "loops": 1,
+          "rate": 8
+        },
+        {
+          "kind": "play",
+          "at": 0.6907936507936508,
+          "channel": 4,
+          "id": 9,
+          "loops": 0,
+          "rate": 1,
+          "until": null
+        },
+        {
+          "kind": "play",
+          "at": 0.6907936507936508,
+          "channel": 1,
+          "id": 9,
+          "loops": 0,
+          "rate": 1,
+          "until": null
+        },
+        {
+          "kind": "release-request",
+          "at": 0.6907936507936508,
+          "channel": null,
+          "id": 9
+        },
+        {
+          "kind": "stop",
+          "at": 0.6907936507936508,
+          "channel": 1,
+          "id": 9,
+          "reason": "explicit-id"
+        },
+        {
+          "kind": "release-request",
+          "at": 0.6907936507936508,
+          "channel": 4,
+          "id": null
+        },
+        {
+          "kind": "stop",
+          "at": 0.6907936507936508,
+          "channel": 4,
+          "id": 9,
+          "reason": "explicit-channel"
+        },
+        {
+          "kind": "play",
+          "at": 0.6907936507936508,
+          "channel": 3,
+          "id": 9,
+          "loops": 1,
+          "rate": 8,
+          "until": 1.0188367346938776
+        },
+        {
+          "kind": "release-request",
+          "at": 0.6907936507936508,
+          "channel": 3,
+          "id": null
+        },
+        {
+          "kind": "stop",
+          "at": 0.6907936507936508,
+          "channel": 3,
+          "id": 9,
+          "reason": "explicit-channel"
+        },
+        {
+          "kind": "play",
+          "at": 0.6907936507936508,
+          "channel": 3,
+          "id": 9,
+          "loops": 0,
+          "rate": 1,
+          "until": null
+        }
+      ],
+      "warnings": []
+    },
+    "pageErrors": [],
+    "networkRequests": []
+  },
+  "mutationCheck": {
+    "oldGuard": {
+      "passed": 1089,
+      "failed": 1,
+      "expectedFailure": "treats a legal non-idle lead animation as ordinary pointer input rather than a fatal error"
+    },
+    "fixedGuard": {
+      "passed": 1090,
+      "failed": 0
+    }
+  },
+  "evaluations": [
+    {
+      "id": "courtyard-interaction-225",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "ce435749e6a6876122f86cc877fd7505b1b47da09ce9ba4b239fbabfb9b79922"
+    },
+    {
+      "id": "natural-opening",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "4752e87f4d1ab1a08d38df7e5d9c123dbcda2868194c7634fb4cf46d16aeeefa"
+    },
+    {
+      "id": "natural-217-14",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 84705,
+        "final": {
+          "scene": 893,
+          "p": {
+            "x": 113,
+            "y": 21
+          },
+          "frame": 84817,
+          "phase": "field"
+        },
+        "records": [
+          167
+        ],
+        "battles": [
+          {
+            "encounter": 62,
+            "outcome": 2,
+            "actions": 26,
+            "ticks": 671,
+            "reward": {
+              "money": 105,
+              "totalExperience": 600,
+              "experiencePerSurvivor": 120,
+              "creativePoints": 100,
+              "survivors": 5
+            }
+          },
+          {
+            "encounter": 63,
+            "outcome": 2,
+            "actions": 27,
+            "ticks": 639,
+            "reward": {
+              "money": 100,
+              "totalExperience": 600,
+              "experiencePerSurvivor": 120,
+              "creativePoints": 10,
+              "survivors": 5
+            }
+          }
+        ],
+        "completed": 17,
+        "money": 4443,
+        "cp": 277,
+        "terminalMainLoopExit": true,
+        "checkpointSha256": "96028189834de5ae77663f149900ce5cd9d489b9f517ed73d120053aac2f0ee8"
+      },
+      "issues": [],
+      "reportSha256": "7507adc87b80971e93a4fd5df46691fc4e3e4e4ddbb552751dcfe4273ebd2c9c"
+    },
+    {
+      "id": "browser-interaction-audio-225",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "53c18e8c52ab0f2ccf1b4c914c776a81415c0ece1e33d468cd3daf53895b2763"
+    },
+    {
+      "id": "browser-main",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "768dbab4f8e155bb76c97c8a7c5a793b5ff4172e7e61330f704877aa6bfdca01"
+    }
+  ],
+  "manifestEntries": 530,
+  "naturalOpeningSha256": "44ac6fd407ad1b98d4992a4d013e26c73bd6dfe5fa71c7f45a21011f2edd26ef",
+  "naturalEndingSha256": "96028189834de5ae77663f149900ce5cd9d489b9f517ed73d120053aac2f0ee8",
+  "coreTests": {
+    "passed": 1090,
+    "failed": 0,
+    "mode": "offline node core adapter"
+  },
+  "coordinatorTests": 32,
+  "releaseReviewTests": 5,
+  "registryTests": 7,
+  "architecture": {
+    "scope": "Static module dependency directions, not full semantic generality or DOM-global proof",
+    "counts": {
+      "compat": 64,
+      "core": 137,
+      "frontend": 14
+    },
+    "imports": 1230,
+    "edges": {
+      "compat -> core": 414,
+      "compat -> compat": 146,
+      "core -> core": 551,
+      "frontend -> core": 89,
+      "frontend -> frontend": 11,
+      "frontend -> compat": 18,
+      "frontend -> external": 1
+    },
+    "violations": []
+  },
+  "playerSha256": "4aa9871bdc34e541f1bf16cc9fe3c62f8d5f4d5b4296b67bd37adff4d5995642",
+  "limitations": [
+    "User diagnostic report not full checkpoint; natural reproduction shares scene/offset/GF/camera/error, not exact entire user state. 223 already had same guard; cache not implicated by available report.",
+    "Optional sample acceleration uses playbackRate8 while enabled, changes pitch, infinite loops and music normal; actual DOS audio hardware equivalence and exact user sound IDs not established.",
+    "Actual long sample and UI/browser tests passed; no claim of every audio sequence/device or full530. Formal locked Vite/Vitest/TypeScript dependencies not rerun."
+  ]
+}

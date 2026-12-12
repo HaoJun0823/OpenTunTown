@@ -1,3 +1,4 @@
+import {validOriginalDaylight} from '../scene/OriginalDaylight.js';
 import type {DevelopmentState} from '../item/PdaDevelopment.js';
 import {SceneWorld} from '../scene/SceneWorld.js';
 import {offsetToTile} from '../scene/SceneCatalog.js';
@@ -119,6 +120,7 @@ export function restoreEngineCheckpoint(text:string,source:string,res:OriginalGa
  check(Object.values(w.lookupScratch!).every(n=>uint(n)),'lookup scratch');
  check(w.regionConversation===undefined||uint(w.regionConversation,0x7fff),'region conversation register');
  check(uint(w.savedInteractionDirection)&&!!w.chnaPresentation,'presentation registers');
+ check(w.chnaPresentation!.daylight===undefined||validOriginalDaylight(w.chnaPresentation!.daylight),'daylight interpolation registers');
  validateChnaParty(w.chnaParty!);
  const lead=w.chnaLead!,anchor=w.leader!;
  check(lead.id===w.chnaParty!.slots[4].id&&uint(lead.animation,65535)&&lead.animation>0&&[0,2,4,6].includes(lead.direction),'leader identity');
@@ -162,10 +164,8 @@ export function restoreEngineCheckpoint(text:string,source:string,res:OriginalGa
  }
  check(obj(w.pathPool),'path buffer bank');
  for(const [k,b] of Object.entries(w.pathPool!)){
-   if(!b)throw new Error('Invalid engine checkpoint path buffer');
-   check(String(Number(k))===k&&uint(Number(k),39)&&obj(b)&&typeof b.busy==='boolean'&&uint(b.cursor,499),'path buffer');
-   check(!b.busy||!!b.bytes,'busy buffer payload');
-   if(b.bytes)check(Array.isArray(b.bytes)&&b.bytes.length===500&&b.bytes.includes(255)&&b.bytes.every(n=>[0,2,4,6,8,255].includes(n)),'path bytes');
+   check(String(Number(k))===k&&uint(Number(k),39),'path buffer index');
+   validateCheckpointPathBuffer(b);
  }
  check(w.detachedPathSlots===undefined||Array.isArray(w.detachedPathSlots)&&w.detachedPathSlots.every(n=>uint(n,39)),'detached path descriptors');
  check(w.patches===undefined||Array.isArray(w.patches)&&w.patches.length<=65536,'MAPW patches');
@@ -189,4 +189,16 @@ export function saveEngineCheckpoint(s:EngineCheckpointState,source:string,res:O
  // The writer must never issue a file its matching reader rejects.
  restoreEngineCheckpoint(text,source,res);
  return text;
+}
+
+/** A live native path cursor must still be able to reach FF. Released
+ * buffers retain original residual bytes/cursor and are not normalized. */
+export function validateCheckpointPathBuffer(value:unknown):void{
+ check(obj(value)&&typeof value.busy==='boolean'&&uint(value.cursor,499),'path buffer');
+ const b=value as {busy:boolean;cursor:number;bytes?:unknown};
+ check(!b.busy||b.bytes!==undefined,'busy buffer payload');
+ if(b.bytes!==undefined){
+   check(Array.isArray(b.bytes)&&b.bytes.length===500&&b.bytes.includes(255)&&b.bytes.every(n=>[0,2,4,6,8,255].includes(n)),'path bytes');
+   if(b.busy)check((b.bytes as number[]).indexOf(255,b.cursor)!==-1,'busy path cursor past terminator');
+ }
 }

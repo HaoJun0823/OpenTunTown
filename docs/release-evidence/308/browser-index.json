@@ -1,0 +1,208 @@
+{
+  "batch": 308,
+  "playerBuild": 307,
+  "seedSha256": "2f19d06da451188945766a532659ecf1492e4029d03797c84d2a7cf47f3f15f2",
+  "stages": [
+    {
+      "stage": "training",
+      "phase": "training-complete",
+      "seedSha256": "2f19d06da451188945766a532659ecf1492e4029d03797c84d2a7cf47f3f15f2",
+      "reportSha256": "6d7387b574d534dd1ef6303251a4da556be675be7c3cca8e6cf4ea990112c61c",
+      "checkpointCount": 3,
+      "steps": 319,
+      "completed": 52,
+      "battles": []
+    },
+    {
+      "stage": "duel-road",
+      "phase": "road-complete",
+      "seedSha256": "4a8158f94e0ea0248d6d310d9d67c1637a1dca76cdf68adf50f2735de7ae5b87",
+      "reportSha256": "dd66182788540053ddf9b223876ae6da2643090d68554ef882c7ba6b16e161a1",
+      "checkpointCount": 4,
+      "steps": 563,
+      "completed": 74,
+      "battles": [
+        {
+          "encounter": 11,
+          "outcome": 2,
+          "ticks": 453,
+          "actions": 9,
+          "currentRestore": {
+            "result": {
+              "kind": "applied",
+              "scene": 477,
+              "encounter": 11
+            },
+            "waits": 1,
+            "returnInfo": {
+              "evacuatedSlots": [],
+              "hasPreview": false,
+              "stages": 0,
+              "frames": 0,
+              "hasRestoration": false
+            },
+            "sweeps": 20,
+            "rngBefore": 4084,
+            "rngAfter": 4084,
+            "visited": 0,
+            "dispatched": 0,
+            "moves": 0,
+            "draws": 0,
+            "sounds": 0
+          }
+        },
+        {
+          "encounter": 14,
+          "outcome": 2,
+          "ticks": 1083,
+          "actions": 21,
+          "currentRestore": {
+            "result": {
+              "kind": "applied",
+              "scene": 202,
+              "encounter": 14,
+              "returnCandidate": "applied"
+            },
+            "waits": 1,
+            "returnInfo": {
+              "evacuatedSlots": [
+                20,
+                21,
+                29,
+                30
+              ],
+              "hasPreview": true,
+              "stages": 25,
+              "frames": 25,
+              "hasRestoration": true
+            },
+            "sweeps": 20,
+            "rngBefore": 4400,
+            "rngAfter": 4400,
+            "visited": 220,
+            "dispatched": 46,
+            "moves": 55,
+            "draws": 40,
+            "sounds": 0
+          }
+        },
+        {
+          "encounter": 13,
+          "outcome": 2,
+          "ticks": 1532,
+          "actions": 32,
+          "currentRestore": {
+            "result": {
+              "kind": "applied",
+              "scene": 202,
+              "encounter": 13,
+              "returnCandidate": "applied"
+            },
+            "waits": 1,
+            "returnInfo": {
+              "evacuatedSlots": [
+                27,
+                40
+              ],
+              "hasPreview": true,
+              "stages": 21,
+              "frames": 21,
+              "hasRestoration": true
+            },
+            "sweeps": 20,
+            "rngBefore": 4880,
+            "rngAfter": 4880,
+            "visited": 220,
+            "dispatched": 46,
+            "moves": 45,
+            "draws": 39,
+            "sounds": 0
+          }
+        }
+      ]
+    },
+    {
+      "stage": "duel-approach",
+      "phase": "approach-complete",
+      "seedSha256": "29c324f3ef0f5a8608ff799c8e1f74fc74304c9dd65e8166760c63e875500189",
+      "reportSha256": "e189ead2b796a2e5fc147585b2deef1b8cff1fe2064d34cb1711b3c14265f64f",
+      "checkpointCount": 1,
+      "steps": 260,
+      "completed": 20,
+      "battles": []
+    },
+    {
+      "stage": "duel",
+      "phase": "duel-victory",
+      "seedSha256": "b01018376d8d01012d1eb898f6f4d7b49ba63233c59e887a658302d75a3a99d8",
+      "reportSha256": "96560e807a082221393beff57ecaab729a9de56c84e8fc8567018f69182a899f",
+      "checkpointCount": 1,
+      "steps": 9,
+      "completed": 1,
+      "battles": [
+        {
+          "encounter": 4,
+          "outcome": 2,
+          "ticks": 2055,
+          "actions": 35,
+          "currentRestore": {
+            "result": {
+              "kind": "applied",
+              "scene": 222,
+              "encounter": 4,
+              "returnCandidate": "applied"
+            },
+            "waits": 1,
+            "returnInfo": {
+              "evacuatedSlots": [
+                53
+              ],
+              "hasPreview": true,
+              "stages": 37,
+              "frames": 37,
+              "hasRestoration": true
+            },
+            "sweeps": 20,
+            "rngBefore": 5356,
+            "rngAfter": 5356,
+            "visited": 0,
+            "dispatched": 0,
+            "moves": 0,
+            "draws": 0,
+            "sounds": 0
+          }
+        }
+      ]
+    },
+    {
+      "stage": "field-entry",
+      "phase": "field-entry-complete",
+      "seedSha256": "3e24cd7b61a65f8d41209eadeae7678e4eaf3ca69465a787894ae5e37426478e",
+      "reportSha256": "cfef99a0c56e11268233728251f2b62691d042666fad81fc4c11d622a8103366",
+      "checkpointCount": 1,
+      "steps": 126,
+      "completed": 67,
+      "battles": []
+    }
+  ],
+  "checkpoints": [
+    {
+      "stage": "duel/duel-victory",
+      "filename": "duel.json.duel-victory.checkpoint",
+      "scene": 222,
+      "frame": 6356,
+      "money": 543,
+      "rng": 5356,
+      "checkpointSha256": "3e24cd7b61a65f8d41209eadeae7678e4eaf3ca69465a787894ae5e37426478e"
+    },
+    {
+      "stage": "field-entry/scene300",
+      "filename": "field-entry.json.scene300.checkpoint",
+      "scene": 300,
+      "frame": 6419,
+      "money": 543,
+      "rng": 5356,
+      "checkpointSha256": "b94309034e9d5f5c15c6f76d01a5eaa8821f50f3239b23983575380156d2e372"
+    }
+  ]
+}

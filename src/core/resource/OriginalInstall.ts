@@ -7,12 +7,13 @@ export function normalizedInstallPath(path:string):string{
     throw new Error('Invalid installation path: '+path);
   return parts.join('/').toUpperCase();
 }
-export interface OriginalInstallOptions{allMovies?:boolean;excludeSaves?:boolean}
+export interface OriginalInstallOptions{allMovies?:boolean;excludeSaves?:boolean;includeMenu2?:boolean}
 function selectedName(relative:string,options:OriginalInstallOptions):string|undefined{
   if(REQUIRED_INSTALL_PATHS.includes(relative as typeof REQUIRED_INSTALL_PATHS[number]))
     return relative.split('/').at(-1);
   if(/^MVE\/S\d{4}\.PCX$/.test(relative)||/^DEMO\/[A-Z0-9_]{1,8}\.PCX$/.test(relative))return relative;
   if(relative==='WSK/MENU.WSK')return 'MENU.WSK';
+  if(options.includeMenu2&&relative==='WSK/MENU2.WSK')return 'MENU2.WSK';
   if(relative==='WAV/WAV.LSK')return 'WAV.LSK';
   if(relative==='XMI/XMI.LSK')return 'XMI.LSK';
   if(relative==="MVE/V0003.LSK"||relative==="MVE/V0004.LSK"||options.allMovies&&/^MVE\/V\d{4}\.LSK$/.test(relative))return relative.slice(4);

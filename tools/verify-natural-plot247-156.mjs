@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import {naturalRestoreEvidence} from './natural-restore-evidence-302.mjs';
 import {OriginalGameResources} from '../.lsk-check/src/core/scene/OriginalGame.js';
 import {selectOriginalInstall} from '../.lsk-check/src/core/resource/OriginalInstall.js';
 import {ChnaWorldSession} from '../.lsk-check/src/core/scene/ChnaWorldSession.js';
@@ -92,7 +93,8 @@ function go(kind,target){
  }
 }
 
-const battles=[];let entryEvidence;
+const battles=[];let entryEvidence,restoreEvidence;
+const currentRestore=process.argv.includes('--current-restore-302');
 function supply(n){b.openFieldItems('manufacture');b.manufactureDevelopment(2,n);b.closeFieldItems();}
 function fight(){
  assert.equal(b.event?.kind,'battle');
@@ -137,12 +139,27 @@ function fight(){
    const settlement=combat.result();
 
  console.log('settlement',JSON.stringify({encounter:request.encounterId,outcome:settlement.outcome,ticks:combat.snapshot.ticks,actions:settlement.actions,inventory:settlement.inventoryAfter,reward:settlement.reward}));
- b.resumeBattle();
+ const evacuatedSlots=combat.battleEntryGeometry?.evacuated.map(a=>a.slot)??[];
+ b.resumeBattle(false,false,false,currentRestore);
+ let restoredWaits=0,returnInfo;
  for(let i=0;b.phase==='script'&&i<8000;i++){
-   if(b.event.kind==='battle'){console.log('nested next battle');break;}
-   b.advance(b.event.kind==='choice'?0:undefined);
+   const e=b.event;
+   if(e.kind==='battle'){console.log('nested next battle');break;}
+   if(e.kind==='wait'&&e.resultMapRestored){
+     restoredWaits++;assert(!b.checkpointAvailable);
+     if(currentRestore&&request.encounterId===2){
+       const q=b.victoryReturnPreview,p=q?.preview;
+       returnInfo={evacuatedSlots,hasPreview:!!p,stages:p?.stages.length??0,frames:p?.frames.length??0,
+         ...(q?.reason?{previewReason:q.reason}:{}),...(p?.compoundReason?{compoundReason:p.compoundReason}:{}),
+         ...(p?.compound?.restorationReason?{restorationReason:p.compound.restorationReason}:{}),hasRestoration:!!p?.compound?.restoration};
+       console.log('return availability',JSON.stringify(returnInfo));
+       assert(!returnInfo.hasRestoration,'Expected no eligible ORC2 return candidate');
+     }
+   }
+   b.advance(e.kind==='choice'?0:undefined);
  }
  assert(b.phase!=='stopped',b.reason);
+ if(currentRestore)restoreEvidence=naturalRestoreEvidence(b,restoredWaits,request.encounterId,returnInfo);
  if(b.phase==='field'&&!b.checkpointAvailable)action(undefined);
  const summary={encounter:request.encounterId,outcome:settlement.outcome,ticks:combat.snapshot.ticks,actions:settlement.actions,heals:actions.filter(a=>a.kind==='heal').length,reward:settlement.reward,typeTransitions,inventory:b.committedScript.inventory,point:point(),records:b.committedScript.recordIds};
  battles.push(summary);
@@ -175,6 +192,6 @@ const report={batch:156,stage,scope:'Real natural checkpoint, legal original sup
  plotEvents:moves.find(m=>m.kinds.battle)?.kinds,result:r,flag506:b.committedScript.flags.includes(506),
  checkpointRoundtrip:true,developmentPreserved:true,money:b.committedScript.money,creativePoints:b.committedWorld.chnaParty.creativePoints,
  actualParty:b.committedWorld.chnaParty.slots.filter((a,i)=>i===4||i<b.committedWorld.chnaParty.count).map(a=>({id:a.id,hp:a.hp,maxHp:a.maxHp,level:a.level,experience:a.experience})),
- rngCursor:b.committedWorld.randomCursor};
+ rngCursor:b.committedWorld.randomCursor,...(currentRestore?{currentRestore:restoreEvidence}:{})};
 fs.writeFileSync(process.argv[4],JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(report));

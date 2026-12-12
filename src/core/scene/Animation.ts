@@ -118,6 +118,15 @@ export class AnimationCatalog{
     const start=v.getUint32(p+2*direction,true);
     return {id,direction,party:false,start,nextOffset:start,frame:{...initial},steps:0,flags:0,cycleEnd:false};
   }
+  /** @1CBD9/@1CCF2: a direct GF descriptor ignores the high word.
+   * Preserve the map actor's variant register; only remaps index it.
+   * The existing bounded contact decoder still rejects unknown prefixes. */
+  startMapVariantCursor(id:number,direction:number,initial:AnimationFrame,variant:0|2|4):AnimationCursor{
+    if(![0,2,4].includes(variant)||!Number.isInteger(id)||id<1||id>65535||!(id&0x7fff))
+      throw new Error('Unsupported map animation variant');
+    if(variant===0||!this.isBattleRemap(id))return this.startCursor(id,direction,initial);
+    return this.startContactCursor(id,direction,initial,variant);
+  }
   /** @2FEF7 selects GF highword2. A direct descriptor ignores
    * that high word; a remapped descriptor uses its second variant.
    * Other combat prefixes still require the full battle callback. */

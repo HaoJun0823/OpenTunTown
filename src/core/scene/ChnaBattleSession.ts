@@ -5,7 +5,7 @@ import type {ScreenTextStyle} from '../graphics/ScreenText.js';
 import {originalMainDispatch,type OriginalMainDispatch} from '../battle/OriginalDispatchLatch.js';
 import {OriginalTimedBattleOwner,isTimedBattleHost,type TimedBattleConfig} from './OriginalTimedBattleOwner.js';
 import {originalCombatSlots} from '../battle/OriginalCombatSlots.js';
-import type {BattleEntryGeometry,BattleEvacuationReturn,EvacuatedActor} from '../battle/BattleEntryGeometry.js';
+import type {BattleEntryGeometry,BattleEvacuationReturn,EvacuationReturnSample,EvacuatedActor} from '../battle/BattleEntryGeometry.js';
 import {BattleRuntime,alive,type BattleAction,type EnemyTurn,type BattlePartyInput,type NativeDelayUpdate,type NativeExitUpdate,type RuntimeActor} from '../battle/BattleRuntime.js';
 import type {BattleCatalog,EncounterDefinition} from '../battle/BattleCatalog.js';
 import type {ChapterScripts} from '../script/ChapterScripts.js';
@@ -32,11 +32,13 @@ import {validateBattleRewardOptions,type BattleSettlement,type BattleRewardOptio
 import {copyOriginalPathPool,freeOriginalPathBuffer,type OriginalPathPool} from './OriginalPathPool.js';
 import {calculateEquipment,type ItemCatalog,type StatTriplet} from '../item/ItemCatalog.js';
 import {insertGrowthSkillSlot} from '../battle/SkillSlots.js';
+import {planVictoryGrowth} from './VictoryGrowthProgress.js';
 import {SM_BASE,SM_LENGTH} from '../save/DosSave.js';
 import type {VMEvent,ScriptState} from '../script/ScriptVM.js';
 import {validateChnaParty,type ChnaPartyState} from './ChnaParty.js';
 import type {TileGrid} from '../graphics/MapGraphics.js';
-import {replayOriginalBattleRetreat} from '../battle/RetreatPathRuntime.js';
+import {offsetToTile} from './SceneCatalog.js';
+import {replayOriginalBattleRetreat,type OriginalRetreatSample} from '../battle/RetreatPathRuntime.js';
 import {battleMapLiveType,type MapwWorldState,type BattleMapActorFrame,type BattleMapDraft,type BattleMapSweepSummary,type MapwWorldRuntime} from './MapwWorldRuntime.js';
 
 export type BattleRequest=Extract<VMEvent,{kind:'battle'}>;
@@ -90,6 +92,7 @@ export class ChnaBattleSession{
   private targetPointer?:{x:number;y:number;owner:string};
   private targetPreviewClock=initialOriginalTargetPreview();
   private readonly items:ItemCatalog;
+  private readonly growthCatalog:ReturnType<BattleCatalog['growth']>;
   private readonly slotIds:number[];
   private readonly combatSlots:Set<number>;
   private readonly explicitAnimations=new Map<number,{animation:number;advances:number}>();
@@ -178,7 +181,7 @@ export class ChnaBattleSession{
     if(p.slots.some((s,i)=>(i<p.count||i===4)&&(!s.maxHp||!s.level)))
       throw new Error('Original invalid entry roster');
     this.originalRequest=structuredClone(request);this.originalParty=structuredClone(p);this.capturedControl=c.control;
-    this.items=resources.items;
+    this.items=resources.items;this.growthCatalog=resources.catalog.growth();
     this.phase15Seed={world:state,script:structuredClone(script),stream:stream.slice(),partyGF:resources.partyBattleAnimations};
     this.phase15Script=structuredClone(script);
     const enc=resources.catalog.encounter(request.encounterId);this.encounter=enc;
@@ -781,9 +784,102 @@ export class ChnaBattleSession{
   get battleEntryGeometry(){return this.entryGeometry?structuredClone(this.entryGeometry):undefined;}
   /** Victory 48 invokes 2FCB3; defeat 25 instead reloads map.
    * The geometric walk is isolated from persistent exploration. */
-  mapEvacuationReturn(state:MapwWorldState):BattleEvacuationReturn|undefined{
+  mapEvacuationReturn(state:MapwWorldState,observe?:(sample:EvacuationReturnSample)=>void):BattleEvacuationReturn|undefined{
     if(this.snapshot.outcome!==2)throw new Error('Original evacuation return requires victory');
-    return this.entryGeometry?.evacuated.length?this.worldRuntime!.battleMapReturn(state,this.entryGeometry):undefined;
+    return this.entryGeometry?.evacuated.length?this.worldRuntime!.battleMapReturn(state,this.entryGeometry,observe):undefined;
+  }
+  /** Keep the real completed battle background, replace only the
+   * registered return actors with copied path/GF stages. A host-only
+   * follow camera keeps the first registered actor observable. Try the
+   * bounded shared-pool 2FBCC projection before painting; if rejected,
+   * retain the older direct-GF-only view without publishing state. */
+  victoryReturnGfPreview(state:MapwWorldState,samples:readonly EvacuationReturnSample[],restore?:{state:MapwWorldState;plan:OrdinaryRestorePlan;baseline:MapwWorldState;captureCandidate?:(state:MapwWorldState)=>void}){
+    if(this.snapshot.outcome!==2||!this.worldRuntime||!samples.length)throw Error('Original victory return GF owner missing');
+    let stages=this.worldRuntime.battleReturnGf(state,samples,this.mapPresentationRestores(),this.encounter.enemyDirection);
+    let compound:ReturnType<MapwWorldRuntime['projectBattleReturnCallbacks']>|undefined,compoundReason:string|undefined;
+    if(this.mapDraft)try{
+      compound=this.worldRuntime.projectBattleReturnCallbacks(this.mapDraft,samples,stages,this.snapshot.rngCursor);
+      stages=compound.frames.map(f=>f.stage);
+    }catch(error){compoundReason=String(error);}
+    let restoration: {preservedSlots:number[];changedSlots:number[];clearedPaths:number[];discardedReturnSlots:number[];
+      rngBefore:number;rngAfter:number;flags:number[];variables:number[];busyInField:number[];events:number;baselineIsolation:true}|undefined,restorationReason:string|undefined;
+    if(compound&&restore&&this.entryGeometry)try{
+      const expected=this.mapActorOverlays();
+      const q=this.worldRuntime.projectReturnRestoreInputs(restore.state,expected,compound,this.entryGeometry);
+      const candidate=this.worldRuntime.restoreOrdinaryBattle(q.state,restore.plan,this.mapPresentationRestores(),q.overlays,this.entryGeometry,this.request.special);
+      if(candidate.kind==='blocked')throw Error(candidate.reason);
+      const entry=candidate.state.world.entry(candidate.state.entryId),baseline=restore.state.world.entry(restore.state.entryId);
+      const clearedPaths=q.overlays.filter(a=>a.actor.pathSlot!==undefined||a.actor.stalePathSlot!==undefined);
+      for(const a of q.overlays){
+        const live=candidate.state.actors[a.slot],record=entry.entities.records[a.slot],path=clearedPaths.includes(a);
+        if(entry.entities.prefixValues[a.slot]!==a.position||live.pathSlot!==undefined||live.stalePathSlot!==undefined||live.path||
+           record.field20!==((a.record.field20+(path?2:0))&65535)||path&&live.target!==undefined)
+          throw Error('Original return restore descriptor cleanup mismatch');
+      }
+      for(const slot of q.discardedReturnSlots){
+        if(entry.entities.prefixValues[slot]!==baseline.entities.prefixValues[slot]||
+           JSON.stringify(entry.entities.records[slot])!==JSON.stringify(baseline.entities.records[slot])||
+           JSON.stringify(candidate.state.actors[slot])!==JSON.stringify(restore.state.actors[slot]))
+          throw Error('Original return restore discarded actor changed');
+      }
+      // Compare the complete bounded candidate against the actual legacy
+      // restoration, not against the in-battle frame. Only preserved rows
+      // and the three shared register banks may differ.
+      const legacy=restore.baseline,legacyEntry=legacy.world.entry(legacy.entryId),owned=new Set(q.overlays.map(a=>a.slot));
+      const same=(a:unknown,b:unknown)=>JSON.stringify(a)===JSON.stringify(b);
+      const pack=(s:MapwWorldState)=>{
+        const {world,actors,globals,randomCursor,...other}=s;
+        const {flags,variables,...globalRest}=globals;
+        return {other,globalRest,music:world.exportHuntMusic(),
+          edits:world.exportEdits().map(e=>e.header!==entry.headerOffset?e:{...e,
+            records:e.records.map((r,i)=>owned.has(i)?null:r),prefixValues:e.prefixValues.map((p,i)=>owned.has(i)?null:p)}),
+          actors:actors.map((a,i)=>owned.has(i)?null:a)};
+      };
+      if(!same(pack(candidate.state),pack(legacy)))throw Error('Original return restore crossed baseline ownership');
+      restoration={preservedSlots:q.overlays.map(a=>a.slot),changedSlots:q.overlays.filter(a=>
+        !same(entry.entities.records[a.slot],legacyEntry.entities.records[a.slot])||
+        entry.entities.prefixValues[a.slot]!==legacyEntry.entities.prefixValues[a.slot]||
+        !same(candidate.state.actors[a.slot],legacy.actors[a.slot])).map(a=>a.slot),
+        clearedPaths:clearedPaths.map(a=>a.slot),discardedReturnSlots:q.discardedReturnSlots,
+        rngBefore:compound.effects.registers.before.rng,rngAfter:candidate.state.randomCursor!,flags:candidate.state.globals.flags.slice(),
+        variables:candidate.state.globals.variables.slice(),busyInField:Object.entries(candidate.state.pathPool??{}).filter(([,b])=>b?.busy).map(([n])=>Number(n)),events:candidate.events.length,baselineIsolation:true};
+      // Keep the validated world out of the public, structured-cloned preview.
+      restore.captureCandidate?.(candidate.state);
+    }catch(error){restorationReason=String(error);}
+    const callbackInfo=compound?{sweeps:compound.sweeps,extraSweeps:compound.extraSweeps,rngAfter:compound.rngAfter,
+      visits:compound.frames.reduce((n,f)=>n+(f.summary?.visited??0),0),unplayedSweeps:compound.unplayedSweeps,timing:compound.timing,effects:compound.effects,restoration,restorationReason}:undefined;
+    const base=this.resultVisualFrame??this.battleVisualFrame;
+    if(!base)return {stages,frames:[] as OriginalBattleVisualFrame[],compound:callbackInfo,compoundReason};
+    const grid=this.worldRuntime.battleReturnGrid(state);
+    const entry=state.world.entry(state.entryId),slots=new Set(stages[0].actors.map(a=>a.slot));
+    const frames=stages.map((stage,index)=>{
+      const view=structuredClone(base);
+      // Preview-only camera, not the original battle camera or a world edit.
+      const focus=offsetToTile(grid,stage.actors[0].position);
+      const camera={x:Math.max(0,Math.min(grid.width-40,focus.x-20)),y:Math.max(0,Math.min(grid.height-25,focus.y-12))};
+      const dx=(view.camera.x-camera.x)*8,dy=(view.camera.y-camera.y)*8;
+      view.camera=camera;
+      view.actors=view.actors.filter(a=>!slots.has(a.slot)).map(a=>({...a,screenX:a.screenX+dx,screenY:a.screenY+dy}));
+      for(const a of stage.actors){
+        const p=offsetToTile(grid,a.position),type=entry.entities.records[a.slot].field08;
+        view.actors.push({slot:a.slot,type,position:a.position,screenX:(p.x-view.camera.x)*8,
+          screenY:(p.y-view.camera.y)*8,frame:{...a.frame},renderFlags:0});
+      }
+      if(compound){
+        const rows=compound.frames[index].actors,owned=new Set(rows.map(a=>a.slot));
+        view.actors=view.actors.filter(a=>!owned.has(a.slot));
+        for(const a of rows){
+          if(!a.actor.pose||!a.id||[3,7,8,9,13].includes(a.type))continue;
+          const p=offsetToTile(grid,a.position);
+          view.actors.push({slot:a.slot,type:a.type,position:a.position,screenX:(p.x-camera.x)*8,
+            screenY:(p.y-camera.y)*8,frame:{...a.actor.pose},renderFlags:a.actor.renderFlags??0});
+        }
+      }
+      view.sounds=[];view.fills=[];view.hitNumbers=[];view.hitBars=[];view.statusIcons=[];
+      delete view.commandMenu;delete view.stockMenu;delete view.targetMarkers;
+      return view;
+    });
+    return {stages,frames,compound:callbackInfo,compoundReason};
   }
   get mapActorSweeps(){return structuredClone(this.mapSweeps);}
   mapActorOverlays(){return this.mapDraft?this.worldRuntime!.battleMapOverlays(this.mapDraft):[];}
@@ -1342,6 +1438,9 @@ export class ChnaBattleSession{
   /** @33F74, @341D4..34448 and 34884..348F1.
    * Mixed ordinary survivors preserve defeated HP0 and omit their
    * XP reward. The settlement retains the original protected-enemy mask. */
+  victoryGrowthPlan(plan:OrdinaryVictoryPlan){
+    return planVictoryGrowth(this.originalParty,plan.settlement,this.snapshot.party,plan.party,this.growthCatalog,this.items);
+  }
   victoryPlan():OrdinaryVictoryPlan{
     const settlement=this.result();
     if(settlement.outcome!==2||!settlement.reward)
@@ -1356,7 +1455,40 @@ export class ChnaBattleSession{
    * clean scratch and original paired byte/release order.
    * 589DC all five anchors are the ORC retreat word; separate lead
    * instead uses its post-path slot4 position and direction. */
-  defeatPlan(grid:TileGrid):OrdinaryDefeatPlan{
+  /** Presentation-only copy of the ordinary 47 path and original
+   * party GF samples. 47/25 still owns the real result transaction.
+   * A bounded unsupported GF falls back to the ordinary result
+   * path, never to fabricated movement or a modified outcome. */
+  defeatRetreatPreview(grid:TileGrid){
+    if(this.snapshot.outcome!==1||!this.nativeFrames||!this.mapDraft||this.resultChoreography)
+      throw Error('Original completed ordinary defeat required');
+    const bank=this.nativeFrames,draft=this.mapDraft;
+    let state=this.nativeScanState(structuredClone(bank.actors),{},structuredClone(bank.tint));
+    state.impacts=[];const frames:OriginalBattleVisualFrame[]=[],samples:OriginalRetreatSample[]=[];
+    const poses:{sweep:number;phase:OriginalRetreatSample['phase'];draws:number;actors:{slot:number;id:number;position:number;direction:number;variant:number;type:number;spriteId:number;frameIndex:number}[]}[]=[];
+    const slotBySource=new Map(this.snapshot.party.filter(a=>a.active).map(a=>[a.sourceSlot!,{slot:nativeCombatSlot(a),id:a.entityId}]));
+    const plan=this.defeatPlan(grid,sample=>{
+      const prior=samples.at(-1);
+      const rows=sample.actors.map(a=>{
+        const binding=slotBySource.get(a.sourceSlot);
+        if(!binding||binding.id!==a.entityId)throw Error('Original retreat source slot binding mismatch');
+        const old=prior?.actors.find(p=>p.sourceSlot===a.sourceSlot);
+        return {...binding,position:a.position,direction:a.direction,moving:!!old&&a.moves>old.moves,released:!!old&&old.pathActive&&!a.pathActive};
+      });
+      const q=bank.runtime.projectPartyRetreatPose(state,rows,sample.phase);
+      if(q.kind!=='advanced')throw Error(q.kind==='blocked'?q.reason:'Original retreat GF continuation');
+      state=q.state;
+      const view=this.visualFrame(state,draft);
+      view.hitNumbers=[];view.hitBars=[];view.statusIcons=[];view.rowPhase=bank.rowViewPhase;
+      samples.push(sample);frames.push(view);
+      poses.push({sweep:sample.sweep,phase:sample.phase,draws:q.frames.length,actors:rows.map(row=>{
+        const a=state.actors.find(a=>a.slot===row.slot)!;
+        return {slot:a.slot,id:a.id,position:a.position,direction:a.direction,variant:a.variant,type:a.type,spriteId:a.frame.spriteId,frameIndex:a.frame.frameIndex};
+      })});
+    });
+    return {plan:plan.retreat,samples,frames,poses};
+  }
+  defeatPlan(grid:TileGrid,observe?:(sample:OriginalRetreatSample)=>void):OrdinaryDefeatPlan{
     const settlement=this.result();
     if(settlement.outcome!==1||settlement.reward||settlement.enemyReset.some(e=>e.type3OnVictory))
       throw new Error('Original ordinary defeat result required');
@@ -1365,7 +1497,7 @@ export class ChnaBattleSession{
         sourceSlot:a.sourceSlot!,entityId:a.entityId,entityType:a.entityType,flags:a.flags,
         positionOffset:a.positionOffset,direction:this.encounter.partyDirection}));
     if(geometry.some((a,i)=>a.sourceSlot!==i))throw new Error('Original inverse retreat slots mismatch');
-    const replay=replayOriginalBattleRetreat(grid,geometry,anchor),actors=replay.actors;
+    const replay=replayOriginalBattleRetreat(grid,geometry,anchor,observe),actors=replay.actors;
     const lead=actors.find(a=>a.sourceSlot===4);
     if(!lead||actors.length!==geometry.filter(a=>a.entityType!==3).length)throw new Error('Original retreat party geometry mismatch');
     const positions=Array<number>(5).fill(anchor);positions[4]=lead.target;

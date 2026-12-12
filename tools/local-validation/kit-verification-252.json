@@ -1,0 +1,5688 @@
+{
+  "batch": 252,
+  "baselineBatch": 251,
+  "baselineArchiveSha256": "195cab8931d30a7e93b8dc35c65697683e0f52c9c1246ab773e532854fcd5591",
+  "playerSha256": "a4349d86baa6d5bc4acb781aeedf9867f8552ffc965a5218653e4afa4fe53e5b",
+  "manifestCases": 587,
+  "scope": "Actual 48 isolated experience and adjacent ORC growth stages, checked against existing final postParty, unchanged final cleanup/restore and @@.",
+  "resourceOracle": {
+    "scope": "Actual local EXE instruction contracts and adjacent ORC growth rows checked against the measured natural replay. Static code evidence, not DOS execution.",
+    "contracts": [
+      {
+        "address": "0x341de",
+        "meaning": "Experience eligibility flag 4"
+      },
+      {
+        "address": "0x341ee",
+        "meaning": "Experience eligibility flag 200000"
+      },
+      {
+        "address": "0x341fe",
+        "meaning": "Experience type 3 exclusion"
+      },
+      {
+        "address": "0x3420b",
+        "meaning": "Award experience in first physical-slot pass"
+      },
+      {
+        "address": "0x34225",
+        "meaning": "Restart at slot zero for growth pass"
+      },
+      {
+        "address": "0x3423b",
+        "meaning": "Growth directory lookup"
+      },
+      {
+        "address": "0x34253",
+        "meaning": "Compare next original experience threshold"
+      },
+      {
+        "address": "0x34330",
+        "meaning": "Increment level once"
+      },
+      {
+        "address": "0x34394",
+        "meaning": "Insert growth skill unless item 6"
+      },
+      {
+        "address": "0x343ec",
+        "meaning": "HP maximum increment and restore"
+      },
+      {
+        "address": "0x34409",
+        "meaning": "MP maximum increment and restore"
+      },
+      {
+        "address": "0x34464",
+        "meaning": "Repeat growth lookup for same slot"
+      }
+    ],
+    "verified": [
+      {
+        "slot": 4,
+        "id": 1,
+        "from": 25,
+        "to": 26,
+        "threshold": 1100,
+        "delta": [
+          4,
+          2,
+          2,
+          2,
+          0
+        ]
+      }
+    ]
+  },
+  "browserReports": {
+    "growth": {
+      "scope": "Actual natural browser battle, original bitmap result preview, and original result continuation; no injected outcome. Host preview timing, not DOS pixel parity.",
+      "nativeArt": [
+        {
+          "page": 1,
+          "pages": 2,
+          "panel": {
+            "x": 88,
+            "y": 52,
+            "width": 144,
+            "height": 80
+          },
+          "kind": "reward",
+          "borderTiles": 52,
+          "expectedBorderTiles": 52,
+          "textGlyphs": 18,
+          "digitSprites": 5,
+          "partial": [],
+          "rgbaSha256": "00d92f599f31d7a61ce8f387635d21b2f66ba7b5a89296dc471f738fcf9b307d"
+        },
+        {
+          "page": 2,
+          "pages": 2,
+          "slot": 4,
+          "id": 1,
+          "from": 25,
+          "to": 26,
+          "stats": [
+            {
+              "before": 126,
+              "after": 130
+            },
+            {
+              "before": 70,
+              "after": 72
+            },
+            {
+              "before": 58,
+              "after": 60
+            },
+            {
+              "before": 39,
+              "after": 41
+            },
+            {
+              "before": 27,
+              "after": 27
+            }
+          ],
+          "panel": {
+            "x": 88,
+            "y": 28,
+            "width": 144,
+            "height": 144
+          },
+          "kind": "growth",
+          "borderTiles": 68,
+          "expectedBorderTiles": 68,
+          "textGlyphs": 33,
+          "digitSprites": 32,
+          "partial": [],
+          "rgbaSha256": "30065240ee672862f10134a0f80c4d708226502a65403e98cfd6c7ec5f49a6f5"
+        }
+      ],
+      "resultPlayback": {
+        "mode": "complete",
+        "final": {
+          "phase": "done",
+          "base": 241,
+          "award": 0,
+          "pages": 2,
+          "page": 1,
+          "remaining": 0,
+          "counted": 0,
+          "growthMusic": [
+            48,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "growthMusicPages": [
+            1
+          ]
+        },
+        "labels": [
+          "战果等待 · 1 / 2",
+          "升级演出 · 2 / 2"
+        ],
+        "noCreativeSample": true,
+        "unchanged": false,
+        "committedStateUnchanged": true,
+        "musicTrace": [
+          {
+            "kind": "configure",
+            "at": 34.25233560090703,
+            "id": 48,
+            "words": [
+              48,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "kind": "start",
+            "at": 34.25233560090703,
+            "id": 48
+          },
+          {
+            "kind": "configure",
+            "at": 34.792199546485264,
+            "id": 96,
+            "words": [
+              96,
+              0,
+              0,
+              0,
+              0,
+              4095,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "kind": "start",
+            "at": 34.792199546485264,
+            "id": 96
+          }
+        ],
+        "restoredPlaylist": [
+          {
+            "id": 96,
+            "repeats": 4095
+          }
+        ],
+        "notesScheduled": 33,
+        "draftPartyBefore": {
+          "count": 2,
+          "slots": [
+            {
+              "id": 600,
+              "hp": 154,
+              "maxHp": 154,
+              "mp": 50,
+              "maxMp": 50,
+              "equipment": [
+                6,
+                6,
+                6,
+                6,
+                0
+              ],
+              "skills": [
+                295,
+                0,
+                0,
+                0
+              ],
+              "level": 30,
+              "experience": 1500,
+              "base": [
+                78,
+                49,
+                24
+              ],
+              "calculated": [
+                78,
+                49,
+                24
+              ],
+              "actionId": 1,
+              "effectMask": 0,
+              "field6D871": 374,
+              "field6D8AD": 8
+            },
+            {
+              "id": 547,
+              "hp": 107,
+              "maxHp": 107,
+              "mp": 40,
+              "maxMp": 40,
+              "equipment": [
+                6,
+                6,
+                6,
+                6,
+                0
+              ],
+              "skills": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "level": 21,
+              "experience": 570,
+              "base": [
+                54,
+                28,
+                23
+              ],
+              "calculated": [
+                54,
+                28,
+                23
+              ],
+              "actionId": 1,
+              "effectMask": 0,
+              "field6D871": 378,
+              "field6D8AD": 2
+            },
+            {
+              "id": 1,
+              "hp": 126,
+              "maxHp": 126,
+              "mp": 70,
+              "maxMp": 70,
+              "equipment": [
+                175,
+                218,
+                157,
+                6,
+                0
+              ],
+              "skills": [
+                9,
+                10,
+                15,
+                12,
+                14,
+                17,
+                159,
+                20,
+                16,
+                135,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "level": 25,
+              "experience": 1091,
+              "base": [
+                58,
+                39,
+                27
+              ],
+              "calculated": [
+                66,
+                40,
+                30
+              ],
+              "actionId": 20,
+              "effectMask": 0,
+              "field6D871": 200,
+              "field6D8AD": 1
+            },
+            {
+              "id": 1,
+              "hp": 126,
+              "maxHp": 126,
+              "mp": 70,
+              "maxMp": 70,
+              "equipment": [
+                175,
+                218,
+                157,
+                6,
+                0
+              ],
+              "skills": [
+                9,
+                10,
+                15,
+                12,
+                14,
+                17,
+                159,
+                20,
+                16,
+                135,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "level": 25,
+              "experience": 1091,
+              "base": [
+                58,
+                39,
+                27
+              ],
+              "calculated": [
+                66,
+                40,
+                30
+              ],
+              "actionId": 20,
+              "effectMask": 0,
+              "field6D871": 200,
+              "field6D8AD": 1
+            },
+            {
+              "id": 1,
+              "hp": 126,
+              "maxHp": 126,
+              "mp": 70,
+              "maxMp": 70,
+              "equipment": [
+                175,
+                218,
+                157,
+                6,
+                0
+              ],
+              "skills": [
+                9,
+                10,
+                15,
+                12,
+                14,
+                17,
+                159,
+                20,
+                16,
+                135,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "level": 25,
+              "experience": 1097,
+              "base": [
+                58,
+                39,
+                27
+              ],
+              "calculated": [
+                66,
+                40,
+                30
+              ],
+              "actionId": 20,
+              "effectMask": 0,
+              "field6D871": 200,
+              "field6D8AD": 1
+            }
+          ],
+          "creativePoints": 241,
+          "followers": [
+            {
+              "id": 600,
+              "animation": 634,
+              "behavior": 253,
+              "conversation": 0,
+              "contactWord": 0,
+              "delayWord": 0
+            },
+            {
+              "id": 547,
+              "animation": 384,
+              "behavior": 254,
+              "conversation": 0,
+              "contactWord": 0,
+              "delayWord": 0
+            }
+          ],
+          "dormantLoad": [
+            {
+              "conversation": 0,
+              "contactWord": 0
+            },
+            {
+              "conversation": 0,
+              "contactWord": 0
+            },
+            {
+              "conversation": 0,
+              "contactWord": 0
+            },
+            {
+              "conversation": 0,
+              "contactWord": 0
+            },
+            {
+              "conversation": 0,
+              "contactWord": 0
+            }
+          ],
+          "recruitmentOverrides": {
+            "10": {
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0
+              ]
+            },
+            "11": {
+              "level": 18,
+              "experience": 431,
+              "skills": [
+                113,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "26": {
+              "level": 20,
+              "experience": 531,
+              "skills": [
+                108,
+                109,
+                110,
+                0,
+                0
+              ]
+            },
+            "29": {
+              "level": 19,
+              "experience": 474,
+              "skills": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "358": {
+              "level": 21,
+              "experience": 614,
+              "skills": [
+                115,
+                116,
+                117,
+                0,
+                0
+              ]
+            },
+            "394": {
+              "level": 22,
+              "experience": 637,
+              "skills": [
+                182,
+                183,
+                0,
+                0
+              ]
+            },
+            "395": {
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0
+              ]
+            },
+            "397": {
+              "level": 19,
+              "experience": 460,
+              "skills": [
+                114,
+                0
+              ]
+            },
+            "435": {
+              "level": 16,
+              "experience": 344,
+              "skills": [
+                11,
+                8,
+                13,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "471": {
+              "level": 19,
+              "experience": 443,
+              "skills": [
+                134,
+                0,
+                0,
+                0
+              ]
+            },
+            "481": {
+              "level": 23,
+              "experience": 601,
+              "skills": [
+                188,
+                0,
+                0
+              ]
+            },
+            "482": {
+              "level": 21,
+              "experience": 550,
+              "skills": [
+                118,
+                119,
+                0,
+                0,
+                0
+              ]
+            },
+            "483": {
+              "level": 22,
+              "experience": 713,
+              "skills": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "542": {
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                143,
+                0
+              ]
+            },
+            "543": {
+              "level": 25,
+              "experience": 741,
+              "skills": [
+                197,
+                199,
+                202,
+                0,
+                0,
+                0
+              ]
+            },
+            "544": {
+              "level": 6,
+              "experience": 53,
+              "skills": [
+                128,
+                0,
+                0
+              ]
+            },
+            "551": {
+              "level": 16,
+              "experience": 365,
+              "skills": [
+                1,
+                107,
+                209,
+                0,
+                0
+              ]
+            },
+            "552": {
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0
+              ]
+            },
+            "553": {
+              "level": 12,
+              "experience": 236,
+              "skills": [
+                4,
+                0,
+                0
+              ]
+            },
+            "558": {
+              "level": 10,
+              "experience": 164,
+              "skills": [
+                22,
+                23,
+                0
+              ]
+            },
+            "559": {
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0
+              ]
+            },
+            "560": {
+              "level": 9,
+              "experience": 135,
+              "skills": [
+                130,
+                104,
+                0
+              ]
+            },
+            "562": {
+              "level": 13,
+              "experience": 293,
+              "skills": [
+                148,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "563": {
+              "level": 12,
+              "experience": 230,
+              "skills": [
+                129,
+                131,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "566": {
+              "level": 24,
+              "experience": 801,
+              "skills": [
+                185,
+                0,
+                0,
+                0
+              ]
+            },
+            "652": {
+              "level": 10,
+              "experience": 160,
+              "skills": [
+                146,
+                144,
+                0,
+                0
+              ]
+            },
+            "714": {
+              "level": 22,
+              "experience": 633,
+              "skills": [
+                193,
+                194,
+                0,
+                0
+              ]
+            },
+            "1593": {
+              "level": 18,
+              "experience": 408,
+              "skills": [
+                112,
+                0,
+                0,
+                0
+              ]
+            },
+            "1651": {
+              "level": 20,
+              "experience": 514,
+              "skills": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "7109": {
+              "level": 22,
+              "experience": 560,
+              "skills": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "draftPartyAfter": {
+          "count": 2,
+          "slots": [
+            {
+              "id": 600,
+              "hp": 154,
+              "maxHp": 154,
+              "mp": 50,
+              "maxMp": 50,
+              "equipment": [
+                6,
+                6,
+                6,
+                6,
+                0
+              ],
+              "skills": [
+                295,
+                0,
+                0,
+                0
+              ],
+              "level": 30,
+              "experience": 1514,
+              "base": [
+                78,
+                49,
+                24
+              ],
+              "calculated": [
+                78,
+                49,
+                24
+              ],
+              "actionId": 1,
+              "effectMask": 0,
+              "field6D871": 374,
+              "field6D8AD": 8
+            },
+            {
+              "id": 547,
+              "hp": 75,
+              "maxHp": 107,
+              "mp": 40,
+              "maxMp": 40,
+              "equipment": [
+                6,
+                6,
+                6,
+                6,
+                0
+              ],
+              "skills": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "level": 21,
+              "experience": 584,
+              "base": [
+                54,
+                28,
+                23
+              ],
+              "calculated": [
+                54,
+                28,
+                23
+              ],
+              "actionId": 1,
+              "effectMask": 0,
+              "field6D871": 378,
+              "field6D8AD": 2
+            },
+            {
+              "id": 1,
+              "hp": 126,
+              "maxHp": 126,
+              "mp": 70,
+              "maxMp": 70,
+              "equipment": [
+                175,
+                218,
+                157,
+                6,
+                0
+              ],
+              "skills": [
+                9,
+                10,
+                15,
+                12,
+                14,
+                17,
+                159,
+                20,
+                16,
+                135,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "level": 25,
+              "experience": 1091,
+              "base": [
+                58,
+                39,
+                27
+              ],
+              "calculated": [
+                66,
+                40,
+                30
+              ],
+              "actionId": 20,
+              "effectMask": 0,
+              "field6D871": 200,
+              "field6D8AD": 1
+            },
+            {
+              "id": 1,
+              "hp": 126,
+              "maxHp": 126,
+              "mp": 70,
+              "maxMp": 70,
+              "equipment": [
+                175,
+                218,
+                157,
+                6,
+                0
+              ],
+              "skills": [
+                9,
+                10,
+                15,
+                12,
+                14,
+                17,
+                159,
+                20,
+                16,
+                135,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "level": 25,
+              "experience": 1091,
+              "base": [
+                58,
+                39,
+                27
+              ],
+              "calculated": [
+                66,
+                40,
+                30
+              ],
+              "actionId": 20,
+              "effectMask": 0,
+              "field6D871": 200,
+              "field6D8AD": 1
+            },
+            {
+              "id": 1,
+              "hp": 130,
+              "maxHp": 130,
+              "mp": 72,
+              "maxMp": 72,
+              "equipment": [
+                175,
+                218,
+                157,
+                6,
+                0
+              ],
+              "skills": [
+                9,
+                10,
+                15,
+                12,
+                14,
+                17,
+                159,
+                20,
+                16,
+                135,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "level": 26,
+              "experience": 1111,
+              "base": [
+                60,
+                41,
+                27
+              ],
+              "calculated": [
+                66,
+                40,
+                30
+              ],
+              "actionId": 20,
+              "effectMask": 0,
+              "field6D871": 200,
+              "field6D8AD": 1
+            }
+          ],
+          "creativePoints": 241,
+          "followers": [
+            {
+              "id": 600,
+              "animation": 634,
+              "behavior": 253,
+              "conversation": 0,
+              "contactWord": 0,
+              "delayWord": 0
+            },
+            {
+              "id": 547,
+              "animation": 384,
+              "behavior": 254,
+              "conversation": 0,
+              "contactWord": 0,
+              "delayWord": 0
+            }
+          ],
+          "dormantLoad": [
+            {
+              "conversation": 0,
+              "contactWord": 0
+            },
+            {
+              "conversation": 0,
+              "contactWord": 0
+            },
+            {
+              "conversation": 0,
+              "contactWord": 0
+            },
+            {
+              "conversation": 0,
+              "contactWord": 0
+            },
+            {
+              "conversation": 0,
+              "contactWord": 0
+            }
+          ],
+          "recruitmentOverrides": {
+            "10": {
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0
+              ]
+            },
+            "11": {
+              "level": 18,
+              "experience": 431,
+              "skills": [
+                113,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "26": {
+              "level": 20,
+              "experience": 531,
+              "skills": [
+                108,
+                109,
+                110,
+                0,
+                0
+              ]
+            },
+            "29": {
+              "level": 19,
+              "experience": 474,
+              "skills": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "358": {
+              "level": 21,
+              "experience": 614,
+              "skills": [
+                115,
+                116,
+                117,
+                0,
+                0
+              ]
+            },
+            "394": {
+              "level": 22,
+              "experience": 637,
+              "skills": [
+                182,
+                183,
+                0,
+                0
+              ]
+            },
+            "395": {
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0
+              ]
+            },
+            "397": {
+              "level": 19,
+              "experience": 460,
+              "skills": [
+                114,
+                0
+              ]
+            },
+            "435": {
+              "level": 16,
+              "experience": 344,
+              "skills": [
+                11,
+                8,
+                13,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "471": {
+              "level": 19,
+              "experience": 443,
+              "skills": [
+                134,
+                0,
+                0,
+                0
+              ]
+            },
+            "481": {
+              "level": 23,
+              "experience": 601,
+              "skills": [
+                188,
+                0,
+                0
+              ]
+            },
+            "482": {
+              "level": 21,
+              "experience": 550,
+              "skills": [
+                118,
+                119,
+                0,
+                0,
+                0
+              ]
+            },
+            "483": {
+              "level": 22,
+              "experience": 713,
+              "skills": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "542": {
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                143,
+                0
+              ]
+            },
+            "543": {
+              "level": 25,
+              "experience": 741,
+              "skills": [
+                197,
+                199,
+                202,
+                0,
+                0,
+                0
+              ]
+            },
+            "544": {
+              "level": 6,
+              "experience": 53,
+              "skills": [
+                128,
+                0,
+                0
+              ]
+            },
+            "551": {
+              "level": 16,
+              "experience": 365,
+              "skills": [
+                1,
+                107,
+                209,
+                0,
+                0
+              ]
+            },
+            "552": {
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0
+              ]
+            },
+            "553": {
+              "level": 12,
+              "experience": 236,
+              "skills": [
+                4,
+                0,
+                0
+              ]
+            },
+            "558": {
+              "level": 10,
+              "experience": 164,
+              "skills": [
+                22,
+                23,
+                0
+              ]
+            },
+            "559": {
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0
+              ]
+            },
+            "560": {
+              "level": 9,
+              "experience": 135,
+              "skills": [
+                130,
+                104,
+                0
+              ]
+            },
+            "562": {
+              "level": 13,
+              "experience": 293,
+              "skills": [
+                148,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "563": {
+              "level": 12,
+              "experience": 230,
+              "skills": [
+                129,
+                131,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "566": {
+              "level": 24,
+              "experience": 801,
+              "skills": [
+                185,
+                0,
+                0,
+                0
+              ]
+            },
+            "652": {
+              "level": 10,
+              "experience": 160,
+              "skills": [
+                146,
+                144,
+                0,
+                0
+              ]
+            },
+            "714": {
+              "level": 22,
+              "experience": 633,
+              "skills": [
+                193,
+                194,
+                0,
+                0
+              ]
+            },
+            "1593": {
+              "level": 18,
+              "experience": 408,
+              "skills": [
+                112,
+                0,
+                0,
+                0
+              ]
+            },
+            "1651": {
+              "level": 20,
+              "experience": 514,
+              "skills": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "7109": {
+              "level": 22,
+              "experience": 560,
+              "skills": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "finalBoundary": {
+          "opcode": 72,
+          "progress": {
+            "money": 3863,
+            "base": 241,
+            "award": 0,
+            "counted": 0
+          },
+          "growth": {
+            "experienceApplied": true,
+            "applied": 1,
+            "total": 1,
+            "steps": [
+              {
+                "slot": 4,
+                "id": 1,
+                "from": 25,
+                "to": 26
+              }
+            ],
+            "complete": true
+          },
+          "committedMoney": 3793,
+          "committedCreative": 241,
+          "draftMoney": 3863,
+          "draftCreative": 241,
+          "reward": {
+            "money": 70,
+            "totalExperience": 44,
+            "experiencePerSurvivor": 14,
+            "creativePoints": 0,
+            "survivors": 3
+          }
+        },
+        "preparedBoundary": {
+          "opcode": 72,
+          "progress": {
+            "money": 3863,
+            "base": 241,
+            "award": 0,
+            "counted": 0
+          },
+          "growth": {
+            "experienceApplied": false,
+            "applied": 0,
+            "total": 1,
+            "steps": [
+              {
+                "slot": 4,
+                "id": 1,
+                "from": 25,
+                "to": 26
+              }
+            ],
+            "complete": false
+          },
+          "committedMoney": 3793,
+          "committedCreative": 241,
+          "draftMoney": 3863,
+          "draftCreative": 241,
+          "reward": {
+            "money": 70,
+            "totalExperience": 44,
+            "experiencePerSurvivor": 14,
+            "creativePoints": 0,
+            "survivors": 3
+          }
+        },
+        "preparedTrace": [
+          {
+            "chapter": 14,
+            "offset": 18118,
+            "opcode": 31,
+            "detail": "Battle 60 · outcome script 0x493a (suspended)"
+          },
+          {
+            "chapter": 14,
+            "offset": 18124,
+            "opcode": 31,
+            "detail": "Shared original outcome 2"
+          },
+          {
+            "chapter": 14,
+            "offset": 18124,
+            "opcode": 70,
+            "detail": "Original shared victory reward preparation"
+          },
+          {
+            "chapter": 14,
+            "offset": 18126,
+            "opcode": 72,
+            "detail": "Original shared victory reward and bounded restoration"
+          }
+        ],
+        "preparedVictorySound": [
+          {
+            "kind": "play",
+            "at": 33.58185941043084,
+            "channel": 3,
+            "id": 221,
+            "loops": 1,
+            "rate": 8,
+            "until": 34.107680272108844
+          }
+        ]
+      },
+      "victorySampleTrace": [
+        {
+          "kind": "play",
+          "at": 33.58185941043084,
+          "channel": 3,
+          "id": 221,
+          "loops": 1,
+          "rate": 8,
+          "until": 34.107680272108844
+        }
+      ],
+      "musicTrace": [
+        {
+          "kind": "configure",
+          "at": 4.03156462585034,
+          "id": 2,
+          "words": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            4095,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "start",
+          "at": 4.03156462585034,
+          "id": 2
+        },
+        {
+          "kind": "release",
+          "at": 8.811972789115647
+        },
+        {
+          "kind": "configure",
+          "at": 10.60281179138322,
+          "id": 98,
+          "words": [
+            98,
+            0,
+            0,
+            0,
+            0,
+            4095,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "configure",
+          "at": 14.431201814058957,
+          "id": 96,
+          "words": [
+            96,
+            0,
+            0,
+            0,
+            0,
+            4095,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "start",
+          "at": 14.460226757369615,
+          "id": 96
+        },
+        {
+          "kind": "configure",
+          "at": 34.25233560090703,
+          "id": 48,
+          "words": [
+            48,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "start",
+          "at": 34.25233560090703,
+          "id": 48
+        },
+        {
+          "kind": "configure",
+          "at": 34.792199546485264,
+          "id": 96,
+          "words": [
+            96,
+            0,
+            0,
+            0,
+            0,
+            4095,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "start",
+          "at": 34.792199546485264,
+          "id": 96
+        },
+        {
+          "kind": "configure",
+          "at": 35.131791383219955,
+          "id": 2,
+          "words": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            4095,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "start",
+          "at": 35.131791383219955,
+          "id": 2
+        }
+      ],
+      "build": 252,
+      "stage": "growth",
+      "encounter": 60,
+      "routeInputs": 381,
+      "turns": [
+        {
+          "owner": "P2",
+          "kind": "item",
+          "id": 277,
+          "point": {
+            "target": "E0",
+            "x": 74,
+            "y": 66
+          }
+        },
+        {
+          "owner": "P0",
+          "kind": "item",
+          "id": 277,
+          "point": {
+            "target": "E0",
+            "x": 74,
+            "y": 66
+          }
+        },
+        {
+          "owner": "P1",
+          "kind": "item",
+          "id": 277,
+          "point": {
+            "target": "E1",
+            "x": 68,
+            "y": 87
+          }
+        },
+        {
+          "owner": "P2",
+          "kind": "item",
+          "id": 277,
+          "point": {
+            "target": "E1",
+            "x": 68,
+            "y": 87
+          }
+        }
+      ],
+      "summary": {
+        "outcome": 2,
+        "actions": 5,
+        "reward": {
+          "money": 70,
+          "totalExperience": 44,
+          "experiencePerSurvivor": 14,
+          "creativePoints": 0,
+          "survivors": 3
+        },
+        "growth": [
+          {
+            "id": 1,
+            "slot": 4,
+            "from": 25,
+            "to": 26
+          }
+        ],
+        "growthDetails": [
+          {
+            "id": 1,
+            "slot": 4,
+            "from": 25,
+            "to": 26,
+            "experienceBefore": 1097,
+            "experienceAfter": 1111,
+            "hpBefore": 126,
+            "maxHpBefore": 126,
+            "hpAfter": 130,
+            "maxHpAfter": 130,
+            "mpBefore": 70,
+            "maxMpBefore": 70,
+            "mpAfter": 72,
+            "maxMpAfter": 72,
+            "attackIncrease": 2,
+            "defenseIncrease": 2,
+            "rateIncrease": 0,
+            "learned": []
+          }
+        ],
+        "participants": [
+          {
+            "id": 1,
+            "slot": 4,
+            "eligible": true,
+            "hp": 126,
+            "maxHp": 126
+          },
+          {
+            "id": 600,
+            "slot": 0,
+            "eligible": true,
+            "hp": 154,
+            "maxHp": 154
+          },
+          {
+            "id": 547,
+            "slot": 1,
+            "eligible": true,
+            "hp": 75,
+            "maxHp": 107
+          }
+        ]
+      },
+      "continuationConfirmations": 5,
+      "finalScene": 519,
+      "moneyBefore": 3793,
+      "moneyAfter": 3863,
+      "creativeBefore": 241,
+      "creativeAfter": 241,
+      "retainedParty": [
+        {
+          "slot": 4,
+          "id": 1,
+          "level": 26,
+          "experience": 1111,
+          "hp": 130
+        },
+        {
+          "slot": 0,
+          "id": 600,
+          "level": 30,
+          "experience": 1514,
+          "hp": 154
+        },
+        {
+          "slot": 1,
+          "id": 547,
+          "level": 21,
+          "experience": 584,
+          "hp": 75
+        }
+      ],
+      "legacyPreviewToggle": true,
+      "narrowViewport": true,
+      "checkpointExact": true,
+      "checkpointSha256": "454af754e13e93db732d42e697e7186a9998262c770286319e3b4bcbd933dcaa",
+      "pageErrors": [],
+      "networkRequests": []
+    },
+    "count": {
+      "scope": "Actual natural ORC55; read-only original creative-point playback and one original continuation. Host cadence, not DOS timer parity.",
+      "resultPlayback": {
+        "mode": "complete",
+        "points": [
+          557,
+          558,
+          559,
+          560,
+          561,
+          562,
+          563,
+          564,
+          565,
+          566,
+          567
+        ],
+        "labels": [
+          "战果等待 · 1 / 1",
+          "创意点 557 / 567 · 1 / 1",
+          "创意点 558 / 567 · 1 / 1",
+          "创意点 559 / 567 · 1 / 1",
+          "创意点 560 / 567 · 1 / 1",
+          "创意点 561 / 567 · 1 / 1",
+          "创意点 562 / 567 · 1 / 1",
+          "创意点 563 / 567 · 1 / 1",
+          "创意点 564 / 567 · 1 / 1",
+          "创意点 565 / 567 · 1 / 1",
+          "创意点 566 / 567 · 1 / 1",
+          "创意点 567 / 567 · 1 / 1"
+        ],
+        "final": {
+          "phase": "done",
+          "base": 557,
+          "award": 10,
+          "pages": 1,
+          "page": 0,
+          "remaining": 0,
+          "counted": 10,
+          "sound": {
+            "id": 247,
+            "loops": 2
+          },
+          "growthMusicPages": []
+        },
+        "trace": [
+          {
+            "kind": "play",
+            "at": 73.80172335600908,
+            "channel": 5,
+            "id": 247,
+            "loops": 2,
+            "rate": 1,
+            "until": 75.13354195011338
+          },
+          {
+            "kind": "release-request",
+            "at": 74.40253968253968,
+            "id": 247
+          },
+          {
+            "kind": "stop",
+            "at": 74.40253968253968,
+            "channel": 5,
+            "id": 247,
+            "reason": "explicit-id"
+          }
+        ],
+        "unchanged": false,
+        "committedStateUnchanged": true,
+        "pauseVerified": true,
+        "draftPartyBefore": {
+          "count": 3,
+          "slots": [
+            {
+              "id": 566,
+              "hp": 110,
+              "maxHp": 110,
+              "mp": 36,
+              "maxMp": 36,
+              "equipment": [
+                6,
+                6,
+                6,
+                6,
+                0
+              ],
+              "skills": [
+                185,
+                0,
+                0,
+                0
+              ],
+              "level": 24,
+              "experience": 793,
+              "base": [
+                70,
+                46,
+                23
+              ],
+              "calculated": [
+                70,
+                46,
+                23
+              ],
+              "actionId": 1,
+              "effectMask": 0,
+              "field6D871": 382,
+              "field6D8AD": 8
+            },
+            {
+              "id": 394,
+              "hp": 115,
+              "maxHp": 115,
+              "mp": 34,
+              "maxMp": 34,
+              "equipment": [
+                6,
+                6,
+                6,
+                6,
+                0
+              ],
+              "skills": [
+                182,
+                183,
+                0,
+                0
+              ],
+              "level": 22,
+              "experience": 629,
+              "base": [
+                63,
+                42,
+                20
+              ],
+              "calculated": [
+                63,
+                42,
+                20
+              ],
+              "actionId": 1,
+              "effectMask": 0,
+              "field6D871": 384,
+              "field6D8AD": 8
+            },
+            {
+              "id": 397,
+              "hp": 107,
+              "maxHp": 107,
+              "mp": 20,
+              "maxMp": 20,
+              "equipment": [
+                6,
+                6,
+                6,
+                6,
+                0
+              ],
+              "skills": [
+                114,
+                0
+              ],
+              "level": 19,
+              "experience": 452,
+              "base": [
+                23,
+                42,
+                17
+              ],
+              "calculated": [
+                23,
+                42,
+                17
+              ],
+              "actionId": 1,
+              "effectMask": 0,
+              "field6D871": 356,
+              "field6D8AD": 8
+            },
+            {
+              "id": 1,
+              "hp": 126,
+              "maxHp": 126,
+              "mp": 70,
+              "maxMp": 70,
+              "equipment": [
+                155,
+                218,
+                6,
+                6,
+                0
+              ],
+              "skills": [
+                9,
+                10,
+                15,
+                12,
+                14,
+                17,
+                159,
+                20,
+                16,
+                135,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "level": 25,
+              "experience": 1025,
+              "base": [
+                58,
+                39,
+                27
+              ],
+              "calculated": [
+                61,
+                42,
+                27
+              ],
+              "actionId": 13,
+              "effectMask": 0,
+              "field6D871": 200,
+              "field6D8AD": 1
+            },
+            {
+              "id": 1,
+              "hp": 126,
+              "maxHp": 126,
+              "mp": 70,
+              "maxMp": 70,
+              "equipment": [
+                155,
+                218,
+                6,
+                6,
+                0
+              ],
+              "skills": [
+                9,
+                10,
+                15,
+                12,
+                14,
+                17,
+                159,
+                20,
+                16,
+                135,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "level": 25,
+              "experience": 1025,
+              "base": [
+                58,
+                39,
+                27
+              ],
+              "calculated": [
+                61,
+                42,
+                27
+              ],
+              "actionId": 13,
+              "effectMask": 0,
+              "field6D871": 200,
+              "field6D8AD": 1
+            }
+          ],
+          "creativePoints": 557,
+          "followers": [
+            {
+              "id": 566,
+              "animation": 1034,
+              "behavior": 445,
+              "conversation": 0,
+              "contactWord": 0,
+              "delayWord": 771
+            },
+            {
+              "id": 394,
+              "animation": 599,
+              "behavior": 445,
+              "conversation": 0,
+              "contactWord": 0,
+              "delayWord": 0
+            },
+            {
+              "id": 397,
+              "animation": 608,
+              "behavior": 237,
+              "conversation": 0,
+              "contactWord": 0,
+              "delayWord": 0
+            }
+          ],
+          "dormantLoad": [
+            {
+              "conversation": 0,
+              "contactWord": 0
+            },
+            {
+              "conversation": 0,
+              "contactWord": 0
+            },
+            {
+              "conversation": 0,
+              "contactWord": 0
+            },
+            {
+              "conversation": 0,
+              "contactWord": 0
+            },
+            {
+              "conversation": 0,
+              "contactWord": 0
+            }
+          ],
+          "recruitmentOverrides": {
+            "10": {
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0
+              ]
+            },
+            "11": {
+              "level": 18,
+              "experience": 431,
+              "skills": [
+                113,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "26": {
+              "level": 20,
+              "experience": 531,
+              "skills": [
+                108,
+                109,
+                110,
+                0,
+                0
+              ]
+            },
+            "29": {
+              "level": 19,
+              "experience": 474,
+              "skills": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "358": {
+              "level": 21,
+              "experience": 614,
+              "skills": [
+                115,
+                116,
+                117,
+                0,
+                0
+              ]
+            },
+            "394": {
+              "level": 22,
+              "experience": 629,
+              "skills": [
+                182,
+                183,
+                0,
+                0
+              ]
+            },
+            "395": {
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0
+              ]
+            },
+            "397": {
+              "level": 19,
+              "experience": 452,
+              "skills": [
+                114,
+                0
+              ]
+            },
+            "435": {
+              "level": 15,
+              "experience": 314,
+              "skills": [
+                11,
+                8,
+                13,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "471": {
+              "level": 19,
+              "experience": 443,
+              "skills": [
+                134,
+                0,
+                0,
+                0
+              ]
+            },
+            "481": {
+              "level": 23,
+              "experience": 601,
+              "skills": [
+                188,
+                0,
+                0
+              ]
+            },
+            "482": {
+              "level": 21,
+              "experience": 550,
+              "skills": [
+                118,
+                119,
+                0,
+                0,
+                0
+              ]
+            },
+            "483": {
+              "level": 22,
+              "experience": 713,
+              "skills": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "542": {
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                143,
+                0
+              ]
+            },
+            "543": {
+              "level": 25,
+              "experience": 741,
+              "skills": [
+                197,
+                199,
+                202,
+                0,
+                0,
+                0
+              ]
+            },
+            "544": {
+              "level": 6,
+              "experience": 53,
+              "skills": [
+                128,
+                0,
+                0
+              ]
+            },
+            "551": {
+              "level": 16,
+              "experience": 365,
+              "skills": [
+                1,
+                107,
+                209,
+                0,
+                0
+              ]
+            },
+            "552": {
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0
+              ]
+            },
+            "553": {
+              "level": 12,
+              "experience": 236,
+              "skills": [
+                4,
+                0,
+                0
+              ]
+            },
+            "558": {
+              "level": 10,
+              "experience": 164,
+              "skills": [
+                22,
+                23,
+                0
+              ]
+            },
+            "559": {
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0
+              ]
+            },
+            "560": {
+              "level": 9,
+              "experience": 135,
+              "skills": [
+                130,
+                104,
+                0
+              ]
+            },
+            "562": {
+              "level": 13,
+              "experience": 293,
+              "skills": [
+                148,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "563": {
+              "level": 11,
+              "experience": 198,
+              "skills": [
+                129,
+                131,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "566": {
+              "level": 24,
+              "experience": 793,
+              "skills": [
+                185,
+                0,
+                0,
+                0
+              ]
+            },
+            "652": {
+              "level": 10,
+              "experience": 160,
+              "skills": [
+                146,
+                144,
+                0,
+                0
+              ]
+            },
+            "714": {
+              "level": 22,
+              "experience": 633,
+              "skills": [
+                193,
+                194,
+                0,
+                0
+              ]
+            },
+            "1593": {
+              "level": 18,
+              "experience": 408,
+              "skills": [
+                112,
+                0,
+                0,
+                0
+              ]
+            },
+            "1651": {
+              "level": 20,
+              "experience": 514,
+              "skills": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "7109": {
+              "level": 22,
+              "experience": 560,
+              "skills": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "draftPartyAfter": {
+          "count": 3,
+          "slots": [
+            {
+              "id": 566,
+              "hp": 110,
+              "maxHp": 110,
+              "mp": 26,
+              "maxMp": 36,
+              "equipment": [
+                6,
+                6,
+                6,
+                6,
+                0
+              ],
+              "skills": [
+                185,
+                0,
+                0,
+                0
+              ],
+              "level": 24,
+              "experience": 801,
+              "base": [
+                70,
+                46,
+                23
+              ],
+              "calculated": [
+                70,
+                46,
+                23
+              ],
+              "actionId": 1,
+              "effectMask": 0,
+              "field6D871": 382,
+              "field6D8AD": 8
+            },
+            {
+              "id": 394,
+              "hp": 112,
+              "maxHp": 115,
+              "mp": 34,
+              "maxMp": 34,
+              "equipment": [
+                6,
+                6,
+                6,
+                6,
+                0
+              ],
+              "skills": [
+                182,
+                183,
+                0,
+                0
+              ],
+              "level": 22,
+              "experience": 637,
+              "base": [
+                63,
+                42,
+                20
+              ],
+              "calculated": [
+                63,
+                42,
+                20
+              ],
+              "actionId": 1,
+              "effectMask": 0,
+              "field6D871": 384,
+              "field6D8AD": 8
+            },
+            {
+              "id": 397,
+              "hp": 72,
+              "maxHp": 107,
+              "mp": 20,
+              "maxMp": 20,
+              "equipment": [
+                6,
+                6,
+                6,
+                6,
+                0
+              ],
+              "skills": [
+                114,
+                0
+              ],
+              "level": 19,
+              "experience": 460,
+              "base": [
+                23,
+                42,
+                17
+              ],
+              "calculated": [
+                23,
+                42,
+                17
+              ],
+              "actionId": 1,
+              "effectMask": 0,
+              "field6D871": 356,
+              "field6D8AD": 8
+            },
+            {
+              "id": 1,
+              "hp": 126,
+              "maxHp": 126,
+              "mp": 70,
+              "maxMp": 70,
+              "equipment": [
+                155,
+                218,
+                6,
+                6,
+                0
+              ],
+              "skills": [
+                9,
+                10,
+                15,
+                12,
+                14,
+                17,
+                159,
+                20,
+                16,
+                135,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "level": 25,
+              "experience": 1025,
+              "base": [
+                58,
+                39,
+                27
+              ],
+              "calculated": [
+                61,
+                42,
+                27
+              ],
+              "actionId": 13,
+              "effectMask": 0,
+              "field6D871": 200,
+              "field6D8AD": 1
+            },
+            {
+              "id": 1,
+              "hp": 120,
+              "maxHp": 126,
+              "mp": 10,
+              "maxMp": 70,
+              "equipment": [
+                155,
+                218,
+                6,
+                6,
+                0
+              ],
+              "skills": [
+                9,
+                10,
+                15,
+                12,
+                14,
+                17,
+                159,
+                20,
+                16,
+                135,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "level": 25,
+              "experience": 1033,
+              "base": [
+                58,
+                39,
+                27
+              ],
+              "calculated": [
+                61,
+                42,
+                27
+              ],
+              "actionId": 13,
+              "effectMask": 0,
+              "field6D871": 200,
+              "field6D8AD": 1
+            }
+          ],
+          "creativePoints": 567,
+          "followers": [
+            {
+              "id": 566,
+              "animation": 1034,
+              "behavior": 445,
+              "conversation": 0,
+              "contactWord": 0,
+              "delayWord": 771
+            },
+            {
+              "id": 394,
+              "animation": 599,
+              "behavior": 445,
+              "conversation": 0,
+              "contactWord": 0,
+              "delayWord": 0
+            },
+            {
+              "id": 397,
+              "animation": 608,
+              "behavior": 237,
+              "conversation": 0,
+              "contactWord": 0,
+              "delayWord": 0
+            }
+          ],
+          "dormantLoad": [
+            {
+              "conversation": 0,
+              "contactWord": 0
+            },
+            {
+              "conversation": 0,
+              "contactWord": 0
+            },
+            {
+              "conversation": 0,
+              "contactWord": 0
+            },
+            {
+              "conversation": 0,
+              "contactWord": 0
+            },
+            {
+              "conversation": 0,
+              "contactWord": 0
+            }
+          ],
+          "recruitmentOverrides": {
+            "10": {
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0
+              ]
+            },
+            "11": {
+              "level": 18,
+              "experience": 431,
+              "skills": [
+                113,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "26": {
+              "level": 20,
+              "experience": 531,
+              "skills": [
+                108,
+                109,
+                110,
+                0,
+                0
+              ]
+            },
+            "29": {
+              "level": 19,
+              "experience": 474,
+              "skills": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "358": {
+              "level": 21,
+              "experience": 614,
+              "skills": [
+                115,
+                116,
+                117,
+                0,
+                0
+              ]
+            },
+            "394": {
+              "level": 22,
+              "experience": 629,
+              "skills": [
+                182,
+                183,
+                0,
+                0
+              ]
+            },
+            "395": {
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0
+              ]
+            },
+            "397": {
+              "level": 19,
+              "experience": 452,
+              "skills": [
+                114,
+                0
+              ]
+            },
+            "435": {
+              "level": 15,
+              "experience": 314,
+              "skills": [
+                11,
+                8,
+                13,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "471": {
+              "level": 19,
+              "experience": 443,
+              "skills": [
+                134,
+                0,
+                0,
+                0
+              ]
+            },
+            "481": {
+              "level": 23,
+              "experience": 601,
+              "skills": [
+                188,
+                0,
+                0
+              ]
+            },
+            "482": {
+              "level": 21,
+              "experience": 550,
+              "skills": [
+                118,
+                119,
+                0,
+                0,
+                0
+              ]
+            },
+            "483": {
+              "level": 22,
+              "experience": 713,
+              "skills": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "542": {
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                143,
+                0
+              ]
+            },
+            "543": {
+              "level": 25,
+              "experience": 741,
+              "skills": [
+                197,
+                199,
+                202,
+                0,
+                0,
+                0
+              ]
+            },
+            "544": {
+              "level": 6,
+              "experience": 53,
+              "skills": [
+                128,
+                0,
+                0
+              ]
+            },
+            "551": {
+              "level": 16,
+              "experience": 365,
+              "skills": [
+                1,
+                107,
+                209,
+                0,
+                0
+              ]
+            },
+            "552": {
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0
+              ]
+            },
+            "553": {
+              "level": 12,
+              "experience": 236,
+              "skills": [
+                4,
+                0,
+                0
+              ]
+            },
+            "558": {
+              "level": 10,
+              "experience": 164,
+              "skills": [
+                22,
+                23,
+                0
+              ]
+            },
+            "559": {
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0
+              ]
+            },
+            "560": {
+              "level": 9,
+              "experience": 135,
+              "skills": [
+                130,
+                104,
+                0
+              ]
+            },
+            "562": {
+              "level": 13,
+              "experience": 293,
+              "skills": [
+                148,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "563": {
+              "level": 11,
+              "experience": 198,
+              "skills": [
+                129,
+                131,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "566": {
+              "level": 24,
+              "experience": 793,
+              "skills": [
+                185,
+                0,
+                0,
+                0
+              ]
+            },
+            "652": {
+              "level": 10,
+              "experience": 160,
+              "skills": [
+                146,
+                144,
+                0,
+                0
+              ]
+            },
+            "714": {
+              "level": 22,
+              "experience": 633,
+              "skills": [
+                193,
+                194,
+                0,
+                0
+              ]
+            },
+            "1593": {
+              "level": 18,
+              "experience": 408,
+              "skills": [
+                112,
+                0,
+                0,
+                0
+              ]
+            },
+            "1651": {
+              "level": 20,
+              "experience": 514,
+              "skills": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "7109": {
+              "level": 22,
+              "experience": 560,
+              "skills": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "finalBoundary": {
+          "opcode": 72,
+          "progress": {
+            "money": 5996,
+            "base": 557,
+            "award": 10,
+            "counted": 10
+          },
+          "growth": {
+            "experienceApplied": true,
+            "applied": 0,
+            "total": 0,
+            "steps": [],
+            "complete": true
+          },
+          "committedMoney": 5941,
+          "committedCreative": 557,
+          "draftMoney": 5996,
+          "draftCreative": 567,
+          "reward": {
+            "money": 55,
+            "totalExperience": 32,
+            "experiencePerSurvivor": 8,
+            "creativePoints": 10,
+            "survivors": 4
+          }
+        },
+        "preparedBoundary": {
+          "opcode": 72,
+          "progress": {
+            "money": 5996,
+            "base": 557,
+            "award": 10,
+            "counted": 0
+          },
+          "growth": {
+            "experienceApplied": false,
+            "applied": 0,
+            "total": 0,
+            "steps": [],
+            "complete": false
+          },
+          "committedMoney": 5941,
+          "committedCreative": 557,
+          "draftMoney": 5996,
+          "draftCreative": 557,
+          "reward": {
+            "money": 55,
+            "totalExperience": 32,
+            "experiencePerSurvivor": 8,
+            "creativePoints": 10,
+            "survivors": 4
+          }
+        },
+        "preparedTrace": [
+          {
+            "chapter": 16,
+            "offset": 31289,
+            "opcode": 33,
+            "detail": "Original shared path arrival 600: true"
+          },
+          {
+            "chapter": 16,
+            "offset": 31299,
+            "opcode": 21,
+            "detail": "Original result actor type write"
+          },
+          {
+            "chapter": 16,
+            "offset": 31309,
+            "opcode": 70,
+            "detail": "Original shared victory reward preparation"
+          },
+          {
+            "chapter": 16,
+            "offset": 31311,
+            "opcode": 72,
+            "detail": "Original shared victory reward and bounded restoration"
+          }
+        ],
+        "preparedVictorySound": [
+          {
+            "kind": "play",
+            "at": 71.75256235827665,
+            "channel": 3,
+            "id": 221,
+            "loops": 1,
+            "rate": 1,
+            "until": 75.87512925170068
+          }
+        ]
+      },
+      "build": 252,
+      "routeSteps": 32,
+      "scriptAcknowledgements": 262,
+      "statusRows": [
+        {
+          "key": "P2",
+          "id": 1,
+          "sourceSlot": 4,
+          "portrait": 200,
+          "hp": 126,
+          "maxHp": 126,
+          "mp": 70,
+          "maxMp": 70,
+          "gauge": 885,
+          "gaugeCap": 999,
+          "ready": false,
+          "defeated": false,
+          "retreating": false,
+          "delayed": false,
+          "statusBits": 0
+        },
+        {
+          "key": "P0",
+          "id": 566,
+          "sourceSlot": 0,
+          "portrait": 382,
+          "hp": 110,
+          "maxHp": 110,
+          "mp": 36,
+          "maxMp": 36,
+          "gauge": 999,
+          "gaugeCap": 999,
+          "ready": true,
+          "defeated": false,
+          "retreating": false,
+          "delayed": false,
+          "statusBits": 0
+        },
+        {
+          "key": "P1",
+          "id": 394,
+          "sourceSlot": 1,
+          "portrait": 384,
+          "hp": 115,
+          "maxHp": 115,
+          "mp": 34,
+          "maxMp": 34,
+          "gauge": 965,
+          "gaugeCap": 999,
+          "ready": false,
+          "defeated": false,
+          "retreating": false,
+          "delayed": false,
+          "statusBits": 0
+        },
+        {
+          "key": "P3",
+          "id": 397,
+          "sourceSlot": 2,
+          "portrait": 356,
+          "hp": 107,
+          "maxHp": 107,
+          "mp": 20,
+          "maxMp": 20,
+          "gauge": 996,
+          "gaugeCap": 999,
+          "ready": false,
+          "defeated": false,
+          "retreating": false,
+          "delayed": false,
+          "statusBits": 0
+        }
+      ],
+      "firstSkill": {
+        "skill": 185,
+        "source": "P0",
+        "mpBefore": 36,
+        "mpAfter": 26,
+        "point": {
+          "target": "E0",
+          "x": 110,
+          "y": 126
+        },
+        "actions": 1
+      },
+      "remainingActions": [
+        {
+          "kind": "attack",
+          "owner": "P3",
+          "point": {
+            "target": "E0",
+            "x": 110,
+            "y": 126
+          }
+        },
+        {
+          "kind": "attack",
+          "owner": "P1",
+          "point": {
+            "target": "E0",
+            "x": 110,
+            "y": 126
+          }
+        },
+        {
+          "kind": "skill",
+          "owner": "P2",
+          "point": {
+            "target": "E0",
+            "x": 110,
+            "y": 126
+          }
+        },
+        {
+          "kind": "skill",
+          "owner": "P2",
+          "point": {
+            "target": "E2",
+            "x": 114,
+            "y": 140
+          }
+        },
+        {
+          "kind": "attack",
+          "owner": "P0",
+          "point": {
+            "target": "E2",
+            "x": 114,
+            "y": 140
+          }
+        },
+        {
+          "kind": "attack",
+          "owner": "P1",
+          "point": {
+            "target": "E2",
+            "x": 114,
+            "y": 140
+          }
+        },
+        {
+          "kind": "attack",
+          "owner": "P3",
+          "point": {
+            "target": "E1",
+            "x": 96,
+            "y": 126
+          }
+        },
+        {
+          "kind": "skill",
+          "owner": "P2",
+          "point": {
+            "target": "E1",
+            "x": 96,
+            "y": 126
+          }
+        },
+        {
+          "kind": "attack",
+          "owner": "P0",
+          "point": {
+            "target": "E1",
+            "x": 96,
+            "y": 126
+          }
+        },
+        {
+          "kind": "attack",
+          "owner": "P1",
+          "point": {
+            "target": "E1",
+            "x": 96,
+            "y": 126
+          }
+        }
+      ],
+      "battleOutcome": 2,
+      "settlement": {
+        "outcome": 2,
+        "actions": 15,
+        "reward": {
+          "money": 55,
+          "totalExperience": 32,
+          "experiencePerSurvivor": 8,
+          "creativePoints": 10,
+          "survivors": 4
+        },
+        "growth": [],
+        "growthDetails": [],
+        "participants": [
+          {
+            "id": 1,
+            "slot": 4,
+            "eligible": true,
+            "hp": 120,
+            "maxHp": 126
+          },
+          {
+            "id": 566,
+            "slot": 0,
+            "eligible": true,
+            "hp": 110,
+            "maxHp": 110
+          },
+          {
+            "id": 394,
+            "slot": 1,
+            "eligible": true,
+            "hp": 112,
+            "maxHp": 115
+          },
+          {
+            "id": 397,
+            "slot": 2,
+            "eligible": true,
+            "hp": 72,
+            "maxHp": 107
+          }
+        ]
+      },
+      "moneyBefore": 5941,
+      "moneyAfter": 5996,
+      "creativeBefore": 557,
+      "creativeAfter": 567,
+      "experienceChanges": [
+        {
+          "slot": 4,
+          "id": 1,
+          "before": 1025,
+          "after": 1033
+        }
+      ],
+      "rosterTransition": {
+        "initialMapFollowers": 0,
+        "battleParticipants": [
+          1,
+          566,
+          394,
+          397
+        ],
+        "finalMapFollowers": 0,
+        "temporaryCompanions": [
+          566,
+          394,
+          397
+        ]
+      },
+      "actualPointerOnly": true,
+      "targetHoverCleared": true,
+      "narrowViewport": true,
+      "sameExportAfterReload": true,
+      "checkpointSha256": "3c7d653c467f41241f43e95d4b9e4ac05aab3ad5f847fd902f4e94372af64ea2",
+      "pageErrors": [],
+      "networkRequests": []
+    },
+    "count-skip": {
+      "scope": "Actual natural ORC55; read-only original creative-point playback and one original continuation. Host cadence, not DOS timer parity.",
+      "resultPlayback": {
+        "mode": "skip",
+        "points": [
+          557,
+          558,
+          559
+        ],
+        "labels": [
+          "战果等待 · 1 / 1",
+          "创意点 557 / 567 · 1 / 1",
+          "创意点 558 / 567 · 1 / 1",
+          "创意点 559 / 567 · 1 / 1"
+        ],
+        "final": {
+          "phase": "done",
+          "base": 557,
+          "award": 10,
+          "pages": 1,
+          "page": 0,
+          "remaining": 0,
+          "counted": 10,
+          "sound": {
+            "id": 247,
+            "loops": 2
+          },
+          "growthMusicPages": []
+        },
+        "trace": [
+          {
+            "kind": "play",
+            "at": 73.14285714285714,
+            "channel": 5,
+            "id": 247,
+            "loops": 2,
+            "rate": 1,
+            "until": 74.47467573696144
+          },
+          {
+            "kind": "release-request",
+            "at": 73.2821768707483,
+            "id": 247
+          },
+          {
+            "kind": "stop",
+            "at": 73.2821768707483,
+            "channel": 5,
+            "id": 247,
+            "reason": "explicit-id"
+          }
+        ],
+        "unchanged": false,
+        "committedStateUnchanged": true,
+        "pauseVerified": false,
+        "draftPartyBefore": {
+          "count": 3,
+          "slots": [
+            {
+              "id": 566,
+              "hp": 110,
+              "maxHp": 110,
+              "mp": 36,
+              "maxMp": 36,
+              "equipment": [
+                6,
+                6,
+                6,
+                6,
+                0
+              ],
+              "skills": [
+                185,
+                0,
+                0,
+                0
+              ],
+              "level": 24,
+              "experience": 793,
+              "base": [
+                70,
+                46,
+                23
+              ],
+              "calculated": [
+                70,
+                46,
+                23
+              ],
+              "actionId": 1,
+              "effectMask": 0,
+              "field6D871": 382,
+              "field6D8AD": 8
+            },
+            {
+              "id": 394,
+              "hp": 115,
+              "maxHp": 115,
+              "mp": 34,
+              "maxMp": 34,
+              "equipment": [
+                6,
+                6,
+                6,
+                6,
+                0
+              ],
+              "skills": [
+                182,
+                183,
+                0,
+                0
+              ],
+              "level": 22,
+              "experience": 629,
+              "base": [
+                63,
+                42,
+                20
+              ],
+              "calculated": [
+                63,
+                42,
+                20
+              ],
+              "actionId": 1,
+              "effectMask": 0,
+              "field6D871": 384,
+              "field6D8AD": 8
+            },
+            {
+              "id": 397,
+              "hp": 107,
+              "maxHp": 107,
+              "mp": 20,
+              "maxMp": 20,
+              "equipment": [
+                6,
+                6,
+                6,
+                6,
+                0
+              ],
+              "skills": [
+                114,
+                0
+              ],
+              "level": 19,
+              "experience": 452,
+              "base": [
+                23,
+                42,
+                17
+              ],
+              "calculated": [
+                23,
+                42,
+                17
+              ],
+              "actionId": 1,
+              "effectMask": 0,
+              "field6D871": 356,
+              "field6D8AD": 8
+            },
+            {
+              "id": 1,
+              "hp": 126,
+              "maxHp": 126,
+              "mp": 70,
+              "maxMp": 70,
+              "equipment": [
+                155,
+                218,
+                6,
+                6,
+                0
+              ],
+              "skills": [
+                9,
+                10,
+                15,
+                12,
+                14,
+                17,
+                159,
+                20,
+                16,
+                135,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "level": 25,
+              "experience": 1025,
+              "base": [
+                58,
+                39,
+                27
+              ],
+              "calculated": [
+                61,
+                42,
+                27
+              ],
+              "actionId": 13,
+              "effectMask": 0,
+              "field6D871": 200,
+              "field6D8AD": 1
+            },
+            {
+              "id": 1,
+              "hp": 126,
+              "maxHp": 126,
+              "mp": 70,
+              "maxMp": 70,
+              "equipment": [
+                155,
+                218,
+                6,
+                6,
+                0
+              ],
+              "skills": [
+                9,
+                10,
+                15,
+                12,
+                14,
+                17,
+                159,
+                20,
+                16,
+                135,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "level": 25,
+              "experience": 1025,
+              "base": [
+                58,
+                39,
+                27
+              ],
+              "calculated": [
+                61,
+                42,
+                27
+              ],
+              "actionId": 13,
+              "effectMask": 0,
+              "field6D871": 200,
+              "field6D8AD": 1
+            }
+          ],
+          "creativePoints": 557,
+          "followers": [
+            {
+              "id": 566,
+              "animation": 1034,
+              "behavior": 445,
+              "conversation": 0,
+              "contactWord": 0,
+              "delayWord": 771
+            },
+            {
+              "id": 394,
+              "animation": 599,
+              "behavior": 445,
+              "conversation": 0,
+              "contactWord": 0,
+              "delayWord": 0
+            },
+            {
+              "id": 397,
+              "animation": 608,
+              "behavior": 237,
+              "conversation": 0,
+              "contactWord": 0,
+              "delayWord": 0
+            }
+          ],
+          "dormantLoad": [
+            {
+              "conversation": 0,
+              "contactWord": 0
+            },
+            {
+              "conversation": 0,
+              "contactWord": 0
+            },
+            {
+              "conversation": 0,
+              "contactWord": 0
+            },
+            {
+              "conversation": 0,
+              "contactWord": 0
+            },
+            {
+              "conversation": 0,
+              "contactWord": 0
+            }
+          ],
+          "recruitmentOverrides": {
+            "10": {
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0
+              ]
+            },
+            "11": {
+              "level": 18,
+              "experience": 431,
+              "skills": [
+                113,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "26": {
+              "level": 20,
+              "experience": 531,
+              "skills": [
+                108,
+                109,
+                110,
+                0,
+                0
+              ]
+            },
+            "29": {
+              "level": 19,
+              "experience": 474,
+              "skills": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "358": {
+              "level": 21,
+              "experience": 614,
+              "skills": [
+                115,
+                116,
+                117,
+                0,
+                0
+              ]
+            },
+            "394": {
+              "level": 22,
+              "experience": 629,
+              "skills": [
+                182,
+                183,
+                0,
+                0
+              ]
+            },
+            "395": {
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0
+              ]
+            },
+            "397": {
+              "level": 19,
+              "experience": 452,
+              "skills": [
+                114,
+                0
+              ]
+            },
+            "435": {
+              "level": 15,
+              "experience": 314,
+              "skills": [
+                11,
+                8,
+                13,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "471": {
+              "level": 19,
+              "experience": 443,
+              "skills": [
+                134,
+                0,
+                0,
+                0
+              ]
+            },
+            "481": {
+              "level": 23,
+              "experience": 601,
+              "skills": [
+                188,
+                0,
+                0
+              ]
+            },
+            "482": {
+              "level": 21,
+              "experience": 550,
+              "skills": [
+                118,
+                119,
+                0,
+                0,
+                0
+              ]
+            },
+            "483": {
+              "level": 22,
+              "experience": 713,
+              "skills": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "542": {
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                143,
+                0
+              ]
+            },
+            "543": {
+              "level": 25,
+              "experience": 741,
+              "skills": [
+                197,
+                199,
+                202,
+                0,
+                0,
+                0
+              ]
+            },
+            "544": {
+              "level": 6,
+              "experience": 53,
+              "skills": [
+                128,
+                0,
+                0
+              ]
+            },
+            "551": {
+              "level": 16,
+              "experience": 365,
+              "skills": [
+                1,
+                107,
+                209,
+                0,
+                0
+              ]
+            },
+            "552": {
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0
+              ]
+            },
+            "553": {
+              "level": 12,
+              "experience": 236,
+              "skills": [
+                4,
+                0,
+                0
+              ]
+            },
+            "558": {
+              "level": 10,
+              "experience": 164,
+              "skills": [
+                22,
+                23,
+                0
+              ]
+            },
+            "559": {
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0
+              ]
+            },
+            "560": {
+              "level": 9,
+              "experience": 135,
+              "skills": [
+                130,
+                104,
+                0
+              ]
+            },
+            "562": {
+              "level": 13,
+              "experience": 293,
+              "skills": [
+                148,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "563": {
+              "level": 11,
+              "experience": 198,
+              "skills": [
+                129,
+                131,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "566": {
+              "level": 24,
+              "experience": 793,
+              "skills": [
+                185,
+                0,
+                0,
+                0
+              ]
+            },
+            "652": {
+              "level": 10,
+              "experience": 160,
+              "skills": [
+                146,
+                144,
+                0,
+                0
+              ]
+            },
+            "714": {
+              "level": 22,
+              "experience": 633,
+              "skills": [
+                193,
+                194,
+                0,
+                0
+              ]
+            },
+            "1593": {
+              "level": 18,
+              "experience": 408,
+              "skills": [
+                112,
+                0,
+                0,
+                0
+              ]
+            },
+            "1651": {
+              "level": 20,
+              "experience": 514,
+              "skills": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "7109": {
+              "level": 22,
+              "experience": 560,
+              "skills": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "draftPartyAfter": {
+          "count": 3,
+          "slots": [
+            {
+              "id": 566,
+              "hp": 110,
+              "maxHp": 110,
+              "mp": 26,
+              "maxMp": 36,
+              "equipment": [
+                6,
+                6,
+                6,
+                6,
+                0
+              ],
+              "skills": [
+                185,
+                0,
+                0,
+                0
+              ],
+              "level": 24,
+              "experience": 801,
+              "base": [
+                70,
+                46,
+                23
+              ],
+              "calculated": [
+                70,
+                46,
+                23
+              ],
+              "actionId": 1,
+              "effectMask": 0,
+              "field6D871": 382,
+              "field6D8AD": 8
+            },
+            {
+              "id": 394,
+              "hp": 112,
+              "maxHp": 115,
+              "mp": 34,
+              "maxMp": 34,
+              "equipment": [
+                6,
+                6,
+                6,
+                6,
+                0
+              ],
+              "skills": [
+                182,
+                183,
+                0,
+                0
+              ],
+              "level": 22,
+              "experience": 637,
+              "base": [
+                63,
+                42,
+                20
+              ],
+              "calculated": [
+                63,
+                42,
+                20
+              ],
+              "actionId": 1,
+              "effectMask": 0,
+              "field6D871": 384,
+              "field6D8AD": 8
+            },
+            {
+              "id": 397,
+              "hp": 72,
+              "maxHp": 107,
+              "mp": 20,
+              "maxMp": 20,
+              "equipment": [
+                6,
+                6,
+                6,
+                6,
+                0
+              ],
+              "skills": [
+                114,
+                0
+              ],
+              "level": 19,
+              "experience": 460,
+              "base": [
+                23,
+                42,
+                17
+              ],
+              "calculated": [
+                23,
+                42,
+                17
+              ],
+              "actionId": 1,
+              "effectMask": 0,
+              "field6D871": 356,
+              "field6D8AD": 8
+            },
+            {
+              "id": 1,
+              "hp": 126,
+              "maxHp": 126,
+              "mp": 70,
+              "maxMp": 70,
+              "equipment": [
+                155,
+                218,
+                6,
+                6,
+                0
+              ],
+              "skills": [
+                9,
+                10,
+                15,
+                12,
+                14,
+                17,
+                159,
+                20,
+                16,
+                135,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "level": 25,
+              "experience": 1025,
+              "base": [
+                58,
+                39,
+                27
+              ],
+              "calculated": [
+                61,
+                42,
+                27
+              ],
+              "actionId": 13,
+              "effectMask": 0,
+              "field6D871": 200,
+              "field6D8AD": 1
+            },
+            {
+              "id": 1,
+              "hp": 120,
+              "maxHp": 126,
+              "mp": 10,
+              "maxMp": 70,
+              "equipment": [
+                155,
+                218,
+                6,
+                6,
+                0
+              ],
+              "skills": [
+                9,
+                10,
+                15,
+                12,
+                14,
+                17,
+                159,
+                20,
+                16,
+                135,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "level": 25,
+              "experience": 1033,
+              "base": [
+                58,
+                39,
+                27
+              ],
+              "calculated": [
+                61,
+                42,
+                27
+              ],
+              "actionId": 13,
+              "effectMask": 0,
+              "field6D871": 200,
+              "field6D8AD": 1
+            }
+          ],
+          "creativePoints": 567,
+          "followers": [
+            {
+              "id": 566,
+              "animation": 1034,
+              "behavior": 445,
+              "conversation": 0,
+              "contactWord": 0,
+              "delayWord": 771
+            },
+            {
+              "id": 394,
+              "animation": 599,
+              "behavior": 445,
+              "conversation": 0,
+              "contactWord": 0,
+              "delayWord": 0
+            },
+            {
+              "id": 397,
+              "animation": 608,
+              "behavior": 237,
+              "conversation": 0,
+              "contactWord": 0,
+              "delayWord": 0
+            }
+          ],
+          "dormantLoad": [
+            {
+              "conversation": 0,
+              "contactWord": 0
+            },
+            {
+              "conversation": 0,
+              "contactWord": 0
+            },
+            {
+              "conversation": 0,
+              "contactWord": 0
+            },
+            {
+              "conversation": 0,
+              "contactWord": 0
+            },
+            {
+              "conversation": 0,
+              "contactWord": 0
+            }
+          ],
+          "recruitmentOverrides": {
+            "10": {
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0
+              ]
+            },
+            "11": {
+              "level": 18,
+              "experience": 431,
+              "skills": [
+                113,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "26": {
+              "level": 20,
+              "experience": 531,
+              "skills": [
+                108,
+                109,
+                110,
+                0,
+                0
+              ]
+            },
+            "29": {
+              "level": 19,
+              "experience": 474,
+              "skills": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "358": {
+              "level": 21,
+              "experience": 614,
+              "skills": [
+                115,
+                116,
+                117,
+                0,
+                0
+              ]
+            },
+            "394": {
+              "level": 22,
+              "experience": 629,
+              "skills": [
+                182,
+                183,
+                0,
+                0
+              ]
+            },
+            "395": {
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0
+              ]
+            },
+            "397": {
+              "level": 19,
+              "experience": 452,
+              "skills": [
+                114,
+                0
+              ]
+            },
+            "435": {
+              "level": 15,
+              "experience": 314,
+              "skills": [
+                11,
+                8,
+                13,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "471": {
+              "level": 19,
+              "experience": 443,
+              "skills": [
+                134,
+                0,
+                0,
+                0
+              ]
+            },
+            "481": {
+              "level": 23,
+              "experience": 601,
+              "skills": [
+                188,
+                0,
+                0
+              ]
+            },
+            "482": {
+              "level": 21,
+              "experience": 550,
+              "skills": [
+                118,
+                119,
+                0,
+                0,
+                0
+              ]
+            },
+            "483": {
+              "level": 22,
+              "experience": 713,
+              "skills": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "542": {
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                143,
+                0
+              ]
+            },
+            "543": {
+              "level": 25,
+              "experience": 741,
+              "skills": [
+                197,
+                199,
+                202,
+                0,
+                0,
+                0
+              ]
+            },
+            "544": {
+              "level": 6,
+              "experience": 53,
+              "skills": [
+                128,
+                0,
+                0
+              ]
+            },
+            "551": {
+              "level": 16,
+              "experience": 365,
+              "skills": [
+                1,
+                107,
+                209,
+                0,
+                0
+              ]
+            },
+            "552": {
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0
+              ]
+            },
+            "553": {
+              "level": 12,
+              "experience": 236,
+              "skills": [
+                4,
+                0,
+                0
+              ]
+            },
+            "558": {
+              "level": 10,
+              "experience": 164,
+              "skills": [
+                22,
+                23,
+                0
+              ]
+            },
+            "559": {
+              "level": 1,
+              "experience": 0,
+              "skills": [
+                0,
+                0
+              ]
+            },
+            "560": {
+              "level": 9,
+              "experience": 135,
+              "skills": [
+                130,
+                104,
+                0
+              ]
+            },
+            "562": {
+              "level": 13,
+              "experience": 293,
+              "skills": [
+                148,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "563": {
+              "level": 11,
+              "experience": 198,
+              "skills": [
+                129,
+                131,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "566": {
+              "level": 24,
+              "experience": 793,
+              "skills": [
+                185,
+                0,
+                0,
+                0
+              ]
+            },
+            "652": {
+              "level": 10,
+              "experience": 160,
+              "skills": [
+                146,
+                144,
+                0,
+                0
+              ]
+            },
+            "714": {
+              "level": 22,
+              "experience": 633,
+              "skills": [
+                193,
+                194,
+                0,
+                0
+              ]
+            },
+            "1593": {
+              "level": 18,
+              "experience": 408,
+              "skills": [
+                112,
+                0,
+                0,
+                0
+              ]
+            },
+            "1651": {
+              "level": 20,
+              "experience": 514,
+              "skills": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "7109": {
+              "level": 22,
+              "experience": 560,
+              "skills": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "finalBoundary": {
+          "opcode": 72,
+          "progress": {
+            "money": 5996,
+            "base": 557,
+            "award": 10,
+            "counted": 10
+          },
+          "growth": {
+            "experienceApplied": true,
+            "applied": 0,
+            "total": 0,
+            "steps": [],
+            "complete": true
+          },
+          "committedMoney": 5941,
+          "committedCreative": 557,
+          "draftMoney": 5996,
+          "draftCreative": 567,
+          "reward": {
+            "money": 55,
+            "totalExperience": 32,
+            "experiencePerSurvivor": 8,
+            "creativePoints": 10,
+            "survivors": 4
+          }
+        },
+        "preparedBoundary": {
+          "opcode": 72,
+          "progress": {
+            "money": 5996,
+            "base": 557,
+            "award": 10,
+            "counted": 0
+          },
+          "growth": {
+            "experienceApplied": false,
+            "applied": 0,
+            "total": 0,
+            "steps": [],
+            "complete": false
+          },
+          "committedMoney": 5941,
+          "committedCreative": 557,
+          "draftMoney": 5996,
+          "draftCreative": 557,
+          "reward": {
+            "money": 55,
+            "totalExperience": 32,
+            "experiencePerSurvivor": 8,
+            "creativePoints": 10,
+            "survivors": 4
+          }
+        },
+        "preparedTrace": [
+          {
+            "chapter": 16,
+            "offset": 31289,
+            "opcode": 33,
+            "detail": "Original shared path arrival 600: true"
+          },
+          {
+            "chapter": 16,
+            "offset": 31299,
+            "opcode": 21,
+            "detail": "Original result actor type write"
+          },
+          {
+            "chapter": 16,
+            "offset": 31309,
+            "opcode": 70,
+            "detail": "Original shared victory reward preparation"
+          },
+          {
+            "chapter": 16,
+            "offset": 31311,
+            "opcode": 72,
+            "detail": "Original shared victory reward and bounded restoration"
+          }
+        ],
+        "preparedVictorySound": [
+          {
+            "kind": "play",
+            "at": 71.11111111111111,
+            "channel": 3,
+            "id": 221,
+            "loops": 1,
+            "rate": 1,
+            "until": 75.23367800453515
+          }
+        ]
+      },
+      "build": 252,
+      "routeSteps": 32,
+      "scriptAcknowledgements": 262,
+      "statusRows": [
+        {
+          "key": "P2",
+          "id": 1,
+          "sourceSlot": 4,
+          "portrait": 200,
+          "hp": 126,
+          "maxHp": 126,
+          "mp": 70,
+          "maxMp": 70,
+          "gauge": 885,
+          "gaugeCap": 999,
+          "ready": false,
+          "defeated": false,
+          "retreating": false,
+          "delayed": false,
+          "statusBits": 0
+        },
+        {
+          "key": "P0",
+          "id": 566,
+          "sourceSlot": 0,
+          "portrait": 382,
+          "hp": 110,
+          "maxHp": 110,
+          "mp": 36,
+          "maxMp": 36,
+          "gauge": 999,
+          "gaugeCap": 999,
+          "ready": true,
+          "defeated": false,
+          "retreating": false,
+          "delayed": false,
+          "statusBits": 0
+        },
+        {
+          "key": "P1",
+          "id": 394,
+          "sourceSlot": 1,
+          "portrait": 384,
+          "hp": 115,
+          "maxHp": 115,
+          "mp": 34,
+          "maxMp": 34,
+          "gauge": 965,
+          "gaugeCap": 999,
+          "ready": false,
+          "defeated": false,
+          "retreating": false,
+          "delayed": false,
+          "statusBits": 0
+        },
+        {
+          "key": "P3",
+          "id": 397,
+          "sourceSlot": 2,
+          "portrait": 356,
+          "hp": 107,
+          "maxHp": 107,
+          "mp": 20,
+          "maxMp": 20,
+          "gauge": 996,
+          "gaugeCap": 999,
+          "ready": false,
+          "defeated": false,
+          "retreating": false,
+          "delayed": false,
+          "statusBits": 0
+        }
+      ],
+      "firstSkill": {
+        "skill": 185,
+        "source": "P0",
+        "mpBefore": 36,
+        "mpAfter": 26,
+        "point": {
+          "target": "E0",
+          "x": 110,
+          "y": 126
+        },
+        "actions": 1
+      },
+      "remainingActions": [
+        {
+          "kind": "attack",
+          "owner": "P3",
+          "point": {
+            "target": "E0",
+            "x": 110,
+            "y": 126
+          }
+        },
+        {
+          "kind": "attack",
+          "owner": "P1",
+          "point": {
+            "target": "E0",
+            "x": 110,
+            "y": 126
+          }
+        },
+        {
+          "kind": "skill",
+          "owner": "P2",
+          "point": {
+            "target": "E0",
+            "x": 110,
+            "y": 126
+          }
+        },
+        {
+          "kind": "skill",
+          "owner": "P2",
+          "point": {
+            "target": "E2",
+            "x": 114,
+            "y": 140
+          }
+        },
+        {
+          "kind": "attack",
+          "owner": "P0",
+          "point": {
+            "target": "E2",
+            "x": 114,
+            "y": 140
+          }
+        },
+        {
+          "kind": "attack",
+          "owner": "P1",
+          "point": {
+            "target": "E2",
+            "x": 114,
+            "y": 140
+          }
+        },
+        {
+          "kind": "attack",
+          "owner": "P3",
+          "point": {
+            "target": "E1",
+            "x": 96,
+            "y": 126
+          }
+        },
+        {
+          "kind": "skill",
+          "owner": "P2",
+          "point": {
+            "target": "E1",
+            "x": 96,
+            "y": 126
+          }
+        },
+        {
+          "kind": "attack",
+          "owner": "P0",
+          "point": {
+            "target": "E1",
+            "x": 96,
+            "y": 126
+          }
+        },
+        {
+          "kind": "attack",
+          "owner": "P1",
+          "point": {
+            "target": "E1",
+            "x": 96,
+            "y": 126
+          }
+        }
+      ],
+      "battleOutcome": 2,
+      "settlement": {
+        "outcome": 2,
+        "actions": 15,
+        "reward": {
+          "money": 55,
+          "totalExperience": 32,
+          "experiencePerSurvivor": 8,
+          "creativePoints": 10,
+          "survivors": 4
+        },
+        "growth": [],
+        "growthDetails": [],
+        "participants": [
+          {
+            "id": 1,
+            "slot": 4,
+            "eligible": true,
+            "hp": 120,
+            "maxHp": 126
+          },
+          {
+            "id": 566,
+            "slot": 0,
+            "eligible": true,
+            "hp": 110,
+            "maxHp": 110
+          },
+          {
+            "id": 394,
+            "slot": 1,
+            "eligible": true,
+            "hp": 112,
+            "maxHp": 115
+          },
+          {
+            "id": 397,
+            "slot": 2,
+            "eligible": true,
+            "hp": 72,
+            "maxHp": 107
+          }
+        ]
+      },
+      "moneyBefore": 5941,
+      "moneyAfter": 5996,
+      "creativeBefore": 557,
+      "creativeAfter": 567,
+      "experienceChanges": [
+        {
+          "slot": 4,
+          "id": 1,
+          "before": 1025,
+          "after": 1033
+        }
+      ],
+      "rosterTransition": {
+        "initialMapFollowers": 0,
+        "battleParticipants": [
+          1,
+          566,
+          394,
+          397
+        ],
+        "finalMapFollowers": 0,
+        "temporaryCompanions": [
+          566,
+          394,
+          397
+        ]
+      },
+      "actualPointerOnly": true,
+      "targetHoverCleared": true,
+      "narrowViewport": true,
+      "sameExportAfterReload": true,
+      "checkpointSha256": "3c7d653c467f41241f43e95d4b9e4ac05aab3ad5f847fd902f4e94372af64ea2",
+      "pageErrors": [],
+      "networkRequests": []
+    }
+  },
+  "growthWitnesses": {
+    "growth": [
+      {
+        "encounter": 60,
+        "opcode": 72,
+        "moneyBefore": 3793,
+        "draftMoney": 3863,
+        "base": 241,
+        "award": 0,
+        "points": [
+          241
+        ],
+        "checkpointBlocked": true,
+        "duplicateResumeBlocked": true,
+        "overflowRejected": true,
+        "committedUnchanged": true,
+        "trace": [
+          {
+            "chapter": 14,
+            "offset": 18118,
+            "opcode": 31,
+            "detail": "Battle 60 · outcome script 0x493a (suspended)"
+          },
+          {
+            "chapter": 14,
+            "offset": 18124,
+            "opcode": 31,
+            "detail": "Shared original outcome 2"
+          },
+          {
+            "chapter": 14,
+            "offset": 18124,
+            "opcode": 70,
+            "detail": "Original shared victory reward preparation"
+          },
+          {
+            "chapter": 14,
+            "offset": 18126,
+            "opcode": 72,
+            "detail": "Original shared victory reward and bounded restoration"
+          }
+        ],
+        "growthStages": {
+          "experience": [
+            {
+              "slot": 0,
+              "id": 600,
+              "level": 30,
+              "before": 1500,
+              "after": 1514
+            },
+            {
+              "slot": 1,
+              "id": 547,
+              "level": 21,
+              "before": 570,
+              "after": 584
+            },
+            {
+              "slot": 2,
+              "id": 1,
+              "level": 25,
+              "before": 1091,
+              "after": 1091
+            },
+            {
+              "slot": 3,
+              "id": 1,
+              "level": 25,
+              "before": 1091,
+              "after": 1091
+            },
+            {
+              "slot": 4,
+              "id": 1,
+              "level": 25,
+              "before": 1097,
+              "after": 1111
+            }
+          ],
+          "steps": [
+            {
+              "slot": 4,
+              "id": 1,
+              "from": 25,
+              "to": 26,
+              "hp": 130,
+              "mp": 72,
+              "base": [
+                60,
+                41,
+                27
+              ],
+              "skills": [
+                9,
+                10,
+                15,
+                12,
+                14,
+                17,
+                159,
+                20,
+                16,
+                135,
+                18,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "completed": {
+            "experienceApplied": true,
+            "applied": 1,
+            "total": 1,
+            "steps": [
+              {
+                "slot": 4,
+                "id": 1,
+                "from": 25,
+                "to": 26
+              }
+            ],
+            "complete": true
+          },
+          "final": [
+            {
+              "slot": 0,
+              "id": 600,
+              "level": 30,
+              "experience": 1514,
+              "hp": 154,
+              "mp": 50
+            },
+            {
+              "slot": 1,
+              "id": 547,
+              "level": 21,
+              "experience": 584,
+              "hp": 75,
+              "mp": 40
+            },
+            {
+              "slot": 2,
+              "id": 1,
+              "level": 25,
+              "experience": 1091,
+              "hp": 126,
+              "mp": 70
+            },
+            {
+              "slot": 3,
+              "id": 1,
+              "level": 25,
+              "experience": 1091,
+              "hp": 126,
+              "mp": 70
+            },
+            {
+              "slot": 4,
+              "id": 1,
+              "level": 26,
+              "experience": 1111,
+              "hp": 130,
+              "mp": 72
+            }
+          ],
+          "duplicateRejected": true
+        }
+      }
+    ],
+    "count": [
+      {
+        "encounter": 55,
+        "opcode": 72,
+        "moneyBefore": 5941,
+        "draftMoney": 5996,
+        "base": 557,
+        "award": 10,
+        "points": [
+          557,
+          558,
+          559,
+          560,
+          561,
+          562,
+          563,
+          564,
+          565,
+          566,
+          567
+        ],
+        "checkpointBlocked": true,
+        "duplicateResumeBlocked": true,
+        "overflowRejected": true,
+        "committedUnchanged": true,
+        "trace": [
+          {
+            "chapter": 16,
+            "offset": 31289,
+            "opcode": 33,
+            "detail": "Original shared path arrival 600: true"
+          },
+          {
+            "chapter": 16,
+            "offset": 31299,
+            "opcode": 21,
+            "detail": "Original result actor type write"
+          },
+          {
+            "chapter": 16,
+            "offset": 31309,
+            "opcode": 70,
+            "detail": "Original shared victory reward preparation"
+          },
+          {
+            "chapter": 16,
+            "offset": 31311,
+            "opcode": 72,
+            "detail": "Original shared victory reward and bounded restoration"
+          }
+        ],
+        "growthStages": {
+          "experience": [
+            {
+              "slot": 0,
+              "id": 566,
+              "level": 24,
+              "before": 793,
+              "after": 801
+            },
+            {
+              "slot": 1,
+              "id": 394,
+              "level": 22,
+              "before": 629,
+              "after": 637
+            },
+            {
+              "slot": 2,
+              "id": 397,
+              "level": 19,
+              "before": 452,
+              "after": 460
+            },
+            {
+              "slot": 3,
+              "id": 1,
+              "level": 25,
+              "before": 1025,
+              "after": 1025
+            },
+            {
+              "slot": 4,
+              "id": 1,
+              "level": 25,
+              "before": 1025,
+              "after": 1033
+            }
+          ],
+          "steps": [],
+          "completed": {
+            "experienceApplied": true,
+            "applied": 0,
+            "total": 0,
+            "steps": [],
+            "complete": true
+          },
+          "final": [
+            {
+              "slot": 0,
+              "id": 566,
+              "level": 24,
+              "experience": 801,
+              "hp": 110,
+              "mp": 36
+            },
+            {
+              "slot": 1,
+              "id": 394,
+              "level": 22,
+              "experience": 637,
+              "hp": 111,
+              "mp": 34
+            },
+            {
+              "slot": 2,
+              "id": 397,
+              "level": 19,
+              "experience": 460,
+              "hp": 100,
+              "mp": 20
+            },
+            {
+              "slot": 3,
+              "id": 1,
+              "level": 25,
+              "experience": 1025,
+              "hp": 126,
+              "mp": 70
+            },
+            {
+              "slot": 4,
+              "id": 1,
+              "level": 25,
+              "experience": 1033,
+              "hp": 126,
+              "mp": 10
+            }
+          ],
+          "duplicateRejected": true
+        }
+      }
+    ]
+  },
+  "naturalRegression": {
+    "growth": {
+      "baselineCase": "natural-reward-application-growth-251",
+      "checkpointSha256": "4c907d5b4ddd9e616ab4be1060e74793d6d7f54155e08b7106895a08ce2278e6",
+      "byteExact": true,
+      "eventCounts": {
+        "wait": 200,
+        "dialogue": 33,
+        "battle": 1
+      }
+    },
+    "count": {
+      "baselineCase": "natural-reward-application-count-251",
+      "checkpointSha256": "7cf0cb9ec450c2e7c000f6aeab846b6a30f34fd8e879740de2dae162d58f91f0",
+      "byteExact": true,
+      "eventCounts": {
+        "wait": 282,
+        "dialogue": 63,
+        "battle": 1
+      }
+    },
+    "old46": {
+      "baselineCase": "natural-prepared-victory-249",
+      "checkpointSha256": "4c907d5b4ddd9e616ab4be1060e74793d6d7f54155e08b7106895a08ce2278e6",
+      "byteExact": true,
+      "eventCounts": {
+        "wait": 200,
+        "dialogue": 33,
+        "battle": 1
+      }
+    },
+    "old47-25": {
+      "baselineCase": "natural-prepared-defeat-250",
+      "checkpointSha256": "2d722722fba5a1664e28a906b36af94fffa3a8603e14d2eb7886e6948a99d3d8",
+      "byteExact": true,
+      "eventCounts": {
+        "dialogue": 3,
+        "battle": 1,
+        "wait": 3
+      }
+    }
+  },
+  "browserHistoricalCheckpointByteExact": {
+    "growth": true,
+    "count": true,
+    "count-skip": true
+  },
+  "evaluations": [
+    {
+      "id": "growth-stages-252",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "4ba7a3cd4e47163f9849a7cfabeef453e1074342cdb0baf99dfcdf9bba3d6cd7"
+    },
+    {
+      "id": "battle-growth-route-235",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "13380e067aae2ed46525bb0a06e4bfb7d632291a5a40a8d1747a6118e32bbf6f"
+    },
+    {
+      "id": "battle-controls-route-233",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "2696b665b32639f9fa5fe25f5e2612cc9a57b5c95ddabc9c6507821a4239e0f2"
+    },
+    {
+      "id": "natural-growth-stages-growth-252",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 77816,
+        "final": {
+          "scene": 519,
+          "p": {
+            "x": 181,
+            "y": 19
+          },
+          "frame": 77973,
+          "phase": "field"
+        },
+        "records": [
+          161
+        ],
+        "battles": [
+          {
+            "encounter": 60,
+            "outcome": 2,
+            "actions": 5,
+            "ticks": 179,
+            "reward": {
+              "money": 70,
+              "totalExperience": 44,
+              "experiencePerSurvivor": 14,
+              "creativePoints": 0,
+              "survivors": 3
+            }
+          }
+        ],
+        "completed": 8,
+        "money": 3863,
+        "cp": 241,
+        "checkpointSha256": "4c907d5b4ddd9e616ab4be1060e74793d6d7f54155e08b7106895a08ce2278e6"
+      },
+      "issues": [],
+      "reportSha256": "34af98660d9e9bc55b67372dd300b7887e15b35f7c9c74f083ca3c739bbfce50"
+    },
+    {
+      "id": "natural-growth-stages-count-252",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 62697,
+        "final": {
+          "scene": 307,
+          "p": {
+            "x": 104,
+            "y": 22
+          },
+          "frame": 62725,
+          "phase": "field"
+        },
+        "records": [
+          157
+        ],
+        "battles": [
+          {
+            "encounter": 55,
+            "outcome": 2,
+            "actions": 13,
+            "ticks": 462,
+            "reward": {
+              "money": 55,
+              "totalExperience": 32,
+              "experiencePerSurvivor": 8,
+              "creativePoints": 10,
+              "survivors": 4
+            }
+          }
+        ],
+        "completed": 5,
+        "money": 5996,
+        "cp": 567,
+        "checkpointSha256": "7cf0cb9ec450c2e7c000f6aeab846b6a30f34fd8e879740de2dae162d58f91f0"
+      },
+      "issues": [],
+      "reportSha256": "9dd060c1cff95e2413fdab473c230f4b6fae3ba4ab8cd99c503e13164738e583"
+    },
+    {
+      "id": "natural-prepared-victory-249",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 77816,
+        "final": {
+          "scene": 519,
+          "p": {
+            "x": 181,
+            "y": 19
+          },
+          "frame": 77973,
+          "phase": "field"
+        },
+        "records": [
+          161
+        ],
+        "battles": [
+          {
+            "encounter": 60,
+            "outcome": 2,
+            "actions": 5,
+            "ticks": 179,
+            "reward": {
+              "money": 70,
+              "totalExperience": 44,
+              "experiencePerSurvivor": 14,
+              "creativePoints": 0,
+              "survivors": 3
+            }
+          }
+        ],
+        "completed": 8,
+        "money": 3863,
+        "cp": 241,
+        "checkpointSha256": "4c907d5b4ddd9e616ab4be1060e74793d6d7f54155e08b7106895a08ce2278e6"
+      },
+      "issues": [],
+      "reportSha256": "93cd0ea9d1f9d98b158da53f2184e9e509336c93489e90bcb3e708ecee0c5306"
+    },
+    {
+      "id": "natural-prepared-defeat-250",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {
+        "initial": 65746,
+        "final": {
+          "scene": 364,
+          "p": {
+            "x": 163,
+            "y": 23
+          },
+          "frame": 65778,
+          "phase": "field"
+        },
+        "records": [
+          157
+        ],
+        "battles": [
+          {
+            "encounter": 57,
+            "outcome": 1,
+            "actions": 45,
+            "ticks": 1772,
+            "reward": null
+          }
+        ],
+        "completed": 1,
+        "money": 5676,
+        "cp": 577,
+        "checkpointSha256": "2d722722fba5a1664e28a906b36af94fffa3a8603e14d2eb7886e6948a99d3d8"
+      },
+      "issues": [],
+      "reportSha256": "20f731a28b84fde65795915d916340da78d09f60538ffeb517ffe7eee9d0f13c"
+    },
+    {
+      "id": "browser-result-audio-growth-247",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "c737073012e7db718547c0350004578fde85f865e8148cbce21f4fbe457f7075"
+    },
+    {
+      "id": "browser-result-count-complete-245",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "22a5a995e3d70550c4e1dc42a9d7840bafa7e62b968d3fc8a85db596f93becba"
+    },
+    {
+      "id": "browser-result-count-skip-245",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": [],
+      "reportSha256": "ac019d7805146b78c38b0577040649bb9c9e846003f503df3431d479db8ed389"
+    }
+  ],
+  "coreAssertions": {
+    "passed": 1199,
+    "failed": 0,
+    "mode": "offline node adapter"
+  },
+  "coordinatorTests": 32,
+  "releaseTests": 5,
+  "nativeRegistryTests": 7,
+  "architectureImports": 1335,
+  "architectureViolations": 0,
+  "nativeRegistry": {
+    "dispatch_entries": 185,
+    "distinct_dispatch_entries": 176,
+    "known_native_entries": 401,
+    "matrix_source_refs": 491,
+    "registry_source_refs": 777,
+    "documented_dependencies": 225,
+    "status": {
+      "CHNA": {
+        "partial": 119
+      },
+      "MAPW_LIVE": {
+        "partial": 33
+      },
+      "MAPW_PACKED": {
+        "partial": 33
+      }
+    },
+    "ida_function_count": null,
+    "ida_export_status": "unavailable"
+  },
+  "sourceAnchorRelocations": {
+    "docs/engine/opcode-matrix.json": 114,
+    "docs/engine/function-registry.json": 120
+  },
+  "formalToolchain": {
+    "formal-typecheck": {
+      "exit": 2,
+      "tail": "\n> opentuntown@0.0.0 typecheck\n> tsc --noEmit\n\nerror TS2688: Cannot find type definition file for 'vite/client'.\n  The file is in the program because:\n    Entry point of type library 'vite/client' specified in compilerOptions\n"
+    },
+    "formal-vitest": {
+      "exit": 127,
+      "tail": "\n> opentuntown@0.0.0 test\n> vitest run\n\nsh: 1: vitest: Permission denied\n"
+    },
+    "formal-build": {
+      "exit": 2,
+      "tail": "\n> opentuntown@0.0.0 build\n> tsc --noEmit && vite build\n\nerror TS2688: Cannot find type definition file for 'vite/client'.\n  The file is in the program because:\n    Entry point of type library 'vite/client' specified in compilerOptions\n"
+    }
+  },
+  "coreBuild": true,
+  "standalonePlayerBuild": true,
+  "playerRebuildByteExact": true,
+  "testFindings": [
+    {
+      "test": "initial core compile",
+      "cause": "RuntimeActor.sourceSlot is optional; accept optional type, still validate all actual physical slots."
+    }
+  ],
+  "fullManifestExecuted": false,
+  "formalLockedToolchainPassed": false,
+  "fullFreshReplayExecuted": false,
+  "limitations": [
+    "Reviewed ordinary eligibility preserved. All XP before staged adjacent growth. Intermediate equipment cleanup remains final; no complete DOS 341D4/48 choreography or other dormant growth branches claimed.",
+    "Actual one-level growth/no-level scenarios, synthetic multilevel and skill insertion only. Growth-page skip and filtered-art paths not separately actual browser tested; count skip tested.",
+    "Full587, locked Vite/Vitest, fresh campaign, actual DOS audio/video differential and physical mobile unverified."
+  ]
+}

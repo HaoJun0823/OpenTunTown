@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {indexMiddle315} from './replay-natural-current-315.mjs';
+const [dir,ledgerPath]=process.argv.slice(2);
+assert(dir,'Usage: node tools/verify-natural-current-315.mjs OUTPUT_DIR [FROZEN_LEDGER]');
+const frozen=JSON.parse(fs.readFileSync(ledgerPath??new URL('../docs/validation/natural-current-continuation-315.json',import.meta.url),'utf8'));
+const index=indexMiddle315(path.join(dir,'scene412-seed.checkpoint'),dir);
+assert.deepEqual(index,frozen);assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dir,'index.json'),'utf8')),frozen);
+console.log('Frozen artifact bytes match:',index.stages.length,'stages,',index.checkpoints.length,'checkpoints. No replay performed.');

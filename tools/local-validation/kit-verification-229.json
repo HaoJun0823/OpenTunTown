@@ -1,0 +1,214 @@
+{
+  "batch": 229,
+  "baselineBatch": 228,
+  "playerSha256": "ffcfb6ec9ea6fa76bee75864ec5b56bc7b0a93441d59a7793bc40328f52e8b5a",
+  "manifestCases": 537,
+  "coreAssertions": {
+    "passed": 1108,
+    "failed": 0,
+    "mode": "offline node adapter"
+  },
+  "coordinatorTests": 32,
+  "releaseTests": 5,
+  "nativeRegistryTests": 7,
+  "architectureImports": 1262,
+  "architectureViolations": 0,
+  "browserEvaluations": [
+    {
+      "id": "browser-pda-229",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "reportSha256": "108d726b183263f21240f695f5a8c497d539dfe9f64f9417c3922becb4647cfd"
+    },
+    {
+      "id": "browser-field-items",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "reportSha256": "15d5956f81fb1801b955c9c5142b34311562c4b6441148b60886396f16106565"
+    },
+    {
+      "id": "browser-native-ui-226",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "reportSha256": "f2ed2fc362f32389305d6cf5457554c53a429397d7f1cc3d05c74be6df66b17f"
+    },
+    {
+      "id": "browser-equipment-228",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "reportSha256": "293abd6d3f74ad84ed5fa583589869695cc2b2e569a218406034e86bdd28b760"
+    }
+  ],
+  "browserReports": {
+    "browser-pda-229": {
+      "scope": "Actual late natural save, original PDA resource browsing, research groups and manufacture quotes; bag is read-only, not original field item-use parity.",
+      "build": 229,
+      "researchPages": [
+        {
+          "view": "development",
+          "page": 0,
+          "pages": 2,
+          "rows": 6,
+          "glyphs": 35,
+          "bitmapRows": 13
+        },
+        {
+          "view": "development",
+          "page": 1,
+          "pages": 2,
+          "rows": 6,
+          "glyphs": 36,
+          "bitmapRows": 13
+        }
+      ],
+      "bagPages": [
+        {
+          "view": "bag",
+          "page": 0,
+          "pages": 2,
+          "rows": 14,
+          "glyphs": 37,
+          "bitmapRows": 14
+        },
+        {
+          "view": "bag",
+          "page": 1,
+          "pages": 2,
+          "rows": 1,
+          "glyphs": 19,
+          "bitmapRows": 1
+        }
+      ],
+      "manufacturePages": [
+        {
+          "view": "manufacture",
+          "page": 0,
+          "pages": 3,
+          "rows": 7,
+          "glyphs": 24,
+          "bitmapRows": 7
+        },
+        {
+          "view": "manufacture",
+          "page": 1,
+          "pages": 3,
+          "rows": 7,
+          "glyphs": 24,
+          "bitmapRows": 7
+        },
+        {
+          "view": "manufacture",
+          "page": 2,
+          "pages": 3,
+          "rows": 6,
+          "glyphs": 24,
+          "bitmapRows": 6
+        }
+      ],
+      "stockCapRejected": true,
+      "missingMaterialsRejected": true,
+      "readOnlyCheckpointExact": true,
+      "actualPurchase": {
+        "id": 151,
+        "price": 100,
+        "stockBefore": 0,
+        "stockAfter": 1
+      },
+      "narrowViewport": true,
+      "legacyFallback": true,
+      "pageErrors": [],
+      "networkRequests": []
+    },
+    "browser-field-items": {
+      "scope": "Actual local original resources and genuine base checkpoint, modern field-item controls and original panels",
+      "tutorials": 3,
+      "research": true,
+      "manufacture": true,
+      "repeat": true,
+      "equipment": true,
+      "checkpoint": true,
+      "pageErrors": [],
+      "networkRequests": []
+    },
+    "browser-native-ui-226": {
+      "scope": "Original-resource canvas HUD and cursor, same-state legacy switch, original MENU2 PDA shell, actual field clicks and naturally emitted speech. Not full DOS UI parity.",
+      "build": 229,
+      "hudFrames": [
+        68,
+        71,
+        100,
+        327,
+        309,
+        65
+      ],
+      "cursorFrame": 27,
+      "baseCanvasUnchangedByHover": true,
+      "settingsPreserveSave": true,
+      "legacyFallback": true,
+      "pdaInsideGame": true,
+      "pdaOriginalSkin": true,
+      "clickRegression": true,
+      "speechWitnesses": [
+        {
+          "rectangle": {
+            "x": 64,
+            "y": 40,
+            "width": 118,
+            "height": 23
+          },
+          "glyphs": 6,
+          "borderTiles": 16
+        }
+      ],
+      "pageErrors": [],
+      "networkRequests": []
+    },
+    "browser-equipment-228": {
+      "scope": "Actual original three-party equipment view and exchange from genuine hardware-purchase save, real CHAIN glyphs and cursor, read-only exact checkpoint, keyboard and narrow viewport. Not full DOS menu parity.",
+      "build": 229,
+      "leaderView": {
+        "slot": 4,
+        "equipmentSlot": 0,
+        "page": 0,
+        "pages": 1,
+        "glyphs": 40,
+        "bitmapRows": 8
+      },
+      "companionView": {
+        "slot": 0,
+        "equipmentSlot": 2,
+        "page": 0,
+        "pages": 1,
+        "glyphs": 38,
+        "bitmapRows": 6
+      },
+      "sourceParty": 3,
+      "nativeToolbar": 8,
+      "bitmapLabels": true,
+      "nativeCursor": true,
+      "keyboardFocus": true,
+      "browseSaveUnchanged": true,
+      "exchange": {
+        "slot": 0,
+        "equipmentSlot": 2,
+        "from": 219,
+        "to": 309,
+        "stockBefore": 2,
+        "stockAfter": 1
+      },
+      "narrowViewport": true,
+      "legacyFallback": true,
+      "pageErrors": [],
+      "networkRequests": []
+    }
+  },
+  "initialEquipmentTimeout": true,
+  "exactBuildSerialRetryPassed": true,
+  "fullManifestExecuted": false,
+  "fullDosParity": false,
+  "limitations": [
+    "Read-only bag; native field use pending.",
+    "Modern page/confirmation behavior, original-resource presentation subset.",
+    "No locked full build or full campaign replay."
+  ]
+}

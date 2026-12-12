@@ -114,9 +114,13 @@ export function replayStraightBattleRetreat(grid:TileGrid,actors:readonly {sourc
  * steps from the numeric combat formation, then models 33DEE's
  * unconditional nonzero target write (including a failed search).
  * No claims about animation displacement or actual DOS time. */
+export interface OriginalRetreatSample{
+ phase:'prepared'|'sweep'|'final';sweep:number;
+ actors:{sourceSlot:number;entityId:number;position:number;target:number;direction:number;moves:number;pathActive:boolean;found:boolean}[];
+}
 export function replayOriginalBattleRetreat(grid:TileGrid,geometry:readonly {
  sourceSlot:number;entityId:number;entityType:number;flags:number;positionOffset:number;direction:number
-}[],anchor:number){
+}[],anchor:number,observe?:(sample:OriginalRetreatSample)=>void){
  offsetToTile(grid,anchor);
  const stride=4*grid.width;
  const inputs=geometry.filter(a=>a.entityType!==3&&!(a.flags&2)).map(a=>{
@@ -133,6 +137,10 @@ export function replayOriginalBattleRetreat(grid:TileGrid,geometry:readonly {
  // 33D2E executes the per-slot path callback, including the final FF
  // release. A failed path retains its target for the final write.
  let sweeps=0;
+ const capture=(phase:OriginalRetreatSample['phase'])=>observe?.({phase,sweep:sweeps,actors:inputs.map(a=>({
+   sourceSlot:a.sourceSlot,entityId:a.entityId,position:phase==='final'?a.target:a.position,target:a.target,
+   direction:a.direction,moves:a.moves,pathActive:!!a.path,found:a.found}))});
+ capture('prepared');
  do{
    if(++sweeps>501)throw new Error('Original retreat sweep budget exceeded');
    for(const a of inputs){
@@ -141,7 +149,9 @@ export function replayOriginalBattleRetreat(grid:TileGrid,geometry:readonly {
      if(!step){a.path=undefined;continue;}
      a.position=step.offset;a.direction=step.direction;a.moves+=step.cells.length;a.path.index++;
    }
+  capture('sweep');
  }while(inputs.some(a=>a.path));
+ capture('final');
  return {anchor,sweeps,actors:inputs.map(a=>({sourceSlot:a.sourceSlot,entityId:a.entityId,
    from:a.from,target:a.target,direction:a.direction,moves:a.moves,found:a.found,
    finalWrite:a.position!==a.target}))};

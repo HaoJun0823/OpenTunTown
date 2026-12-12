@@ -1,0 +1,141 @@
+{
+  "batch": 319,
+  "scope": "Two overbroad audit assertions rejected; neither was an engine failure or a gameplay rejection.",
+  "wholePoolContinuity": {
+    "expected": "Entire path pool unchanged between consecutive actor392 commands",
+    "observed": [
+      {
+        "beforeCommand": 34,
+        "slot": 1,
+        "busyBefore": false,
+        "busyAfter": true,
+        "cursorBefore": 34,
+        "cursorAfter": 0
+      },
+      {
+        "beforeCommand": 35,
+        "slot": 1,
+        "busyBefore": true,
+        "busyAfter": true,
+        "cursorBefore": 0,
+        "cursorAfter": 1
+      },
+      {
+        "beforeCommand": 36,
+        "slot": 1,
+        "busyBefore": true,
+        "busyAfter": true,
+        "cursorBefore": 1,
+        "cursorAfter": 2
+      },
+      {
+        "beforeCommand": 37,
+        "slot": 1,
+        "busyBefore": true,
+        "busyAfter": true,
+        "cursorBefore": 2,
+        "cursorAfter": 3
+      },
+      {
+        "beforeCommand": 38,
+        "slot": 1,
+        "busyBefore": true,
+        "busyAfter": true,
+        "cursorBefore": 3,
+        "cursorAfter": 4
+      },
+      {
+        "beforeCommand": 39,
+        "slot": 1,
+        "busyBefore": true,
+        "busyAfter": true,
+        "cursorBefore": 4,
+        "cursorAfter": 5
+      },
+      {
+        "beforeCommand": 40,
+        "slot": 1,
+        "busyBefore": true,
+        "busyAfter": true,
+        "cursorBefore": 5,
+        "cursorAfter": 6
+      },
+      {
+        "beforeCommand": 41,
+        "slot": 1,
+        "busyBefore": true,
+        "busyAfter": true,
+        "cursorBefore": 6,
+        "cursorAfter": 7
+      },
+      {
+        "beforeCommand": 42,
+        "slot": 1,
+        "busyBefore": true,
+        "busyAfter": true,
+        "cursorBefore": 7,
+        "cursorAfter": 8
+      },
+      {
+        "beforeCommand": 43,
+        "slot": 1,
+        "busyBefore": true,
+        "busyAfter": true,
+        "cursorBefore": 8,
+        "cursorAfter": 9
+      },
+      {
+        "beforeCommand": 44,
+        "slot": 1,
+        "busyBefore": true,
+        "busyAfter": true,
+        "cursorBefore": 9,
+        "cursorAfter": 10
+      },
+      {
+        "beforeCommand": 45,
+        "slot": 1,
+        "busyBefore": true,
+        "busyAfter": true,
+        "cursorBefore": 10,
+        "cursorAfter": 11
+      },
+      {
+        "beforeCommand": 46,
+        "slot": 1,
+        "busyBefore": true,
+        "busyAfter": false,
+        "cursorBefore": 11,
+        "cursorAfter": 20
+      }
+    ],
+    "resolution": "Compare actor392 and descriptor0 across its consecutive commands. Actual interleaved actor714 events allocate/advance/release descriptor1."
+  },
+  "finalPoolIdle": {
+    "expected": "No busy path descriptors in final field",
+    "observed": [
+      {
+        "pathSlot": 0,
+        "cursor": 0,
+        "owners": [
+          {
+            "slot": 0,
+            "id": 552
+          }
+        ]
+      },
+      {
+        "pathSlot": 1,
+        "cursor": 0,
+        "owners": [
+          {
+            "slot": 1,
+            "id": 559
+          }
+        ]
+      }
+    ],
+    "resolution": "The last result command releases both result paths. Final scene156 has newly owned follower paths; validate actual owners instead of requiring global idle."
+  },
+  "canonicalRouteUnchanged": true
+}

@@ -66,7 +66,7 @@ export type SharedBattleActionResume=BattleActionRequest|'advanced'|{
 export type VMEvent =
   | {kind:'dialogue';instruction:DialogueInstruction;text:string;presentation?:{timer?:number;skipPause?:boolean}}
   | {kind:'choice';options:{label:string;target:number}[]}
-  | {kind:'wait';ticks:number;frame?:'draw'|'update'|'present';requiresWorldUpdate?:true;inputInterruptible?:true;demo?:{index:number;count:number}}
+  | {kind:'wait';ticks:number;frame?:'draw'|'update'|'present';requiresWorldUpdate?:true;inputInterruptible?:true;demo?:{index:number;count:number};resultPresentation?:0x46|0x47|0x25|0x48;resultMapRestored?:true}
   | {kind:'movie';archive:number;start:number;count:number;nextFrame:number;remaining:number}
   | {kind:'map-image';archive:number;start:number;count:number;nextFrame:number;remaining:number}
   | {kind:'battle-action';opcode:number;request:BattleActionRequest}
@@ -105,7 +105,14 @@ export interface ChnaWorldService{
   elapsedTime?():{hours:number;minutes:number};
   worldTime?():{hour:number;minute:number};
   completedBattle?(request:Extract<VMEvent,{kind:'battle'}>):{outcome:1|2;inventory:ScriptState['inventory'];rngCursor:number;flags?:number[];variables?:number[]};
-  battleReward?(opcode:0x46|0x48,state:ScriptState,randomCursor?:number):{money:number;audio?:ScriptState['audio']};
+  battleReward?(opcode:0x46|0x48,state:ScriptState,randomCursor?:number,deferRestore?:true):{money:number;audio?:ScriptState['audio']};
+  finishBattleReward?(state:ScriptState,randomCursor?:number):{audio?:ScriptState['audio']};
+  /** Diagnostic host transaction at the genuine 48 restored-map wait.
+   * Preparation must be side-effect free; publish validates ownership
+   * before changing the world and cannot fail after publishing. */
+  preparePostRestoreUpdates?(state:ScriptState,randomCursor:number):{
+    flags:number[];variables:number[];randomCursor:number;publish:()=>void;
+  };
   battleDefeat?(opcode:0x47|0x25,state:ScriptState,randomCursor?:number):ScriptState['audio']|undefined;
   dialoguePresentation?():{timer?:number;skipPause?:boolean};
   dialogueAcknowledged?(instruction:DialogueInstruction):void;
@@ -159,6 +166,7 @@ export class ScriptVM {
   private remaining:number;
   private lastDialogue?:DialogueInstruction;
   private pending?:VMEvent;
+  private appliedPostRestoreWait?:VMEvent;
   private settlement?:BattleSettlement;
   private preview=false;
   private rewardPrepared=false;
@@ -167,6 +175,10 @@ export class ScriptVM {
   private rehearsalArmed=false;
   private rewardApplied=false;
   private lossPrepared=false;
+  private pausePreparedVictory=false;
+  private pauseRewardApplication=false;
+  private pauseRewardRestored=false;
+  private defeatPresentation?:'retreat'|'restore';
   private readonly history:ScriptTrace[]=[];
   constructor(private readonly chapters:ReadonlyMap<number,ChapterScripts>,
     start:{chapter:number;kind:'index'|'offset';value:number},
@@ -346,6 +358,13 @@ export class ScriptVM {
         if(!i)throw new Error('Missing decoded instruction');
         const record=(detail:string)=>this.history.push({chapter,offset,opcode,detail});
         if(i.kind==='unsupported'){record(i.reason);return this.stop(`Unsupported opcode 0x${opcode.toString(16)} at chapter ${chapter}:0x${offset.toString(16)}`);}
+        // The original 25 begins with 2DAAD fade, then restores the
+        // world. Suspend before consuming 25; do not charge its
+        // instruction budget, call its guard, or trace it twice.
+        if(opcode===0x25&&this.defeatPresentation==='restore'){
+          this.defeatPresentation=undefined;this.remaining++;
+          return this.pending={kind:'wait',ticks:0,inputInterruptible:true,resultPresentation:0x25};
+        }
         this.options.worldService?.beforeInstruction?.(i);
         this.pc=i.nextOffset;
         if(i.kind==='end'){
@@ -511,7 +530,15 @@ export class ScriptVM {
           case 0x46:{
             if(this.options.worldService?.battleReward){
               state.money=this.options.worldService.battleReward(0x46,this.snapshot,this.randomCursor).money;
-              record('Original shared victory reward preparation');break;
+              record('Original shared victory reward preparation');
+              // 46 has really executed; the PC already points at
+              // its successor. This optional host acknowledgment
+              // cannot rerun 46 or apply 48 before the presentation.
+              if(this.pausePreparedVictory){
+                this.pausePreparedVictory=false;
+                return this.pending={kind:'wait',ticks:0,inputInterruptible:true,resultPresentation:0x46};
+              }
+              break;
             }
             if((!this.preview&&!this.commitArmed)||!this.settlement?.reward||this.rewardPrepared||this.rewardApplied)
               return this.stop('Battle reward preparation requires a fresh victory preview');
@@ -522,9 +549,21 @@ export class ScriptVM {
           }
           case 0x48:{
             if(this.options.worldService?.battleReward){
-              const q=this.options.worldService.battleReward(0x48,this.snapshot,this.randomCursor);
+              const defer=this.pauseRewardApplication;
+              const q=this.options.worldService.battleReward(0x48,this.snapshot,this.randomCursor,defer?true:undefined);
               state.money=q.money;if(q.audio)state.audio=structuredClone(q.audio);
-              record('Original shared victory reward and bounded restoration');break;
+              record('Original shared victory reward and bounded restoration');
+              if(defer){
+                this.pauseRewardApplication=false;
+                return this.pending={kind:'wait',ticks:0,inputInterruptible:true,resultPresentation:0x48};
+              }
+              // A host skipping reward art may still own the restored
+              // map boundary. 48 and its reward are already executed.
+              if(this.pauseRewardRestored){
+                this.pauseRewardRestored=false;
+                return this.pending={kind:'wait',ticks:0,inputInterruptible:true,resultMapRestored:true};
+              }
+              break;
             }
             const r=this.settlement?.reward;
             if((!this.preview&&!this.commitArmed)||!r||!this.rewardPrepared||this.rewardApplied)
@@ -549,7 +588,12 @@ export class ScriptVM {
           case 0x47:{
             if(this.options.worldService?.battleDefeat){
               this.options.worldService.battleDefeat(0x47,this.snapshot,this.randomCursor);
-              record('Original shared defeat retreat preparation');break;
+              record('Original shared defeat retreat preparation');
+              if(this.defeatPresentation==='retreat'){
+                this.defeatPresentation='restore';
+                return this.pending={kind:'wait',ticks:0,inputInterruptible:true,resultPresentation:0x47};
+              }
+              break;
             }
             if(!this.preview||this.settlement?.outcome!==1||this.lossPrepared)
               return this.stop('Defeat restoration requires a fresh defeat preview');
@@ -844,11 +888,15 @@ export class ScriptVM {
    * another battle. The host must discard, not commit, this draft. */
   /** Resolve the original 1F result branch through the installed
    * owner. The host cannot pass an arbitrary win/loss payload. */
-  resumeSharedBattle():VMEvent{
+  resumeSharedBattle(presentVictory=false,presentDefeat=false,presentReward=false,presentRestore=false):VMEvent{
     const e=this.pending,svc=this.options.worldService;
     if(e?.kind!=='battle'||!svc?.completedBattle||!this.options.random)
       throw new Error('No shared ordinary battle pending');
     const r=svc.completedBattle(e);
+    this.pausePreparedVictory=presentVictory&&!presentReward&&r.outcome===2;
+    this.pauseRewardApplication=presentReward&&r.outcome===2&&!!svc.finishBattleReward;
+    this.pauseRewardRestored=presentRestore&&r.outcome===2;
+    this.defeatPresentation=presentDefeat&&r.outcome===1?'retreat':undefined;
     const next=cloneScriptState({...this.draft,inventory:r.inventory,...(r.flags?{flags:r.flags}:{}),...(r.variables?{variables:r.variables}:{})});
     const rng=new OriginalRandom(this.options.random.stream,r.rngCursor);
     this.draft=next;this.random=rng;this.pending=undefined;
@@ -887,9 +935,37 @@ export class ScriptVM {
       return this.run();
     }catch(e){return this.stop(String(e));}
   }
+  /** The restored-map owner may explicitly apply the bounded 2FBC1
+   * projection. No script PC movement, second reward, or caller
+   * supplied world/register values. Validate both owners before publish. */
+  get postRestoreUpdatesApplied(){return !!this.pending&&this.appliedPostRestoreWait===this.pending;}
+  applyPostRestoreUpdates():void{
+    const e=this.pending,svc=this.options.worldService;
+    if(e?.kind!=='wait'||!e.resultMapRestored||this.postRestoreUpdatesApplied||
+       !svc?.preparePostRestoreUpdates||!this.random||!this.options.random)
+      throw Error('No fresh original 48 post-restore update owner');
+    const q=svc.preparePostRestoreUpdates(this.snapshot,this.random.cursor);
+    const draft=cloneScriptState({...this.draft,flags:q.flags,variables:q.variables});
+    const random=new OriginalRandom(this.options.random.stream,q.randomCursor);
+    if(this.pending!==e)throw Error('Original post-restore wait changed during preparation');
+    q.publish();
+    this.draft=draft;this.random=random;this.appliedPostRestoreWait=e;
+  }
   advance():VMEvent{
     if(this.pending?.kind!=='dialogue'&&this.pending?.kind!=='wait')throw new Error('Not waiting for dialogue or timer advance');
     if(this.pending.kind==='wait'&&this.pending.requiresWorldUpdate)throw new Error('Original live world update continuation not integrated');
+    if(this.pending.kind==='wait'&&this.pending.resultPresentation===0x48){
+      const svc=this.options.worldService;
+      if(!svc?.finishBattleReward)throw Error('Original 48 restoration owner missing');
+      try{
+        const q=svc.finishBattleReward(this.snapshot,this.randomCursor);
+        if(q.audio)this.draft.audio=structuredClone(q.audio);
+        if(this.pauseRewardRestored){
+          this.pauseRewardRestored=false;
+          return this.pending={kind:'wait',ticks:0,inputInterruptible:true,resultMapRestored:true};
+        }
+      }catch(error){return this.stop(String(error));}
+    }
     if(this.pending.kind==='dialogue')this.options.worldService?.dialogueAcknowledged?.(this.pending.instruction);
     if(this.pending.kind==='wait'&&this.pending.demo){
       const {index,count}=this.pending.demo,service=this.options.worldService;

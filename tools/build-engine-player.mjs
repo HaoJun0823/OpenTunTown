@@ -16,7 +16,8 @@ try {
     path.join(root,'src/player/main.ts')],{stdio:'inherit',cwd:root});
   const loader = "\nconst System = (() => {\n  const registry = new Map();\n  return {\n    register(id, deps, declare) { registry.set(id,{deps,declare,exports:{},state:0}); },\n    import(id) {\n      const m=registry.get(id);\n      if(!m) throw new Error('Missing module '+id);\n      if(m.state===2)return m.exports;\n      if(m.state===1)throw new Error('Circular module '+id);\n      m.state=1;\n      const instance=m.declare((key,value)=>{\n        if(typeof key==='object')Object.assign(m.exports,key);else m.exports[key]=value;\n        return value;\n      },{id});\n      m.deps.forEach((dep,i)=>instance.setters[i]?.(System.import(dep)));\n      instance.execute();m.state=2;return m.exports;\n    }\n  };\n})();\n";
   const template=readFileSync(path.join(root,'engine-player.html'),'utf8');
-  const batch=JSON.parse(readFileSync(path.join(root,'tools/local-validation/manifest.json'),'utf8')).baselineBatch;
+  const manifest=JSON.parse(readFileSync(path.join(root,'tools/local-validation/manifest.json'),'utf8'));
+  const batch=manifest.playerBuild??manifest.baselineBatch;
   if(!Number.isSafeInteger(batch)||!template.includes(`id="build-version" data-build="${batch}"`)||
       !template.includes(`BUILD ${batch}</div>`))throw new Error('Player/manifest build identity mismatch');
   const marker='<script type="module" src="/src/player/main.ts"></script>';

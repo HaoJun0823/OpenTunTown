@@ -33,6 +33,8 @@ with sync_playwright() as p:
     page.get_by_role('button',name='研究 1 · 阶段 0 · 尚需 1',exact=True).click()
     page.get_by_role('button',name='制造',exact=True).click()
     menu_ready('返回地图')
+    select_product=page.get_by_role('button',name='选择制造 繃帶',exact=True)
+    if select_product.is_visible():select_product.click()
     page.get_by_role('button',name='繃帶 · 200 元',exact=True).click()
     page.get_by_role('button',name='繃帶 ×5 · 免费补充',exact=True).click()
     page.get_by_role('button',name='装备',exact=True).click()

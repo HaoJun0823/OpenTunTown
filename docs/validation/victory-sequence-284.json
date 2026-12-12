@@ -1,0 +1,88 @@
+{
+  "scope": "Original ORC40/37 diagnostic victories; combined read-only GF and twenty mode-2 callback preview from real 48 restore wait; not natural progression or DOS differential.",
+  "native": true,
+  "contracts": [
+    {
+      "address": "0x2fe7d",
+      "hex": "e88dd2feff83bb79f4000000"
+    },
+    {
+      "address": "0x2fe8f",
+      "hex": "c78339ee000000000000e8b8c8feff"
+    },
+    {
+      "address": "0x2fea4",
+      "hex": "e818fdffff813ded750000b0040000770e"
+    },
+    {
+      "address": "0x2fee0",
+      "hex": "e81ecefeff5e8b83b9fa0000898339bc0000"
+    }
+  ],
+  "sequences": [
+    {
+      "scene": 157,
+      "encounter": 40,
+      "returnFrames": 85,
+      "restoreFrames": 20,
+      "totalFrames": 105,
+      "callbackActors": 0,
+      "distinctRestoreRgba": 1,
+      "rng": 5552,
+      "readOnly": true,
+      "returnPixelMatch": true
+    },
+    {
+      "scene": 274,
+      "encounter": 37,
+      "returnFrames": 92,
+      "restoreFrames": 20,
+      "totalFrames": 112,
+      "callbackActors": 0,
+      "distinctRestoreRgba": 1,
+      "rng": 5480,
+      "readOnly": true,
+      "returnPixelMatch": true
+    }
+  ],
+  "seed": {
+    "leadId": 1,
+    "level": 30,
+    "hp": 144,
+    "mp": 80,
+    "base": [
+      68,
+      49,
+      27
+    ]
+  },
+  "baselineComparison": {
+    "baselineBatch": 283,
+    "candidateBatch": 284,
+    "allRowsEqual": true,
+    "allReturnPreviewsEqual": true,
+    "baselineReportSha256": "633d4711815fd32805ace2e78e5439759b02d79da7af27eced5e547f7d038502",
+    "candidateReportSha256": "99cfb5205f08bfa68d1a425001d9e4d4f8e96b17cbf4656415cf9823d5ace250",
+    "comparison": "Complete JSON-serialized rows and original GF preview metadata; sequence-specific fields excluded."
+  },
+  "battleSummaries": [
+    {
+      "scene": 157,
+      "encounter": 40,
+      "actions": 29,
+      "ticks": 1411,
+      "rng": 5552,
+      "outcome": 2,
+      "commit": true
+    },
+    {
+      "scene": 274,
+      "encounter": 37,
+      "actions": 25,
+      "ticks": 1243,
+      "rng": 5480,
+      "outcome": 2,
+      "commit": true
+    }
+  ]
+}

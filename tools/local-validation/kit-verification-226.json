@@ -1,0 +1,344 @@
+{
+  "batch": 226,
+  "baselineBatch": 225,
+  "scope": "Original-resource in-game UI first-stage presentation; not full original GUI parity",
+  "manifestCases": 531,
+  "playerSha256": "2647fbd7c9bac3d6053b3f8f1d992da9e706b6c6158e2ab8b845ce25dbe63bd2",
+  "coreAssertions": {
+    "pass": 1095,
+    "fail": 0,
+    "mode": "offline strict Node adapter"
+  },
+  "coordinatorTests": 32,
+  "releaseTests": 5,
+  "registryTests": 7,
+  "architectureImports": 1244,
+  "architectureViolations": 0,
+  "nativeLedger": {
+    "dispatch_entries": 185,
+    "distinct_dispatch_entries": 176,
+    "known_native_entries": 401,
+    "matrix_source_refs": 491,
+    "registry_source_refs": 777,
+    "documented_dependencies": 225,
+    "status": {
+      "CHNA": {
+        "partial": 119
+      },
+      "MAPW_LIVE": {
+        "partial": 33
+      },
+      "MAPW_PACKED": {
+        "partial": 33
+      }
+    },
+    "ida_function_count": null,
+    "ida_export_status": "unavailable"
+  },
+  "browserEvaluations": [
+    {
+      "id": "browser-native-ui-226",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": []
+    },
+    {
+      "id": "browser-field-items",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": []
+    },
+    {
+      "id": "browser-experience-223",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": []
+    },
+    {
+      "id": "browser-interaction-audio-225",
+      "status": "PASS",
+      "message": "本用例的现有断言与验收范围通过",
+      "metrics": {},
+      "issues": []
+    }
+  ],
+  "browserReports": {
+    "browser-native-ui-226": {
+      "scope": "Original-resource canvas HUD and cursor, same-state legacy switch, original MENU2 PDA shell, actual field clicks and naturally emitted speech. Not full DOS UI parity.",
+      "build": 226,
+      "hudFrames": [
+        68,
+        71,
+        100,
+        327,
+        309,
+        65
+      ],
+      "cursorFrame": 27,
+      "baseCanvasUnchangedByHover": true,
+      "settingsPreserveSave": true,
+      "legacyFallback": true,
+      "pdaInsideGame": true,
+      "pdaOriginalSkin": true,
+      "clickRegression": true,
+      "speechWitnesses": [
+        {
+          "rectangle": {
+            "x": 64,
+            "y": 40,
+            "width": 118,
+            "height": 23
+          },
+          "glyphs": 6,
+          "borderTiles": 16
+        }
+      ],
+      "pageErrors": [],
+      "networkRequests": []
+    },
+    "browser-field-items": {
+      "scope": "Actual local original resources and genuine base checkpoint, modern field-item controls and original panels",
+      "tutorials": 3,
+      "research": true,
+      "manufacture": true,
+      "repeat": true,
+      "equipment": true,
+      "checkpoint": true,
+      "pageErrors": [],
+      "networkRequests": []
+    },
+    "browser-experience-223": {
+      "scope": "Actual Chromium touch/mobile, filters, marker raster, player preference controls, unchanged loaded save and report build. No full DOS parity.",
+      "build": 226,
+      "scene": 156,
+      "pinkBefore": 442,
+      "pinkAfter": 0,
+      "nativeCanvasSha256": "fed6876cfc937af3131bfb526a7dc72de6ccf080fb266df7073890b09928df4a",
+      "subtleCanvasSha256": "23b136084149a81d2ff96e26d9ecb347d715aa3f3f57b4cb5d5eb45fbddf4703",
+      "filters": [
+        "pixel",
+        "scale2x",
+        "smooth",
+        "crt"
+      ],
+      "originalCanvasUnchangedByFilter": true,
+      "saveUnchangedBySettings": true,
+      "rewardControls": true,
+      "resetSettings": true,
+      "viewports": [
+        [
+          320,
+          700
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          844,
+          390
+        ]
+      ],
+      "touchRepeat": 9,
+      "touchRelease": true,
+      "touchCancel": true,
+      "immersiveFallback": true,
+      "missingChapterRejected": true,
+      "pageErrors": [],
+      "networkRequests": []
+    },
+    "browser-interaction-audio-225": {
+      "scope": "Actual original alternate-route checkpoint, real player pointer and UI preference, original PCM and actual WebAudio lifecycle; not DOS audio timing parity.",
+      "build": 226,
+      "scene": 481,
+      "leadAnimation": 14,
+      "emptyClick": [
+        121,
+        126
+      ],
+      "switchReference": 114,
+      "actualPointerPass": true,
+      "speedPreference": true,
+      "audio": {
+        "sample": {
+          "id": 9,
+          "duration": 2.5283446712018143
+        },
+        "normalDeadline": 5.1006167800453515,
+        "acceleratedDeadline": 0.7264659863945578,
+        "restoredDeadline": 4.673950113378685,
+        "finiteEnded": true,
+        "idReleaseOrder": true,
+        "infiniteNormalRate": true,
+        "replacementSurvives": true,
+        "resetReleased": true,
+        "traces": [
+          {
+            "kind": "play",
+            "at": 0.03192743764172336,
+            "channel": 5,
+            "id": 9,
+            "loops": 2,
+            "rate": 1,
+            "until": 5.1006167800453515
+          },
+          {
+            "kind": "rate",
+            "at": 0.10158730158730159,
+            "rate": 8
+          },
+          {
+            "kind": "retime",
+            "at": 0.10158730158730159,
+            "channel": 5,
+            "id": 9,
+            "loops": 2,
+            "rate": 8,
+            "until": 0.7264659863945578
+          },
+          {
+            "kind": "rate",
+            "at": 0.16253968253968254,
+            "rate": 1
+          },
+          {
+            "kind": "retime",
+            "at": 0.16253968253968254,
+            "channel": 5,
+            "id": 9,
+            "loops": 2,
+            "rate": 1,
+            "until": 4.673950113378685
+          },
+          {
+            "kind": "release-request",
+            "at": 0.16253968253968254,
+            "channel": 5,
+            "id": null
+          },
+          {
+            "kind": "stop",
+            "at": 0.16253968253968254,
+            "channel": 5,
+            "id": 9,
+            "reason": "explicit-channel"
+          },
+          {
+            "kind": "rate",
+            "at": 0.16253968253968254,
+            "rate": 8
+          },
+          {
+            "kind": "play",
+            "at": 0.16253968253968254,
+            "channel": 5,
+            "id": 9,
+            "loops": 1,
+            "rate": 8,
+            "until": 0.49058276643990933
+          },
+          {
+            "kind": "ended",
+            "at": 0.5021315192743764,
+            "channel": 5,
+            "id": 9,
+            "loops": 1,
+            "rate": 8
+          },
+          {
+            "kind": "play",
+            "at": 0.7024036281179138,
+            "channel": 4,
+            "id": 9,
+            "loops": 0,
+            "rate": 1,
+            "until": null
+          },
+          {
+            "kind": "play",
+            "at": 0.7024036281179138,
+            "channel": 1,
+            "id": 9,
+            "loops": 0,
+            "rate": 1,
+            "until": null
+          },
+          {
+            "kind": "release-request",
+            "at": 0.7024036281179138,
+            "channel": null,
+            "id": 9
+          },
+          {
+            "kind": "stop",
+            "at": 0.7024036281179138,
+            "channel": 1,
+            "id": 9,
+            "reason": "explicit-id"
+          },
+          {
+            "kind": "release-request",
+            "at": 0.7024036281179138,
+            "channel": 4,
+            "id": null
+          },
+          {
+            "kind": "stop",
+            "at": 0.7024036281179138,
+            "channel": 4,
+            "id": 9,
+            "reason": "explicit-channel"
+          },
+          {
+            "kind": "play",
+            "at": 0.7024036281179138,
+            "channel": 3,
+            "id": 9,
+            "loops": 1,
+            "rate": 8,
+            "until": 1.0304467120181406
+          },
+          {
+            "kind": "release-request",
+            "at": 0.7024036281179138,
+            "channel": 3,
+            "id": null
+          },
+          {
+            "kind": "stop",
+            "at": 0.7024036281179138,
+            "channel": 3,
+            "id": 9,
+            "reason": "explicit-channel"
+          },
+          {
+            "kind": "play",
+            "at": 0.7024036281179138,
+            "channel": 3,
+            "id": 9,
+            "loops": 0,
+            "rate": 1,
+            "until": null
+          }
+        ],
+        "warnings": []
+      },
+      "pageErrors": [],
+      "networkRequests": []
+    }
+  },
+  "knownLimitations": [
+    "Partial native UI presentation only. PDA list and remaining menus are host controls.",
+    "Cursor artwork and selected hit/direction states, not full DOS cursor timing or diagonal movement.",
+    "Simple bitmap dialogue only; portrait, expanded tokens, tail, typing and other branches not fully migrated.",
+    "New battle left-click entry not independently exercised in a full browser combat case.",
+    "Full 531 cases, locked Vite/Vitest, DOS differential and mobile hardware not rerun.",
+    "No original game resources or private saves included in public distribution."
+  ],
+  "actualFinalBrowserBuild": true,
+  "fullManifestExecuted": false,
+  "fullNaturalReplayExecuted": false
+}

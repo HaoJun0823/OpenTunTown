@@ -20,6 +20,7 @@ import {MapwWorldRuntime,battleMapLiveType, type MapwWorldState} from '../src/co
 import {SceneCatalog,originalMapByteAnchor,readOriginalMapDword,offsetToTile} from '../src/core/scene/SceneCatalog.js';
 import {SceneWorld} from '../src/core/scene/SceneWorld.js';
 import {AnimationCatalog} from '../src/core/scene/Animation.js';
+import {originalAudioCue} from '../src/core/scene/OriginalAudio.js';
 import {MapImageArchive} from '../src/core/graphics/MapImageArchive.js';
 import type {TileGrid} from '../src/core/graphics/MapGraphics.js';
 const grid:TileGrid={width:10,height:10,dataOffset:20,cells:new Uint32Array(100)};
@@ -61,7 +62,7 @@ function catalog(options?:{sceneTransition?:true;destinationFlags?:number;region
  }
  return new SceneCatalog(b);
 }
-function animation(emptyGf=false,physical=false){
+function animation(emptyGf=false,physical=false,sampleGF=false){
  const b=new Uint8Array(1800),v=new DataView(b.buffer);
  v.setUint32(0,8,true);b.set([68,79,77,79],4);
  for(let i=0;i<405;i++)v.setUint32(8+4*i,1640,true);
@@ -76,6 +77,12 @@ function animation(emptyGf=false,physical=false){
    v.setUint32(12,1680,true);
    for(let i=0;i<4;i++)v.setUint32(1680+4*i,1700,true);
    b.set([253,0,11,0,0,0,0,0,0,0,0,0,255,255],1700);
+ }
+ if(sampleGF){
+   v.setUint32(12,1680,true);
+   for(let i=0;i<4;i++)v.setUint32(1680+4*i,1700,true);
+   // FD 11, F9 7 2, F8 7, image+geometry, FFFF.
+   [0xfd,11,0xf9,7,2,0xf8,7,0,0x0101,0,0,0xffff].forEach((w,i)=>v.setUint16(1700+2*i,w,true));
  }
  return new AnimationCatalog(b);
 }
@@ -824,6 +831,20 @@ describe('Native CHNA 27 packed map lifecycle',()=>{
    expect(q.world.state.chnaAudio).toEqual(q.script?.audio);
    expect(vm.events.flatMap(e=>e.kind==='presentation-request'&&e.service==='music-configure'?[e.words]:[])).toEqual([dest,temporary,dest]);
  });
+ it('publishes the committed edited destination music words, not the immutable catalog',()=>{
+   const {rt,s}=fixture([[0x4040]]);
+   const seeded=rt.seedChna(s,player,undefined,3);
+   const entry=seeded.world.entry(6),original=entry.musicIds[0];
+   seeded.world.setFirstMusicWord(entry.headerOffset,56);
+   const q=rt.chnaTransition(seeded,[12]);
+   expect(q.kind).toBe('advanced');
+   const words=[56,...entry.musicIds.slice(1),...entry.musicParameters];
+   expectSceneLoad(q.events.find(e=>e.kind==='scene-load'),{music:'replace',musicWords:words});
+   expect(q.state.chnaAudio?.current).toEqual(words);
+   expect(q.state.world.catalog.entry(6).musicIds[0]).toBe(original);
+   const ts=rt.chnaTransition(seeded,[12,0x5354]);
+   expectSceneLoad(ts.events.find(e=>e.kind==='scene-load'),{music:'preserve',musicWords:undefined});
+ });
  it('TS preserves both audio arrays; BN still packs old records but skips native exit presentation',()=>{
    const ts=fixture([[0x27,12,0x5354,0x4040]]);
    expect(ts.vm.run().kind).toBe('end');const result=ts.vm.finish();expect(result.script?.audio).toEqual(audio);expect(result.world.state.chnaAudio).toEqual(audio);
@@ -1454,7 +1475,7 @@ describe('Native CHNA five-slot party and presentation services',()=>{
    const ch=new Map([[0,chapter78([words,loss,[0x0b,100,1,0x4040]])]]);
    const initial=createScriptState(100);initial.inventory=statusStock?[{id:253,count:1}]:[{id:331,count:2}];
    const vm=new ChnaWorldSession(rt,start,ch,initial,{player,party:p,controls:{control:4},...(evacuation?{camera:{x:0,y:0}}:{}),...(presentation?{presentation}:{}),...(paletteEffects?{paletteEffects:true as const}:{})});
-   return {vm,s:start,initial,p};
+   return {vm,s:start,initial,p,rt};
  }
  it('retains a protected enemy map record on victory while awarding the original result',()=>{
     const f=combatFixture([0x1f,77,1,0x46,0x48,0x4040]);
@@ -1936,6 +1957,344 @@ it('stages 5C GF and MAPW together, synchronizes live registers and rejects inco
    expect(released.combat.frameUpdates).toBe(1);
 
  });
+ it('updates an explicit CHNA live type through MAPW10 and MAPW11 without mutating the packed backing or earlier draft',()=>{
+   const {rt,s}=setup([10,0x8006,0x0305,11,0x8000,0x8008,8,3,10,0,1]);
+   const r=s.world.editHeader(132).records[6];r.field09=3;r.field12=1;r.field08=16;r.field11=0;
+   const base=rt.beginBattleMapActors(s,[4,5],4)!;
+   const seeded=rt.battleInterludeMapCommand(base,[4,5],0x15,[0x8000,0x8008,8,0x1234],6).draft;
+   const q=rt.battleMapSweep(seeded,5052),next=rt.battleMapSweep(q.draft,5052),last=rt.battleMapSweep(next.draft,5052);
+   expect([q.summary.opcodes,next.summary.opcodes,last.summary.opcodes]).toEqual([{'10':1},{'11':1},{'10':1}]);
+   expect([q.draft,next.draft,last.draft].map(d=>battleMapLiveType(d,6))).toEqual([0x0305,3,0]);
+   expect([q.draft,next.draft,last.draft].map(d=>rt.battleMapOverlays(d)[0].record.field08)).toEqual([5,3,0]);
+   expect([q.draft,next.draft,last.draft].map(d=>record(d.state,6).field08)).toEqual([16,16,16]);
+   expect([q,next,last].map(d=>d.summary.events.filter(e=>e.kind==='frame').length)).toEqual([1,1,1]);
+   expect([q,next,last].map(d=>d.summary.rngAfter)).toEqual([5052,5052,5052]);
+   expect([q.draft,next.draft,last.draft].map(d=>d.ticks)).toEqual([1,2,3]);
+   expect(battleMapLiveType(seeded,6)).toBe(0x1234);expect(battleMapLiveType(base,6)).toBe(16);
+   expect(record(seeded.state,6).field20).toBe(0);expect(record(s,6).field08).toBe(16);
+ });
+ it('accepts a full native type word from a MAPW11 write without any previous CHNA override',()=>{
+   const {rt,s}=setup([11,0x8000,0x8008,8,65535,10,3,1]);
+   const r=s.world.editHeader(132).records[6];r.field09=3;r.field12=1;r.field08=16;r.field11=0;
+   const base=rt.beginBattleMapActors(s,[4,5],4)!;
+   const q=rt.battleMapSweep(base,5052),next=rt.battleMapSweep(q.draft,5052);
+   expect(battleMapLiveType(q.draft,6)).toBe(65535);expect(rt.battleMapOverlays(q.draft)[0].record.field08).toBe(255);
+   expect(battleMapLiveType(next.draft,6)).toBe(3);expect(record(next.draft.state,6).field08).toBe(16);
+   expect(base.liveTypes).toBe(undefined);expect(record(base.state,6).field20).toBe(0);
+ });
+ it('retains narrow legacy MAPW type projection, and rejects a later invalid target without publishing partial live writes',()=>{
+   const {rt,s}=setup([10,0x8006,0x0503,10,0x8005,0x0700,1]);
+   const r=s.world.editHeader(132).records[6];r.field09=3;r.field12=1;r.field08=0;r.field11=0;
+   const base=rt.beginBattleMapActors(s,[4,5],4)!;
+   const q=rt.battleMapSweep(base,5052).draft;
+   expect(()=>rt.battleMapSweep(q,5052)).toThrow();expect(battleMapLiveType(q,6)).toBe(0x0503);
+   expect(record(q.state,6).field20).toBe(6);expect(record(s,6).field20).toBe(0);
+   const f=setup([10,3,1]);const rr=f.s.world.editHeader(132).records[6];rr.field09=3;rr.field12=1;rr.field11=0;
+   const narrow=f.rt.battleMapSweep(f.rt.beginBattleMapActors(f.s,[4,5],4)!,5052).draft;
+   expect(record(narrow.state,6).field08).toBe(3);expect(narrow.liveTypes).toBe(undefined);
+ });
+ it('discards an earlier physical-slot live type write when a later slot fails in the same composite sweep',()=>{
+   const {rt,s}=setup([10,0x0305,10,0x8004,0x1234,1]);
+   const sec=s.world.editHeader(132);for(const slot of [5,6]){const r=sec.records[slot];r.field09=3;r.field12=1;r.field11=0;}
+   sec.records[6].field20=4;
+   const base=rt.beginBattleMapActors(s,[4],4)!;
+   const seeded=rt.battleInterludeMapCommand(base,[4],0x15,[0x8000,0x8008,7,0x0402],5).draft;
+   const before=rt.battleMapOverlays(seeded);
+   expect(()=>rt.battleMapSweep(seeded,5052)).toThrow();
+   expect(battleMapLiveType(seeded,5)).toBe(0x0402);expect(seeded.ticks).toBe(0);
+   expect(rt.battleMapOverlays(seeded)).toEqual(before);expect(record(seeded.state,5).field20).toBe(0);
+   expect(record(s,5).field08).toBe(0);expect(record(s,6).field20).toBe(4);
+ });
+ it('projects exactly twenty mode-2 callbacks from existing countdowns without ordinary prepare or clock updates',()=>{
+   const {rt,s}=setup([2,6,1],grid,undefined,{randomCursor:5052,viewportX:0});
+   const r=s.world.editHeader(132).records[6];r.field09=2;r.field12=1;r.field08=3;r.field11=2;
+   s.actors[6].remainingDelay=1;s.actors[6].prepared=true;
+   s.pendingScript={scene:4,slot:5,reference:42,cause:'interaction'};
+   s.chnaCamera={x:0,y:0,targetX:0,targetY:0,frame:7};s.chnaSweepPhase=23;
+   const frames=rt.projectPostRestoreUpdates(s);
+   expect(frames.length).toBe(20);expect(frames.map(f=>f.summary.tick)).toEqual(Array.from({length:20},(_,i)=>i+1));
+   expect(frames.slice(0,6).map(f=>[f.summary.dispatched,f.summary.delayed])).toEqual([[0,1],[1,0],[0,1],[0,1],[1,0],[0,0]]);
+   expect(frames[1].summary.opcodes).toEqual({'2':1});expect(frames[4].summary.opcodes).toEqual({'1':1});
+   expect(frames[19].state.chnaCamera?.frame).toBe(27);expect(frames[19].state.chnaSweepPhase).toBe(23);
+   expect(frames[19].state.globals).toEqual(s.globals);expect(frames[19].state.randomCursor).toBe(5052);
+   expect(frames[19].state.pendingScript).toEqual(s.pendingScript);expect(record(s,6).field20).toBe(0);
+   expect(s.actors[6].remainingDelay).toBe(1);expect(s.chnaCamera.frame).toBe(7);
+   expect(record(frames[1].state,6).field20).toBe(4);expect(record(frames[19].state,6).field12).toBe(0);
+   expect(record(frames[19].state,5)).toEqual(record(s,5));
+ });
+ it('projects GF F9/F8 field requests in order without publishing the source or playing audio',()=>{
+   const {rt,s}=setup([27,2,1],grid,undefined,{randomCursor:5052,viewportX:0},undefined,catalog(),animation(false,false,true));
+   const r=s.world.editHeader(132).records[6];r.field09=2;r.field12=1;r.field11=0;
+   s.actors[6].prepared=true;s.pendingScript={scene:4,slot:5,reference:42,cause:'interaction'};
+   s.chnaCamera={x:0,y:0,targetX:0,targetY:0,frame:0};
+   const before=s.world.exportEdits(),frames=rt.projectPostRestoreUpdates(s);
+   const sounds=frames.flatMap(f=>f.summary.events.filter(e=>e.kind==='sound'));
+   expect(sounds).toEqual([{kind:'sound',slot:6,sound:{kind:'play',id:7,parameter:2}},
+     {kind:'sound',slot:6,sound:{kind:'stop',id:7}}]);
+   expect(sounds.map(originalAudioCue)).toEqual([{kind:'sample-play',id:7,loops:2},{kind:'sample-release',id:7}]);
+   expect(s.world.exportEdits()).toEqual(before);expect(s.actors[6].cursor).toBe(undefined);
+   expect(rt.projectPostRestoreUpdates(s).map(f=>f.summary)).toEqual(frames.map(f=>f.summary));
+ });
+ it('publishes ordered post-restore GF sounds exactly once after all sweeps pass, and rejects late unsupported or malformed events atomically',()=>{
+   const {vm,rt}=combatFixture([0x1f,77,1,0x46,0x48,0x4040],false,undefined,false,false,3,1,[3,pos(9,9),0,7,1],255,true);
+   vm.run();const b=vm.beginBattle(combatResources());b.advance();b.attack('E0');b.complete();
+   expect(vm.resumeBattle(false,false,true,true).kind).toBe('wait');
+   const owner=vm.advance();expect(owner.kind==='wait'&&owner.resultMapRestored).toBe(true);
+   const events=vm.events,trace=vm.trace,script=vm.scriptDraft,source=vm.worldDraft;
+   const project=rt.projectPostRestoreUpdates.bind(rt);
+   const play={kind:'sound' as const,slot:6,sound:{kind:'play' as const,id:7,parameter:2}};
+   const stop={kind:'sound' as const,slot:6,sound:{kind:'stop' as const,id:7}};
+   for(const invalid of [{kind:'presentation-request' as const,opcode:0x48,words:[],service:'sample-play' as const},
+     {...play,sound:{...play.sound,parameter:65536}}, {...stop,slot:999}]){
+     rt.projectPostRestoreUpdates=st=>{const f=project(st);f[0].summary.events.push(play);f[19].summary.events.push(invalid);return f;};
+     expect(()=>vm.applyPostRestoreUpdates()).toThrow('tick 20');
+     expect(vm.events).toEqual(events);expect(vm.trace).toEqual(trace);expect(vm.scriptDraft).toEqual(script);expect(vm.event).toBe(owner);
+     expect(vm.worldDraft.actors).toEqual(source.actors);expect(vm.worldDraft.chnaCamera).toEqual(source.chnaCamera);
+     expect(vm.presentationEventsSince(events.length).events).toEqual([]);
+   }
+   rt.projectPostRestoreUpdates=st=>{const f=project(st);f[1].summary.events.push(play);f[6].summary.events.push(play,stop);return f;};
+   vm.projectPostRestoreUpdates();expect(vm.events).toEqual(events);
+   vm.applyPostRestoreUpdates();const q=vm.presentationEventsSince(events.length);
+   expect(q.events.filter(e=>e.kind==='post-restore-map-sweep').length).toBe(20);
+   expect(q.events.flatMap(e=>originalAudioCue(e)??[])).toEqual([{kind:'sample-play',id:7,loops:2},{kind:'sample-play',id:7,loops:2},{kind:'sample-release',id:7}]);
+   expect(vm.presentationEventsSince(q.next).events).toEqual([]);expect(vm.event).toBe(owner);expect(vm.scriptDraft).toEqual(script);expect(vm.trace).toEqual(trace);
+   expect(()=>vm.applyPostRestoreUpdates()).toThrow('No fresh');expect(vm.presentationEventsSince(q.next).events).toEqual([]);
+   expect(vm.advance().kind).toBe('end');expect(vm.finish().world.kind).toBe('advanced');
+   expect(vm.presentationEventsSince(q.next).events.flatMap(e=>originalAudioCue(e)??[])).toEqual([]);
+ });
+ // Exercise the real host acknowledgment and script commit, using only
+ // the same synthetic combat seed as the existing core tests.
+ function hostAtRestoredWait(presentReward:boolean,active=true){
+   const f=combatFixture([0x1f,77,1,0x46,0x48,0x4040],false,undefined,false,false,active?3:0,active?1:0,[3,pos(9,9),0,7,1],255,true);
+   f.vm.run();const b=f.vm.beginBattle(combatResources());b.advance();b.attack('E0');b.complete();
+   const resources={runtime:f.rt,seedRoom:()=>({world:f.s,script:f.initial})} as unknown as OriginalGameResources;
+   const host=new OriginalGameSession(resources,'diagnostic',4,true);
+   Object.assign(host,{chna:f.vm,combat:b,phaseValue:'script',chnaAudioCursor:f.vm.events.length});
+   host.resumeBattle(false,false,presentReward,true);
+   if(presentReward)host.advance();
+   expect(host.event).toEqual({kind:'wait',ticks:0,inputInterruptible:true,resultMapRestored:true});
+   expect(host.committedScript.money).toBe(f.initial.money);host.drainAudio();
+   return {...f,host};
+ }
+ it('commits twenty validated updates exactly once through normal host confirmation, with or without reward art',()=>{
+   for(const present of [true,false]){
+     const {vm,host,rt}=hostAtRestoredWait(present),before=host.displayWorld,script=host.displayScript;
+     const project=rt.projectPostRestoreUpdates.bind(rt);let attempts=0;
+     rt.projectPostRestoreUpdates=state=>{attempts++;const frames=project(state);
+       frames[1].summary.events.push({kind:'sound',slot:6,sound:{kind:'play',id:7,parameter:2}});return frames;};
+     const expected=project(before).at(-1)!.state;
+     host.advance();expect(host.phase).toBe('field');expect(host.reason).toBe(undefined);
+     expect(host.postRestoreUpdateResult).toEqual({kind:'applied',scene:4,encounter:77});
+     expect(host.committedWorld.actors).toEqual(expected.actors);
+     expect(host.committedWorld.chnaCamera).toEqual(expected.chnaCamera);
+     expect(host.committedScript.money).toBe(script.money);expect(host.completedScripts.length).toBe(1);
+     expect(host.events.filter(e=>e.kind==='post-restore-map-sweep').length).toBe(20);
+     expect(host.drainAudio()).toEqual([{kind:'sample-play',id:7,loops:2}]);expect(host.drainAudio()).toEqual([]);
+     expect(attempts).toBe(1);expect(()=>host.advance()).toThrow('No active');expect(attempts).toBe(1);
+     expect(vm.events.filter(e=>e.kind==='post-restore-map-sweep').length).toBe(20);
+   }
+ });
+ it('continues from the unchanged restoration if a late unsupported effect rejects the transaction',()=>{
+   const {host,rt}=hostAtRestoredWait(false),before=host.displayWorld,script=host.displayScript;
+   const project=rt.projectPostRestoreUpdates.bind(rt);let attempts=0;
+   rt.projectPostRestoreUpdates=state=>{attempts++;const frames=project(state);
+     frames[0].summary.events.push({kind:'sound',slot:6,sound:{kind:'play',id:7,parameter:2}});
+     frames[19].summary.events.push({kind:'presentation-request',opcode:0x48,words:[],service:'sample-play'});return frames;};
+   host.advance();expect(host.phase).toBe('field');expect(host.reason).toBe(undefined);
+   expect(host.postRestoreUpdateResult?.kind).toBe('fallback');expect(host.postRestoreUpdateResult?.reason?.includes('tick 20')).toBe(true);
+   expect(host.committedWorld.actors).toEqual(before.actors);expect(host.committedWorld.chnaCamera).toEqual(before.chnaCamera);
+   expect(host.committedScript.money).toBe(script.money);expect(host.completedScripts.length).toBe(1);
+   expect(host.events.filter(e=>e.kind==='post-restore-map-sweep').length).toBe(0);expect(host.drainAudio()).toEqual([]);expect(attempts).toBe(1);
+ });
+ it('updates the restored camera even when there are no preview-eligible actors, without repeating a pre-applied transaction',()=>{
+   const {host,vm,rt}=hostAtRestoredWait(false,false),before=host.displayWorld;
+   expect(host.postRestoreUpdatesAvailable).toBe(false);
+   const project=rt.projectPostRestoreUpdates.bind(rt);let attempts=0;
+   rt.projectPostRestoreUpdates=state=>{attempts++;return project(state);};
+   vm.applyPostRestoreUpdates();expect(attempts).toBe(1);expect(host.displayWorld.chnaCamera!.frame).toBe(before.chnaCamera!.frame+20);
+   host.advance();expect(host.phase).toBe('field');expect(attempts).toBe(1);
+   expect(host.committedWorld.chnaCamera!.frame).toBe(before.chnaCamera!.frame+20);
+   expect(host.events.filter(e=>e.kind==='post-restore-map-sweep').length).toBe(20);
+ });
+ // The true-resource verifier exercises actual 34587 candidate capture.
+ // These controlled fixtures isolate the suspended-wait ownership and
+ // publication guards without requiring a particular real battle layout.
+ function seedDiagnosticCandidate(vm:ChnaWorldSession,rt:MapwWorldRuntime,audioRequests=0){
+   const baseline=Object.getOwnPropertyDescriptor(vm,'staged')!.value as MapwWorldState;
+   const state=rt.seedChna(baseline,undefined,undefined);
+   state.globals.flags.push(42);state.globals.variables[0]=17;
+   state.randomCursor=(baseline.randomCursor!+4)%8192;
+   Object.assign(vm,{returnRestoreCandidate:{baseline,state,audioRequests:audioRequests===0?[]:audioRequests,sweeps:81,returnSlots:[5],mapwSlots:[6]}});
+   return {baseline,state};
+ }
+ it('selects the private return candidate only on explicit continuation, carrying its shared register chain',()=>{
+   const {vm,rt,host}=hostAtRestoredWait(false,false),owner=vm.event,before=vm.scriptDraft;
+   const {state}=seedDiagnosticCandidate(vm,rt),expected=rt.projectPostRestoreUpdates(state);
+   const projection=vm.projectReturnRestoreContinuation();projection[19].state.globals.variables[0]=99;
+   expect(vm.scriptDraft).toEqual(before);
+   const receipt=vm.applyReturnRestoreContinuation()!;
+   expect(receipt.map(f=>f.summary)).toEqual(expected.map(f=>f.summary));
+   expect(vm.event).toBe(owner);expect(vm.scriptDraft.flags).toEqual([42]);expect(vm.scriptDraft.variables[0]).toBe(17);
+   expect(vm.worldDraft.randomCursor).toBe(state.randomCursor);expect(vm.scriptDraft.money).toBe(before.money);
+   receipt[19].state.globals.flags.push(43);expect(vm.scriptDraft.flags).toEqual([42]);
+   expect(()=>vm.applyReturnRestoreContinuation()).toThrow('No fresh');expect(()=>vm.applyPostRestoreUpdates()).toThrow('No fresh');
+   host.advance();expect(host.phase).toBe('field');expect(host.committedWorld.randomCursor).toBe(state.randomCursor);
+   expect(host.events.filter(e=>e.kind==='post-restore-map-sweep').length).toBe(20);
+ });
+ it('rejects missing, stale and audio-bearing candidates without losing the ordinary confirmation path',()=>{
+   for(const variant of ['missing','stale','audio']){
+     const {vm,rt,host}=hostAtRestoredWait(false,false),owner=vm.event,before=vm.scriptDraft;
+     if(variant!=='missing'){
+       const {baseline}=seedDiagnosticCandidate(vm,rt,variant==='audio'?1:0);
+       if(variant==='stale')Object.assign(vm,{staged:rt.seedChna(baseline,undefined,undefined)});
+     }
+     expect(()=>vm.projectReturnRestoreContinuation()).toThrow(variant==='audio'?'audio owner':'No fresh');
+     expect(()=>vm.applyReturnRestoreContinuation()).toThrow(variant==='audio'?'audio owner':'No fresh');
+     expect(vm.event).toBe(owner);expect(vm.scriptDraft).toEqual(before);
+     host.advance();expect(host.phase).toBe('field');expect(host.committedScript.flags).toEqual(before.flags);
+     expect(host.events.filter(e=>e.kind==='post-restore-map-sweep').length).toBe(20);
+   }
+ });
+ it('retries the legacy base on ordinary host confirmation if the candidate rejects, without leaking an event prefix',()=>{
+   const {vm,rt,host}=hostAtRestoredWait(false,false),before=vm.scriptDraft,history=vm.events,owner=vm.event;
+   const {baseline}=seedDiagnosticCandidate(vm,rt),project=rt.projectPostRestoreUpdates.bind(rt);
+   rt.projectPostRestoreUpdates=st=>{const frames=project(st);frames[19].summary.events.push({kind:'presentation-request',opcode:0x48,words:[],service:'sample-play'});return frames;};
+   expect(()=>vm.applyReturnRestoreContinuation()).toThrow('tick 20');
+   expect(vm.events).toEqual(history);expect(vm.event).toBe(owner);expect(vm.scriptDraft).toEqual(before);
+   rt.projectPostRestoreUpdates=st=>{const frames=project(st);if(st.randomCursor!==baseline.randomCursor)frames[19].summary.events.push({kind:'presentation-request',opcode:0x48,words:[],service:'sample-play'});return frames;};
+   host.advance();expect(host.phase).toBe('field');expect(host.committedScript.flags).toEqual(before.flags);
+   expect(host.postRestoreUpdateResult?.returnCandidate).toBe('fallback');
+   expect(host.committedWorld.randomCursor).toBe(baseline.randomCursor);expect(host.events.filter(e=>e.kind==='post-restore-map-sweep').length).toBe(20);
+ });
+ it('automatically selects an owned return candidate and publishes its ordered audio prefix once',()=>{
+   const {vm,rt,host}=hostAtRestoredWait(false,false),{state}=seedDiagnosticCandidate(vm,rt);
+   const c=Object.getOwnPropertyDescriptor(vm,'returnRestoreCandidate')!.value;
+   c.audioRequests=[{sweep:2,owner:'return-gf',slot:5,sound:{kind:'play',id:140,parameter:1}},
+     {sweep:7,owner:'mapw',slot:6,sound:{kind:'stop',id:140}}];
+   const project=rt.projectPostRestoreUpdates.bind(rt);
+   rt.projectPostRestoreUpdates=st=>{const f=project(st);f[0].summary.events.push({kind:'sound',slot:6,sound:{kind:'play',id:138,parameter:1}});return f;};
+   vm.projectReturnRestoreContinuation();expect(host.drainAudio()).toEqual([]);
+   host.advance();expect(host.phase).toBe('field');expect(host.postRestoreUpdateResult?.returnCandidate).toBe('applied');
+   expect(host.committedWorld.randomCursor).toBe(state.randomCursor);expect(host.committedScript.flags).toEqual([42]);
+   expect(host.drainAudio()).toEqual([{kind:'sample-play',id:140,loops:1},{kind:'sample-release',id:140},{kind:'sample-play',id:138,loops:1}]);
+   expect(host.drainAudio()).toEqual([]);
+ });
+ it('rejects malformed return audio order and retries legacy without publishing the prefix',()=>{
+   const {vm,rt,host}=hostAtRestoredWait(false,false);seedDiagnosticCandidate(vm,rt);
+   const c=Object.getOwnPropertyDescriptor(vm,'returnRestoreCandidate')!.value;
+   c.audioRequests=[{sweep:2,owner:'mapw',slot:6,sound:{kind:'play',id:140,parameter:1}},
+     {sweep:2,owner:'return-gf',slot:5,sound:{kind:'stop',id:140}}];
+   expect(()=>vm.applyReturnRestoreContinuation()).toThrow('audio owner');
+   host.advance();expect(host.phase).toBe('field');expect(host.postRestoreUpdateResult?.returnCandidate).toBe('fallback');
+   expect(host.drainAudio()).toEqual([]);expect(host.committedScript.flags).toEqual([]);
+ });
+ it('captures only the actual published frames without exposing staged state or history to a caller',()=>{
+   const {vm,host,rt}=hostAtRestoredWait(false),owner=host.event,project=rt.projectPostRestoreUpdates.bind(rt);let attempts=0;
+   rt.projectPostRestoreUpdates=state=>{attempts++;const frames=project(state);frames[1].summary.events.push({kind:'sound',slot:6,sound:{kind:'play',id:7,parameter:2}});return frames;};
+   const receipt=vm.applyPostRestoreUpdates(true)!;expect(receipt.length).toBe(20);expect(attempts).toBe(1);
+   const camera=host.displayWorld.chnaCamera,actors=host.displayWorld.actors,events=vm.events;
+   receipt[19].state.chnaCamera!.frame=999;receipt[19].state.actors[6].remainingDelay=999;receipt[1].summary.events.length=0;
+   expect(host.displayWorld.chnaCamera).toEqual(camera);expect(host.displayWorld.actors).toEqual(actors);expect(vm.events).toEqual(events);
+   expect(host.event).toBe(owner);expect(()=>vm.applyPostRestoreUpdates(true)).toThrow('No fresh');host.advance();expect(attempts).toBe(1);
+   expect(host.drainAudio()).toEqual([{kind:'sample-play',id:7,loops:2}]);expect(host.phase).toBe('field');
+ });
+ it('uses one ordinary continuation if committed raster preparation fails or the transaction itself is rejected',()=>{
+   for(const fault of [false,true]){
+     const {host,rt}=hostAtRestoredWait(false),project=rt.projectPostRestoreUpdates.bind(rt);let attempts=0;
+     rt.projectPostRestoreUpdates=state=>{attempts++;const f=project(state);f[1].summary.events.push({kind:'sound',slot:6,sound:{kind:'play',id:7,parameter:2}});
+       if(fault)f[19].summary.events.push({kind:'presentation-request',opcode:0x48,words:[],service:'sample-play'});return f;};
+     // Synthetic resources have no full raster; actual resource success is tested separately.
+     const result=host.beginPostRestorePlayback();expect(result.kind).toBe('continued');expect(host.phase).toBe('field');expect(attempts).toBe(1);
+     expect(host.postRestoreUpdateResult?.kind).toBe(fault?'fallback':'applied');expect(host.completedScripts.length).toBe(1);
+     expect(host.drainAudio()).toEqual(fault?[]:[{kind:'sample-play',id:7,loops:2}]);expect(host.drainAudio()).toEqual([]);
+   }
+ });
+ it('intentionally skips committed visuals without requiring a raster, preserving prior cues and new ordered releases',()=>{
+   for(const includeReturn of [false,true]){
+     const {vm,rt,host}=hostAtRestoredWait(false,false),{state}=seedDiagnosticCandidate(vm,rt);
+     const c=Object.getOwnPropertyDescriptor(vm,'returnRestoreCandidate')!.value;
+     c.audioRequests=[{sweep:2,owner:'return-gf',slot:5,sound:{kind:'play',id:140,parameter:1}},
+       {sweep:7,owner:'mapw',slot:6,sound:{kind:'stop',id:140}}];
+     const project=rt.projectPostRestoreUpdates.bind(rt);let attempts=0;
+     rt.projectPostRestoreUpdates=st=>{attempts++;const f=project(st);
+       f[1].summary.events.push({kind:'sound',slot:6,sound:{kind:'play',id:138,parameter:1}});
+       f[19].summary.events.push({kind:'sound',slot:6,sound:{kind:'stop',id:138}});return f;};
+     Object.assign(host,{audioQueue:[{kind:'sample-play',id:12,loops:1}]});
+     // No visual bank or raster resources; skip must never capture them.
+     vm.captureReturnPlayback=()=>{throw Error('Unexpected return capture');};
+     expect(host.beginPostRestorePlayback('native','legacy',includeReturn,true)).toEqual({kind:'continued'});
+     expect(host.phase).toBe('field');expect(attempts).toBe(1);expect(host.completedScripts.length).toBe(1);
+     expect(host.committedWorld.randomCursor).toBe(state.randomCursor);expect(host.committedScript.flags).toEqual([42]);
+     expect(host.postRestoreUpdateResult?.returnCandidate).toBe('applied');
+     expect(host.drainAudio()).toEqual([{kind:'sample-play',id:12,loops:1},{kind:'sample-release',id:140},{kind:'sample-release',id:138}]);
+     expect(host.drainAudio()).toEqual([]);expect(()=>host.beginPostRestorePlayback('native','legacy',includeReturn,true)).toThrow('No fresh');
+   }
+ });
+ it('intentional skip uses only committed fallback releases and publishes nothing from rejected transactions',()=>{
+   for(const rejectFallback of [false,true]){
+     const {vm,rt,host}=hostAtRestoredWait(false,false),{baseline}=seedDiagnosticCandidate(vm,rt);
+     const c=Object.getOwnPropertyDescriptor(vm,'returnRestoreCandidate')!.value;
+     c.audioRequests=[{sweep:2,owner:'return-gf',slot:5,sound:{kind:'stop',id:140}}];
+     const project=rt.projectPostRestoreUpdates.bind(rt);let attempts=0;
+     rt.projectPostRestoreUpdates=st=>{attempts++;const f=project(st);
+       f[1].summary.events.push({kind:'sound',slot:6,sound:{kind:'play',id:138,parameter:1}});
+       f[6].summary.events.push({kind:'sound',slot:6,sound:{kind:'stop',id:138}});
+       if(rejectFallback||st.randomCursor!==baseline.randomCursor)f[19].summary.events.push({kind:'presentation-request',opcode:0x48,words:[],service:'sample-play'});return f;};
+     expect(host.beginPostRestorePlayback('native','legacy',true,true)).toEqual({kind:'continued'});
+     expect(host.phase).toBe('field');expect(attempts).toBe(2);expect(host.completedScripts.length).toBe(1);
+     expect(host.postRestoreUpdateResult?.returnCandidate).toBe('fallback');
+     expect(host.postRestoreUpdateResult?.kind).toBe(rejectFallback?'fallback':'applied');
+     expect(host.committedWorld.randomCursor).toBe(baseline.randomCursor);
+     expect(host.events.filter(e=>e.kind==='post-restore-map-sweep').length).toBe(rejectFallback?0:20);
+     expect(host.drainAudio()).toEqual(rejectFallback?[]:[{kind:'sample-release',id:138}]);expect(host.drainAudio()).toEqual([]);
+   }
+ });
+ it('keeps flag, variable and RNG effects inside the post-restore frame chain, not the suspended script',()=>{
+   const {rt,s}=setup([14,42,1,22,0,17,16,1],grid,undefined,{randomCursor:5052,viewportX:0});
+   const r=s.world.editHeader(132).records[6];r.field09=2;r.field12=1;r.field11=0;
+   s.actors[6].prepared=true;s.pendingScript={scene:4,slot:5,reference:42,cause:'interaction'};
+   s.chnaCamera={x:0,y:0,targetX:0,targetY:0,frame:0};
+   const before=s.world.exportEdits(),q=rt.projectPostRestoreUpdates(s);
+   expect(q[0].state.globals.flags).toEqual([42]);expect(q[0].state.globals.variables[0]).toBe(0);
+   expect(q[1].state.globals.variables[0]).toBe(17);expect(q[2].summary.rngBefore).toBe(5052);expect(q[2].summary.rngAfter).toBe(5060);
+   expect(q[2].summary.events.filter(e=>e.kind==='random').length).toBe(2);expect(q[19].state.randomCursor).toBe(5060);
+   expect(q[19].state.globals.flags).toEqual([42]);expect(q[19].state.globals.variables[0]).toBe(17);
+   expect(q[19].state.pendingScript).toEqual(s.pendingScript);expect(q[0].state.randomCursor).toBe(5052);
+   expect(s.globals.flags).toEqual([]);expect(s.globals.variables[0]).toBe(0);expect(s.randomCursor).toBe(5052);expect(s.world.exportEdits()).toEqual(before);
+   expect(rt.projectPostRestoreUpdates(s).map(f=>f.summary)).toEqual(q.map(f=>f.summary));
+ });
+ it('rejects late nested instructions even after local flag, variable and RNG effects',()=>{
+   const {rt,s}=setup([14,42,1,22,0,17,16,17,42,1],grid,undefined,{randomCursor:5052,viewportX:0});
+   const r=s.world.editHeader(132).records[6];r.field09=2;r.field12=1;r.field11=0;
+   s.actors[6].prepared=true;s.pendingScript={scene:4,slot:5,reference:42,cause:'interaction'};
+   s.chnaCamera={x:0,y:0,targetX:0,targetY:0,frame:0};const before=s.world.exportEdits();
+   expect(()=>rt.projectPostRestoreUpdates(s)).toThrow('tick=4');
+   expect(s.globals.flags).toEqual([]);expect(s.globals.variables[0]).toBe(0);expect(s.randomCursor).toBe(5052);
+   expect(s.world.exportEdits()).toEqual(before);expect(s.actors[6].path).toBe(undefined);expect(s.pendingScript.reference).toBe(42);
+ });
+ it('post-restore callbacks use field collision rather than battle no-footprint movement',()=>{
+   const g={...grid,cells:grid.cells.slice()};g.cells[7*10+8]=0x80000000;
+   const {rt,s}=setup([12,pos(9,7),0,1],g,undefined,{randomCursor:5052,viewportX:0});
+   const r=s.world.editHeader(132).records[6];r.field09=2;r.field12=1;r.field11=0;
+   s.actors[6].prepared=true;s.pendingScript={scene:4,slot:5,reference:42,cause:'interaction'};
+   s.chnaCamera={x:0,y:0,targetX:0,targetY:0,frame:0};
+   const frames=rt.projectPostRestoreUpdates(s);
+   expect(frames[0].summary.events.some(e=>e.kind==='collision')).toBe(true);
+   expect(offset(frames[19].state,6)).toBe(pos(7,7));expect(record(frames[19].state,6).field20).toBe(0);
+   const battle=rt.battleMapSweep(rt.beginBattleMapActors(s,[4,5],4)!,5052);
+   expect(offset(battle.draft.state,6)).toBe(pos(8,7));expect(offset(s,6)).toBe(pos(7,7));
+ });
+ it('rejects an unsupported late post-restore callback atomically and leaves source and prior state unchanged',()=>{
+   const {rt,s}=setup([2,6,17,42,1],grid,undefined,{randomCursor:5052,viewportX:0});
+   const r=s.world.editHeader(132).records[6];r.field09=2;r.field12=1;r.field11=0;
+   s.actors[6].prepared=true;s.pendingScript={scene:4,slot:5,reference:42,cause:'interaction'};
+   s.chnaCamera={x:0,y:0,targetX:0,targetY:0,frame:0};
+   expect(()=>rt.projectPostRestoreUpdates(s)).toThrow('tick=2');
+   expect(record(s,6).field10).toBe(0);expect(record(s,6).field20).toBe(0);expect(s.actors[6].cursor).toBe(undefined);
+   expect(s.chnaCamera.frame).toBe(0);expect(s.pendingScript.reference).toBe(42);
+   const unowned={...s,actors:structuredClone(s.actors)};unowned.actors[6].prepared=false;
+   expect(()=>rt.projectPostRestoreUpdates(unowned)).toThrow('unowned live actor');
+ });
  it('runs MAPW after a shared explicit GF reset without a second cursor or a changed movement PC',()=>{
    const {rt,s}=setup([12,pos(9,7),0,1],grid,{offset:pos(2,2),width:1,height:1},{viewportX:0,randomCursor:5052});
    const r=s.world.editHeader(132).records[6];r.field09=3;r.field12=1;r.field11=0;
@@ -2230,6 +2589,30 @@ describe('Shared field owner primitives',()=>{
    const q=rt.playerInteract(p,36,16);
    expect(q.kind).toBe('script');expect(q.state.pendingScript?.slot).toBe(5);
    expect(q.state.world.entry(q.state.entryId).entities.prefixValues[5]).toBe(pos(5,2)+3);
+ });
+ it('treats a legal non-idle lead animation as ordinary pointer input rather than a fatal error',()=>{
+   const {rt,state}=seeded([1]);
+   const r=state.world.editHeader(132).records[5];r.field14=0x8000;
+   const p=rt.prepare(state,5).state;
+   // Synthetic guard matrix only: real GF14 is exercised by the
+   // separate original-resource alternate boot route.
+   for(const animation of [1,14,22,23,24,1044]){
+     const q={...p,chnaLead:{...p.chnaLead!,animation}};
+     const miss=rt.playerInteract(q,300,190);
+     expect(miss.kind).toBe('advanced');expect(miss.state).toBe(q);expect(miss.events).toEqual([]);
+     expect(rt.playerInteract(q,10,10).kind).toBe('script');
+     expect(rt.playerTalk(q).kind).not.toBe('blocked');
+   }
+ });
+ it('continues to reject interaction during actual pending-script or hidden-lead ownership',()=>{
+   const {rt,state}=seeded([1]);const r=state.world.editHeader(132).records[5];r.field14=0x8000;
+   const p=rt.prepare(state,5).state;
+   const hidden={...p,chnaLeadHidden:true};
+   expect(rt.playerInteract(hidden,10,10).kind).toBe('blocked');
+   expect(rt.playerTalk(hidden).kind).toBe('blocked');
+   const q=rt.playerInteract(p,10,10);
+   expect(rt.playerInteract(q.state,10,10).kind).toBe('blocked');
+   expect(rt.playerTalk(q.state).kind).toBe('blocked');
  });
  it('uses a live pointer slot and low15 conversation word, then restores actor facing after @@',()=>{
   const {rt,state}=seeded([1]);
@@ -2774,5 +3157,348 @@ describe('Original byte-addressed MAPW movement and raw proximity',()=>{
    s.world.editHeader(s.world.entry(s.entryId).headerOffset).prefixValues[5]=pos(2,2)+2;
    const q=rt.tick(s,5);expect(q.kind).toBe('script');
    expect(q.state.pendingScript?.reference).toBe(42);expect(s.pendingScript).toBe(undefined);
+ });
+});
+
+// @2FEA4 calls the map scheduler before testing the global busy bank.
+// The return sample fixture has a single one-cell walk and a separate FF.
+function compoundReturnFixture(words:number[],gf=animation()){
+ const {rt,s}=setup(words,grid,undefined,{randomCursor:5052,viewportX:0},undefined,catalog(),gf);
+ const r=s.world.editHeader(132).records[6];r.field09=2;r.field12=1;r.field11=0;
+ const draft=rt.beginBattleMapActors(s,[4],4,true)!;
+ const row={slot:5,id:7,position:pos(3,2),target:pos(2,2),direction:4,moves:0,active:true,found:true};
+ const samples:import('../src/core/battle/BattleEntryGeometry.js').EvacuationReturnSample[]=[
+   {phase:'prepared',sweep:0,actors:[row]},
+   {phase:'sweep',sweep:1,actors:[{...row,position:row.target,moves:1}]},
+   {phase:'sweep',sweep:2,actors:[{...row,position:row.target,moves:1,active:false}]},
+   {phase:'final',sweep:2,actors:[{...row,position:row.target,moves:1,active:false}]}];
+ const stages=rt.battleReturnGf(s,samples,[],4);
+ return {rt,s,draft,samples,stages};
+}
+describe('Original compound victory return callback projection',()=>{
+ it('reserves the return buffer, visits MAPW after each move/FF and extends until the whole bank drains',()=>{
+   const {rt,draft,samples,stages}=compoundReturnFixture([3,pos(9,9),0,7,1]);
+   const before=rt.battleMapOverlays(draft),pool=structuredClone(draft.state.pathPool);
+   const q=rt.projectBattleReturnCallbacks(draft,samples,stages,5052);
+   expect(q.sweeps).toBe(5);expect(q.extraSweeps).toBe(3);
+   expect(q.frames.map(f=>f.busy)).toEqual([[0],[0,1],[1],[1],[1],[],[]]);
+   expect(q.frames.map(f=>f.stage.actors[0].draw)).toEqual(['none','move','release','none','none','none','none']);
+   expect(q.frames.slice(1,-1).map(f=>f.summary?.tick)).toEqual([1,2,3,4,5]);
+   expect(q.frames.at(-1)?.actors[0].position).toBe(pos(9,9));
+   expect(q.rngAfter).toBe(5052);expect(rt.battleMapOverlays(draft)).toEqual(before);expect(draft.state.pathPool).toEqual(pool);
+ });
+ it('rejects a late nested callback without altering the source, even after a path release',()=>{
+   const {rt,draft,samples,stages}=compoundReturnFixture([2,6,17,42,1]);
+   const before=rt.battleMapOverlays(draft),pool=structuredClone(draft.state.pathPool);
+   expect(()=>rt.projectBattleReturnCallbacks(draft,samples,stages,5052)).toThrow('Original battle MAPW side effect not migrated: 17');
+   expect(rt.battleMapOverlays(draft)).toEqual(before);expect(draft.state.pathPool).toEqual(pool);
+ });
+ it('rejects an inconsistent supplied GF stage before running the map callback',()=>{
+   const {rt,draft,samples,stages}=compoundReturnFixture([2,6,1]);
+   const bad=structuredClone(stages);bad[1].actors[0].position=pos(9,9);
+   expect(()=>rt.projectBattleReturnCallbacks(draft,samples,bad,5052)).toThrow('sample/GF binding');
+   expect(draft.ticks).toBe(0);expect(originalPoolBusy(draft.state.pathPool!)).toEqual([]);
+ });
+ it('clears prior path and target descriptors at 2FD01, not only the return actor descriptor',()=>{
+   const {rt,draft,samples,stages}=compoundReturnFixture([7,1]);
+   const a=draft.state.actors[6];writeOriginalPathBuffer(draft.state.pathPool!,0,[6,255]);
+   a.pathSlot=0;a.path={start:pos(7,7),target:pos(8,7),steps:[{offset:pos(8,7),direction:6,cells:[pos(8,7)]}],index:0};a.target=pos(8,7);
+   const q=rt.projectBattleReturnCallbacks(draft,samples,stages,5052);
+   expect(q.frames[0].busy).toEqual([0]);expect(q.frames[0].actors[0].actor.pathSlot).toBe(undefined);
+   expect(q.frames.at(-1)?.actors[0].position).toBe(pos(7,7));expect(q.sweeps).toBe(2);
+   expect(a.pathSlot).toBe(0);expect(a.target).toBe(pos(8,7));expect(originalPoolBusy(draft.state.pathPool!)).toEqual([0]);
+ });
+});
+
+describe('Original compound return nominal hardware timeout',()=>{
+ it('allows exactly 1200 ticks and stops normally when the pool drains on sweep 80',()=>{
+   const {rt,draft,samples,stages}=compoundReturnFixture([3,pos(8,7),0,7,1]);
+   draft.state.world.editHeader(132).records[6].field11=38;
+   draft.state.actors[6].remainingDelay=1;
+   const q=rt.projectBattleReturnCallbacks(draft,samples,stages,5052);
+   expect(q.sweeps).toBe(80);expect(q.timing.elapsedTicks).toBe(1200);
+   expect(q.timing.exitReason).toBe('pool-empty');expect(q.timing.busyAtExit).toEqual([]);
+   expect(q.frames.length).toBe(82);expect(q.frames.at(-1)?.summary).toBe(undefined);
+ });
+ it('checks the strict unsigned timer before the empty-pool branch on sweep 81',()=>{
+   const {rt,draft,samples,stages}=compoundReturnFixture([3,pos(8,7),0,7,1]);
+   draft.state.world.editHeader(132).records[6].field11=39;
+   const q=rt.projectBattleReturnCallbacks(draft,samples,stages,5052);
+   expect(q.sweeps).toBe(81);expect(q.timing.elapsedTicks).toBe(1215);
+   expect(q.timing.exitReason).toBe('timer');expect(q.timing.busyAtExit).toEqual([]);
+   expect(q.frames.length).toBe(83);
+ });
+ it('does not drain, fabricate extra GF draws, or mutate an active preserved path at timeout',()=>{
+   const {rt,draft,samples,stages}=compoundReturnFixture([3,pos(8,7),0,7,1]);
+   draft.state.world.editHeader(132).records[6].field11=40;
+   const before=rt.battleMapOverlays(draft),pool=structuredClone(draft.state.pathPool);
+   const q=rt.projectBattleReturnCallbacks(draft,samples,stages,5052);
+   expect(q.sweeps).toBe(81);expect(q.extraSweeps).toBe(79);expect(q.unplayedSweeps).toBe(0);
+   expect(q.timing.exitReason).toBe('timer');expect(q.timing.busyAtExit).toEqual([1]);
+   expect(q.frames.at(-1)?.busy).toEqual([1]);expect(q.frames.at(-1)?.summary).toBe(undefined);
+   expect(q.frames.at(-1)?.stage.actors[0].draw).toBe('none');
+   expect(q.frames.at(-1)?.stage.actors[0].frame).toEqual(q.frames.at(-2)?.stage.actors[0].frame);
+   expect(rt.battleMapOverlays(draft)).toEqual(before);expect(draft.state.pathPool).toEqual(pool);
+ });
+});
+
+
+describe('Original compound return deferred effects receipt',()=>{
+ it('captures real GF F9/F8 from the map callback after direct GF, without relaxing the ordinary battle sweep',()=>{
+   const {rt,draft,samples,stages}=compoundReturnFixture([27,2,1],animation(false,false,true));
+   const before=rt.battleMapOverlays(draft),pool=structuredClone(draft.state.pathPool);
+   const s=structuredClone(stages);
+   s[1].sounds=[{slot:5,sound:{kind:'play',id:140,parameter:1}}];
+   s[2].sounds=[{slot:5,sound:{kind:'stop',id:140}}];
+   expect(()=>rt.battleMapSweep(draft,5052)).toThrow('animation flag effect');
+   const q=rt.projectBattleReturnCallbacks(draft,samples,s,5052);
+   expect(q.effects.audioRequests).toEqual([
+     {sweep:1,owner:'return-gf',slot:5,sound:{kind:'play',id:140,parameter:1}},
+     {sweep:1,owner:'mapw',slot:6,sound:{kind:'play',id:7,parameter:2}},
+     {sweep:1,owner:'mapw',slot:6,sound:{kind:'stop',id:7}},
+     {sweep:2,owner:'return-gf',slot:5,sound:{kind:'stop',id:140}}]);
+   expect(q.effects.registers.before).toEqual(q.effects.registers.after);
+   expect(rt.battleMapOverlays(draft)).toEqual(before);expect(draft.state.pathPool).toEqual(pool);
+   q.effects.audioRequests[0].sound.id=999;
+   expect(rt.projectBattleReturnCallbacks(draft,samples,s,5052).effects.audioRequests[0].sound.id).toBe(140);
+ });
+ it('keeps flag and variable changes in a copied receipt and rejects all effects on a later unsupported callback',()=>{
+   const {rt,draft,samples,stages}=compoundReturnFixture([14,3,1,22,0,7,1]);
+   const a=rt.projectBattleReturnCallbacks(draft,samples,stages,5052);
+   expect(a.effects.registers.before.flags).toEqual([]);
+   expect(a.effects.registers.after.flags).toEqual([3]);
+   expect(a.effects.registers.after.variables[0]).toBe(7);
+   expect(draft.state.globals.flags).toEqual([]);expect(draft.state.globals.variables[0]).toBe(0);
+   a.effects.registers.after.flags.push(9);expect(draft.state.globals.flags).toEqual([]);
+   const f=compoundReturnFixture([27,2,17,42,1],animation(false,false,true));
+   const before=f.rt.battleMapOverlays(f.draft);
+   expect(()=>f.rt.projectBattleReturnCallbacks(f.draft,f.samples,f.stages,5052)).toThrow('Original battle MAPW side effect not migrated: 17');
+   expect(f.rt.battleMapOverlays(f.draft)).toEqual(before);expect(f.draft.ticks).toBe(0);
+ });
+ it('rejects audio not owned by a draw before executing any sweep',()=>{
+   const {rt,draft,samples,stages}=compoundReturnFixture([2,6,1]);
+   const bad=structuredClone(stages);bad[0].sounds=[{slot:5,sound:{kind:'stop',id:7}}];
+   expect(()=>rt.projectBattleReturnCallbacks(draft,samples,bad,5052)).toThrow('sound owner');
+   bad[0].sounds=[];bad[1].sounds=[{slot:6,sound:{kind:'stop',id:7}}];
+   expect(()=>rt.projectBattleReturnCallbacks(draft,samples,bad,5052)).toThrow('sound owner');
+   bad[1].sounds=[{slot:5,sound:{kind:'play',id:7,parameter:65536}}];
+   expect(()=>rt.projectBattleReturnCallbacks(draft,samples,bad,5052)).toThrow('sound operand');
+   expect(draft.ticks).toBe(0);
+ });
+});
+
+// Diagnostic return-to-reload ownership. The saved field bank must
+// never acquire the compound projection's battle buffer leases.
+function returnRestoreFixture(words:number[]){
+ const f=compoundReturnFixture(words);
+ const q=f.rt.projectBattleReturnCallbacks(f.draft,f.samples,f.stages,5052);
+ const g:import('../src/core/battle/BattleEntryGeometry.js').BattleEntryGeometry={sweeps:1,camera:{x:0,y:0},cameraTarget:{x:0,y:0},maxActivePaths:1,formation:[],evacuated:[{
+  slot:5,id:7,from:pos(2,2),registeredAt:0,camera:{x:0,y:0},screenX:0,screenY:0,target:pos(3,2),position:pos(3,2),direction:6,moves:1,searches:1,failedSearches:0,poolExhaustions:0,finalWrite:false}]};
+ return {...f,q,g,expected:f.rt.battleMapOverlays(f.draft)};
+}
+describe('Original return restoration input ownership',()=>{
+ it('copies only preserved actor overlays and shared registers without importing the return actors or path bank',()=>{
+   const f=returnRestoreFixture([14,3,1,22,0,7,1]);
+   const q=f.rt.projectReturnRestoreInputs(f.s,f.expected,f.q,f.g);
+   expect(q.discardedReturnSlots).toEqual([5]);expect(q.overlays.map(a=>a.slot)).toEqual([6]);
+   expect(q.state.globals.flags).toEqual([3]);expect(q.state.globals.variables[0]).toBe(7);
+   expect(q.state.randomCursor).toBe(5052);expect(q.state.actors).toEqual(f.s.actors);
+   expect(q.state.world.exportEdits()).toEqual(f.s.world.exportEdits());expect(q.state.pathPool).toEqual(f.s.pathPool);
+   q.state.globals.flags.push(9);q.overlays[0].record.field20=123;
+   expect(f.s.globals.flags).toEqual([]);expect(f.q.frames.at(-1)?.actors[0].record.field20).not.toBe(123);
+ });
+ it('does not copy a live battle path into the field baseline, and leaves its cleanup for 34587',()=>{
+   const f=compoundReturnFixture([3,pos(8,7),0,7,1]);
+   f.draft.state.world.editHeader(132).records[6].field11=40;
+   const p=f.rt.projectBattleReturnCallbacks(f.draft,f.samples,f.stages,5052);
+   const {g}=returnRestoreFixture([1]);
+   expect(p.timing.busyAtExit).toEqual([1]);
+   const q=f.rt.projectReturnRestoreInputs(f.s,f.rt.battleMapOverlays(f.draft),p,g);
+   expect(q.overlays[0].actor.pathSlot).toBe(1);expect(q.state.pathPool).toEqual(f.s.pathPool);
+   expect(q.state.actors[6].pathSlot).toBe(undefined);
+ });
+ it('rejects a stale shared register bank and malformed outgoing RNG or flags',()=>{
+   const f=returnRestoreFixture([14,3,1,22,0,7,1]);
+   f.s.globals.variables[0]=1;
+   expect(()=>f.rt.projectReturnRestoreInputs(f.s,f.expected,f.q,f.g)).toThrow('stale shared registers');
+   f.s.globals.variables[0]=0;
+   f.q.effects.registers.after.rng=5053;
+   expect(()=>f.rt.projectReturnRestoreInputs(f.s,f.expected,f.q,f.g)).toThrow('random cursor');
+   f.q.effects.registers.after.rng=5052;f.q.effects.registers.after.flags=[1600];
+   expect(()=>f.rt.projectReturnRestoreInputs(f.s,f.expected,f.q,f.g)).toThrow('invalid shared registers');
+ });
+ it('rejects unowned rows, missing preserved actors and a terminal snap that disagrees with the saved map',()=>{
+   const f=returnRestoreFixture([1]),bad=structuredClone(f.q);
+   bad.frames.at(-1)!.stage.actors[0].position=pos(3,2);
+   expect(()=>f.rt.projectReturnRestoreInputs(f.s,f.expected,bad,f.g)).toThrow('unpreserved actor mismatch');
+   expect(()=>f.rt.projectReturnRestoreInputs(f.s,[],f.q,f.g)).toThrow('preserved set mismatch');
+   f.q.frames.at(-1)!.actors[0].slot=5;
+   expect(()=>f.rt.projectReturnRestoreInputs(f.s,f.expected,f.q,f.g)).toThrow('preserved actor mismatch');
+ });
+});
+
+// @2FEA4 and @2FEA9 execute even when @2FBCC visits no preserved actors.
+describe('Original return callbacks with an empty MAPW owner set',()=>{
+ it('advances the shared return pool, retains direct GF sound ownership, and never invents a preserved actor',()=>{
+   const {rt,s,samples,stages}=compoundReturnFixture([2,6,1]);
+   s.world.editHeader(132).records[6].field09=0;
+   const draft=rt.beginBattleMapActors(s,[4],4,true)!;
+   expect(draft.slots).toEqual([]);
+   const copy=structuredClone(stages);
+   copy[1].sounds=[{slot:5,sound:{kind:'play',id:140,parameter:1}}];
+   copy[2].sounds=[{slot:5,sound:{kind:'stop',id:140}}];
+   const pool=structuredClone(draft.state.pathPool),before=draft.state.world.exportEdits();
+   const q=rt.projectBattleReturnCallbacks(draft,samples,copy,5052);
+   expect(q.sweeps).toBe(2);expect(q.timing.exitReason).toBe('pool-empty');expect(q.timing.elapsedTicks).toBe(30);
+   expect(q.frames.map(f=>f.busy)).toEqual([[0],[0],[],[]]);
+   expect(q.frames.map(f=>f.actors)).toEqual([[],[],[],[]]);
+   expect(q.frames.slice(1,-1).map(f=>f.summary?.visited)).toEqual([0,0]);
+   expect(q.effects.audioRequests).toEqual([{sweep:1,owner:'return-gf',slot:5,sound:{kind:'play',id:140,parameter:1}},{sweep:2,owner:'return-gf',slot:5,sound:{kind:'stop',id:140}}]);
+   expect(q.effects.registers.before).toEqual(q.effects.registers.after);
+   expect(draft.state.pathPool).toEqual(pool);expect(draft.state.world.exportEdits()).toEqual(before);
+ });
+});
+
+
+describe('Shared original 1D8DF/31E85 preserved-map variant service',()=>{
+ it('keeps cursor and reloaded delay when the requested variant is already phase2',()=>{
+   const {rt,s}=setup([29,2,1],grid,undefined,{randomCursor:5052});
+   const r=s.world.editHeader(132).records[6];r.field09=2;r.field12=1;r.field11=5;
+   const d=rt.beginBattleMapActors(s,[4,5],4)!;
+   const before=structuredClone(d.state.actors[6]);
+   const q=rt.battleMapSweep(d,5052);
+   expect(q.summary.opcodes).toEqual({'29':1});expect(q.summary.events).toEqual([]);
+   expect(record(q.draft.state,6).field20).toBe(4);
+   expect(q.draft.state.actors[6]).toEqual({...before,remainingDelay:5});
+   expect(d.state.actors[6]).toEqual(before);expect(record(s,6).field20).toBe(0);
+ });
+ it('resets only the changed variant and delay; direct GF draws then re-enter phase2 without losing the pose',()=>{
+   const {rt,s}=setup([29,4,2,6,29,2,2,6,1],grid,undefined,{randomCursor:5052});
+   const r=s.world.editHeader(132).records[6];r.field09=2;r.field12=1;r.field11=0;
+   const base=rt.beginBattleMapActors(s,[4,5],4)!;
+   let q=rt.battleMapSweep(base,5052),a=q.draft.state.actors[6];
+   expect(a.variant).toBe(4);expect(a.battleMapPhase2).toBe(undefined);expect(a.cursor).toBe(undefined);
+   expect(a.remainingDelay).toBe(0);expect(a.pose).toEqual(base.state.actors[6].pose);expect(q.summary.events).toEqual([]);
+   q=rt.battleMapSweep(q.draft,5052);a=q.draft.state.actors[6];
+   expect(a.cursor?.steps).toBe(1);expect(a.cursor?.direction).toBe(6);expect(a.variant).toBe(4);
+   q=rt.battleMapSweep(q.draft,5052);a=q.draft.state.actors[6];
+   expect(a.battleMapPhase2).toBe(true);expect(a.variant).toBe(undefined);expect(a.cursor).toBe(undefined);
+   expect(q.summary.events).toEqual([]);expect(a.remainingDelay).toBe(0);
+   q=rt.battleMapSweep(q.draft,5052);expect(q.draft.state.actors[6].cursor?.steps).toBe(1);
+   expect(record(q.draft.state,6).field20).toBe(16);expect(offset(q.draft.state,6)).toBe(offset(base.state,6));
+   expect(base.state.actors[6].battleMapPhase2).toBe(true);expect(record(s,6).field20).toBe(0);
+ });
+ it('uses the same direct GF variant service during the isolated restored-map sweep',()=>{
+   const {rt,s}=setup([29,2,2,6,1],grid,undefined,{randomCursor:5052,viewportX:0});
+   const r=s.world.editHeader(132).records[6];r.field09=2;r.field12=1;r.field11=0;
+   s.actors[6].prepared=true;s.pendingScript={scene:4,slot:5,reference:42,cause:'interaction'};
+   s.chnaCamera={x:0,y:0,targetX:0,targetY:0,frame:0};
+   const q=rt.projectPostRestoreUpdates(s);
+   expect(q[0].summary.opcodes).toEqual({'29':1});expect(q[0].state.actors[6].variant).toBe(2);
+   expect(q[0].state.actors[6].cursor).toBe(undefined);
+   expect(q[1].state.actors[6].cursor?.steps).toBe(1);expect(q[1].state.actors[6].cursor?.direction).toBe(6);
+   expect(q[19].state.actors[6].variant).toBe(2);expect(record(q[19].state,6).field12).toBe(0);
+   expect(s.actors[6].variant).toBe(undefined);expect(record(s,6).field20).toBe(0);
+ });
+ it('rejects unsupported high words without publishing the partial sweep',()=>{
+   const {rt,s}=setup([29,7,1],grid,undefined,{randomCursor:5052});
+   const r=s.world.editHeader(132).records[6];r.field09=2;r.field12=1;r.field11=5;
+   const d=rt.beginBattleMapActors(s,[4,5],4)!;
+   const before=rt.battleMapOverlays(d);
+   expect(()=>rt.battleMapSweep(d,5052)).toThrow('Unimplemented GF variant 7');
+   expect(rt.battleMapOverlays(d)).toEqual(before);expect(d.ticks).toBe(0);
+   expect(d.state.randomCursor).toBe(5052);expect(record(s,6).field20).toBe(0);
+ });
+});
+
+describe('Bounded MAPW accelerated exit and raw screen facing services',()=>{
+ const fixture=(words:number[],leader?:MapwWorldState['leader'],viewportX?:number)=>{
+   const f=setup(words,grid,leader,{randomCursor:5052,viewportX});
+   const r=f.s.world.editHeader(132).records[6];r.field09=2;r.field12=1;r.field11=0;
+   return {...f,d:f.rt.beginBattleMapActors(f.s,[4,5],4)!};
+ };
+ it('advances accelerated battle PC with no descriptor even without a screen seed',()=>{
+   const {rt,d}=fixture([28,1]);const before=structuredClone(d.state.actors[6]);
+   const q=rt.battleMapSweep(d,5052);
+   expect(q.summary.opcodes).toEqual({'28':1});expect(q.summary.events).toEqual([]);
+   expect(record(q.draft.state,6).field20).toBe(2);expect(q.draft.state.actors[6]).toEqual(before);
+   expect(record(d.state,6).field20).toBe(0);
+ });
+ it('releases an exclusively owned FF terminal descriptor without moving or reading viewport',()=>{
+   const {rt,d}=fixture([28,1]);const a=d.state.actors[6];a.pathSlot=0;a.target=pos(7,7);
+   writeOriginalPathBuffer(d.state.pathPool!,0,[255]);
+   const q=rt.battleMapSweep(d,5052);
+   expect(q.summary.events).toEqual([]);expect(record(q.draft.state,6).field20).toBe(2);
+   expect(q.draft.state.actors[6].pathSlot).toBe(undefined);expect(q.draft.state.actors[6].target).toBe(pos(7,7));
+   expect(q.draft.state.pathPool![0]?.busy).toBe(false);expect(q.draft.state.pathPool![0]?.cursor).toBe(0);
+   expect(d.state.pathPool![0]?.busy).toBe(true);expect(d.state.actors[6].pathSlot).toBe(0);
+ });
+ it('rejects a moving or aliased terminal battle path without publishing',()=>{
+   for(const [bytes,alias] of [[[6,255],false],[[255],true]] as [number[],boolean][]){
+     const {rt,d}=fixture([28,1]);d.state.actors[6].pathSlot=0;
+     writeOriginalPathBuffer(d.state.pathPool!,0,bytes);
+     if(alias)d.state.actors[5].stalePathSlot=0;
+     const before=structuredClone(d.state.pathPool);
+     expect(()=>rt.battleMapSweep(d,5052)).toThrow('exclusive terminal descriptor');
+     expect(d.state.pathPool).toEqual(before);expect(record(d.state,6).field20).toBe(0);
+   }
+ });
+ it('requires actual unsigned BF59/AA01 inputs in mode 1 and draws exactly once',()=>{
+   const {rt,d}=fixture([30,1],{offset:pos(1,1),width:1,height:1},0);
+   const before=structuredClone(d.state.actors[6]);
+   for(const input of [undefined,{leaderScreenX:10,actorScreenX:{}},{leaderScreenX:-1,actorScreenX:{6:0}}])
+     expect(()=>rt.battleMapSweep(d,5052,false,input)).toThrow('explicit BF59/AA01');
+   for(const [actor,lead,dir] of [[0,0,6],[0xfffffff8,8,4],[8,0xfffffff8,6]]){
+     const q=rt.battleMapSweep(d,5052,false,{leaderScreenX:lead,actorScreenX:{6:actor}});
+     expect(record(q.draft.state,6).field10).toBe(dir);expect(record(q.draft.state,6).field20).toBe(2);
+     expect(q.summary.events.map(e=>e.kind)).toEqual(['frame']);expect(q.summary.rngAfter).toBe(5052);
+     expect(()=>rt.battleMapSweep(d,5052)).toThrow('explicit BF59/AA01');
+   }
+   expect(d.state.actors[6]).toEqual(before);expect(record(d.state,6).field20).toBe(0);
+ });
+ it('preserves raw byte residue in field facing without adding sprite offsets',()=>{
+   const {rt,s}=setup([30,1],grid,{offset:pos(2,2),width:1,height:1},{viewportX:0});
+   s.world.editHeader(132).prefixValues[5]=pos(2,2)+1;
+   const q=rt.tick(s,5);expect(q.kind).toBe('advanced');expect(record(q.state,5).field10).toBe(4);
+ });
+ it('runs facing and an empty accelerated path in the isolated restored-map sweeps',()=>{
+   const {rt,s}=fixture([30,28,1],{offset:pos(1,1),width:1,height:1},0);
+   s.actors[6].prepared=true;s.pendingScript={scene:4,slot:5,reference:42,cause:'interaction'};
+   s.chnaCamera={x:0,y:0,targetX:0,targetY:0,frame:0};
+   const q=rt.projectPostRestoreUpdates(s);
+   expect(q[0].summary.opcodes).toEqual({'30':1});expect(record(q[0].state,6).field10).toBe(4);
+   expect(q[1].summary.opcodes).toEqual({'28':1});expect(record(q[1].state,6).field20).toBe(4);
+   expect(record(q[19].state,6).field12).toBe(0);expect(record(s,6).field20).toBe(0);
+   // Restored mode 2 has the ordinary viewport and collision owner;
+   // it may use the existing active path implementation, unlike mode 1.
+   const m=fixture([28,1],{offset:pos(1,1),width:1,height:1},0),ms=m.s;
+   ms.actors[6].prepared=true;ms.actors[6].pathSlot=0;
+   writeOriginalPathBuffer(ms.pathPool!,0,[6,255]);
+   ms.pendingScript={scene:4,slot:5,reference:42,cause:'interaction'};
+   ms.chnaCamera={x:0,y:0,targetX:0,targetY:0,frame:0};
+   const moved=m.rt.projectPostRestoreUpdates(ms);
+   expect(offset(moved[0].state,6)).toBe(pos(8,7));expect(record(moved[0].state,6).field20).toBe(0);
+   expect(moved[1].state.pathPool![0]?.busy).toBe(false);expect(record(moved[1].state,6).field20).toBe(2);
+   expect(offset(ms,6)).toBe(pos(7,7));expect(ms.pathPool![0]?.busy).toBe(true);
+ });
+});
+
+describe('Original compound return for a static map WSK',()=>{
+ it('seeds a zero GF from packed geometry and retains path and MAPW ownership',()=>{
+   const {rt,s,samples}=compoundReturnFixture([7,1]);
+   const r=s.world.editHeader(s.world.entry(s.entryId).headerOffset).records[5];
+   r.field00=11;r.field16=0;r.field02=0;r.field06=0x0101;r.signed04=0;r.signed05=0;
+   for(const sample of samples)sample.actors[0].id=11;
+   delete s.actors[5].pose;delete s.actors[5].cursor;
+   const draft=rt.beginBattleMapActors(s,[4],4,true)!;
+   const before=structuredClone(s.world.entry(s.entryId).entities.records[5]);
+   const stages=rt.battleReturnGf(s,samples,[],4);
+   expect(stages.map(x=>x.actors[0].frame.spriteId)).toEqual([11,11,11,11]);
+   expect(stages.map(x=>x.actors[0].frame.frameWord)).toEqual([0,0,0,0]);
+   expect(stages.map(x=>x.actors[0].draw)).toEqual(['none','move','release','none']);
+   const q=rt.projectBattleReturnCallbacks(draft,samples,stages,5052);
+   expect(q.sweeps).toBe(2);expect(q.timing.exitReason).toBe('pool-empty');
+   expect(q.frames.at(-1)?.stage.actors[0].position).toBe(samples[0].actors[0].target);
+   expect(s.world.entry(s.entryId).entities.records[5]).toEqual(before);
  });
 });

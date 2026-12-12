@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import {naturalRestoreEvidence} from './natural-restore-evidence-302.mjs';
 import {OriginalGameResources} from '../.lsk-check/src/core/scene/OriginalGame.js';
 import {selectOriginalInstall} from '../.lsk-check/src/core/resource/OriginalInstall.js';
 import {ChnaWorldSession} from '../.lsk-check/src/core/scene/ChnaWorldSession.js';
@@ -129,9 +130,16 @@ try{
    assert.equal(settlement.outcome,2);assert.equal(settlement.actions,56);assert.equal(combat.snapshot.ticks,3062);
    assert.deepEqual(settlement.inventoryAfter,[{id:331,count:4}]);assert.equal(actions.filter(a=>a.kind==='heal').length,7);
    console.log('settlement',JSON.stringify({outcome:settlement.outcome,ticks:combat.snapshot.ticks,actions:settlement.actions,inventory:settlement.inventoryAfter,reward:settlement.reward}));
-   b.resumeBattle();
-   for(let i=0;b.phase==='script'&&i<3200;i++){assert.notEqual(b.event.kind,'battle');b.advance(b.event.kind==='choice'?0:undefined);}
+   const currentRestore=process.argv.includes('--current-restore-302');
+   b.resumeBattle(false,false,false,currentRestore);
+   let restoredWaits=0,restoreEvidence;
+   for(let i=0;b.phase==='script'&&i<3200;i++){
+     const e=b.event;assert.notEqual(e.kind,'battle');
+     if(e.kind==='wait'&&e.resultMapRestored){restoredWaits++;assert(!b.checkpointAvailable);}
+     b.advance(e.kind==='choice'?0:undefined);
+   }
    assert.equal(b.phase,'field',b.reason);
+   if(currentRestore)restoreEvidence=naturalRestoreEvidence(b,restoredWaits,request.encounterId);
    if(!b.checkpointAvailable)action(undefined);
    assert(b.checkpointAvailable);
    const checkpoint=b.exportCheckpoint();
@@ -139,7 +147,7 @@ try{
    assert.deepEqual(JSON.parse(checkpoint).payload.development,developmentBefore);
    assert.equal(b.frameCount,1939);assert.deepEqual(point().p,{x:173,y:24});
    if(process.argv.includes('--export-local-checkpoint'))fs.writeFileSync(process.argv[4]+'.checkpoint',checkpoint);
-   fs.writeFileSync(process.argv[4],JSON.stringify({batch:155,scope:'Natural base checkpoint after legitimate field manufacturing -> ordinary movement -> real encounter14 victory, not mainline 247 or DOS differential.',request,initialInventory,steps:moves.length,frames:b.frameCount-initial,settlement:{outcome:settlement.outcome,actions:settlement.actions,reward:settlement.reward,inventoryAfter:settlement.inventoryAfter},point:point(),committedInventory:b.committedScript.inventory,committedFlags:b.committedScript.flags,development:JSON.parse(b.exportCheckpoint()).payload.development},null,2));
+   fs.writeFileSync(process.argv[4],JSON.stringify({batch:155,scope:'Natural base checkpoint after legitimate field manufacturing -> ordinary movement -> real encounter14 victory, not mainline 247 or DOS differential.',request,initialInventory,steps:moves.length,frames:b.frameCount-initial,settlement:{outcome:settlement.outcome,actions:settlement.actions,reward:settlement.reward,inventoryAfter:settlement.inventoryAfter},point:point(),committedInventory:b.committedScript.inventory,committedFlags:b.committedScript.flags,development:JSON.parse(b.exportCheckpoint()).payload.development,...(currentRestore?{currentRestore:restoreEvidence}:{})},null,2));
 
  }
 }catch(e){console.log('blocker',String(e),JSON.stringify({point:point(),trace:b.trace.slice(-10)}));process.exitCode=1;}

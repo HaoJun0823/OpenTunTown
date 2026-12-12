@@ -8,7 +8,7 @@ m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 class ReleaseTests(unittest.TestCase):
     def test_generated_plan(self):
         plan,by,chain=m.generated_plan()
-        self.assertEqual(len(plan),528)
+        self.assertEqual(len(plan),604)
         self.assertEqual(len(chain),393)
         self.assertEqual(sum(k.startswith("natural-") and k!=m.GAP for k in chain),382)
         self.assertTrue({f"checkpoint-{i}" for i in range(181,190)}<=chain)
@@ -91,5 +91,44 @@ class ReleaseTests(unittest.TestCase):
                 m.v.write_json(f,{"pageErrors":["modified"],"networkRequests":[]})
                 self.assertTrue(m.review(run)["browserEvidenceErrors"])
                 self.assertFalse(m.review(run)["browserSuitePassed"])
+
+    def test_browser_declared_checkpoint_inventory(self):
+        with tempfile.TemporaryDirectory() as d:
+            run=Path(d);(run/"reports").mkdir()
+            k="browser-result-count-complete-245";rel=f"reports/{k}.json";f=run/rel
+            cp=Path(str(f)+".checkpoint")
+            m.v.write_json(f,{"pageErrors":[],"networkRequests":[]})
+            cp.write_bytes(b"synthetic declared checkpoint")
+            hashes={p.relative_to(run).as_posix():m.v.sha(p) for p in (f,cp)}
+            row={"id":k,"status":"PASS","artifactHashes":hashes.copy()}
+            data={"complete":True,"counts":{"PASS":1},"results":[row],
+                  "identity":{"baselineBatch":m.v.M["baselineBatch"],"generatedSeeds":False,"selected":[k],"profile":"full",
+                    "fingerprints":{"sourceSha256":"synthetic-source","manifestSha256":m.v.sha(m.v.MANIFEST),
+                    "packageLockSha256":m.v.sha(m.ROOT/"package-lock.json"),
+                    "resourceFiles":{"TunTown.EXE":m.ORIGINAL_SHA},"seeds":{}}}}
+            m.v.write_json(run/"results.json",data)
+            with patch.object(m,"source_sha",return_value="synthetic-source"):
+                self.assertEqual(m.review(run)["browserEvidenceErrors"],[])
+                row["artifactHashes"].pop(cp.relative_to(run).as_posix())
+                m.v.write_json(run/"results.json",data)
+                self.assertTrue(m.review(run)["browserEvidenceErrors"])
+                row["artifactHashes"]=hashes.copy()
+                m.v.write_json(run/"results.json",data)
+                cp.write_bytes(b"changed")
+                self.assertTrue(m.review(run)["browserEvidenceErrors"])
+
+    def test_301_specialty_report_tamper(self):
+        with tempfile.TemporaryDirectory() as d:
+            run=Path(d);(run/"reports").mkdir()
+            k="restore-skip-301";c=m.v.BY_ID[k];rel=f"reports/{k}.json"
+            f=run/rel;f.write_bytes((m.ROOT/c["referenceReport"]).read_bytes())
+            rows=[{"id":"core-build","status":"PASS","artifactHashes":{}},{"id":k,"status":"PASS","artifactHashes":{rel:m.v.sha(f)}}]
+            data={"complete":True,"counts":{"PASS":2},"results":rows,"identity":{"baselineBatch":m.v.M["baselineBatch"],"generatedSeeds":False,"selected":[r["id"] for r in rows],"profile":"full","fingerprints":{"sourceSha256":"synthetic-source","manifestSha256":m.v.sha(m.v.MANIFEST),"packageLockSha256":m.v.sha(m.ROOT/"package-lock.json"),"resourceFiles":{"TunTown.EXE":m.ORIGINAL_SHA},"seeds":{}}}}
+            m.v.write_json(run/"results.json",data)
+            with patch.object(m,"source_sha",return_value="synthetic-source"):
+                self.assertEqual(m.review(run)["restoreSpecialty"]["errors"],[])
+                self.assertFalse(m.review(run)["restoreSpecialty"]["verified"])
+                f.write_text('{}')
+                self.assertTrue(m.review(run)["restoreSpecialty"]["errors"])
 
 if __name__=="__main__":unittest.main()
